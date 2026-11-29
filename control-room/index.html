@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../assets/css/control-room.css?v=4.2.0-hero-studio">
 <script src="../assets/js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="../assets/js/control-room.js?v=4.2.0-hero-studio"></script>
+<script defer src="../assets/js/control-room.js?v=4.3.0-hero-video-preview"></script>
 </head>
 <body data-root="../">
 <a class="skip-link" href="#control-main">Skip to content</a>
@@ -99,8 +99,8 @@
  <section class="section" id="broadcast">
   <div class="section-head"><div><div class="section-kicker">03 · Broadcast presentation</div><h2>Homepage video controls</h2><p>Update the featured video and homepage hero video without editing code.</p></div></div>
   <div class="grid-two">
-   <form class="panel video-panel" data-cr2-video-form="tn_homepage_featured_video"><div class="section-kicker">Featured content</div><h3 class="panel-title">Featured video</h3><label>YouTube video ID or URL</label><input name="youtube_video_id" required placeholder="YouTube video ID"><label>Display title</label><input name="title" required><label>Description</label><textarea name="description"></textarea><label><input type="checkbox" name="is_active"> Active on homepage</label><div class="actions"><button class="primary" type="submit">SAVE FEATURED VIDEO</button></div><p class="status" role="status"></p></form>
-   <form class="panel video-panel" data-cr2-video-form="tn_homepage_hero_video"><div class="section-kicker">Hero presentation</div><h3 class="panel-title">Hero video</h3><label>YouTube video ID or URL</label><input name="youtube_video_id" required placeholder="YouTube video ID"><label>Display title</label><input name="title" required><label>Description</label><textarea name="description"></textarea><label><input type="checkbox" name="is_active"> Active on homepage</label><div class="actions"><button class="primary" type="submit">SAVE HERO VIDEO</button></div><p class="status" role="status"></p></form>
+   <form class="panel video-panel" data-cr2-video-form="tn_homepage_featured_video"><div class="section-kicker">Featured content</div><h3 class="panel-title">Featured video</h3><label>YouTube video ID or URL</label><input name="youtube_video_id" required placeholder="YouTube video ID"><label>Display title</label><input name="title" required><label>Description</label><textarea name="description"></textarea><div class="cr2-video-preview" data-cr2-video-preview><p>Enter a YouTube video ID or URL to preview the video.</p></div><label><input type="checkbox" name="is_active"> Active on homepage</label><div class="actions"><button class="primary" type="submit">SAVE FEATURED VIDEO</button></div><p class="status" role="status"></p></form>
+   <form class="panel video-panel" data-cr2-video-form="tn_homepage_hero_video"><div class="section-kicker">Hero presentation</div><h3 class="panel-title">Hero video</h3><label>YouTube video ID or URL</label><input name="youtube_video_id" required placeholder="YouTube video ID"><label>Display title</label><input name="title" required><label>Description</label><textarea name="description"></textarea><div class="cr2-video-preview" data-cr2-video-preview><p>Enter a YouTube video ID or URL to preview the video.</p></div><label><input type="checkbox" name="is_active"> Active on homepage</label><div class="actions"><button class="primary" type="submit">SAVE HERO VIDEO</button></div><p class="status" role="status"></p></form>
   </div><div class="cr2-warning">YouTube IDs and URLs are validated before saving. Existing database permissions continue to apply.</div>
  </section>
  <section class="section panel" id="page-editor">
