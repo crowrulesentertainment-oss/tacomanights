@@ -72,7 +72,7 @@ async function submitPerspective(form){
  let bucketPath=null,videoInfo=null;
  if(!db){status.textContent="Secure submissions are not configured. Please try again later.";return}
  if(!d.get("consent")){status.textContent="Please confirm the permission statement before submitting.";return}
- const limits={video:50*1024*1024*1024,audio:30*1024*1024,photo:15*1024*1024},mimes={video:["video/mp4","video/webm","video/quicktime","video/x-m4v"],audio:["audio/mpeg","audio/mp4","audio/wav","audio/webm","audio/ogg"],photo:["image/jpeg","image/png","image/webp"]};
+ const limits={video:50*1024*1024*1024,audio:50*1024*1024*1024,photo:15*1024*1024},mimes={video:["video/mp4","video/webm","video/quicktime","video/x-m4v"],audio:["audio/mpeg","audio/mp3","audio/mp4","audio/x-m4a","audio/aac","audio/wav","audio/x-wav","audio/webm","audio/ogg","audio/opus","audio/flac","audio/3gpp"],photo:["image/jpeg","image/png","image/webp"]};
  if(type!=="written"){
   if(!file){status.textContent="Choose a file for your "+type+" response.";return}
   if(!mimes[type]?.includes(file.type)){status.textContent="That file format is not supported for this response type.";return}
@@ -124,12 +124,12 @@ function initForm(){
  const f=$("[data-tn2-perspective-form]");if(!f)return;
  f.addEventListener("submit",e=>{e.preventDefault();submitPerspective(f)});
  const type=f.elements.media_type,file=f.elements.media,status=f.querySelector("[data-tn2-upload-status]");
- const accepts={video:"video/mp4,video/webm,video/quicktime,video/x-m4v",audio:"audio/mpeg,audio/mp4,audio/wav,audio/webm,audio/ogg",photo:"image/jpeg,image/png,image/webp"};
+ const accepts={video:"video/mp4,video/webm,video/quicktime,video/x-m4v",audio:"audio/*",photo:"image/jpeg,image/png,image/webp"};
  const update=async()=>{
   const v=type.value,selected=file.files?.[0]||null;
   file.accept=accepts[v]||"";file.disabled=v==="written";file.required=v!=="written";
   if(v==="written"){if(status)status.textContent="Written responses do not need a file.";return}
-  if(!selected){if(status)status.textContent=v==="video"?"Choose a vertical video (portrait; height greater than width), up to 50 GB.":"Choose your "+v+" file.";return}
+  if(!selected){if(status)status.textContent=v==="video"?"Choose a vertical video (portrait; height greater than width), up to 50 GB.":v==="audio"?"Choose an audio file (MP3, M4A, WAV, AAC, WebM, OGG or FLAC), up to 50 GB.":"Choose your "+v+" file.";return}
   if(v==="video"){
    if(status)status.textContent="Checking video dimensions…";
    try{const info=await inspectPerspectiveVideo(selected);if(info.height<=info.width){if(status)status.textContent="This video is landscape. Please select a vertical portrait video (9:16 recommended).";return}if(status)status.textContent="Vertical video ready · "+info.width+" × "+info.height+" · "+formatUploadSize(selected.size)+". It will be uploaded privately for review."}
