@@ -4,6 +4,7 @@ var crAnalytics=document.createElement("script");crAnalytics.src="https://crowru
 ["Explore",[["All Shows","shows/"],["Tacoma Nights","shows/detail.html?show=tacoma-nights"],["Back Deck Live","shows/detail.html?show=back-deck-live"],["The Weekly Lineup","sports/"],["Perspectives","perspectives/"],["Teenager Perspective","perspectives/teenager/"],["Cool Perspective","perspectives/cool/"],["People's Perspective","perspectives/peoples/"],["Originals","originals/"]]],
 ["Community",[["The 253 Community","the-253/"],["Voice Wall","the-253/voice-wall/"],["Community Spotlight","the-253/spotlight/"],["Story Map","the-253/story-map/"],["Events Calendar","events/"],["Newsroom","newsroom/"],["Submit a Story","newsroom/submit/"]]],
 ["Participate",[["Free Membership","membership/"],["Member Sign In","membership/login/"],["Guest Lounge","guest-lounge/"],["Contributor Opportunities","contributors/"],["Remote Host Application","remote-host.html"],["Share Your Perspective","people-perspective/"]]],
+["SHOP","shop/"],
 ["Production",[["Public Production Updates","production-updates/"],["Production Hub · Approved Team","production/"]]],
 ["About",[["About Tacoma Nights","about/"],["Meet the Crew","crew/"],["Contact","contact/"],["CrowRules TV on YouTube","https://www.youtube.com/@CrowRules_TV"]]]
 ];
@@ -26,6 +27,7 @@ const groups=[
 ["Explore", [["All Shows","shows/"],["Perspectives","perspectives/"],["Sports","sports/"],["Originals","originals/"],["Meet the Crew","crew/"]]],
 ["Community", [["The 253","the-253/"],["Voice Wall","the-253/voice-wall/"],["Spotlight","the-253/spotlight/"],["Story Map","the-253/story-map/"],["Events","events/"],["Newsroom","newsroom/"]]],
 ["Get involved", [["Free Membership","membership/"],["Guest Lounge","guest-lounge/"],["Contributors","contributors/"],["Remote Host Application","remote-host.html"],["Share Your Perspective","people-perspective/"]]],
+["Shop", [["Official Merchandise","shop/"],["Fourthwall Store","https://jonathan-riehle-shop.fourthwall.com/"]]],
 ["Production", [["Production Updates","production-updates/"],["Production Hub","production/"]]],
 ["About", [["About Tacoma Nights","about/"],["Contact","contact/"],["CrowRules TV","https://www.youtube.com/@CrowRules_TV"]]]
 ];
