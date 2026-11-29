@@ -116,6 +116,27 @@
 @media(max-width:800px){.tn-insider-layout{grid-template-columns:1fr;gap:28px}.tn-insider-form-panel{max-width:620px;width:100%;box-sizing:border-box}.tn-insider-copy h2{font-size:clamp(34px,9vw,48px)}}
 </style>
 
+
+<style>
+.tn2-hero-shop-slide,.tn2-hero-newsletter-slide{position:absolute;inset:0;min-height:520px;overflow:hidden;background:#080a10}
+.tn2-hero-shop-slide .tn2-shop-photo{position:absolute;inset:0;background-image:url("https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=2400&q=90");background-size:cover;background-position:center 42%;filter:saturate(.8) contrast(1.13) brightness(.6);transform:scale(1.025);animation:tn2-shop-drift 26s ease-in-out infinite alternate}
+.tn2-hero-shop-slide .tn2-shop-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,13,.97) 0%,rgba(4,7,13,.84) 40%,rgba(4,7,13,.24) 100%),linear-gradient(0deg,rgba(4,7,13,.7),transparent 72%)}
+.tn2-hero-shop-slide .tn2-hero-slide-content,.tn2-hero-newsletter-slide .tn2-hero-slide-content{position:relative;z-index:2;padding-top:clamp(54px,8vw,100px);padding-bottom:clamp(54px,8vw,100px);max-width:1320px}
+.tn2-hero-shop-slide .tn2-eyebrow{color:#e6c987}.tn2-hero-shop-slide h2{font-size:clamp(42px,5.8vw,80px);line-height:.93;letter-spacing:-.055em;max-width:1000px;text-transform:uppercase}
+.tn2-hero-shop-slide h2 span{color:#e6c987;text-shadow:0 0 24px #d49a3b55}.tn2-hero-shop-slide .tn2-hero-lede{font-size:clamp(18px,2vw,25px);font-weight:800;color:#fff}
+.tn2-hero-shop-slide .tn2-hero-copy{max-width:700px;color:#e0e3e9}.tn2-hero-shop-slide .tn2-btn-red{background:linear-gradient(110deg,#8f1f25,#bd3334);border-color:#e6a7a0}
+.tn2-shop-note,.tn2-newsletter-note{font-size:10px;letter-spacing:.16em;color:#e6c987;margin-top:20px;font-weight:800}
+.tn2-hero-newsletter-slide .tn2-newsletter-photo{position:absolute;inset:0;background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma%20skyline%20from%20Thea%20Foss%20Waterway.jpg");background-size:cover;background-position:center 48%;filter:saturate(.72) contrast(1.1) brightness(.58);transform:scale(1.025);animation:tn2-news-drift 28s ease-in-out infinite alternate}
+.tn2-hero-newsletter-slide .tn2-newsletter-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,8,16,.96) 0%,rgba(3,8,16,.82) 42%,rgba(3,8,16,.24) 100%),linear-gradient(0deg,rgba(3,8,16,.72),transparent 72%)}
+.tn2-hero-newsletter-slide .tn2-eyebrow{color:#e6c987}.tn2-hero-newsletter-slide h2{font-size:clamp(44px,6vw,82px);line-height:.92;letter-spacing:-.055em;max-width:900px;text-transform:uppercase}
+.tn2-hero-newsletter-slide h2 span{color:#e6c987;text-shadow:0 0 26px #d49a3b55}.tn2-hero-newsletter-slide .tn2-hero-lede{font-size:clamp(18px,2vw,25px);font-weight:800;color:#fff}
+.tn2-hero-newsletter-slide .tn2-hero-copy{max-width:690px;color:#e0e3e9}.tn2-hero-newsletter-slide .tn2-btn-red{background:linear-gradient(110deg,#8f1f25,#bd3334);border-color:#e6a7a0}
+@keyframes tn2-shop-drift{from{transform:scale(1.025) translateX(0)}to{transform:scale(1.085) translateX(-1.1%)}}
+@keyframes tn2-news-drift{from{transform:scale(1.025) translateX(0)}to{transform:scale(1.08) translateX(-1.1%)}}
+@media(max-width:720px){.tn2-hero-shop-slide,.tn2-hero-newsletter-slide{min-height:590px}.tn2-hero-shop-slide .tn2-shop-photo{background-position:58% center}.tn2-hero-newsletter-slide .tn2-newsletter-photo{background-position:58% center}.tn2-hero-shop-slide .tn2-shop-shade,.tn2-hero-newsletter-slide .tn2-newsletter-shade{background:linear-gradient(90deg,rgba(3,8,16,.95),rgba(3,8,16,.7)),linear-gradient(0deg,rgba(3,8,16,.68),transparent)}.tn2-hero-shop-slide h2,.tn2-hero-newsletter-slide h2{font-size:clamp(35px,9vw,52px)}.tn2-hero-shop-slide .tn2-hero-slide-content,.tn2-hero-newsletter-slide .tn2-hero-slide-content{padding-top:65px;padding-bottom:78px}}
+@media(prefers-reduced-motion:reduce){.tn2-hero-shop-slide .tn2-shop-photo,.tn2-hero-newsletter-slide .tn2-newsletter-photo{animation:none}}
+</style>
+
 </head>
 <body data-root="./"><a class="skip-link" href="#main">Skip to content</a><div id="site-header"></div><main id="main">
 <section class="tn2-hero tn2-hero-carousel" data-hero-carousel aria-label="Tacoma Nights featured stories"><div class="tn2-wrap tn2-hero-content" data-hero-slide="0"><p class="tn2-eyebrow">TACOMA · PIERCE COUNTY · THE SOUTH SOUND</p><h1>THE CITY<br><span>HAS A VOICE.</span></h1><p class="tn2-hero-lede">Real conversations. Local voices. A city with stories to tell.</p><p class="tn2-hero-copy">A cinematic community television experience from CrowRules Entertainment — rooted in Tacoma, connected to the Pacific Northwest, and open to perspectives everywhere.</p><div class="tn2-actions"><a class="tn2-btn tn2-btn-red" href="./live/">Watch the network ↗</a><a class="tn2-btn tn2-btn-outline" href="./people-perspective/">Share your perspective</a><a class="tn2-btn tn2-btn-outline" href="./production/">2027 Production Update ↗</a></div><div class="tn2-meta"><span>ONE COMPANY. ONE UNIVERSE.</span><span>BUILT IN TACOMA · OPEN TO EVERY VOICE</span></div></div><div class="tn2-raven-mark" role="img" aria-label="Photorealistic common raven perched on a wooden post"></div><div class="tn2-wrap" style="position:absolute;bottom:20px;right:24px;text-align:right;color:#ffffff88;font-size:9px;letter-spacing:.18em">253 / PACIFIC NORTHWEST / EVERYWHERE</div>
@@ -203,7 +224,30 @@
  </div>
 </div>
 
-<div class="tn2-hero-controls" aria-label="Hero slides"><button type="button" class="tn2-hero-arrow" data-hero-prev aria-label="Previous slide">‹</button><div class="tn2-hero-dots"><button type="button" data-hero-dot="0" aria-label="Show slide 1" aria-current="true"></button><button type="button" data-hero-dot="1" aria-label="Show slide 2: The Teenager Perspective" aria-current="false"></button><button type="button" data-hero-dot="2" aria-label="Show slide 3: CrowRules community" aria-current="false"></button><button type="button" data-hero-dot="3" aria-label="Show slide 4: My educational future" aria-current="false"></button><button type="button" data-hero-dot="4" aria-label="Show slide 5: Apply to be a remote host" aria-current="false"></button><button type="button" data-hero-dot="5" aria-label="Show slide 6: The Cool Perspective" aria-current="false"></button><button type="button" data-hero-dot="6" aria-label="Show slide 7: The People’s Perspective" aria-current="false"></button><button type="button" data-hero-dot="7" aria-label="Show slide 8: The Weekly Lineup" aria-current="false"></button></div><button type="button" class="tn2-hero-arrow" data-hero-next aria-label="Next slide">›</button><button type="button" class="tn2-hero-pause" data-hero-pause aria-pressed="false">PAUSE</button></div></section>
+
+<div class="tn2-hero-slide tn2-hero-shop-slide" data-hero-slide="8" aria-hidden="true">
+ <div class="tn2-shop-photo" role="img" aria-label="Official apparel and merchandise collection"></div><div class="tn2-shop-shade"></div>
+ <div class="tn2-hero-slide-content tn2-wrap">
+  <p class="tn2-eyebrow">TACOMA NIGHTS × CROWRULES ENTERTAINMENT · OFFICIAL SHOP</p>
+  <h2>WEAR THE STORY.<br><span>REPRESENT THE 253.</span></h2>
+  <p class="tn2-hero-lede">The stories you love. The brands you represent.</p>
+  <p class="tn2-hero-copy">Explore official Tacoma Nights and CrowRules Entertainment merchandise in one destination. Discover the collections, find your look and show your support for independent entertainment.</p>
+  <div class="tn2-actions"><a class="tn2-btn tn2-btn-red" href="./shop/">EXPLORE THE OFFICIAL SHOP ↗</a><a class="tn2-btn tn2-btn-outline" href="https://jonathan-riehle-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">SHOP FOURTHWALL ↗</a></div>
+  <p class="tn2-shop-note">TWO OFFICIAL COLLECTIONS · SECURE FOURTHWALL CHECKOUT · FULFILLED BY FOURTHWALL</p>
+ </div>
+</div>
+<div class="tn2-hero-slide tn2-hero-newsletter-slide" data-hero-slide="9" aria-hidden="true">
+ <div class="tn2-newsletter-photo" role="img" aria-label="Tacoma waterfront skyline at dusk"></div><div class="tn2-newsletter-shade"></div>
+ <div class="tn2-hero-slide-content tn2-wrap">
+  <p class="tn2-eyebrow">TACOMA NIGHTS INSIDER · FREE EMAIL UPDATES</p>
+  <h2>DON’T MISS<br><span>THE NEXT STORY.</span></h2>
+  <p class="tn2-hero-lede">Get Tacoma Nights in your inbox.</p>
+  <p class="tn2-hero-copy">New episodes, the weekly lineup, community voices, special broadcasts and updates from across the 253 — delivered by email, with the freedom to unsubscribe anytime.</p>
+  <div class="tn2-actions"><a class="tn2-btn tn2-btn-red" href="#tacoma-nights-insider">JOIN TACOMA NIGHTS INSIDER ↗</a><a class="tn2-btn tn2-btn-outline" href="#tacoma-nights-insider">GET THE STORIES</a></div>
+  <p class="tn2-newsletter-note">FREE TO JOIN · YOUR INBOX, YOUR CHOICE · UNSUBSCRIBE ANYTIME</p>
+ </div>
+</div>
+<div class="tn2-hero-controls" aria-label="Hero slides"><button type="button" class="tn2-hero-arrow" data-hero-prev aria-label="Previous slide">‹</button><div class="tn2-hero-dots"><button type="button" data-hero-dot="0" aria-label="Show slide 1" aria-current="true"></button><button type="button" data-hero-dot="1" aria-label="Show slide 2: The Teenager Perspective" aria-current="false"></button><button type="button" data-hero-dot="2" aria-label="Show slide 3: CrowRules community" aria-current="false"></button><button type="button" data-hero-dot="3" aria-label="Show slide 4: My educational future" aria-current="false"></button><button type="button" data-hero-dot="4" aria-label="Show slide 5: Apply to be a remote host" aria-current="false"></button><button type="button" data-hero-dot="5" aria-label="Show slide 6: The Cool Perspective" aria-current="false"></button><button type="button" data-hero-dot="6" aria-label="Show slide 7: The People’s Perspective" aria-current="false"></button><button type="button" data-hero-dot="7" aria-label="Show slide 8: The Weekly Lineup" aria-current="false"></button><button type="button" data-hero-dot="8" aria-label="Show slide 9: Official merchandise shop" aria-current="false"></button><button type="button" data-hero-dot="9" aria-label="Show slide 10: Tacoma Nights Insider newsletter" aria-current="false"></button></div><button type="button" class="tn2-hero-arrow" data-hero-next aria-label="Next slide">›</button><button type="button" class="tn2-hero-pause" data-hero-pause aria-pressed="false">PAUSE</button></div></section>
 <div data-homepage-cms-widgets></div><div data-homepage-cms-announcements aria-live="polite"></div>
 <div class="tn2-ticker">THE CITY HAS A VOICE <span>✳</span> REAL PEOPLE. REAL STORIES. <span>✳</span> BUILT IN TACOMA <span>✳</span> ONE NETWORK · MANY PERSPECTIVES</div>
 <section class="tn-visitor-bar tn-visitor-bar-v2" aria-label="Live local time, weather and live audience">
