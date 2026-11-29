@@ -16,7 +16,7 @@ async function init(){
   root.hidden=false;const access=$("[data-control-status]");if(access)access.hidden=true;
   wireFilters();wireNavigation();
   await Promise.allSettled([loadContent(),loadSettings(),loadVideo("tn_homepage_featured_video"),loadVideo("tn_homepage_hero_video"),loadHomepageModules()]);
-  wireContent(user);wireSettings();wireVideo(user);wirePageEditor();wireHomepageModules(user);
+  wireContent(user);wireSettings();wireVideo(user);wirePageEditor();wireHomepageModules(user);wireHeroStudio(user);
  }catch(e){accessMessage("Access check failed: "+(e.message||"Please reload and try again."));}
 }
 async function loadContent(){
@@ -104,11 +104,44 @@ function wireVideo(user){
   say(status,"Video setting saved.");await loadVideo(table);
  }));
 }
+async function loadHeroSlides(){
+ const host=$("[data-cr2-hero-list]"),count=$("[data-cr2-hero-count]");if(!host)return;
+ host.textContent="Loading hero slides…";
+ const {data,error}=await db.from("tn_homepage_modules").select("id,module_type,slug,title,eyebrow,body,cta_label,cta_url,media_url,background_image_url,sort_order,metadata,status,is_active,publish_at,expire_at,created_by,updated_by").eq("module_type","hero_slide").order("sort_order").order("created_at");
+ if(error){host.textContent="Hero slides unavailable: "+error.message; say(count,"Could not load slides");return}
+ const items=data||[];say(count,items.length+" HERO SLIDE"+(items.length===1?"":"S")+" · "+items.filter(x=>x.status==="published"&&x.is_active).length+" LIVE");
+ host.replaceChildren();
+ if(!items.length){host.append(node("p","No hero slides yet. Create a Hero slide in the editor below.","cr2-muted"));return}
+ items.forEach((item,index)=>{
+  const card=node("article",undefined,"hero-slide-card"),media=node("div",undefined,"hero-slide-media");
+  const imgUrl=item.background_image_url||"";
+  if(imgUrl){const img=node("img");img.src=imgUrl;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();media.append(node("span","IMAGE PREVIEW UNAVAILABLE","hero-no-image"))};media.append(img)}
+  else media.append(node("span","NO BACKGROUND IMAGE","hero-no-image"));
+  const videoId=heroYoutubeId(item.media_url);
+  if(videoId){const badge=node("span","VIDEO · "+videoId,"hero-video-badge");media.append(badge)}
+  const info=node("div",undefined,"hero-slide-info"),top=node("div",undefined,"hero-slide-top");
+  top.append(node("span","SLIDE "+String(index+1).padStart(2,"0"),"cr2-pill"),node("span",item.status==="published"&&item.is_active?"LIVE":item.status==="draft"?"DRAFT":item.is_active?"ACTIVE":"HIDDEN","hero-state "+(item.status==="published"&&item.is_active?"is-live":"")));
+  info.append(top,node("h4",item.title||item.slug),node("p",(item.eyebrow||"No eyebrow")+" · Order "+item.sort_order));
+  const details=node("p",((item.cta_label&&item.cta_url)?("CTA: "+item.cta_label):"No primary CTA")+(Array.isArray(item.metadata?.links)?" · "+item.metadata.links.length+" extra links":"")+(item.media_url?" · Video attached":""),"hero-slide-details");info.append(details);
+  const actions=node("div",undefined,"hero-slide-actions");
+  const edit=node("button","EDIT SLIDE"),up=node("button","↑"),down=node("button","↓"),duplicate=node("button","DUPLICATE"),toggle=node("button",item.is_active?"HIDE":"ACTIVATE"),del=node("button","DELETE");
+  [edit,up,down,duplicate,toggle,del].forEach(b=>b.type="button");
+  edit.className="primary";edit.addEventListener("click",()=>{const f=$("[data-cr2-home-module-form]");for(const k of ["id","module_type","slug","title","eyebrow","body","cta_label","cta_url","media_url","background_image_url","sort_order","status"])if(f.elements[k])f.elements[k].value=item[k]??"";f.elements.is_active.checked=!!item.is_active;f.elements.metadata.value=JSON.stringify(item.metadata||{},null,2);renderLinkRows(f,item.metadata?.links||[]);f.elements.publish_at.value=item.publish_at?new Date(item.publish_at).toISOString().slice(0,16):"";f.elements.expire_at.value=item.expire_at?new Date(item.expire_at).toISOString().slice(0,16):"";say($("[data-cr2-home-status]"),"Editing hero slide: "+item.title);f.scrollIntoView({behavior:"smooth",block:"start"})});
+  const move=async delta=>{const other=items[index+delta];if(!other)return;up.disabled=down.disabled=true;const first=await db.from("tn_homepage_modules").update({sort_order:Number(other.sort_order)||0,updated_at:new Date().toISOString()}).eq("id",item.id);if(first.error){say($("[data-cr2-home-status]"),first.error.message);return}const second=await db.from("tn_homepage_modules").update({sort_order:Number(item.sort_order)||0,updated_at:new Date().toISOString()}).eq("id",other.id);if(second.error){say($("[data-cr2-home-status]"),"Order partially updated: "+second.error.message);await loadHeroSlides();return}say($("[data-cr2-home-status]"),"Hero slide order updated.");await loadHeroSlides();await loadHomepageModules()};
+  up.disabled=index===0;down.disabled=index===items.length-1;up.addEventListener("click",()=>move(-1));down.addEventListener("click",()=>move(1));
+  duplicate.addEventListener("click",async()=>{const copy={module_type:"hero_slide",slug:(item.slug||"hero-slide")+"-copy-"+Date.now().toString().slice(-5),title:(item.title||"Hero slide")+" (Copy)",eyebrow:item.eyebrow||"",body:item.body||"",cta_label:item.cta_label||null,cta_url:item.cta_url||null,media_url:item.media_url||null,background_image_url:item.background_image_url||null,sort_order:(Number(item.sort_order)||0)+1,metadata:item.metadata||{},status:"draft",is_active:false,publish_at:null,expire_at:null,created_by:user.id,updated_by:user.id,updated_at:new Date().toISOString()};duplicate.disabled=true;const r=await db.from("tn_homepage_modules").insert(copy);duplicate.disabled=false;if(r.error){say($("[data-cr2-home-status]"),"Duplicate failed: "+r.error.message);return}say($("[data-cr2-home-status]"),"Slide duplicated as an inactive draft. Edit it before publishing.");await loadHeroSlides();await loadHomepageModules()});
+  toggle.addEventListener("click",async()=>{toggle.disabled=true;const r=await db.from("tn_homepage_modules").update({is_active:!item.is_active,updated_at:new Date().toISOString()}).eq("id",item.id);toggle.disabled=false;if(r.error){say($("[data-cr2-home-status]"),r.error.message);return}say($("[data-cr2-home-status]"),item.is_active?"Slide hidden from the homepage.":"Slide activated.");await loadHeroSlides();await loadHomepageModules()});
+  del.addEventListener("click",async()=>{if(!confirm("Permanently delete hero slide “"+item.title+"”?"))return;del.disabled=true;const r=await db.from("tn_homepage_modules").delete().eq("id",item.id);del.disabled=false;if(r.error){say($("[data-cr2-home-status]"),r.error.message);return}say($("[data-cr2-home-status]"),"Hero slide deleted.");await loadHeroSlides();await loadHomepageModules()});
+  actions.append(edit,up,down,duplicate,toggle,del);card.append(media,info,actions);host.append(card);
+ });
+}
+function heroYoutubeId(value){if(!value)return"";const m=String(value).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,20})/);return m?m[1]:/^[A-Za-z0-9_-]{6,20}$/.test(value)?value:""}
+function wireHeroStudio(user){$("[data-cr2-hero-refresh]")?.addEventListener("click",()=>loadHeroSlides())}
 async function loadHomepageModules(){
  const list=$("[data-cr2-home-list]"),count=$("[data-cr2-home-module-count]");if(!list)return;list.textContent="Loading homepage content…";
  const {data,error}=await db.from("tn_homepage_modules").select("id,module_type,slug,title,eyebrow,body,cta_label,cta_url,media_url,background_image_url,sort_order,metadata,status,is_active,publish_at,expire_at").order("module_type").order("sort_order").limit(200);
  if(error){list.textContent="Homepage CMS unavailable: "+error.message;return}
- list.replaceChildren();say(count,String(data?.length||0));if(!data?.length){list.append(node("p","No homepage CMS records yet. Create your first slide, program or announcement above.","cr2-muted"));return}
+ list.replaceChildren();say(count,String(data?.length||0));loadHeroSlides();if(!data?.length){list.append(node("p","No homepage CMS records yet. Create your first slide, program or announcement above.","cr2-muted"));return}
  for(const item of data){const card=node("article",undefined,"cr2-item"),head=node("div"),pill=node("span",item.module_type.replaceAll("_"," "),"cr2-pill"),title=node("h3",item.title||item.slug),meta=node("p",item.slug+" · "+item.status+" · "+(item.is_active?"active":"inactive")+" · order "+item.sort_order),body=node("p",item.body||"");head.append(pill);card.append(head,title,meta);if(item.body)card.append(body);if(item.publish_at||item.expire_at)card.append(node("p","Schedule: "+(item.publish_at||"immediate")+" → "+(item.expire_at||"no expiry")));
  const actions=node("div",undefined,"cr2-actions"),edit=node("button","Edit"),toggle=node("button",item.is_active?"Deactivate":"Activate"),del=node("button","Delete");edit.type=toggle.type=del.type="button";
  edit.addEventListener("click",()=>{const f=$("[data-cr2-home-module-form]");for(const k of ["id","module_type","slug","title","eyebrow","body","cta_label","cta_url","media_url","background_image_url","sort_order","status"])if(f.elements[k])f.elements[k].value=item[k]??"";f.elements.is_active.checked=!!item.is_active;f.elements.metadata.value=JSON.stringify(item.metadata||{},null,2);renderLinkRows(f,item.metadata?.links||[]);f.elements.publish_at.value=item.publish_at?new Date(item.publish_at).toISOString().slice(0,16):"";f.elements.expire_at.value=item.expire_at?new Date(item.expire_at).toISOString().slice(0,16):"";say($("[data-cr2-home-status]"),"Editing "+item.title);f.scrollIntoView({behavior:"smooth",block:"start"})});
@@ -144,7 +177,7 @@ function wireHomepageModules(user){
  const d=Object.fromEntries(new FormData(f));let metadata={};try{metadata=JSON.parse(d.metadata||"{}");if(!metadata||Array.isArray(metadata)||typeof metadata!=="object")throw Error("Metadata must be a JSON object.")}catch(err){b.disabled=false;say(status,"Invalid metadata JSON: "+err.message);return}
  const links=readLinkRows(f);if(links.error){b.disabled=false;say(status,links.error);return}metadata.links=links.items;const toIso=v=>v?new Date(v).toISOString():null;const record={module_type:d.module_type,slug:d.slug.trim(),title:d.title.trim(),eyebrow:d.eyebrow||"",body:d.body||"",cta_label:d.cta_label||null,cta_url:d.cta_url||null,media_url:d.media_url||null,background_image_url:d.background_image_url||null,sort_order:Number(d.sort_order)||100,metadata,status:d.status,is_active:f.elements.is_active.checked,publish_at:toIso(d.publish_at),expire_at:toIso(d.expire_at),updated_by:user.id,updated_at:new Date().toISOString()};
  if(d.id){const r=await db.from("tn_homepage_modules").update(record).eq("id",d.id);if(r.error){b.disabled=false;say(status,"Save failed: "+r.error.message);return}}else{record.created_by=user.id;const r=await db.from("tn_homepage_modules").insert(record);if(r.error){b.disabled=false;say(status,"Save failed: "+r.error.message);return}}
- b.disabled=false;f.reset();f.elements.id.value="";f.elements.sort_order.value="100";f.elements.is_active.checked=true;f.elements.metadata.value="{}";renderLinkRows(f,[]);say(status,"Homepage content saved. Published records will appear on the public homepage.");await loadHomepageModules();
+ b.disabled=false;f.reset();f.elements.id.value="";f.elements.sort_order.value="100";f.elements.is_active.checked=true;f.elements.metadata.value="{}";renderLinkRows(f,[]);say(status,"Homepage content saved. Published records will appear on the public homepage.");await loadHomepageModules();await loadHeroSlides();
  });
  $("[data-cr2-home-reset]")?.addEventListener("click",()=>{f.reset();f.elements.id.value="";f.elements.sort_order.value="100";f.elements.is_active.checked=true;f.elements.metadata.value="{}";renderLinkRows(f,[]);say($("[data-cr2-home-status]"),"Form cleared.")});
 }
