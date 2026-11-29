@@ -73,7 +73,7 @@ async function loadVideo(table){
  const f=$('[data-cr2-video-form="'+table+'"]');if(!f)return;
  const {data,error}=await db.from(table).select("id,youtube_video_id,title,description,is_active").eq("id",1).maybeSingle();
  if(error){say(f.querySelector('[role="status"]'),"Read unavailable: "+error.message);return}
- if(data){f.elements.youtube_video_id.value=data.youtube_video_id||"";f.elements.title.value=data.title||"";f.elements.description.value=data.description||"";f.elements.is_active.checked=!!data.is_active}
+ if(data){f.elements.youtube_video_id.value=data.youtube_video_id||"";f.elements.title.value=data.title||"";f.elements.description.value=data.description||"";f.elements.is_active.checked=!!data.is_active}renderVideoPreview(f);
 }
 function wirePageEditor(){
  const f=$("[data-cr2-page-form]");if(!f)return;
@@ -94,7 +94,7 @@ function wirePageEditor(){
  });
 }
 function wireVideo(user){
- all("[data-cr2-video-form]").forEach(f=>f.addEventListener("submit",async e=>{
+ all("[data-cr2-video-form]").forEach(f=>{f.elements.youtube_video_id?.addEventListener("input",()=>renderVideoPreview(f));f.addEventListener("submit",async e=>{
   e.preventDefault();const table=f.dataset.cr2VideoForm,b=f.querySelector('button[type="submit"]'),status=f.querySelector('[role="status"]');b.disabled=true;say(status,"Saving…");
   const d=Object.fromEntries(new FormData(f));const videoId=(d.youtube_video_id||"").trim().replace(/^.*(?:youtu\.be\/|v=|embed\/|shorts\/)/,"").split(/[?&/]/)[0];
   if(!/^[A-Za-z0-9_-]{6,20}$/.test(videoId)){b.disabled=false;say(status,"Enter a valid YouTube video ID or YouTube URL.");return}
@@ -102,8 +102,9 @@ function wireVideo(user){
   const r=await db.from(table).upsert(record,{onConflict:"id"});b.disabled=false;
   if(r.error){say(status,"Save blocked by database permissions: "+r.error.message);return}
   say(status,"Video setting saved.");await loadVideo(table);
- }));
+ });});
 }
+function renderVideoPreview(form){const host=form.querySelector("[data-cr2-video-preview]");if(!host)return;const raw=form.elements.youtube_video_id?.value||"",id=heroYoutubeId(raw);host.replaceChildren();if(!id){host.append(node("p","Enter a valid YouTube video ID or URL to preview the video."));return}const frame=node("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?rel=0&playsinline=1";frame.title=form.elements.title?.value||"YouTube video preview";frame.loading="lazy";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;host.append(frame)}
 async function loadHeroSlides(){
  const host=$("[data-cr2-hero-list]"),count=$("[data-cr2-hero-count]");if(!host)return;
  host.textContent="Loading hero slides…";
