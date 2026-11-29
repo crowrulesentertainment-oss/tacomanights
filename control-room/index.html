@@ -5,10 +5,10 @@
 <meta name="theme-color" content="#080b10">
 <meta name="description" content="Tacoma Nights cinematic Network Control Room.">
 <title>Network Control Room | Tacoma Nights</title>
-<link rel="stylesheet" href="../assets/css/control-room.css?v=4.1.0-hero-links">
+<link rel="stylesheet" href="../assets/css/control-room.css?v=4.2.0-hero-studio">
 <script src="../assets/js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="../assets/js/control-room.js?v=4.1.0-hero-links"></script>
+<script defer src="../assets/js/control-room.js?v=4.2.0-hero-studio"></script>
 </head>
 <body data-root="../">
 <a class="skip-link" href="#control-main">Skip to content</a>
@@ -72,6 +72,11 @@
  </section>
  <section class="section panel" id="homepage">
   <div class="section-kicker">02 · Homepage storytelling</div><h2 class="panel-title">Homepage Content Studio</h2><p class="help">Manage hero slides, featured broadcasts, homepage sections, program cards, community questions and announcement banners. Drafts remain unpublished until published.</p>
+  <div class="hero-studio panel">
+   <div class="hero-studio-head"><div><div class="section-kicker">Dedicated carousel controls</div><h3>Hero Management Studio</h3><p>Manage slide order, visibility, creative, links and video references without editing website code.</p></div><button type="button" data-cr2-hero-refresh>↻ REFRESH SLIDES</button></div>
+   <div class="hero-studio-tools"><span data-cr2-hero-count>Loading slides…</span><span class="hero-studio-note">Lower order numbers appear first · Published + Active slides display on the homepage</span></div>
+   <div class="hero-studio-grid" data-cr2-hero-list><p class="cr2-muted">Loading hero slides…</p></div>
+  </div>
   <form data-cr2-home-module-form><input type="hidden" name="id"><div class="form-grid">
    <div class="field"><label>Module type</label><select name="module_type" required><option value="hero_slide">Hero slide</option><option value="featured_broadcast">Featured broadcast</option><option value="homepage_section">Homepage section</option><option value="program_card">Program card</option><option value="community_question">Community question</option><option value="announcement">Announcement banner</option></select></div>
    <div class="field"><label>URL slug</label><input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="season-two-premiere"></div>
