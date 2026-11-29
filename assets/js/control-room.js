@@ -111,20 +111,41 @@ async function loadHomepageModules(){
  list.replaceChildren();say(count,String(data?.length||0));if(!data?.length){list.append(node("p","No homepage CMS records yet. Create your first slide, program or announcement above.","cr2-muted"));return}
  for(const item of data){const card=node("article",undefined,"cr2-item"),head=node("div"),pill=node("span",item.module_type.replaceAll("_"," "),"cr2-pill"),title=node("h3",item.title||item.slug),meta=node("p",item.slug+" · "+item.status+" · "+(item.is_active?"active":"inactive")+" · order "+item.sort_order),body=node("p",item.body||"");head.append(pill);card.append(head,title,meta);if(item.body)card.append(body);if(item.publish_at||item.expire_at)card.append(node("p","Schedule: "+(item.publish_at||"immediate")+" → "+(item.expire_at||"no expiry")));
  const actions=node("div",undefined,"cr2-actions"),edit=node("button","Edit"),toggle=node("button",item.is_active?"Deactivate":"Activate"),del=node("button","Delete");edit.type=toggle.type=del.type="button";
- edit.addEventListener("click",()=>{const f=$("[data-cr2-home-module-form]");for(const k of ["id","module_type","slug","title","eyebrow","body","cta_label","cta_url","media_url","background_image_url","sort_order","status"])if(f.elements[k])f.elements[k].value=item[k]??"";f.elements.is_active.checked=!!item.is_active;f.elements.metadata.value=JSON.stringify(item.metadata||{},null,2);f.elements.publish_at.value=item.publish_at?new Date(item.publish_at).toISOString().slice(0,16):"";f.elements.expire_at.value=item.expire_at?new Date(item.expire_at).toISOString().slice(0,16):"";say($("[data-cr2-home-status]"),"Editing "+item.title);f.scrollIntoView({behavior:"smooth",block:"start"})});
+ edit.addEventListener("click",()=>{const f=$("[data-cr2-home-module-form]");for(const k of ["id","module_type","slug","title","eyebrow","body","cta_label","cta_url","media_url","background_image_url","sort_order","status"])if(f.elements[k])f.elements[k].value=item[k]??"";f.elements.is_active.checked=!!item.is_active;f.elements.metadata.value=JSON.stringify(item.metadata||{},null,2);renderLinkRows(f,item.metadata?.links||[]);f.elements.publish_at.value=item.publish_at?new Date(item.publish_at).toISOString().slice(0,16):"";f.elements.expire_at.value=item.expire_at?new Date(item.expire_at).toISOString().slice(0,16):"";say($("[data-cr2-home-status]"),"Editing "+item.title);f.scrollIntoView({behavior:"smooth",block:"start"})});
  toggle.addEventListener("click",async()=>{toggle.disabled=true;const r=await db.from("tn_homepage_modules").update({is_active:!item.is_active,updated_at:new Date().toISOString()}).eq("id",item.id);toggle.disabled=false;if(r.error){say($("[data-cr2-home-status]"),r.error.message);return}say($("[data-cr2-home-status]"),"Homepage module updated.");await loadHomepageModules()});
  del.addEventListener("click",async()=>{if(!confirm("Delete homepage content “"+item.title+"”?"))return;del.disabled=true;const r=await db.from("tn_homepage_modules").delete().eq("id",item.id);del.disabled=false;if(r.error){say($("[data-cr2-home-status]"),r.error.message);return}say($("[data-cr2-home-status]"),"Homepage content deleted.");await loadHomepageModules()});actions.append(edit,toggle,del);card.append(actions);list.append(card);
  }
+}
+function renderLinkRows(form,links){
+ const host=form.querySelector("[data-cr2-link-list]");if(!host)return;host.replaceChildren();
+ (Array.isArray(links)?links:[]).forEach(item=>addLinkRow(host,item));
+}
+function addLinkRow(host,item={}){
+ const row=node("div",undefined,"cr2-link-row"),makeField=(caption,control)=>{const wrap=node("div",undefined,"cr2-link-field"),label=node("label",caption);wrap.append(label,control);return wrap};
+ const labelInput=node("input"),urlInput=node("input"),targetSelect=node("select");
+ labelInput.type="text";labelInput.maxLength=80;labelInput.placeholder="e.g. Watch Now";labelInput.value=item.label||"";
+ urlInput.type="text";urlInput.maxLength=1000;urlInput.placeholder="./episodes/ or https://…";urlInput.value=item.url||"";
+ targetSelect.append(new Option("Same tab","_self"),new Option("New tab","_blank"));targetSelect.value=item.target==="_self"?"_self":"_blank";
+ const remove=node("button","REMOVE","cr2-link-remove");remove.type="button";remove.addEventListener("click",()=>row.remove());
+ row.append(makeField("Button label",labelInput),makeField("Destination URL",urlInput),makeField("Open link",targetSelect),remove);host.append(row);
+}
+function readLinkRows(form){
+ const rows=[...form.querySelectorAll("[data-cr2-link-list] .cr2-link-row")],items=[];
+ for(const row of rows){const inputs=row.querySelectorAll("input,select"),label=inputs[0].value.trim(),url=inputs[1].value.trim(),target=inputs[2].value;
+  if(!label&&!url)continue;if(!label||!url)return{error:"Each additional link needs both a button label and a destination URL."};
+  if(/^\\s*(javascript|data):/i.test(url))return{error:"Slide links must use a web address or a site-relative URL."};
+  items.push({label,url,target:target==="_self"?"_self":"_blank"});
+ }return{items};
 }
 function wireHomepageModules(user){
  const f=$("[data-cr2-home-module-form]");if(!f)return;
  f.addEventListener("submit",async e=>{e.preventDefault();const b=f.querySelector('button[type="submit"]'),status=$("[data-cr2-home-status]");b.disabled=true;say(status,"Saving homepage content…");
  const d=Object.fromEntries(new FormData(f));let metadata={};try{metadata=JSON.parse(d.metadata||"{}");if(!metadata||Array.isArray(metadata)||typeof metadata!=="object")throw Error("Metadata must be a JSON object.")}catch(err){b.disabled=false;say(status,"Invalid metadata JSON: "+err.message);return}
- const toIso=v=>v?new Date(v).toISOString():null;const record={module_type:d.module_type,slug:d.slug.trim(),title:d.title.trim(),eyebrow:d.eyebrow||"",body:d.body||"",cta_label:d.cta_label||null,cta_url:d.cta_url||null,media_url:d.media_url||null,background_image_url:d.background_image_url||null,sort_order:Number(d.sort_order)||100,metadata,status:d.status,is_active:f.elements.is_active.checked,publish_at:toIso(d.publish_at),expire_at:toIso(d.expire_at),updated_by:user.id,updated_at:new Date().toISOString()};
+ const links=readLinkRows(f);if(links.error){b.disabled=false;say(status,links.error);return}metadata.links=links.items;const toIso=v=>v?new Date(v).toISOString():null;const record={module_type:d.module_type,slug:d.slug.trim(),title:d.title.trim(),eyebrow:d.eyebrow||"",body:d.body||"",cta_label:d.cta_label||null,cta_url:d.cta_url||null,media_url:d.media_url||null,background_image_url:d.background_image_url||null,sort_order:Number(d.sort_order)||100,metadata,status:d.status,is_active:f.elements.is_active.checked,publish_at:toIso(d.publish_at),expire_at:toIso(d.expire_at),updated_by:user.id,updated_at:new Date().toISOString()};
  if(d.id){const r=await db.from("tn_homepage_modules").update(record).eq("id",d.id);if(r.error){b.disabled=false;say(status,"Save failed: "+r.error.message);return}}else{record.created_by=user.id;const r=await db.from("tn_homepage_modules").insert(record);if(r.error){b.disabled=false;say(status,"Save failed: "+r.error.message);return}}
- b.disabled=false;f.reset();f.elements.id.value="";f.elements.sort_order.value="100";f.elements.is_active.checked=true;f.elements.metadata.value="{}";say(status,"Homepage content saved. Published records will appear on the public homepage.");await loadHomepageModules();
+ b.disabled=false;f.reset();f.elements.id.value="";f.elements.sort_order.value="100";f.elements.is_active.checked=true;f.elements.metadata.value="{}";renderLinkRows(f,[]);say(status,"Homepage content saved. Published records will appear on the public homepage.");await loadHomepageModules();
  });
- $("[data-cr2-home-reset]")?.addEventListener("click",()=>{f.reset();f.elements.id.value="";f.elements.sort_order.value="100";f.elements.is_active.checked=true;f.elements.metadata.value="{}";say($("[data-cr2-home-status]"),"Form cleared.")});
+ $("[data-cr2-home-reset]")?.addEventListener("click",()=>{f.reset();f.elements.id.value="";f.elements.sort_order.value="100";f.elements.is_active.checked=true;f.elements.metadata.value="{}";renderLinkRows(f,[]);say($("[data-cr2-home-status]"),"Form cleared.")});
 }
 
 
