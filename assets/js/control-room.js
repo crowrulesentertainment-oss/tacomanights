@@ -139,6 +139,7 @@ function readLinkRows(form){
 }
 function wireHomepageModules(user){
  const f=$("[data-cr2-home-module-form]");if(!f)return;
+ f.querySelector("[data-cr2-add-link]")?.addEventListener("click",()=>addLinkRow(f.querySelector("[data-cr2-link-list]")));
  f.addEventListener("submit",async e=>{e.preventDefault();const b=f.querySelector('button[type="submit"]'),status=$("[data-cr2-home-status]");b.disabled=true;say(status,"Saving homepage content…");
  const d=Object.fromEntries(new FormData(f));let metadata={};try{metadata=JSON.parse(d.metadata||"{}");if(!metadata||Array.isArray(metadata)||typeof metadata!=="object")throw Error("Metadata must be a JSON object.")}catch(err){b.disabled=false;say(status,"Invalid metadata JSON: "+err.message);return}
  const links=readLinkRows(f);if(links.error){b.disabled=false;say(status,links.error);return}metadata.links=links.items;const toIso=v=>v?new Date(v).toISOString():null;const record={module_type:d.module_type,slug:d.slug.trim(),title:d.title.trim(),eyebrow:d.eyebrow||"",body:d.body||"",cta_label:d.cta_label||null,cta_url:d.cta_url||null,media_url:d.media_url||null,background_image_url:d.background_image_url||null,sort_order:Number(d.sort_order)||100,metadata,status:d.status,is_active:f.elements.is_active.checked,publish_at:toIso(d.publish_at),expire_at:toIso(d.expire_at),updated_by:user.id,updated_at:new Date().toISOString()};
