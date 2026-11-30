@@ -17,7 +17,7 @@ function renderHero(items){
  const controls=root.querySelector(".tn2-hero-controls");
  root.querySelectorAll("[data-hero-slide]").forEach(el=>el.remove());
  const hasPublishedSlides=items.length>0;
- const slides=hasPublishedSlides?items:fallbackHeroSlides;
+ const pinnedFallbackSlides=fallbackHeroSlides.filter(el=>el.classList.contains("tn2-hero-facebook-slide")||el.classList.contains("tn2-hero-podcasting-slide"));\n const slides=hasPublishedSlides?[...items,...pinnedFallbackSlides]:fallbackHeroSlides;
  slides.forEach((item,i)=>{
   const el=hasPublishedSlides?makeHero(item):item.cloneNode(true);
   el.dataset.heroSlide=String(i);
