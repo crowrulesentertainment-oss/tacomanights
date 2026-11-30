@@ -8,7 +8,7 @@ create table if not exists public.tn_main_stage_chat (
   created_at timestamptz not null default now(),
   constraint tn_main_stage_chat_name_length check (char_length(btrim(display_name)) between 1 and 32),
   constraint tn_main_stage_chat_message_length check (char_length(btrim(message)) between 1 and 500),
-  constraint tn_main_stage_chat_no_links check (message !~* '(https?://|www\\.)')
+  constraint tn_main_stage_chat_no_links check (message !~* '(https?://|www\.)')
 );
 
 create index if not exists tn_main_stage_chat_created_at_idx
@@ -32,7 +32,7 @@ create policy "Anyone can post Main Stage chat"
   with check (
     char_length(btrim(display_name)) between 1 and 32
     and char_length(btrim(message)) between 1 and 500
-    and message !~* '(https?://|www\\.)'
+    and message !~* '(https?://|www\.)'
     and created_at > now() - interval '1 minute'
   );
 
