@@ -1,14 +1,12 @@
 (()=>{"use strict";
 const root=document.querySelector("[data-hero-carousel]");if(!root)return;
-let slides=[],dots=[],index=0,timer=null,paused=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const pause=root.querySelector("[data-hero-pause]"),stop=()=>{if(timer)clearTimeout(timer);timer=null;};
-const start=()=>{stop();if(!paused&&!document.hidden&&slides.length>1)timer=setTimeout(()=>show(index+1),15000);};
+let slides=[],dots=[],index=0,timer=null;
+const stop=()=>{if(timer)clearTimeout(timer);timer=null;};
+const start=()=>{stop();if(!document.hidden&&slides.length>1)timer=setTimeout(()=>show(index+1),7000);};
 function show(next){if(!slides.length)return;index=(next+slides.length)%slides.length;slides.forEach((el,i)=>{const active=i===index;el.classList.toggle("is-active",active);el.classList.toggle("is-hidden",!active&&i===0);el.setAttribute("aria-hidden",String(!active));});dots.forEach((el,i)=>el.setAttribute("aria-current",String(i===index)));start();}
-function refresh(){slides=[...root.querySelectorAll("[data-hero-slide]")];dots=[...root.querySelectorAll("[data-hero-dot]")];dots.forEach((el,i)=>el.addEventListener("click",()=>show(i)));index=0;show(0);if(pause){pause.textContent=paused?"PLAY":"PAUSE";pause.setAttribute("aria-pressed",String(paused));}}
+function refresh(){slides=[...root.querySelectorAll("[data-hero-slide]")];dots=[...root.querySelectorAll("[data-hero-dot]")];dots.forEach((el,i)=>el.addEventListener("click",()=>show(i)));index=0;show(0);}
 root.querySelector("[data-hero-prev]")?.addEventListener("click",()=>show(index-1));
 root.querySelector("[data-hero-next]")?.addEventListener("click",()=>show(index+1));
-root.querySelector("[data-hero-pause]")?.addEventListener("click",()=>{paused=!paused;if(pause){pause.textContent=paused?"PLAY":"PAUSE";pause.setAttribute("aria-pressed",String(paused));}if(paused)stop();else start();});
-root.addEventListener("mouseenter",stop);root.addEventListener("mouseleave",start);root.addEventListener("focusin",stop);root.addEventListener("focusout",e=>{if(!root.contains(e.relatedTarget))start();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else start();});
 document.addEventListener("tn:homepage-cms-ready",refresh);refresh();
 const cfg=window.TACOMA_NIGHTS_CONFIG||{},db=window.__tnSupabaseClient;
