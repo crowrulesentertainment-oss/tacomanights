@@ -13,7 +13,7 @@
 .tn-chat-message-meta time{font-size:10px;color:#8995a5}
 .tn-chat-message p{margin:5px 0 0;color:#e4e8ee;font-size:14px;line-height:1.55;white-space:pre-wrap}
 .tn-chat-compose{display:grid;grid-template-columns:minmax(130px,.35fr) minmax(0,1fr) auto;gap:9px;margin-top:12px}
-.tn-chat-compose input{width:100%;min-width:0;box-sizing:border-box;padding:13px 14px;border:1px solid #ffffff24;border-radius:7px;background:#0b111b;color:#fff;font:500 14px inherit}
+.tn-chat-compose input{width:100%;min-width:0;box-sizing:border-box;padding:13px 14px;border:1px solid #ffffff24;border-radius:7px;background:#0b111b;color:#fff;font:500 14px Manrope,sans-serif}
 .tn-chat-compose input:focus{outline:2px solid #e6c987;outline-offset:1px}
 .tn-chat-compose button{border:1px solid #e6c987;background:linear-gradient(110deg,#8f1f25,#bd3334);color:#fff;border-radius:7px;padding:0 19px;font-weight:800;cursor:pointer}
 .tn-chat-compose button:disabled{opacity:.55;cursor:not-allowed}
