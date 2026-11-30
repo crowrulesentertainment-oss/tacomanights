@@ -69,6 +69,7 @@ create table if not exists public.gc_milestones (
   due_date date,
   sort_order integer not null default 100,
   owner text not null default '',
+  archived boolean not null default false,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
