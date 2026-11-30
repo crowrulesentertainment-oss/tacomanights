@@ -2,11 +2,11 @@
 -- Run in the Supabase SQL Editor for project cevylpnoexugwgygvtgu.
 -- Uses existing public.tn_memberships roles; no service-role key is used in the browser.
 
-create schema if not exists private;
-revoke all on schema private from public;
-grant usage on schema private to authenticated;
+create schema if not exists gc_private;
+revoke all on schema gc_private from public;
+grant usage on schema gc_private to authenticated;
 
-create or replace function private.gc_can_view_admin()
+create or replace function gc_private.gc_can_view_admin()
 returns boolean
 language sql stable security definer
 set search_path = ''
@@ -19,7 +19,7 @@ as $$
   );
 $$;
 
-create or replace function private.gc_can_edit_admin()
+create or replace function gc_private.gc_can_edit_admin()
 returns boolean
 language sql stable security definer
 set search_path = ''
@@ -32,7 +32,7 @@ as $$
   );
 $$;
 
-create or replace function private.gc_can_delete_admin()
+create or replace function gc_private.gc_can_delete_admin()
 returns boolean
 language sql stable security definer
 set search_path = ''
@@ -45,12 +45,12 @@ as $$
   );
 $$;
 
-revoke all on function private.gc_can_view_admin() from public;
-revoke all on function private.gc_can_edit_admin() from public;
-revoke all on function private.gc_can_delete_admin() from public;
-grant execute on function private.gc_can_view_admin() to authenticated;
-grant execute on function private.gc_can_edit_admin() to authenticated;
-grant execute on function private.gc_can_delete_admin() to authenticated;
+revoke all on function gc_private.gc_can_view_admin() from public;
+revoke all on function gc_private.gc_can_edit_admin() from public;
+revoke all on function gc_private.gc_can_delete_admin() from public;
+grant execute on function gc_private.gc_can_view_admin() to authenticated;
+grant execute on function gc_private.gc_can_edit_admin() to authenticated;
+grant execute on function gc_private.gc_can_delete_admin() to authenticated;
 
 create table if not exists public.gc_award_years (
   id uuid primary key default gen_random_uuid(),
@@ -143,10 +143,10 @@ begin
     execute format('drop policy if exists %I on public.%I', t || '_insert', t);
     execute format('drop policy if exists %I on public.%I', t || '_update', t);
     execute format('drop policy if exists %I on public.%I', t || '_delete', t);
-    execute format('create policy %I on public.%I for select to authenticated using (private.gc_can_view_admin())', t || '_view', t);
-    execute format('create policy %I on public.%I for insert to authenticated with check (private.gc_can_edit_admin())', t || '_insert', t);
-    execute format('create policy %I on public.%I for update to authenticated using (private.gc_can_edit_admin()) with check (private.gc_can_edit_admin())', t || '_update', t);
-    execute format('create policy %I on public.%I for delete to authenticated using (private.gc_can_delete_admin())', t || '_delete', t);
+    execute format('create policy %I on public.%I for select to authenticated using (gc_private.gc_can_view_admin())', t || '_view', t);
+    execute format('create policy %I on public.%I for insert to authenticated with check (gc_private.gc_can_edit_admin())', t || '_insert', t);
+    execute format('create policy %I on public.%I for update to authenticated using (gc_private.gc_can_edit_admin()) with check (gc_private.gc_can_edit_admin())', t || '_update', t);
+    execute format('create policy %I on public.%I for delete to authenticated using (gc_private.gc_can_delete_admin())', t || '_delete', t);
   end loop;
 end $$;
 
