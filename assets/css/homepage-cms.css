@@ -17,3 +17,7 @@
 
 .tn-cms-widgets .tn2-subscriber-grid{margin:0}
 .tn-cms-widgets .tn2-host-count{margin:22px 0 0}
+
+/* Homepage announcement region above the hero */
+.tn-home-announcements:empty{display:none}
+.tn-home-announcements:not(:empty){position:relative;z-index:5}
