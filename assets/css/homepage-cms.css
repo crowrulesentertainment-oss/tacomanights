@@ -18,6 +18,8 @@
 .tn-cms-widgets .tn2-subscriber-grid{margin:0}
 .tn-cms-widgets .tn2-host-count{margin:22px 0 0}
 
-/* Homepage announcement region above the hero */
+/* Homepage announcement region directly below the hero */
+.tn-home-announcements{display:block;width:100%;position:relative;z-index:20;clear:both}
 .tn-home-announcements:empty{display:none}
-.tn-home-announcements:not(:empty){position:relative;z-index:5}
+.tn-home-announcements:not(:empty){visibility:visible;opacity:1}
+.tn-home-announcements .tn-cms-announcement{display:flex;visibility:visible;opacity:1;min-height:76px}
