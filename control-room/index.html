@@ -26,7 +26,7 @@
  <nav class="nav" aria-label="Control Room navigation">
   <a class="active" data-cr-nav href="#overview"><span class="nav-icon">◈</span>Overview</a>
   <a data-cr-nav href="#content"><span class="nav-icon">▤</span>Publishing library</a>
-  <a data-cr-nav href="#homepage"><span class="nav-icon">✦</span>Homepage studio</a>
+  <a data-cr-nav href="#announcements"><span class="nav-icon">▣</span>Announcements</a><a data-cr-nav href="#homepage"><span class="nav-icon">✦</span>Homepage studio</a>
   <a data-cr-nav href="#broadcast"><span class="nav-icon">▶</span>Broadcast controls</a>
   <a data-cr-nav href="#page-editor"><span class="nav-icon">▧</span>Page editor</a>
   <a data-cr-nav href="#settings"><span class="nav-icon">⚙</span>Site settings</a>
@@ -69,6 +69,24 @@
   </div><div class="actions"><button class="primary" type="submit">SAVE CONTENT</button><button type="button" data-cr2-reset>CLEAR FORM</button></div><p class="status" data-cr2-content-status role="status"></p></form>
   <div class="list-head"><div><h3>Existing content</h3><p>Search the library, then edit or change its publishing status.</p></div><input class="filter" type="search" data-cr-filter="[data-cr2-content-list]" placeholder="Search content…"></div>
   <div class="cr2-list" data-cr2-content-list><p>Loading content…</p></div>
+ </section>
+ <section class="section panel" id="announcements">
+  <div class="section-kicker">02 · Public communications</div><h2 class="panel-title">Announcement manager</h2>
+  <p class="help">Create important updates for the top of the Tacoma Nights homepage. Publish immediately, save drafts, change display order, edit existing announcements or remove them.</p>
+  <form data-cr-announcement-form><input type="hidden" name="id"><div class="form-grid">
+   <div class="field"><label>URL slug</label><input name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="production-update"></div>
+   <div class="field"><label>Display order</label><input name="sort_order" type="number" value="100"></div>
+   <div class="field wide"><label>Announcement headline</label><input name="title" required maxlength="180" placeholder="Important Tacoma Nights update"></div>
+   <div class="field wide"><label>Category / eyebrow</label><input name="eyebrow" maxlength="120" placeholder="NETWORK UPDATE · NOVEMBER 2026"></div>
+   <div class="field wide"><label>Announcement message</label><textarea name="body" maxlength="3000" placeholder="Write the update visitors should see…"></textarea></div>
+   <div class="field"><label>Optional link label</label><input name="cta_label" maxlength="80" placeholder="LEARN MORE"></div>
+   <div class="field"><label>Optional link destination</label><input name="cta_url" placeholder="./newsroom/ or https://…"></div>
+   <div class="field"><label>Publication status</label><select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></div>
+   <div class="field"><label><input type="checkbox" name="is_active" checked> Visible / active</label></div>
+  </div><div class="actions"><button class="primary" type="submit">SAVE ANNOUNCEMENT</button><button type="button" data-cr-announcement-reset>CLEAR FORM</button></div><p class="status" data-cr-announcement-status role="status"></p></form>
+  <div class="list-head"><div><h3>Existing announcements</h3><p data-cr-announcement-count>Loading announcement records…</p></div></div>
+  <div class="cr2-list" data-cr-announcement-list><p>Loading announcements…</p></div>
+  <div class="cr2-warning">Only records marked Published and Active appear on the public homepage. Drafts stay in this manager until published.</div>
  </section>
  <section class="section panel" id="homepage">
   <div class="section-kicker">02 · Homepage storytelling</div><h2 class="panel-title">Homepage Content Studio</h2><p class="help">Manage hero slides, featured broadcasts, homepage sections, program cards, community questions and announcement banners. Drafts remain unpublished until published.</p>
