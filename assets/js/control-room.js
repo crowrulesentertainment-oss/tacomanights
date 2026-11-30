@@ -15,8 +15,8 @@ async function init(){
   say($("[data-cr2-global-status]"),"SIGNED IN · "+(membership.display_name||user.email)+" · "+membership.role.toUpperCase()+" · database security active");
   root.hidden=false;const access=$("[data-control-status]");if(access)access.hidden=true;
   wireFilters();wireNavigation();
-  await Promise.allSettled([loadContent(),loadSettings(),loadVideo("tn_homepage_featured_video"),loadVideo("tn_homepage_hero_video"),loadHomepageModules()]);
-  wireContent(user);wireSettings();wireVideo(user);wirePageEditor();wireHomepageModules(user);wireHeroStudio(user);
+  await Promise.allSettled([loadContent(),loadSettings(),loadVideo("tn_homepage_featured_video"),loadVideo("tn_homepage_hero_video"),loadHomepageModules(),loadAnnouncements()]);
+  wireContent(user);wireSettings();wireVideo(user);wirePageEditor();wireHomepageModules(user);wireHeroStudio(user);wireAnnouncements(user);
  }catch(e){accessMessage("Access check failed: "+(e.message||"Please reload and try again."));}
 }
 async function loadContent(){
@@ -149,6 +149,35 @@ async function loadHomepageModules(){
  toggle.addEventListener("click",async()=>{toggle.disabled=true;const r=await db.from("tn_homepage_modules").update({is_active:!item.is_active,updated_at:new Date().toISOString()}).eq("id",item.id);toggle.disabled=false;if(r.error){say($("[data-cr2-home-status]"),r.error.message);return}say($("[data-cr2-home-status]"),"Homepage module updated.");await loadHomepageModules()});
  del.addEventListener("click",async()=>{if(!confirm("Delete homepage content “"+item.title+"”?"))return;del.disabled=true;const r=await db.from("tn_homepage_modules").delete().eq("id",item.id);del.disabled=false;if(r.error){say($("[data-cr2-home-status]"),r.error.message);return}say($("[data-cr2-home-status]"),"Homepage content deleted.");await loadHomepageModules()});actions.append(edit,toggle,del);card.append(actions);list.append(card);
  }
+}
+async function loadAnnouncements(){
+ const list=$("[data-cr-announcement-list]"),count=$("[data-cr-announcement-count]");if(!list)return;
+ list.textContent="Loading announcements…";
+ const {data,error}=await db.from("tn_homepage_modules").select("id,slug,title,eyebrow,body,cta_label,cta_url,sort_order,status,is_active").eq("module_type","announcement").order("sort_order").limit(100);
+ if(error){list.textContent="Announcements unavailable: "+error.message;return}
+ say(count,String(data?.length||0)+" announcement records");list.replaceChildren();
+ if(!data?.length){list.append(node("p","No announcements yet. Create the first one above.","cr2-muted"));return}
+ for(const item of data){
+  const card=node("article",undefined,"cr2-item"),pill=node("span",item.status+" · "+(item.is_active?"active":"inactive"),"cr2-pill"),title=node("h3",item.title||"Untitled"),meta=node("p",(item.eyebrow||"No category")+" · display order "+item.sort_order);
+  card.append(pill,title,meta);if(item.body)card.append(node("p",item.body));
+  const actions=node("div",undefined,"cr2-actions"),edit=node("button","Edit"),toggle=node("button",item.is_active?"Deactivate":"Activate"),del=node("button","Delete");
+  edit.type=toggle.type=del.type="button";
+  edit.addEventListener("click",()=>{const f=$("[data-cr-announcement-form]");for(const k of ["id","slug","title","eyebrow","body","cta_label","cta_url","sort_order","status"])if(f.elements[k])f.elements[k].value=item[k]??"";f.elements.is_active.checked=!!item.is_active;say($("[data-cr-announcement-status]"),"Editing: "+item.title);f.scrollIntoView({behavior:"smooth",block:"start"})});
+  toggle.addEventListener("click",async()=>{toggle.disabled=true;const r=await db.from("tn_homepage_modules").update({is_active:!item.is_active,updated_at:new Date().toISOString()}).eq("id",item.id);toggle.disabled=false;if(r.error){say($("[data-cr-announcement-status]"),"Update failed: "+r.error.message);return}say($("[data-cr-announcement-status]"),"Announcement visibility updated.");await loadAnnouncements()});
+  del.addEventListener("click",async()=>{if(!confirm("Delete announcement “"+item.title+"”?"))return;del.disabled=true;const r=await db.from("tn_homepage_modules").delete().eq("id",item.id);del.disabled=false;if(r.error){say($("[data-cr-announcement-status]"),"Delete failed: "+r.error.message);return}say($("[data-cr-announcement-status]"),"Announcement deleted.");await loadAnnouncements();await loadHomepageModules()});
+  actions.append(edit,toggle,del);card.append(actions);list.append(card);
+ }
+}
+function wireAnnouncements(user){
+ const f=$("[data-cr-announcement-form]");if(!f)return;
+ f.addEventListener("submit",async e=>{
+  e.preventDefault();const b=f.querySelector('button[type="submit"]'),status=$("[data-cr-announcement-status]");b.disabled=true;say(status,"Saving announcement…");
+  const d=Object.fromEntries(new FormData(f)),record={module_type:"announcement",slug:d.slug.trim(),title:d.title.trim(),eyebrow:d.eyebrow||"",body:d.body||"",cta_label:d.cta_label||null,cta_url:d.cta_url||null,sort_order:Number(d.sort_order)||100,status:d.status,is_active:f.elements.is_active.checked,metadata:{},updated_by:user.id,updated_at:new Date().toISOString()};
+  let r;if(d.id)r=await db.from("tn_homepage_modules").update(record).eq("id",d.id);else{record.created_by=user.id;r=await db.from("tn_homepage_modules").insert(record)}
+  b.disabled=false;if(r.error){say(status,"Save failed: "+r.error.message);return}
+  f.reset();f.elements.id.value="";f.elements.sort_order.value="100";f.elements.is_active.checked=true;say(status,d.id?"Announcement updated.":"Announcement created.");await loadAnnouncements();await loadHomepageModules();
+ });
+ $("[data-cr-announcement-reset]")?.addEventListener("click",()=>{f.reset();f.elements.id.value="";f.elements.sort_order.value="100";f.elements.is_active.checked=true;say($("[data-cr-announcement-status]"),"Form cleared.")});
 }
 function renderLinkRows(form,links){
  const host=form.querySelector("[data-cr2-link-list]");if(!host)return;host.replaceChildren();
