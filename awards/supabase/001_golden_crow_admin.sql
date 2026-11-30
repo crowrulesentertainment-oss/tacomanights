@@ -2,51 +2,55 @@
 -- Run in the Supabase SQL Editor for project cevylpnoexugwgygvtgu.
 -- Uses existing public.tn_memberships roles; no service-role key is used in the browser.
 
-create or replace function public.gc_can_view_admin()
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to authenticated;
+
+create or replace function private.gc_can_view_admin()
 returns boolean
 language sql stable security definer
-set search_path = public
+set search_path = ''
 as $$
   select exists (
     select 1 from public.tn_memberships m
-    where m.user_id = auth.uid()
+    where m.user_id = (select auth.uid())
       and m.status = 'active'
       and m.role in ('administrator','producer','editor','moderator')
   );
 $$;
 
-create or replace function public.gc_can_edit_admin()
+create or replace function private.gc_can_edit_admin()
 returns boolean
 language sql stable security definer
-set search_path = public
+set search_path = ''
 as $$
   select exists (
     select 1 from public.tn_memberships m
-    where m.user_id = auth.uid()
+    where m.user_id = (select auth.uid())
       and m.status = 'active'
       and m.role in ('administrator','producer','editor')
   );
 $$;
 
-create or replace function public.gc_can_delete_admin()
+create or replace function private.gc_can_delete_admin()
 returns boolean
 language sql stable security definer
-set search_path = public
+set search_path = ''
 as $$
   select exists (
     select 1 from public.tn_memberships m
-    where m.user_id = auth.uid()
+    where m.user_id = (select auth.uid())
       and m.status = 'active'
       and m.role in ('administrator','producer')
   );
 $$;
 
-revoke all on function public.gc_can_view_admin() from public;
-revoke all on function public.gc_can_edit_admin() from public;
-revoke all on function public.gc_can_delete_admin() from public;
-grant execute on function public.gc_can_view_admin() to authenticated;
-grant execute on function public.gc_can_edit_admin() to authenticated;
-grant execute on function public.gc_can_delete_admin() to authenticated;
+revoke all on function private.gc_can_view_admin() from public;
+revoke all on function private.gc_can_edit_admin() from public;
+revoke all on function private.gc_can_delete_admin() from public;
+grant execute on function private.gc_can_view_admin() to authenticated;
+grant execute on function private.gc_can_edit_admin() to authenticated;
+grant execute on function private.gc_can_delete_admin() to authenticated;
 
 create table if not exists public.gc_award_years (
   id uuid primary key default gen_random_uuid(),
@@ -139,10 +143,10 @@ begin
     execute format('drop policy if exists %I on public.%I', t || '_insert', t);
     execute format('drop policy if exists %I on public.%I', t || '_update', t);
     execute format('drop policy if exists %I on public.%I', t || '_delete', t);
-    execute format('create policy %I on public.%I for select to authenticated using (public.gc_can_view_admin())', t || '_view', t);
-    execute format('create policy %I on public.%I for insert to authenticated with check (public.gc_can_edit_admin())', t || '_insert', t);
-    execute format('create policy %I on public.%I for update to authenticated using (public.gc_can_edit_admin()) with check (public.gc_can_edit_admin())', t || '_update', t);
-    execute format('create policy %I on public.%I for delete to authenticated using (public.gc_can_delete_admin())', t || '_delete', t);
+    execute format('create policy %I on public.%I for select to authenticated using (private.gc_can_view_admin())', t || '_view', t);
+    execute format('create policy %I on public.%I for insert to authenticated with check (private.gc_can_edit_admin())', t || '_insert', t);
+    execute format('create policy %I on public.%I for update to authenticated using (private.gc_can_edit_admin()) with check (private.gc_can_edit_admin())', t || '_update', t);
+    execute format('create policy %I on public.%I for delete to authenticated using (private.gc_can_delete_admin())', t || '_delete', t);
   end loop;
 end $$;
 
