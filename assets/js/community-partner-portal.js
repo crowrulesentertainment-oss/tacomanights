@@ -83,6 +83,7 @@ async function loadGrowth(){
   if(!canEdit)say("[data-growth-preferences-status]","A primary contact or organization administrator manages campaign and outreach preferences.");
  }
 }
+$("[data-copy-partner-profile]").addEventListener("click",async()=>{if(!current?.slug){say("[data-growth-profile-status]","Your public profile link is not available yet.");return}const url=new URL("../profile/",location.href);url.searchParams.set("slug",current.slug);try{await navigator.clipboard.writeText(url.href);say("[data-growth-profile-status]","Public profile link copied.")}catch{say("[data-growth-profile-status]",url.href)}});
 $("[data-growth-campaign-form]").addEventListener("submit",async e=>{
  e.preventDefault();if(!current||!["primary_contact","administrator"].includes(membership.member_role))return;
  const f=e.currentTarget,fd=new FormData(f),title=String(fd.get("title")||"").trim(),destination=String(fd.get("destination_url")||"").trim();
