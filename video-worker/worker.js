@@ -23,7 +23,7 @@ async function render(job){const dir=await mkdtemp(path.join(tmpdir(),"tn-clip-"
  const src=path.join(dir,"source"),out=path.join(dir,"render.mp4");await download(await signed(job.source_bucket,job.source_path),src);
  let caption=null;if(job.captions_enabled&&job.caption_bucket&&job.caption_path){caption=path.join(dir,job.caption_path.toLowerCase().endsWith(".vtt")?"captions.vtt":"captions.srt");await download(await signed(job.caption_bucket,job.caption_path),caption);}
  const dims=job.aspect_ratio==="9:16"?[1080,1920]:job.aspect_ratio==="1:1"?[1080,1080]:[1920,1080],w=dims[0],h=dims[1],duration=Number(job.out_seconds)-Number(job.in_seconds);
- const args=["-hide_banner","-y","-ss",String(job.in_seconds),"-i",src,"-t",String(duration)];
+ const args=["-hide_banner","-y","-ss",String(job.in_seconds),"-t",String(duration),"-i",src];
  const segments=[];
  if(job.intro_enabled){args.push("-f","lavfi","-i",`color=c=0x09090b:s=${w}x${h}:d=1.5`);segments.push("intro")}
  let main="[0:v]scale="+w+":"+h+":force_original_aspect_ratio=increase,crop="+w+":"+h;
