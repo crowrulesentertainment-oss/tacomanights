@@ -53,3 +53,22 @@ The Tacoma skyline / waterfront card uses:
 - “Tacoma skyline from Thea Foss Waterway.jpg” by Sundodger, released into the public domain by its creator. https://commons.wikimedia.org/wiki/File:Tacoma_skyline_from_Thea_Foss_Waterway.jpg
 
 Review source-page licensing and attribution requirements before replacing, cropping or redistributing imagery.
+
+
+## Tacoma Nights public show hub
+
+The cinematic multi-page show experience is being built under `shows/` and is linked from the main homepage and Network portal.
+
+- `shows/index.html` — show hub and flagship homepage
+- `shows/premieres.html` — premiere center (intentionally shows an unpublished state until real premiere data is scheduled)
+- `shows/archive.html` — official Tacoma Nights YouTube playlist embed
+- `shows/newsroom.html` — newsroom concept and story-suggestion contact
+- `shows/the253.html` — local community and discovery features
+- `shows/people.html` — The People's Perspective
+- `shows/cool.html` — The Cool Perspective with JonCool123
+- `shows/teenager.html` — The Teenager Perspective with Triton Peterson
+- `shows/weekly-lineup.html` — The Weekly Lineup: Beyond the Scoreboard with Kenneth WarnerShook
+- `shows/golden-crow.html` — Golden Crow Awards concept and category presentation
+- `shows/about.html` — show mission and contributor information
+
+Shared responsive styles and navigation behavior live in `shows/assets/css/shows.css` and `shows/assets/js/shows.js`. The initial public build is static HTML/CSS/JavaScript and reuses the existing YouTube archive. Premiere scheduling, CMS publishing, nomination intake, voting, and community submissions require authenticated admin workflows and database integration before they are represented as live functionality. No new Supabase tables or policies are created by this frontend build.
