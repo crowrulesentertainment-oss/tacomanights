@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b"><meta name="description" content="Tacoma Nights broadcast-to-archive producer review desk.">
+<title>Broadcast Archive Desk | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/v3.css"><link rel="stylesheet" href="../../assets/css/content-studio.css"><link rel="stylesheet" href="../../assets/css/broadcast-archive.css">
+<script src="../../assets/js/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="../../assets/js/v3.js"></script><script defer src="../../assets/js/broadcast-archive.js"></script>
+</head>
+<body data-root="../../" class="content-studio broadcast-desk">
+<div id="site-header"></div>
+<main>
+<section class="studio-hero"><div class="hero-shade"></div><div class="hero-inner">
+<div class="hero-kicker"><span class="live-dot"></span> CROWRULES ENTERTAINMENT / POST-PRODUCTION</div>
+<p class="hero-overline">TACOMA NIGHTS · BROADCAST OPERATIONS</p>
+<h1>THE BROADCAST<br><em>ARCHIVE DESK.</em></h1>
+<p class="hero-copy">Completed YouTube broadcasts become private archive drafts. Match the episode, shape the story, review the chapters and publish only when a producer approves.</p>
+<div class="hero-meta"><span>PRODUCER REVIEW REQUIRED</span><i></i><span>YOUTUBE → EDITORIAL → ARCHIVE</span></div>
+</div><div class="hero-raven" aria-hidden="true">TN / 253</div></section>
+<section class="access-wrap"><div class="access-card"><div class="access-mark">TN</div><div><span class="micro">SECURE PRODUCER ACCESS</span><p data-access role="status">Checking Tacoma Nights staff credentials…</p></div><div class="access-user" data-user></div></div></section>
+<div class="broadcast-workspace" data-app hidden>
+<section class="broadcast-toolbar">
+<div><span class="micro">AUTOMATED DISCOVERY</span><h2>Broadcast intake.</h2><p>Scans the official CrowRules TV channel for completed public livestreams from the last 45 days. Runs automatically every five minutes.</p></div>
+<button class="solid-btn" type="button" data-sync>↻ SCAN YOUTUBE NOW</button>
+</section>
+<div class="broadcast-stats">
+<article><span>DISCOVERED</span><strong data-count="discovered">0</strong></article>
+<article><span>NEEDS REVIEW</span><strong data-count="needs_review">0</strong></article>
+<article><span>APPROVED</span><strong data-count="approved">0</strong></article>
+<article><span>PUBLISHED</span><strong data-count="published">0</strong></article>
+</div>
+<section class="broadcast-list-section">
+<div class="section-top"><div><span class="micro">01 / PRODUCER QUEUE</span><h2>Broadcasts &amp; archive drafts.</h2><p data-last-sync>Loading archive records…</p></div>
+<select data-filter aria-label="Filter archive status"><option value="all">All statuses</option><option value="discovered">Discovered / unmatched</option><option value="matched">Matched</option><option value="needs_review">Needs review</option><option value="approved">Approved</option><option value="published">Published</option><option value="ignored">Ignored</option></select></div>
+<div class="broadcast-cards" data-records><div class="loading-card">Opening the broadcast archive…</div></div>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><a href="../../production/">← Production Headquarters</a><small>© <span data-year></span> CrowRules Entertainment</small></div></footer>
+</body></html>
