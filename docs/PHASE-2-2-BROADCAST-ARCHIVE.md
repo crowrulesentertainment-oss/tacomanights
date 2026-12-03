@@ -8,9 +8,9 @@ The Tacoma Nights Supabase project now has a dedicated Broadcast Archive intake 
 
 - New Edge Function: `tacoma-nights-broadcast-archive`.
 - Uses the existing YouTube Data API key stored in Supabase Edge Function secrets.
-- Scans the CrowRules TV channel for completed public live broadcasts.
-- Discovery is restricted to videos whose YouTube title explicitly contains `Tacoma Nights`. This is intentional because CrowRules TV also carries Back Deck Live and other programming.
-- Looks back 45 days, checks YouTube live-stream start/end metadata, and stores the source video record.
+- Resolves the CrowRules TV channel's uploads playlist, reads its latest 50 uploads, and fetches the video metadata.
+- Keeps only public videos with YouTube live-stream `actualEndTime` metadata whose title explicitly contains `Tacoma Nights`. This is intentional because CrowRules TV also carries Back Deck Live and other programming.
+- Uses three low-cost YouTube Data API read calls per scan instead of the high-quota `search.list` endpoint.
 - Supabase Cron invokes discovery every five minutes.
 - A database-atomic four-minute cooldown prevents repeated public requests from consuming YouTube quota.
 - Discovery is idempotent by YouTube video ID. Existing producer decisions are not overwritten.
@@ -103,7 +103,7 @@ Published entries display chapter outlines and linked approved segments. Existin
 
 ## Operational notes
 
-- Only public completed broadcasts whose YouTube title includes “Tacoma Nights” are auto-discovered. If a future Tacoma Nights broadcast uses a title without those words, it will need a title convention update or manual intake.
+- Only the latest 50 public channel uploads are checked per scan. A video must have YouTube live-stream `actualEndTime` metadata and a title containing “Tacoma Nights”. If a future Tacoma Nights broadcast uses a title without those words, it will need a title convention update or manual intake.
 - AI generation requires the existing `OPENAI_API_KEY` Edge Function secret to be configured. If it is missing, the generation action will return a clear configuration error.
 - YouTube's API only returns chapter timestamps when they are present in the source metadata/description. AI-suggested outline entries are not represented as verified timestamps.
 - The first test scan found Back Deck Live content because both shows share CrowRules TV. Those records are preserved as ignored audit entries and are not exposed on the Tacoma Nights public archive.
