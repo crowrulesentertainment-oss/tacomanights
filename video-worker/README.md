@@ -12,7 +12,7 @@ The worker requires outbound access to Supabase Storage and PostgreSQL. It uses 
 
 ## Render service setup
 
-Create a **Background Worker** from this repository, branch `tacomanights-redesign`, root directory `video-worker`, build command `npm ci`, start command `npm start`. Add the three secrets above in the Render dashboard. The worker is intentionally not provisioned automatically because Render service creation may incur charges and requires credentials/secret configuration.
+Create a **Background Worker** from this repository, branch `tacomanights-redesign`, root directory `video-worker`, build command `npm install --omit=dev`, start command `npm start`. Add the three secrets above in the Render dashboard. The worker is intentionally not provisioned automatically because Render service creation may incur charges and requires credentials/secret configuration.
 
 ## Rendering behavior
 
