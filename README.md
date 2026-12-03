@@ -110,3 +110,14 @@ Phase 2.1 connects the existing Content Studio and Production Headquarters:
 - Existing production tables and staff roles are reused; no new content tables were created.
 
 Implementation guide: [Phase 2.1 — Editorial Automation](docs/PHASE-2-1-EDITORIAL-AUTOMATION.md). Hosted SQL script: [database/phase-2-1-editorial-automation.sql](database/phase-2-1-editorial-automation.sql).
+
+## Phase 2.2 — Broadcast-to-archive automation
+
+Completed Tacoma Nights YouTube livestreams are discovered every five minutes by a Supabase Edge Function and staged as private archive records. The producer desk matches broadcasts to planned episodes, generates editable description/chapter drafts, attaches approved linked segments and episode artwork, and requires explicit producer approval before website publication.
+
+- Producer desk: `/control-room/broadcast-archive/`
+- Edge Function source: [tacoma-nights-broadcast-archive](supabase/functions/tacoma-nights-broadcast-archive/index.ts)
+- Database and Cron SQL: [phase-2-2-broadcast-archive.sql](database/phase-2-2-broadcast-archive.sql)
+- Operating guide: [Phase 2.2 — Broadcast Archive](docs/PHASE-2-2-BROADCAST-ARCHIVE.md)
+
+Discovery is restricted to completed public videos whose title includes “Tacoma Nights” because CrowRules TV also carries other programs such as Back Deck Live. Discovery never auto-publishes; producer approval and a separate publish action are required.
