@@ -69,6 +69,7 @@ The desk includes:
 - Editable description and chapter outline.
 - Approve, publish and ignore actions.
 - YouTube watch links and broadcast timing.
+- Staff-only episode artwork upload with descriptive alt text.
 
 The Content Studio also links to the Broadcast Archive Desk.
 
