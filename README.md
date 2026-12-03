@@ -72,3 +72,27 @@ The cinematic multi-page show experience is being built under `shows/` and is li
 - `shows/about.html` — show mission and contributor information
 
 Shared responsive styles and navigation behavior live in `shows/assets/css/shows.css` and `shows/assets/js/shows.js`. The initial public build is static HTML/CSS/JavaScript and reuses the existing YouTube archive. Premiere scheduling, CMS publishing, nomination intake, voting, and community submissions require authenticated admin workflows and database integration before they are represented as live functionality. No new Supabase tables or policies are created by this frontend build.
+
+
+## Phase 2 — Dynamic Tacoma Nights television
+
+The cinematic show hub now consumes the existing Tacoma Nights data services instead of relying only on static placeholder copy.
+
+- Upcoming YouTube programming is discovered by the public Supabase Edge Function `tacoma-nights-premieres`, using the project's server-side `YOUTUBE_API_KEY`. It checks upcoming and currently live public broadcasts; live chat is embedded only when YouTube returns an active live-chat ID.
+- The public premiere page includes live countdowns for scheduled broadcasts and links to watch on YouTube.
+- The archive page loads published playlist episodes from the existing `tacoma-nights-api?action=episodes` endpoint and provides title search and year filtering.
+- Newsroom articles and curated episode premiere details load from existing `tn_content` records. Public pages only query `status='published'`; the existing RLS policy remains the visibility boundary.
+- The private editorial dashboard remains at `/control-room/content/`. It uses the existing `tn_memberships` staff authorization and `tn_content` table. The composer now has structured premiere date/time, YouTube video ID, and live-chat preference fields stored in the existing JSONB `metadata` column.
+- No new database tables, schema changes, or RLS policy changes were made for this phase.
+
+### Scheduling a Tacoma Nights premiere
+
+1. Open `/control-room/content/` and sign in with an active administrator, producer, editor, or moderator membership.
+2. Create an Episode, set its status to Published, and enter its YouTube video ID.
+3. Set Premiere date & time to the Tacoma-local scheduled time. The dashboard stores the timestamp as ISO 8601 in `metadata.premiere_at`.
+4. Save. The public Premiere Center and homepage will display the scheduled episode; the countdown updates every second.
+5. When a public YouTube broadcast is discoverable through the YouTube Data API, it is also added automatically. An embedded chat panel appears only when YouTube reports an active chat.
+
+If YouTube discovery reports that it is not configured, add the YouTube Data API key as the Supabase Edge Function secret `YOUTUBE_API_KEY`. Never place that key in `assets/js/config.js` or any browser asset. The manual Content Studio schedule remains available as a fallback.
+
+Implementation details: [Phase 2 dynamic TV guide](docs/PHASE-2-DYNAMIC-TV.md).
