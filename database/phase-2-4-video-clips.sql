@@ -39,10 +39,10 @@ create table if not exists public.tn_clip_projects (
 create index if not exists tn_clip_projects_queue_idx on public.tn_clip_projects(status,created_at) where status in ('queued','rendering');
 create index if not exists tn_clip_projects_creator_idx on public.tn_clip_projects(created_by,created_at desc);
 alter table public.tn_clip_projects enable row level security;
-create policy "tn clip staff read" on public.tn_clip_projects for select to authenticated using (public.tn_is_staff());
-create policy "tn clip staff insert" on public.tn_clip_projects for insert to authenticated with check (public.tn_is_staff() and created_by=(select auth.uid()));
-create policy "tn clip staff update" on public.tn_clip_projects for update to authenticated using (public.tn_is_staff()) with check (public.tn_is_staff());
-grant select,insert,update on public.tn_clip_projects to authenticated;
+drop policy if exists "tn clip staff read" on public.tn_clip_projects;\ncreate policy "tn clip staff read" on public.tn_clip_projects for select to authenticated using (public.tn_is_staff());
+drop policy if exists "tn clip staff insert" on public.tn_clip_projects;\ncreate policy "tn clip staff insert" on public.tn_clip_projects for insert to authenticated with check (public.tn_is_staff() and created_by=(select auth.uid()));
+drop policy if exists "tn clip staff update" on public.tn_clip_projects;\ncreate policy "tn clip staff update" on public.tn_clip_projects for update to authenticated using (public.tn_is_staff()) with check (public.tn_is_staff());
+grant select,insert,update on public.tn_clip_projects to authenticated;\ngrant select,update on public.tn_clip_projects to service_role;
 create schema if not exists private;
 create or replace function private.tn_claim_clip_project()
 returns setof public.tn_clip_projects language plpgsql security definer set search_path=''
@@ -53,5 +53,5 @@ begin
  ) update public.tn_clip_projects p set status='rendering',render_error=null,render_attempts=render_attempts+1,updated_at=now()
  from candidate c where p.id=c.id returning p.*;
 end; $$;
-revoke all on function private.tn_claim_clip_project() from public,anon,authenticated;
+grant usage on schema private to service_role;\nrevoke all on function private.tn_claim_clip_project() from public,anon,authenticated;
 grant execute on function private.tn_claim_clip_project() to service_role;
