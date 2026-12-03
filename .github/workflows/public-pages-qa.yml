@@ -25,6 +25,7 @@ jobs:
           node --check assets/js/site.js
           node --check assets/js/pages.js
           node --check assets/js/config.js
+          node --check assets/js/community-partners.js
           node --check network/network.js
           node --check studio/studio.js
           node --check studio/workflow.js
