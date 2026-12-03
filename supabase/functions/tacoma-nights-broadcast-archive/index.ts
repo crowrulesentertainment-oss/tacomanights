@@ -136,6 +136,14 @@ Deno.serve(async(req:Request)=>{
       const {data,error}=await db.from("tn_broadcast_archive").update({matched_episode_id:ep.id,match_method:"manual",status:"needs_review",updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
       if(error)throw error;return reply({ok:true,item:data},200,origin);
     }
+    if(action==="artwork"){
+      const imageUrl=String(body.thumbnail_url??"").trim();
+      const prefix=SUPABASE_URL+"/storage/v1/object/public/tacoma-nights-artwork/";
+      if(!imageUrl.startsWith(prefix))return reply({error:"Artwork must be uploaded to the Tacoma Nights artwork bucket."},400,origin);
+      const artworkAlt=String(body.artwork_alt??"").trim().slice(0,180)||record.title;
+      const {data,error}=await db.from("tn_broadcast_archive").update({thumbnail_url:imageUrl,artwork_alt:artworkAlt,updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
+      if(error)throw error;return reply({ok:true,item:data},200,origin);
+    }
     if(action==="generate"){
       if(["published","ignored"].includes(record.status))return reply({error:"This archive record is closed to editorial changes."},409,origin);
       const draft=await generateDraft(record);
@@ -170,7 +178,7 @@ Deno.serve(async(req:Request)=>{
       const bodyText=[description,"","Chapter outline",...chapters.map((c:any)=>(c.timestamp?c.timestamp+" — ":"")+c.title+(c.summary?"\n"+c.summary:"")),...(linkedSegments.length?["","Approved segments",...linkedSegments.map((x:any)=>x.title+(x.excerpt?" — "+x.excerpt:"")+(x.video_url?"\n"+x.video_url:""))]:[])].join("\n");
       const slugBase=normalize(record.title).replace(/\s+/g,"-").replace(/^-|-$/g,"").slice(0,90)||"tacoma-nights-episode";
       const slug=slugBase+"-"+record.youtube_video_id.slice(-5).toLowerCase();
-      const metadata={broadcast_archive_id:record.id,youtube_video_id:record.youtube_video_id,production_episode_id:ep.id,production_episode_label:(ep.episode_number?ep.episode_number+" · ":"")+ep.title,actual_start_at:record.actual_start_at,actual_end_at:record.actual_end_at,chapter_outline:chapters,linked_segments:linkedSegments,archive_source:"youtube_completed_broadcast"};
+      const metadata={broadcast_archive_id:record.id,youtube_video_id:record.youtube_video_id,production_episode_id:ep.id,production_episode_label:(ep.episode_number?ep.episode_number+" · ":"")+ep.title,actual_start_at:record.actual_start_at,actual_end_at:record.actual_end_at,chapter_outline:chapters,linked_segments:linkedSegments,artwork_alt:record.artwork_alt||record.title,archive_source:"youtube_completed_broadcast"};
       let contentId=record.content_id;
       if(contentId){
         const {error}=await db.from("tn_content").update({title:record.title,excerpt:description.slice(0,500),body:bodyText,image_url:episodeArtwork||record.thumbnail_url,video_url:record.watch_url,metadata,status:"published",published_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",contentId);
