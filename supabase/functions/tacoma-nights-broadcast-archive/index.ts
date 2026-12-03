@@ -129,19 +129,21 @@ Deno.serve(async(req:Request)=>{
     const {data:record,error:readError}=await db.from("tn_broadcast_archive").select("*").eq("id",id).maybeSingle();
     if(readError)throw readError;if(!record)return reply({error:"Archive record not found."},404,origin);
     if(action==="match"){
+      if(["published","ignored"].includes(record.status))return reply({error:"This archive record is closed to episode matching."},409,origin);
       const episodeId=String(body.episode_id??"");
       if(!idPattern.test(episodeId))return reply({error:"Choose a production episode."},400,origin);
       const {data:ep,error:epError}=await db.from("tn_production_episodes").select("id,episode_number,title").eq("id",episodeId).maybeSingle();
       if(epError)throw epError;if(!ep)return reply({error:"Production episode not found."},404,origin);
-      const {data,error}=await db.from("tn_broadcast_archive").update({matched_episode_id:ep.id,match_method:"manual",status:"needs_review",updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
+      const {data,error}=await db.from("tn_broadcast_archive").update({matched_episode_id:ep.id,match_method:"manual",status:"needs_review",approved_by:null,approved_at:null,updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
       if(error)throw error;return reply({ok:true,item:data},200,origin);
     }
     if(action==="artwork"){
+      if(["published","ignored"].includes(record.status))return reply({error:"This archive record is closed to artwork changes."},409,origin);
       const imageUrl=String(body.thumbnail_url??"").trim();
       const prefix=SUPABASE_URL+"/storage/v1/object/public/tacoma-nights-artwork/";
       if(!imageUrl.startsWith(prefix))return reply({error:"Artwork must be uploaded to the Tacoma Nights artwork bucket."},400,origin);
       const artworkAlt=String(body.artwork_alt??"").trim().slice(0,180)||record.title;
-      const {data,error}=await db.from("tn_broadcast_archive").update({thumbnail_url:imageUrl,artwork_alt:artworkAlt,updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
+      const {data,error}=await db.from("tn_broadcast_archive").update({thumbnail_url:imageUrl,artwork_alt:artworkAlt,status:record.status==="approved"?"needs_review":record.status,approved_by:record.status==="approved"?null:record.approved_by,approved_at:record.status==="approved"?null:record.approved_at,updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
       if(error)throw error;return reply({ok:true,item:data},200,origin);
     }
     if(action==="generate"){
@@ -156,7 +158,7 @@ Deno.serve(async(req:Request)=>{
       const description=String(body.generated_description??"").trim().slice(0,5000);
       const chapters=Array.isArray(body.chapter_outline)?body.chapter_outline.slice(0,20).map((c:any)=>({timestamp:c.timestamp===null||c.timestamp===""?null:String(c.timestamp).slice(0,12),title:String(c.title??"").trim().slice(0,160),summary:String(c.summary??"").trim().slice(0,500)})):null;
       if(description.length<20||!chapters||!chapters.length||chapters.some((c:any)=>!c.title))return reply({error:"Add a meaningful episode description and at least one titled chapter."},400,origin);
-      const {data,error}=await db.from("tn_broadcast_archive").update({generated_description:description,chapter_outline:chapters,status:"needs_review",updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
+      const {data,error}=await db.from("tn_broadcast_archive").update({generated_description:description,chapter_outline:chapters,status:"needs_review",approved_by:null,approved_at:null,updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
       if(error)throw error;return reply({ok:true,item:data},200,origin);
     }
     if(action==="approve"){
@@ -191,6 +193,7 @@ Deno.serve(async(req:Request)=>{
       if(error)throw error;return reply({ok:true,item:data,content_id:contentId},200,origin);
     }
     if(action==="ignore"){
+      if(record.status==="published")return reply({error:"Published episodes cannot be ignored from the intake queue."},409,origin);
       const {data,error}=await db.from("tn_broadcast_archive").update({status:"ignored",updated_at:new Date().toISOString()}).eq("id",id).select("*").single();
       if(error)throw error;return reply({ok:true,item:data},200,origin);
     }
