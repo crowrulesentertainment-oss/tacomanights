@@ -79,6 +79,7 @@ document.addEventListener("submit",async e=>{
 document.addEventListener("click",e=>{if(e.target.closest('[data-tab="funding"]'))load()});
 $("#portal-org-select")?.addEventListener("change",()=>setTimeout(()=>{const matchOrg=$("[data-match-org-select]");if(matchOrg&&orgs.some(o=>o.id===$("#portal-org-select").value))matchOrg.value=$("#portal-org-select").value;loadNeedsAndOffers();loadMatches()},0));
 $("[data-match-org-select]")?.addEventListener("change",loadNeedsAndOffers);
-async function init(){if(!db())return;const{data}=await db().auth.getSession();if(data.session)await load();db().auth.onAuthStateChange((event,session)=>{if(session?.user){user=session.user;setTimeout(load,0)}else{user=null;orgs=[]}})}
+function activateRequestedTab(){if(new URLSearchParams(location.search).get("tab")!=="funding")return;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab==="funding"));document.querySelectorAll("[data-panel]").forEach(p=>p.classList.toggle("active",p.dataset.panel==="funding"))}
+async function init(){if(!db())return;const{data}=await db().auth.getSession();if(data.session){await load();activateRequestedTab()}db().auth.onAuthStateChange((event,session)=>{if(session?.user){user=session.user;setTimeout(async()=>{await load();activateRequestedTab()},0)}else{user=null;orgs=[]}})}
 init();
 })();
