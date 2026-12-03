@@ -1,0 +1,1 @@
+drop index if exists public.tn_partner_episode_segments_broadcast_request_episode_uidx; create unique index if not exists tn_partner_episode_segments_broadcast_request_episode_uidx on public.tn_partner_episode_segments(broadcast_request_id,production_episode_id);
