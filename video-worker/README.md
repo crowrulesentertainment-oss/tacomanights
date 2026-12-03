@@ -7,6 +7,7 @@ This worker consumes `tn_clip_projects` rows in `queued` state, claims them atom
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY` — Render secret only; never commit or expose to the browser
 - `DATABASE_URL` — direct or pooler PostgreSQL connection string stored as a Render secret
+- `OPENAI_API_KEY` — optional Render secret for automatic caption generation when a project has no uploaded SRT/VTT file
 
 The worker requires outbound access to Supabase Storage and PostgreSQL. It uses a short polling loop and handles SIGTERM by finishing the current render before exiting.
 
@@ -18,7 +19,7 @@ Create a **Background Worker** from this repository, branch `tacomanights-redesi
 
 - MP4/H.264/AAC, fast-start metadata
 - Vertical 9:16 (1080×1920), square 1:1 (1080×1080), widescreen 16:9 (1920×1080)
-- Optional SRT/VTT captions burned into the video
+- Optional uploaded SRT/VTT captions or AI-generated draft captions burned into the video. AI captions use `gpt-transcribe` and are timed in 10-second blocks, so producer review is required.
 - CrowRules intro/outro slates and Tacoma Nights lower-third branding
 - Private output; producer review and approval remain required
 
