@@ -1,0 +1,1 @@
+alter table public.tn_partner_growth_campaigns drop constraint if exists tn_partner_growth_campaigns_destination_url_check; alter table public.tn_partner_growth_campaigns add constraint tn_partner_growth_campaigns_destination_url_check check(destination_url ~* '^https://');
