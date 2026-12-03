@@ -7,26 +7,45 @@
 - Authorized source video and optional subtitle files upload into the existing private `tn-production-private` bucket under the signed-in producer's folder.
 - Project controls for 9:16, 1:1 and 16:9 output, clip in/out points, lower-third text, branded intro/outro slates, captions, platform copy and a planned social time.
 - Database-backed queue and lifecycle: draft → queued → rendering → needs_review → approved/scheduled → published. Failed and cancelled states are retained for operations.
-- Private rendered outputs with short-lived producer download links.
 - Atomic queue claiming with PostgreSQL `FOR UPDATE SKIP LOCKED` and delayed retry eligibility.
 - Worker retries transient render failures with exponential backoff (30s, then 60s) and marks a project failed after three attempts.
-- Clip duration validation now occurs before caption generation, preventing the automatic-caption render path from reading an uninitialized duration.
+- Clip duration validation runs before caption generation.
 - FFmpeg worker source in `video-worker/` for MP4/H.264/AAC rendering, captions, intro/outro and lower thirds.
+- Oracle Cloud deployment profile for Ubuntu 24.04 Arm64, system FFmpeg, systemd service supervision, and root-only secret configuration.
+
+## Architecture
+
+The worker is a private outbound-only queue consumer on an OCI Ampere A1 Ubuntu VM. It polls the existing Supabase/Postgres queue, claims one eligible job, obtains a short-lived signed URL for authorized source media, renders locally, uploads the result to the existing private bucket, and updates the job to `needs_review`. No public worker endpoint or additional queue product is required.
+
+The worker uses Ubuntu's `/usr/bin/ffmpeg` instead of an npm-bundled FFmpeg binary so it runs on Oracle's Arm64 A1 architecture.
 
 ## Security
 
 - RLS uses the existing `public.tn_is_staff()` authorization helper.
-- No service-role key is placed in frontend JavaScript.
+- No service-role key is placed in frontend JavaScript or the repository.
 - Source and rendered files remain in `tn-production-private`.
-- Worker credentials are expected only as Render environment secrets.
+- Worker credentials belong only in `/etc/tacoma-nights-worker.env` on the VM, owned by root with mode 600.
+- Worker runs as the unprivileged `tnworker` Linux account and is not exposed to inbound public traffic.
 - Source video must be owned by CrowRules or explicitly authorized. YouTube watch links are not downloaded or scraped.
 
 ## Operational activation still required
 
-The Supabase schema is live, and the static studio is committed. The Render background worker is source-ready but has not been provisioned or deployed. The source now includes bounded retries and a fix for automatic-caption duration initialization. Configure `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` and `DATABASE_URL` as Render secrets, then create a Background Worker using the instructions in `video-worker/README.md`. Render service creation can incur charges and is intentionally left for explicit approval.
+The Oracle deployment files and instructions are committed, but no Oracle account, VM, network, firewall rule, or worker process has been created. The worker is not running. Before activation:
 
-The current UI records a planned social schedule and tracks producer-confirmed publication. It does not directly publish to Instagram, Facebook, TikTok or YouTube; that requires each platform's approved API integration, OAuth permissions and publishing review.
+1. Create an OCI Ampere A1 instance that is explicitly marked Always Free, in the account home region. Current official allowance: 1,500 OCPU-hours and 9,000 GB-hours monthly (equivalent to 2 OCPUs and 12 GB RAM continuously); capacity is not guaranteed.
+2. Apply and verify the current `database/phase-2-4-video-clips.sql` migration, including `next_attempt_at` and the service-role-only claim function.
+3. Install Node.js 22, FFmpeg and DejaVu fonts; deploy the branch and install npm dependencies.
+4. Configure Supabase URL, service-role key and database connection string in the root-only environment file. Add OpenAI key only if automatic captions are needed.
+5. Enable the systemd service and verify a test render from an authorized source file.
 
-## Storage note
+Do not create paid resources or upgrade the Oracle account to Pay As You Go solely for this setup without reviewing the billing implications. Oracle Always Free capacity is subject to regional availability and account policies; it is not a production uptime guarantee.
 
-The existing bucket policies permit production members to upload within their own user-ID folder and staff editors/admins to read/manage according to the existing production policy. Large video uploads should use resumable TUS uploads in a later enhancement if the standard browser upload is not reliable at the chosen file sizes.
+## Social publishing boundary
+
+The UI records planned social schedules and tracks producer-confirmed publication. It does not directly publish to Instagram, Facebook, TikTok or YouTube; that requires each platform's approved API integration, OAuth permissions and publishing review.
+
+## References
+
+- Oracle Always Free: https://www.oracle.com/cloud/free/
+- Oracle Always Free resource limits: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+- Worker deployment and service management: `video-worker/README.md`
