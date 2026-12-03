@@ -10,3 +10,8 @@
 @media(max-width:1050px){.studio-layout{grid-template-columns:1fr}.studio-rail{position:static;min-height:0;border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px;display:flex;gap:5px;overflow:auto}.rail-heading{display:none}.rail-link{white-space:nowrap;padding:10px}.rail-foot{display:none}.studio-main{min-width:0}.composer-grid{grid-template-columns:1fr 280px}}
 @media(max-width:760px){.hero-inner{padding:65px 22px 55px}.studio-hero{min-height:420px}.hero-raven{display:none}.access-wrap{padding:0 16px}.studio-layout{padding:30px 16px 55px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-top{align-items:start;flex-direction:column}.filter-bar{grid-template-columns:1fr 1fr}.search-field{grid-column:1/-1}.library-grid{grid-template-columns:1fr}.composer-grid{grid-template-columns:1fr}.preview-panel{position:static}.scenic-section{grid-template-columns:1fr;padding:20px}.scenic-copy h2{font-size:36px}.submission-item{grid-template-columns:1fr}.submission-actions{flex-wrap:wrap}.desk-footer{line-height:1.7}}
 @media(max-width:460px){.hero-meta{font-size:8px;gap:8px}.access-card{padding:12px}.access-user{font-size:9px}.stats-grid{gap:8px}.stat-card{padding:14px;min-height:110px}.stat-card strong{font-size:35px}.filter-bar{grid-template-columns:1fr}.search-field{grid-column:auto}.form-grid{grid-template-columns:1fr}.editor-panel{padding:15px}.content-item{grid-template-columns:55px minmax(0,1fr);padding:12px}.item-art{width:55px;height:70px}.item-copy h3{font-size:17px}}
+
+/* Phase 2.1 programming automation */
+.stats-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+.state.scheduled{background:#302817;color:#e4c994}
+.editor-panel input[type=file]{padding:10px;background:#0d1118;border:1px dashed #555}
