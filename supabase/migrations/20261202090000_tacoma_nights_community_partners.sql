@@ -189,10 +189,6 @@ for select to authenticated using (public.tn_is_community_partner_member(partner
 drop policy if exists "tn cp story member submit" on public.tn_community_partner_stories;
 create policy "tn cp story member submit" on public.tn_community_partner_stories
 for insert to authenticated with check (public.tn_is_community_partner_member(partner_id) and submitted_by = (select auth.uid()) and status in ('draft','submitted'));
-drop policy if exists "tn cp story member update draft" on public.tn_community_partner_stories;
-create policy "tn cp story member update draft" on public.tn_community_partner_stories
-for update to authenticated using (public.tn_is_community_partner_member(partner_id) and submitted_by = (select auth.uid()))
-with check (public.tn_is_community_partner_member(partner_id) and submitted_by = (select auth.uid()) and status in ('draft','submitted'));
 drop policy if exists "tn cp story staff manage" on public.tn_community_partner_stories;
 create policy "tn cp story staff manage" on public.tn_community_partner_stories
 for all to authenticated using (public.tn_is_staff()) with check (public.tn_is_staff());
