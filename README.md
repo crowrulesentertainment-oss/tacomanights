@@ -121,3 +121,12 @@ Completed Tacoma Nights YouTube livestreams are discovered every five minutes by
 - Operating guide: [Phase 2.2 — Broadcast Archive](docs/PHASE-2-2-BROADCAST-ARCHIVE.md)
 
 Discovery is restricted to completed public videos whose title includes “Tacoma Nights” because CrowRules TV also carries other programs such as Back Deck Live. Discovery never auto-publishes; producer approval and a separate publish action are required.
+
+## Phase 2.3 — Intelligent episode production & post-production
+
+The Broadcast Archive Desk now accepts producer-imported WebVTT, SRT and TXT transcripts, then generates an editable episode summary, description, source-validated chapter outline, short-form clip ideas and social captions. Transcript contents remain private to the archive record. AI timestamps are retained only when the exact timecode appears in the transcript.
+
+- Database SQL: [phase-2-3-transcript-postproduction.sql](database/phase-2-3-transcript-postproduction.sql)
+- Operating guide: [Phase 2.3 — Post-Production](docs/PHASE-2-3-POST-PRODUCTION.md)
+
+YouTube transcript retrieval still requires a separate owner-authorized captions/OAuth integration. This phase supports importing transcripts exported through YouTube Studio or another authorized transcription workflow; it does not claim to download captions automatically or render video clips.
