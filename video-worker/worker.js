@@ -1,6 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
 import pg from "pg";
-import ffmpegPath from "ffmpeg-static";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { mkdtemp, rm, writeFile, stat, readFile } from "node:fs/promises";
@@ -11,9 +10,10 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 const exec=promisify(execFile),{Pool}=pg;
+const ffmpegPath=process.env.FFMPEG_PATH||"ffmpeg";
 const required=["SUPABASE_URL","SUPABASE_SERVICE_ROLE_KEY","DATABASE_URL"];
-for(const key of required)if(!process.env[key])throw new Error(key+" is required; configure it as a Render secret.");
-if(!ffmpegPath)throw new Error("ffmpeg-static binary unavailable.");
+for(const key of required)if(!process.env[key])throw new Error(key+" is required; configure it in the worker environment file.");
+
 const supabase=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:{rejectUnauthorized:false},max:2});
 let stopping=false,current=null;
