@@ -7,7 +7,6 @@ function tacomaParts(date){const parts=new Intl.DateTimeFormat("en-CA",{timeZone
 function toTacomaInput(value){if(!value)return "";const p=tacomaParts(new Date(value));return p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute;}
 function tacomaInputToIso(value){if(!value)return null;const [date,time]=value.split("T"),[y,m,d]=date.split("-").map(Number),[h,minute]=time.split(":").map(Number),target=Date.UTC(y,m-1,d,h,minute);let guess=target;for(let i=0;i<3;i++){const p=tacomaParts(new Date(guess)),represented=Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),Number(p.hour),Number(p.minute));guess+=target-represented;}return new Date(guess).toISOString();}
 
-function tacomaInputToIso(value){const [date,time]=value.split("T"),[y,m,d]=date.split("-").map(Number),[h,minute]=time.split(":").map(Number),target=Date.UTC(y,m-1,d,h,minute);let guess=target;for(let i=0;i<3;i++){const p=tacomaParts(new Date(guess)),represented=Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),Number(p.hour),Number(p.minute));guess+=target-represented;}return new Date(guess).toISOString();}
 const typeNames={episode:"EPISODE",article:"NEWSROOM",event:"EVENT",original:"SEGMENT / 253 ORIGINAL",spotlight:"SPOTLIGHT",perspective:"PERSPECTIVE",announcement:"ANNOUNCEMENT"};
 function access(msg){say("[data-desk-access]",msg)}
 async function boot(){if(!db){access("Supabase configuration is unavailable. Contact the site administrator.");return}
