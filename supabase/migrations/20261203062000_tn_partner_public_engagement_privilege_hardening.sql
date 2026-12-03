@@ -1,0 +1,5 @@
+revoke all on public.tn_partner_public_events,public.tn_partner_audience_questions,public.tn_partner_public_polls,public.tn_partner_public_poll_votes,public.tn_partner_public_poll_totals,public.tn_partner_impact_reports,public.tn_partner_public_appearances from public,anon,authenticated;
+grant select on public.tn_partner_public_events,public.tn_partner_audience_questions,public.tn_partner_public_polls,public.tn_partner_public_poll_totals,public.tn_partner_public_appearances to anon;
+grant select,insert,update,delete on public.tn_partner_public_events,public.tn_partner_audience_questions,public.tn_partner_public_polls,public.tn_partner_impact_reports,public.tn_partner_public_appearances to authenticated;
+grant select,insert on public.tn_partner_public_poll_votes to authenticated;
+grant select on public.tn_partner_public_poll_totals to authenticated;
