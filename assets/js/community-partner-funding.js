@@ -42,7 +42,7 @@ async function loadInterests(){
 async function loadNeedsAndOffers(){
  const needSelect=$("[data-match-need-select]"),listingSelect=$("[data-match-listing-select]"),orgSelect=$("[data-match-org-select]");
  fill(orgSelect,orgs.map(o=>({value:o.id,label:o.name})),"your organization");
- const org=activeOrg();if(!org){fill(needSelect,[],"published need");fill(listingSelect,[],"resource offer");return}
+ const org=orgs.find(o=>o.id===orgSelect?.value)||activeOrg();if(!org){fill(needSelect,[],"published need");fill(listingSelect,[],"resource offer");return}
  const [{data:needs,error:ne},{data:listings,error:le}]=await Promise.all([
  db().from("tn_partner_community_needs").select("id,title,need_category,region,organization_id").eq("status","published").neq("organization_id",org.id).order("created_at",{ascending:false}).limit(200),
  db().from("tn_partner_resource_listings").select("id,title,resource_category,organization_id").eq("organization_id",org.id).eq("listing_type","offer").eq("status","published").order("created_at",{ascending:false}).limit(100)
@@ -67,8 +67,8 @@ async function loadMatches(){
  data.forEach(x=>{const card=el("article",undefined,"funding-record");card.append(el("strong",nm.get(x.need_id)||"Community need"),el("small",x.status.toUpperCase()+" · "+(om.get(x.offering_organization_id)||"Offering partner")+" → "+(om.get(x.requesting_organization_id)||"Requesting partner")),el("p","Offered resource: "+(lm.get(x.resource_listing_id)||"Resource listing")),el("p",x.message));if(x.response_note)card.append(el("p","Partner response: "+x.response_note));
  const current=activeOrg(),role=current?.member?.member_role,admin=["primary_contact","administrator"].includes(role);
  if(admin&&current.id===x.requesting_organization_id&&x.status==="proposed"){for(const [label,status] of [["ACCEPT MATCH","accepted"],["DECLINE","declined"]]){const b=el("button",label,"button outline");b.type="button";b.addEventListener("click",()=>updateMatch(x.id,{status,responded_by:user.id,responded_at:new Date().toISOString(),response_note:status==="accepted"?"Accepted by receiving organization.":"Declined by receiving organization."}));card.append(b)}}
- if(admin&&current.id===x.offering_organization_id&&x.status==="proposed"){const b=el("button","WITHDRAW PROPOSAL","button outline");b.type="button";b.addEventListener("click",()=>updateMatch(x.id,{status:"withdrawn"}));card.append(b)}
- if(admin&&current.id===x.offering_organization_id&&x.status==="accepted"){const b=el("button","MARK FULFILLED","button red");b.type="button";b.addEventListener("click",()=>updateMatch(x.id,{status:"fulfilled"}));card.append(b)}
+ if(providerOrg&&x.status==="proposed"){const b=el("button","WITHDRAW PROPOSAL","button outline");b.type="button";b.addEventListener("click",()=>updateMatch(x.id,{status:"withdrawn"}));card.append(b)}
+ if(providerOrg&&x.status==="accepted"){const b=el("button","MARK FULFILLED","button red");b.type="button";b.addEventListener("click",()=>updateMatch(x.id,{status:"fulfilled"}));card.append(b)}
  box.append(card)});
 }
 async function updateMatch(id,patch){const{error}=await db().from("tn_partner_resource_matches").update(patch).eq("id",id);say(error?error.message:"Resource match updated.");if(!error)await loadMatches()}
@@ -77,7 +77,7 @@ document.addEventListener("submit",async e=>{
  if(e.target.matches("[data-resource-match-form]")){e.preventDefault();const f=e.target,fd=new FormData(f),offering_organization_id=String(fd.get("offering_organization_id")||""),org=orgs.find(o=>o.id===offering_organization_id);if(!org||!["primary_contact","administrator"].includes(org.member?.member_role)){say("An organization primary contact or administrator must propose a match.");return}const needId=String(fd.get("need_id")||"");const{data:need,error:needError}=await db().from("tn_partner_community_needs").select("id,organization_id").eq("id",needId).maybeSingle();if(needError||!need){say(needError?.message||"That community need is no longer available.");return}const{error}=await db().from("tn_partner_resource_matches").insert({need_id:needId,resource_listing_id:String(fd.get("resource_listing_id")||""),requesting_organization_id:need.organization_id,offering_organization_id,proposed_by:user.id,message:String(fd.get("message")||"").trim()});if(error){say(error.message);return}f.reset();say("Resource match proposal sent to the requesting organization.");await loadMatches();await loadNeedsAndOffers()}
 });
 document.addEventListener("click",e=>{if(e.target.closest('[data-tab="funding"]'))load()});
-$("#portal-org-select")?.addEventListener("change",()=>setTimeout(()=>{loadNeedsAndOffers();loadMatches()},0));
+$("#portal-org-select")?.addEventListener("change",()=>setTimeout(()=>{loadNeedsAndOffers();loadMatches()},0));\n$("[data-match-org-select]")?.addEventListener("change",loadNeedsAndOffers);
 async function init(){if(!db())return;const{data}=await db().auth.getSession();if(data.session)await load();db().auth.onAuthStateChange((event,session)=>{if(session?.user){user=session.user;setTimeout(load,0)}else{user=null;orgs=[]}})}
 init();
 })();
