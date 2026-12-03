@@ -93,6 +93,7 @@ Deno.serve(async (req: Request) => {
   const { error: memberError } = await admin.from("tn_partner_members").upsert({
     organization_id: organizationId,
     user_id: targetUser.id,
+    contact_email: email,
     member_role: role,
     status: "active",
     invited_by: caller.id,
