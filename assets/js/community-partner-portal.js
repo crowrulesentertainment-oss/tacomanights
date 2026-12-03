@@ -31,14 +31,16 @@ $("[data-upload-form]").addEventListener("submit",async e=>{e.preventDefault();c
 async function loadPartnerImpact(){
  if(!current)return;
  const host=$("[data-partner-event-list]"),reportsHost=$("[data-partner-impact-reports]"),summary=$("[data-partner-impact-summary]");
- const since30=new Date(Date.now()-30*86400000).toISOString().slice(0,10);\n const results=await Promise.all([
+ const since30=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+ const results=await Promise.all([
  db().from("tn_partner_public_events").select("id,title,starts_at,venue_name,status").eq("organization_id",current.id).order("starts_at",{ascending:false}).limit(100),
  db().from("tn_partner_impact_reports").select("id,period_start,period_end,report_title,summary,metrics").eq("organization_id",current.id).eq("status","published").order("period_end",{ascending:false}).limit(30),
  db().from("tn_partner_broadcast_requests").select("id,status").eq("organization_id",current.id),
  db().from("tn_partner_broadcast_followups").select("id").eq("organization_id",current.id).eq("status","delivered").eq("partner_visible",true),
  db().from("tn_partner_editorial").select("id").eq("organization_id",current.id).eq("partner_visible",true),
  db().from("tn_partner_audience_questions").select("id,status").eq("organization_id",current.id),
- db().from("tn_partner_public_polls").select("id").eq("organization_id",current.id).in("status",["published","closed"])
+ db().from("tn_partner_public_polls").select("id").eq("organization_id",current.id).in("status",["published","closed"]),
+ db().from("tn_partner_analytics_daily").select("target_type,event_type,event_count,unique_sessions").eq("organization_id",current.id).eq("referrer_host","__all__").gte("activity_date",since30)
  ]);
  const events=results[0].data||[],reports=results[1].data||[],pollIds=(results[6].data||[]).map(x=>x.id);
  let pollVotes=0;if(pollIds.length){const{data}=await db().from("tn_partner_public_poll_totals").select("vote_count").in("poll_id",pollIds);pollVotes=(data||[]).reduce((n,x)=>n+Number(x.vote_count||0),0)}
