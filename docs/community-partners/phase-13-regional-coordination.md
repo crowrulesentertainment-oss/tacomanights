@@ -54,6 +54,7 @@ Applied in Supabase and mirrored in supabase/migrations/:
 - 20261203104059_tn_partner_regional_coordination_phase_13.sql
 - 20261203104108_tn_partner_resource_match_transition_guard_phase_13.sql
 - 20261203104322_tn_partner_coordination_least_privilege_grants_phase_13.sql
+- 20261203104535_tn_partner_resource_match_public_need_scope_fix_phase_13.sql
 
 ## Verification and limitations
 
