@@ -130,3 +130,15 @@ The Broadcast Archive Desk now accepts producer-imported WebVTT, SRT and TXT tra
 - Operating guide: [Phase 2.3 — Post-Production](docs/PHASE-2-3-POST-PRODUCTION.md)
 
 YouTube transcript retrieval still requires a separate owner-authorized captions/OAuth integration. This phase supports importing transcripts exported through YouTube Studio or another authorized transcription workflow; it does not claim to download captions automatically or render video clips.
+
+
+## Phase 2.4 — Automated video clips, highlights & social studio
+
+The producer-only Clip Studio turns approved broadcast clip recommendations into private video projects. Producers upload authorized source files, choose vertical 9:16 / square 1:1 / widescreen 16:9, set in/out points, attach SRT/VTT captions, add branded intro/outro slates and lower thirds, and prepare platform-specific social copy and a planned publishing time.
+
+- Studio: `/control-room/clip-studio/`
+- Database SQL: [phase-2-4-video-clips.sql](database/phase-2-4-video-clips.sql)
+- Operating guide: [Phase 2.4 — Clip Studio](docs/PHASE-2-4-CLIP-STUDIO.md)
+- FFmpeg background worker: [video-worker](video-worker/README.md)
+
+Rendered MP4 files remain private until producer review and approval. The worker is source-ready but must be provisioned as a Render Background Worker with the required secrets; it has not been deployed. Social post scheduling is recorded in the project, but direct platform publishing requires separately authorized platform OAuth/API integrations. YouTube watch URLs are never scraped or treated as source media.
