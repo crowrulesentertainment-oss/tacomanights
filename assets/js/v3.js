@@ -2,7 +2,7 @@ var crAnalytics=document.createElement("script");crAnalytics.src="https://crowru
 ["Home","index.html"],
 ["Watch",[["Live Network","live/"],["Archived Episodes","episodes/"],["Watch on YouTube","watch.html"],["Programming Guide","network/schedule.html"]]],
 ["Explore",[["All Shows","shows/"],["Tacoma Nights","shows/detail.html?show=tacoma-nights"],["Back Deck Live","shows/detail.html?show=back-deck-live"],["The Weekly Lineup","sports/"],["Perspectives","perspectives/"],["Teenager Perspective","perspectives/teenager/"],["Cool Perspective","perspectives/cool/"],["People's Perspective","perspectives/peoples/"],["Originals","originals/"]]],
-["Community",[["The 253 Community","the-253/"],["Voice Wall","the-253/voice-wall/"],["Community Spotlight","the-253/spotlight/"],["Story Map","the-253/story-map/"],["Events Calendar","events/"],["Newsroom","newsroom/"],["Submit a Story","newsroom/submit/"]]],
+["Community",[["The 253 Community","the-253/"],["Community Partners","community-partners/"],["Partner Directory","community-partners/directory/"],["Community Stories","community-partners/stories/"],["Community Opportunities","community-partners/opportunities/"],["Voice Wall","the-253/voice-wall/"],["Community Spotlight","the-253/spotlight/"],["Story Map","the-253/story-map/"],["Events Calendar","events/"],["Newsroom","newsroom/"],["Submit a Story","newsroom/submit/"]]],
 ["Golden Crow Awards",[["Awards Home","awards/"],["About the Awards","awards/about.html"],["Award Categories","awards/categories.html"],["2029 Inaugural Journey","awards/ceremony.html"],["Partners & Sponsors","awards/sponsors.html"],["Rules & Principles","awards/rules.html"]]],
 ["Participate",[["Free Membership","membership/"],["Member Sign In","membership/login/"],["Guest Lounge","guest-lounge/"],["Contributor Opportunities","contributors/"],["Remote Host Application","remote-host.html"],["Share Your Perspective","people-perspective/"]]],
 ["SHOP","shop/"],
@@ -26,7 +26,7 @@ const host=q("#site-footer");if(!host)return;
 const groups=[
 ["Watch", [["Live Network","live/"],["Episode Archive","episodes/"],["Watch on YouTube","watch.html"],["Programming Guide","network/schedule.html"]]],
 ["Explore", [["All Shows","shows/"],["Perspectives","perspectives/"],["Sports","sports/"],["Originals","originals/"],["Meet the Crew","crew/"]]],
-["Community", [["The 253","the-253/"],["Voice Wall","the-253/voice-wall/"],["Spotlight","the-253/spotlight/"],["Story Map","the-253/story-map/"],["Events","events/"],["Newsroom","newsroom/"]]],
+["Community", [["The 253","the-253/"],["Community Partners","community-partners/"],["Partner Directory","community-partners/directory/"],["Community Stories","community-partners/stories/"],["Community Opportunities","community-partners/opportunities/"],["Voice Wall","the-253/voice-wall/"],["Spotlight","the-253/spotlight/"],["Story Map","the-253/story-map/"],["Events","events/"],["Newsroom","newsroom/"]]],
 ["Golden Crow Awards", [["Awards Home","awards/"],["Categories","awards/categories.html"],["Nomination Information","awards/nominate.html"],["Finalists","awards/finalists.html"],["Winners","awards/winners.html"],["Hall of Fame","awards/hall-of-fame.html"],["Partners & Sponsors","awards/sponsors.html"]]],
 ["Get involved", [["Free Membership","membership/"],["Guest Lounge","guest-lounge/"],["Contributors","contributors/"],["Remote Host Application","remote-host.html"],["Share Your Perspective","people-perspective/"]]],
 ["Shop", [["Official Merchandise","shop/"],["Fourthwall Store","https://jonathan-riehle-shop.fourthwall.com/"]]],
