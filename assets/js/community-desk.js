@@ -45,16 +45,26 @@ async function refreshPartners(){
  const host=$("[data-partner-admin-list]");if(!host)return;say("[data-partner-admin-count]","LOADING ORGANIZATIONS…");host.replaceChildren(el("p","Loading organization records…","loading-row"));
  const{data,error}=await db.from("tn_partner_organizations").select("id,slug,name,category,status,verification_status,is_published,service_areas,created_at,updated_at").order("created_at",{ascending:false}).limit(250);
  if(error){host.replaceChildren(el("p",error.message,"empty-row"));say("[data-partner-admin-count]","ORGANIZATION QUEUE UNAVAILABLE");return}
- const items=data||[];say("[data-partner-admin-count]",items.length+" ORGANIZATION"+(items.length===1?"":"S"));host.replaceChildren();
+ const items=data||[];const memberResult=await db.from("tn_partner_members").select("organization_id,contact_email,member_role,status").order("created_at",{ascending:false});const members=memberResult.data||[];say("[data-partner-admin-count]",items.length+" ORGANIZATION"+(items.length===1?"":"S"));host.replaceChildren();
  if(!items.length){host.append(el("p","No organization records yet. Approve a Community Partner application from the submission inbox to create the first record.","empty-row"));return}
  for(const item of items){
   const card=el("article",undefined,"partner-admin-card"),top=el("div",undefined,"partner-admin-top"),name=el("h3",item.name),tag=el("span",item.status.toUpperCase(),"partner-admin-tag "+item.status),meta=el("p",(item.category||"Community organization")+" · "+item.verification_status.replace(/_/g," ").toUpperCase()+" · "+(item.is_published?"PUBLIC":"NOT PUBLIC")),areas=el("p",Array.isArray(item.service_areas)?item.service_areas.join(", "):"","partner-admin-area"),actions=el("div",undefined,"partner-admin-actions");
   top.append(name,tag);card.append(top,meta,areas);
   const verify=el("button",item.verification_status==="verified"?"REVOKE VERIFICATION":"VERIFY ORGANIZATION","");verify.type="button";verify.addEventListener("click",()=>partnerAction(item,"verify",verify));actions.append(verify);
   const publish=el("button",item.is_published?"UNPUBLISH":"PUBLISH TO DIRECTORY","approve");publish.type="button";publish.disabled=!item.is_published&&(item.status!=="approved"||item.verification_status!=="verified");publish.title=publish.disabled?"Approve and verify the organization before publishing.":"";publish.addEventListener("click",()=>partnerAction(item,"publish",publish));actions.append(publish);
-  const suspend=el("button",item.status==="suspended"?"REINSTATE":"SUSPEND","");suspend.type="button";suspend.addEventListener("click",()=>partnerAction(item,"suspend",suspend));actions.append(suspend);card.append(actions);host.append(card);
+  const suspend=el("button",item.status==="suspended"?"REINSTATE":"SUSPEND","");suspend.type="button";suspend.addEventListener("click",()=>partnerAction(item,"suspend",suspend));actions.append(suspend);
+  const invite=el("button","INVITE PRIMARY CONTACT","approve");invite.type="button";invite.addEventListener("click",()=>invitePartner(item,invite));actions.append(invite);
+  const contactList=el("div",undefined,"partner-contact-list");const orgMembers=members.filter(m=>m.organization_id===item.id);if(orgMembers.length){for(const m of orgMembers){const label=(m.contact_email||"Linked account")+" · "+m.member_role.replace(/_/g," ").toUpperCase()+" · "+m.status.toUpperCase();contactList.append(el("p",label))}}else{contactList.append(el("p","No portal contacts assigned yet."))}card.append(contactList,actions);host.append(card);
  }
 }
+
+async function invitePartner(item,button){
+ const email=window.prompt("Email address for the primary organization contact:");if(!email)return;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){say("[data-partner-admin-status]","Enter a valid email address.");return}
+ button.disabled=true;say("[data-partner-admin-status]","Sending partner portal invitation…");
+ try{const{data,error}=await db.functions.invoke("tn-community-partner-invite",{body:{organization_id:item.id,email:email.trim(),member_role:"primary_contact"}});if(error)throw error;if(data?.error)throw new Error(data.error);say("[data-partner-admin-status]",data.message||"Partner contact invited.");await refreshPartners()}catch(e){say("[data-partner-admin-status]","Invitation failed: "+e.message)}finally{button.disabled=false}
+}
+
 async function partnerAction(item,action,button){
  if(button.disabled)return;let update={},eventType="",notes="";
  if(action==="verify"){const verified=item.verification_status!=="verified";if(!window.confirm(verified?"Mark this organization as verified? Confirm that its identity and representative have been checked.":"Revoke this organization's verification and remove it from the public directory?"))return;update=verified?{verification_status:"verified",verified_by:user.id,verified_at:new Date().toISOString(),is_published:false,updated_at:new Date().toISOString()}:{verification_status:"unverified",verified_by:null,verified_at:null,is_published:false,updated_at:new Date().toISOString()};eventType=verified?"verified":"verification_revoked"}
