@@ -1,0 +1,25 @@
+# Tacoma Nights video rendering worker
+
+This worker consumes `tn_clip_projects` rows in `queued` state, claims them atomically through `private.tn_claim_clip_project()`, downloads source media from the private `tn-production-private` bucket using short-lived signed URLs, renders an MP4 with FFmpeg, uploads the result back to the private bucket, and moves the project to `needs_review`.
+
+## Required Render environment variables
+
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY` — Render secret only; never commit or expose to the browser
+- `DATABASE_URL` — direct or pooler PostgreSQL connection string stored as a Render secret
+
+The worker requires outbound access to Supabase Storage and PostgreSQL. It uses a short polling loop and handles SIGTERM by finishing the current render before exiting.
+
+## Render service setup
+
+Create a **Background Worker** from this repository, branch `tacomanights-redesign`, root directory `video-worker`, build command `npm ci`, start command `npm start`. Add the three secrets above in the Render dashboard. The worker is intentionally not provisioned automatically because Render service creation may incur charges and requires credentials/secret configuration.
+
+## Rendering behavior
+
+- MP4/H.264/AAC, fast-start metadata
+- Vertical 9:16 (1080×1920), square 1:1 (1080×1080), widescreen 16:9 (1920×1080)
+- Optional SRT/VTT captions burned into the video
+- CrowRules intro/outro slates and Tacoma Nights lower-third branding
+- Private output; producer review and approval remain required
+
+Source video must be owned by CrowRules or explicitly authorized for editing and distribution. YouTube watch URLs are never treated as source files. The maximum clip range is 600 seconds. Large uploads use the private Supabase bucket; configure its maximum file size appropriately in Supabase Storage.
