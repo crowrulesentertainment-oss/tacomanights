@@ -22,6 +22,24 @@ if(!["published","ignored"].includes(x.status)){
  });
  main.append(artLabel,file,alt,upload);
 }
+if(!["published","ignored"].includes(x.status)){
+ const transcriptLabel=el("label","Transcript import · paste text or upload .VTT / .SRT / .TXT");
+ const transcript=el("textarea");transcript.value=x.transcript_text||"";transcript.placeholder="Paste a transcript here. Keep source timestamps where available (for example 00:04:12.500 --> 00:04:19.000).";transcript.rows=9;transcript.maxLength=180000;transcript.setAttribute("aria-label","Broadcast transcript");transcript.dataset.transcript="";
+ const transcriptFile=el("input");transcriptFile.type="file";transcriptFile.accept=".vtt,.srt,.txt,text/vtt,text/plain,application/x-subrip";transcriptFile.setAttribute("aria-label","Import transcript file");
+ transcriptFile.addEventListener("change",async()=>{const file=transcriptFile.files?.[0];if(!file)return;if(file.size>1024*1024){alert("Transcript file must be 1 MB or smaller.");transcriptFile.value="";return}transcript.value=await file.text();transcript.dataset.source=file.name.split(".").pop().toLowerCase()});
+ const transcriptActions=el("div",undefined,"record-actions");
+ const saveTranscript=el("button","SAVE TRANSCRIPT");saveTranscript.type="button";saveTranscript.addEventListener("click",()=>act("save-transcript",{id:x.id,transcript_text:transcript.value,transcript_source:transcript.dataset.source||"manual"},saveTranscript));
+ const analyze=el("button","ANALYZE TRANSCRIPT","primary");analyze.type="button";analyze.disabled=!(x.transcript_text||"").trim();analyze.addEventListener("click",async()=>{analyze.disabled=true;analyze.textContent="ANALYZING…";try{await request("save-transcript","POST",{id:x.id,transcript_text:transcript.value,transcript_source:transcript.dataset.source||"manual"});await request("analyze-transcript","POST",{id:x.id});await refresh()}catch(e){alert(e.message)}finally{analyze.disabled=false;analyze.textContent="ANALYZE TRANSCRIPT"}});
+ transcriptActions.append(saveTranscript,analyze);main.append(transcriptLabel,transcript,transcriptFile,transcriptActions);
+}
+if(Array.isArray(x.clip_recommendations)&&x.clip_recommendations.length){
+ const details=el("details",undefined,"postproduction-results"),summary=el("summary","SHORT-FORM CLIP IDEAS ("+x.clip_recommendations.length+")");details.append(summary);
+ x.clip_recommendations.forEach((clip,i)=>{const item=el("div",undefined,"clip-idea");item.append(el("strong",(i+1)+". "+clip.title),el("p",clip.hook),el("small",(clip.start_timestamp&&clip.end_timestamp?clip.start_timestamp+" – "+clip.end_timestamp:"Timestamp needs editor review")+" · "+(clip.platforms||[]).join(", ")),el("p",clip.rationale));details.append(item)});main.append(details);
+}
+if(Array.isArray(x.social_copy)&&x.social_copy.length){
+ const details=el("details",undefined,"postproduction-results"),summary=el("summary","SOCIAL CAPTIONS ("+x.social_copy.length+")");details.append(summary);
+ x.social_copy.forEach(post=>{details.append(el("strong",post.platform),el("p",post.caption))});main.append(details);
+}
 const match=el("div",undefined,"match-row"),sel=el("select");sel.setAttribute("aria-label","Match production episode");sel.append(new Option("Choose production episode…",""));episodes.forEach(ep=>sel.add(new Option((ep.episode_number?ep.episode_number+" · ":"")+ep.title,ep.id)));if(x.matched_episode_id)sel.value=x.matched_episode_id;const matchBtn=el("button","MATCH EPISODE");matchBtn.type="button";matchBtn.disabled=x.status==="published"||x.status==="ignored";matchBtn.addEventListener("click",()=>{if(!sel.value){alert("Choose the production episode to link.");return}act("match",{id:x.id,episode_id:sel.value},matchBtn)});match.append(sel,matchBtn);main.append(el("label","Production episode relationship"),match);
 if(x.generated_description||x.status==="needs_review"||x.status==="approved"||x.status==="published"){main.append(el("label","Producer-ready episode description"));const desc=el("textarea");desc.value=x.generated_description||"";desc.dataset.description="";main.append(desc);main.append(el("label","Chapter outline JSON · timestamps are null unless verified from source"));const chapters=el("textarea",undefined,"chapter-json");chapters.value=JSON.stringify(x.chapter_outline||[],null,2);chapters.dataset.chapters="";main.append(chapters)}
 const actions=el("div",undefined,"record-actions");
