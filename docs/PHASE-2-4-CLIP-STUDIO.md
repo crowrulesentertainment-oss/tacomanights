@@ -53,7 +53,7 @@ The UI records planned social schedules and tracks producer-confirmed publicatio
 
 ## Operational readiness update
 
-The retry/backoff migration is applied in Supabase as `20261203112002_phase_2_4_clip_retry_backoff_ops`. Live schema inspection confirmed `next_attempt_at`, `render_started_at`, `render_finished_at`, and `last_error_at`; queue indexes; staff-only table policies; and the private `private.tn_claim_clip_project()` function. Its execute grant is present for `service_role` (and the database owner). The function atomically claims one due job using `FOR UPDATE SKIP LOCKED`, increments attempts, and records render start time.
+The retry/backoff migration is applied in Supabase as `20261203112002_phase_2_4_clip_retry_backoff_ops` and tracked in `database/phase-2-4-clip-retry-backoff-ops.sql`. Live schema inspection confirmed `next_attempt_at`, `render_started_at`, `render_finished_at`, and `last_error_at`; queue indexes; staff-only table policies; and the private `private.tn_claim_clip_project()` function. Its execute grant is present for `service_role` (and the database owner). The function atomically claims one due job using `FOR UPDATE SKIP LOCKED`, increments attempts, and records render start time.
 
 Producer monitoring now refreshes every 15 seconds while the page is visible and supports manual refresh. Project cards show attempt counts, render start/finish, last error time, scheduled retry time, and a warning for renders running longer than 30 minutes. Manual retry resets the attempt counter and retry timestamps so a job that exhausted its automatic attempts can be deliberately requeued. Failed uploads now attempt to remove partial source and caption objects.
 
