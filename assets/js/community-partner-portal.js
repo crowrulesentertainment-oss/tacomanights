@@ -21,13 +21,89 @@ async function loadPortal(){authView(true);say("[data-user-email]",user.email||"
 organizations=[];for(const m of members||[]){const{data:org,error:orgError}=await db().from("tn_partner_organizations").select("id,name,slug,category,short_description,mission,description,service_areas,website,public_contact,status").eq("id",m.organization_id).maybeSingle();if(!orgError&&org){organizations.push({org,member:m})}}
 if(!organizations.length){$("[data-org-heading]").textContent="No active organization";say("[data-org-subheading]","Your account does not yet have active partner access. Contact the Tacoma Nights producer team if you believe this is an error.");return}
 $("[data-org-switch-wrap]").hidden=organizations.length<2;const select=$("[data-org-select]");select.replaceChildren();organizations.forEach((x,i)=>{const o=el("option",x.org.name);o.value=x.org.id;select.append(o);if(i===0)o.selected=true});select.onchange=()=>{const x=organizations.find(x=>x.org.id===select.value);if(x)activate(x)};activate(organizations[0])}
-function activate(item){current=item.org;membership=item.member;$("[data-org-heading]").textContent=current.name;$("[data-org-subheading]").textContent=(current.category||"Community Partner")+" · "+(current.status||"approved").toUpperCase();say("[data-member-role]",membership.member_role.replace(/_/g," ").toUpperCase());fillProfile();const editable=["primary_contact","administrator"].includes(membership.member_role);$("[data-profile-form]").querySelectorAll("input,textarea,button").forEach(n=>{n.disabled=!editable});if(!editable)say("[data-profile-status]","Your role can view the profile. A primary contact or organization administrator can make edits.");const requestedTab=new URLSearchParams(location.search).get("tab");setTab(["editorial","broadcast","messages","documents","impact","activity"].includes(requestedTab)?requestedTab:"profile");loadMessages();loadDocuments();loadActivity();loadEditorialItems();loadBroadcastParticipation();loadPartnerImpact()}
+function activate(item){current=item.org;membership=item.member;$("[data-org-heading]").textContent=current.name;$("[data-org-subheading]").textContent=(current.category||"Community Partner")+" · "+(current.status||"approved").toUpperCase();say("[data-member-role]",membership.member_role.replace(/_/g," ").toUpperCase());fillProfile();const editable=["primary_contact","administrator"].includes(membership.member_role);$("[data-profile-form]").querySelectorAll("input,textarea,button").forEach(n=>{n.disabled=!editable});if(!editable)say("[data-profile-status]","Your role can view the profile. A primary contact or organization administrator can make edits.");const requestedTab=new URLSearchParams(location.search).get("tab");setTab(["editorial","broadcast","messages","documents","impact","growth","activity"].includes(requestedTab)?requestedTab:"profile");loadMessages();loadDocuments();loadActivity();loadEditorialItems();loadBroadcastParticipation();loadPartnerImpact();loadGrowth()}
 function fillProfile(){const f=$("[data-profile-form]");if(!f)return;f.elements.name.value=current.name||"";f.elements.category.value=current.category||"";f.elements.short_description.value=current.short_description||"";f.elements.mission.value=current.mission||"";f.elements.description.value=current.description||"";f.elements.service_areas.value=Array.isArray(current.service_areas)?current.service_areas.join(", "):"";f.elements.website.value=current.website||"";f.elements.public_contact.value=current.public_contact||""}
 $("[data-profile-form]").addEventListener("submit",async e=>{e.preventDefault();if(!current||!["primary_contact","administrator"].includes(membership.member_role))return;const f=e.currentTarget,fd=new FormData(f),website=String(fd.get("website")||"").trim();if(website&&!/^https:\/\//i.test(website)){say("[data-profile-status]","Please use a secure https:// website address.");return}const patch={name:String(fd.get("name")).trim(),category:String(fd.get("category")||"").trim(),short_description:String(fd.get("short_description")||"").trim(),mission:String(fd.get("mission")||"").trim(),description:String(fd.get("description")||"").trim(),service_areas:String(fd.get("service_areas")||"").split(",").map(x=>x.trim()).filter(Boolean),website:website||null,public_contact:String(fd.get("public_contact")||"").trim()||null};const{error}=await db().from("tn_partner_organizations").update(patch).eq("id",current.id);if(error){say("[data-profile-status]",error.message);return}await db().from("tn_partner_activity").insert({organization_id:current.id,actor_id:user.id,activity_type:"profile_updated",summary:"Organization profile updated.",details:{fields:Object.keys(patch)},visible_to_partner:true});Object.assign(current,patch);say("[data-profile-status]","Your organization profile has been saved.");$("[data-org-heading]").textContent=current.name;await loadActivity()});
 async function loadMessages(){const host=$("[data-message-list]");host.replaceChildren(el("p","Loading your conversation…","portal-empty"));const{data,error}=await db().from("tn_partner_messages").select("id,sender_id,message,created_at").eq("organization_id",current.id).order("created_at",{ascending:true}).limit(200);host.replaceChildren();if(error){host.append(el("p",error.message,"portal-empty"));return}if(!data?.length){host.append(el("p","Your conversation with Tacoma Nights will appear here. Send the first message whenever you need to connect with the producer team.","portal-empty"));return}for(const m of data){const card=el("article",undefined,"portal-message"),head=el("div",undefined,"portal-message-head");head.append(el("strong",m.sender_id===user.id?"YOU":"PARTNER / TACOMA NIGHTS TEAM"),el("time",stamp(m.created_at)));card.append(head,el("p",m.message));host.append(card)}host.scrollTop=host.scrollHeight}
 $("[data-message-form]").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,body=String(new FormData(f).get("message")||"").trim();if(!body||!current)return;const{error}=await db().from("tn_partner_messages").insert({organization_id:current.id,sender_id:user.id,message:body});if(error){say("[data-message-status]",error.message);return}await db().from("tn_partner_activity").insert({organization_id:current.id,actor_id:user.id,activity_type:"message_sent",summary:"A message was sent to the Tacoma Nights producer desk.",details:{},visible_to_partner:true});f.reset();say("[data-message-status]","Message sent to the Tacoma Nights producer desk.");await loadMessages();await loadActivity()});
 async function loadDocuments(){const host=$("[data-document-list]");host.replaceChildren(el("p","Loading private files…","portal-empty"));const{data,error}=await db().from("tn_partner_documents").select("id,file_name,storage_path,mime_type,file_size,document_type,status,staff_notes,created_at").eq("organization_id",current.id).order("created_at",{ascending:false}).limit(100);host.replaceChildren();if(error){host.append(el("p",error.message,"portal-empty"));return}if(!data?.length){host.append(el("p","No documents have been shared yet.","portal-empty"));return}for(const d of data){const row=el("article",undefined,"portal-document"),copy=el("div"),name=el("strong",d.file_name),meta=el("small",d.document_type.replace(/_/g," ").toUpperCase()+" · "+Math.ceil(d.file_size/1024)+" KB · "+d.status.toUpperCase()),open=el("a","OPEN PRIVATE FILE ↗");copy.append(name,meta);if(d.staff_notes)copy.append(el("small","Producer note: "+d.staff_notes));open.href="#";open.addEventListener("click",async e=>{e.preventDefault();const tab=window.open("about:blank","_blank");const{data:link,error}=await db().storage.from("tn-community-partners").createSignedUrl(d.storage_path,300);if(error){tab?.close();say("[data-upload-status]",error.message);return}if(tab)tab.location=link.signedUrl;});row.append(copy,open);host.append(row)}}
 $("[data-upload-form]").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,fd=new FormData(f),file=fd.get("file");if(!(file instanceof File)||!file.size)return;if(file.size>52428800){say("[data-upload-status]","This file exceeds the 50 MB limit.");return}const allowed=["image/jpeg","image/png","image/webp","application/pdf","video/mp4","video/webm"];if(!allowed.includes(file.type)){say("[data-upload-status]","That file type is not supported.");return}say("[data-upload-status]","Uploading privately…");const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").slice(-120)||"partner-file";const path=current.id+"/"+crypto.randomUUID()+"-"+safeName;const uploaded=await db().storage.from("tn-community-partners").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});if(uploaded.error){say("[data-upload-status]",uploaded.error.message);return}const{error}=await db().from("tn_partner_documents").insert({organization_id:current.id,uploaded_by:user.id,file_name:file.name,storage_path:path,mime_type:file.type,file_size:file.size,document_type:fd.get("document_type"),status:"submitted"});if(error){say("[data-upload-status]","File uploaded but its record could not be saved. Contact Tacoma Nights support.");return}await db().from("tn_partner_activity").insert({organization_id:current.id,actor_id:user.id,activity_type:"document_uploaded",summary:"A private file was uploaded.",details:{file_name:file.name,document_type:fd.get("document_type")},visible_to_partner:true});f.reset();say("[data-upload-status]","Private file submitted for Tacoma Nights review.");await loadDocuments();await loadActivity()});
+
+async function loadGrowth(){
+ const host=$("[data-growth-campaign-list]"),kpis=$("[data-growth-kpis]"),tips=$("[data-growth-recommendations]"),form=$("[data-growth-preferences-form]");
+ if(!current||!host)return;
+ host.replaceChildren(el("p","Loading growth workspace…","portal-empty"));
+ const since=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+ const [campaigns,clicks,daily,prefs]=await Promise.all([
+  db().from("tn_partner_growth_campaigns").select("id,title,slug,campaign_type,status,starts_at,ends_at,staff_notes,created_at").eq("organization_id",current.id).order("created_at",{ascending:false}).limit(100),
+  db().from("tn_partner_campaign_clicks").select("campaign_id,clicked_at").eq("organization_id",current.id).gte("clicked_at",new Date(Date.now()-30*86400000).toISOString()).limit(10000),
+  db().from("tn_partner_analytics_daily").select("target_type,event_type,event_count").eq("organization_id",current.id).eq("referrer_host","__all__").gte("activity_date",since),
+  db().from("tn_partner_growth_preferences").select("growth_tips_opt_in,digest_frequency,campaign_reminders,audience_growth_tips").eq("organization_id",current.id).maybeSingle()
+ ]);
+ const failed=[campaigns,clicks,daily,prefs].find(x=>x.error);
+ if(failed){host.replaceChildren(el("p",failed.error.message,"portal-empty"));return}
+ const rows=campaigns.data||[],clickRows=clicks.data||[],metrics=daily.data||[];
+ const profile=metrics.filter(x=>x.target_type==="profile"&&x.event_type==="profile_view").reduce((n,x)=>n+Number(x.event_count||0),0);
+ const eventViews=metrics.filter(x=>x.target_type==="event"&&x.event_type==="event_view").reduce((n,x)=>n+Number(x.event_count||0),0);
+ const active=rows.filter(x=>x.status==="active").length;
+ const clicks30=clickRows.length;
+ if(kpis){kpis.replaceChildren();[["ACTIVE CAMPAIGNS",active],["CAMPAIGN CLICKS · 30 DAYS",clicks30],["PROFILE VIEWS · 30 DAYS",profile],["EVENT VIEWS · 30 DAYS",eventViews]].forEach(([label,value])=>{const c=el("div",undefined,"portal-impact-stat");c.append(el("strong",Number(value).toLocaleString()),el("small",label));kpis.append(c)})}
+ host.replaceChildren();
+ if(!rows.length)host.append(el("p","You have not created a campaign yet. Submit your first campaign above; Tacoma Nights staff will review it before publication.","portal-empty"));
+ for(const item of rows){
+  const card=el("article",undefined,"portal-activity"),head=el("div",undefined,"portal-message-head");
+  head.append(el("strong",item.title),el("small",item.status.replace(/_/g," ").toUpperCase()));
+  card.append(head,el("p",item.campaign_type.replace(/_/g," ").toUpperCase()+" · "+clickRows.filter(x=>x.campaign_id===item.id).length+" clicks in the last 30 days"));
+  if(item.staff_notes)card.append(el("p","Producer note: "+item.staff_notes));
+  if(item.status==="active"){
+   const url=new URL("../campaign/",location.href);url.searchParams.set("slug",item.slug);
+   const link=el("a","OPEN PUBLIC CAMPAIGN ↗");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";
+   const copy=el("button","COPY TRACKABLE LINK","portal-text-button");copy.type="button";copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url.href);say("[data-growth-campaign-status]","Campaign link copied.")}catch{say("[data-growth-campaign-status]",url.href)}});
+   card.append(link,copy);
+  }else if(item.status==="pending_review")card.append(el("small","Awaiting Tacoma Nights review."));
+  host.append(card);
+ }
+ if(tips){
+  tips.replaceChildren();
+  const recommendations=[];
+  if(profile===0)recommendations.push("Complete your organization profile and share its public directory address with your members.");
+  else recommendations.push("Your profile recorded "+profile+" views in the last 30 days. Add a clear next step so visitors know how to connect.");
+  if(eventViews===0)recommendations.push("Submit an upcoming community event to give people a timely reason to engage.");
+  else recommendations.push("Your events recorded "+eventViews+" views. Share the approved event campaign link in your newsletters and social channels.");
+  if(!active)recommendations.push("Create a campaign and submit it for review to get a trackable link you can share.");
+  if(clicks30===0&&active)recommendations.push("Your active campaigns have not recorded clicks in the last 30 days. Try sharing the campaign link through your own channels.");
+  recommendations.forEach(t=>tips.append(el("p",t,"portal-growth-tip")));
+ }
+ if(form){
+  const p=prefs.data||{growth_tips_opt_in:false,digest_frequency:"monthly",campaign_reminders:true,audience_growth_tips:true};
+  form.elements.growth_tips_opt_in.checked=!!p.growth_tips_opt_in;form.elements.digest_frequency.value=p.digest_frequency||"monthly";
+  form.elements.campaign_reminders.checked=p.campaign_reminders!==false;form.elements.audience_growth_tips.checked=p.audience_growth_tips!==false;
+  const canEdit=["primary_contact","administrator"].includes(membership.member_role);
+  form.querySelectorAll("input,select,button").forEach(n=>n.disabled=!canEdit);
+  if(!canEdit)say("[data-growth-preferences-status]","A primary contact or organization administrator manages campaign and outreach preferences.");
+ }
+}
+$("[data-growth-campaign-form]").addEventListener("submit",async e=>{
+ e.preventDefault();if(!current||!["primary_contact","administrator"].includes(membership.member_role))return;
+ const f=e.currentTarget,fd=new FormData(f),title=String(fd.get("title")||"").trim(),destination=String(fd.get("destination_url")||"").trim();
+ if(!/^https:\/\//i.test(destination)){say("[data-growth-campaign-status]","Use a secure https:// destination website.");return}
+ const slugBase=title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,58)||"community-campaign";
+ const slug=slugBase+"-"+crypto.randomUUID().slice(0,6);
+ const starts=fd.get("starts_at")?new Date(fd.get("starts_at")).toISOString():null,ends=fd.get("ends_at")?new Date(fd.get("ends_at")).toISOString():null;
+ if(starts&&ends&&new Date(ends)<=new Date(starts)){say("[data-growth-campaign-status]","The end date must be after the start date.");return}
+ say("[data-growth-campaign-status]","Submitting campaign for producer review…");
+ const{error}=await db().from("tn_partner_growth_campaigns").insert({organization_id:current.id,created_by:user.id,title,slug,campaign_type:fd.get("campaign_type"),goal:String(fd.get("goal")||"").trim(),message:String(fd.get("message")||"").trim(),destination_url:destination,cta_label:String(fd.get("cta_label")||"LEARN MORE").trim().slice(0,40),starts_at:starts,ends_at:ends,status:"pending_review"});
+ if(error){say("[data-growth-campaign-status]",error.message);return}
+ await db().from("tn_partner_activity").insert({organization_id:current.id,actor_id:user.id,activity_type:"growth_campaign_submitted",summary:"A partner growth campaign was submitted for Tacoma Nights review.",details:{title,campaign_type:fd.get("campaign_type")},visible_to_partner:true});
+ f.reset();say("[data-growth-campaign-status]","Campaign submitted. Tacoma Nights must approve it before its public tracking link becomes active.");await loadGrowth();await loadActivity();
+});
+$("[data-growth-preferences-form]").addEventListener("submit",async e=>{
+ e.preventDefault();if(!current||!["primary_contact","administrator"].includes(membership.member_role))return;
+ const f=e.currentTarget,fd=new FormData(f),patch={organization_id:current.id,updated_by:user.id,growth_tips_opt_in:fd.get("growth_tips_opt_in")==="on",digest_frequency:fd.get("digest_frequency"),campaign_reminders:fd.get("campaign_reminders")==="on",audience_growth_tips:fd.get("audience_growth_tips")==="on",updated_at:new Date().toISOString()};
+ const{error}=await db().from("tn_partner_growth_preferences").upsert(patch,{onConflict:"organization_id"});
+ say("[data-growth-preferences-status]",error?error.message:"Growth preferences saved. Scheduled check-ins are delivered inside your partner portal.");if(!error)await loadGrowth();
+});
+
 async function loadPartnerImpact(){
  if(!current)return;
  const host=$("[data-partner-event-list]"),reportsHost=$("[data-partner-impact-reports]"),summary=$("[data-partner-impact-summary]");
