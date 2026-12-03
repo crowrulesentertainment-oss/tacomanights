@@ -97,5 +97,5 @@ The hosted Supabase project was updated using the SQL in [phase-2-1-editorial-au
 - The production episode picker is available to active Tacoma Nights staff through the new staff-read policy. Production team members can read editorial items through the new production-team policy.
 - The public website still only displays records with `status='published'` through the existing public content RLS policy.
 - Artwork uploads are public assets by design. Do not upload private footage, raw recordings or sensitive documents to the artwork bucket.
-- The scheduled worker processes up to 100 due draft items per run. Invalid timestamps are skipped and logged as warnings rather than blocking other items.
+- The scheduled worker processes up to 100 due draft items per run. Invalid timestamps are excluded using PostgreSQL's input validator, and future items do not block due items from being processed.
 - The repository SQL script documents the hosted change. It is not a generated Supabase CLI migration-history entry.
