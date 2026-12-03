@@ -96,3 +96,17 @@ The cinematic show hub now consumes the existing Tacoma Nights data services ins
 If YouTube discovery reports that it is not configured, add the YouTube Data API key as the Supabase Edge Function secret `YOUTUBE_API_KEY`. Never place that key in `assets/js/config.js` or any browser asset. The manual Content Studio schedule remains available as a fallback.
 
 Implementation details: [Phase 2 dynamic TV guide](docs/PHASE-2-DYNAMIC-TV.md).
+
+## Phase 2.1 — Television programming & editorial automation
+
+Phase 2.1 connects the existing Content Studio and Production Headquarters:
+
+- A unified programming view combines production-calendar events with scheduled editorial publishing.
+- Episodes can be associated with segments, articles, perspectives and spotlights through existing `tn_content.metadata`.
+- Content Studio supports scheduled publishing in Tacoma / Pacific time.
+- A one-minute Supabase Cron worker publishes due draft content automatically.
+- Editorial artwork can be uploaded to a dedicated staff-write / public-read image bucket with alt text.
+- The Production Headquarters overview shows scheduled, published, in-review and ready-to-publish editorial counts.
+- Existing production tables and staff roles are reused; no new content tables were created.
+
+Implementation guide: [Phase 2.1 — Editorial Automation](docs/PHASE-2-1-EDITORIAL-AUTOMATION.md). Hosted SQL script: [database/phase-2-1-editorial-automation.sql](database/phase-2-1-editorial-automation.sql).
