@@ -29,6 +29,7 @@ create table if not exists public.tn_broadcast_archive (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table public.tn_broadcast_archive add column if not exists artwork_alt text;
 create index if not exists tn_broadcast_archive_status_idx on public.tn_broadcast_archive(status, discovered_at desc);
 create index if not exists tn_broadcast_archive_episode_idx on public.tn_broadcast_archive(matched_episode_id);
 alter table public.tn_broadcast_archive enable row level security;
