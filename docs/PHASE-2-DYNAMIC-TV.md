@@ -38,7 +38,7 @@ No new table or migration is required. Episode metadata is stored in the existin
 }
 ```
 
-The premiere date/time field is entered in the editor's local timezone and stored as an ISO timestamp. Public pages read only published rows. Drafts and archived content do not appear in the public premiere or newsroom feeds.
+The premiere date/time field is interpreted in the Tacoma / America/Los_Angeles timezone regardless of the editor computer's local timezone, then stored as an ISO timestamp. The existing `original`, `spotlight`, and `perspective` content types are used for segments; the public homepage displays published records from those types. No new content-type constraint value is introduced. Public pages read only published rows. Drafts and archived content do not appear in the public premiere or newsroom feeds.
 
 ## Public experience
 
