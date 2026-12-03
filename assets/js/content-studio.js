@@ -3,7 +3,7 @@ const cfg=window.TACOMA_NIGHTS_CONFIG||{},db=window.__tnSupabaseClient||(window.
 const $=s=>document.querySelector(s),node=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
 let user=null,items=[],submissions=[];
 const say=(sel,msg)=>{const el=$(sel);if(el)el.textContent=msg};
-const typeNames={episode:"EPISODE",article:"NEWSROOM",event:"EVENT",original:"253 ORIGINAL",spotlight:"SPOTLIGHT",perspective:"PERSPECTIVE",announcement:"ANNOUNCEMENT"};
+const typeNames={episode:"EPISODE",article:"NEWSROOM",event:"EVENT",original:"SEGMENT / 253 ORIGINAL",spotlight:"SPOTLIGHT",perspective:"PERSPECTIVE",announcement:"ANNOUNCEMENT"};
 function access(msg){say("[data-desk-access]",msg)}
 async function boot(){if(!db){access("Supabase configuration is unavailable. Contact the site administrator.");return}
 try{const{data,error}=await db.auth.getSession();if(error)throw error;if(!data.session){access("Sign in through Tacoma Nights membership to access the private content studio.");return}
