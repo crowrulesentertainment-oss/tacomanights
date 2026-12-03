@@ -12,3 +12,5 @@
 .premiere-chat{margin-top:20px;border-top:1px solid #ffffff20;padding-top:14px}.premiere-chat h4{font-size:10px;letter-spacing:.14em;color:#c8a56a;margin:0 0 10px}.premiere-chat iframe{width:100%;height:360px;border:0;background:#090d13;border-radius:3px}
 
 .dynamic-episode-link{display:block;color:#c8a56a;font-size:10px;letter-spacing:.08em;margin:8px 0 2px}.dynamic-card>img{width:100%;height:175px;object-fit:cover;display:block}
+
+.archive-extra{margin:10px 0;color:#c9c9ce;font-size:12px}.archive-extra summary{cursor:pointer;color:#d6b879;letter-spacing:.04em}.archive-extra ol,.archive-extra ul{padding-left:20px;line-height:1.7}.archive-extra li{margin:4px 0}
