@@ -30,6 +30,7 @@
 <a class="rail-link" href="#library"><span>02</span> Content library</a>
 <a class="rail-link" href="#composer"><span>03</span> Story composer</a>
 <a class="rail-link" href="#submissions"><span>04</span> Community submissions</a>
+<a class="rail-link" href="../../production/"><span>05</span> Production HQ ↗</a>
 <a class="rail-link" href="#scenic"><span>05</span> Scenic monitor</a>
 <div class="rail-foot"><span class="live-dot"></span> PRIVATE NETWORK<br><small>Management access verified</small></div>
 </aside>
@@ -41,13 +42,14 @@
 <article class="stat-card"><span>PUBLISHED</span><strong data-stat-published>—</strong><small>Publicly available</small></article>
 <article class="stat-card"><span>DRAFTS</span><strong data-stat-draft>—</strong><small>Still in production</small></article>
 <article class="stat-card accent"><span>NEEDS REVIEW</span><strong data-stat-pending>—</strong><small>Community submissions</small></article>
+<article class="stat-card"><span>SCHEDULED</span><strong data-stat-scheduled>—</strong><small>Automatic publishing queue</small></article>
 </div>
 </section>
 <section class="workspace-section" id="library">
 <div class="section-top"><div><span class="micro">02 / CONTENT LIBRARY</span><h2>The story vault.</h2><p>Find, edit, publish or archive any item in the network.</p></div><button class="solid-btn" type="button" data-new-content>＋ CREATE CONTENT</button></div>
 <div class="filter-bar"><label class="search-field"><span>⌕</span><input type="search" placeholder="Search titles, slugs and descriptions…" data-search aria-label="Search content"></label>
 <select data-type-filter aria-label="Filter by content type"><option value="all">All content types</option><option value="episode">Episodes</option><option value="article">Newsroom</option><option value="event">Events</option><option value="original">Original / Segment</option><option value="spotlight">Spotlights</option><option value="perspective">Perspectives</option><option value="announcement">Announcements</option></select>
-<select data-status-filter aria-label="Filter by status"><option value="all">All statuses</option><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select>
+<select data-status-filter aria-label="Filter by status"><option value="all">All statuses</option><option value="draft">Draft / Ready</option><option value="scheduled">Scheduled</option><option value="published">Published</option><option value="archived">Archived</option></select>
 </div>
 <div class="library-head"><span data-library-count>LOADING LIBRARY…</span><span>SELECT AN ITEM TO EDIT</span></div>
 <div class="library-grid" data-library><div class="loading-card">Opening the story vault…</div></div>
@@ -59,15 +61,19 @@
 <input type="hidden" name="id">
 <div class="form-heading"><span class="micro">CONTENT DETAILS</span><span class="required-note">* REQUIRED</span></div>
 <div class="form-grid">
-<label>Content type *<select name="content_type" required><option value="episode">Episode</option><option value="article">Newsroom article</option><option value="event">Community event</option><option value="original">253 Original</option><option value="spotlight">Community spotlight</option><option value="perspective">Perspective</option><option value="announcement">Announcement</option></select></label>
+<label>Content type *<select name="content_type" required><option value="episode">Episode</option><option value="article">Newsroom article</option><option value="event">Community event</option><option value="original">Original / Segment</option><option value="spotlight">Community spotlight</option><option value="perspective">Perspective</option><option value="announcement">Announcement</option></select></label>
 <label>Publication status<select name="status"><option value="draft">Save as draft</option><option value="published">Publish now</option><option value="archived">Archived</option></select></label>
 <label class="wide">Story title *<input name="title" required maxlength="180" placeholder="Give this story a strong headline"></label>
 <label>URL slug *<input name="slug" required maxlength="180" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="your-story-title"><small>Lowercase letters, numbers and hyphens.</small></label>
-<label>Featured image URL<input name="image_url" type="url" maxlength="1000" placeholder="https://…"></label>
+<label>Featured image URL<input name="image_url" type="url" maxlength="1000" placeholder="https://…"><small>Paste an existing public image URL or upload artwork below.</small></label>
+<label>Upload episode / segment artwork<input name="artwork_file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><small>JPG, PNG, WebP or AVIF · up to 10 MB.</small></label>
+<label>Artwork alt text<input name="artwork_alt" maxlength="180" placeholder="Describe the image for accessibility"></label>
 <label class="wide">Short description<textarea name="excerpt" rows="3" maxlength="500" placeholder="A concise introduction for cards and search results."></textarea></label>
 <label class="wide">Story / episode body<textarea name="body" rows="9" maxlength="30000" placeholder="Write the full story, episode notes, event details or announcement…"></textarea></label>
 <label class="wide">Related video URL<input name="video_url" type="url" maxlength="1000" placeholder="https://youtube.com/watch?v=…"></label>
-<label>Premiere date &amp; time<input name="premiere_at" type="datetime-local"><small>For future YouTube premieres, use Tacoma local time (Pacific).</small></label>
+<label>Premiere date &amp; time<input name="premiere_at" type="datetime-local"><small>For YouTube premieres, use Tacoma local time (Pacific).</small></label>
+<label>Automatic publish date &amp; time<input name="scheduled_publish_at" type="datetime-local"><small>Save as Draft. The publishing worker checks every minute and publishes when due (Pacific time).</small></label>
+<label class="wide">Link to production episode<select name="production_episode_id"><option value="">No linked production episode</option></select><small>Connect this story or segment to an episode in Production Headquarters.</small></label>
 <label>YouTube video ID<input name="youtube_video_id" maxlength="11" pattern="[A-Za-z0-9_-]{11}" placeholder="11-character video ID"><small>Required to link the premiere to its YouTube video.</small></label>
 <label class="wide"><span><input name="live_chat_enabled" type="checkbox" value="true"> Enable live-chat link when YouTube makes chat available</span></label>
 <label class="wide">Additional metadata <textarea name="metadata" rows="3" placeholder='Optional JSON, e.g. {"show":"Tacoma Nights","episode_number":"01"}'></textarea><small>Optional structured details. Leave blank if not needed.</small></label>
