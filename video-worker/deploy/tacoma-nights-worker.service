@@ -1,0 +1,24 @@
+[Unit]
+Description=Tacoma Nights Clip Rendering Worker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tnworker
+Group=tnworker
+WorkingDirectory=/opt/tacoma-nights/video-worker
+EnvironmentFile=/etc/tacoma-nights-worker.env
+ExecStart=/usr/bin/node /opt/tacoma-nights/video-worker/worker.js
+Restart=always
+RestartSec=10
+KillSignal=SIGTERM
+TimeoutStopSec=3600
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/tmp /var/lib/tnworker
+
+[Install]
+WantedBy=multi-user.target
