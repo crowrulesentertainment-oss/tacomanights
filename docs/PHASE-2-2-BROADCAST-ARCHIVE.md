@@ -94,10 +94,10 @@ Published entries display chapter outlines and linked approved segments. Existin
 
 ## Verification
 
-- Edge Function deployed and returned HTTP 200 for the live YouTube scan.
-- First broad scan detected six completed CrowRules TV streams. Those were Back Deck Live, not Tacoma Nights, and were marked ignored.
-- Discovery was tightened to require `Tacoma Nights` in the video title, in addition to the YouTube search query, to avoid cross-show contamination.
-- Second scan completed successfully after the correction.
+- Edge Function deployed and returned HTTP 200 for live YouTube scans.
+- The first broad scan detected six completed CrowRules TV streams. Those were Back Deck Live, not Tacoma Nights, and were marked ignored.
+- Discovery was tightened to require `Tacoma Nights` in the video title and an actual YouTube live-stream end timestamp.
+- The corrected uploads-playlist scan discovered four Tacoma Nights broadcasts and left them private in the `discovered` queue. The six Back Deck Live records remain `ignored`.
 - The cron schedule is every five minutes.
 - Public archive JavaScript and producer dashboard JavaScript passed syntax validation.
 - No broadcasts have been approved or published by this automation; producer approval remains required.
