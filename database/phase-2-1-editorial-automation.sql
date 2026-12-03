@@ -52,33 +52,35 @@ set search_path = ''
 as $function$
 declare
   v_row record;
-  v_publish_at timestamptz;
   v_published integer := 0;
   v_rows integer := 0;
 begin
   for v_row in
-    select c.id, c.metadata ->> 'scheduled_publish_at' as scheduled_at
+    select c.id,
+      case
+        when pg_catalog.pg_input_is_valid(c.metadata ->> 'scheduled_publish_at', 'timestamp with time zone')
+        then (c.metadata ->> 'scheduled_publish_at')::timestamptz
+        else null
+      end as publish_at
     from public.tn_content c
     where c.status = 'draft'
       and c.metadata ? 'scheduled_publish_at'
-    order by c.created_at
+      and case
+        when pg_catalog.pg_input_is_valid(c.metadata ->> 'scheduled_publish_at', 'timestamp with time zone')
+        then (c.metadata ->> 'scheduled_publish_at')::timestamptz <= pg_catalog.now()
+        else false
+      end
+    order by publish_at
     limit 100
   loop
-    begin
-      v_publish_at := v_row.scheduled_at::timestamptz;
-      if v_publish_at <= pg_catalog.now() then
-        update public.tn_content
-        set status = 'published',
-            published_at = coalesce(published_at, v_publish_at),
-            updated_at = pg_catalog.now()
-        where id = v_row.id
-          and status = 'draft';
-        get diagnostics v_rows = row_count;
-        v_published := v_published + v_rows;
-      end if;
-    exception when others then
-      raise warning 'Skipping invalid scheduled publish timestamp for content %', v_row.id;
-    end;
+    update public.tn_content
+    set status = 'published',
+        published_at = coalesce(published_at, v_row.publish_at),
+        updated_at = pg_catalog.now()
+    where id = v_row.id
+      and status = 'draft';
+    get diagnostics v_rows = row_count;
+    v_published := v_published + v_rows;
   end loop;
   return v_published;
 end;
