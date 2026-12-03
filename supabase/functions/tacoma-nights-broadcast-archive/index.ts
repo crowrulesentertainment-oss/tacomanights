@@ -33,13 +33,27 @@ async function sync(origin: string | null) {
   const { data: claimed, error: claimError } = await db.rpc("tn_claim_broadcast_archive_sync");
   if (claimError) throw claimError;
   if (claimed !== true) return reply({ok:true,skipped:true,message:"A broadcast scan ran recently. Try again in a few minutes."},200,origin);
-  const search = new URL("https://www.googleapis.com/youtube/v3/search");
-  for (const [k,v] of Object.entries({part:"snippet",channelId:CHANNEL_ID,type:"video",eventType:"completed",order:"date",q:"Tacoma Nights",maxResults:"25",publishedAfter:new Date(Date.now()-45*86400000).toISOString(),key:YOUTUBE_KEY})) search.searchParams.set(k,v);
-  const sr = await fetch(search,{signal:AbortSignal.timeout(12000)});
-  const sd = await sr.json().catch(()=>({}));
-  if (!sr.ok) throw new Error(sd?.error?.message || "YouTube completed-broadcast search failed.");
-  const ids = (sd.items ?? []).map((x:any)=>String(x.id?.videoId ?? "")).filter((x:string)=>videoPattern.test(x));
-  if (!ids.length) return reply({ok:true,discovered:0,message:"No newly completed public broadcasts were found."},200,origin);
+  // Use the channel uploads playlist rather than search.list. These three read calls
+  // cost far fewer YouTube quota units and are safe to poll every five minutes.
+  const channelUrl = new URL("https://www.googleapis.com/youtube/v3/channels");
+  channelUrl.searchParams.set("part","contentDetails");
+  channelUrl.searchParams.set("id",CHANNEL_ID);
+  channelUrl.searchParams.set("key",YOUTUBE_KEY);
+  const cr = await fetch(channelUrl,{signal:AbortSignal.timeout(10000)});
+  const cd = await cr.json().catch(()=>({}));
+  if(!cr.ok)throw new Error(cd?.error?.message||"YouTube channel lookup failed.");
+  const uploadsId=cd.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
+  if(!uploadsId)throw new Error("The CrowRules TV uploads playlist could not be resolved.");
+  const playlistUrl = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
+  playlistUrl.searchParams.set("part","snippet,contentDetails");
+  playlistUrl.searchParams.set("playlistId",uploadsId);
+  playlistUrl.searchParams.set("maxResults","50");
+  playlistUrl.searchParams.set("key",YOUTUBE_KEY);
+  const pr = await fetch(playlistUrl,{signal:AbortSignal.timeout(10000)});
+  const pd = await pr.json().catch(()=>({}));
+  if(!pr.ok)throw new Error(pd?.error?.message||"YouTube uploads playlist lookup failed.");
+  const ids = (pd.items ?? []).map((x:any)=>String(x.contentDetails?.videoId ?? x.snippet?.resourceId?.videoId ?? "")).filter((x:string)=>videoPattern.test(x));
+  if (!ids.length) return reply({ok:true,discovered:0,message:"No recent public uploads were found."},200,origin);
   const detailsUrl = new URL("https://www.googleapis.com/youtube/v3/videos");
   detailsUrl.searchParams.set("part","snippet,liveStreamingDetails,contentDetails,status");
   detailsUrl.searchParams.set("id",ids.join(","));
@@ -57,8 +71,9 @@ async function sync(origin: string | null) {
     const description=String(v.snippet?.description ?? "").slice(0,5000);
     if (!title.toLowerCase().includes("tacoma nights")) continue;
     const live=v.liveStreamingDetails ?? {};
+    if(!live.actualEndTime)continue;
     const start=live.actualStartTime ?? live.scheduledStartTime ?? null;
-    const end=live.actualEndTime ?? null;
+    const end=live.actualEndTime;
     let match:any=null,method="unmatched";
     const exact=(episodes ?? []).filter((e:any)=>normalize(e.title)===normalize(title));
     if(exact.length===1){match=exact[0];method="title_exact";}
