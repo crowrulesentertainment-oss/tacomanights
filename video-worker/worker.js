@@ -3,7 +3,10 @@ import pg from "pg";
 import ffmpegPath from "ffmpeg-static";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile, stat } from "node:fs/promises";
+import { createReadStream, createWriteStream } from "node:fs";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
@@ -18,7 +21,8 @@ process.on("SIGTERM",()=>{stopping=true;console.log("SIGTERM received; finish cu
 process.on("SIGINT",()=>{stopping=true;});
 const esc=(s)=>String(s||"").replace(/\\/g,"\\\\").replace(/:/g,"\\:").replace(/'/g,"\\'").replace(/%/g,"\\%");
 async function signed(bucket,key){const{data,error}=await supabase.storage.from(bucket).createSignedUrl(key,3600);if(error)throw error;return data.signedUrl}
-async function download(url,file){const r=await fetch(url);if(!r.ok)throw new Error("Source download failed: HTTP "+r.status);const b=Buffer.from(await r.arrayBuffer());await writeFile(file,b)}
+async function download(url,file){const r=await fetch(url);if(!r.ok||!r.body)throw new Error("Source download failed: HTTP "+r.status);await pipeline(Readable.fromWeb(r.body),createWriteStream(file))}
+async function uploadFile(file,bucket,key,mime){const info=await stat(file),url=process.env.SUPABASE_URL.replace(/\\/$/,"")+"/storage/v1/object/"+bucket+"/"+key.split("/").map(encodeURIComponent).join("/");const response=await fetch(url,{method:"POST",headers:{authorization:"Bearer "+process.env.SUPABASE_SERVICE_ROLE_KEY,apikey:process.env.SUPABASE_SERVICE_ROLE_KEY,"content-type":mime,"content-length":String(info.size),"x-upsert":"false"},body:createReadStream(file),duplex:"half"});if(!response.ok)throw new Error("Private output upload failed: HTTP "+response.status+" "+(await response.text()).slice(0,500))}
 async function render(job){const dir=await mkdtemp(path.join(tmpdir(),"tn-clip-"));try{
  const src=path.join(dir,"source"),out=path.join(dir,"render.mp4");await download(await signed(job.source_bucket,job.source_path),src);
  let caption=null;if(job.captions_enabled&&job.caption_bucket&&job.caption_path){caption=path.join(dir,job.caption_path.toLowerCase().endsWith(".vtt")?"captions.vtt":"captions.srt");await download(await signed(job.caption_bucket,job.caption_path),caption);}
@@ -35,8 +39,8 @@ async function render(job){const dir=await mkdtemp(path.join(tmpdir(),"tn-clip-"
  const parts=[];if(job.intro_enabled)parts.push("[intro]");parts.push("[main]");if(job.outro_enabled)parts.push("[outro]");filters.push(parts.join("")+"concat=n="+parts.length+":v=1:a=0[vout]");
  args.push("-filter_complex",filters.join(";"),"-map","[vout]","-map","0:a?","-af","apad","-shortest","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",out);
  await exec(ffmpegPath,args,{maxBuffer:8*1024*1024,timeout:1000*60*60});
- const data=await readFile(out),key=job.created_by+"/clip-projects/"+job.id+"/final-"+Date.now()+".mp4";
- const{error:uploadError}=await supabase.storage.from("tn-production-private").upload(key,data,{contentType:"video/mp4",upsert:false});if(uploadError)throw uploadError;
+ const key=job.created_by+"/clip-projects/"+job.id+"/final-"+Date.now()+".mp4";
+ await uploadFile(out,"tn-production-private",key,"video/mp4");
  const{error:updateError}=await supabase.from("tn_clip_projects").update({status:"needs_review",output_bucket:"tn-production-private",output_path:key,render_error:null,updated_at:new Date().toISOString()}).eq("id",job.id).eq("status","rendering");if(updateError)throw updateError;
  console.log("Rendered clip",job.id);
  }finally{await rm(dir,{recursive:true,force:true})}}
