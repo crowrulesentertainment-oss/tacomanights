@@ -161,39 +161,6 @@ for select to authenticated using (public.tn_is_community_partner_member(id));
 drop policy if exists "tn cp staff manage orgs" on public.tn_community_partners;
 create policy "tn cp staff manage orgs" on public.tn_community_partners
 for all to authenticated using (public.tn_is_staff()) with check (public.tn_is_staff());
-drop policy if exists "tn cp members update own org" on public.tn_community_partners;
-create policy "tn cp members update own org" on public.tn_community_partners
-for update to authenticated using (public.tn_is_community_partner_member(id))
-with check (public.tn_is_community_partner_member(id) and status in ('approved','featured'));
-
--- Partner managers may edit public-facing profile copy, never approval or identity controls.
-create or replace function public.tn_cp_guard_partner_profile_update()
-returns trigger language plpgsql security invoker set search_path = public
-as $
-begin
-  if not public.tn_is_staff() and (
-    new.id is distinct from old.id
-    or new.slug is distinct from old.slug
-    or new.organization_name is distinct from old.organization_name
-    or new.category is distinct from old.category
-    or new.status is distinct from old.status
-    or new.is_published is distinct from old.is_published
-    or new.featured_until is distinct from old.featured_until
-    or new.approved_at is distinct from old.approved_at
-    or new.approved_by is distinct from old.approved_by
-    or new.created_at is distinct from old.created_at
-  ) then
-    raise exception 'Only Tacoma Nights staff may change partner approval, identity, or publication controls';
-  end if;
-  return new;
-end;
-$;
-revoke all on function public.tn_cp_guard_partner_profile_update() from public, anon;
-grant execute on function public.tn_cp_guard_partner_profile_update() to authenticated;
-drop trigger if exists tn_cp_guard_partner_profile_update on public.tn_community_partners;
-create trigger tn_cp_guard_partner_profile_update before update on public.tn_community_partners
-for each row execute function public.tn_cp_guard_partner_profile_update();
-
 drop policy if exists "tn cp application public submit" on public.tn_community_partner_applications;
 create policy "tn cp application public submit" on public.tn_community_partner_applications
 for insert to anon,authenticated with check (status = 'received' and reviewed_by is null and reviewed_at is null and partner_id is null);
@@ -271,7 +238,7 @@ grant select on public.tn_community_partners to anon,authenticated;
 grant insert (organization_name,category,contact_name,contact_email,contact_phone,website_url,mission,community_served,partnership_goals,interests,status) on public.tn_community_partner_applications to anon,authenticated;
 grant select,update on public.tn_community_partner_applications to authenticated;
 grant select,insert,update,delete on public.tn_community_partner_members to authenticated;
-grant insert,update on public.tn_community_partners to authenticated;
+grant select,insert,update,delete on public.tn_community_partners to authenticated;
 grant select,insert,update on public.tn_community_partner_stories to authenticated;
 grant select,insert,update on public.tn_community_partner_events to authenticated;
 grant select,insert,update on public.tn_community_partner_interviews to authenticated;
