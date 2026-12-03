@@ -9,6 +9,7 @@ create table if not exists public.tn_broadcast_archive (
   title text not null,
   description text not null default '',
   thumbnail_url text,
+  artwork_alt text,
   watch_url text not null,
   published_at timestamptz,
   actual_start_at timestamptz,
