@@ -36,7 +36,8 @@ create table if not exists public.tn_clip_projects (
  constraint tn_clip_title_length check (char_length(title) between 3 and 180),
  constraint tn_clip_social_posts_array check (jsonb_typeof(social_posts) = 'array')
 );
-create index if not exists tn_clip_projects_queue_idx on public.tn_clip_projects(status,created_at) where status in ('queued','rendering');
+alter table public.tn_clip_projects add column if not exists next_attempt_at timestamptz;
+create index if not exists tn_clip_projects_queue_idx on public.tn_clip_projects(status,next_attempt_at,created_at) where status in ('queued','rendering');
 create index if not exists tn_clip_projects_creator_idx on public.tn_clip_projects(created_by,created_at desc);
 alter table public.tn_clip_projects enable row level security;
 drop policy if exists "tn clip staff read" on public.tn_clip_projects;
@@ -53,7 +54,7 @@ returns setof public.tn_clip_projects language plpgsql security definer set sear
 as $$
 begin
  return query with candidate as (
-  select id from public.tn_clip_projects where status='queued' order by created_at for update skip locked limit 1
+  select id from public.tn_clip_projects where status='queued' and (next_attempt_at is null or next_attempt_at<=now()) order by coalesce(next_attempt_at,created_at),created_at for update skip locked limit 1
  ) update public.tn_clip_projects p set status='rendering',render_error=null,render_attempts=render_attempts+1,updated_at=now()
  from candidate c where p.id=c.id returning p.*;
 end; $$;
