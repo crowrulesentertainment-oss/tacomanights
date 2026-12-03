@@ -19,7 +19,7 @@ async function loadWorkspaces(){
 }
 async function selectInitiative(id){active=initiatives.find(i=>i.id===id)||null;const sel=$("[data-init-select]");if(sel)sel.value=active?.id||"";const detail=$("[data-init-detail]");detail.hidden=!active;if(channel){await client.removeChannel(channel);channel=null}if(!active){$("[data-init-title]").textContent="Select a joint initiative.";return}
  const {data:names}=await client.from("tn_partner_organizations").select("id,name").in("id",[active.organization_a_id,active.organization_b_id]);const nm=new Map((names||[]).map(n=>[n.id,n.name]));
- $("[data-init-title]").textContent=active.title;$("[data-init-partners]").textContent=(nm.get(active.organization_a_id)||"Partner")+" and "+(nm.get(active.organization_b_id)||"Partner")+" · "+active.status.toUpperCase();
+ $("[data-init-title]").textContent=active.title;const statusSelect=$("[data-init-status-select]");if(statusSelect){statusSelect.value=active.status;statusSelect.disabled=!(["primary_contact","administrator"].includes(role)&&[active.organization_a_id,active.organization_b_id].includes(org?.id));} $("[data-init-partners]").textContent=(nm.get(active.organization_a_id)||"Partner")+" and "+(nm.get(active.organization_b_id)||"Partner")+" · "+active.status.toUpperCase();
  await Promise.all([loadTasks(),loadEvents(),loadMessages(),loadCampaigns(),loadOutcomes(),loadAssignees()]);
 }
 async function loadAssignees(){const ids=[active.organization_a_id,active.organization_b_id];const{data:ms}=await client.from("tn_partner_members").select("organization_id,user_id,member_role").in("organization_id",ids).eq("status","active");const{data:os}=await client.from("tn_partner_organizations").select("id,name").in("id",ids);const names=new Map((os||[]).map(o=>[o.id,o.name]));const s=$("[data-init-task-form] select[name=assigned_to]");s.replaceChildren(new Option("Unassigned",""));(ms||[]).forEach(m=>s.add(new Option((names.get(m.organization_id)||"Partner")+" · "+m.member_role+(m.user_id===user.id?" · YOU":" · "+m.user_id.slice(0,8)),m.user_id)))}
@@ -39,6 +39,7 @@ if(f.matches("[data-init-outcome-form]")){e.preventDefault();return submit(f,"tn
 });
 document.addEventListener("click",e=>{if(e.target.closest('[data-tab="initiatives"]'))setTimeout(loadContext,0)});
 $("[data-init-select]")?.addEventListener("change",e=>selectInitiative(e.target.value));
+$("[data-init-status-select]")?.addEventListener("change",async e=>{if(!active)return;const previous=active.status;const{error}=await client.from("tn_partner_joint_initiatives").update({status:e.target.value}).eq("id",active.id);if(error){say("[data-init-status]",error.message);e.target.value=previous;return}active.status=e.target.value;say("[data-init-status]","Initiative status updated.");await loadWorkspaces()});
 $("#portal-org-select")?.addEventListener("change",()=>setTimeout(loadContext,0));
 async function init(){if(!db())return;client=db();const{data}=await client.auth.getSession();if(data.session)await loadContext();client.auth.onAuthStateChange((event,session)=>{if(session?.user)setTimeout(loadContext,0);else{user=null;org=null;active=null;if(channel)client.removeChannel(channel)}})}
 init();
