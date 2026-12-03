@@ -133,7 +133,7 @@ create index if not exists tn_cp_interview_partner_idx on public.tn_community_pa
 
 create or replace function public.tn_is_community_partner_member(p_partner_id uuid)
 returns boolean
-language sql stable security definer
+language sql stable security invoker
 set search_path = public
 as $$
   select auth.uid() is not null and exists (
