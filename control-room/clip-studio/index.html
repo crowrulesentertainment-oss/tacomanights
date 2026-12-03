@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090b"><meta name="description" content="Tacoma Nights clip editing, approvals and social publishing studio."><title>Clip Studio | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/v3.css"><link rel="stylesheet" href="../../assets/css/clip-studio.css">
+<script src="../../assets/js/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="../../assets/js/v3.js"></script><script defer src="../../assets/js/clip-studio.js"></script></head>
+<body data-root="../../" class="content-studio"><div id="site-header"></div><main>
+<section class="studio-hero"><div class="hero-shade"></div><div class="hero-inner"><div class="hero-kicker">CROWRULES ENTERTAINMENT / VIDEO PRODUCTION</div><p class="hero-overline">TACOMA NIGHTS · SHORT-FORM & HIGHLIGHTS</p><h1>THE CLIP<br><em>STUDIO.</em></h1><p class="hero-copy">Turn producer-approved moments into vertical, square and widescreen video. Upload source media you own or are authorized to edit, render privately, review, approve and schedule.</p><div class="hero-meta"><span>PRODUCER APPROVAL REQUIRED</span><i></i><span>EDIT · RENDER · REVIEW · PUBLISH</span></div></div><div class="hero-raven" aria-hidden="true">TN / 253</div></section>
+<section class="clip-access"><div class="access-card"><div class="access-mark">TN</div><div><span class="micro">SECURE PRODUCER ACCESS</span><p data-access role="status">Checking Tacoma Nights staff credentials…</p></div><div data-user class="access-user"></div></div></section>
+<div class="clip-workspace" data-app hidden>
+<section class="clip-panel"><div class="section-heading"><span class="micro">01 / NEW PROJECT</span><h2>Build a highlight.</h2><p>Choose a source broadcast and suggested moment, then upload the authorized source video. YouTube watch URLs are references only; they are not downloadable media sources.</p></div>
+<form data-create>
+<div class="clip-grid">
+<label>Broadcast / clip recommendation<select name="recommendation" data-recommendation><option value="">Choose a broadcast suggestion (optional)</option></select></label>
+<label>Project title<input name="title" required maxlength="180" placeholder="A strong moment from Tacoma Nights"></label>
+<label>Source video file<input name="source" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska" required></label>
+<label>Aspect ratio<select name="aspect"><option value="9:16">Vertical · 9:16</option><option value="1:1">Square · 1:1</option><option value="16:9">Widescreen · 16:9</option></select></label>
+<label>In point (seconds)<input name="in" type="number" min="0" step="0.1" value="0" required></label>
+<label>Out point (seconds)<input name="out" type="number" min="0.1" step="0.1" value="30" required></label>
+<label>Clip hook / opening line<input name="hook" maxlength="400" placeholder="The moment that makes people stop scrolling"></label>
+<label>Lower-third text<input name="lower" maxlength="100" placeholder="TACOMA NIGHTS · THE 253"></label>
+<label>Caption file · optional SRT/VTT<input name="captions" type="file" accept=".srt,.vtt,text/plain,text/vtt"></label>
+<label>Schedule social post (Pacific time)<input name="schedule" type="datetime-local"></label>
+</div>
+<div class="clip-toggles"><label><input type="checkbox" name="captionsOn" checked> Burn captions into video</label><label><input type="checkbox" name="intro" checked> CrowRules intro slate</label><label><input type="checkbox" name="outro" checked> CrowRules outro slate</label></div>
+<label>Social post copy<textarea name="social" rows="4" placeholder="Draft a platform-specific caption. One post per line, optionally prefixed with Instagram:, Facebook:, TikTok: or YouTube Shorts:"></textarea></label>
+<p class="clip-note">Source media and rendered clips stay in the private production bucket. Clips are limited to 10 minutes per project. Uploads must be owned by CrowRules or cleared for editing and distribution.</p>
+<div class="clip-actions"><button class="solid-btn" type="submit">CREATE CLIP PROJECT</button></div>
+</form></section>
+<section class="clip-panel"><div class="section-heading"><span class="micro">02 / POST-PRODUCTION QUEUE</span><h2>Projects & approvals.</h2><p data-summary>Loading clip projects…</p></div><div class="clip-list" data-projects><div class="empty-card">Opening the private clip queue…</div></div></section>
+</div></main><footer class="footer"><div class="wrap footer-inner"><a href="../">← Production Headquarters</a><small>© <span data-year></span> CrowRules Entertainment</small></div></footer></body></html>
