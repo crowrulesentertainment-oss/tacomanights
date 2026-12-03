@@ -19,7 +19,7 @@ const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:{rejectUnauth
 let stopping=false,current=null;
 process.on("SIGTERM",()=>{stopping=true;console.log("SIGTERM received; finish current render before exit.");});
 process.on("SIGINT",()=>{stopping=true;});
-const esc=(s)=>String(s||"").replace(/\\/g,"\\\\").replace(/:/g,"\\:").replace(/'/g,"\\'").replace(/%/g,"\\%");
+const esc=(s)=>String(s||"").replace(/\\/g,"\\\\").replace(/:/g,"\\:").replace(/'/g,"\\'").replace(/%/g,"\\%").replace(/,/g,"\\,").replace(/;/g,"\\;").replace(/\[/g,"\\[").replace(/\]/g,"\\]");
 async function signed(bucket,key){const{data,error}=await supabase.storage.from(bucket).createSignedUrl(key,3600);if(error)throw error;return data.signedUrl}
 async function download(url,file){const r=await fetch(url);if(!r.ok||!r.body)throw new Error("Source download failed: HTTP "+r.status);await pipeline(Readable.fromWeb(r.body),createWriteStream(file))}
 async function uploadFile(file,bucket,key,mime){const info=await stat(file),url=process.env.SUPABASE_URL.replace(/\/$/,"")+"/storage/v1/object/"+bucket+"/"+key.split("/").map(encodeURIComponent).join("/");const response=await fetch(url,{method:"POST",headers:{authorization:"Bearer "+process.env.SUPABASE_SERVICE_ROLE_KEY,apikey:process.env.SUPABASE_SERVICE_ROLE_KEY,"content-type":mime,"content-length":String(info.size),"x-upsert":"false"},body:createReadStream(file),duplex:"half"});if(!response.ok)throw new Error("Private output upload failed: HTTP "+response.status+" "+(await response.text()).slice(0,500))}
@@ -40,7 +40,7 @@ async function render(job){const dir=await mkdtemp(path.join(tmpdir(),"tn-clip-"
  if(job.intro_enabled){filters.push("[1:v]drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='TACOMA NIGHTS':fontcolor=white:fontsize="+Math.round(h*.065)+":x=(w-text_w)/2:y=(h-text_h)/2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='CROWRULES ENTERTAINMENT':fontcolor=0xD8BB7D:fontsize="+Math.round(h*.022)+":x=(w-text_w)/2:y=h*.62[intro]")}
  if(job.outro_enabled){const idx=job.intro_enabled?2:1;args.push("-f","lavfi","-i",`color=c=0x09090b:s=${w}x${h}:d=1.5`);filters.push("["+idx+":v]drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='ONE COMPANY. ONE UNIVERSE.':fontcolor=white:fontsize="+Math.round(h*.045)+":x=(w-text_w)/2:y=(h-text_h)/2[outro]")}
  const parts=[];if(job.intro_enabled)parts.push("[intro]");parts.push("[main]");if(job.outro_enabled)parts.push("[outro]");filters.push(parts.join("")+"concat=n="+parts.length+":v=1:a=0[vout]");
- args.push("-filter_complex",filters.join(";"),"-map","[vout]","-map","0:a?","-af","apad","-shortest","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",out);
+ args.push("-filter_complex",filters.join(";"),"-map","[vout]","-map","0:a?","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-movflags","+faststart",out);
  await exec(ffmpegPath,args,{maxBuffer:8*1024*1024,timeout:1000*60*60});
  const key=job.created_by+"/clip-projects/"+job.id+"/final-"+Date.now()+".mp4";
  await uploadFile(out,"tn-production-private",key,"video/mp4");
