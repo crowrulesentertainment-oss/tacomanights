@@ -81,7 +81,7 @@ The cinematic show hub now consumes the existing Tacoma Nights data services ins
 - Upcoming YouTube programming is discovered by the public Supabase Edge Function `tacoma-nights-premieres`, using the project's server-side `YOUTUBE_API_KEY`. It checks upcoming and currently live public broadcasts; live chat is embedded only when YouTube returns an active live-chat ID.
 - The public premiere page includes live countdowns for scheduled broadcasts and links to watch on YouTube.
 - The archive page loads published playlist episodes from the existing `tacoma-nights-api?action=episodes` endpoint and provides title search and year filtering.
-- Newsroom articles and curated episode premiere details load from existing `tn_content` records. Public pages only query `status='published'`; the existing RLS policy remains the visibility boundary.
+- Newsroom articles, published segments, and curated episode premiere details load from existing `tn_content` records. Public pages only query `status='published'`; the existing RLS policy remains the visibility boundary.
 - The private editorial dashboard remains at `/control-room/content/`. It uses the existing `tn_memberships` staff authorization and `tn_content` table. The composer now has structured premiere date/time, YouTube video ID, and live-chat preference fields stored in the existing JSONB `metadata` column.
 - No new database tables, schema changes, or RLS policy changes were made for this phase.
 
