@@ -9,7 +9,7 @@ This worker consumes `tn_clip_projects` rows in `queued` state, claims them atom
 - `DATABASE_URL` — direct or pooler PostgreSQL connection string stored as a Render secret
 - `OPENAI_API_KEY` — optional Render secret for automatic caption generation when a project has no uploaded SRT/VTT file
 
-The worker requires outbound access to Supabase Storage and PostgreSQL. It uses a short polling loop and handles SIGTERM by finishing the current render before exiting.
+The worker requires outbound access to Supabase Storage and PostgreSQL. It uses a short polling loop and handles SIGTERM by finishing the current render before exiting. Render failures are retried up to three total attempts with a 30-second then 60-second delay; after the final attempt the project is marked `failed` for producer attention. The queue migration adds `next_attempt_at`, so apply the updated `database/phase-2-4-video-clips.sql` to the existing Supabase project before activating this worker.
 
 ## Render service setup
 
