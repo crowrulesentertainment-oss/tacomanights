@@ -17,7 +17,7 @@ let stopping=false,current=null;
 process.on("SIGTERM",()=>{stopping=true;console.log("SIGTERM received; finish current render before exit.");});
 process.on("SIGINT",()=>{stopping=true;});
 const esc=(s)=>String(s||"").replace(/\\/g,"\\\\").replace(/:/g,"\\:").replace(/'/g,"\\'").replace(/%/g,"\\%");
-async function signed(bucket,key){const{data,error}=await supabase.storage.from(bucket).createSignedUrl(key,900);if(error)throw error;return data.signedUrl}
+async function signed(bucket,key){const{data,error}=await supabase.storage.from(bucket).createSignedUrl(key,3600);if(error)throw error;return data.signedUrl}
 async function download(url,file){const r=await fetch(url);if(!r.ok)throw new Error("Source download failed: HTTP "+r.status);const b=Buffer.from(await r.arrayBuffer());await writeFile(file,b)}
 async function render(job){const dir=await mkdtemp(path.join(tmpdir(),"tn-clip-"));try{
  const src=path.join(dir,"source"),out=path.join(dir,"render.mp4");await download(await signed(job.source_bucket,job.source_path),src);
