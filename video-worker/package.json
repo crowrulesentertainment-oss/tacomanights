@@ -1,12 +1,13 @@
 {
   "name": "tacoma-nights-video-worker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node worker.js" },
+  "scripts": {
+    "start": "node worker.js"
+  },
   "dependencies": {
     "@supabase/supabase-js": "2.57.4",
-    "ffmpeg-static": "5.2.0",
     "pg": "8.13.1"
   }
 }
