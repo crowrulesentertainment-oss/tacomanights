@@ -67,6 +67,9 @@
 <label class="wide">Short description<textarea name="excerpt" rows="3" maxlength="500" placeholder="A concise introduction for cards and search results."></textarea></label>
 <label class="wide">Story / episode body<textarea name="body" rows="9" maxlength="30000" placeholder="Write the full story, episode notes, event details or announcement…"></textarea></label>
 <label class="wide">Related video URL<input name="video_url" type="url" maxlength="1000" placeholder="https://youtube.com/watch?v=…"></label>
+<label>Premiere date &amp; time<input name="premiere_at" type="datetime-local"><small>For future YouTube premieres, use Tacoma local time (Pacific).</small></label>
+<label>YouTube video ID<input name="youtube_video_id" maxlength="11" pattern="[A-Za-z0-9_-]{11}" placeholder="11-character video ID"><small>Required to link the premiere to its YouTube video.</small></label>
+<label class="wide"><span><input name="live_chat_enabled" type="checkbox" value="true"> Enable live-chat link when YouTube makes chat available</span></label>
 <label class="wide">Additional metadata <textarea name="metadata" rows="3" placeholder='Optional JSON, e.g. {"show":"Tacoma Nights","episode_number":"01"}'></textarea><small>Optional structured details. Leave blank if not needed.</small></label>
 </div>
 <div class="editor-actions"><button class="solid-btn" type="submit" data-save> SAVE CONTENT ↗</button><button class="outline-btn" type="button" data-clear>RESET FORM</button><span data-form-status role="status"></span></div>
