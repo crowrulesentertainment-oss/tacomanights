@@ -49,3 +49,19 @@ The UI records planned social schedules and tracks producer-confirmed publicatio
 - Oracle Always Free: https://www.oracle.com/cloud/free/
 - Oracle Always Free resource limits: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
 - Worker deployment and service management: `video-worker/README.md`
+
+
+## Operational readiness update
+
+The retry/backoff migration is applied in Supabase as `20261203112002_phase_2_4_clip_retry_backoff_ops`. Live schema inspection confirmed `next_attempt_at`, `render_started_at`, `render_finished_at`, and `last_error_at`; queue indexes; staff-only table policies; and the private `private.tn_claim_clip_project()` function. Its execute grant is present for `service_role` (and the database owner). The function atomically claims one due job using `FOR UPDATE SKIP LOCKED`, increments attempts, and records render start time.
+
+Producer monitoring now refreshes every 15 seconds while the page is visible and supports manual refresh. Project cards show attempt counts, render start/finish, last error time, scheduled retry time, and a warning for renders running longer than 30 minutes. Manual retry resets the attempt counter and retry timestamps so a job that exhausted its automatic attempts can be deliberately requeued. Failed uploads now attempt to remove partial source and caption objects.
+
+The worker now records render completion and failure timestamps, clears retry scheduling on success, and logs a database state-update failure rather than silently ignoring it.
+
+### Validation boundary
+
+- Verified live: retry migration history, required columns, indexes, RLS policies, claim-function definition and grants, private storage bucket configuration.
+- Verified in source: frontend JavaScript syntax, worker lifecycle timestamp updates, manual retry reset, and producer queue monitoring.
+- Not yet verified end-to-end: browser upload against a real producer session, queue claim from a running worker, FFmpeg render on an Arm64 VM, private MP4 upload, signed preview playback, and approval/publish lifecycle. These require an active worker and a producer-authorized test video.
+- No Oracle VM or paid compute service has been provisioned or started.
