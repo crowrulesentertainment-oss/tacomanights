@@ -81,6 +81,31 @@ $;
 grant execute on function public.tn_is_conversation_member(uuid) to authenticated;
 grant execute on function public.tn_is_conversation_creator(uuid) to authenticated;
 
+create or replace function public.tn_can_add_conversation_member(
+  p_conversation_id uuid,
+  p_team_member_id uuid,
+  p_guardian_verified_at timestamptz
+)
+returns boolean language sql stable security definer
+set search_path = public, auth set row_security = off
+as $
+  select exists (
+    select 1
+    from public.tn_conversations c
+    join public.tn_team_members target on target.id = p_team_member_id
+    where c.id = p_conversation_id
+      and c.created_by = auth.uid()
+      and (
+        not target.requires_supervised_communication
+        or (
+          c.kind in ('group','episode','announcement')
+          and p_guardian_verified_at is not null
+        )
+      )
+  );
+$;
+grant execute on function public.tn_can_add_conversation_member(uuid,uuid,timestamptz) to authenticated;
+
 alter table public.tn_conversations enable row level security;
 alter table public.tn_conversation_members enable row level security;
 alter table public.tn_messages enable row level security;
@@ -130,18 +155,11 @@ for insert to authenticated with check (
   and public.tn_has_role(array[
     'network_admin','executive_director','managing_producer','show_producer','community_manager'
   ])
-  and public.tn_is_conversation_creator(tn_conversation_members.conversation_id)
-  and (
-        not exists (
-          select 1 from public.tn_team_members target
-          where target.id = tn_conversation_members.team_member_id
-            and target.requires_supervised_communication
-        )
-        or (
-          c.kind in ('group','episode','announcement')
-          and tn_conversation_members.guardian_verified_at is not null
-        )
-      )
+  and public.tn_can_add_conversation_member(
+    tn_conversation_members.conversation_id,
+    tn_conversation_members.team_member_id,
+    tn_conversation_members.guardian_verified_at
+  )
   );
 
 -- Messages are readable by conversation participants. Sender identity must map to
