@@ -12,6 +12,9 @@ Login: /studio/login.html
 Executive Command: /studio/index.html
 Department workspace: /studio/department.html?dept=production
 Episode Workspace: /studio/episode.html
+Production Board: /studio/production-board.html
+Programming Calendar: /studio/programming-calendar.html
+Recording Sessions: /studio/recording-sessions.html
 
 Mission Control is currently an interface foundation. Authentication and database-backed workflows are not active until the migration is reviewed and applied, the public Supabase anon key is configured, and an initial administrator is provisioned. The public preview contains no private production records. Do not treat noindex as an access-control mechanism.
 
@@ -29,6 +32,6 @@ Current contributor opportunities are volunteer-based and unpaid. Future paid op
 Static HTML, CSS and JavaScript on GitHub Pages. Existing CrowRules Supabase project: cevylpnoexugwgygvtgu. Official Tacoma Nights YouTube playlist: PLKfh6Jm08P-c. Fourthwall storefront URL is not yet configured.
 
 ## Supabase setup — review required
-The proposed migrations are at supabase/migrations/202612080001_tn_mission_control_foundation.sql and supabase/migrations/202612080002_tn_episode_workspace.sql. Together they introduce new tn_-prefixed tables, seed the four core shows and Season 2, and add episode script and media-rights records. They have NOT been applied. Apply them in numeric order only after reviewing them against the existing shared CrowRules database. Review it against the existing shared CrowRules database and policies before applying. Provision the first network administrator manually after confirming the Auth user UUID. Never put a service-role key in browser code.
+The proposed migrations are at supabase/migrations/202612080001_tn_mission_control_foundation.sql, supabase/migrations/202612080002_tn_episode_workspace.sql, and supabase/migrations/202612080003_tn_recording_sessions.sql. Together they introduce new tn_-prefixed tables, seed the four core shows and Season 2, add episode script and media-rights records, and add recording sessions with participant, attendance, location, and equipment-checklist records. They have NOT been applied. Apply them in numeric order only after reviewing them against the existing shared CrowRules database. Review it against the existing shared CrowRules database and policies before applying. Provision the first network administrator manually after confirming the Auth user UUID. Never put a service-role key in browser code.
 
 Enable GitHub Pages for branch main, folder root. Public URL: https://crowrulesentertainment-oss.github.io/tacomanights/
