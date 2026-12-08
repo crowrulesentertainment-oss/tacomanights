@@ -29,6 +29,6 @@ Current contributor opportunities are volunteer-based and unpaid. Future paid op
 Static HTML, CSS and JavaScript on GitHub Pages. Existing CrowRules Supabase project: cevylpnoexugwgygvtgu. Official Tacoma Nights YouTube playlist: PLKfh6Jm08P-c. Fourthwall storefront URL is not yet configured.
 
 ## Supabase setup — review required
-The proposed migration is at supabase/migrations/202612080001_tn_mission_control_foundation.sql. It introduces new tn_-prefixed tables and RLS policies only. It has NOT been applied. Review it against the existing shared CrowRules database and policies before applying. Provision the first network administrator manually after confirming the Auth user UUID. Never put a service-role key in browser code.
+The proposed migrations are at supabase/migrations/202612080001_tn_mission_control_foundation.sql and supabase/migrations/202612080002_tn_episode_workspace.sql. Together they introduce new tn_-prefixed tables, seed the four core shows and Season 2, and add episode script and media-rights records. They have NOT been applied. Apply them in numeric order only after reviewing them against the existing shared CrowRules database. Review it against the existing shared CrowRules database and policies before applying. Provision the first network administrator manually after confirming the Auth user UUID. Never put a service-role key in browser code.
 
 Enable GitHub Pages for branch main, folder root. Public URL: https://crowrulesentertainment-oss.github.io/tacomanights/
