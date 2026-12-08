@@ -5,7 +5,7 @@ const start=()=>{
  document.documentElement.dataset.tnVersion=VERSION;
  const main=document.querySelector("main")||document.querySelector("[role=main]");
  if(main&&!main.id)main.id="main-content";
- if(main&&!document.getElementById("tn-v10-skip")){
+ if(main&&!document.querySelector("a.skip-link, #tn-v10-skip")){
   const skip=document.createElement("a");skip.id="tn-v10-skip";skip.href="#"+main.id;skip.textContent="Skip to main content";document.body.prepend(skip);
  }
  const header=document.querySelector("#site-header .site-header")||document.querySelector(".site-header");
@@ -26,7 +26,6 @@ const start=()=>{
   const update=()=>top.classList.toggle("is-visible",window.scrollY>650);
   window.addEventListener("scroll",update,{passive:true});update();
  }
- document.querySelectorAll("form").forEach(form=>{if(!form.hasAttribute("novalidate"))form.setAttribute("aria-live","off")});
  const meta=document.querySelector('meta[name="tn-version"]')||document.createElement("meta");meta.name="tn-version";meta.content=VERSION;if(!meta.parentNode)document.head.append(meta);
 };
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
