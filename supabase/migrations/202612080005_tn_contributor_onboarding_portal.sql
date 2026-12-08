@@ -67,6 +67,10 @@ for select to authenticated using (
 grant select on public.tn_talent_onboarding to authenticated;
 grant select, insert on public.tn_onboarding_acknowledgements to authenticated;
 
+-- Replace migration 004's broad team-wide onboarding read policy. Without this drop,
+-- permissive RLS policies would OR together and expose every onboarding plan to every member.
+drop policy if exists tn_talent_onboarding_team_read on public.tn_talent_onboarding;
+
 -- No UPDATE or DELETE grants/policies: acknowledgements are append-only.
 -- This portal records orientation acknowledgements, not an electronic signature
 -- or legally binding volunteer agreement. Publish an approved agreement separately
