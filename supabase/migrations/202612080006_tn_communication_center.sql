@@ -118,6 +118,15 @@ for select to authenticated using (
   public.tn_is_conversation_member(tn_conversations.id)
 );
 
+drop policy if exists tn_conversations_creator_read on public.tn_conversations;
+create policy tn_conversations_creator_read on public.tn_conversations
+for select to authenticated using (
+  created_by = auth.uid()
+  and public.tn_has_role(array[
+    'network_admin','executive_director','managing_producer','show_producer','community_manager'
+  ])
+);
+
 -- Only authorized coordinators can create a conversation.
 drop policy if exists tn_conversations_coordinator_create on public.tn_conversations;
 create policy tn_conversations_coordinator_create on public.tn_conversations
