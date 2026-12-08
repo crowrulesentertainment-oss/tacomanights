@@ -59,24 +59,24 @@ create index if not exists tn_message_reads_message_idx on public.tn_message_rea
 create or replace function public.tn_is_conversation_member(p_conversation_id uuid)
 returns boolean language sql stable security definer
 set search_path = public, auth set row_security = off
-as $
+as $fn$
   select exists (
     select 1 from public.tn_conversation_members cm
     join public.tn_team_members tm on tm.id = cm.team_member_id
     where cm.conversation_id = p_conversation_id
       and tm.user_id = auth.uid() and tm.status = 'active'
   );
-$;
+$fn$;
 
 create or replace function public.tn_is_conversation_creator(p_conversation_id uuid)
 returns boolean language sql stable security definer
 set search_path = public, auth set row_security = off
-as $
+as $fn$
   select exists (
     select 1 from public.tn_conversations c
     where c.id = p_conversation_id and c.created_by = auth.uid()
   );
-$;
+$fn$;
 
 grant execute on function public.tn_is_conversation_member(uuid) to authenticated;
 grant execute on function public.tn_is_conversation_creator(uuid) to authenticated;
@@ -88,7 +88,7 @@ create or replace function public.tn_can_add_conversation_member(
 )
 returns boolean language sql stable security definer
 set search_path = public, auth set row_security = off
-as $
+as $fn$
   select exists (
     select 1
     from public.tn_conversations c
@@ -103,7 +103,7 @@ as $
         )
       )
   );
-$;
+$fn$;
 grant execute on function public.tn_can_add_conversation_member(uuid,uuid,timestamptz) to authenticated;
 
 alter table public.tn_conversations enable row level security;
