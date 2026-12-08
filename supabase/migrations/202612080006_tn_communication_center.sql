@@ -56,6 +56,31 @@ create index if not exists tn_conversation_members_member_idx on public.tn_conve
 create index if not exists tn_messages_conversation_idx on public.tn_messages(conversation_id, created_at);
 create index if not exists tn_message_reads_message_idx on public.tn_message_reads(message_id);
 
+create or replace function public.tn_is_conversation_member(p_conversation_id uuid)
+returns boolean language sql stable security definer
+set search_path = public, auth set row_security = off
+as $
+  select exists (
+    select 1 from public.tn_conversation_members cm
+    join public.tn_team_members tm on tm.id = cm.team_member_id
+    where cm.conversation_id = p_conversation_id
+      and tm.user_id = auth.uid() and tm.status = 'active'
+  );
+$;
+
+create or replace function public.tn_is_conversation_creator(p_conversation_id uuid)
+returns boolean language sql stable security definer
+set search_path = public, auth set row_security = off
+as $
+  select exists (
+    select 1 from public.tn_conversations c
+    where c.id = p_conversation_id and c.created_by = auth.uid()
+  );
+$;
+
+grant execute on function public.tn_is_conversation_member(uuid) to authenticated;
+grant execute on function public.tn_is_conversation_creator(uuid) to authenticated;
+
 alter table public.tn_conversations enable row level security;
 alter table public.tn_conversation_members enable row level security;
 alter table public.tn_messages enable row level security;
@@ -65,12 +90,7 @@ alter table public.tn_message_reads enable row level security;
 drop policy if exists tn_conversations_participant_read on public.tn_conversations;
 create policy tn_conversations_participant_read on public.tn_conversations
 for select to authenticated using (
-  exists (
-    select 1 from public.tn_conversation_members cm
-    join public.tn_team_members tm on tm.id = cm.team_member_id
-    where cm.conversation_id = tn_conversations.id
-      and tm.user_id = auth.uid() and tm.status = 'active'
-  )
+  public.tn_is_conversation_member(tn_conversations.id)
 );
 
 -- Only authorized coordinators can create a conversation.
@@ -83,16 +103,21 @@ for insert to authenticated with check (
   ])
 );
 
+drop policy if exists tn_team_members_shared_conversation_read on public.tn_team_members;
+create policy tn_team_members_shared_conversation_read on public.tn_team_members
+for select to authenticated using (
+  exists (
+    select 1 from public.tn_conversation_members cm
+    where cm.team_member_id = tn_team_members.id
+      and public.tn_is_conversation_member(cm.conversation_id)
+  )
+);
+
 -- Participants can see only the membership roster of conversations they belong to.
 drop policy if exists tn_conversation_members_participant_read on public.tn_conversation_members;
 create policy tn_conversation_members_participant_read on public.tn_conversation_members
 for select to authenticated using (
-  exists (
-    select 1 from public.tn_conversation_members mine
-    join public.tn_team_members tm on tm.id = mine.team_member_id
-    where mine.conversation_id = tn_conversation_members.conversation_id
-      and tm.user_id = auth.uid() and tm.status = 'active'
-  )
+  public.tn_is_conversation_member(tn_conversation_members.conversation_id)
 );
 
 -- Coordinator-created membership only. A member flagged for supervised communication
@@ -105,11 +130,8 @@ for insert to authenticated with check (
   and public.tn_has_role(array[
     'network_admin','executive_director','managing_producer','show_producer','community_manager'
   ])
-  and exists (
-    select 1 from public.tn_conversations c
-    where c.id = tn_conversation_members.conversation_id
-      and c.created_by = auth.uid()
-      and (
+  and public.tn_is_conversation_creator(tn_conversation_members.conversation_id)
+  and (
         not exists (
           select 1 from public.tn_team_members target
           where target.id = tn_conversation_members.team_member_id
@@ -120,20 +142,14 @@ for insert to authenticated with check (
           and tn_conversation_members.guardian_verified_at is not null
         )
       )
-  )
-);
+  );
 
 -- Messages are readable by conversation participants. Sender identity must map to
 -- the authenticated active member. Message bodies are immutable after insertion.
 drop policy if exists tn_messages_participant_read on public.tn_messages;
 create policy tn_messages_participant_read on public.tn_messages
 for select to authenticated using (
-  exists (
-    select 1 from public.tn_conversation_members cm
-    join public.tn_team_members tm on tm.id = cm.team_member_id
-    where cm.conversation_id = tn_messages.conversation_id
-      and tm.user_id = auth.uid() and tm.status = 'active'
-  )
+  public.tn_is_conversation_member(tn_messages.conversation_id)
 );
 
 drop policy if exists tn_messages_participant_send on public.tn_messages;
@@ -161,13 +177,7 @@ for select to authenticated using (
     where reader.id = tn_message_reads.read_by_team_member_id
       and reader.user_id = auth.uid() and reader.status = 'active'
   )
-  or exists (
-    select 1 from public.tn_messages msg
-    join public.tn_conversation_members cm on cm.conversation_id = msg.conversation_id
-    join public.tn_team_members tm on tm.id = cm.team_member_id
-    where msg.id = tn_message_reads.message_id
-      and tm.user_id = auth.uid() and tm.status = 'active'
-  )
+  or exists (select 1 from public.tn_messages msg where msg.id = tn_message_reads.message_id and public.tn_is_conversation_member(msg.conversation_id))
 );
 
 drop policy if exists tn_message_reads_self_insert on public.tn_message_reads;
@@ -178,12 +188,7 @@ for insert to authenticated with check (
     where reader.id = tn_message_reads.read_by_team_member_id
       and reader.user_id = auth.uid() and reader.status = 'active'
   )
-  and exists (
-    select 1 from public.tn_messages msg
-    join public.tn_conversation_members cm on cm.conversation_id = msg.conversation_id
-    where msg.id = tn_message_reads.message_id
-      and cm.team_member_id = tn_message_reads.read_by_team_member_id
-  )
+  and exists (select 1 from public.tn_messages msg where msg.id = tn_message_reads.message_id and public.tn_is_conversation_member(msg.conversation_id))
 );
 
 grant select, insert on public.tn_conversations to authenticated;
