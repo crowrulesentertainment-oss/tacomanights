@@ -221,7 +221,8 @@ begin
  if length(trim(coalesce(p_verification_method,'')))<10 or length(trim(coalesce(p_effectiveness_review,'')))<10 or length(p_verification_method)>4000 or length(p_effectiveness_review)>4000 then raise exception 'Closure requires documented verification and effectiveness review' using errcode='22023';end if;
  select status into v_old from private.tn_capa_cases where id=p_capa_id for update;
  if not found then raise exception 'CAPA case not found' using errcode='P0002';end if;
- select count(*) into v_count from private.tn_capa_actions where capa_id=p_capa_id and status not in('verified','cancelled');
+ select count(*) filter(where status not in('verified','cancelled')),count(*) filter(where status='verified') into v_count,v_verified from private.tn_capa_actions where capa_id=p_capa_id;
+ if v_verified=0 then raise exception 'At least one corrective or preventive action must be independently verified before closure' using errcode='22023';end if;
  if v_count>0 then raise exception 'All non-cancelled actions must be verified before closure' using errcode='22023';end if;
  update private.tn_capa_cases set status='closed',verification_method=p_verification_method,effectiveness_review=p_effectiveness_review,resolved_at=now(),updated_at=now() where id=p_capa_id;
  insert into private.tn_capa_events(entity_type,entity_id,event_type,details,actor_user_id) values('capa',p_capa_id,'capa_closed',jsonb_build_object('from',v_old,'verification_method',p_verification_method,'effectiveness_review',p_effectiveness_review),auth.uid());
