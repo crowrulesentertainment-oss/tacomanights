@@ -102,6 +102,15 @@ begin
       'Task deadline updated',new.title || ' · ' || coalesce(to_char(new.due_at,'Mon DD, YYYY HH12:MI AM'),'Deadline removed'),
       '/studio/contributor-home.html','deadline','high','task',new.id
     );
+  elsif new.assigned_to is not null and tg_op = 'UPDATE'
+        and old.priority is distinct from new.priority then
+    perform public.tn_emit_notification(
+      (select user_id from public.tn_team_members where id = new.assigned_to and status = 'active'),
+      'Task priority updated',new.title || ' · ' || new.priority || ' priority',
+      '/studio/contributor-home.html','assignment',
+      case when new.priority in ('high','urgent') then new.priority else 'normal' end,
+      'task',new.id
+    );
   end if;
   return new;
 end;
@@ -273,6 +282,13 @@ begin
 end;
 $fn$;
 
+revoke all on function public.tn_emit_notification(uuid,text,text,text,text,text,text,uuid) from public, anon, authenticated;
+revoke all on function public.tn_notify_task_assignment() from public, anon, authenticated;
+revoke all on function public.tn_notify_session_participant() from public, anon, authenticated;
+revoke all on function public.tn_notify_session_schedule_change() from public, anon, authenticated;
+revoke all on function public.tn_notify_approval() from public, anon, authenticated;
+revoke all on function public.tn_notify_conversation_message() from public, anon, authenticated;
+revoke all on function public.tn_publish_announcement(text,text,text[],text,text) from public, anon;
 grant execute on function public.tn_publish_announcement(text,text,text[],text,text) to authenticated;
 -- No scheduled database job is installed by this migration. Deadline reminders
 -- require a separately configured scheduler; this center can display those alerts
