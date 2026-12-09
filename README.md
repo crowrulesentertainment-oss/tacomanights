@@ -39,6 +39,20 @@ Current contributor opportunities are volunteer-based and unpaid. Future paid op
 Static HTML, CSS and JavaScript on GitHub Pages. Existing CrowRules Supabase project: cevylpnoexugwgygvtgu. Official Tacoma Nights YouTube playlist: PLKfh6Jm08P-c. Fourthwall storefront URL is not yet configured.
 
 ## Supabase setup — review required
-The proposed migrations are at supabase/migrations/202612080001_tn_mission_control_foundation.sql, supabase/migrations/202612080002_tn_episode_workspace.sql, and supabase/migrations/202612080003_tn_recording_sessions.sql, and supabase/migrations/202612080004_tn_talent_center.sql, and 202612080005_tn_contributor_onboarding_portal.sql, plus 202612090007_tn_notification_center.sql and 202612090008_tn_automated_reminder_engine.sql and 202612090009_tn_scheduler_health_monitor.sql. Together they introduce new tn_-prefixed tables, seed the four core shows and Season 2, add episode script and media-rights records, add recording sessions with participant, attendance, location, and equipment-checklist records, and add private talent profiles, contributor applications and manager-controlled onboarding plans, plus contributor self-read access and append-only, versioned orientation acknowledgements. The contributor home dashboard reads only the signed-in member's assigned tasks, session participant entries and private notifications. Migration 006 adds participant-only conversations, append-only messages, read receipts and coordinator-created threads, with a supervised-communication flag for youth safeguards. Migration 007 adds private notification categories, personal preferences, coordinator announcements and event-driven in-app alerts for assignments, recording invitations and schedule changes, approvals, and private messages. Deadline date changes are alerted; Migration 008 adds a 15-minute Supabase Cron reminder engine for configurable task/session lead alerts and recurring overdue-task reminders, with per-user timezone-aware quiet hours and deduplication. The engine requires pg_cron and migrations 001–008 to be applied; it is not live until then. Migration 009 adds a coordinator-only scheduler monitor backed by Supabase Cron run history, a protected health RPC and 90-day history retention for the Tacoma Nights reminder jobs. Email/SMS/push delivery is not enabled. The first Communication Center release uses manual refresh; realtime delivery, email/push notifications and message editing/deletion are not enabled. They have NOT been applied. Apply them in numeric order only after reviewing them against the existing shared CrowRules database. Review it against the existing shared CrowRules database and policies before applying. Provision the first network administrator manually after confirming the Auth user UUID. Never put a service-role key in browser code.
+The proposed SQL migrations are stored under `supabase/migrations/` and must be reviewed against the shared CrowRules Supabase project before applying, in numeric order:
+
+- `202612080001_tn_mission_control_foundation.sql`
+- `202612080002_tn_episode_workspace.sql`
+- `202612080003_tn_recording_sessions.sql`
+- `202612080004_tn_talent_center.sql`
+- `202612080005_tn_contributor_onboarding_portal.sql`
+- `202612080006_tn_communication_center.sql`
+- `202612090007_tn_notification_center.sql`
+- `202612090008_tn_automated_reminder_engine.sql`
+- `202612090009_tn_scheduler_health_monitor.sql`
+
+Together these add the production, episode, talent, contributor, communication and notification workflows; the 15-minute reminder scheduler; and the coordinator-only scheduler monitor. Migration 009 reads native Supabase Cron execution history through a protected health RPC and schedules 90-day retention for this reminder engine's run history. The monitor does not expose raw cron tables or recipient delivery records. Email/SMS/push delivery is not enabled.
+
+These migrations have **not** been applied to the shared Supabase project. Apply them only after review, in numeric order, and verify each migration before proceeding. Provision the first network administrator manually after confirming the Auth user UUID. Never put a service-role key in browser code.
 
 Enable GitHub Pages for branch main, folder root. Public URL: https://crowrulesentertainment-oss.github.io/tacomanights/
