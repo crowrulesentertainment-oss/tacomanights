@@ -31,7 +31,10 @@ drop policy if exists tn_reminder_settings_manager_update on public.tn_reminder_
 create policy tn_reminder_settings_manager_update on public.tn_reminder_settings
 for update to authenticated
 using (public.tn_has_role(array['network_admin','executive_director','managing_producer','show_producer','community_manager']))
-with check (public.tn_has_role(array['network_admin','executive_director','managing_producer','show_producer','community_manager']));
+with check (
+  public.tn_has_role(array['network_admin','executive_director','managing_producer','show_producer','community_manager'])
+  and (updated_by is null or updated_by = auth.uid())
+);
 grant select, update on public.tn_reminder_settings to authenticated;
 
 create schema if not exists private;
@@ -143,21 +146,29 @@ begin
       and t.due_at > now()
       and t.status not in ('complete','cancelled')
   loop
-    foreach v_lead in array v_settings.task_reminder_hours loop
+    -- If the scheduler was delayed or quiet hours overlapped a reminder, send
+    -- only the nearest still-relevant reminder rather than a burst of stale alerts.
+    select min(hours_before) into v_lead
+    from unnest(v_settings.task_reminder_hours) as leads(hours_before)
+    where v_task.due_at - make_interval(hours => hours_before) <= now()
+      and not exists (
+        select 1 from private.tn_reminder_deliveries d
+        where d.dedupe_key = 'task:'||v_task.id::text||':user:'||v_task.user_id::text||
+          ':due:'||extract(epoch from v_task.due_at)::bigint::text||':before:'||hours_before::text
+      );
+    if v_lead is not null then
       v_target := v_task.due_at - make_interval(hours => v_lead);
-      if v_target <= now() and v_target > now() - interval '45 minutes' then
-        v_key := 'task:'||v_task.id::text||':user:'||v_task.user_id::text||
-          ':due:'||extract(epoch from v_task.due_at)::bigint::text||':before:'||v_lead::text;
-        if private.tn_try_deliver_reminder(
-          v_key,v_task.user_id,'task',v_task.id,'before_'||v_lead::text,
-          v_target,'Task deadline approaching',
-          v_task.title||' is due in approximately '||v_lead::text||' hours.',
-          '/studio/contributor-home.html','deadline',
-          case when v_task.priority in ('high','urgent') then v_task.priority else 'normal' end
-        ) then v_sent := v_sent + 1; end if;
-      end if;
-    end loop;
-  end loop;
+      v_key := 'task:'||v_task.id::text||':user:'||v_task.user_id::text||
+        ':due:'||extract(epoch from v_task.due_at)::bigint::text||':before:'||v_lead::text;
+      if private.tn_try_deliver_reminder(
+        v_key,v_task.user_id,'task',v_task.id,'before_'||v_lead::text,
+        v_target,'Task deadline approaching',
+        v_task.title||' is due in approximately '||v_lead::text||' hours.',
+        '/studio/contributor-home.html','deadline',
+        case when v_task.priority in ('high','urgent') then v_task.priority else 'normal' end
+      ) then v_sent := v_sent + 1; end if;
+    end if;
+  end loop;;
 
   -- Overdue tasks: first alert after the configured delay, then repeat at the configured interval.
   for v_task in
@@ -195,21 +206,28 @@ begin
       and s.status in ('planned','confirmed','rescheduled')
       and rsp.attendance_status in ('invited','confirmed')
   loop
-    foreach v_lead in array v_settings.session_reminder_hours loop
-      v_target := v_session.starts_at - make_interval(hours => v_lead);
-      if v_target <= now() and v_target > now() - interval '45 minutes' then
-        v_key := 'session:'||v_session.id::text||':member:'||v_session.team_member_id::text||
+    select min(hours_before) into v_lead
+    from unnest(v_settings.session_reminder_hours) as leads(hours_before)
+    where v_session.starts_at - make_interval(hours => hours_before) <= now()
+      and not exists (
+        select 1 from private.tn_reminder_deliveries d
+        where d.dedupe_key = 'session:'||v_session.id::text||':member:'||v_session.team_member_id::text||
           ':user:'||v_session.user_id::text||':start:'||
-          extract(epoch from v_session.starts_at)::bigint::text||':before:'||v_lead::text;
-        if private.tn_try_deliver_reminder(
-          v_key,v_session.user_id,'recording_session',v_session.id,'before_'||v_lead::text,
-          v_target,'Recording session coming up',
-          v_session.title||' starts in approximately '||v_lead::text||' hours.',
-          '/studio/contributor-home.html','session','high'
-        ) then v_sent := v_sent + 1; end if;
-      end if;
-    end loop;
-  end loop;
+          extract(epoch from v_session.starts_at)::bigint::text||':before:'||hours_before::text
+      );
+    if v_lead is not null then
+      v_target := v_session.starts_at - make_interval(hours => v_lead);
+      v_key := 'session:'||v_session.id::text||':member:'||v_session.team_member_id::text||
+        ':user:'||v_session.user_id::text||':start:'||
+        extract(epoch from v_session.starts_at)::bigint::text||':before:'||v_lead::text;
+      if private.tn_try_deliver_reminder(
+        v_key,v_session.user_id,'recording_session',v_session.id,'before_'||v_lead::text,
+        v_target,'Recording session coming up',
+        v_session.title||' starts in approximately '||v_lead::text||' hours.',
+        '/studio/contributor-home.html','session','high'
+      ) then v_sent := v_sent + 1; end if;
+    end if;
+  end loop;;
 
   return v_sent;
 end;
