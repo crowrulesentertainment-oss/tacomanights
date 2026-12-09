@@ -64,7 +64,8 @@ begin
   if p_href is not null and not (p_href like '/%' and p_href not like '//%') then
     p_href := null;
   end if;
-  select coalesce((categories ->> p_category)::boolean, true)
+  select case when jsonb_typeof(categories -> p_category) = 'boolean'
+      then (categories ->> p_category)::boolean else true end
     into v_enabled from public.tn_notification_preferences where user_id = p_user_id;
   if coalesce(v_enabled, true) = false then return; end if;
   insert into public.tn_notifications(user_id,title,body,href,category,priority,source_type,source_id)
