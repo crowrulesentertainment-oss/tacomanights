@@ -38,7 +38,7 @@ set row_security = off
 as $fn$
 declare
   v_job record;
-  v_latest record;
+  v_latest jsonb := null;
   v_recent jsonb;
   v_last_success timestamptz;
   v_runs_24h integer := 0;
@@ -61,9 +61,13 @@ begin
   limit 1;
 
   if found then
-    select start_time,end_time,status,return_message,
-      round(extract(epoch from (end_time-start_time))*1000)::bigint as duration_ms
-      into v_latest
+    select jsonb_build_object(
+      'started_at',start_time,
+      'finished_at',end_time,
+      'status',status,
+      'message',left(return_message,1000),
+      'duration_ms',round(extract(epoch from (end_time-start_time))*1000)::bigint
+    ) into v_latest
     from cron.job_run_details
     where jobid = v_job.jobid
     order by start_time desc
@@ -115,13 +119,7 @@ begin
     'schedule',v_job.schedule,
     'command',v_job.command,
     'database_role',v_job.username,
-    'latest_run',case when v_latest.start_time is null then null else jsonb_build_object(
-      'started_at',v_latest.start_time,
-      'finished_at',v_latest.end_time,
-      'status',v_latest.status,
-      'message',left(v_latest.return_message,1000),
-      'duration_ms',v_latest.duration_ms
-    ) end,
+    'latest_run',v_latest,
     'last_success_at',v_last_success,
     'runs_24h',v_runs_24h,
     'failures_24h',v_failures_24h,
