@@ -66,7 +66,7 @@ begin
   select quiet_hours_enabled,quiet_hours_start,quiet_hours_end,timezone
     into v_enabled,v_start,v_end,v_timezone
   from public.tn_notification_preferences where user_id = p_user_id;
-  if not coalesce(v_enabled,false) or v_start is null or v_end is null then return false; end if;
+  if not coalesce(v_enabled,false) or v_start is null or v_end is null or v_start = v_end then return false; end if;
   begin
     v_local_time := timezone(coalesce(nullif(v_timezone,''),'America/Los_Angeles'),p_at)::time;
   exception when invalid_parameter_value then
