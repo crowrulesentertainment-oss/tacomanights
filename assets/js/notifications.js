@@ -6,7 +6,7 @@ const fmt=v=>v?new Date(v).toLocaleString([],{dateStyle:"medium",timeStyle:"shor
 const safeHref=v=>{const s=String(v||"");return s.startsWith("/")&&!s.startsWith("//")?".."+s:"#"};
 const categories=[["all","All updates"],["assignment","Assignments"],["session","Recording"],["approval","Approvals"],["message","Messages"],["announcement","Announcements"],["deadline","Deadlines"],["system","System"]];
 const labels={assignment:"Assignment",session:"Recording",approval:"Approval",message:"Message",announcement:"Announcement",deadline:"Deadline",system:"System"};
-let user=null,member=null,notifications=[],prefs={categories:{},quiet_hours_enabled:false,quiet_hours_start:"",quiet_hours_end:"",timezone:"America/Los_Angeles"},reminderSettings={enabled:true,task_reminder_hours:[24,2],session_reminder_hours:[24,2],overdue_first_after_hours:24,overdue_repeat_hours:24},filter="all",unreadOnly=false,view="inbox",notice="Loading notifications…",busy=false;
+let user=null,member=null,notifications=[],prefs={categories:{},quiet_hours_enabled:false,quiet_hours_start:"",quiet_hours_end:"",timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"America/Los_Angeles")},reminderSettings={enabled:true,task_reminder_hours:[24,2],session_reminder_hours:[24,2],overdue_first_after_hours:24,overdue_repeat_hours:24},filter="all",unreadOnly=false,view="inbox",notice="Loading notifications…",busy=false;
 const managers=["network_admin","executive_director","managing_producer","show_producer","community_manager"];
 const isManager=()=>managers.includes(member?.role);
 function render(){
