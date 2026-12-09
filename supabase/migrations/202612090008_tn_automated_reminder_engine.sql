@@ -168,7 +168,7 @@ begin
         case when v_task.priority in ('high','urgent') then v_task.priority else 'normal' end
       ) then v_sent := v_sent + 1; end if;
     end if;
-  end loop;;
+  end loop;
 
   -- Overdue tasks: first alert after the configured delay, then repeat at the configured interval.
   for v_task in
@@ -227,7 +227,7 @@ begin
         '/studio/contributor-home.html','session','high'
       ) then v_sent := v_sent + 1; end if;
     end if;
-  end loop;;
+  end loop;
 
   return v_sent;
 end;
