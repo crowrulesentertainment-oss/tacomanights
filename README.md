@@ -24,6 +24,7 @@ Automated Reminder Engine: managed from the Notification & Alert Center
 Scheduler Health & Automation Monitor: /studio/scheduler-monitor.html
 Automation Incident & Recovery Center: /studio/automation-incidents.html
 System Reliability & Continuity Command Center: /studio/reliability-command.html
+Disaster Recovery Drills & Continuity Exercises: /studio/continuity-exercises.html
 
 Mission Control is currently an interface foundation. Authentication and database-backed workflows are not active until the migration is reviewed and applied, the public Supabase anon key is configured, and an initial administrator is provisioned. The public preview contains no private production records. Do not treat noindex as an access-control mechanism.
 
@@ -54,9 +55,10 @@ The proposed SQL migrations are stored under `supabase/migrations/` and must be 
 - `202612090009_tn_scheduler_health_monitor.sql`
 - `202612090010_tn_automation_incident_recovery.sql`
 - `202612090011_tn_system_reliability_continuity.sql`
+- `202612090012_tn_disaster_recovery_exercises.sql`
 
 Together these add the production, episode, talent, contributor, communication and notification workflows; the 15-minute reminder scheduler; the coordinator-only scheduler monitor, and a private incident register with an append-only event timeline and manager-authorized recovery workflow; plus a service dependency register, operator-verified health history and business continuity playbooks. Migration 011 starts all component states as unknown and does not claim live telemetry, automated probing, or predictive failure probabilities. RTO/RPO values are planning targets, not guarantees. Migration 009 reads native Supabase Cron execution history through a protected health RPC and schedules 90-day retention for this reminder engine's run history. The monitor does not expose raw cron tables or recipient delivery records. Email/SMS/push delivery is not enabled.
 
-Migration 010 does not retry failed jobs automatically; it records and tracks recovery work. Manual retry is intentionally excluded until idempotency and safe replay behavior are proven. These migrations have **not** been applied to the shared Supabase project. Apply them only after review, in numeric order, and verify each migration before proceeding. Provision the first network administrator manually after confirming the Auth user UUID. Never put a service-role key in browser code.
+Migration 012 adds six facilitator-led disaster recovery scenarios, exercise scheduling, step outcomes, append-only exercise events and after-action reports. It does not run live probes, restore backups, interrupt services or perform failover. Technical exercises require a separately authorized safe environment. Migration 010 does not retry failed jobs automatically; it records and tracks recovery work. Manual retry is intentionally excluded until idempotency and safe replay behavior are proven. These migrations have **not** been applied to the shared Supabase project. Apply them only after review, in numeric order, and verify each migration before proceeding. Provision the first network administrator manually after confirming the Auth user UUID. Never put a service-role key in browser code.
 
 Enable GitHub Pages for branch main, folder root. Public URL: https://crowrulesentertainment-oss.github.io/tacomanights/
