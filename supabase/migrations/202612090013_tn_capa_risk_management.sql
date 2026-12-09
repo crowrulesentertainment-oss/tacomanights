@@ -133,7 +133,7 @@ declare v_old text;
 begin
  if auth.uid() is null or not public.tn_has_role(array['network_admin','executive_director','managing_producer']) then raise exception 'Not authorized' using errcode='42501';end if;
  if p_status not in('identified','assessing','mitigating','accepted','monitoring','closed') or length(coalesce(p_acceptance_rationale,''))>4000 or (p_residual_likelihood is not null and p_residual_likelihood not between 1 and 5) or (p_residual_impact is not null and p_residual_impact not between 1 and 5) or ((p_residual_likelihood is null)<>(p_residual_impact is null)) then raise exception 'Invalid risk update' using errcode='22023';end if;
- if p_status='accepted' and (length(trim(coalesce(p_acceptance_rationale,'')))<10 or p_acceptance_expires_on is null) then raise exception 'Risk acceptance requires rationale and expiry date' using errcode='22023';end if;
+ if p_status='accepted' and (length(trim(coalesce(p_acceptance_rationale,'')))<10 or p_acceptance_expires_on is null or p_acceptance_expires_on<current_date) then raise exception 'Risk acceptance requires a rationale and a future expiry date' using errcode='22023';end if;
  if p_owner_member_id is not null and not exists(select 1 from public.tn_team_members where id=p_owner_member_id and status='active') then raise exception 'Risk owner must be active' using errcode='22023';end if;
  select status into v_old from private.tn_risk_register where id=p_risk_id for update;
  if not found then raise exception 'Risk not found' using errcode='P0002';end if;
@@ -215,7 +215,7 @@ end;$fn$;
 create or replace function public.tn_close_capa_case(p_capa_id bigint,p_verification_method text,p_effectiveness_review text)
 returns boolean language plpgsql security definer set search_path='' set row_security=off
 as $fn$
-declare v_count integer;v_old text;
+declare v_count integer;v_verified integer;v_old text;
 begin
  if auth.uid() is null or not public.tn_has_role(array['network_admin','executive_director','managing_producer']) then raise exception 'Not authorized' using errcode='42501';end if;
  if length(trim(coalesce(p_verification_method,'')))<10 or length(trim(coalesce(p_effectiveness_review,'')))<10 or length(p_verification_method)>4000 or length(p_effectiveness_review)>4000 then raise exception 'Closure requires documented verification and effectiveness review' using errcode='22023';end if;
