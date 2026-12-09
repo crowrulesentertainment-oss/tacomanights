@@ -33,7 +33,7 @@ create or replace function public.tn_get_scheduler_health()
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, private, auth, cron, pg_catalog
+set search_path = public, private, auth, pg_catalog
 set row_security = off
 as $fn$
 declare
