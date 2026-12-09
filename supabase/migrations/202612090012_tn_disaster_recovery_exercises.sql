@@ -104,7 +104,7 @@ begin
  if p_result not in('pass','fail','blocked','not_tested') or length(coalesce(p_notes,''))>4000 then raise exception 'Invalid step result' using errcode='22023';end if;
  select template_key into v_template from private.tn_continuity_exercises where id=p_exercise_id and status='in_progress' for update;
  if not found then raise exception 'Exercise must be in progress' using errcode='22023';end if;
- if not exists(select 1 from private.tn_drill_templates t,jsonb_array_elements(t.steps) s where t.template_key=v_template and s->>'key'=p_step_key) then raise exception 'Step does not belong to template' using errcode='22023';end if;
+ if not exists(select 1 from private.tn_drill_templates t,jsonb_array_elements(t.steps) as step(value) where t.template_key=v_template and step.value->>'key'=p_step_key) then raise exception 'Step does not belong to template' using errcode='22023';end if;
  insert into private.tn_exercise_step_results(exercise_id,step_key,result,notes,recorded_by) values(p_exercise_id,p_step_key,p_result,coalesce(p_notes,''),auth.uid()) returning id into v_id;
  insert into private.tn_exercise_events(exercise_id,event_type,details,actor_user_id) values(p_exercise_id,'step_result_recorded',jsonb_build_object('step_key',p_step_key,'result',p_result,'result_id',v_id),auth.uid());
  return v_id;
