@@ -94,13 +94,20 @@ begin
       case when new.priority in ('high','urgent') then new.priority else 'normal' end,
       'task',new.id
     );
+  elsif new.assigned_to is not null and tg_op = 'UPDATE'
+        and old.due_at is distinct from new.due_at then
+    perform public.tn_emit_notification(
+      (select user_id from public.tn_team_members where id = new.assigned_to and status = 'active'),
+      'Task deadline updated',new.title || ' · ' || coalesce(to_char(new.due_at,'Mon DD, YYYY HH12:MI AM'),'Deadline removed'),
+      '/studio/contributor-home.html','deadline','high','task',new.id
+    );
   end if;
   return new;
 end;
 $fn$;
 drop trigger if exists tn_task_assignment_notification on public.tn_production_tasks;
 create trigger tn_task_assignment_notification
-after insert or update of assigned_to on public.tn_production_tasks
+after insert or update of assigned_to, due_at, priority on public.tn_production_tasks
 for each row execute function public.tn_notify_task_assignment();
 
 -- Recording invitations and schedule changes notify the linked team member.
@@ -130,6 +137,35 @@ create trigger tn_session_participant_notification
 after insert or update of attendance_status,session_id on public.tn_recording_session_participants
 for each row execute function public.tn_notify_session_participant();
 
+-- Session time/status changes notify every linked active team participant.
+create or replace function public.tn_notify_session_schedule_change()
+returns trigger language plpgsql security definer
+set search_path = public, auth
+set row_security = off
+as $fn$
+declare v_member record;
+begin
+  for v_member in
+    select tm.user_id, rsp.team_member_id
+    from public.tn_recording_session_participants rsp
+    join public.tn_team_members tm on tm.id = rsp.team_member_id
+    where rsp.session_id = new.id and tm.status = 'active'
+  loop
+    perform public.tn_emit_notification(
+      v_member.user_id,'Recording schedule updated',
+      new.title || ' · ' || to_char(new.starts_at,'Mon DD, YYYY HH12:MI AM') || ' · ' || replace(new.status,'_',' '),
+      '/studio/contributor-home.html','session','high','recording_session',new.id
+    );
+  end loop;
+  return new;
+end;
+$fn$;
+drop trigger if exists tn_session_schedule_notification on public.tn_recording_sessions;
+create trigger tn_session_schedule_notification
+after update of starts_at,status on public.tn_recording_sessions
+for each row when (old.starts_at is distinct from new.starts_at or old.status is distinct from new.status)
+execute function public.tn_notify_session_schedule_change();
+
 -- Approval requests go to the assigned reviewer.
 create or replace function public.tn_notify_approval()
 returns trigger language plpgsql security definer
@@ -138,21 +174,31 @@ set row_security = off
 as $fn$
 declare v_user uuid; v_episode text;
 begin
-  if new.reviewer_id is null then return new; end if;
-  select user_id into v_user from public.tn_team_members
-    where id = new.reviewer_id and status = 'active';
   select title into v_episode from public.tn_episodes where id = new.episode_id;
-  perform public.tn_emit_notification(
-    v_user,'Approval requested',
-    coalesce(v_episode,'Episode') || ' · ' || replace(new.approval_type,'_',' '),
-    '/studio/episode.html','approval','high','approval',new.id
-  );
+  if tg_op = 'INSERT' or old.reviewer_id is distinct from new.reviewer_id then
+    if new.reviewer_id is not null then
+      select user_id into v_user from public.tn_team_members
+        where id = new.reviewer_id and status = 'active';
+      perform public.tn_emit_notification(
+        v_user,'Approval requested',
+        coalesce(v_episode,'Episode') || ' · ' || replace(new.approval_type,'_',' '),
+        '/studio/episode.html','approval','high','approval',new.id
+      );
+    end if;
+  end if;
+  if tg_op = 'UPDATE' and old.status is distinct from new.status and new.requested_by is not null then
+    perform public.tn_emit_notification(
+      new.requested_by,'Approval status updated',
+      coalesce(v_episode,'Episode') || ' · ' || replace(new.status,'_',' '),
+      '/studio/episode.html','approval','normal','approval',new.id
+    );
+  end if;
   return new;
 end;
 $fn$;
 drop trigger if exists tn_approval_notification on public.tn_approvals;
 create trigger tn_approval_notification
-after insert or update of reviewer_id on public.tn_approvals
+after insert or update of reviewer_id, status on public.tn_approvals
 for each row execute function public.tn_notify_approval();
 
 -- A new message notifies the other participants in that private thread.
