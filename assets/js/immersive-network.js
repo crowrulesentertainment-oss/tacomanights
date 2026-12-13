@@ -14,6 +14,10 @@ function mountRenderer(THREE, canvas, host) {
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.18;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const observer = new ResizeObserver(() => {
       const w = host.clientWidth, h = host.clientHeight;
       renderer.setSize(w, h);
@@ -75,6 +79,26 @@ function mountRenderer(THREE, canvas, host) {
       feather.rotation.z = Math.PI / 2 + (i - 1.5) * .11;
       feather.position.set(-1.12 - i * .13, -.12 - i * .07, .04);
       feather.scale.set(.55, 1, .45); bird.add(feather);
+    }
+    // Layered flight feathers: individually shaped vanes, subtle shafts and
+    // alternating graphite/silver finishes catch the studio rim lights.
+    const featherShape = new THREE.Shape();
+    featherShape.moveTo(0, 0);
+    featherShape.quadraticCurveTo(.13, .38, .035, .9);
+    featherShape.quadraticCurveTo(0, 1.08, -.035, .9);
+    featherShape.quadraticCurveTo(-.13, .38, 0, 0);
+    const featherGeo = new THREE.ExtrudeGeometry(featherShape, { depth: .018, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: .012, bevelThickness: .012 });
+    for (let side = 0; side < 2; side++) {
+      const wing = side === 0 ? leftWing : rightWing;
+      for (let row = 0; row < 3; row++) {
+        for (let i = 0; i < 9; i++) {
+          const feather = new THREE.Mesh(featherGeo, (i + row) % 3 === 0 ? darkSilver : silver);
+          feather.position.set(-.18 - i * .19, -.12 - row * .14 + i * .035, .075 + row * .018);
+          feather.rotation.z = -.2 - i * .085;
+          feather.scale.set(.72 + i * .035, .78 + i * .035, 1);
+          wing.add(feather);
+        }
+      }
     }
     bird.rotation.y = -.25; bird.rotation.z = -.08; bird.scale.setScalar(.88);
     let t = 0, raf = 0;
@@ -140,6 +164,46 @@ function mountRenderer(THREE, canvas, host) {
       const glow = new THREE.PointLight(i % 2 ? 0xc5a16b : 0x9f2639, 12, 9);
       glow.position.set(-7.5 + i * 2.5, 7.8, -1); scene.add(glow);
     }
+    // Foreground production desk, confidence monitors and broadcast camera rigs
+    // add recognizable, correctly scaled studio hardware to the virtual set.
+    const equipmentMetal = new THREE.MeshStandardMaterial({ color: 0x53616d, metalness: .82, roughness: .28 });
+    const equipmentBlack = new THREE.MeshStandardMaterial({ color: 0x101820, metalness: .52, roughness: .34 });
+    const screenMat = new THREE.MeshStandardMaterial({ color: 0x29485e, emissive: 0x17334a, emissiveIntensity: .85, roughness: .22, metalness: .12 });
+    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(7.2, .22, 1.35), equipmentBlack);
+    deskTop.position.set(0, 1.15, 4.6); scene.add(deskTop);
+    for (const x of [-2.6, 0, 2.6]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(.16, 1.05, .16), equipmentMetal);
+      leg.position.set(x, .55, 4.6); scene.add(leg);
+      const monitor = new THREE.Group();
+      const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.75, 1.08, .12), equipmentBlack);
+      const display = new THREE.Mesh(new THREE.PlaneGeometry(1.55, .88), screenMat);
+      display.position.z = .071; monitor.add(bezel, display);
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(.12, .34, .12), equipmentMetal);
+      stand.position.y = -.69; monitor.add(stand);
+      monitor.position.set(x, 2.05, 4.45); monitor.rotation.x = -.12; scene.add(monitor);
+    }
+    function addBroadcastCamera(x, z, scale = 1) {
+      const rig = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.BoxGeometry(.9, .62, .72), equipmentBlack);
+      const lens = new THREE.Mesh(new THREE.CylinderGeometry(.22, .28, .62, 24), equipmentMetal);
+      lens.rotation.x = Math.PI / 2; lens.position.z = .62;
+      const glass = new THREE.Mesh(new THREE.CircleGeometry(.19, 24), new THREE.MeshStandardMaterial({ color: 0x315a70, metalness: .72, roughness: .12, emissive: 0x102c40 }));
+      glass.position.z = .94;
+      rig.add(body, lens, glass);
+      const tripod = new THREE.Group();
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(.055, .075, 1.35, 12), equipmentMetal);
+      stem.position.y = -.98; tripod.add(stem);
+      for (let i = 0; i < 3; i++) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(.035, .055, 1.45, 10), equipmentMetal);
+        leg.position.y = -1.72; leg.rotation.z = (i - 1) * .42; leg.rotation.x = (i - 1) * .34; tripod.add(leg);
+      }
+      rig.add(tripod); rig.position.set(x, 2.2, z); rig.scale.setScalar(scale); rig.rotation.y = x > 0 ? -.35 : .35; scene.add(rig);
+    }
+    addBroadcastCamera(-7.4, 2.4, 1.08);
+    addBroadcastCamera(7.4, 2.4, 1.08);
+    const practical = new THREE.PointLight(0xe5c48e, 22, 14);
+    practical.position.set(0, 3.2, 5.8); scene.add(practical);
+
     let angle = 0, raf = 0;
     const renderStudio = () => {
       if (document.hidden) return;
