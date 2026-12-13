@@ -39,6 +39,8 @@
     ground.rotation.x = -Math.PI / 2; ground.position.y = -0.08; ground.position.z = -22; scene.add(ground);
 
     const city = new THREE.Group(); scene.add(city);
+    let seed = 253;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     // A generated architectural facade texture gives every tower real window rhythm,
     // mullions, concrete spandrels and subtle weathering without external image dependencies.
     const facadeCanvas = document.createElement('canvas');
@@ -65,8 +67,6 @@
     facadeTexture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
     const buildingMat = new THREE.MeshStandardMaterial({ color: 0xb4c0c8, map: facadeTexture, metalness: .24, roughness: .68, emissive: 0x1b2731, emissiveIntensity: .22 });
     const windowMat = new THREE.MeshStandardMaterial({ color: 0xd8b985, emissive: 0xc18e4c, emissiveIntensity: 1.4, roughness: .3 });
-    let seed = 253;
-    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     for (let i = 0; i < 48; i++) {
       const w = 1.2 + rand() * 2.8, h = 3 + rand() * 16, d = 1.4 + rand() * 3;
       const x = (rand() - .5) * 66, z = -10 - rand() * 32;
