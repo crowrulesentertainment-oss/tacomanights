@@ -1033,7 +1033,8 @@ async function updatePartnerApplication(app,status,notes){
  await sb.from("tn_community_partner_activity").insert({partner_id:partnerId,application_id:app.id,actor_id:mcUser.id,action:"application_"+status,details:{organization_name:app.organization_name,status:status,public_listing_requested:!!app.public_listing_requested}});
  closeModal();await loadPartnerWorkspace();alert("Application updated: "+partnerStatusName(status)+".");
 }
-byId("partner-search").addEventListener("input",renderPartnerApplications);\nbyId("submission-filter")?.addEventListener("change",renderCommunitySubmissions);byId("submission-search")?.addEventListener("input",renderCommunitySubmissions);
+byId("partner-search").addEventListener("input",renderPartnerApplications);
+byId("submission-filter")?.addEventListener("change",renderCommunitySubmissions);byId("submission-search")?.addEventListener("input",renderCommunitySubmissions);
 byId("partner-status-filter").addEventListener("change",renderPartnerApplications);
 
 /* -------------------------------------------------------
