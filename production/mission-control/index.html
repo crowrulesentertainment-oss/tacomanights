@@ -1030,11 +1030,12 @@ async function updatePartnerApplication(app,status,notes){
  if(!mcUser)return;let partnerId=app.partner_id||null;
  if(status==="approved"&&!partnerId){
   const base=(app.organization_name||"community-partner").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"community-partner";
-  const created=await sb.from("tn_community_partners").insert({slug:base+"-"+app.id.slice(0,8),organization_name:app.organization_name,category:app.category,mission:app.mission||"",description:app.mission||"",website_url:app.website_url||null,public_email:null,public_phone:null,service_areas:app.community_served?[app.community_served]:[],status:"approved",is_published:app.public_listing_requested===true,approved_at:new Date().toISOString(),approved_by:mcUser.id}).select("id").single();
+  const created=await sb.from("tn_community_partners").insert({slug:base+"-"+app.id.slice(0,8),organization_name:app.organization_name,category:app.category,mission:app.mission||"",description:app.mission||"",website_url:app.website_url||null,public_email:null,public_phone:null,service_areas:app.community_served?[app.community_served]:[],status:"pending",is_published:false,approved_at:null,approved_by:null}).select("id").single();
   if(created.error){alert("Could not create partner record: "+created.error.message);return;}partnerId=created.data.id;
  }
  const upd=await sb.from("tn_community_partner_applications").update({status:status,review_notes:notes||null,reviewed_by:mcUser.id,reviewed_at:new Date().toISOString(),partner_id:partnerId}).eq("id",app.id);
  if(upd.error){alert("Could not update application: "+upd.error.message);return;}
+ if(status==="approved"&&partnerId){const publish=await sb.from("tn_community_partners").update({status:"approved",is_published:app.public_listing_requested===true,approved_at:new Date().toISOString(),approved_by:mcUser.id}).eq("id",partnerId);if(publish.error){alert("Application is approved, but partner publishing needs a retry: "+publish.error.message);await loadPartnerWorkspace();return;}}
  await sb.from("tn_community_partner_activity").insert({partner_id:partnerId,application_id:app.id,actor_id:mcUser.id,action:"application_"+status,details:{organization_name:app.organization_name,status:status,public_listing_requested:!!app.public_listing_requested}});
  closeModal();await loadPartnerWorkspace();alert("Application updated: "+partnerStatusName(status)+".");
 }
