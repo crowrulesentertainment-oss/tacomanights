@@ -1,41 +1,56 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#09090d">
-  <title>New Era Preview | Tacoma Nights</title>
-  <link rel="stylesheet" href="../assets/css/site.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Tacoma Nights — local voices, real conversations, and community across Tacoma, Pierce County, and the 253.">
+  <title>Tacoma Nights | Your City. Your Stories.</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="assets/css/tacoma.css">
+  <script defer src="assets/js/tacoma.js"></script>
 </head>
-<body class="preview-page">
-  <div class="preview-banner"><strong>DEVELOPMENT PREVIEW</strong><span>This is the work-in-progress Tacoma Nights homepage. The public countdown remains separate.</span></div>
+<body>
+  <div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand-mark" href="../"><span class="brand-raven">✦</span><span>TACOMA <b>NIGHTS</b></span></a>
-    <nav aria-label="Main navigation"><a href="#shows">SHOWS</a><a href="#community">COMMUNITY</a><a href="#about">ABOUT</a></nav>
+    <a class="brand" href="index.html" aria-label="Tacoma Nights home"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button>
+    <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">HOME</a><a href="shows.html">SHOWS</a><a href="community.html">COMMUNITY</a><a href="partners.html">PARTNERS</a><a href="about.html">ABOUT</a><a class="nav-cta" href="community.html">BE PART OF IT ↗</a>
+    </nav>
   </header>
-  <main>
-    <section class="home-hero">
-      <div class="hero-image" aria-hidden="true"></div>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1713598034273-88e7130ff757?auto=format&fit=crop&w=2400&q=90')"></div>
       <div class="hero-copy">
-        <p class="eyebrow">THE SOUND OF THE 253</p>
+        <p class="eyebrow">TACOMA · PIERCE COUNTY · THE 253</p>
         <h1>YOUR CITY.<br><span>YOUR STORIES.</span></h1>
-        <p>Tacoma Nights brings the South Sound together through local voices, conversations, culture, and community.</p>
-        <a class="primary-link" href="#shows">EXPLORE WHAT'S ON <span aria-hidden="true">↗</span></a>
+        <p>Real people. Local voices. Conversations that bring Tacoma and the South Sound together. This is more than a show — it's a place for the 253 to be seen, heard, and connected.</p>
+        <div class="hero-actions"><a class="btn" href="shows.html">EXPLORE THE SHOWS <span>↗</span></a><a class="btn btn-ghost" href="community.html">JOIN THE COMMUNITY <span>↗</span></a></div>
       </div>
-      <div class="hero-stamp">TACOMA<br><b>253</b><br>WASHINGTON</div>
+      <div class="hero-location"><strong>253</strong>TACOMA, WASHINGTON</div>
     </section>
-    <section id="shows" class="content-section">
-      <p class="eyebrow">ON THE AIR</p><h2>THE SHOWS</h2>
-      <div class="feature-grid">
-        <article class="feature-card"><span>01 / COMMUNITY</span><h3>People's Perspective</h3><p>Real people. Real conversations. Voices from across Pierce County.</p></article>
-        <article class="feature-card"><span>02 / CULTURE</span><h3>Tacoma Nights</h3><p>Stories, guests, local happenings, and the conversations shaping our region.</p></article>
-        <article class="feature-card"><span>03 / LIVE</span><h3>Back Deck Live</h3><p>A relaxed place for everyday lives, ideas, and community connection.</p></article>
+    <section class="section">
+      <div class="section-head reveal"><div><p class="eyebrow">THE SOUND OF THE SOUTH SOUND</p><h2>MORE THAN A BROADCAST.</h2></div><p class="section-intro">A community platform for stories, culture, perspectives, and the people who make this region what it is. Discover the shows, meet the community, and help shape what comes next.</p></div>
+      <div class="grid">
+        <article class="card reveal"><span class="number">01 / WATCH</span><h3>Shows & Stories</h3><p>Explore Tacoma Nights, People's Perspective, Back Deck Live, and the conversations coming next.</p><a href="shows.html">DISCOVER THE LINEUP ↗</a></article>
+        <article class="card reveal"><span class="number">02 / CONNECT</span><h3>The Community</h3><p>Share a story, suggest a guest, bring a topic forward, or be part of a future conversation.</p><a href="community.html">FIND YOUR PLACE ↗</a></article>
+        <article class="card reveal"><span class="number">03 / COLLABORATE</span><h3>Community Partners</h3><p>Connect local businesses, nonprofits, groups, and creators through mutual, community-first collaboration.</p><a href="partners.html">BUILD TOGETHER ↗</a></article>
       </div>
     </section>
-    <section id="community" class="community-band"><p class="eyebrow">MORE THAN A SHOW</p><h2>THE 253 IS PART OF THE STORY.</h2><p>Meet local voices, discover community partners, and help shape what comes next.</p></section>
-    <section id="about" class="content-section about-section"><p class="eyebrow">ONE CITY. MANY STORIES.</p><h2>THIS IS TACOMA NIGHTS.</h2><p>Built around the people and places of Tacoma, Pierce County, and the South Sound.</p></section>
+    <section class="image-band" style="background-image:url('https://tacomaconventioncenter.org/media/dynamic/files/472_CityofTacoma_EveningView.jpg')">
+      <div class="image-band-content reveal"><p class="eyebrow">WHEN THE CITY LIGHTS UP</p><h2>THIS IS OUR PLACE.<br>THESE ARE OUR PEOPLE.</h2><p>From the waterfront and downtown streets to neighborhoods throughout Pierce County, every corner has a story worth hearing.</p><a class="btn" href="about.html">GET TO KNOW TACOMA NIGHTS ↗</a></div>
+    </section>
+    <section class="section">
+      <div class="section-head reveal"><div><p class="eyebrow">ON THE AIR</p><h2>FIND YOUR FREQUENCY.</h2></div><a class="btn btn-ghost" href="shows.html">ALL SHOWS ↗</a></div>
+      <div class="grid">
+        <article class="card reveal"><span class="number">01 / COMMUNITY VOICES</span><h3>People's Perspective</h3><p>Real conversations and viewpoints from people across Pierce County.</p></article>
+        <article class="card reveal"><span class="number">02 / LOCAL STORIES</span><h3>Tacoma Nights</h3><p>Guests, local happenings, culture, and conversations shaping the region.</p></article>
+        <article class="card reveal"><span class="number">03 / EVERYDAY LIFE</span><h3>Back Deck Live</h3><p>A relaxed gathering place for ideas, experiences, and community connection.</p></article>
+      </div>
+    </section>
+    <section class="quote-band"><blockquote>“A CITY IS MORE THAN ITS SKYLINE. IT'S THE PEOPLE WHO MAKE IT HOME.”</blockquote><cite>TACOMA NIGHTS · ONE CITY. ONE COMMUNITY.</cite></section>
+    <section class="section"><div class="cta-panel reveal"><div><h2>THE 253 HAS A STORY. WHAT'S YOURS?</h2><p>Be part of the next conversation. We'd love to hear from you.</p></div><a class="btn" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights">CONNECT WITH US ↗</a></div></section>
   </main>
-  <footer class="site-footer"><span>TACOMA NIGHTS · THE NEW ERA</span><span>ONE CITY. ONE COMMUNITY.</span></footer>
-</body>
-</html>
+  <footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>Created by CrowRules Entertainment.</p></div><div class="footer-links"><a href="shows.html">Shows</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253</div></footer>
+</body></html>
