@@ -678,7 +678,10 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const sb=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-");
+let mcUser=null,partnerApplications=[],approvedPartners=[];
 /* -------------------------------------------------------
    MISSION CONTROL NAVIGATION
 ------------------------------------------------------- */
@@ -964,6 +967,79 @@ const EXISTING_TABLES={
    and publishable/anon key with Supabase Auth and RLS. */
 
 byId("signout").addEventListener("click",async()=>{await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";byId("mc-auth-status").textContent="Signed out.";});
+
+
+/* AUTHENTICATION: existing Supabase Auth + staff RLS */
+function authMessage(s){byId("mc-auth-status").textContent=s||"";}
+async function enterMissionControl(session){
+ if(!session||!session.user){mcUser=null;document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";return;}
+ authMessage("Checking production permissions…");
+ const check=await sb.rpc("tn_is_staff");
+ if(check.error||check.data!==true){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("This account does not have active Tacoma Nights staff access.");return;}
+ mcUser=session.user;document.body.classList.remove("mc-locked");byId("auth-gate").style.display="none";await loadPartnerWorkspace();
+}
+byId("mc-login-form").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=byId("mc-login-submit");btn.disabled=true;authMessage("Signing in…");
+ const r=await sb.auth.signInWithPassword({email:byId("mc-email").value.trim(),password:byId("mc-password").value});
+ btn.disabled=false;if(r.error){authMessage(r.error.message);return;}await enterMissionControl(r.data.session);
+});
+sb.auth.getSession().then(r=>enterMissionControl(r.data.session));
+sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED","SIGNED_OUT"].includes(event))setTimeout(()=>enterMissionControl(session),0);});
+
+/* COMMUNITY PARTNER WORKSPACE */
+const partnerStatusName=s=>({received:"Received",reviewing:"Reviewing",needs_info:"Needs information",approved:"Approved",declined:"Declined"}[s]||s||"Unknown");
+function renderPartnerApplications(){
+ const q=(byId("partner-search").value||"").toLowerCase(),status=byId("partner-status-filter").value;
+ const rows=partnerApplications.filter(x=>(!status||x.status===status)&&(!q||[x.organization_name,x.contact_name,x.contact_email,x.category,x.community_served].join(" ").toLowerCase().includes(q)));
+ const box=byId("partner-application-list");byId("partner-application-count").textContent=rows.length+" applications";
+ if(!rows.length){box.className="empty";box.textContent="No applications match this filter.";return;}
+ box.className="";box.innerHTML=rows.map(x=>'<div class="partner-app-row"><div><strong>'+escapeHTML(x.organization_name)+'</strong><p>'+escapeHTML(x.contact_name)+' · '+escapeHTML(x.category)+' · '+(x.created_at?new Date(x.created_at).toLocaleDateString():"")+'</p><span class="partner-status '+escapeHTML(x.status)+'">'+escapeHTML(partnerStatusName(x.status))+'</span></div><button class="btn secondary" data-review="'+x.id+'">Review →</button></div>').join("");
+ box.querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",()=>openPartnerReview(b.dataset.review)));
+}
+function renderApprovedPartners(){
+ const box=byId("approved-partner-list");if(!approvedPartners.length){box.className="empty";box.textContent="No approved partner records yet.";return;}
+ box.className="list";box.innerHTML=approvedPartners.map(x=>'<div class="list-row"><span><strong>'+escapeHTML(x.organization_name)+'</strong><br><small>'+escapeHTML(x.category)+'</small></span><span class="partner-status '+escapeHTML(x.status)+'">'+(x.is_published?"Public":"Private")+'</span></div>').join("");
+}
+async function loadPartnerWorkspace(){
+ if(!mcUser)return;
+ byId("partner-application-list").textContent="Loading…";
+ const [a,p,act]=await Promise.all([
+  sb.from("tn_community_partner_applications").select("*").order("created_at",{ascending:false}).limit(250),
+  sb.from("tn_community_partners").select("id,organization_name,category,status,is_published,created_at").order("created_at",{ascending:false}).limit(250),
+  sb.from("tn_community_partner_activity").select("id,action,created_at").order("created_at",{ascending:false}).limit(12)
+ ]);
+ if(a.error){byId("partner-application-list").className="empty";byId("partner-application-list").textContent="Application load failed: "+a.error.message;return;}
+ partnerApplications=a.data||[];approvedPartners=p.data||[];
+ byId("partner-stat-new").textContent=partnerApplications.filter(x=>x.status==="received").length;
+ byId("partner-stat-review").textContent=partnerApplications.filter(x=>["reviewing","needs_info"].includes(x.status)).length;
+ byId("partner-stat-approved").textContent=approvedPartners.filter(x=>["approved","featured"].includes(x.status)).length;
+ byId("partner-stat-public").textContent=approvedPartners.filter(x=>x.is_published).length;
+ renderPartnerApplications();renderApprovedPartners();
+ const activity=act.data||[],box=byId("partner-activity-list");box.className=activity.length?"list":"empty";
+ box.innerHTML=activity.length?activity.map(x=>'<div class="list-row"><span>'+escapeHTML(x.action.replace(/_/g," "))+'</span><small>'+new Date(x.created_at).toLocaleString()+'</small></div>').join(""):"No partner activity recorded yet.";
+}
+function openPartnerReview(id){
+ const app=partnerApplications.find(x=>x.id===id);if(!app)return;
+ const field=(label,value,full)=>'<div class="'+(full?"partner-detail-full":"")+'"><small>'+label+'</small><span>'+escapeHTML(value||"Not provided")+'</span></div>';
+ byId("modal-title").textContent="Review Partner Application";
+ byId("modal-body").innerHTML='<div class="partner-detail-grid">'+field("Organization",app.organization_name)+field("Category",app.category)+field("Contact",app.contact_name)+field("Email",app.contact_email)+field("Phone",app.contact_phone)+field("Website",app.website_url)+field("Community served",app.community_served)+field("Interests",(app.interests||[]).join(", "))+field("About / Mission",app.mission,true)+field("Partnership goals",app.partnership_goals,true)+field("Public listing consent",app.public_listing_requested?"Requested":"Not requested")+'</div><label for="partner-review-notes">Private staff review notes</label><textarea id="partner-review-notes" rows="4">'+escapeHTML(app.review_notes||"")+'</textarea><div class="partner-actions" style="margin-top:15px"><button class="btn secondary" data-status="reviewing">Mark Reviewing</button><button class="btn gold" data-status="needs_info">Request Information</button><button class="btn" data-status="approved">Approve</button><button class="btn secondary" data-status="declined">Decline</button></div><p class="form-note">Approval creates a partner record. It is publicly listed only when the applicant requested a listing. Private contact details are not copied into public fields.</p>';
+ byId("general-modal").classList.add("open");
+ byId("modal-body").querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;await updatePartnerApplication(app,b.dataset.status,byId("partner-review-notes").value.trim());b.disabled=false;}));
+}
+async function updatePartnerApplication(app,status,notes){
+ if(!mcUser)return;let partnerId=app.partner_id||null;
+ if(status==="approved"&&!partnerId){
+  const base=(app.organization_name||"community-partner").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55)||"community-partner";
+  const created=await sb.from("tn_community_partners").insert({slug:base+"-"+app.id.slice(0,8),organization_name:app.organization_name,category:app.category,mission:app.mission||"",description:app.mission||"",website_url:app.website_url||null,public_email:null,public_phone:null,service_areas:app.community_served?[app.community_served]:[],status:"approved",is_published:app.public_listing_requested===true,approved_at:new Date().toISOString(),approved_by:mcUser.id}).select("id").single();
+  if(created.error){alert("Could not create partner record: "+created.error.message);return;}partnerId=created.data.id;
+ }
+ const upd=await sb.from("tn_community_partner_applications").update({status:status,review_notes:notes||null,reviewed_by:mcUser.id,reviewed_at:new Date().toISOString(),partner_id:partnerId}).eq("id",app.id);
+ if(upd.error){alert("Could not update application: "+upd.error.message);return;}
+ await sb.from("tn_community_partner_activity").insert({partner_id:partnerId,application_id:app.id,actor_id:mcUser.id,action:"application_"+status,details:{organization_name:app.organization_name,status:status,public_listing_requested:!!app.public_listing_requested}});
+ closeModal();await loadPartnerWorkspace();alert("Application updated: "+partnerStatusName(status)+".");
+}
+byId("partner-search").addEventListener("input",renderPartnerApplications);
+byId("partner-status-filter").addEventListener("change",renderPartnerApplications);
 
 /* -------------------------------------------------------
    SAFE STARTUP
