@@ -1,0 +1,29 @@
+/* Mission Control — V3.0 visual system. No workflow or access changes. */
+:root{--s3-bg:#080d14;--s3-panel:#141e2b;--s3-panel2:#1b2939;--s3-gold:#d0ae79;--s3-red:#b52b43;--s3-line:rgba(226,235,245,.12)}
+body.studio-body,body.studio-login{background:radial-gradient(ellipse at 80% -10%,#263243 0%,transparent 42%),var(--s3-bg);color:#f0f3f6;font-family:'DM Sans',Arial,sans-serif}
+.studio-layout{background:transparent;grid-template-columns:260px minmax(0,1fr)}
+.sidebar{background:rgba(6,10,16,.96);border-right:1px solid var(--s3-line);box-shadow:12px 0 40px #0002}
+.studio-brand{padding-bottom:20px;border-color:var(--s3-line)}
+.studio-brand .brand-mark{border-color:var(--s3-gold);background:linear-gradient(145deg,#293748,#101722);box-shadow:0 0 24px #d0ae7918}
+.side-label{color:#d0ae79;font-size:8px;letter-spacing:.2em}
+.side-link{border:1px solid transparent;border-radius:3px;transition:background .18s,border-color .18s,color .18s}
+.side-link:hover,.side-link.active{background:linear-gradient(90deg,#293546,#172230);border-color:#d0ae7933;color:#fff}
+.side-link.active{box-shadow:inset 2px 0 #d0ae79}
+.studio-main{min-width:0}
+.studio-top{background:rgba(8,13,20,.92);backdrop-filter:blur(15px);border-bottom:1px solid var(--s3-line);height:68px;padding:0 clamp(16px,3vw,34px)}
+.preview{border-color:#d0ae7966;background:#211f1c;color:#e9d1a9}
+.studio-content{padding:clamp(18px,3vw,38px);max-width:1650px}
+.studio-content h1,.studio-content h2,.studio-content h3{font-family:'Manrope',Arial,sans-serif;letter-spacing:-.04em}
+.welcome{padding:0 0 20px;border-bottom:1px solid var(--s3-line);margin-bottom:24px}
+.welcome h1{font-size:clamp(25px,3vw,38px)}
+.tc-panel,.tc-card,.tc-stat,.tc-metric,.panel,.card{border-radius:4px;box-shadow:0 14px 34px #0002}
+button,.tc-btn,.btn{transition:filter .18s,transform .18s}
+button:hover,.tc-btn:hover,.btn:hover{filter:brightness(1.08)}
+input,select,textarea{border-radius:3px}
+:focus-visible{outline:2px solid #d0ae79!important;outline-offset:2px}
+.login-shell{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#28364a 0%,transparent 55%)}
+.login-card{background:linear-gradient(145deg,#192637,#101823);border:1px solid #d0ae7933;box-shadow:0 25px 80px #0008;border-radius:5px}
+.login-card h1{font-family:'Manrope',Arial,sans-serif;letter-spacing:-.05em}
+.login-card input{background:#080e16!important;border:1px solid #455466!important;color:#f5f6f8!important;padding:12px}
+@media(max-width:900px){.studio-layout{grid-template-columns:1fr}.sidebar{box-shadow:0 10px 35px #0005}.studio-content{padding:18px}.studio-top{height:58px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
