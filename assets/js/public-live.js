@@ -1,6 +1,6 @@
 (()=>{'use strict';
-const cfg=window.TN_CONFIG||{},hasClient=Boolean(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase?.createClient);
-const db=hasClient?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
+const cfg=window.TN_CONFIG||{},publicKey=cfg.supabasePublishableKey||cfg.supabaseAnonKey,hasClient=Boolean(cfg.supabaseUrl&&publicKey&&window.supabase?.createClient);
+const db=hasClient?window.supabase.createClient(cfg.supabaseUrl,publicKey):null;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const yt=v=>/^[A-Za-z0-9_-]{11}$/.test(String(v||''))?String(v):'';
