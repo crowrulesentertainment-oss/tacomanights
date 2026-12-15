@@ -1,1 +1,114 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><meta name="description" content="Become a Tacoma Nights community partner through free, mutual collaboration."><title>Community Partners | Tacoma Nights</title><link rel="stylesheet" href="assets/css/tacoma.css"><script defer src="assets/js/tacoma.js"></script></head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button><nav class="nav-links" id="primary-nav"><a href="index.html">HOME</a><a href="shows.html">SHOWS</a><a href="community.html">COMMUNITY</a><a href="partners.html" aria-current="page">PARTNERS</a><a href="about.html">ABOUT</a><a class="nav-cta" href="mailto:crowrulesentertainment@gmail.com">LET'S CONNECT ↗</a></nav></header><main id="main"><section class="page-hero"><div class="hero-bg" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma_downtown_at_night.jpg')"></div><div><p class="eyebrow">LOCAL CONNECTIONS · SHARED VISIBILITY</p><h1>BETTER <span>TOGETHER.</span></h1><p>We believe local communities grow stronger when people and organizations support one another.</p></div></section><section class="section"><div class="split"><div class="split-copy reveal"><p class="eyebrow">COMMUNITY PARTNERS</p><h2>LOCAL ROOTS.<br>SHARED REACH.</h2><p>Tacoma Nights welcomes local businesses, nonprofits, artists, community groups, and organizations interested in a simple, mutually beneficial collaboration.</p><p>This is an invitation to connect — not a sponsorship solicitation. The goal is to introduce people to one another, share useful community information, and highlight the good work happening across the 253.</p><a class="btn" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Community%20Partner">START A CONVERSATION ↗</a></div><div class="photo-frame reveal" style="background-image:url('https://images.unsplash.com/photo-1623345805780-8f6b6e7f5b10?auto=format&fit=crop&w=1400&q=85')" role="img" aria-label="Tacoma urban waterfront at dusk"></div></div></section><section class="section"><div class="section-head reveal"><div><p class="eyebrow">HOW WE CAN WORK TOGETHER</p><h2>A TWO-WAY CONNECTION</h2></div><p class="section-intro">Every collaboration should be clear, comfortable, and useful to both sides. No paid placement is implied.</p></div><div class="grid"><article class="card reveal"><span class="number">01 / INTRODUCTIONS</span><h3>Meet The Community</h3><p>Help audiences discover your organization, your mission, and the people behind it.</p></article><article class="card reveal"><span class="number">02 / SHARED STORIES</span><h3>Tell A Local Story</h3><p>Explore interviews, community spotlights, event awareness, and useful local information.</p></article><article class="card reveal"><span class="number">03 / MUTUAL SUPPORT</span><h3>Grow Together</h3><p>Share each other's work where appropriate and build relationships that last beyond one post.</p></article></div></section><section class="quote-band"><blockquote>NO BIG CORPORATE PITCH. JUST LOCAL PEOPLE FINDING WAYS TO HELP LOCAL PEOPLE.</blockquote><cite>TACOMA NIGHTS COMMUNITY PARTNERS</cite></section><section class="section"><div class="cta-panel reveal"><div><h2>ARE YOU PART OF THE 253?</h2><p>Tell us a little about your organization and what kind of connection would be useful.</p></div><a class="btn" href="mailto:crowrulesentertainment@gmail.com?subject=Community%20Partner%20Introduction">INTRODUCE YOURSELF ↗</a></div></section></main><footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="index.html">Home</a><a href="shows.html">Shows</a><a href="community.html">Community</a><a href="about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253</div></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><meta name="description" content="Become a Tacoma Nights community partner through free, mutual collaboration."><title>Community Partners | Tacoma Nights</title><link rel="stylesheet" href="assets/css/tacoma.css"><script defer src="assets/js/tacoma.js"></script>
+<style>
+.partner-network{padding:70px 22px;background:#0b0c11;color:#f7f5f2}
+.partner-network .inner{max-width:1100px;margin:auto}
+.partner-network h2{font-size:clamp(28px,4vw,46px);margin:8px 0 14px}
+.partner-network .intro{max-width:760px;color:#bcb8c1;line-height:1.7}
+.partner-network .eyebrow{color:#d6ad59;letter-spacing:2px;font-size:11px;font-weight:800}
+.partner-form{margin-top:30px;padding:clamp(20px,4vw,38px);background:#141419;border:1px solid #38313a;border-radius:12px}
+.partner-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.partner-field{display:flex;flex-direction:column;gap:7px}
+.partner-field.full{grid-column:1/-1}
+.partner-field label{font-size:11px;font-weight:800;letter-spacing:1px;color:#d6ad59;text-transform:uppercase}
+.partner-field input,.partner-field select,.partner-field textarea{width:100%;padding:13px;background:#09090d;color:#fff;border:1px solid #41414a;border-radius:6px;font:inherit}
+.partner-field textarea{min-height:115px;resize:vertical}
+.partner-field input:focus,.partner-field select:focus,.partner-field textarea:focus{outline:2px solid #d6ad59;outline-offset:1px}
+.partner-consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0;color:#c7c2ca;font-size:13px;line-height:1.5}
+.partner-consent input{margin-top:4px}
+.partner-status-message{min-height:22px;margin-top:15px;color:#e8d4a6;font-size:13px}
+.partner-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.partner-directory-card{padding:22px;background:#141419;border:1px solid #38313a;border-radius:9px}
+.partner-directory-card h3{margin:0 0 8px;font-size:19px}
+.partner-directory-card p{color:#bcb8c1;font-size:13px;line-height:1.6}
+.partner-directory-card a{color:#e5c77f}
+.partner-directory-empty{padding:30px;border:1px dashed #65502b;border-radius:9px;color:#c7c2ca;margin-top:25px}
+.partner-honeypot{position:absolute;left:-10000px;opacity:0}
+@media(max-width:720px){.partner-form-grid,.partner-directory-grid{grid-template-columns:1fr}.partner-field.full{grid-column:auto}.partner-network{padding:55px 16px}}
+</style>
+
+</head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button><nav class="nav-links" id="primary-nav"><a href="index.html">HOME</a><a href="shows.html">SHOWS</a><a href="community.html">COMMUNITY</a><a href="partners.html" aria-current="page">PARTNERS</a><a href="about.html">ABOUT</a><a class="nav-cta" href="mailto:crowrulesentertainment@gmail.com">LET'S CONNECT ↗</a></nav></header><main id="main"><section class="page-hero"><div class="hero-bg" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma_downtown_at_night.jpg')"></div><div><p class="eyebrow">LOCAL CONNECTIONS · SHARED VISIBILITY</p><h1>BETTER <span>TOGETHER.</span></h1><p>We believe local communities grow stronger when people and organizations support one another.</p></div></section><section class="section"><div class="split"><div class="split-copy reveal"><p class="eyebrow">COMMUNITY PARTNERS</p><h2>LOCAL ROOTS.<br>SHARED REACH.</h2><p>Tacoma Nights welcomes local businesses, nonprofits, artists, community groups, and organizations interested in a simple, mutually beneficial collaboration.</p><p>This is an invitation to connect — not a sponsorship solicitation. The goal is to introduce people to one another, share useful community information, and highlight the good work happening across the 253.</p><a class="btn" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Community%20Partner">START A CONVERSATION ↗</a></div><div class="photo-frame reveal" style="background-image:url('https://images.unsplash.com/photo-1623345805780-8f6b6e7f5b10?auto=format&fit=crop&w=1400&q=85')" role="img" aria-label="Tacoma urban waterfront at dusk"></div></div></section><section class="section"><div class="section-head reveal"><div><p class="eyebrow">HOW WE CAN WORK TOGETHER</p><h2>A TWO-WAY CONNECTION</h2></div><p class="section-intro">Every collaboration should be clear, comfortable, and useful to both sides. No paid placement is implied.</p></div><div class="grid"><article class="card reveal"><span class="number">01 / INTRODUCTIONS</span><h3>Meet The Community</h3><p>Help audiences discover your organization, your mission, and the people behind it.</p></article><article class="card reveal"><span class="number">02 / SHARED STORIES</span><h3>Tell A Local Story</h3><p>Explore interviews, community spotlights, event awareness, and useful local information.</p></article><article class="card reveal"><span class="number">03 / MUTUAL SUPPORT</span><h3>Grow Together</h3><p>Share each other's work where appropriate and build relationships that last beyond one post.</p></article></div></section><section class="quote-band"><blockquote>NO BIG CORPORATE PITCH. JUST LOCAL PEOPLE FINDING WAYS TO HELP LOCAL PEOPLE.</blockquote><cite>TACOMA NIGHTS COMMUNITY PARTNERS</cite></section><section class="section"><div class="cta-panel reveal"><div><h2>ARE YOU PART OF THE 253?</h2><p>Tell us a little about your organization and what kind of connection would be useful.</p></div><a class="btn" href="mailto:crowrulesentertainment@gmail.com?subject=Community%20Partner%20Introduction">INTRODUCE YOURSELF ↗</a></div></section>
+<section class="partner-network" id="partner-directory">
+  <div class="inner">
+    <p class="eyebrow">THE NETWORK IS GROWING</p>
+    <h2>Meet Our <span style="color:#d6ad59">Community Partners.</span></h2>
+    <p class="intro">Approved organizations that have asked to be included in the public Tacoma Nights directory will appear here. Applications are reviewed before any listing is published.</p>
+    <div id="public-partner-directory" class="partner-directory-empty" aria-live="polite">Loading approved community partners…</div>
+  </div>
+</section>
+<section class="partner-network" id="partner-application" style="background:#101015">
+  <div class="inner">
+    <p class="eyebrow">FREE · VOLUNTARY · MUTUAL COLLABORATION</p>
+    <h2>Become a <span style="color:#d6ad59">Community Partner.</span></h2>
+    <p class="intro">Introduce your business, organization, creative project or community initiative. Your application goes directly into the private Tacoma Nights Mission Control review queue. Submitting an application does not create an approved partnership or guarantee a feature.</p>
+    <form class="partner-form" id="community-partner-form">
+      <div class="partner-form-grid">
+        <div class="partner-field"><label for="cp-org">Organization / Business / Name *</label><input id="cp-org" name="organization_name" maxlength="160" required></div>
+        <div class="partner-field"><label for="cp-category">Category *</label><select id="cp-category" name="category" required><option value="">Choose one</option><option>Local Business</option><option>Community Organization</option><option>Nonprofit</option><option>Creative / Artist</option><option>Event Organizer</option><option>Community Member</option><option>Regional Partner</option><option>Other</option></select></div>
+        <div class="partner-field"><label for="cp-contact">Contact Person *</label><input id="cp-contact" name="contact_name" maxlength="120" required></div>
+        <div class="partner-field"><label for="cp-email">Email Address *</label><input id="cp-email" name="contact_email" type="email" maxlength="180" required></div>
+        <div class="partner-field"><label for="cp-phone">Phone (Optional)</label><input id="cp-phone" name="contact_phone" type="tel" maxlength="60"></div>
+        <div class="partner-field"><label for="cp-website">Website / Social URL (Optional)</label><input id="cp-website" name="website_url" type="url" maxlength="500" placeholder="https://"></div>
+        <div class="partner-field full"><label for="cp-area">Community / Service Area *</label><input id="cp-area" name="community_served" maxlength="300" placeholder="Tacoma, Pierce County, South Sound…" required></div>
+        <div class="partner-field full"><label for="cp-mission">Tell Us About Your Organization *</label><textarea id="cp-mission" name="mission" maxlength="4000" required placeholder="What do you do? What should our community know about you?"></textarea></div>
+        <div class="partner-field full"><label for="cp-goals">What Would You Like to Explore Together? *</label><textarea id="cp-goals" name="partnership_goals" maxlength="3000" required placeholder="Community stories, event awareness, interviews, introductions, creative projects…"></textarea></div>
+        <div class="partner-field full"><label for="cp-interests">Areas of Interest</label><select id="cp-interests" name="interests" multiple size="5"><option>Community Spotlight</option><option>Interview / Conversation</option><option>Event Awareness</option><option>Creative Collaboration</option><option>Community Introductions</option><option>General Participation</option></select></div>
+      </div>
+      <div class="partner-honeypot" aria-hidden="true"><label for="cp-company-site">Leave this field empty</label><input id="cp-company-site" name="company_site" tabindex="-1" autocomplete="off"></div>
+      <label class="partner-consent"><input type="checkbox" id="cp-free" required><span>I understand this is a free, voluntary community collaboration opportunity, not a paid sponsorship or advertising agreement. *</span></label>
+      <label class="partner-consent"><input type="checkbox" id="cp-contact" required><span>I give Tacoma Nights permission to contact me about this application. *</span></label>
+      <label class="partner-consent"><input type="checkbox" id="cp-public"><span>I would like to be considered for a public directory listing. I understand my listing will still require review and approval.</span></label>
+      <button class="btn" id="cp-submit" type="submit">Submit Community Partner Application ↗</button>
+      <p class="partner-status-message" id="cp-status" role="status" aria-live="polite"></p>
+      <p style="font-size:11px;color:#999">Your contact details are private and are not automatically published. Public directory listings show only approved organization information.</p>
+    </form>
+  </div>
+</section>
+
+</main><footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="index.html">Home</a><a href="shows.html">Shows</a><a href="community.html">Community</a><a href="about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const client=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-");
+  const form=document.getElementById("community-partner-form");
+  const status=document.getElementById("cp-status");
+  const escapeText=value=>String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  async function loadPublicPartners(){
+    const target=document.getElementById("public-partner-directory");
+    const result=await client.from("tn_community_partners").select("slug,organization_name,category,description,website_url,service_areas").in("status",["approved","featured"]).eq("is_published",true).order("organization_name");
+    if(result.error){target.textContent="The public directory is temporarily unavailable.";return;}
+    if(!result.data.length){target.textContent="Our founding partner directory is being built. Be among the first to apply.";return;}
+    target.className="partner-directory-grid";
+    target.innerHTML=result.data.map(p=>'<article class="partner-directory-card"><p class="eyebrow">'+escapeText(p.category)+'</p><h3>'+escapeText(p.organization_name)+'</h3><p>'+escapeText(p.description)+'</p><p>'+escapeText((p.service_areas||[]).join(" · "))+'</p>'+(p.website_url?'<a href="'+escapeText(p.website_url)+'" target="_blank" rel="noopener noreferrer">Visit website ↗</a>':"")+'</article>').join("");
+  }
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    if(document.getElementById("cp-company-site").value){status.textContent="Unable to submit this application.";return;}
+    const button=document.getElementById("cp-submit");button.disabled=true;status.textContent="Submitting your application…";
+    const interests=Array.from(document.getElementById("cp-interests").selectedOptions).map(o=>o.value);
+    const payload={
+      organization_name:document.getElementById("cp-org").value.trim(),
+      category:document.getElementById("cp-category").value,
+      contact_name:document.getElementById("cp-contact").value.trim(),
+      contact_email:document.getElementById("cp-email").value.trim(),
+      contact_phone:document.getElementById("cp-phone").value.trim()||null,
+      website_url:document.getElementById("cp-website").value.trim()||null,
+      mission:document.getElementById("cp-mission").value.trim(),
+      community_served:document.getElementById("cp-area").value.trim(),
+      partnership_goals:document.getElementById("cp-goals").value.trim(),
+      interests:interests,
+      status:"received",
+      free_participation_acknowledged:document.getElementById("cp-free").checked,
+      contact_permission:document.getElementById("cp-contact").checked,
+      public_listing_requested:document.getElementById("cp-public").checked
+    };
+    const result=await client.from("tn_community_partner_applications").insert(payload);
+    button.disabled=false;
+    if(result.error){status.textContent="We could not submit your application. Please try again or email crowrulesentertainment@gmail.com. ("+result.error.message+")";return;}
+    form.reset();status.textContent="Application received. Thank you! Your submission is now in the private Tacoma Nights Mission Control review queue.";
+  });
+  loadPublicPartners();
+})();
+</script>
+
+</body></html>
