@@ -270,10 +270,14 @@ textarea{resize:vertical}
   .form-grid{grid-template-columns:1fr}
   .full{grid-column:auto}
 }
+
+body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 75% 20%,#3a1420,#09090d 58%);display:grid;place-items:center;padding:20px}.auth-card{width:min(440px,100%);background:#141419;border:1px solid #49303a;border-radius:14px;padding:30px;box-shadow:0 25px 90px #0009}.auth-card h1{font-size:28px;margin:12px 0}.auth-card p{font-size:13px}.auth-card button{width:100%;margin-top:16px}.auth-status{min-height:20px;color:#f0c2ca;font-size:12px;margin-top:12px}.partner-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.partner-metric{background:var(--panel2);border:1px solid var(--line);padding:14px;border-radius:9px}.partner-metric strong{display:block;font-size:25px;margin-top:6px}.partner-workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:16px;margin-top:16px}.partner-app-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;margin:9px 0}.partner-app-row p{margin:4px 0;font-size:11px}.partner-actions{display:flex;flex-wrap:wrap;gap:7px}.partner-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.partner-detail-grid div{background:#101015;border:1px solid var(--line);border-radius:7px;padding:10px;min-width:0}.partner-detail-grid small{display:block;color:var(--gold);font-size:9px;letter-spacing:1px;text-transform:uppercase}.partner-detail-grid span{display:block;color:#e4e0e5;font-size:12px;overflow-wrap:anywhere;margin-top:5px}.partner-detail-full{grid-column:1/-1}.partner-status{display:inline-flex;padding:5px 9px;border-radius:20px;background:#292830;color:#ddd;font-size:10px;text-transform:uppercase}.partner-status.approved,.partner-status.featured{background:#173426;color:#9ce0b7}.partner-status.received,.partner-status.reviewing{background:#3d321d;color:#f3d38b}.partner-status.declined{background:#421b27;color:#ffb8c4}@media(max-width:900px){.partner-workspace{grid-template-columns:1fr}.partner-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.partner-app-row{align-items:flex-start;flex-direction:column}.partner-detail-grid{grid-template-columns:1fr}.partner-detail-full{grid-column:auto}}
+
 </style>
 </head>
 
-<body>
+<body class="mc-locked">
+<div class="auth-gate" id="auth-gate"><form class="auth-card" id="mc-login-form"><div class="brand-mark">♟</div><span class="eyebrow">CROWRULES ENTERTAINMENT</span><h1>Mission Control</h1><p>Sign in with your existing Tacoma Nights production account. Access is restricted to active production staff.</p><label for="mc-email">Email address</label><input id="mc-email" type="email" autocomplete="username" required><label for="mc-password">Password</label><input id="mc-password" type="password" autocomplete="current-password" required><button class="btn" id="mc-login-submit" type="submit">Sign In Securely</button><div class="auth-status" id="mc-auth-status" role="status" aria-live="polite"></div></form></div>
 <div class="app">
 
 <aside class="sidebar" id="sidebar">
@@ -500,12 +504,20 @@ textarea{resize:vertical}
 
     <!-- PARTNERS -->
     <section class="view" id="view-partners">
-      <div class="page-head">
-        <div><span class="eyebrow">LOCAL CONNECTIONS</span><h1>Community Partners</h1><p>Build relationships with local organizations, businesses, and community groups.</p></div>
-        <button class="btn" onclick="openModal('partner-modal')">＋ Add Partner</button>
+      <div class="page-head"><div><span class="eyebrow">LOCAL CONNECTIONS · SHARED NETWORK</span><h1>Community Partners</h1><p>Review applications, manage approved organizations, and coordinate relationships across both shows.</p></div><button class="btn secondary" type="button" onclick="loadPartnerWorkspace()">↻ Refresh Network</button></div>
+      <div class="notice">Applications are private to authorized staff. Public directory listings require applicant consent and administrator approval. Tacoma Nights and Back Deck Live share this network.</div>
+      <div class="partner-metrics">
+        <div class="partner-metric"><span class="stat-label">NEW APPLICATIONS</span><strong id="partner-stat-new">—</strong></div>
+        <div class="partner-metric"><span class="stat-label">UNDER REVIEW</span><strong id="partner-stat-review">—</strong></div>
+        <div class="partner-metric"><span class="stat-label">APPROVED PARTNERS</span><strong id="partner-stat-approved">—</strong></div>
+        <div class="partner-metric"><span class="stat-label">PUBLIC LISTINGS</span><strong id="partner-stat-public">—</strong></div>
       </div>
-      <div class="notice">Community partnerships are based on mutual collaboration and community value. Partner records should be connected to the existing approved content or partner directory structure.</div>
-      <div id="partner-list" class="empty">Your community partner directory will appear here.</div>
+      <div class="toolbar"><input id="partner-search" placeholder="Search organization, contact, or email..." style="max-width:330px"><select id="partner-status-filter" style="max-width:190px"><option value="">All application statuses</option><option value="received">Received</option><option value="reviewing">Reviewing</option><option value="needs_info">Needs information</option><option value="approved">Approved</option><option value="declined">Declined</option></select></div>
+      <div class="partner-workspace">
+        <div class="card"><div class="module-top"><div><h2>Application Inbox</h2><p>Review incoming community partner applications.</p></div><span class="pill gold" id="partner-application-count">0 applications</span></div><div id="partner-application-list" class="empty">Loading partner applications…</div></div>
+        <div class="card"><h2>Approved Network</h2><p>Shared partner records for both shows.</p><div id="approved-partner-list" class="empty">Loading approved partners…</div></div>
+      </div>
+      <div class="card" style="margin-top:16px"><h2>Partner Activity</h2><p>Recent application and review activity.</p><div id="partner-activity-list" class="empty">Activity will appear here when available.</div></div>
     </section>
 
     <!-- HOMEPAGE BUILDER -->
@@ -951,9 +963,7 @@ const EXISTING_TABLES={
    When integrated, use the existing Supabase project URL
    and publishable/anon key with Supabase Auth and RLS. */
 
-byId("signout").addEventListener("click",()=>{
-  alert("Sign-out will be connected to the existing Supabase Auth session when the authenticated application integration is added.");
-});
+byId("signout").addEventListener("click",async()=>{await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";byId("mc-auth-status").textContent="Signed out.";});
 
 /* -------------------------------------------------------
    SAFE STARTUP
