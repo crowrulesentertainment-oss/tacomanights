@@ -3,3 +3,6 @@
 
 /* V3.0 sitewide design and interaction layer */
 (()=>{const current=document.currentScript;const source=current&&current.src?current.src:new URL('assets/js/site.js',location.href).href;const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../css/v3.css',source).href;document.head.append(css);const script=document.createElement('script');script.src=new URL('v3.js',source).href;script.defer=true;document.head.append(script)})();
+
+/* V3.1 public data bootstrap — publishable key only; no privileged credentials. */
+(()=>{const s=document.currentScript;if(!s)return;const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('../css/v31.css',s.src).href;document.head.append(css);const load=src=>new Promise((resolve,reject)=>{const x=document.createElement('script');x.src=src;x.onload=resolve;x.onerror=reject;document.head.append(x)});(async()=>{if(!window.TN_CONFIG)await load(new URL('config.js',s.src).href);if(!window.supabase?.createClient)await load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');await load(new URL('public-live.js',s.src).href)})().catch(()=>{})})();
