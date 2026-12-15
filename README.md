@@ -85,3 +85,8 @@ Branch: `tacoma-nights-2027-launch`
 - The opening uses a cinematic photographic background and an inline raven graphic; it respects reduced-motion settings and can be skipped or replayed.
 
 This branch is a preview build and is not published to GitHub Pages. Review the pages and integration boundaries before merging or changing the Pages publishing branch.
+
+
+## V3.0 experience upgrade
+
+The V3.0 layer refreshes the public website and Mission Control presentation while preserving existing page content, routes, production tools, Supabase configuration boundaries and role/access logic. Public pages load the shared V3 design system and progressive-enhancement script through the shared site loader. Mission Control pages load a separate V3 visual layer through the existing studio loader. The public experience adds responsive cinematic styling, clearer hierarchy, accessible navigation styling, scroll progress, reduced-motion-aware reveal effects, back-to-top control and quick-access links on the homepage. These presentation changes do not activate database-backed features, authentication, email delivery, chat persistence or publication workflows. Supabase migrations remain review-and-approval gated.
