@@ -6,8 +6,15 @@
   const launch = $("launch");
   const reveal = $("new-era");
   const status = $("launch-status");
+  // Do not combine dateStyle/timeStyle with timeZoneName; browsers reject that.
   const formatter = new Intl.DateTimeFormat("en-US", {
-    timeZone: zone, dateStyle: "long", timeStyle: "short", timeZoneName: "short"
+    timeZone: zone,
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short"
   });
   const pad = (n) => String(n).padStart(2, "0");
 
