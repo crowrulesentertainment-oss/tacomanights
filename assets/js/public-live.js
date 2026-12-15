@@ -46,6 +46,7 @@ function render(){
   const countdown=$('.tn-countdown');mountProgram(countdown||hero);mountCrew($('.intro-grid')||$('#v31-program'));mountEpisodes($('.community-band')||$('.section.dark'));
  }else if(path.endsWith('/shows.html')){mountCrew(hero);mountEpisodes($('.show-list')||$('#v31-crew'))}
  else if(path.endsWith('/archive.html')){mountProgram(hero);mountEpisodes($('#v31-program')||hero)}
+ else if(path.endsWith('/current-episode.html')){mountProgram(hero);mountEpisodes($('#v31-program')||hero)}
  else if(path.endsWith('/watch.html')){const id=yt(cached.featured?.video_id);if(id){const player=$('iframe[title="Tacoma Nights YouTube broadcast"]');if(player)player.src='https://www.youtube-nocookie.com/embed/'+id;const chat=$('iframe[title="Tacoma Nights official YouTube live chat"]');if(chat)chat.src='https://www.youtube.com/live_chat?v='+id+'&embed_domain=crowrulesentertainment-oss.github.io';const heading=$('.section.wrap .section-head h2');if(heading&&cached.featured?.title)heading.textContent=cached.featured.title;const tag=$('.section.wrap .section-head .tag');if(tag)tag.textContent='FEATURED EPISODE · STREAM STATUS MAY VARY'}}
  else if(path.endsWith('/back-deck-live.html')){mountEpisodes(hero)}
  else if(path.endsWith('/the-253.html')){mountEvents($('.section.wrap')||hero)}
