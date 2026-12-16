@@ -8,10 +8,14 @@
     const open = nav.classList.toggle('open');
     menu.setAttribute('aria-expanded', String(open));
   });
-  if (nav) nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open');
+  const closeMenu = () => {
+    if (nav) nav.classList.remove('open');
     if (menu) menu.setAttribute('aria-expanded','false');
-  }));
+    document.body.classList.remove('menu-open');
+  };
+  if (nav) nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+  if (menu && nav) menu.addEventListener('click', () => document.body.classList.toggle('menu-open', nav.classList.contains('open')));
   const current = location.pathname.split('/').pop() || 'index.html';
   if (nav) nav.querySelectorAll('a').forEach(a => {
     const target = a.getAttribute('href').split('#')[0];
