@@ -33,6 +33,23 @@
   <div class="notice">Don't have a production login yet? Contact the production team at <a href="mailto:crowrulesentertainment@gmail.com" style="color:var(--gold)">crowrulesentertainment@gmail.com</a>. Public site accounts do not automatically grant production access.</div>
  </div>
 </section>
+<section id="guest-assignment-view" class="login-wrap hidden">
+ <div class="panel">
+  <div class="eyebrow">TACOMA NIGHTS · REMOTE HOST</div><h2>YOUR ASSIGNMENT.</h2>
+  <p>This private assignment link works without an account or sign-in. Keep it somewhere safe and share it only with the intended host.</p>
+  <div id="guest-assignment-content"><div class="empty">Loading your assignment…</div></div>
+  <div class="divider" style="height:1px;background:var(--line);margin:24px 0"></div>
+  <div class="eyebrow">OPTIONAL · CREATE AN ACCOUNT</div><h3>WANT A CREW WORKSPACE?</h3>
+  <p>You can keep using assignment links without an account. Creating an account is optional and gives you a place for future assignments and production submissions once approved.</p>
+  <form id="guest-signup-form">
+   <label class="field">Your name<input id="guest-name" required maxlength="120" autocomplete="name"></label>
+   <label class="field">Email address<input id="guest-email" required type="email" autocomplete="email"></label>
+   <label class="field">Create password<input id="guest-password" required type="password" minlength="8" autocomplete="new-password"></label>
+   <button class="btn full" type="submit" id="guest-signup-btn">OPTIONALLY CREATE A CREW ACCOUNT ↗</button>
+   <p id="guest-signup-status" class="status" role="status"></p>
+  </form>
+ </div>
+</section>
 <section id="pending-view" class="login-wrap hidden">
  <div class="panel"><div class="eyebrow">ACCESS REVIEW</div><h2>YOUR CREW ACCESS IS PENDING.</h2><p>Your account is recognized, but it has not yet been activated for the production portal. The production team will need to approve your crew role before assignments and uploads become available.</p><p class="status" id="pending-name"></p><button class="btn secondary" id="pending-signout">SIGN OUT</button></div>
 </section>
@@ -147,7 +164,8 @@ async function openWorkspace(session){
  currentSession=session;currentUser=session?.user||null;
  if(!currentUser){show("login-view");hide("pending-view");hide("dashboard");hide("signout");return;}
  hide("login-view");hide("pending-view");hide("dashboard");show("signout");
- const p=await sb.from("tn_production_profiles").select("id,email,display_name,role,segment_interests,skills").eq("id",currentUser.id).maybeSingle();
+ let p=await sb.from("tn_production_profiles").select("id,email,display_name,role,segment_interests,skills").eq("id",currentUser.id).maybeSingle();
+ if(!p.error&&!p.data){await sb.rpc("tn_request_remote_host_account",{p_display_name:currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"Remote Host"});p=await sb.from("tn_production_profiles").select("id,email,display_name,role,segment_interests,skills").eq("id",currentUser.id).maybeSingle();}
  if(p.error){setStatus("login-status","Could not verify your production profile: "+friendlyError(p.error),"error");show("login-view");hide("signout");return;}
  if(!p.data||p.data.role==="pending"){ $("pending-name").textContent=p.data?.display_name?("Account: "+p.data.display_name):"Your production profile is not activated.";show("pending-view");return;}
  currentProfile=p.data;
@@ -210,13 +228,13 @@ async function loadAdminDesk(){
  const crewIds=new Set(crewRows.map(c=>c.user_id).filter(Boolean));
  const linkedCrew=crewRows.filter(c=>c.user_id);
  const linkedUserIds=new Set(linkedCrew.map(c=>c.user_id));
- const crewOptions=linkedCrew.map(c=>{
-  const label=(c.display_name||"Crew member")+" · "+(c.role_title||"Tacoma Nights crew");
-  return '<option value="crew|'+safe(c.id)+'|'+safe(c.user_id)+'">'+safe(label)+'</option>';
+ const crewOptions=crewRows.map(c=>{
+  const label=(c.display_name||"Crew member")+" · "+(c.role_title||"Tacoma Nights crew")+(c.user_id?" · ACCOUNT LINKED":" · NO ACCOUNT NEEDED");
+  return '<option value="crew|'+safe(c.id)+'|'+safe(c.user_id||"")+'">'+safe(label)+'</option>';
  }).join("");
  const additional=(profiles.data||[]).filter(p=>!linkedUserIds.has(p.id)&&p.role!=="pending");
  const additionalOptions=additional.map(p=>'<option value="user|'+safe(p.id)+'">'+safe(p.display_name||p.email||"Production account")+' · '+safe((p.role||"").replaceAll("_"," "))+'</option>').join("");
- $("admin-assignee").innerHTML='<option value="">Choose a linked crew member</option><optgroup label="Linked Tacoma Nights Crew">'+crewOptions+'</optgroup>'+(additionalOptions?'<optgroup label="Other active production accounts">'+additionalOptions+'</optgroup>':"");
+ $("admin-assignee").innerHTML='<option value="">Choose a Tacoma Nights host</option><optgroup label="All published Tacoma Nights Crew">'+crewOptions+'</optgroup>'+(additionalOptions?'<optgroup label="Other active production accounts">'+additionalOptions+'</optgroup>':"");
  $("link-crew-member").innerHTML='<option value="">Choose a published crew profile</option>'+crewRows.map(c=>'<option value="'+safe(c.id)+'">'+safe(c.display_name)+' · '+safe(c.role_title)+(c.user_id?' · LINKED':' · NOT LINKED')+'</option>').join("");
  const availableAccounts=(profiles.data||[]).filter(p=>!linkedUserIds.has(p.id));
  $("link-crew-account").innerHTML='<option value="">Choose a production account</option>'+availableAccounts.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.display_name||p.email||"Production account")+' · '+safe(p.email||"No email")+' · '+safe(p.role)+'</option>').join("");
@@ -272,13 +290,16 @@ $("admin-assignment-form").addEventListener("submit",async e=>{
  const isCrew=parts[0]==="crew";
  const targetId=parts[1];
  const recipientUserId=isCrew?parts[2]:targetId;
- if(!targetId||!recipientUserId){btn.disabled=false;setStatus("admin-status","Choose a crew member with a linked production login. Link the account above first.","error");return;}
- const payload={episode_id:$("admin-episode").value,assignee_id:recipientUserId,assignee_crew_id:isCrew?targetId:null,assigned_by:currentUser.id,title:$("admin-title").value.trim(),instructions:$("admin-instructions").value.trim()||null,due_at:due?new Date(due).toISOString():null,status:"assigned"};
+ if(!targetId){btn.disabled=false;setStatus("admin-status","Choose a published Tacoma Nights crew profile.","error");return;}
+ const shareToken=crypto.randomUUID();
+ const payload={episode_id:$("admin-episode").value,assignee_id:recipientUserId||null,assignee_crew_id:isCrew?targetId:null,assigned_by:currentUser.id,title:$("admin-title").value.trim(),instructions:$("admin-instructions").value.trim()||null,due_at:due?new Date(due).toISOString():null,status:"assigned",public_access_token:shareToken};
  const r=await sb.from("tn_production_assignments").insert(payload).select("id").single();
  btn.disabled=false;
  if(r.error){setStatus("admin-status","Assignment could not be created: "+friendlyError(r.error),"error");return;}
  $("admin-assignment-form").reset();
- setStatus("admin-status","Assignment created and notification queued for the linked production account. The host can now see it in their remote-host workspace.","success");
+ const shareUrl=location.origin+location.pathname+"?assignment="+encodeURIComponent(shareToken);
+ setStatus("admin-status","Assignment created. Share this private link with the host — no account or sign-in is required: "+shareUrl,"success");
+ const link=document.createElement("a");link.href=shareUrl;link.target="_blank";link.rel="noopener";link.textContent="OPEN HOST ASSIGNMENT ↗";link.className="upload-link";$("admin-status").appendChild(document.createTextNode(" "));$("admin-status").appendChild(link);
  await loadAdminDesk();
 });
 $("assignment-filter").addEventListener("change",renderAssignments);
@@ -287,7 +308,27 @@ $("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$
 $("pending-signout").addEventListener("click",()=>sb.auth.signOut());
 $("signout").addEventListener("click",()=>sb.auth.signOut());
 sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED","SIGNED_OUT"].includes(event))setTimeout(()=>openWorkspace(session),0);});
-sb.auth.getSession().then(r=>openWorkspace(r.data.session));
+async function loadGuestAssignment(){
+ const token=new URLSearchParams(location.search).get("assignment");
+ if(!token)return false;
+ hide("login-view");hide("pending-view");hide("dashboard");hide("signout");show("guest-assignment-view");
+ const {data,error}=await sb.rpc("tn_get_remote_assignment",{p_token:token});
+ const box=$("guest-assignment-content");
+ if(error||!data){box.innerHTML='<div class="empty"><strong>ASSIGNMENT NOT AVAILABLE</strong>This link may be incorrect, expired, or the assignment may have been cancelled. Contact the production team if you need a new link.</div>';return true;}
+ const ep=data.episode||{};
+ box.innerHTML='<article class="assignment"><div class="eyebrow">ASSIGNMENT · '+safe(ep.episode_number||"TACOMA NIGHTS")+'</div><h3>'+safe(data.title)+'</h3><div class="meta"><span class="tag">'+safe(ep.title||"Episode")+'</span>'+statusTag(data.status)+'</div><p class="due">'+safe(dateLabel(data.due_at))+'</p>'+(data.host_name?'<p><b>Prepared for:</b> '+safe(data.host_name)+'</p>':'')+(ep.topic?'<p><b>Episode topic:</b> '+safe(ep.topic)+'</p>':'')+(ep.premiere_at?'<p><b>Premiere:</b> '+safe(dateLabel(ep.premiere_at))+'</p>':'')+'<p>'+safe(data.instructions||"No additional instructions have been added yet.") .replace(/\n/g,"<br>")+'</p><div class="notice">This is a view-only assignment link. No account is required to read your brief. To submit a recording, contact the production team using the email below.</div><p><a class="btn secondary" href="mailto:crowrulesentertainment@gmail.com?subject='+encodeURIComponent("Tacoma Nights assignment: "+data.title)+'">CONTACT PRODUCTION ABOUT THIS ASSIGNMENT</a></p></article>';
+ return true;
+}
+$("guest-signup-form").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=$("guest-signup-btn");btn.disabled=true;setStatus("guest-signup-status","Creating your optional account…");
+ const name=$("guest-name").value.trim(),email=$("guest-email").value.trim(),password=$("guest-password").value;
+ const r=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});
+ btn.disabled=false;
+ if(r.error){setStatus("guest-signup-status",friendlyError(r.error),"error");return;}
+ if(r.data.session){await sb.rpc("tn_request_remote_host_account",{p_display_name:name});setStatus("guest-signup-status","Account created. Your production access request is pending approval. You can continue using this assignment link without signing in.","success");}
+ else setStatus("guest-signup-status","Account request started. Check your email to confirm the address, then sign in to request production access. Your assignment link remains available without an account.","success");
+});
+if(!(await loadGuestAssignment()))sb.auth.getSession().then(r=>openWorkspace(r.data.session));
 $("upload-form").addEventListener("submit",async e=>{
  e.preventDefault();
  const assignment=assignments.find(x=>x.id===$("upload-assignment").value);
