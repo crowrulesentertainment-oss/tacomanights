@@ -227,7 +227,7 @@ async function loadAdminDesk(){
  const [crew,profiles,eps]=await Promise.all([
   sb.from("tacoma_nights_crew").select("id,display_name,role_title,user_id,is_published,sort_order").eq("is_published",true).order("sort_order",{ascending:true}).order("display_name"),
   sb.from("tn_production_profiles").select("id,display_name,email,role").order("display_name"),
-  sb.from("tn_production_episodes").select("id,episode_number,title,premiere_at,status").order("premiere_at",{ascending:false})
+  sb.from("tn_production_episodes").select("id,episode_number,title,premiere_at,status").eq("created_by",currentUser.id).order("created_at",{ascending:false})
  ]);
  if(crew.error){setStatus("admin-status","Could not load Tacoma Nights crew: "+friendlyError(crew.error),"error");return;}
  if(profiles.error){setStatus("admin-status","Could not load production accounts: "+friendlyError(profiles.error),"error");return;}
@@ -261,7 +261,7 @@ $("admin-episode-form").addEventListener("submit",async e=>{
  setStatus("episode-create-status","Episode "+r.data.episode_number+" created and added to the assignment dropdown.","success");
 });
 async function loadEpisodeDropdown(selectId){
- const eps=await sb.from("tn_production_episodes").select("id,episode_number,title,premiere_at,status").order("created_at",{ascending:false});
+ const eps=await sb.from("tn_production_episodes").select("id,episode_number,title,premiere_at,status").eq("created_by",currentUser.id).order("created_at",{ascending:false});
  if(eps.error){setStatus("admin-status","Episode list could not be refreshed: "+friendlyError(eps.error),"error");return;}
  const list=eps.data||[];
  $("admin-episode").innerHTML='<option value="">Choose an episode</option>'+list.map(ep=>'<option value="'+safe(ep.id)+'">'+safe(ep.episode_number)+" · "+safe(ep.title)+" · "+safe(ep.status)+'</option>').join("");
