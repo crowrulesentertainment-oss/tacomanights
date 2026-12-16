@@ -61,6 +61,43 @@
 .segment-cta h2{font-size:clamp(2rem,4vw,3.3rem)}
 .segment-nav{border-top:1px solid #ffffff20;padding-top:25px}
 @media(max-width:760px){.segment-hero{min-height:620px}.segment-hero .wrap{width:calc(100% - 36px);padding:90px 0 62px}.location-ribbon{margin:0 18px}.segment-intro,.segment-details-grid{grid-template-columns:1fr}.segment-visual{min-height:300px;order:-1}.segment-list{grid-template-columns:1fr}.segment-host{padding:28px}.segment-cta{display:block}.segment-cta .btn{margin-top:18px}}
+
+/* Vaughn-specific photographic editorial redesign */
+.vaughn-hero{min-height:760px;min-height:calc(100svh - 82px);position:relative;display:flex;align-items:center;overflow:hidden;background:#08090d}
+.vaughn-hero-photo{position:absolute;inset:0;background:url("https://pics4.city-data.com/cpicc/cfiles27715.jpg") center 43%/cover no-repeat;transform:scale(1.015)}
+.vaughn-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,9,.94) 0%,rgba(5,6,9,.78) 42%,rgba(5,6,9,.12) 100%),linear-gradient(0deg,#08090d 0%,transparent 45%)}
+.vaughn-hero-content{position:relative;z-index:1;width:min(1180px,calc(100% - 48px));margin:0 auto;padding:110px 0 125px}
+.vaughn-hero .eyebrow,.hero-location{color:#e8c27e;font-weight:800;letter-spacing:.18em;font-size:.72rem}
+.hero-location{margin-top:42px;color:#f0eee9}
+.hero-location span{color:#d24b62;padding:0 8px}
+.vaughn-hero h1{font-size:clamp(4rem,10vw,9rem);line-height:.82;letter-spacing:-.055em;margin:20px 0 25px;max-width:900px}
+.vaughn-hero h1 em{font-style:normal;color:#d24b62}
+.hero-deck{font-size:clamp(1.15rem,2vw,1.45rem);color:#e1dfe0;max-width:560px}
+.hero-host{display:flex;align-items:center;gap:14px;margin:34px 0}
+.host-avatar{width:53px;height:53px;border:1px solid #d8b675;border-radius:50%;display:grid;place-items:center;color:#e8c27e;font-weight:900;font-size:1.1rem;background:#111219}
+.hero-host small,.hero-host strong{display:block}.hero-host small{font-size:.63rem;letter-spacing:.16em;color:#d8b675}.hero-host strong{font-size:1.15rem;margin-top:3px}
+.hero-photo-caption{position:absolute;right:24px;bottom:20px;z-index:2;color:#ffffffb8;font-size:.62rem;letter-spacing:.13em}
+.vaughn-facts{display:grid;grid-template-columns:repeat(3,1fr);max-width:1180px;margin:-1px auto 0;background:#12131a;border:1px solid #ffffff20;position:relative;z-index:3}
+.vaughn-facts div{padding:25px 30px;border-right:1px solid #ffffff1b}.vaughn-facts div:last-child{border:0}
+.vaughn-facts small,.vaughn-facts strong,.vaughn-facts span{display:block}.vaughn-facts small{color:#d8b675;font-size:.65rem;letter-spacing:.16em;font-weight:800}.vaughn-facts strong{font-size:1.35rem;margin:7px 0 3px}.vaughn-facts span{color:#aaa8b0;font-size:.85rem}
+.story-section{max-width:1180px;margin:0 auto;padding:100px 0;display:grid;grid-template-columns:1fr .95fr;gap:65px;align-items:center}
+.story-copy h2,.railroad-copy h2,.section-heading h2,.host-feature h2,.final-cta h2{font-size:clamp(2.5rem,5vw,4.5rem);line-height:.94;margin:15px 0 25px}
+.story-copy>p:not(.eyebrow),.railroad-copy p:not(.eyebrow),.final-cta>p:not(.eyebrow){color:#c9c7cd;line-height:1.85}
+.story-callout{border-left:3px solid #c33a52;padding:17px 22px;background:#17151b;margin-top:28px}.story-callout b,.story-callout span{display:block}.story-callout b{font-size:.72rem;letter-spacing:.15em;color:#e8c27e;margin-bottom:7px}.story-callout span{color:#d1cdd2;line-height:1.6}
+.town-photo{margin:0;position:relative}.town-photo img{width:100%;height:390px;object-fit:cover;display:block;border:1px solid #ffffff25;box-shadow:0 25px 60px #0008}.town-photo figcaption{font-size:.68rem;color:#9996a0;margin-top:10px}
+.railroad-section{display:grid;grid-template-columns:1.1fr .9fr;background:#111219;border-block:1px solid #ffffff17}
+.railroad-photo{min-height:490px;background:url("https://pics4.city-data.com/cpicc/cfiles27715.jpg") center/cover no-repeat}
+.railroad-copy{padding:clamp(35px,6vw,85px);align-self:center;max-width:680px}.railroad-copy .text-link{display:inline-block;margin-top:18px;color:#e8c27e}
+.topics-section{max-width:1180px;margin:0 auto;padding:95px 0}
+.section-heading{max-width:700px;margin-bottom:38px}.section-heading>p:last-child{color:#aaa8b0}
+.topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.topic-grid article{min-height:220px;padding:25px 22px;background:linear-gradient(145deg,#191a22,#101117);border:1px solid #ffffff19}.topic-grid article>span{color:#d8b675;font-size:.75rem;font-weight:900;letter-spacing:.12em}.topic-grid h3{font-size:1.18rem;line-height:1.1;margin:24px 0 12px}.topic-grid p{font-size:.9rem;line-height:1.65;color:#aaa8b0}
+.host-feature{max-width:1180px;margin:0 auto 90px;padding:40px 50px;display:grid;grid-template-columns:140px 1fr 170px;gap:35px;align-items:center;background:radial-gradient(circle at 85% 20%,#62203455,transparent 35%),#17151b;border:1px solid #b12e4855;position:relative;overflow:hidden}
+.host-monogram{width:125px;height:125px;border-radius:50%;border:1px solid #d8b675;display:grid;place-items:center;font-size:2.7rem;font-weight:900;color:#e8c27e;background:#0c0d12}.host-feature h2{margin:7px 0;font-size:clamp(2.5rem,5vw,4rem)}.host-feature p:not(.eyebrow){color:#c9c7cd;margin:6px 0}.host-feature .eyebrow{color:#d8b675}
+.host-stamp{text-align:center;border:1px solid #d8b67566;color:#d8b675;padding:20px 10px;font-size:1.25rem;font-weight:900;letter-spacing:.12em;line-height:1.2;transform:rotate(5deg)}
+.final-cta{text-align:center;padding:70px 24px 85px;background:linear-gradient(180deg,#101117,#171018);border-block:1px solid #ffffff18}.final-cta>p:not(.eyebrow){max-width:640px;margin:0 auto 25px}.final-cta .eyebrow{color:#d8b675}
+.segment-nav{max-width:1180px;margin:0 auto;padding:25px 0 50px;border-top:1px solid #ffffff20}
+@media(max-width:900px){.story-section,.railroad-section{grid-template-columns:1fr}.story-section,.topics-section{padding:65px 24px}.railroad-photo{min-height:330px}.topic-grid{grid-template-columns:repeat(2,1fr)}.host-feature{margin:0 24px 65px;grid-template-columns:100px 1fr;padding:28px}.host-monogram{width:90px;height:90px}.host-stamp{display:none}.segment-nav{margin:0 24px}}
+@media(max-width:600px){.vaughn-hero{min-height:690px}.vaughn-hero-content{width:calc(100% - 36px);padding:85px 0 100px}.vaughn-hero-shade{background:linear-gradient(90deg,rgba(5,6,9,.88),rgba(5,6,9,.46)),linear-gradient(0deg,#08090d 0%,transparent 55%)}.hero-location{margin-top:28px}.vaughn-facts{grid-template-columns:1fr;margin:0 18px}.vaughn-facts div{border-right:0;border-bottom:1px solid #ffffff1b;padding:18px 22px}.vaughn-facts div:last-child{border-bottom:0}.story-section{gap:30px}.town-photo img{height:260px}.railroad-copy{padding:40px 24px}.topic-grid{grid-template-columns:1fr}.topic-grid article{min-height:0}.host-feature{grid-template-columns:1fr;text-align:center;justify-items:center;padding:30px 22px}.hero-photo-caption{left:18px;right:auto;font-size:.55rem}.segment-nav{gap:18px}}
 </style></head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button><nav class="nav-links" id="primary-nav">
 <a href="../index.html">HOME</a>
@@ -74,9 +111,41 @@
 <a href="../about.html">ABOUT</a>
 <a class="nav-cta" href="../community.html">GET INVOLVED ↗</a>
 </nav></header>
-<main id="main"><section class="segment-hero"><div class="wrap"><p class="eyebrow">TACOMA NIGHTS · SEGMENT 03 · FROM VAUGHN, NEW MEXICO</p><h1>The <span>Cool Perspective</span></h1><p class="lead">A fresh angle. An unexpected conversation. A point of view that travels from the high plains of New Mexico to the wider world.</p><div class="meta">VAUGHN, NEW MEXICO · CULTURE · ENTERTAINMENT · PERSONALITY</div><div class="hero-actions"><a class="btn btn-red" href="../community.html">GET INVOLVED ↗</a><a class="btn btn-outline" href="../segments.html">ALL FOUR SEGMENTS</a></div></div></section>
-<div class="location-ribbon"><div><b>HOME BASE</b><span>Vaughn, New Mexico</span></div><div><b>THE VIBE</b><span>Independent · Curious · Unfiltered</span></div><div><b>THE REACH</b><span>Southwest roots. Worldwide perspective.</span></div></div>
-<section class="segment-content"><div class="wrap segment-intro"><div><p class="eyebrow">THE IDEA</p><h2>New Mexico roots. A wider point of view.</h2><p>The Cool Perspective brings JonCool123’s personality and outlook to the Tacoma Nights lineup. Based in Vaughn, New Mexico, he brings a perspective shaped by a small high-plains railroad town and a curiosity that reaches far beyond the local horizon.</p><p>Expect conversations about culture, creativity, entertainment, music, pop culture and whatever catches the eye — with humor, unexpected takes and room to see familiar subjects differently.</p><div class="vaughn-note"><strong>THE VAUGHN CONNECTION</strong><span>Vaughn sits at the meeting point of major highways and historic rail routes in Guadalupe County. That crossroads spirit fits the segment: different places, different people and plenty of perspectives meeting in one conversation.</span></div></div><div class="segment-visual" role="img" aria-label="Open landscape representing the high plains and wide skies of New Mexico"></div></div></section>
-<section class="segment-content segment-details"><div class="wrap segment-details-grid"><div><p class="eyebrow">WHAT TO EXPECT</p><h2>MORE THAN A QUICK TAKE.</h2><ul class="segment-list"><li>Fresh takes on trends and pop culture</li><li>Music, entertainment and creative interests</li><li>Personal opinions and unexpected discoveries</li><li>Conversations that connect local and wider-world perspectives</li></ul></div><aside class="segment-host"><p class="eyebrow">SEGMENT HOST</p><strong>JonCool123</strong><p>Vaughn, New Mexico · Host / segment voice</p><p>JonCool123 brings a New Mexico point of view to a show rooted in the Pacific Northwest. The Cool Perspective connects local conversations with the culture, creativity and stories happening everywhere.</p><p>This is one of four recurring segments in the Tacoma Nights lineup. Episode dates and appearances will be announced as programming is confirmed.</p></aside></div></section>
-<section class="segment-content"><div class="wrap"><div class="segment-cta"><div><p class="eyebrow">YOUR VOICE BELONGS HERE</p><h2>BE PART OF THE CONVERSATION.</h2><p>What's worth checking out, discussing or reacting to? Send in a suggestion. You can send a topic, suggest a story or connect with the team through the community page.</p></div><a class="btn btn-red" href="../community.html">SHARE AN IDEA ↗</a></div><div class="segment-nav"><a class="text-link" href="../shows.html">← BACK TO THE SHOWS</a><a class="text-link" href="../segments.html">EXPLORE ALL SEGMENTS ↗</a></div></div></section></main>
+<main id="main">
+<section class="vaughn-hero">
+  <div class="vaughn-hero-photo" role="img" aria-label="Historic Vaughn railroad depot in Vaughn, New Mexico"></div>
+  <div class="vaughn-hero-shade"></div>
+  <div class="vaughn-hero-content">
+    <p class="eyebrow">TACOMA NIGHTS PRESENTS · SEGMENT 03</p>
+    <p class="hero-location">VAUGHN, NEW MEXICO <span>·</span> GUADALUPE COUNTY</p>
+    <h1>THE COOL<br><em>PERSPECTIVE.</em></h1>
+    <p class="hero-deck">One small-town point of view. A whole lot to talk about.</p>
+    <div class="hero-host"><span class="host-avatar">JC</span><span><small>SEGMENT HOST</small><strong>JonCool123</strong></span></div>
+    <div class="hero-actions"><a class="btn btn-red" href="../community.html">JOIN THE CONVERSATION ↗</a><a class="btn btn-outline" href="../segments.html">EXPLORE ALL SEGMENTS</a></div>
+  </div>
+  <div class="hero-photo-caption">VAUGHN RAILROAD DEPOT · VAUGHN, NEW MEXICO</div>
+</section>
+<section class="vaughn-facts">
+  <div><small>THE PLACE</small><strong>Vaughn, NM</strong><span>High-plains New Mexico</span></div>
+  <div><small>THE HOST</small><strong>JonCool123</strong><span>Local roots · Wider outlook</span></div>
+  <div><small>THE FORMAT</small><strong>Fresh Takes</strong><span>Culture · Entertainment · Conversation</span></div>
+</section>
+<section class="story-section">
+ <div class="story-copy"><p class="eyebrow">A DIFFERENT POINT OF VIEW</p><h2>STRAIGHT FROM THE HIGH PLAINS.</h2><p>Based in Vaughn, New Mexico, JonCool123 brings a perspective shaped by a small railroad town and an interest in the bigger world beyond it. The Cool Perspective makes room for the unexpected: what's worth watching, listening to, laughing about, questioning or sharing?</p><p>From pop culture and music to creative ideas, entertainment and everyday observations, this segment is about bringing a genuine voice to the conversation.</p><div class="story-callout"><b>SMALL TOWN. BIG CONVERSATION.</b><span>Vaughn's crossroads character is part of the backdrop — but the topics can travel anywhere.</span></div></div>
+ <figure class="town-photo"><img src="https://d6qyz3em3b312.cloudfront.net/upload/images/media/2025/08/06/Entering_Vaughn_from_the_west_NM.2048x1024.jpg" alt="Roadside Vaughn welcome sign on the open high plains of New Mexico" loading="lazy"><figcaption>Entering Vaughn from the west · Photo via TripBucket</figcaption></figure>
+</section>
+<section class="railroad-section">
+ <div class="railroad-photo" role="img" aria-label="Vaughn's historic railroad depot, a landmark of the town's rail history"></div>
+ <div class="railroad-copy"><p class="eyebrow">THE VAUGHN CONNECTION</p><h2>A CROSSROADS WITH A STORY.</h2><p>Vaughn grew around the railroads and became a meeting point for routes crossing this part of New Mexico. Its depot and wide-open high-plains setting give the town a character all its own.</p><p>The Cool Perspective carries that crossroads spirit into every conversation: different interests, different viewpoints and stories that meet in one place.</p><a class="text-link" href="https://www.newmexicoghosttowns.net/vaughn-nm" target="_blank" rel="noopener">EXPLORE VAUGHN'S HISTORY ↗</a></div>
+</section>
+<section class="topics-section"><div class="section-heading"><p class="eyebrow">WHAT'S IN THE MIX</p><h2>MORE THAN A QUICK TAKE.</h2><p>Expect a flexible lineup shaped by curiosity, personality and what's happening now.</p></div><div class="topic-grid">
+ <article><span>01</span><h3>POP CULTURE</h3><p>What's trending, what's changing and what deserves another look.</p></article>
+ <article><span>02</span><h3>MUSIC & ENTERTAINMENT</h3><p>New discoveries, favorites, conversations and creative voices.</p></article>
+ <article><span>03</span><h3>UNEXPECTED TAKES</h3><p>Opinions, humor and a different angle on familiar subjects.</p></article>
+ <article><span>04</span><h3>THE WIDER WORLD</h3><p>Stories and ideas that connect a New Mexico perspective to everywhere.</p></article>
+</div></section>
+<section class="host-feature"><div class="host-monogram">JC</div><div><p class="eyebrow">YOUR SEGMENT HOST</p><h2>JONCOOL123</h2><p>Vaughn, New Mexico</p><p>Bringing his own voice and point of view to the Tacoma Nights lineup.</p></div><div class="host-stamp">THE<br>COOL<br>ANGLE</div></section>
+<section class="final-cta"><p class="eyebrow">GOT A TOPIC FOR JONCOOL123?</p><h2>LET'S HEAR YOUR TAKE.</h2><p>Suggest a topic, share something worth checking out or join the conversation with the Tacoma Nights community.</p><a class="btn btn-red" href="../community.html">SHARE AN IDEA ↗</a></section>
+<div class="segment-nav"><a class="text-link" href="../shows.html">← BACK TO THE SHOWS</a><a class="text-link" href="../segments.html">EXPLORE ALL SEGMENTS ↗</a></div>
+</main>
 <footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../community.html">Community</a><a href="../about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253</div></footer></body></html>
