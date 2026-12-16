@@ -28,7 +28,7 @@
  --max:1280px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{
  margin:0;background:var(--bg);color:var(--white);
  font-family:"DM Sans",sans-serif;
@@ -66,7 +66,7 @@ p{color:var(--muted);line-height:1.75}
 }
 .text-link:hover{color:white}
 header{
- position:sticky;top:0;z-index:100;
+ position:fixed;top:0;left:0;right:0;width:100%;z-index:1000;
  height:78px;background:rgba(8,9,13,.94);
  backdrop-filter:blur(18px);
  border-bottom:1px solid var(--line);
@@ -87,7 +87,7 @@ header{
  color:#d4d2d7;font-size:.72rem;font-weight:800;
  text-transform:uppercase;letter-spacing:.04em;
 }
-.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--gold)}
 .nav-cta{background:var(--red);padding:12px 15px}
 .menu-toggle{
  display:none;color:white;background:none;
@@ -732,21 +732,18 @@ footer a:hover{color:white}
 <script>
 const menuToggle=document.getElementById("menuToggle");
 const navLinks=document.getElementById("navLinks");
-
+const closeMenu=()=>{
+ navLinks.classList.remove("open");
+ document.body.classList.remove("menu-open");
+ menuToggle.setAttribute("aria-expanded","false");
+};
 menuToggle.addEventListener("click",()=>{
  const open=navLinks.classList.toggle("open");
  menuToggle.setAttribute("aria-expanded",String(open));
  document.body.classList.toggle("menu-open",open);
 });
-
-navLinks.querySelectorAll("a").forEach(link=>{
- link.addEventListener("click",()=>{
-  navLinks.classList.remove("open");
-  document.body.classList.remove("menu-open");
-  menuToggle.setAttribute("aria-expanded","false");
- });
-});
-
+navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
 document.getElementById("year").textContent=new Date().getFullYear();
 
 const progress=document.getElementById("progress");
@@ -755,16 +752,28 @@ window.addEventListener("scroll",()=>{
  progress.style.width=(max>0?window.scrollY/max*100:0)+"%";
 },{passive:true});
 
-const observer=new IntersectionObserver(entries=>{
+const revealObserver=new IntersectionObserver(entries=>{
  entries.forEach(entry=>{
   if(entry.isIntersecting){
    entry.target.classList.add("visible");
-   observer.unobserve(entry.target);
+   revealObserver.unobserve(entry.target);
   }
  });
 },{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+const sectionLinks=[...navLinks.querySelectorAll('a[href^="#"]')];
+const sectionObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   sectionLinks.forEach(link=>{
+    if(link.getAttribute("href")==="#"+entry.target.id) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+   });
+  }
+ });
+},{rootMargin:"-25% 0px -65% 0px"});
+document.querySelectorAll("main section[id]").forEach(section=>sectionObserver.observe(section));
 </script>
 </body>
 </html>
