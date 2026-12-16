@@ -98,6 +98,24 @@
 .segment-nav{max-width:1180px;margin:0 auto;padding:25px 0 50px;border-top:1px solid #ffffff20}
 @media(max-width:900px){.story-section,.railroad-section{grid-template-columns:1fr}.story-section,.topics-section{padding:65px 24px}.railroad-photo{min-height:330px}.topic-grid{grid-template-columns:repeat(2,1fr)}.host-feature{margin:0 24px 65px;grid-template-columns:100px 1fr;padding:28px}.host-monogram{width:90px;height:90px}.host-stamp{display:none}.segment-nav{margin:0 24px}}
 @media(max-width:600px){.vaughn-hero{min-height:690px}.vaughn-hero-content{width:calc(100% - 36px);padding:85px 0 100px}.vaughn-hero-shade{background:linear-gradient(90deg,rgba(5,6,9,.88),rgba(5,6,9,.46)),linear-gradient(0deg,#08090d 0%,transparent 55%)}.hero-location{margin-top:28px}.vaughn-facts{grid-template-columns:1fr;margin:0 18px}.vaughn-facts div{border-right:0;border-bottom:1px solid #ffffff1b;padding:18px 22px}.vaughn-facts div:last-child{border-bottom:0}.story-section{gap:30px}.town-photo img{height:260px}.railroad-copy{padding:40px 24px}.topic-grid{grid-template-columns:1fr}.topic-grid article{min-height:0}.host-feature{grid-template-columns:1fr;text-align:center;justify-items:center;padding:30px 22px}.hero-photo-caption{left:18px;right:auto;font-size:.55rem}.segment-nav{gap:18px}}
+
+/* The Cool Perspective — past segments archive */
+.cool-archive{padding:clamp(65px,8vw,105px) 24px;background:linear-gradient(145deg,#101117 0%,#171018 55%,#0c0d12 100%);border-block:1px solid #ffffff18}
+.cool-archive-inner{max-width:1180px;margin:0 auto}
+.cool-archive-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.cool-archive-head h2{font-size:clamp(2.5rem,5vw,4.4rem);line-height:.92;margin:12px 0}
+.cool-archive-head p:not(.eyebrow){max-width:540px;color:#bcb9c2;line-height:1.75;margin:0}
+.cool-archive-kicker{color:#d8b675;font-size:.68rem;font-weight:900;letter-spacing:.18em}
+.cool-archive-panel{display:grid;grid-template-columns:1fr 1.15fr;min-height:260px;border:1px solid #c33a524d;background:linear-gradient(110deg,#1b151c,#111219);overflow:hidden}
+.cool-archive-art{position:relative;min-height:260px;background:linear-gradient(0deg,#090a10aa,#090a1040),url("https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg") center 48%/cover}
+.cool-archive-art:after{content:"THE COOL PERSPECTIVE";position:absolute;left:24px;bottom:22px;color:#fff;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:900;letter-spacing:-.04em;text-shadow:0 2px 16px #000}
+.cool-archive-copy{padding:clamp(28px,5vw,55px);align-self:center}
+.cool-archive-copy .archive-status{display:inline-block;color:#e8c27e;border:1px solid #d8b67566;padding:7px 10px;font-size:.64rem;font-weight:900;letter-spacing:.14em}
+.cool-archive-copy h3{font-size:clamp(1.8rem,3.5vw,2.7rem);line-height:1;margin:18px 0 12px}
+.cool-archive-copy p{color:#c9c7cd;line-height:1.75;margin:0 0 20px}
+.cool-archive-foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:22px;color:#96939d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.cool-archive-head{display:block}.cool-archive-head p:not(.eyebrow){margin-top:18px}.cool-archive-panel{grid-template-columns:1fr}.cool-archive-art{min-height:210px}.cool-archive-copy{padding:28px 24px}}
+
 </style></head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button><nav class="nav-links" id="primary-nav">
 <a href="../index.html">HOME</a>
@@ -145,6 +163,26 @@
  <article><span>04</span><h3>THE WIDER WORLD</h3><p>Stories and ideas that connect a New Mexico perspective to everywhere.</p></article>
 </div></section>
 <section class="host-feature"><div class="host-monogram">JC</div><div><p class="eyebrow">YOUR SEGMENT HOST</p><h2>JONCOOL123</h2><p>Vaughn, New Mexico · Hometown</p><p>JonCool123 is from Vaughn, New Mexico. He brings his own hometown perspective to Tacoma Nights and does not claim local roots in Tacoma, Washington.</p></div><div class="host-stamp">THE<br>COOL<br>ANGLE</div></section>
+
+<section class="cool-archive" id="past-segments" aria-labelledby="cool-archive-title">
+ <div class="cool-archive-inner">
+  <div class="cool-archive-head">
+   <div><p class="cool-archive-kicker">THE COOL PERSPECTIVE · ON DEMAND</p><h2 id="cool-archive-title">PAST SEGMENTS.<br>STORIES THAT STAY.</h2></div>
+   <p>Catch up on JonCool123's previous takes, conversations and featured moments. As past segments are published and added to the archive, this collection will become the home for every chapter.</p>
+  </div>
+  <div class="cool-archive-panel">
+   <div class="cool-archive-art" role="img" aria-label="Open highway approaching Vaughn, New Mexico"></div>
+   <div class="cool-archive-copy">
+    <span class="archive-status">ARCHIVE COLLECTION</span>
+    <h3>THE VAUGHN VIEWPOINT, ANYTIME.</h3>
+    <p>Past Cool Perspective segments will be gathered here in one place, so viewers can revisit earlier conversations and discover an episode they may have missed.</p>
+    <a class="btn btn-outline" href="../episodes.html">BROWSE THE EPISODE LIBRARY ↗</a>
+    <div class="cool-archive-foot"><span>HOST · JONCOOL123</span><span>VAUGHN, NEW MEXICO</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="final-cta"><p class="eyebrow">GOT A TOPIC FOR JONCOOL123?</p><h2>LET'S HEAR YOUR TAKE.</h2><p>Suggest a topic, share something worth checking out or join the conversation with the Tacoma Nights community.</p><a class="btn btn-red" href="../community.html">SHARE AN IDEA ↗</a></section>
 <div class="segment-nav"><a class="text-link" href="../shows.html">← BACK TO THE SHOWS</a><a class="text-link" href="../segments.html">EXPLORE ALL SEGMENTS ↗</a></div>
 </main>
