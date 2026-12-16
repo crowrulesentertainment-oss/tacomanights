@@ -1,19 +1,101 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><meta name="description" content="Find Tacoma Nights live programming, stream announcements, and ways to join the conversation."><title>Live | Tacoma Nights</title><link rel="stylesheet" href="assets/css/tacoma.css"><script defer src="assets/js/tacoma.js"></script>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d">
+<meta name="description" content="Tacoma Nights live broadcast center: watch featured broadcasts, follow the premiere countdown, and join the live conversation.">
+<title>Live Broadcast Center | Tacoma Nights</title>
+<link rel="stylesheet" href="assets/css/tacoma.css"><script defer src="assets/js/tacoma.js"></script>
 <style>
-.command-hero{min-height:480px;display:flex;align-items:flex-end;position:relative;isolation:isolate;padding:90px max(26px,calc((100vw - var(--max))/2));overflow:hidden;background:linear-gradient(90deg,#08090df0,#08090d70),url('https://images.unsplash.com/photo-1713598034273-88e7130ff757?auto=format&fit=crop&w=2200&q=85') center/cover}
-.command-hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(64px,9vw,112px);line-height:.86;text-transform:uppercase;margin:14px 0}.command-hero h1 span{color:#d98a99}.command-hero p:not(.eyebrow){max-width:650px;color:#d1d4d8;font-size:17px}
-.command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.command-card{padding:30px;background:linear-gradient(145deg,#1b2029,#101218);border:1px solid var(--line);min-width:0}.command-card h2,.command-card h3{font-family:'Barlow Condensed';font-size:36px;line-height:1;text-transform:uppercase;margin:8px 0 14px}.command-card p{color:var(--muted);line-height:1.8}.command-card .btn{margin-top:14px}.command-note{padding:18px 20px;border-left:3px solid var(--red2);background:#ffffff08;color:#c9cdd4;margin-top:24px}
-.schedule-time{font-family:'Barlow Condensed';font-size:48px;color:#e18a99;line-height:1.1}.command-list{display:grid;gap:14px}.command-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}.command-row strong{display:block;font-family:'Barlow Condensed';font-size:26px;text-transform:uppercase}.command-row span{font-size:11px;letter-spacing:.12em;color:#d3b276}
-@media(max-width:700px){.command-grid{grid-template-columns:1fr}.command-hero{min-height:410px}.command-row{align-items:flex-start;flex-direction:column}}
-</style></head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a>
+.command-hero{min-height:390px;display:flex;align-items:flex-end;position:relative;isolation:isolate;padding:78px max(26px,calc((100vw - var(--max))/2));overflow:hidden;background:linear-gradient(90deg,#08090df2,#08090d70),url('https://images.unsplash.com/photo-1713598034273-88e7130ff757?auto=format&fit=crop&w=2200&q=85') center/cover}
+.command-hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(60px,9vw,108px);line-height:.86;text-transform:uppercase;margin:14px 0}.command-hero h1 span{color:#d98a99}.command-hero p:not(.eyebrow){max-width:680px;color:#d1d4d8;font-size:17px}
+.live-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.75fr);gap:22px;align-items:stretch}
+.broadcast-panel,.chat-panel,.countdown-panel,.program-card{background:linear-gradient(145deg,#171b23,#0d0f15);border:1px solid var(--line);min-width:0}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.panel-top strong{font-family:'Barlow Condensed';font-size:25px;text-transform:uppercase}
+.status-pill{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid #ffffff2a;font-size:10px;font-weight:800;letter-spacing:.14em;color:#d0d4da}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#d3b276;box-shadow:0 0 12px #d3b27677}
+.status-pill.is-live{border-color:#c8324e;color:#ff9eae}.status-pill.is-live .status-dot{background:#ed3656;box-shadow:0 0 14px #ed3656}
+.player-wrap{aspect-ratio:16/9;background:#030407;position:relative}
+.player-wrap iframe{width:100%;height:100%;border:0;display:block}
+.player-placeholder{height:100%;min-height:260px;display:grid;place-items:center;text-align:center;padding:30px;background:radial-gradient(ellipse at 50% 45%,#36121f,#090a10 70%)}
+.player-placeholder .play-mark{width:76px;height:76px;border:1px solid #d98a99;border-radius:50%;display:grid;place-items:center;font-size:27px;color:#f0a0ac;margin:0 auto 18px}
+.player-placeholder h3{font-family:'Barlow Condensed';font-size:clamp(30px,4vw,48px);text-transform:uppercase;margin:0 0 8px}
+.player-placeholder p{max-width:480px;color:#aeb5bf;margin:0 auto}
+.player-caption{padding:16px 20px;color:var(--muted);font-size:13px;line-height:1.7}
+.chat-panel{display:flex;flex-direction:column}
+.chat-frame{flex:1;min-height:320px;background:#08090d;display:grid;place-items:center;padding:24px;text-align:center}
+.chat-frame iframe{width:100%;height:100%;min-height:380px;border:0}
+.chat-placeholder h3{font-family:'Barlow Condensed';font-size:34px;text-transform:uppercase;margin:0 0 8px}
+.chat-placeholder p{color:var(--muted);font-size:13px;line-height:1.7}
+.chat-foot{padding:14px 18px;border-top:1px solid var(--line);color:#aeb5bf;font-size:11px;line-height:1.6}
+.countdown-panel{padding:28px;margin-top:24px;background:linear-gradient(110deg,#2c111a,#15141a 68%,#0c0d12)}
+.countdown-head{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.countdown-head h2,.program-card h3{font-family:'Barlow Condensed';font-size:clamp(30px,4vw,44px);line-height:1;text-transform:uppercase;margin:8px 0}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.time-unit{padding:17px 10px;text-align:center;background:#08090d75;border:1px solid #ffffff18}
+.time-unit strong{display:block;font-family:'Barlow Condensed';font-size:clamp(34px,5vw,58px);line-height:1;color:#f1a0ad;font-variant-numeric:tabular-nums}
+.time-unit span{font-size:9px;letter-spacing:.18em;color:#b9bdc5}
+.countdown-note{color:#c7c2c7;font-size:13px;margin:16px 0 0}
+.program-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.program-card{padding:25px}
+.program-card p{color:var(--muted);line-height:1.8;font-size:14px}
+.program-card .time{font-family:'Barlow Condensed';font-size:42px;color:#e18a99;line-height:1.1}
+.command-note{padding:18px 20px;border-left:3px solid var(--red2);background:#ffffff08;color:#c9cdd4;margin-top:24px;font-size:13px;line-height:1.7}
+@media(max-width:850px){.live-layout{grid-template-columns:1fr}.chat-frame{min-height:260px}.program-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.command-hero{min-height:360px}.countdown-panel{padding:20px}.countdown-grid{gap:7px}.time-unit{padding:14px 4px}.time-unit span{font-size:8px}.panel-top{padding:15px}.player-placeholder{min-height:230px}}
+</style>
+</head>
+<body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button>
-<nav class="nav-links" id="primary-nav">
-<a href="index.html">HOME</a><a href="shows.html">SHOWS</a><a href="episodes.html">EPISODES</a><a href="live.html" aria-current="page">LIVE</a><a href="schedule.html">SCHEDULE</a><a href="segments.html">SEGMENTS</a><a href="community.html">COMMUNITY</a><a href="partners.html">PARTNERS</a><a href="about.html">ABOUT</a><a class="nav-cta" href="community.html">GET INVOLVED ↗</a></nav></header>
+<nav class="nav-links" id="primary-nav"><a href="index.html">HOME</a><a href="shows.html">SHOWS</a><a href="episodes.html">EPISODES</a><a href="live.html" aria-current="page">LIVE</a><a href="schedule.html">SCHEDULE</a><a href="segments.html">SEGMENTS</a><a href="community.html">COMMUNITY</a><a href="partners.html">PARTNERS</a><a href="about.html">ABOUT</a><a class="nav-cta" href="community.html">GET INVOLVED ↗</a></nav></header>
 <main id="main">
-<section class="command-hero"><div><p class="eyebrow">LIVE FROM THE 253 · COMMUNITY BROADCASTS</p><h1>WHEN WE GO <span>LIVE.</span></h1><p>Join Tacoma Nights and Back Deck Live for real conversations, community perspectives, and moments from across the South Sound.</p><div class="hero-actions"><a class="btn" href="schedule.html">VIEW PROGRAMMING ↗</a><a class="btn btn-ghost" href="community.html">JOIN THE COMMUNITY ↗</a></div></div></section>
-<section class="section"><div class="section-head"><div><p class="eyebrow">THE LIVE DESK</p><h2>THE NEXT CONVERSATION STARTS HERE.</h2></div><p class="section-intro">Live broadcasts are announced through official Tacoma Nights programming updates. Check the schedule before tuning in.</p></div>
-<div class="command-grid"><article class="command-card"><span class="eyebrow">FLAGSHIP SHOW</span><h2>TACOMA NIGHTS</h2><p>Season 2 is planned to premiere Friday, January 15, 2027 at 7:00 PM Pacific. Follow the schedule for broadcast announcements and updates.</p><a class="btn" href="shows.html#show-tacoma-nights">SHOW DETAILS ↗</a></article>
-<article class="command-card"><span class="eyebrow">LIVE CONVERSATION SERIES</span><h2>BACK DECK LIVE</h2><p>Relaxed live conversations are planned for Saturday afternoons at 3:00 PM Pacific when the series is in session.</p><a class="btn" href="shows.html#show-back-deck-live">SHOW DETAILS ↗</a></article></div>
-<div class="command-note"><strong>Not currently broadcasting?</strong> This page will direct viewers to official live destinations when a broadcast is announced. No inactive or outdated stream is presented as live.</div></section>
-<section class="section"><div class="cta-panel"><div><h2>DON'T MISS THE NEXT BROADCAST.</h2><p>Stay connected for live announcements and schedule changes.</p></div><a class="btn" href="community.html">FOLLOW UPDATES ↗</a></div></section></main><footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. Many stories. A community connected.</p></div><div class="footer-links"><a href="shows.html">Shows</a><a href="episodes.html">Episodes</a><a href="live.html">Live</a><a href="schedule.html">Schedule</a><a href="community.html">Community</a><a href="partners.html">Partners</a></div><div class="footer-bottom">© <span data-year></span> CROWRULES ENTERTAINMENT · TACOMA, WASHINGTON</div></footer></body></html>
+<section class="command-hero"><div><p class="eyebrow">TACOMA NIGHTS BROADCAST CONTROL · THE 253</p><h1>THE LIVE <span>DESK.</span></h1><p>One destination for the broadcast, the countdown, and the community conversation. Pull up a seat and stay connected.</p></div></section>
+<section class="section">
+<div class="section-head"><div><p class="eyebrow">ON AIR / ONLINE</p><h2>THE BROADCAST CENTER.</h2></div><p class="section-intro">Watch the featured Tacoma Nights broadcast below. During an announced live event, this player and the chat panel can switch to the active YouTube stream.</p></div>
+<div class="live-layout">
+<section class="broadcast-panel" aria-label="Broadcast video"><div class="panel-top"><strong>MAIN BROADCAST</strong><span class="status-pill" id="broadcast-status"><i class="status-dot"></i><span id="status-label">AWAITING LIVE STREAM</span></span></div><div class="player-wrap" id="broadcast-player"><div class="player-placeholder"><div><div class="play-mark">▶</div><p class="eyebrow">TACOMA NIGHTS · FEATURED REPLAY</p><h3>THE CONVERSATION CONTINUES.</h3><p>Our broadcast window is ready. When the next live stream is announced, the live feed will appear here.</p></div></div></div><div class="player-caption" id="player-caption">Featured broadcast replay · Live status is not active. Check the schedule for the next announced broadcast.</div></section>
+<aside class="chat-panel" aria-label="Live community chat"><div class="panel-top"><strong>COMMUNITY CHAT</strong><span class="page-label">LIVE ROOM</span></div><div class="chat-frame" id="chat-container"><div class="chat-placeholder"><h3>YOUR VOICE BELONGS HERE.</h3><p>YouTube live chat will appear here when an active broadcast is configured. Until then, join the Tacoma Nights community and be part of the conversation.</p><a class="btn btn-ghost" href="community.html">OPEN COMMUNITY ↗</a></div></div><div class="chat-foot" id="chat-foot">Chat is available during an active YouTube live broadcast. Community access remains open between shows.</div></aside>
+</div>
+<section class="countdown-panel" aria-labelledby="countdown-title"><div class="countdown-head"><div><p class="eyebrow">NEXT FLAGSHIP BROADCAST · PACIFIC TIME</p><h2 id="countdown-title">TACOMA NIGHTS SEASON 2.</h2><p class="countdown-note">Friday, January 15, 2027 · 7:00 PM · Tacoma, Washington</p></div><span class="status-pill"><i class="status-dot"></i> PREMIERE COUNTDOWN</span></div><div class="countdown-grid" id="countdown" aria-live="off"><div class="time-unit"><strong>--</strong><span>DAYS</span></div><div class="time-unit"><strong>--</strong><span>HOURS</span></div><div class="time-unit"><strong>--</strong><span>MINUTES</span></div><div class="time-unit"><strong>--</strong><span>SECONDS</span></div></div><p class="countdown-note" id="countdown-message">Counting down to the planned Season 2 premiere. Times are Pacific Time.</p></section>
+<div class="section-head" style="margin:54px 0 22px"><div><p class="eyebrow">THE PROGRAMMING LINEUP</p><h2>MORE WAYS TO TUNE IN.</h2></div></div>
+<div class="program-grid"><article class="program-card"><p class="eyebrow">FLAGSHIP · FRIDAY NIGHTS</p><h3>TACOMA NIGHTS</h3><div class="time">7:00 PM</div><p>Season 2 is planned to premiere Friday, January 15, 2027. Follow official announcements for episode-specific broadcast links.</p><a class="btn" href="shows.html#show-tacoma-nights">SHOW DETAILS ↗</a></article><article class="program-card"><p class="eyebrow">COMMUNITY CONVERSATIONS · SATURDAYS</p><h3>BACK DECK LIVE</h3><div class="time">3:00 PM</div><p>Relaxed Saturday afternoon conversations when the series is in session. Check announcements for the next gathering.</p><a class="btn" href="shows.html#show-back-deck-live">SHOW DETAILS ↗</a></article></div>
+<div class="command-note"><strong>Broadcast integrity:</strong> This page does not claim a stream is live based on an old replay. The LIVE indicator and embedded chat only activate when a current live video ID is explicitly configured by the site administrator.</div>
+</section>
+<section class="section"><div class="cta-panel"><div><h2>BE PART OF THE NEXT CONVERSATION.</h2><p>Follow Tacoma Nights updates, share a perspective, or suggest a story.</p></div><a class="btn" href="community.html">JOIN THE COMMUNITY ↗</a></div></section>
+</main>
+<footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. Many stories. A community connected.</p></div><div class="footer-links"><a href="shows.html">Shows</a><a href="episodes.html">Episodes</a><a href="live.html">Live</a><a href="schedule.html">Schedule</a><a href="community.html">Community</a><a href="partners.html">Partners</a></div><div class="footer-bottom">© <span data-year></span> CROWRULES ENTERTAINMENT · TACOMA, WASHINGTON</div></footer>
+<script>
+(() => {
+  // Set LIVE_VIDEO_ID to the current YouTube live video ID and LIVE_IS_ACTIVE to true only while that stream is actually live.
+  const LIVE_VIDEO_ID = "";
+  const LIVE_IS_ACTIVE = false;
+  // Previously used Tacoma Nights broadcast reference; displayed only as a replay, never as a live stream.
+  const FEATURED_REPLAY_ID = "7SGAQpnB8Yo";
+  const player = document.getElementById("broadcast-player");
+  const status = document.getElementById("broadcast-status");
+  const statusLabel = document.getElementById("status-label");
+  const caption = document.getElementById("player-caption");
+  const chat = document.getElementById("chat-container");
+  const chatFoot = document.getElementById("chat-foot");
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  if (LIVE_IS_ACTIVE && /^[\w-]{11}$/.test(LIVE_VIDEO_ID)) {
+    player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(LIVE_VIDEO_ID)+'?autoplay=0&rel=0" title="Tacoma Nights live broadcast" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    status.classList.add("is-live"); statusLabel.textContent="LIVE NOW";
+    caption.textContent="Tacoma Nights is configured for an active live broadcast. Use the community chat alongside the stream.";
+    const domain=location.hostname;
+    chat.innerHTML='<iframe title="Tacoma Nights YouTube live chat" src="https://www.youtube.com/live_chat?v='+encodeURIComponent(LIVE_VIDEO_ID)+'&embed_domain='+encodeURIComponent(domain)+'" loading="lazy"></iframe>';
+    chatFoot.textContent="YouTube live chat · Follow community guidelines and keep the conversation welcoming.";
+  } else if (/^[\w-]{11}$/.test(FEATURED_REPLAY_ID)) {
+    player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(FEATURED_REPLAY_ID)+'?rel=0" title="Featured Tacoma Nights broadcast replay" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  }
+  const target=Date.parse("2027-01-16T03:00:00Z"); // Jan 15, 7:00 PM Pacific (PST)
+  const out=document.getElementById("countdown"), msg=document.getElementById("countdown-message");
+  const tick=()=>{
+    const diff=target-Date.now();
+    if(diff<=0){out.innerHTML='<div class="time-unit" style="grid-column:1/-1"><strong>THE DATE HAS ARRIVED</strong><span>CHECK OFFICIAL CHANNELS FOR BROADCAST UPDATES</span></div>';msg.textContent="The planned premiere time has arrived. Check official Tacoma Nights announcements for the broadcast link and any schedule updates.";return;}
+    const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);
+    out.innerHTML=[days,hours,mins,secs].map((n,i)=>'<div class="time-unit"><strong>'+String(n).padStart(2,"0")+'</strong><span>'+["DAYS","HOURS","MINUTES","SECONDS"][i]+'</span></div>').join("");
+  };
+  tick();setInterval(tick,1000);
+})();
+</script></body></html>
