@@ -53,6 +53,18 @@
  <section id="panel-admin" class="section-panel">
   <div class="eyebrow">PRODUCER WORKSPACE</div><h3>CREATE A REMOTE ASSIGNMENT</h3>
   <p>Assign a segment brief to an approved remote host or contributor. The recipient will see it in their private assignment list.</p>
+  <div class="panel" style="margin-bottom:18px">
+   <div class="eyebrow">EPISODE MANAGEMENT</div><h3>CREATE A PRODUCTION EPISODE</h3>
+   <p>Add the episode here first. It will immediately become available in the assignment dropdown.</p>
+   <form id="admin-episode-form" class="form-grid">
+    <label class="field">Episode number / identifier<input id="episode-number" required maxlength="40" placeholder="e.g. S02E01 or 2027-01"></label>
+    <label class="field">Episode title<input id="episode-title" required maxlength="180" placeholder="Episode title"></label>
+    <label class="field">Topic / theme<input id="episode-topic" maxlength="500" placeholder="What is this episode about?"></label>
+    <label class="field">Premiere date and time (Pacific)<input id="episode-premiere" type="datetime-local"></label>
+    <label class="field">Production status<select id="episode-status"><option value="idea">Idea</option><option value="planning">Planning</option><option value="pre_production">Pre-production</option><option value="in_production">In production</option><option value="post_production">Post-production</option><option value="scheduled">Scheduled</option><option value="published">Published</option></select></label>
+    <div><button class="btn" id="episode-create-btn" type="submit">CREATE EPISODE +</button><p id="episode-create-status" class="status" role="status"></p></div>
+   </form>
+  </div>
   <div class="upload-layout">
    <form id="admin-assignment-form" class="panel">
     <label class="field">Crew member<select id="admin-assignee" required><option value="">Choose an approved crew member</option></select></label>
@@ -195,7 +207,27 @@ async function loadAdminDesk(){
  const additionalOptions=additional.map(p=>'<option value="user|'+safe(p.id)+'">'+safe(p.display_name||p.email||"Production account")+' · '+safe((p.role||"").replaceAll("_"," "))+'</option>').join("");
  $("admin-assignee").innerHTML='<option value="">Choose a Tacoma Nights crew member</option><optgroup label="Tacoma Nights Crew">'+crewOptions+'</optgroup>'+(additionalOptions?'<optgroup label="Other active production accounts">'+additionalOptions+'</optgroup>':"");
  setStatus("admin-status",crewRows.length+" published Tacoma Nights crew members loaded. Assignments are attached to the crew record and do not require a production login.");
- $("admin-episode").innerHTML='<option value="">Choose an episode</option>'+(eps.data||[]).map(ep=>'<option value="'+safe(ep.id)+'">'+safe(ep.episode_number)+" · "+safe(ep.title)+'</option>').join("");
+ $("admin-episode").innerHTML='<option value="">Choose an episode</option>'+(eps.data||[]).map(ep=>'<option value="'+safe(ep.id)+'">'+safe(ep.episode_number)+" · "+safe(ep.title)+" · "+safe(ep.status)+'</option>').join("");
+}
+$("admin-episode-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!["super_admin","admin","executive_producer","producer"].includes(currentProfile?.role)){setStatus("episode-create-status","Your role cannot create episodes.","error");return;}
+ const btn=$("episode-create-btn");btn.disabled=true;setStatus("episode-create-status","Creating episode…");
+ const premiere=$("episode-premiere").value;
+ const payload={episode_number:$("episode-number").value.trim(),title:$("episode-title").value.trim(),topic:$("episode-topic").value.trim()||null,premiere_at:premiere?new Date(premiere).toISOString():null,status:$("episode-status").value,created_by:currentUser.id};
+ const r=await sb.from("tn_production_episodes").insert(payload).select("id,episode_number,title,premiere_at,status").single();
+ btn.disabled=false;
+ if(r.error){setStatus("episode-create-status","Episode could not be created: "+friendlyError(r.error),"error");return;}
+ $("admin-episode-form").reset();
+ await loadEpisodeDropdown(r.data.id);
+ setStatus("episode-create-status","Episode "+r.data.episode_number+" created and added to the assignment dropdown.","success");
+});
+async function loadEpisodeDropdown(selectId){
+ const eps=await sb.from("tn_production_episodes").select("id,episode_number,title,premiere_at,status").order("created_at",{ascending:false});
+ if(eps.error){setStatus("admin-status","Episode list could not be refreshed: "+friendlyError(eps.error),"error");return;}
+ const list=eps.data||[];
+ $("admin-episode").innerHTML='<option value="">Choose an episode</option>'+list.map(ep=>'<option value="'+safe(ep.id)+'">'+safe(ep.episode_number)+" · "+safe(ep.title)+" · "+safe(ep.status)+'</option>').join("");
+ if(selectId)$("admin-episode").value=selectId;
 }
 $("admin-assignment-form").addEventListener("submit",async e=>{
  e.preventDefault();
