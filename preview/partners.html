@@ -182,21 +182,87 @@
 
     .hero {
       position: relative;
-      min-height: 760px;
+      isolation: isolate;
+      min-height: min(860px, calc(100svh - 76px));
       display: flex;
       align-items: center;
-      padding: 110px 0;
+      padding: clamp(90px, 12vw, 150px) 0 120px;
+      overflow: hidden;
       background:
-        linear-gradient(90deg, rgba(5,5,9,.97), rgba(5,5,9,.75) 55%, rgba(5,5,9,.25)),
-        linear-gradient(0deg, #09090d, transparent 40%),
-        url("assets/images/tacoma-waterfront.jpg") center/cover no-repeat,
+        linear-gradient(90deg, rgba(4,5,9,.94) 0%, rgba(4,5,9,.78) 42%, rgba(4,5,9,.22) 100%),
+        linear-gradient(0deg, #09090d 0%, rgba(9,9,13,.1) 42%, rgba(9,9,13,.12) 100%),
+        url("https://images.pexels.com/photos/35759714/pexels-photo-35759714/free-photo-of-majestic-view-of-mount-rainier-across-puget-sound.jpeg?auto=compress&dpr=1&h=1600&w=2400") center 48%/cover no-repeat,
         #171019;
     }
 
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(115deg, transparent 48%, rgba(169,20,50,.16) 100%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "253";
+      position: absolute;
+      right: max(3vw, calc((100vw - 1200px) / 2));
+      bottom: 34px;
+      color: rgba(255,255,255,.10);
+      font-size: clamp(100px, 20vw, 250px);
+      line-height: .8;
+      font-weight: 900;
+      letter-spacing: -12px;
+      pointer-events: none;
+    }
+
     .hero-content {
-      max-width: 800px;
+      max-width: 850px;
       position: relative;
       z-index: 2;
+      padding: clamp(24px, 4vw, 42px);
+      border-left: 3px solid var(--crimson);
+      background: linear-gradient(90deg, rgba(5,5,9,.48), rgba(5,5,9,.08));
+      backdrop-filter: blur(1px);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 7px 11px;
+      border: 1px solid rgba(213,179,106,.55);
+      background: rgba(8,8,12,.48);
+      color: var(--gold);
+      letter-spacing: 3px;
+    }
+
+    .hero h1 { text-shadow: 0 8px 35px rgba(0,0,0,.45); }
+
+    .hero-location-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 42px;
+      color: rgba(255,255,255,.78);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .hero-location-strip i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .hero-photo-credit {
+      margin-top: 16px;
+      color: rgba(255,255,255,.58);
+      font-size: 10px;
+      letter-spacing: .5px;
     }
 
     .eyebrow {
@@ -640,9 +706,23 @@
       .nav-cta { display: none; }
 
       .hero {
-        min-height: 680px;
-        padding: 85px 0;
+        min-height: 720px;
+        padding: 70px 0 100px;
+        background-position: 58% center;
       }
+
+      .hero-content {
+        padding: 22px 18px;
+        background: rgba(5,5,9,.52);
+      }
+
+      .hero-location-strip {
+        gap: 8px;
+        margin-top: 28px;
+        font-size: 9px;
+      }
+
+      .hero-photo-credit { font-size: 9px; }
 
       .hero h1 { letter-spacing: -2px; }
       .section { padding: 70px 0; }
@@ -714,7 +794,7 @@
   <section class="hero" id="top">
     <div class="container">
       <div class="hero-content">
-        <div class="eyebrow">Tacoma • Pierce County • South Sound • Pacific Northwest</div>
+        <div class="eyebrow"><span class="hero-kicker">THE 253 · COMMUNITY PARTNERS NETWORK</span><br>Tacoma • Pierce County • South Sound • Pacific Northwest</div>
 
         <h1>Stronger <span>Together.</span></h1>
 
@@ -739,6 +819,10 @@
           No membership fee. No sponsorship requirement. Just an opportunity
           to build meaningful community connections.
         </div>
+        <div class="hero-location-strip">
+          <span>ROOTED IN TACOMA</span><i></i><span>CONNECTED ACROSS THE 253</span><i></i><span>BUILT TOGETHER</span>
+        </div>
+        <div class="hero-photo-credit">Tacoma &amp; Mount Rainier · Photo by William Jacobs / Pexels</div>
       </div>
     </div>
   </section>
