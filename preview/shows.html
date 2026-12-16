@@ -79,6 +79,68 @@
  #show-lineup .embedded-player{padding:12px}
 }
 @media(prefers-reduced-motion:reduce){#show-lineup .show-card:hover{transform:none}}
+</style><style>
+/* CLEAN SHOWS EXPERIENCE — simplified full-screen editorial sections */
+#original-shows{width:100%;max-width:none;padding:76px 0 0}
+#original-shows>.section-head,#original-shows>#shows-data-status{width:min(calc(100% - 56px),1320px);margin-left:auto;margin-right:auto}
+#original-shows .section-head{display:flex;align-items:end;justify-content:space-between;gap:36px;margin-bottom:34px}
+#original-shows .section-head h2{font-size:clamp(2rem,4vw,3.7rem);line-height:1.02;letter-spacing:-.035em}
+#original-shows .section-intro{max-width:480px;font-size:.98rem;line-height:1.7;color:#aaa}
+#show-lineup{display:block;width:100%}
+#show-lineup .show-card{width:100%;min-height:100svh;box-sizing:border-box;margin:0;padding:clamp(48px,7vw,92px) max(28px,calc((100vw - 1320px)/2));border:0;border-top:1px solid rgba(255,255,255,.1);border-radius:0;box-shadow:none;background:#0b0c11;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto auto auto 1fr auto;column-gap:clamp(32px,5vw,76px);row-gap:14px;align-content:center}
+#show-lineup .show-card::before{content:none}
+#show-lineup .show-card::after{content:none}
+#show-lineup #show-back-deck-live{background:#101015}
+#show-lineup .show-card>.number{grid-column:1;grid-row:1;font-size:.7rem;letter-spacing:.14em;color:#c98291}
+#show-lineup .show-card h3{grid-column:1;grid-row:2;font-size:clamp(3rem,5.7vw,6rem);line-height:.96;letter-spacing:-.055em;margin:6px 0 10px}
+#show-lineup .show-card>p{grid-column:1;grid-row:3;max-width:540px;font-size:1.08rem;line-height:1.8;color:#c5c3c6}
+#show-lineup .show-meta{grid-column:1;grid-row:4;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:0;font-size:.7rem;letter-spacing:.1em;color:#aaa}
+#show-lineup .show-card>#player-tacoma,#show-lineup .show-card>#player-backdeck{grid-column:2;grid-row:1 / span 5;align-self:center;min-width:0}
+#show-lineup .embedded-player{margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+#show-lineup .player-heading{margin-bottom:14px}
+#show-lineup .player-heading .eyebrow{color:#c98291}
+#show-lineup .player-heading strong{font-size:1.25rem;font-weight:650}
+#show-lineup .player-heading small{font-size:.8rem;color:#888}
+#show-lineup .player-media{aspect-ratio:16/9;border-radius:5px;background:#000;box-shadow:0 12px 36px rgba(0,0,0,.25)}
+#show-lineup .show-episodes{grid-column:1 / -1;grid-row:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 26px;align-self:end;margin-top:42px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+#show-lineup .show-episodes>.eyebrow{grid-column:1/-1}
+#show-lineup .episode-row{min-width:0;padding:12px 0;border-bottom:0;align-items:center}
+#show-lineup .episode-row img{width:88px;height:62px;border-radius:4px}
+#show-lineup .episode-row strong{font-size:.88rem;line-height:1.4}
+#show-lineup .episode-row small{font-size:.74rem;color:#888}
+#show-lineup .episode-row a{font-size:.72rem}
+#show-lineup .archive-panel{grid-column:1/-1;grid-row:6;margin:12px 0 0;padding:0;border:0;border-top:1px solid rgba(255,255,255,.12);border-radius:0;background:transparent}
+#show-lineup .archive-panel summary{padding:18px 0;font-size:.76rem;letter-spacing:.13em;color:#ddd}
+#show-lineup .archive-list{max-height:400px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:0}
+#show-lineup .archive-row{padding:15px 0;gap:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+#show-lineup .archive-row img{width:100px;height:70px;border-radius:4px}
+#show-lineup .archive-copy strong{font-size:.9rem}
+#show-lineup .archive-copy p{font-size:.82rem;line-height:1.55;color:#999}
+#show-lineup .episode-play{padding:7px 10px;border-radius:3px;background:transparent;border-color:rgba(201,130,145,.55);font-size:.68rem}
+#show-lineup .episode-play:hover{background:rgba(185,37,66,.18)}
+#show-lineup .show-card>.btn{grid-column:1;grid-row:6;align-self:end;justify-self:start;margin-top:18px}
+#show-lineup .show-card>a:not(.btn){grid-column:2;grid-row:6;align-self:end;justify-self:start;margin-top:18px;color:#ccc}
+#original-shows>#shows-data-status{margin-top:28px;margin-bottom:50px;font-size:.85rem;color:#888;background:transparent;border-left:2px solid #8f3147;padding:8px 14px}
+@media(max-width:850px){
+ #original-shows>.section-head,#original-shows>#shows-data-status{width:calc(100% - 40px)}
+ #original-shows .section-head{display:block}
+ #original-shows .section-intro{margin-top:14px}
+ #show-lineup .show-card{min-height:auto;padding:64px 24px;display:flex;flex-direction:column;gap:14px}
+ #show-lineup .show-card>#player-tacoma,#show-lineup .show-card>#player-backdeck{width:100%;margin:12px 0}
+ #show-lineup .show-episodes{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+ #show-lineup .archive-list{grid-template-columns:1fr}
+ #show-lineup .show-card>.btn{margin-top:16px}
+}
+@media(max-width:540px){
+ #original-shows{padding-top:54px}
+ #original-shows>.section-head,#original-shows>#shows-data-status{width:calc(100% - 28px)}
+ #show-lineup .show-card{padding:52px 18px}
+ #show-lineup .show-card h3{font-size:clamp(2.7rem,12vw,4rem)}
+ #show-lineup .show-episodes{grid-template-columns:1fr}
+ #show-lineup .episode-row img{width:78px;height:56px}
+ #show-lineup .archive-row img{width:82px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){#show-lineup .show-card:hover{transform:none}}
 </style></head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button><nav class="nav-links" id="primary-nav"><a href="index.html">HOME</a><a href="shows.html" aria-current="page">SHOWS</a><a href="community.html">COMMUNITY</a><a href="partners.html">PARTNERS</a><a href="about.html">ABOUT</a><a class="nav-cta" href="community.html">BE PART OF IT ↗</a></nav></header><main id="main"><section class="page-hero"><div class="hero-bg" style="background-image:url('https://tacomaconventioncenter.org/media/dynamic/files/472_CityofTacoma_EveningView.jpg')"></div><div><p class="eyebrow">ON THE AIR · ACROSS THE 253</p><h1>THE <span>SHOWS.</span></h1><p>Different voices. Different perspectives. One South Sound community.</p></div></section><section class="section" id="original-shows"><div class="section-head reveal"><div><p class="eyebrow">CROWRULES ORIGINAL PROGRAMMING</p><h2>TWO SHOWS. ONE COMMUNITY.</h2></div><p class="section-intro">Explore the two original programs at the heart of Tacoma Nights: our flagship community show and our relaxed live conversation series.</p></div><div class="grid two-col" id="show-lineup">
 <article class="card reveal show-card" id="show-tacoma-nights"><span class="number">01 / FLAGSHIP · TACOMA & THE PACIFIC NORTHWEST</span><h3>Tacoma Nights</h3><p>Real conversations. Local voices. A city with stories to tell. Tacoma Nights explores community, culture, everyday life, local stories, guests and the people shaping the 253 and beyond.</p><div class="show-meta"><span>COMMUNITY · CULTURE · CONVERSATION</span><span id="count-tacoma">Loading archive…</span></div><div id="player-tacoma"></div><div class="show-episodes" id="episodes-tacoma"><p>Loading latest episodes…</p></div><details class="archive-panel"><summary>OPEN THE TACOMA NIGHTS ARCHIVE</summary><div class="archive-list" id="archive-tacoma"><p>Loading archive…</p></div></details><a class="btn" href="https://crowrulesentertainment-oss.github.io/podcasting/listener/show.html?id=e25de27a-18f0-481f-9bad-f957cd68ea58">LISTEN TO TACOMA NIGHTS ↗</a><a href="community.html">SHARE A STORY OR SHOW IDEA ↗</a></article>
 <article class="card reveal show-card" id="show-back-deck-live"><span class="number">02 / LIVE CONVERSATION · COMMUNITY</span><h3>Back Deck Live</h3><p>Good conversations. Real people. A place to pull up a chair. Back Deck Live brings people together for relaxed discussions about everyday life, experiences, ideas and community.</p><div class="show-meta"><span>LIVE · UNSCRIPTED · COMMUNITY</span><span id="count-backdeck">Loading archive…</span></div><div id="player-backdeck"></div><div class="show-episodes" id="episodes-backdeck"><p>Loading latest episodes…</p></div><details class="archive-panel"><summary>OPEN THE BACK DECK LIVE ARCHIVE</summary><div class="archive-list" id="archive-backdeck"><p>Loading archive…</p></div></details><a class="btn" href="on-the-back-deck.html">EXPLORE BACK DECK LIVE ↗</a><a href="community.html">JOIN THE CONVERSATION ↗</a></article>
