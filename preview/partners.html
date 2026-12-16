@@ -127,6 +127,25 @@
       color: var(--gold);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-cta.partner-cta {
+      background: transparent;
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .nav-cta.partner-cta:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
     .nav-cta,
     .button {
       display: inline-flex;
@@ -703,6 +722,7 @@
 
       .nav-links.open { display: flex; }
       .nav-links a { padding: 10px 0; font-size: 12px; }
+      .header-actions { display: none; }
       .nav-cta { display: none; }
 
       .hero {
@@ -781,10 +801,13 @@
 <a href="partners.html" aria-current="page">PARTNERS</a>
 <a href="partner-invite.html">INVITE</a>
 <a href="about.html">ABOUT</a>
-<a class="nav-cta" href="community.html">JOIN NETWORK ↗</a>
+
 </nav>
 
-    <a class="nav-cta" href="#application">Become a Partner</a>
+    <div class="header-actions">
+      <a class="nav-cta" href="community.html">JOIN NETWORK ↗</a>
+      <a class="nav-cta partner-cta" href="#application">Become a Partner</a>
+    </div>
   </div>
 </header>
 
