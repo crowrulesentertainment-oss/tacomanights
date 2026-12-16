@@ -33,6 +33,9 @@
   <div class="notice">Don't have a production login yet? Contact the production team at <a href="mailto:crowrulesentertainment@gmail.com" style="color:var(--gold)">crowrulesentertainment@gmail.com</a>. Public site accounts do not automatically grant production access.</div>
  </div>
 </section>
+<section id="denied-view" class="login-wrap hidden">
+ <div class="panel"><div class="eyebrow">RESTRICTED CREW ACCESS</div><h2>THIS PORTAL IS FOR TACOMA NIGHTS CREW.</h2><p id="denied-message">Your signed-in account is not linked to an active Tacoma Nights crew profile. Only members listed in the Tacoma Nights crew directory can enter this production workspace.</p><p class="status" id="denied-name"></p><button class="btn secondary" id="denied-signout">SIGN OUT</button></div>
+</section>
 <section id="pending-view" class="login-wrap hidden">
  <div class="panel"><div class="eyebrow">ACCESS REVIEW</div><h2>YOUR CREW ACCESS IS PENDING.</h2><p>Your account is recognized, but it has not yet been activated for the production portal. The production team will need to approve your crew role before assignments and uploads become available.</p><p class="status" id="pending-name"></p><button class="btn secondary" id="pending-signout">SIGN OUT</button></div>
 </section>
@@ -124,11 +127,15 @@ function friendlyError(error){return error?.message||"Something went wrong. Plea
 async function openWorkspace(session){
  hide("admin-tab");currentProfile=null;
  currentSession=session;currentUser=session?.user||null;
- if(!currentUser){show("login-view");hide("pending-view");hide("dashboard");hide("signout");return;}
- hide("login-view");hide("pending-view");hide("dashboard");show("signout");
+ if(!currentUser){show("login-view");hide("pending-view");hide("denied-view");hide("dashboard");hide("signout");return;}
+ hide("login-view");hide("pending-view");hide("denied-view");hide("dashboard");show("signout");
+ // The published Tacoma Nights crew directory is the portal allowlist.
+ const crewCheck=await sb.from("tacoma_nights_crew").select("id,display_name,role_title").eq("user_id",currentUser.id).eq("is_published",true).maybeSingle();
+ if(crewCheck.error){setStatus("login-status","Could not verify Tacoma Nights crew membership: "+friendlyError(crewCheck.error),"error");show("login-view");hide("signout");return;}
+ if(!crewCheck.data){$("denied-name").textContent=currentUser.email||"Signed-in account";show("denied-view");return;}
  const p=await sb.from("tn_production_profiles").select("id,email,display_name,role,segment_interests,skills").eq("id",currentUser.id).maybeSingle();
  if(p.error){setStatus("login-status","Could not verify your production profile: "+friendlyError(p.error),"error");show("login-view");hide("signout");return;}
- if(!p.data||p.data.role==="pending"){ $("pending-name").textContent=p.data?.display_name?("Account: "+p.data.display_name):"Your production profile is not activated.";show("pending-view");return;}
+ if(!p.data||p.data.role==="pending"){ $("pending-name").textContent=p.data?.display_name?("Account: "+p.data.display_name):"Your crew membership is recognized, but your production account is not activated yet.";show("pending-view");return;}
  currentProfile=p.data;
  show("dashboard");
  $("welcome").textContent="WELCOME, "+(currentProfile.display_name||currentUser.email||"CREW MEMBER").toUpperCase()+".";
@@ -213,6 +220,7 @@ $("assignment-filter").addEventListener("change",renderAssignments);
 $("refresh").addEventListener("click",loadWorkspace);
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;setStatus("login-status","Signing in securely…");const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});b.disabled=false;if(r.error){setStatus("login-status",friendlyError(r.error),"error");return;}setStatus("login-status","Signed in. Loading your production desk…","success");});
 $("pending-signout").addEventListener("click",()=>sb.auth.signOut());
+$("denied-signout").addEventListener("click",()=>sb.auth.signOut());
 $("signout").addEventListener("click",()=>sb.auth.signOut());
 sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED","SIGNED_OUT"].includes(event))setTimeout(()=>openWorkspace(session),0);});
 sb.auth.getSession().then(r=>openWorkspace(r.data.session));
