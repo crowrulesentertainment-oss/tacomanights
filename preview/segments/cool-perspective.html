@@ -32,6 +32,35 @@
 .segment-cta p{max-width:680px;margin:8px 0 0}
 .segment-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px}
 @media(max-width:760px){.segment-intro,.segment-details-grid{grid-template-columns:1fr}.segment-visual{min-height:260px}.segment-cta{display:block}.segment-cta .btn{margin-top:18px}}
+
+/* Editorial layout refresh */
+.segment-hero{min-height:680px;min-height:min(760px,calc(100svh - 82px));align-items:flex-end}
+.segment-hero:before{background:linear-gradient(90deg,rgba(5,6,10,.91),rgba(5,6,10,.55) 62%,rgba(5,6,10,.12)),linear-gradient(0deg,#08090d 0%,rgba(8,9,13,.1) 65%),url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90") center 48%/cover}
+.segment-hero .wrap{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:110px 0 82px}
+.segment-hero h1{max-width:780px;font-size:clamp(3.5rem,8.5vw,7.5rem)}
+.segment-hero .lead{max-width:590px}
+.location-ribbon{max-width:1180px;margin:-1px auto 0;border:1px solid #ffffff20;border-top:0;box-shadow:0 18px 45px #0005}
+.location-ribbon div{padding:25px clamp(18px,3vw,38px)}
+.segment-content{padding:clamp(48px,6vw,76px) 0}
+.segment-intro{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:clamp(28px,5vw,64px)}
+.segment-intro h2{max-width:650px;font-size:clamp(2.4rem,4.8vw,4.3rem);line-height:.98}
+.segment-intro>div:first-child>p:not(.eyebrow){max-width:650px;color:#c9c7cd;line-height:1.8}
+.segment-visual{min-height:470px;border-radius:3px;box-shadow:0 24px 65px #0008}
+.vaughn-note{line-height:1.75}
+.segment-details{background:linear-gradient(130deg,#14151c,#0b0c11);}
+.segment-details-grid{grid-template-columns:1.1fr .9fr;gap:clamp(25px,5vw,70px);align-items:center}
+.segment-details h2{font-size:clamp(2.2rem,4vw,3.6rem);line-height:1}
+.segment-list{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.segment-list li{line-height:1.5;padding:18px 0}
+.segment-host{position:relative;overflow:hidden;padding:38px;background:linear-gradient(145deg,#21151b,#111218);border:1px solid #c33a5255;box-shadow:0 22px 55px #0006}
+.segment-host:after{content:"HOST";position:absolute;right:-8px;bottom:-25px;font:900 7rem/1 Arial,sans-serif;color:#ffffff08;letter-spacing:-.08em}
+.segment-host .eyebrow,.segment-host strong,.segment-host p{position:relative;z-index:1}
+.segment-host strong{font-size:clamp(2.8rem,5vw,4.5rem);color:#f4f1ec;line-height:1}
+.segment-host p{line-height:1.7;color:#d1cdd2}
+.segment-cta{padding:clamp(28px,5vw,52px);background:radial-gradient(circle at 90% 10%,#63203355,transparent 42%),#151118;border-radius:3px}
+.segment-cta h2{font-size:clamp(2rem,4vw,3.3rem)}
+.segment-nav{border-top:1px solid #ffffff20;padding-top:25px}
+@media(max-width:760px){.segment-hero{min-height:620px}.segment-hero .wrap{width:calc(100% - 36px);padding:90px 0 62px}.location-ribbon{margin:0 18px}.segment-intro,.segment-details-grid{grid-template-columns:1fr}.segment-visual{min-height:300px;order:-1}.segment-list{grid-template-columns:1fr}.segment-host{padding:28px}.segment-cta{display:block}.segment-cta .btn{margin-top:18px}}
 </style></head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button><nav class="nav-links" id="primary-nav">
 <a href="../index.html">HOME</a>
