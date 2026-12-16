@@ -304,10 +304,10 @@ $("admin-assignment-form").addEventListener("submit",async e=>{
 });
 $("assignment-filter").addEventListener("change",renderAssignments);
 $("refresh").addEventListener("click",loadWorkspace);
-$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;setStatus("login-status","Signing in securely…");const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});b.disabled=false;if(r.error){setStatus("login-status",friendlyError(r.error),"error");return;}setStatus("login-status","Signed in. Loading your production desk…","success");});
+$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;setStatus("login-status","Signing in securely…");try{const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error){setStatus("login-status",friendlyError(r.error),"error");return;}if(!r.data?.session){setStatus("login-status","Sign-in returned no active session. Please try again or contact production.","error");return;}setStatus("login-status","Signed in. Opening your production workspace…","success");await openWorkspace(r.data.session);}catch(error){setStatus("login-status","Sign-in completed, but the workspace could not open: "+friendlyError(error),"error");}finally{b.disabled=false;}});
 $("pending-signout").addEventListener("click",()=>sb.auth.signOut());
 $("signout").addEventListener("click",()=>sb.auth.signOut());
-sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED","SIGNED_OUT"].includes(event))setTimeout(()=>openWorkspace(session),0);});
+sb.auth.onAuthStateChange((event,session)=>{if(["TOKEN_REFRESHED","SIGNED_OUT"].includes(event))setTimeout(()=>openWorkspace(session),0);});
 async function loadGuestAssignment(){
  const token=new URLSearchParams(location.search).get("assignment");
  if(!token)return false;
