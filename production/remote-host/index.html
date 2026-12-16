@@ -122,6 +122,7 @@ function dateLabel(value){if(!value)return"Deadline not set";const d=new Date(va
 function statusTag(status){const labels={assigned:"Assigned",in_progress:"In progress",submitted:"Submitted",complete:"Complete",cancelled:"Cancelled",approved:"Approved",revision:"Revision requested",rejected:"Not approved"};const cls=["complete","approved"].includes(status)?"green":["revision","rejected","cancelled"].includes(status)?"red":"gold";return '<span class="tag '+cls+'">'+safe(labels[status]||status||"Pending")+"</span>";}
 function friendlyError(error){return error?.message||"Something went wrong. Please try again.";}
 async function openWorkspace(session){
+ hide("admin-tab");currentProfile=null;
  currentSession=session;currentUser=session?.user||null;
  if(!currentUser){show("login-view");hide("pending-view");hide("dashboard");hide("signout");return;}
  hide("login-view");hide("pending-view");hide("dashboard");show("signout");
@@ -194,7 +195,7 @@ $("admin-assignment-form").addEventListener("submit",async e=>{
 });
 $("assignment-filter").addEventListener("change",renderAssignments);
 $("refresh").addEventListener("click",loadWorkspace);
-$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;setStatus("login-status","Signing in securely…");const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});b.disabled=false;if(r.error){setStatus("login-status",friendlyError(r.error),"error");return;}setStatus("login-status","Signed in. Loading your production desk…","success");await openWorkspace(r.data.session);});
+$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;setStatus("login-status","Signing in securely…");const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});b.disabled=false;if(r.error){setStatus("login-status",friendlyError(r.error),"error");return;}setStatus("login-status","Signed in. Loading your production desk…","success");});
 $("pending-signout").addEventListener("click",()=>sb.auth.signOut());
 $("signout").addEventListener("click",()=>sb.auth.signOut());
 sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED","SIGNED_OUT"].includes(event))setTimeout(()=>openWorkspace(session),0);});
