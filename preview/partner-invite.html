@@ -10,8 +10,25 @@
 :root{--bg:#09090d;--panel:#14141c;--crimson:#a91432;--red:#e52b4d;--gold:#d5b36a;--white:#f7f5f2;--muted:#b9b5bf;--line:rgba(255,255,255,.13);--max:1120px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.7 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
 header{position:sticky;top:0;z-index:5;background:rgba(7,7,11,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:1.5px}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:3px}.nav a:last-child{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px}
-.hero{min-height:690px;display:flex;align-items:center;padding:100px 0;background:linear-gradient(90deg,rgba(5,5,9,.97),rgba(5,5,9,.72) 62%,rgba(5,5,9,.45)),linear-gradient(0deg,var(--bg),transparent 45%),url('assets/images/tacoma-waterfront.jpg') center/cover no-repeat}
-.hero-inner{max-width:850px}.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:4px;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,94px);line-height:.98;letter-spacing:-3px;text-transform:uppercase;margin:20px 0}.hero h1 span{color:var(--red)}.lead{font-size:clamp(18px,2.3vw,22px);color:#e0dce2;max-width:760px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;background:var(--crimson);border:1px solid var(--crimson);color:#fff;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer}.btn:hover{background:#d31d40}.btn.alt{background:transparent;border-color:var(--gold);color:var(--gold)}.btn.alt:hover{background:var(--gold);color:var(--bg)}
+.hero{position:relative;isolation:isolate;min-height:min(880px,calc(100svh - 72px));display:flex;align-items:center;padding:clamp(90px,12vw,160px) 0 120px;overflow:hidden;background:#08090d url('https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400') center 48%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,5,9,.94) 0%,rgba(4,5,9,.78) 42%,rgba(4,5,9,.22) 100%),linear-gradient(0deg,#09090d 0%,rgba(9,9,13,.08) 38%,rgba(5,5,9,.25) 100%),radial-gradient(ellipse at 72% 45%,rgba(169,20,50,.13),transparent 45%)}
+.hero:after{content:"";position:absolute;inset:22px;z-index:-1;border:1px solid rgba(213,179,106,.26);pointer-events:none}
+.hero-inner{max-width:900px;position:relative;padding:34px 0}
+.hero-kicker{display:inline-flex;align-items:center;gap:11px;padding:9px 14px;border:1px solid rgba(213,179,106,.45);background:rgba(8,8,13,.48);backdrop-filter:blur(8px);color:#f0d99e;font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+.hero-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:4px;text-transform:uppercase}
+.hero h1{font-size:clamp(58px,9.5vw,118px);line-height:.88;letter-spacing:-4px;text-transform:uppercase;margin:27px 0 24px;text-shadow:0 8px 35px rgba(0,0,0,.55)}
+.hero h1 span{color:#f04461;display:inline-block}
+.lead{font-size:clamp(18px,2.3vw,23px);line-height:1.55;color:#f0edf0;max-width:720px;text-shadow:0 2px 15px rgba(0,0,0,.8)}
+.hero-location{display:flex;align-items:center;gap:10px;margin-top:26px;color:#e7d9c0;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero-location:before{content:"";width:32px;height:1px;background:var(--gold)}
+.hero-bottom{position:absolute;left:0;right:0;bottom:0;padding:22px 0;background:linear-gradient(90deg,rgba(5,5,9,.88),rgba(5,5,9,.2));border-top:1px solid rgba(255,255,255,.15)}
+.hero-bottom-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#e6e0e5;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.hero-bottom strong{color:var(--gold)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.photo-credit{font-size:10px;color:#aaa;margin-top:8px}.photo-credit a{text-decoration:underline;text-underline-offset:3px}
+.photo-break{position:relative;min-height:290px;display:flex;align-items:flex-end;padding:38px 0;background:linear-gradient(0deg,rgba(5,5,9,.88),rgba(5,5,9,.05) 70%),url('https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=1800') center 62%/cover no-repeat;border-top:1px solid rgba(213,179,106,.28);border-bottom:1px solid rgba(213,179,106,.28)}
+.photo-break-label{font-size:clamp(20px,4vw,34px);font-weight:900;letter-spacing:2px;text-transform:uppercase;text-shadow:0 3px 18px #000}.photo-break-label span{color:var(--gold)}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;background:var(--crimson);border:1px solid var(--crimson);color:#fff;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer}.btn:hover{background:#d31d40}.btn.alt{background:transparent;border-color:var(--gold);color:var(--gold)}.btn.alt:hover{background:var(--gold);color:var(--bg)}
 section.content{padding:86px 0}.dark{background:#0e0e14}.heading{max-width:760px;margin-bottom:36px}.heading h2{font-size:clamp(30px,5vw,54px);line-height:1.05;text-transform:uppercase;margin:12px 0}.heading p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{padding:27px;background:linear-gradient(145deg,#1a1a23,var(--panel));border:1px solid var(--line)}.card .num{color:var(--gold);font-weight:900;letter-spacing:2px}.card h3{text-transform:uppercase;margin:10px 0}.card p{color:var(--muted);font-size:14px;margin-bottom:0}.callout{padding:38px;background:linear-gradient(110deg,rgba(115,10,32,.95),rgba(30,8,17,.96));border:1px solid rgba(213,179,106,.4);text-align:center}.callout h2{font-size:clamp(28px,5vw,48px);line-height:1.05;text-transform:uppercase;margin:0 0 12px}.callout p{max-width:720px;margin:0 auto 24px;color:#eee0e3}.share-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}.share-note{font-size:12px;color:#c7c1ca;margin-top:15px}.fine{font-size:13px;color:var(--muted);max-width:850px;margin:24px auto 0;text-align:center}footer{padding:32px 0;background:#050507;border-top:1px solid var(--line);color:#88838d;font-size:12px;text-align:center}
 @media(max-width:760px){.hero{min-height:620px;padding:75px 0}.grid{grid-template-columns:1fr}.actions .btn{width:100%}.nav{min-height:64px}.hero h1{letter-spacing:-2px}}
 </style>
@@ -20,12 +37,15 @@ section.content{padding:86px 0}.dark{background:#0e0e14}.heading{max-width:760px
 <header><div class="wrap nav"><a class="brand" href="index.html">TACOMA NIGHTS<small>COMMUNITY PARTNERS NETWORK</small></a><a href="partners.html">EXPLORE THE NETWORK ↗</a></div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="hero-inner">
-<div class="eyebrow">A personal invitation · Tacoma · Pierce County · South Sound</div>
+<div class="hero-kicker">A personal invitation · The 253</div>
 <h1>Let's build<br><span>together.</span></h1>
 <p class="lead">You help make this community what it is. Tacoma Nights would like to get to know you — and explore how we can support one another through genuine local connections.</p>
 <div class="actions"><a class="btn" href="partners.html#application">I'm Interested — Let's Connect ↗</a><a class="btn alt" href="#why">What Is This Invitation?</a></div>
 <p class="muted" style="margin-top:30px;font-size:13px">This is an invitation to a conversation, not a sales pitch.</p>
-</div></div></section>
+<div class="hero-location">Tacoma · Pierce County · South Sound · Pacific Northwest</div>
+<div class="photo-credit">Waterfront photograph by William Jacobs via <a href="https://www.pexels.com/photo/scenic-view-of-tacoma-waterfront-with-mount-rainier-33980998/" target="_blank" rel="noopener">Pexels</a>.</div>
+</div></div><div class="hero-bottom"><div class="wrap hero-bottom-inner"><span><strong>THE 253</strong> · ROOTED HERE. CONNECTED EVERYWHERE.</span><span>ONE COMMUNITY. MANY VOICES.</span></div></div></section>
+<section class="photo-break" aria-label="Tacoma waterfront and Mount Rainier"><div class="wrap"><div class="photo-break-label">This is <span>our place.</span> Our people. Our story.</div></div></section>
 <section class="content" id="why"><div class="wrap">
 <div class="heading"><div class="eyebrow">Stronger Together</div><h2>A community partnership should work <span style="color:var(--red)">both ways.</span></h2><p>Tacoma Nights is building a community network that brings local businesses, nonprofits, organizations, artists, creators and neighbors into the same conversation.</p></div>
 <div class="grid">
