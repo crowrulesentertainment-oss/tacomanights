@@ -138,7 +138,10 @@ async function openWorkspace(session){
 }
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
- const a=await sb.from("tn_production_assignments").select("id,episode_id,title,instructions,due_at,status,created_at").eq("assignee_id",currentUser.id).order("created_at",{ascending:false});
+ const crewLink=await sb.from("tacoma_nights_crew").select("id").eq("user_id",currentUser.id).eq("is_published",true).maybeSingle();
+ let assignmentQuery=sb.from("tn_production_assignments").select("id,episode_id,title,instructions,due_at,status,created_at").order("created_at",{ascending:false});
+ assignmentQuery=crewLink.data?.id?assignmentQuery.or("assignee_id.eq."+currentUser.id+",assignee_crew_id.eq."+crewLink.data.id):assignmentQuery.eq("assignee_id",currentUser.id);
+ const a=await assignmentQuery;
  if(a.error){$("assignment-list").innerHTML='<div class="empty">Assignments could not be loaded: '+safe(friendlyError(a.error))+'</div>';return;}
  assignments=a.data||[];
  episodesById={};
@@ -185,17 +188,13 @@ async function loadAdminDesk(){
  const crewRows=crew.data||[];
  const crewIds=new Set(crewRows.map(c=>c.user_id).filter(Boolean));
  const crewOptions=crewRows.map(c=>{
-  const profile=c.user_id?profileById.get(c.user_id):null;
-  const canAssign=!!profile&&profile.role!=="pending";
-  const label=(c.display_name||"Crew member")+" · "+(c.role_title||"Tacoma Nights crew")+(canAssign?"":" · production login not linked");
-  return '<option value="'+(canAssign?safe(profile.id):"")+'" '+(canAssign?"":"disabled")+'>'+safe(label)+'</option>';
+  const label=(c.display_name||"Crew member")+" · "+(c.role_title||"Tacoma Nights crew");
+  return '<option value="crew|'+safe(c.id)+'">'+safe(label)+'</option>';
  }).join("");
  const additional=(profiles.data||[]).filter(p=>!crewIds.has(p.id)&&p.role!=="pending");
- const additionalOptions=additional.map(p=>'<option value="'+safe(p.id)+'">'+safe(p.display_name||p.email||"Production account")+' · '+safe((p.role||"").replaceAll("_"," "))+'</option>').join("");
+ const additionalOptions=additional.map(p=>'<option value="user|'+safe(p.id)+'">'+safe(p.display_name||p.email||"Production account")+' · '+safe((p.role||"").replaceAll("_"," "))+'</option>').join("");
  $("admin-assignee").innerHTML='<option value="">Choose a Tacoma Nights crew member</option><optgroup label="Tacoma Nights Crew">'+crewOptions+'</optgroup>'+(additionalOptions?'<optgroup label="Other active production accounts">'+additionalOptions+'</optgroup>':"");
- const linkedCount=crewRows.filter(c=>c.user_id&&profileById.has(c.user_id)&&profileById.get(c.user_id).role!=="pending").length;
- const unlinkedCount=crewRows.length-linkedCount;
- setStatus("admin-status",crewRows.length+" published crew members loaded · "+linkedCount+" linked production accounts"+(unlinkedCount?" · "+unlinkedCount+" need a production login linked before they can receive assignments":""),unlinkedCount?"":"success");
+ setStatus("admin-status",crewRows.length+" published Tacoma Nights crew members loaded. Assignments are attached to the crew record and do not require a production login.");
  $("admin-episode").innerHTML='<option value="">Choose an episode</option>'+(eps.data||[]).map(ep=>'<option value="'+safe(ep.id)+'">'+safe(ep.episode_number)+" · "+safe(ep.title)+'</option>').join("");
 }
 $("admin-assignment-form").addEventListener("submit",async e=>{
@@ -203,7 +202,8 @@ $("admin-assignment-form").addEventListener("submit",async e=>{
  if(!["super_admin","admin","executive_producer","producer"].includes(currentProfile?.role)){setStatus("admin-status","Your role cannot create assignments.","error");return;}
  const btn=$("admin-submit");btn.disabled=true;setStatus("admin-status","Creating assignment…");
  const due=$("admin-due").value;
- const payload={episode_id:$("admin-episode").value,assignee_id:$("admin-assignee").value,assigned_by:currentUser.id,title:$("admin-title").value.trim(),instructions:$("admin-instructions").value.trim()||null,due_at:due?new Date(due).toISOString():null,status:"assigned"};
+ const selected=$("admin-assignee").value;const isCrew=selected.startsWith("crew|");const targetId=selected.split("|")[1];
+ const payload={episode_id:$("admin-episode").value,assignee_id:isCrew?null:targetId,assignee_crew_id:isCrew?targetId:null,assigned_by:currentUser.id,title:$("admin-title").value.trim(),instructions:$("admin-instructions").value.trim()||null,due_at:due?new Date(due).toISOString():null,status:"assigned"};
  const r=await sb.from("tn_production_assignments").insert(payload).select("id").single();
  btn.disabled=false;
  if(r.error){setStatus("admin-status","Assignment could not be created: "+friendlyError(r.error),"error");return;}
