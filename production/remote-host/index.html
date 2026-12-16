@@ -45,10 +45,27 @@
  </div>
  <div class="tabs" role="tablist">
   <button class="tab active" data-tab="assignments" role="tab" aria-selected="true">MY ASSIGNMENTS</button>
+  <button class="tab hidden" id="admin-tab" data-tab="admin" role="tab" aria-selected="false">ASSIGN WORK</button>
   <button class="tab" data-tab="upload" role="tab" aria-selected="false">UPLOAD A SEGMENT</button>
   <button class="tab" data-tab="submissions" role="tab" aria-selected="false">MY SUBMISSIONS</button>
   <button class="tab" data-tab="guide" role="tab" aria-selected="false">RECORDING GUIDE</button>
  </div>
+ <section id="panel-admin" class="section-panel">
+  <div class="eyebrow">PRODUCER WORKSPACE</div><h3>CREATE A REMOTE ASSIGNMENT</h3>
+  <p>Assign a segment brief to an approved remote host or contributor. The recipient will see it in their private assignment list.</p>
+  <div class="upload-layout">
+   <form id="admin-assignment-form" class="panel">
+    <label class="field">Crew member<select id="admin-assignee" required><option value="">Choose an approved crew member</option></select></label>
+    <label class="field">Episode<select id="admin-episode" required><option value="">Choose an episode</option></select></label>
+    <label class="field">Assignment title<input id="admin-title" required maxlength="180" placeholder="e.g. The People's Perspective — street interviews"></label>
+    <label class="field">Instructions<textarea id="admin-instructions" rows="5" maxlength="6000" placeholder="Segment angle, required questions, target length, framing, delivery format, and any other instructions."></textarea></label>
+    <label class="field">Due date and time (Pacific)<input id="admin-due" type="datetime-local"></label>
+    <button class="btn full" id="admin-submit" type="submit">SEND ASSIGNMENT TO CREW ↗</button>
+    <p id="admin-status" class="status" role="status"></p>
+   </form>
+   <aside class="panel"><div class="eyebrow">ASSIGNMENT WORKFLOW</div><h3>KEEP THE CREW IN SYNC.</h3><div class="help-card"><b>01 · SELECT A CREW MEMBER</b><p>Only approved production profiles are listed. Pending accounts cannot receive assignments.</p></div><div class="help-card" style="margin-top:10px"><b>02 · WRITE A CLEAR BRIEF</b><p>Include the segment's purpose, talking points, expected duration, format, and any special direction.</p></div><div class="help-card" style="margin-top:10px"><b>03 · SET A DEADLINE</b><p>The host sees the deadline in their local production desk, displayed in Pacific Time.</p></div></aside>
+  </div>
+ </section>
  <section id="panel-assignments" class="section-panel active">
   <div class="toolbar"><div><div class="eyebrow">YOUR WORK QUEUE</div><h3>ASSIGNMENTS FROM THE PRODUCERS</h3></div><select id="assignment-filter" aria-label="Filter assignments"><option value="">All assignments</option><option value="assigned">Assigned</option><option value="in_progress">In progress</option><option value="submitted">Submitted</option><option value="complete">Complete</option></select></div>
   <div id="assignment-list" class="cards"><div class="empty">Loading your assignments…</div></div>
@@ -116,6 +133,7 @@ async function openWorkspace(session){
  $("welcome").textContent="WELCOME, "+(currentProfile.display_name||currentUser.email||"CREW MEMBER").toUpperCase()+".";
  $("profile-line").textContent=(currentProfile.role||"Crew").replaceAll("_"," ")+" · Your assignments, segment uploads, and producer feedback.";
  await loadWorkspace();
+ if(["super_admin","admin","executive_producer","producer"].includes(currentProfile.role)){show("admin-tab");await loadAdminDesk();}
 }
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
@@ -153,6 +171,27 @@ async function renderUploads(){
 function formatBytes(n){if(!n)return"File size unavailable";const u=["B","KB","MB","GB","TB"];let i=0,v=Number(n);while(v>=1024&&i<u.length-1){v/=1024;i++;}return v.toFixed(i?1:0)+" "+u[i];}
 function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+async function loadAdminDesk(){
+ const [people,eps]=await Promise.all([
+  sb.from("tn_production_profiles").select("id,display_name,email,role").in("role",["super_admin","admin","executive_producer","producer","editor","host","moderator","member","contributor"]).order("display_name"),
+  sb.from("tn_production_episodes").select("id,episode_number,title,premiere_at,status").order("premiere_at",{ascending:false})
+ ]);
+ if(people.error){setStatus("admin-status","Could not load crew list: "+friendlyError(people.error),"error");return;}
+ if(eps.error){setStatus("admin-status","Could not load episodes: "+friendlyError(eps.error),"error");return;}
+ $("admin-assignee").innerHTML='<option value="">Choose an approved crew member</option>'+(people.data||[]).map(p=>'<option value="'+safe(p.id)+'">'+safe(p.display_name||p.email||"Crew member")+' · '+safe((p.role||"").replaceAll("_"," "))+'</option>').join("");
+ $("admin-episode").innerHTML='<option value="">Choose an episode</option>'+(eps.data||[]).map(ep=>'<option value="'+safe(ep.id)+'">'+safe(ep.episode_number)+" · "+safe(ep.title)+'</option>').join("");
+}
+$("admin-assignment-form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!["super_admin","admin","executive_producer","producer"].includes(currentProfile?.role)){setStatus("admin-status","Your role cannot create assignments.","error");return;}
+ const btn=$("admin-submit");btn.disabled=true;setStatus("admin-status","Creating assignment…");
+ const due=$("admin-due").value;
+ const payload={episode_id:$("admin-episode").value,assignee_id:$("admin-assignee").value,assigned_by:currentUser.id,title:$("admin-title").value.trim(),instructions:$("admin-instructions").value.trim()||null,due_at:due?new Date(due).toISOString():null,status:"assigned"};
+ const r=await sb.from("tn_production_assignments").insert(payload).select("id").single();
+ btn.disabled=false;
+ if(r.error){setStatus("admin-status","Assignment could not be created: "+friendlyError(r.error),"error");return;}
+ $("admin-assignment-form").reset();setStatus("admin-status","Assignment created. The crew member will see it in their workspace.","success");
+});
 $("assignment-filter").addEventListener("change",renderAssignments);
 $("refresh").addEventListener("click",loadWorkspace);
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;setStatus("login-status","Signing in securely…");const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});b.disabled=false;if(r.error){setStatus("login-status",friendlyError(r.error),"error");return;}setStatus("login-status","Signed in. Loading your production desk…","success");await openWorkspace(r.data.session);});
