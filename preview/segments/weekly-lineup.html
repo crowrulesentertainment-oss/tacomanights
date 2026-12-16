@@ -34,6 +34,44 @@
 .segment-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px}
 @media(max-width:760px){.segment-intro,.segment-details-grid{grid-template-columns:1fr}.segment-visual{min-height:270px}.segment-cta{display:block}.segment-cta .btn{margin-top:18px}}
 @media(max-width:560px){.segment-hero .wrap{padding:76px 0}.segment-hero h1{font-size:clamp(4rem,17vw,6.8rem)}.sports-scoreline{grid-template-columns:1fr}.sports-scoreline>div{border-right:0;border-bottom:1px solid #ffffff18;padding:13px}.sports-scoreline>div:last-child{border:0}}
+
+/* Layout refresh: editorial sports desk + modular coverage cards */
+.segment-hero{min-height:680px;align-items:stretch}
+.segment-hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);align-items:center;gap:clamp(28px,6vw,90px);max-width:var(--max,1200px);margin:auto;padding:82px 26px}
+.hero-copy{max-width:760px}
+.hero-sidecard{align-self:end;margin:0 0 26px auto;width:min(100%,370px);padding:26px;background:linear-gradient(145deg,#101722eF,#190f18ed);border:1px solid #ffffff38;box-shadow:0 25px 70px #0009;backdrop-filter:blur(12px);position:relative}
+.hero-sidecard:before{content:"";position:absolute;top:0;left:0;width:5px;height:100%;background:#b52c49}
+.hero-sidecard .side-label{color:#e1bd78;font-size:.65rem;letter-spacing:.2em;font-weight:900}
+.hero-sidecard h2{font:800 2.6rem/.95 "Barlow Condensed";text-transform:uppercase;margin:13px 0}
+.hero-sidecard p{color:#d9dce2;line-height:1.65;font-size:.92rem}
+.hero-sidecard .side-foot{border-top:1px solid #ffffff25;margin-top:20px;padding-top:15px;color:#e5b9c2;font-size:.68rem;letter-spacing:.13em;font-weight:800}
+.sports-scoreline{max-width:none}
+.sports-scoreline>div{position:relative}
+.sports-scoreline strong{font-size:1.85rem}
+.segment-content{padding:clamp(55px,7vw,88px) 0}
+.segment-intro{display:block;max-width:var(--max,1200px);margin:auto}
+.intro-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:34px}
+.intro-heading h2{max-width:700px;margin:10px 0 0}
+.intro-heading .intro-deck{max-width:390px;color:#c9cdd5;line-height:1.75}
+.coverage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.coverage-card{min-height:215px;padding:25px;background:linear-gradient(145deg,#1a2029,#101218);border:1px solid #ffffff20;position:relative;overflow:hidden}
+.coverage-card:after{content:attr(data-number);position:absolute;right:12px;bottom:-28px;font:900 7rem "Barlow Condensed";color:#ffffff09}
+.coverage-card .coverage-kicker{color:#e1bd78;font-size:.65rem;letter-spacing:.17em;font-weight:900}
+.coverage-card h3{font:800 1.9rem/1 "Barlow Condensed";text-transform:uppercase;margin:17px 0 10px}
+.coverage-card p{position:relative;z-index:1;color:#c8cdd5;line-height:1.65;font-size:.9rem}
+.segment-details{padding:72px 0}
+.segment-details-grid{max-width:var(--max,1200px);margin:auto;grid-template-columns:1.1fr .9fr;align-items:stretch}
+.segment-details h2{font:800 clamp(2.5rem,5vw,4rem)/.95 "Barlow Condensed";text-transform:uppercase;margin:12px 0 20px}
+.segment-list{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}
+.segment-list li{padding:13px 0;line-height:1.5}
+.segment-host{display:flex;flex-direction:column;justify-content:center;min-height:300px;padding:clamp(28px,4vw,46px);background:linear-gradient(145deg,#202833,#15131b);border-color:#b52c4955}
+.segment-host strong{font-size:clamp(2.2rem,4vw,3.4rem)}
+.host-monogram{width:62px;height:62px;display:grid;place-items:center;border:1px solid #d3b276;color:#e1bd78;font:800 2rem "Barlow Condensed";margin-bottom:20px}
+.segment-cta{max-width:var(--max,1200px);margin:auto;padding:clamp(26px,4vw,44px)}
+.segment-cta h2{font:800 clamp(2rem,4vw,3.5rem)/.98 "Barlow Condensed";text-transform:uppercase}
+.segment-nav{max-width:var(--max,1200px);margin:32px auto 0}
+@media(max-width:850px){.segment-hero .wrap{grid-template-columns:1fr;padding-top:85px;padding-bottom:70px}.hero-sidecard{margin:0;width:min(100%,520px)}.coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro-heading{display:block}.intro-heading .intro-deck{max-width:680px}}
+@media(max-width:620px){.segment-hero{min-height:0}.segment-hero .wrap{padding:68px 22px 45px}.hero-sidecard{padding:21px}.coverage-grid,.segment-list{grid-template-columns:1fr}.coverage-card{min-height:175px}.sports-scoreline{grid-template-columns:1fr}.sports-scoreline>div{border-right:0;border-bottom:1px solid #ffffff18}.segment-details-grid{grid-template-columns:1fr}.segment-cta{display:block}.segment-cta .btn{margin-top:20px}}
 </style></head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button><nav class="nav-links" id="primary-nav">
 <a href="../index.html">HOME</a>
@@ -48,10 +86,20 @@
 <a class="nav-cta" href="../community.html">GET INVOLVED ↗</a>
 </nav></header>
 <main id="main">
-<section class="segment-hero"><div class="wrap"><p class="eyebrow">TACOMA NIGHTS · SEGMENT 04 · SPORTS</p><h1>THE WEEKLY <span>LINEUP.</span></h1><p class="lead">The teams. The matchups. The moments that get the 253 talking. Your weekly home for sports across Tacoma, the Pacific Northwest and beyond.</p><div class="meta">LOCAL SPORTS · PNW TEAMS · GAME-DAY TALK · FAN PERSPECTIVES</div><p style="margin:18px 0 0;color:#d7dbe2;font-size:.72rem;letter-spacing:.13em;font-weight:800">TACOMA, WASHINGTON <span style="color:#d66b80">/</span> THE 253 <span style="color:#d66b80">/</span> SOUTH SOUND</p><div class="hero-actions"><a class="btn btn-red" href="#sports-coverage">GET IN THE GAME ↗</a><a class="btn btn-outline" href="../community.html">SEND US A SPORTS STORY</a></div></div></section>
+<section class="segment-hero"><div class="wrap">
+<div class="hero-copy"><p class="eyebrow">TACOMA NIGHTS · SEGMENT 04 · SPORTS</p><h1>THE WEEKLY <span>LINEUP.</span></h1><p class="lead">The teams. The matchups. The moments that get the 253 talking. Your weekly home for sports across Tacoma, the Pacific Northwest and beyond.</p><div class="meta">LOCAL SPORTS · PNW TEAMS · GAME-DAY TALK · FAN PERSPECTIVES</div><div class="hero-actions"><a class="btn btn-red" href="#sports-coverage">GET IN THE GAME ↗</a><a class="btn btn-outline" href="../community.html">SEND US A SPORTS STORY</a></div></div>
+<aside class="hero-sidecard"><div class="side-label">YOUR WEEKLY SPORTS DESK</div><h2>FROM THE 253 TO THE BIG STAGE.</h2><p>Local pride. Regional rivalries. National moments. One place to catch up, weigh in and keep the conversation going.</p><div class="side-foot">TACOMA, WASHINGTON <span style="color:#df6377">/</span> THE 253</div></aside>
+</div></section>
 <div class="sports-scoreline"><div><strong>THE 253</strong><span>LOCAL SPORTS &amp; ATHLETICS</span></div><div><strong>THE PNW</strong><span>REGIONAL TEAMS &amp; RIVALRIES</span></div><div><strong>THE BIG LEAGUES</strong><span>NATIONAL SPORTS STORYLINES</span></div></div>
-<section class="segment-content" id="sports-coverage"><div class="wrap segment-intro"><div><p class="eyebrow">THE GAME PLAN</p><h2>ALL THE SPORTS. ONE WEEKLY LINEUP.</h2><p>The Weekly Lineup is Tacoma Nights’ sports-focused segment, bringing fans together around the games, teams and stories they care about. From hometown athletics to the biggest moments in professional and college sports, we break down what happened, what’s next and what everyone is talking about.</p><p>Expect informed conversation, strong opinions, fan reactions and a distinctly Pacific Northwest point of view. Whether it’s a big win, a tough loss, a rivalry matchup or a rising local athlete, there’s a place for the story.</p></div><div class="segment-visual" role="img" aria-label="Illuminated sports stadium at night"></div></div></section>
-<section class="segment-content segment-details"><div class="wrap segment-details-grid"><div><p class="eyebrow">WHAT'S IN THE LINEUP</p><h2>FROM THE 253 TO THE BIG STAGE.</h2><ul class="segment-list"><li>Tacoma, Pierce County and South Sound high-school, college and community sports</li><li>Seattle and Pacific Northwest teams, including Seahawks, Mariners, Kraken, Sounders and Storm</li><li>National sports headlines, major matchups, standings and developing storylines</li><li>Game recaps, highlights, reactions, predictions and friendly debate</li><li>Local athletes, teams, tournaments and sports stories worth putting in the spotlight</li><li>Fan-submitted questions, opinions and topics for upcoming episodes</li></ul></div><aside class="segment-host"><p class="eyebrow">SEGMENT VOICE</p><strong>Kenneth WarnerShook</strong><p class="host-role">THE WEEKLY LINEUP · SPORTS</p><p>Tacoma · Pierce County · Pacific Northwest</p><p>Kenneth brings the sports conversation to Tacoma Nights, connecting local passion with the bigger stories shaping the week in sports.</p></aside></div></section>
+<section class="segment-content" id="sports-coverage"><div class="wrap segment-intro"><div class="intro-heading"><div><p class="eyebrow">THE GAME PLAN</p><h2>ONE LINEUP. EVERY LEVEL OF THE GAME.</h2></div><p class="intro-deck">The Weekly Lineup brings fans together around the teams, athletes and stories they care about—with a distinctly Tacoma and Pacific Northwest point of view.</p></div><div class="coverage-grid">
+<article class="coverage-card" data-number="01"><div class="coverage-kicker">ROOTED HERE</div><h3>THE 253 &amp; LOCAL SPORTS</h3><p>Tacoma, Pierce County and South Sound high-school, college and community athletics. Spotlight local teams and standout athletes.</p></article>
+<article class="coverage-card" data-number="02"><div class="coverage-kicker">OUR REGION</div><h3>PNW TEAMS &amp; RIVALRIES</h3><p>Seahawks, Mariners, Kraken, Sounders, Storm and the regional matchups fans follow all season.</p></article>
+<article class="coverage-card" data-number="03"><div class="coverage-kicker">THE BIG STAGE</div><h3>NATIONAL SPORTS</h3><p>Major headlines, league storylines, big matchups, standings and the moments shaping sports nationwide.</p></article>
+<article class="coverage-card" data-number="04"><div class="coverage-kicker">AFTER THE WHISTLE</div><h3>RECAPS &amp; REACTIONS</h3><p>Game recaps, highlights, fan reactions, analysis, predictions and friendly debate.</p></article>
+<article class="coverage-card" data-number="05"><div class="coverage-kicker">COMMUNITY SPOTLIGHT</div><h3>ATHLETES &amp; TEAMS</h3><p>Local athletes, tournaments, achievements and sports stories worth putting in the spotlight.</p></article>
+<article class="coverage-card" data-number="06"><div class="coverage-kicker">YOUR VOICE</div><h3>FAN QUESTIONS</h3><p>Send questions, opinions and topics to help shape future editions of The Weekly Lineup.</p></article>
+</div></div></section>
+<section class="segment-content segment-details"><div class="wrap segment-details-grid"><div><p class="eyebrow">THE WEEKLY HUDDLE</p><h2>THE CONVERSATION GOES BEYOND THE SCORE.</h2><ul class="segment-list"><li>What mattered most this week</li><li>Who is making a statement</li><li>What matchups are coming next</li><li>Which local stories deserve attention</li><li>What fans are saying across the 253</li><li>Predictions, perspectives and spirited debate</li></ul></div><aside class="segment-host"><div class="host-monogram" aria-hidden="true">KW</div><p class="eyebrow">SEGMENT VOICE</p><strong>Kenneth WarnerShook</strong><p class="host-role">THE WEEKLY LINEUP · SPORTS</p><p>Tacoma · Pierce County · Pacific Northwest</p><p>Kenneth brings the sports conversation to Tacoma Nights, connecting local passion with the bigger stories shaping the week in sports.</p></aside></div></section>
 <section class="segment-content"><div class="wrap"><div class="segment-cta"><div><p class="eyebrow">GOT A TAKE? GOT A STORY?</p><h2>BRING YOUR GAME TO THE CONVERSATION.</h2><p>Tell us about a local team, standout athlete, upcoming matchup or sports story we should cover. Send in your questions and opinions and help shape a future edition of The Weekly Lineup.</p></div><a class="btn btn-red" href="../community.html">SUBMIT A SPORTS STORY ↗</a></div><div class="segment-nav"><a class="text-link" href="../shows.html">← BACK TO THE SHOWS</a><a class="text-link" href="../segments.html">EXPLORE ALL SEGMENTS ↗</a></div></div></section>
 </main>
 <footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../community.html">Community</a><a href="../about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253<br><span style="font-size:.7rem;opacity:.72">Tacoma waterfront photograph: William Jacobs via Pexels · <a href="https://www.pexels.com/photo/scenic-view-of-tacoma-waterfront-with-mount-rainier-33980998/" target="_blank" rel="noopener">View photo</a></span></div></footer></body></html>
