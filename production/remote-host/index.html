@@ -364,7 +364,7 @@ $("guest-signup-form").addEventListener("submit",async e=>{
  if(r.data.session){await sb.rpc("tn_request_remote_host_account",{p_display_name:name});setStatus("guest-signup-status","Account created. Your production access request is pending approval. You can continue using this assignment link without signing in.","success");}
  else setStatus("guest-signup-status","Account request started. Check your email to confirm the address, then sign in to request production access. Your assignment link remains available without an account.","success");
 });
-if(!(await loadGuestAssignment()))sb.auth.getSession().then(r=>openWorkspace(r.data.session));
+loadGuestAssignment().then(hasGuestAssignment=>{if(!hasGuestAssignment)return sb.auth.getSession().then(r=>openWorkspace(r.data.session));}).catch(error=>{setStatus("login-status","The portal could not initialize: "+friendlyError(error),"error");});
 $("upload-form").addEventListener("submit",async e=>{
  e.preventDefault();
  const assignment=assignments.find(x=>x.id===$("upload-assignment").value);
