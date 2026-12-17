@@ -1,2 +1,121 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><meta name="description" content="Share a story idea, suggest a guest, join a conversation or help shape the future of Tacoma Nights."><title>Community | Tacoma Nights</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/v3.css"></head><body><div class="topline" id="topline"></div><header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html">About</a><a class="nav-cta" href="community.html">Get involved ↗</a></nav></div></header><main><section class="subhero"><div class="wrap"><p class="breadcrumb">Tacoma Nights / Community</p><p class="eyebrow">The 253 is part of the story</p><h1>Community</h1><p>Share a story idea, suggest a guest, join a conversation or help shape the future of Tacoma Nights.</p></div></section>
-<section class="content"><div class="wrap"><div class="info-grid"><article class="info-card"><p class="eyebrow">01 · Share</p><h3>Suggest a story</h3><p>Tell us about a local person, organization, event, neighborhood or issue that deserves a spotlight.</p><a class="text-link" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Story%20Idea">Send a story idea ↗</a></article><article class="info-card"><p class="eyebrow">02 · Participate</p><h3>Join a conversation</h3><p>Interested in being interviewed, joining a segment or contributing your perspective? We'd like to hear from you.</p><a class="text-link" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Guest%20Interest">Get in touch ↗</a></article><article class="info-card"><p class="eyebrow">03 · Contribute</p><h3>Volunteer with us</h3><p>Help with research, production, community outreach or creative contributions. Roles are volunteer-first at this stage.</p><a class="text-link" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Volunteer">Volunteer interest ↗</a></article></div><div class="notice">Tacoma Nights is an emerging independent community media project. Participation opportunities are currently volunteer-first; paid opportunities may become possible as the project grows.</div></div></section></main><footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div><div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div><div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html">About</a></div><div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · VERSION 3.0</span></div></div></footer><script src="assets/js/v3.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="The Tacoma Nights community hub: local announcements, upcoming events, story ideas and ways to take part across Tacoma and the South Sound.">
+<title>Community Hub | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v3.css">
+<style>
+.hub-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:22px;align-items:start}
+.hub-panel{padding:28px;background:linear-gradient(145deg,#191c25,#0c0e13);border:1px solid var(--line)}
+.hub-panel h2{font-size:2.5rem;margin:5px 0 15px}
+.hub-list{display:grid;gap:13px}
+.hub-item{padding:21px;background:#0b0d13;border:1px solid var(--line);border-left:3px solid var(--red2)}
+.hub-item h3{font-size:1.65rem;line-height:1;margin:7px 0}
+.hub-item p{color:var(--muted);font-size:.9rem;margin:8px 0}
+.hub-meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--gold);font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hub-item a{color:var(--gold);font-size:.72rem;font-weight:800}
+.hub-empty{padding:25px;border:1px dashed #ffffff35;color:var(--muted);text-align:center}
+.hub-form{display:grid;gap:13px}
+.hub-form label{display:grid;gap:6px;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d9dbe0}
+.hub-form input,.hub-form select,.hub-form textarea{width:100%;padding:12px 13px;background:#08090d;color:#fff;border:1px solid #ffffff30;border-radius:2px;font:inherit}
+.hub-form textarea{min-height:110px;resize:vertical}
+.hub-form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hub-status{padding:13px 15px;background:#ffffff0b;border-left:3px solid var(--gold);color:#e2e2e5;font-size:.84rem}
+.hub-status.error{border-color:#df526a}.hub-status.success{border-color:#7bc69b}
+.hub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.hub-tabs button{padding:9px 13px;border:1px solid var(--line);background:#10131a;color:#d8dbe1;font:800 .66rem "DM Sans";letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.hub-tabs button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.hub-note{color:var(--muted);font-size:.78rem;line-height:1.7}
+@media(max-width:850px){.hub-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.hub-panel{padding:20px}.hub-form .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topline" id="topline"></div>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
+<nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+<a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html" aria-current="page">Community</a><a href="partners.html">Partners</a><a href="about.html">About</a><a class="nav-cta" href="#share-story">Share a story ↗</a>
+</nav></div></header>
+<main>
+<section class="subhero"><div class="wrap"><p class="breadcrumb">Tacoma Nights / Community Hub</p><p class="eyebrow">The 253 is part of the story</p><h1>COMMUNITY<br>HUB.</h1><p>What's happening around Tacoma and the South Sound? Discover community announcements, find upcoming gatherings, and help us spotlight the people and stories that make this place home.</p></div></section>
+<section class="content"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Connected to the 253</p><h2>THE COMMUNITY<br>NOTICEBOARD.</h2></div><p>Local information belongs in the conversation. Browse published updates and upcoming public events. New submissions are reviewed before they appear here.</p></div>
+<div class="hub-grid">
+<section class="hub-panel" aria-labelledby="announcements-title"><p class="eyebrow">Community updates</p><h2 id="announcements-title">THE LATEST.</h2><div class="hub-tabs" role="group" aria-label="Filter community updates"><button type="button" data-filter="all" aria-pressed="true">All updates</button><button type="button" data-filter="Community" aria-pressed="false">Community</button><button type="button" data-filter="Events" aria-pressed="false">Events</button><button type="button" data-filter="Nonprofit" aria-pressed="false">Nonprofits</button><button type="button" data-filter="Business" aria-pressed="false">Local business</button></div><div id="announcement-list" class="hub-list" aria-live="polite"><div class="hub-empty">Loading community updates…</div></div></section>
+<aside class="hub-panel" aria-labelledby="events-title"><p class="eyebrow">Save the date</p><h2 id="events-title">UPCOMING<br>GATHERINGS.</h2><div id="event-list" class="hub-list" aria-live="polite"><div class="hub-empty">Loading public events…</div></div><p class="hub-note" style="margin-top:16px">Event listings are supplied by community organizers. Confirm details with the host before travelling.</p></aside>
+</div>
+</div></section>
+<section class="content dark-section" id="share-story"><div class="wrap"><div class="hub-grid">
+<div><p class="eyebrow">Your voice matters</p><h2>PUT A GOOD<br>STORY ON OUR RADAR.</h2><p style="color:var(--muted);max-width:650px;line-height:1.9">Know a neighbor doing something meaningful? Have a local event, community resource, nonprofit update or business story worth sharing? Send it to the Tacoma Nights team. Every submission is reviewed before publication.</p><div class="notice">Submitting an item does not guarantee publication, an interview, or coverage. Please share only information you have permission to make public. Do not submit private, confidential, or emergency information.</div><div class="info-grid"><article class="info-card"><h3>Local stories</h3><p>People, projects, neighborhoods and positive community impact.</p></article><article class="info-card"><h3>Useful updates</h3><p>Public events, services, resources and nonprofit announcements.</p></article><article class="info-card"><h3>Shared spotlight</h3><p>Community-first visibility and mutual local connections.</p></article></div></div>
+<section class="hub-panel" aria-labelledby="submit-title"><p class="eyebrow">Community submission</p><h2 id="submit-title">SEND IT IN.</h2><form id="story-form" class="hub-form">
+<label>Headline<input name="title" required minlength="5" maxlength="160" placeholder="What should the community know?"></label>
+<div class="two"><label>Organization / person<input name="organization_name" required minlength="2" maxlength="180" placeholder="Who is this from?"></label><label>City<input name="city" required maxlength="100" value="Tacoma" placeholder="Tacoma"></label></div>
+<label>Category<select name="category"><option>Community</option><option>Events</option><option>Nonprofit</option><option>Business</option><option>Arts & Culture</option><option>Education</option><option>Volunteer Opportunity</option><option>Public Resource</option></select></label>
+<label>Short summary<textarea name="summary" required minlength="20" maxlength="500" placeholder="A clear 1–2 sentence overview (20–500 characters)."></textarea></label>
+<label>More details<textarea name="body" required minlength="20" maxlength="5000" placeholder="Share the details people need to know (20–5,000 characters)."></textarea></label>
+<label>Public information link (optional)<input name="link_url" type="url" maxlength="1000" placeholder="https://"></label>
+<button class="btn" id="submit-story" type="submit">SUBMIT FOR REVIEW ↗</button>
+<div id="form-status" class="hub-status" role="status" aria-live="polite">Submissions are sent to the review queue. Only approved items appear on the public board.</div>
+</form></section>
+</div></div></section>
+<section class="content"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Find your place</p><h2>THERE'S ROOM<br>AT THE TABLE.</h2></div><p>Get involved as a guest, volunteer, contributor or community partner. Tacoma Nights is volunteer-first while the project grows; future paid opportunities may become possible.</p></div><div class="info-grid"><article class="info-card"><p class="eyebrow">01 · Participate</p><h3>Join a conversation</h3><p>Interested in an interview or one of our recurring segments?</p><a class="text-link" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Guest%20Interest">Guest interest ↗</a></article><article class="info-card"><p class="eyebrow">02 · Contribute</p><h3>Volunteer with us</h3><p>Help with research, production, outreach or creative contributions.</p><a class="text-link" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Volunteer">Volunteer interest ↗</a></article><article class="info-card"><p class="eyebrow">03 · Collaborate</p><h3>Community partners</h3><p>Explore free, voluntary and mutual collaboration with local organizations.</p><a class="text-link" href="partners.html">Explore partnerships ↗</a></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div><div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div><div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community Hub</a><a href="partners.html">Partners</a><a href="about.html">About</a></div><div><h4>Connect</h4><a href="#share-story">Submit a story</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · COMMUNITY HUB</span></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/v3.js" defer></script>
+<script>
+(() => {
+ const URL="https://cevylpnoexugwgygvtgu.supabase.co";
+ const KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const safeUrl=v=>{try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return""}};
+ const date=v=>{if(!v)return"";const d=new Date(v);return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Los_Angeles"}).format(d)+" PT"};
+ let client=null, announcements=[], filter="all";
+ function renderAnnouncements(){
+  const rows=announcements.filter(x=>filter==="all"||x.category===filter);
+  $("announcement-list").innerHTML=rows.length?rows.map(x=>{const link=safeUrl(x.link_url);return '<article class="hub-item"><div class="hub-meta"><span>'+esc(x.category)+'</span><span>'+esc(x.city)+'</span><span>'+date(x.created_at)+'</span></div><h3>'+esc(x.title)+'</h3><p><strong>'+esc(x.organization_name)+'</strong> · '+esc(x.summary)+'</p>'+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">More information ↗</a>':'')+'</article>'}).join(""):'<div class="hub-empty">No published updates in this category yet. Check back soon.</div>';
+ }
+ async function loadBoard(){
+  try{
+   client=window.supabase.createClient(URL,KEY);
+   const [a,e]=await Promise.all([
+    client.from("community_announcements").select("id,title,organization_name,category,city,summary,link_url,created_at").eq("status","published").in("city",["Tacoma","Pierce County","South Sound","Lakewood","University Place","Puyallup","Fife","Gig Harbor","Steilacoom","Spanaway"]).order("created_at",{ascending:false}).limit(30),
+    client.from("community_events").select("id,title,description,event_type,starts_at,ends_at,location,event_url").eq("status","published").eq("is_published",true).eq("visibility","public").is("circle_id",null).or("location.ilike.%Tacoma%,location.ilike.%Pierce%,location.ilike.%South Sound%,location.ilike.%Lakewood%,location.ilike.%Puyallup%,location.ilike.%University Place%").gte("starts_at",new Date().toISOString()).order("starts_at",{ascending:true}).limit(12)
+   ]);
+   if(a.error)throw a.error;
+   announcements=a.data||[];renderAnnouncements();
+   if(e.error)throw e.error;
+   const events=e.data||[];
+   $("event-list").innerHTML=events.length?events.map(x=>{const link=safeUrl(x.event_url);return '<article class="hub-item"><div class="hub-meta"><span>'+esc(String(x.event_type||"community").replaceAll("_"," "))+'</span><span>'+date(x.starts_at)+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||"Community gathering")+'</p>'+(x.location?'<p>⌖ '+esc(x.location)+'</p>':'')+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Event details ↗</a>':'')+'</article>'}).join(""):'<div class="hub-empty">No upcoming public events are listed yet. Have an event to share? Send it to our review team.</div>';
+  }catch(err){
+   $("announcement-list").innerHTML='<div class="hub-empty">Community updates are temporarily unavailable. Please try again later.</div>';
+   $("event-list").innerHTML='<div class="hub-empty">The public event calendar is temporarily unavailable.</div>';
+   console.error("Tacoma Nights community board:",err);
+  }
+ }
+ document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderAnnouncements()}));
+ $("story-form").addEventListener("submit",async ev=>{
+  ev.preventDefault();const form=ev.currentTarget,btn=$("submit-story"),status=$("form-status");
+  if(!client){status.className="hub-status error";status.textContent="The submission service is unavailable. Please email crowrulesentertainment@gmail.com instead.";return}
+  const f=new FormData(form),title=String(f.get("title")||"").trim(),org=String(f.get("organization_name")||"").trim(),summary=String(f.get("summary")||"").trim(),body=String(f.get("body")||"").trim(),raw=String(f.get("link_url")||"").trim(),link=raw?safeUrl(raw):null;
+  if(raw&&!link){status.className="hub-status error";status.textContent="Please enter a valid public http or https link.";return}
+  if(title.length<5||org.length<2||summary.length<20||body.length<20){status.className="hub-status error";status.textContent="Please complete each required field and meet the minimum character counts.";return}
+  btn.disabled=true;btn.textContent="SENDING…";
+  try{
+   const {error}=await client.from("community_announcements").insert({title,organization_name:org,category:String(f.get("category")),city:String(f.get("city")||"Tacoma").trim(),summary,body,link_url:link,status:"pending"});
+   if(error)throw error;
+   form.reset();status.className="hub-status success";status.textContent="Thank you. Your submission has been received for review. It will appear on the public board only if approved.";
+  }catch(err){status.className="hub-status error";status.textContent="We couldn't submit that item right now. Please try again or email crowrulesentertainment@gmail.com. ("+(err.message||"Submission error")+")"}
+  finally{btn.disabled=false;btn.textContent="SUBMIT FOR REVIEW ↗"}
+ });
+ loadBoard();
+})();
+</script>
+</body></html>
