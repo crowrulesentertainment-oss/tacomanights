@@ -35,6 +35,8 @@
 @media(max-width:900px){.community-layout{grid-template-columns:1fr}.community-sidebar{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.community-shell{padding:28px 17px 60px}.community-panel{padding:18px}.community-form .row2,.community-sidebar{grid-template-columns:1fr}.community-tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.community-tabs button{padding:10px 6px;font-size:.58rem}}
 
+/* Community 10.0 event capacity clarity */
+.event-capacity{margin:10px 0;padding:9px 12px;border-left:2px solid var(--red);background:rgba(120,20,35,.12);color:#d9dbe1;font-size:.78rem;line-height:1.5}
 /* Community 9.0 event RSVP controls */
 .event-rsvp-controls{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .event-rsvp-actions{margin-top:8px}
@@ -185,7 +187,7 @@ async function loadEvents(){
    '<label><input type="checkbox" data-event-visibility="'+x.id+'" '+(mine?.show_attendance===true?'checked':'')+'> Show my attendance publicly</label></div></div>':
    (isHost?'<div class="community-actions">'+(!x.is_published?'<button class="primary" data-publish-event="'+x.id+'">PUBLISH EVENT</button>':'<button data-cancel-event="'+x.id+'">CANCEL EVENT</button>')+'</div>':'');
   return '<article class="community-card"><div class="community-meta"><span>'+esc(x.event_type.replaceAll("_"," "))+'</span><span>'+(x.is_published?"Published":"Your draft")+'</span></div><div class="event-date">'+fmt(x.starts_at)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||"Community gathering")+'</p>'+
-   (x.location?'<p>⌖ '+esc(x.location)+'</p>':'')+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Event details ↗</a>':'')+attendance+controls+
+   (x.location?'<p>⌖ '+esc(x.location)+'</p>':'')+(x.capacity?'<p class="event-capacity">Limited capacity: '+x.capacity+' attendees. Going RSVPs are protected against overbooking.</p>':'<p class="event-capacity">Open attendance · No capacity limit</p>')+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Event details ↗</a>':'')+attendance+controls+
    '<div class="community-status community-hidden" data-event-status="'+x.id+'" role="status"></div></article>'
  }).join(""):'<div class="community-empty">No upcoming public events yet. Organize the first gathering for the Tacoma and South Sound community.</div>';
  box.querySelectorAll("[data-rsvp]").forEach(b=>b.addEventListener("click",async()=>{
