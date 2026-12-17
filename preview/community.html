@@ -86,8 +86,8 @@
   try{
    client=window.supabase.createClient(URL,KEY);
    const [a,e]=await Promise.all([
-    client.from("community_announcements").select("id,title,organization_name,category,city,summary,link_url,created_at").eq("status","published").order("created_at",{ascending:false}).limit(30),
-    client.from("community_events").select("id,title,description,event_type,starts_at,ends_at,location,event_url").eq("status","published").eq("is_published",true).eq("visibility","public").is("circle_id",null).gte("starts_at",new Date().toISOString()).order("starts_at",{ascending:true}).limit(12)
+    client.from("community_announcements").select("id,title,organization_name,category,city,summary,link_url,created_at").eq("status","published").in("city",["Tacoma","Pierce County","South Sound","Lakewood","University Place","Puyallup","Fife","Gig Harbor","Steilacoom","Spanaway"]).order("created_at",{ascending:false}).limit(30),
+    client.from("community_events").select("id,title,description,event_type,starts_at,ends_at,location,event_url").eq("status","published").eq("is_published",true).eq("visibility","public").is("circle_id",null).or("location.ilike.%Tacoma%,location.ilike.%Pierce%,location.ilike.%South Sound%,location.ilike.%Lakewood%,location.ilike.%Puyallup%,location.ilike.%University Place%").gte("starts_at",new Date().toISOString()).order("starts_at",{ascending:true}).limit(12)
    ]);
    if(a.error)throw a.error;
    announcements=a.data||[];renderAnnouncements();
