@@ -238,7 +238,7 @@ async function loadEvents(){
  box.querySelectorAll("[data-cancel-event]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Cancel this event?"))return;const {error}=await db.from("community_events").update({status:"cancelled"}).eq("id",b.dataset.cancelEvent).eq("host_id",user.id);if(error)alert(error.message);else loadEvents()}));
  loadOrganizerDashboard();
 }
-let organizerEvents=[],organizerRoster=[],organizerCheckins={};
+let organizerEvents=[],organizerRoster=[],organizerCheckins={},organizerProfileNames={};
 async function loadOrganizerDashboard(){
  const panel=$("event-organizer-dashboard"),controls=$("event-organizer-controls"),message=$("event-organizer-status"),select=$("event-organizer-select");
  if(!user){panel.classList.add("community-hidden");return}
@@ -266,10 +266,10 @@ async function loadOrganizerRoster(){
  organizerRoster=rsvps.data||[];organizerCheckins={};
  (checkins.data||[]).forEach(c=>organizerCheckins[c.user_id]=c);
  const ids=organizerRoster.map(r=>r.user_id);
- let profileById={};
+ let profileById={};organizerProfileNames={};
  if(ids.length){
   const {data:profiles}=await db.from("community_profiles").select("id,display_name,username,is_public").eq("is_public",true).in("id",ids);
-  (profiles||[]).forEach(p=>profileById[p.id]=p);
+  (profiles||[]).forEach(p=>{profileById[p.id]=p;organizerProfileNames[p.id]=p.display_name});
  }
  const count=(response)=>organizerRoster.filter(r=>r.response===response).length;
  const checked=Object.keys(organizerCheckins).length;
@@ -308,7 +308,7 @@ $("event-export-csv").addEventListener("click",()=>{
  const rows=[["Event","Attendee","RSVP","Checked in","Checked in at"]];
  organizerRoster.forEach(r=>{
   const check=organizerCheckins[r.user_id];
-  rows.push([event.title,"Community member",r.response,check?"Yes":"No",check?.checked_in_at||""]);
+  rows.push([event.title,organizerProfileNames[r.user_id]||"Private member",r.response,check?"Yes":"No",check?.checked_in_at||""]);
  });
  const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob(["\\ufeff",csv],{type:"text/csv;charset=utf-8"});
