@@ -297,6 +297,7 @@ async function loadOrganizerRoster(){
  ].map(([label,value])=>'<div class="organizer-stat"><strong>'+value+'</strong><span>'+label+'</span></div>').join("");
  exportButton.disabled=organizerRoster.length===0;
  if(!organizerRoster.length&&!organizerWaitlist.length){roster.innerHTML='<div class="community-empty">No RSVPs or waitlist entries yet.</div>';status("event-organizer-status","You are managing: "+event.title,"success");return}
+ const firstWaitingUser=organizerWaitlist.find(w=>w.status==="waiting")?.user_id;
  roster.innerHTML=organizerRoster.map(r=>{
   const profile=profileById[r.user_id],checkedIn=!!organizerCheckins[r.user_id];
   const name=profile?.display_name||"Private member";
@@ -306,7 +307,7 @@ async function loadOrganizerRoster(){
   return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(name)+'</strong><small>'+esc(handle)+' · '+esc(responseLabel)+' · '+esc(checkedAt)+'</small></div>'+
    (r.response==="going"?'<button type="button" class="organizer-checkin '+(checkedIn?'is-checked':'')+'" data-checkin-user="'+r.user_id+'" '+(checkedIn?'aria-pressed="true"':'aria-pressed="false"')+'>'+(checkedIn?'✓ CHECKED IN · UNDO':'CHECK IN')+'</button>':'<span class="community-note">Check-in is available for Going RSVPs.</span>')+'</article>';
  }).join("")+
- (organizerWaitlist.length?'<div class="community-card"><h3>WAITLIST QUEUE</h3>'+organizerWaitlist.map(w=>'<div class="organizer-attendee" style="padding:10px 0;border-bottom:1px solid #ffffff18"><div class="organizer-attendee-main"><strong>'+esc(organizerProfileNames[w.user_id]||"Private member")+'</strong><small>'+esc(w.status)+' · Joined '+fmt(w.joined_at)+'</small></div>'+(w.status==="waiting"?'<button type="button" class="organizer-checkin" data-offer-waitlist="'+w.user_id+'">OFFER SPOT</button>':'<span class="community-note">'+esc(w.status)+'</span>')+'</div>').join("")+'</div>':'');
+ (organizerWaitlist.length?'<div class="community-card"><h3>WAITLIST QUEUE</h3>'+organizerWaitlist.map(w=>'<div class="organizer-attendee" style="padding:10px 0;border-bottom:1px solid #ffffff18"><div class="organizer-attendee-main"><strong>'+esc(organizerProfileNames[w.user_id]||"Private member")+'</strong><small>'+esc(w.status)+' · Joined '+fmt(w.joined_at)+'</small></div>'+(w.status==="waiting"&&w.user_id===firstWaitingUser?'<button type="button" class="organizer-checkin" data-offer-waitlist="'+w.user_id+'">OFFER SPOT</button>':'<span class="community-note">'+(w.status==="waiting"?"Waiting in queue":esc(w.status))+'</span>')+'</div>').join("")+'</div>':'');
  status("event-organizer-status","Managing "+event.title+" · "+organizerRoster.length+" RSVP records · "+organizerWaitlist.length+" waitlist entries.","success");
  roster.querySelectorAll("[data-offer-waitlist]").forEach(button=>button.addEventListener("click",async()=>{
   button.disabled=true;
