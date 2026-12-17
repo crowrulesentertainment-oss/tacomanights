@@ -123,4 +123,4 @@ $("signout-button").addEventListener("click",async()=>{if(realtimeChannel){db.re
 db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
 refreshAuth();const requestedTab=new URLSearchParams(window.location.search).get("tab");tab(["feed","members","polls","spotlights","events","profile","messages","notifications","moderation"].includes(requestedTab)?requestedTab:"feed");
 })();
-</script><script src="assets/js/community-v2.js" defer></script></body></html>
+</script><script src="assets/js/community-v2.js" defer></script><script src="assets/js/community-v3.js" defer></script></body></html>
