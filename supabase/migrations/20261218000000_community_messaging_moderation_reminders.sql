@@ -39,6 +39,31 @@ with check (
   and status in ('open', 'reviewing', 'resolved', 'dismissed')
 );
 
+
+-- Give platform administrators a narrowly scoped moderation path for reported
+-- posts and comments, including hidden content that is no longer publicly readable.
+drop policy if exists "Platform admins can read all community posts" on public.community_posts;
+create policy "Platform admins can read all community posts"
+on public.community_posts for select to authenticated
+using (public.crowrules_is_admin());
+
+drop policy if exists "Platform admins can moderate community posts" on public.community_posts;
+create policy "Platform admins can moderate community posts"
+on public.community_posts for update to authenticated
+using (public.crowrules_is_admin())
+with check (public.crowrules_is_admin() and status in ('published', 'hidden', 'removed'));
+
+drop policy if exists "Platform admins can read all community comments" on public.community_comments;
+create policy "Platform admins can read all community comments"
+on public.community_comments for select to authenticated
+using (public.crowrules_is_admin());
+
+drop policy if exists "Platform admins can moderate community comments" on public.community_comments;
+create policy "Platform admins can moderate community comments"
+on public.community_comments for update to authenticated
+using (public.crowrules_is_admin())
+with check (public.crowrules_is_admin() and status in ('published', 'hidden', 'removed'));
+
 create or replace function private.send_community_event_reminders()
 returns integer
 language plpgsql
