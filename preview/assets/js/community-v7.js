@@ -59,7 +59,7 @@ function start(){
  async function nominations(){
   const {data,error}=await db.from("community_golden_crow_nominations").select("id,award_year,award_category,nominee_user_id,nominator_user_id,statement").eq("status","approved").order("award_year",{ascending:false}).order("award_category");
   if(error){note("nominations","Golden Crow nominations unavailable: "+error.message);return}
-  const ids=[...new Set((data||[]).map(x=>x.nominee_user_id))];let prof=[];if(ids.length){const p=await db.from("community_profiles").select("id,display_name,username").in("id",ids);prof=p.data||[]}
+  const ids=[...new Set((data||[]).map(x=>x.nominee_user_id))];let prof=[];if(ids.length){const p=await db.from("community_profiles").select("id,display_name,username").in("id",ids);prof=p.data||[]}const totals=await db.from("community_golden_crow_vote_totals").select("nomination_id,vote_count");const voteTotals=new Map((totals.data||[]).map(v=>[v.nomination_id,v.vote_count]));
   const people=new Map(prof.map(x=>[x.id,x]));let html="";
   for(const n of data||[]){const p=people.get(n.nominee_user_id)||{};const count=await db.from("community_golden_crow_votes").select("id",{count:"exact",head:true}).eq("nomination_id",n.id);html+=card(n.award_year+" · "+n.award_category.replaceAll("_"," "),p.display_name||p.username||"Community nominee",n.statement,'<div class="community-meta">'+(count.count||0)+' votes</div>'+(user?'<div class="community-actions"><button data-vote="'+n.id+'">VOTE FOR THIS NOMINEE</button></div>':""))}
   if(admin)html+='<article class="community-card"><h3>ADMIN REVIEW</h3><div id="v7-pending-nominations">Loading pending nominations…</div></article>';
