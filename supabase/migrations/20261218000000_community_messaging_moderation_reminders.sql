@@ -58,7 +58,7 @@ begin
       and rsvp.response in ('going', 'interested')
       and e.status = 'published'
       and e.is_published = true
-      and e.starts_at > now()
+      and e.starts_at > now() + interval '23 hours'
       and e.starts_at <= now() + interval '24 hours'
     for update of rsvp skip locked
   loop
