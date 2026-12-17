@@ -118,3 +118,6 @@ begin
 end $$;
 revoke all on function public.community_finalize_golden_crow_awards(integer) from public,anon;
 grant execute on function public.community_finalize_golden_crow_awards(integer) to authenticated;
+
+insert into public.community_team_challenges(title,description,target_points,starts_at,ends_at,status)
+values('Teamwork Takes Flight','Work together across your team to earn 250 reputation points. Every positive contribution counts.','250',now(),now()+interval '30 days','active');
