@@ -293,7 +293,7 @@ async function loadOrganizerRoster(){
  const count=(response)=>organizerRoster.filter(r=>r.response===response).length;
  const checked=Object.keys(organizerCheckins).length;
  stats.innerHTML=[
-  ["Going",count("going")],["Interested",count("interested")],["Can't make it",count("cancelled")],["Checked in",checked]
+  ["Going",count("going")],["Interested",count("interested")],["Can't make it",count("cancelled")],["Checked in",checked],["Waitlist",organizerWaitlist.filter(w=>w.status==="waiting").length]
  ].map(([label,value])=>'<div class="organizer-stat"><strong>'+value+'</strong><span>'+label+'</span></div>').join("");
  exportButton.disabled=organizerRoster.length===0;
  if(!organizerRoster.length&&!organizerWaitlist.length){roster.innerHTML='<div class="community-empty">No RSVPs or waitlist entries yet.</div>';status("event-organizer-status","You are managing: "+event.title,"success");return}
