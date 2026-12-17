@@ -31,7 +31,7 @@
       if(error){message("challenges","Challenges are temporarily unavailable: "+error.message);return;}
       const cards=(data||[]).map(c=>{
         const pct=Math.min(100,Math.round((Number(c.progress||0)/Number(c.target_count||1))*100));
-        return card("ENDS "+new Date(c.ends_at).toLocaleDateString()+" · REWARD "+c.points_reward+" PTS,c.title,c.description,
+        return card("ENDS "+new Date(c.ends_at).toLocaleDateString()+" · REWARD "+c.points_reward+" PTS",c.title,c.description,
           '<div class="community-meta">'+Number(c.progress||0)+' / '+c.target_count+' '+esc(c.metric.replaceAll("_"," "))+'</div><div style="height:9px;background:#242833;margin-top:9px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--red)"></div></div><p class="community-note">'+pct+'% complete</p>');
       }).join("");
       let adminForm="";
