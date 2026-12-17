@@ -80,6 +80,20 @@
 @media(max-width:620px){.community-shell{width:min(100% - 28px,1320px);padding:26px 0 58px}.community-network{padding:15px 12px}.community-network-head{display:block}.community-network-head p{margin-top:6px}.community-network-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.community-network-tabs button{font-size:.61rem;padding:9px 6px;min-height:44px}.community-panel{padding:15px}.community-panel[data-panel^="v7-"]>.community-feed{grid-template-columns:minmax(0,1fr)}.community-panel[data-panel^="v7-"]>.community-feed>.community-card.featured{grid-column:auto}.community-sidebar{grid-template-columns:minmax(0,1fr)}.community-hero{padding:46px 0 34px}.community-hero h1{font-size:clamp(3.4rem,16vw,5.2rem)}}
 @media(prefers-reduced-motion:no-preference){.community-network-tabs button,.community-actions button,.community-actions a{transition:background .18s ease,border-color .18s ease,filter .18s ease}}
 
+
+/* Community 11.0 event organizer dashboard */
+#event-organizer-dashboard{margin-top:24px;padding:22px;background:linear-gradient(145deg,#151923,#090b10);border:1px solid #ffffff24}
+#event-organizer-dashboard .organizer-stat{padding:14px;border:1px solid #ffffff20;background:#0a0c12}
+#event-organizer-dashboard .organizer-stat strong{display:block;color:#fff;font:800 2rem "Barlow Condensed"}
+#event-organizer-dashboard .organizer-stat span{color:var(--muted);font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.organizer-attendee{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.organizer-attendee-main{min-width:0;flex:1}
+.organizer-attendee-main strong{display:block;color:#fff;font-size:.92rem}
+.organizer-attendee-main small{color:var(--muted);font-size:.72rem}
+.organizer-checkin{min-width:126px;padding:10px 12px;border:1px solid var(--red);background:var(--red);color:#fff;font:800 .64rem "DM Sans";letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.organizer-checkin.is-checked{background:#17261e;border-color:#5a9b70;color:#b8e3c4}
+@media(max-width:620px){#event-organizer-dashboard{padding:15px}.organizer-attendee{align-items:flex-start}.organizer-checkin{width:100%}}
+
 </style></head>
 <body>
 <div class="topline" id="topline"></div>
@@ -101,7 +115,21 @@
 <section class="community-panel community-hidden" data-panel="spotlights"><p class="eyebrow">Good people. Good work. Good neighbors.</p><h2>COMMUNITY SPOTLIGHTS.</h2><p class="community-note">Member showcases and community stories worth celebrating. Official Tacoma Nights editorial spotlights are selected by the production team.</p><div id="spotlight-list" class="community-feed" aria-live="polite"><div class="community-empty">Loading community spotlights…</div></div></section>
 <section class="community-panel community-hidden" data-panel="events"><div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap"><div><p class="eyebrow">Meet up in real life</p><h2>THE COMMUNITY CALENDAR.</h2></div><button class="community-button" data-open="event-form">CREATE AN EVENT +</button></div>
 <form id="event-form" class="community-form community-hidden" style="margin:18px 0"><label>Event title<input name="title" required minlength="4" maxlength="160"></label><label>Description<textarea name="description" maxlength="3000" placeholder="What should attendees know?"></textarea></label><div class="row2"><label>Event type<select name="event_type"><option value="community">Community</option><option value="meetup">Meetup</option><option value="workshop">Workshop</option><option value="q_and_a">Q&amp;A</option><option value="live_show">Live show</option><option value="listening_party">Listening party</option><option value="awards">Awards</option></select></label><label>Capacity (optional)<input name="capacity" type="number" min="1" max="10000" placeholder="No limit"></label></div><div class="row2"><label>Starts (Pacific local time)<input name="starts_at" type="datetime-local" required></label><label>Ends (optional)<input name="ends_at" type="datetime-local"></label></div><label>Location<input name="location" maxlength="300" placeholder="Venue or online"></label><label>Event details link (optional)<input name="event_url" type="url" placeholder="https://"></label><button type="submit">SAVE EVENT AS UNPUBLISHED</button><div class="community-status" id="event-status" role="status">Sign in to organize an event. You can publish and manage events you host.</div></form>
-<p class="community-note">Your RSVP and attendance visibility are saved to your member account. Reminder preferences are recorded; automated reminder delivery is not enabled yet.</p><div id="event-list" class="community-feed" aria-live="polite"><div class="community-empty">Loading events…</div></div></section>
+<p class="community-note">Your RSVP and attendance visibility are saved to your member account. Reminder preferences are recorded; automated reminder delivery is not enabled yet.</p><div id="event-list" class="community-feed" aria-live="polite"><div class="community-empty">Loading events…</div></div>
+<section id="event-organizer-dashboard" class="community-card community-hidden" aria-labelledby="event-organizer-title" style="margin-top:24px">
+ <div class="community-toolbar" style="margin:0 0 16px">
+  <div><p class="eyebrow">Host tools</p><h2 id="event-organizer-title">EVENT ORGANIZER DASHBOARD.</h2><p class="community-note">Manage your guest list, track attendance and export a check-in report. Only the event host can access this roster.</p></div>
+  <button id="event-export-csv" class="community-button" type="button" disabled>EXPORT ATTENDANCE CSV</button>
+ </div>
+ <div id="event-organizer-status" class="community-status" role="status">Loading your hosted events…</div>
+ <div id="event-organizer-controls" class="community-hidden" style="margin-top:16px">
+  <label style="display:grid;gap:7px;color:#d8dbe1;font-size:.67rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase">Choose an event
+   <select id="event-organizer-select" style="width:100%;padding:12px;background:#07090e;color:#fff;border:1px solid #ffffff30"></select>
+  </label>
+  <div id="event-organizer-stats" class="profile-grid" style="margin:16px 0"></div>
+  <div id="event-organizer-roster" class="community-feed" aria-live="polite"><div class="community-empty">Choose an event to load its guest list.</div></div>
+ </div>
+</section></section>
 <section class="community-panel community-hidden" data-panel="profile"><p class="eyebrow">Your place in the 253</p><h2>MY MEMBER PROFILE.</h2><div id="profile-auth-prompt" class="community-status">Sign in to create your community profile.</div><form id="profile-form" class="community-form community-hidden" style="margin-top:18px"><div class="row2"><label>Display name<input name="display_name" required maxlength="80"></label><label>Username<input name="username" maxlength="30" pattern="[A-Za-z0-9_]+" placeholder="YourHandle"></label></div><label>Short bio<textarea name="bio" maxlength="500" placeholder="Tell the community a little about yourself."></textarea></label><div class="row2"><label>Location<input name="location" maxlength="100" placeholder="Tacoma, WA"></label><label>Member type<select name="member_type"><option value="listener">Community member</option><option value="creator">Creator</option><option value="guest">Guest</option><option value="producer">Producer</option></select></label></div><label>Interests (comma-separated)<input name="interests" maxlength="300" placeholder="Local arts, music, volunteering"></label><label>Website (optional)<input name="website" type="url" maxlength="300" placeholder="https://"></label><label style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0"><input name="is_public" type="checkbox" style="width:auto"> Make my profile visible in the public member directory</label><button type="submit">SAVE MY PROFILE</button><div id="profile-status" class="community-status" role="status"></div></form>
 <div id="auth-box" style="margin-top:24px;border-top:1px solid var(--line);padding-top:22px"><p class="eyebrow">Member access</p><h2 style="font-size:1.8rem">SIGN IN OR JOIN.</h2><form id="auth-form" class="community-form"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button type="submit" id="auth-submit">SIGN IN</button><button type="button" class="community-button" id="signup-button">CREATE ACCOUNT</button><div id="auth-status" class="community-status" role="status">Use your CrowRules Supabase account to join the conversation. If you already have an account, sign in.</div></form><button type="button" id="signout-button" class="community-button community-hidden" style="margin-top:12px">SIGN OUT</button></div></section>
 <section class="community-panel community-hidden" data-panel="messages"><p class="eyebrow">Private member conversations</p><h2>YOUR INBOX.</h2><p class="community-note">Messages are private between the two members in a conversation. Keep personal contact details safe.</p><div class="row2" style="align-items:start"><div><h3>CONVERSATIONS</h3><div id="conversation-list" class="community-feed"><div class="community-empty">Sign in to view your inbox.</div></div></div><div><div id="active-conversation" class="community-feed"><div class="community-empty">Choose a member from the directory or an existing conversation.</div></div><form id="message-form" class="community-form community-hidden" style="margin-top:14px"><label>Message<textarea name="body" required maxlength="4000" placeholder="Write a respectful message…"></textarea></label><button type="submit">SEND MESSAGE</button><div id="message-status" class="community-status" role="status"></div></form></div></div></section>
@@ -208,7 +236,86 @@ async function loadEvents(){
  }));
  box.querySelectorAll("[data-publish-event]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await db.from("community_events").update({is_published:true}).eq("id",b.dataset.publishEvent).eq("host_id",user.id);if(error)alert(error.message);else loadEvents()}));
  box.querySelectorAll("[data-cancel-event]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Cancel this event?"))return;const {error}=await db.from("community_events").update({status:"cancelled"}).eq("id",b.dataset.cancelEvent).eq("host_id",user.id);if(error)alert(error.message);else loadEvents()}));
+ loadOrganizerDashboard();
 }
+let organizerEvents=[],organizerRoster=[],organizerCheckins={},organizerProfileNames={};
+async function loadOrganizerDashboard(){
+ const panel=$("event-organizer-dashboard"),controls=$("event-organizer-controls"),message=$("event-organizer-status"),select=$("event-organizer-select");
+ if(!user){panel.classList.add("community-hidden");return}
+ const {data,error}=await db.from("community_events").select("id,title,starts_at,status,is_published,capacity").eq("host_id",user.id).order("starts_at",{ascending:false}).limit(100);
+ if(error){panel.classList.remove("community-hidden");status("event-organizer-status","Organizer tools unavailable: "+error.message,"error");return}
+ organizerEvents=data||[];
+ if(!organizerEvents.length){panel.classList.add("community-hidden");return}
+ panel.classList.remove("community-hidden");controls.classList.remove("community-hidden");
+ const previous=select.value;
+ select.innerHTML=organizerEvents.map(e=>'<option value="'+e.id+'">'+esc(e.title)+' · '+fmt(e.starts_at)+' · '+esc(e.status)+'</option>').join("");
+ if(organizerEvents.some(e=>e.id===previous))select.value=previous;
+ await loadOrganizerRoster();
+}
+async function loadOrganizerRoster(){
+ const eventId=$("event-organizer-select").value;
+ const roster=$("event-organizer-roster"),stats=$("event-organizer-stats"),exportButton=$("event-export-csv");
+ const event=organizerEvents.find(e=>e.id===eventId);
+ if(!event){roster.innerHTML='<div class="community-empty">Choose an event to view attendees.</div>';exportButton.disabled=true;return}
+ $("event-organizer-status").textContent="Loading the private attendee roster…";
+ const [rsvps,checkins]=await Promise.all([
+  db.from("community_event_rsvps").select("event_id,user_id,response,created_at").eq("event_id",eventId).order("created_at",{ascending:true}),
+  db.from("community_event_checkins").select("event_id,user_id,checked_in_by,checked_in_at").eq("event_id",eventId)
+ ]);
+ if(rsvps.error||checkins.error){status("event-organizer-status","Could not load the attendee roster: "+(rsvps.error?.message||checkins.error?.message),"error");return}
+ organizerRoster=rsvps.data||[];organizerCheckins={};
+ (checkins.data||[]).forEach(c=>organizerCheckins[c.user_id]=c);
+ const ids=organizerRoster.map(r=>r.user_id);
+ let profileById={};organizerProfileNames={};
+ if(ids.length){
+  const {data:profiles}=await db.from("community_profiles").select("id,display_name,username,is_public").eq("is_public",true).in("id",ids);
+  (profiles||[]).forEach(p=>{profileById[p.id]=p;organizerProfileNames[p.id]=p.display_name});
+ }
+ const count=(response)=>organizerRoster.filter(r=>r.response===response).length;
+ const checked=Object.keys(organizerCheckins).length;
+ stats.innerHTML=[
+  ["Going",count("going")],["Interested",count("interested")],["Can't make it",count("cancelled")],["Checked in",checked]
+ ].map(([label,value])=>'<div class="organizer-stat"><strong>'+value+'</strong><span>'+label+'</span></div>').join("");
+ exportButton.disabled=organizerRoster.length===0;
+ if(!organizerRoster.length){roster.innerHTML='<div class="community-empty">No RSVPs yet. Attendees will appear here when they respond to your event.</div>';status("event-organizer-status","You are managing: "+event.title,"success");return}
+ roster.innerHTML=organizerRoster.map(r=>{
+  const profile=profileById[r.user_id],checkedIn=!!organizerCheckins[r.user_id];
+  const name=profile?.display_name||"Private member";
+  const handle=profile?.username?"@"+profile.username:"Attendance details visible to event host only";
+  const responseLabel=r.response==="going"?"Going":r.response==="interested"?"Interested":"Can't make it";
+  const checkedAt=checkedIn?"Checked in "+fmt(organizerCheckins[r.user_id].checked_in_at):"Not checked in";
+  return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(name)+'</strong><small>'+esc(handle)+' · '+esc(responseLabel)+' · '+esc(checkedAt)+'</small></div>'+
+   (r.response==="going"?'<button type="button" class="organizer-checkin '+(checkedIn?'is-checked':'')+'" data-checkin-user="'+r.user_id+'" '+(checkedIn?'aria-pressed="true"':'aria-pressed="false"')+'>'+(checkedIn?'✓ CHECKED IN · UNDO':'CHECK IN')+'</button>':'<span class="community-note">Check-in is available for Going RSVPs.</span>')+'</article>';
+ }).join("");
+ status("event-organizer-status","Managing "+event.title+" · "+organizerRoster.length+" RSVP records. Guest identities are shown only when a member has a public profile.","success");
+ roster.querySelectorAll("[data-checkin-user]").forEach(button=>button.addEventListener("click",async()=>{
+  const attendeeId=button.dataset.checkinUser;button.disabled=true;
+  let result;
+  if(organizerCheckins[attendeeId]){
+   result=await db.from("community_event_checkins").delete().eq("event_id",eventId).eq("user_id",attendeeId);
+  }else{
+   result=await db.from("community_event_checkins").insert({event_id:eventId,user_id:attendeeId,checked_in_by:user.id});
+  }
+  if(result.error){button.disabled=false;status("event-organizer-status","Check-in could not be saved: "+result.error.message,"error");return}
+  await loadOrganizerRoster();
+ }));
+}
+$("event-organizer-select").addEventListener("change",loadOrganizerRoster);
+$("event-export-csv").addEventListener("click",()=>{
+ const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event)return;
+ const profileNames={};
+ // Export only the roster details already visible to this event host; do not export email addresses or private profile fields.
+ const rows=[["Event","Attendee","RSVP","Checked in","Checked in at"]];
+ organizerRoster.forEach(r=>{
+  const check=organizerCheckins[r.user_id];
+  rows.push([event.title,organizerProfileNames[r.user_id]||"Private member",r.response,check?"Yes":"No",check?.checked_in_at||""]);
+ });
+ const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["﻿",csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="tacoma-nights-attendance-"+event.starts_at.slice(0,10)+".csv";
+ document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+});
 $("event-form").addEventListener("submit",async e=>{e.preventDefault();if(!requireUser("event-status"))return;const f=e.currentTarget,start=new Date(f.elements.starts_at.value),end=f.elements.ends_at.value?new Date(f.elements.ends_at.value):null;if(Number.isNaN(start.getTime())||(end&&end<=start)){status("event-status","Please check the event start and end times.","error");return}const raw=f.elements.event_url.value.trim(),url=raw?safeUrl(raw):null;if(raw&&!url){status("event-status","Please enter a valid http or https event URL.","error");return}const cap=f.elements.capacity.value?Number(f.elements.capacity.value):null;const {error}=await db.from("community_events").insert({host_id:user.id,title:f.elements.title.value.trim(),description:f.elements.description.value.trim(),event_type:f.elements.event_type.value,starts_at:start.toISOString(),ends_at:end?end.toISOString():null,location:f.elements.location.value.trim()||null,event_url:url,capacity:cap,visibility:"public",status:"published",is_published:false,circle_id:null,recurrence_rule:"none"});if(error){status("event-status",error.message,"error");return}f.reset();f.classList.add("community-hidden");status("event-status","Event saved as a draft. Publish it from your organizer controls when ready.","success");loadEvents()});
 async function refreshAuth(){const {data}=await db.auth.getSession();user=data.session?.user||null;$("auth-indicator").textContent=user?"Signed in as "+user.email:"Guest access · Sign in to participate";$("auth-submit").textContent="SIGN IN";$("signup-button").classList.toggle("community-hidden",!!user);$("signout-button").classList.toggle("community-hidden",!user);if(user){$("auth-box").querySelector("form").classList.add("community-hidden");$("auth-status").textContent="You're signed in. Manage your profile or join the conversation.";loadProfile()}else{$("auth-box").querySelector("form").classList.remove("community-hidden");$("profile-form").classList.add("community-hidden");$("profile-auth-prompt").textContent="Sign in to create and manage your member profile."}loadPosts();loadMembers();loadPolls();loadEvents();loadMessages();loadNotifications();$("moderation-tab").classList.add("community-hidden");db.rpc("crowrules_is_admin").then(({data})=>{if(data===true)$("moderation-tab").classList.remove("community-hidden")}).catch(()=>{});if(realtimeChannel)db.removeChannel(realtimeChannel);if(user){realtimeChannel=db.channel("tn-community-"+user.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"community_notifications",filter:"user_id=eq."+user.id},()=>{loadNotifications();loadMessages()}).on("postgres_changes",{event:"*",schema:"public",table:"community_messages"},()=>{loadMessages();if(activePeer)openConversation(activePeer)}).subscribe()}}
 $("auth-form").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget;const {data,error}=await db.auth.signInWithPassword({email:f.elements.email.value.trim(),password:f.elements.password.value});if(error){status("auth-status",error.message,"error");return}status("auth-status","Signed in successfully.","success");refreshAuth()});
