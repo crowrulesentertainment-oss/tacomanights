@@ -311,7 +311,7 @@ $("event-export-csv").addEventListener("click",()=>{
   rows.push([event.title,organizerProfileNames[r.user_id]||"Private member",r.response,check?"Yes":"No",check?.checked_in_at||""]);
  });
  const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
- const blob=new Blob(["\\ufeff",csv],{type:"text/csv;charset=utf-8"});
+ const blob=new Blob(["﻿",csv],{type:"text/csv;charset=utf-8"});
  const url=URL.createObjectURL(blob),link=document.createElement("a");
  link.href=url;link.download="tacoma-nights-attendance-"+event.starts_at.slice(0,10)+".csv";
  document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
