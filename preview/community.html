@@ -296,7 +296,7 @@ async function loadOrganizerRoster(){
   ["Going",count("going")],["Interested",count("interested")],["Can't make it",count("cancelled")],["Checked in",checked]
  ].map(([label,value])=>'<div class="organizer-stat"><strong>'+value+'</strong><span>'+label+'</span></div>').join("");
  exportButton.disabled=organizerRoster.length===0;
- if(!organizerRoster.length){roster.innerHTML='<div class="community-empty">No RSVPs yet. Attendees will appear here when they respond to your event.</div>';status("event-organizer-status","You are managing: "+event.title,"success");return}
+ if(!organizerRoster.length&&!organizerWaitlist.length){roster.innerHTML='<div class="community-empty">No RSVPs or waitlist entries yet.</div>';status("event-organizer-status","You are managing: "+event.title,"success");return}
  roster.innerHTML=organizerRoster.map(r=>{
   const profile=profileById[r.user_id],checkedIn=!!organizerCheckins[r.user_id];
   const name=profile?.display_name||"Private member";
