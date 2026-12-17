@@ -70,7 +70,7 @@
         const follow=document.createElement("button");follow.type="button";follow.dataset.v2Follow=peer;follow.textContent="FOLLOW";
         follow.onclick=async()=>{const r=await db.from("community_follows").insert({follower_id:uid,followed_id:peer});if(r.error&&r.error.code!=="23505")msg(r.error.message);else{follow.textContent="FOLLOWING";follow.disabled=true;}};
         const block=document.createElement("button");block.type="button";block.textContent="BLOCK";block.onclick=async()=>{if(!confirm("Block this member?"))return;const r=await db.from("community_member_blocks").insert({blocker_id:uid,blocked_id:peer});if(r.error&&r.error.code!=="23505")msg(r.error.message);else{card.remove();msg("Member blocked.");}};
-        btn.after(follow,block);
+        const mute=document.createElement("button");mute.type="button";mute.textContent="MUTE";mute.onclick=async()=>{const r=await db.from("community_member_mutes").insert({muter_id:uid,muted_id:peer});if(r.error&&r.error.code!=="23505")msg(r.error.message);else{mute.textContent="MUTED";mute.disabled=true;}};btn.after(follow,block,mute);
       });
     };
     const observer=new MutationObserver(()=>{enhanceFeed();enhanceMembers();});
