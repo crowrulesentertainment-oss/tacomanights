@@ -1,0 +1,2 @@
+drop policy if exists "Admins read pending nominations" on public.community_golden_crow_nominations;
+create policy "Admins read pending nominations" on public.community_golden_crow_nominations for select to authenticated using ((select private.crowrules_is_admin_impl()));
