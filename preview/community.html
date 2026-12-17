@@ -227,6 +227,7 @@ async function loadEvents(){
   b.disabled=true;
   const {error}=await db.from("community_event_rsvps").upsert({event_id:id,user_id:user.id,response:b.dataset.response,show_attendance:show,reminders_enabled:reminder},{onConflict:"event_id,user_id"});
   if(error){b.disabled=false;status("auth-indicator",error.message,"error");return}
+  if(b.dataset.response==="going") await db.from("community_event_waitlist").delete().eq("event_id",id).eq("user_id",user.id);
   await loadEvents();
  }));
  box.querySelectorAll("[data-join-waitlist]").forEach(b=>b.addEventListener("click",async()=>{
@@ -241,7 +242,6 @@ async function loadEvents(){
   b.disabled=true;
   const {error}=await db.from("community_event_waitlist").delete().eq("event_id",b.dataset.leaveWaitlist).eq("user_id",user.id);
   if(error){b.disabled=false;status("auth-indicator",error.message,"error");return}
-  if(b.dataset.response==="going") await db.from("community_event_waitlist").delete().eq("event_id",id).eq("user_id",user.id);
   await loadEvents();
  }));
  box.querySelectorAll("[data-event-reminder],[data-event-visibility]").forEach(c=>c.addEventListener("change",async()=>{
@@ -281,7 +281,7 @@ async function loadOrganizerRoster(){
   db.from("community_event_checkins").select("event_id,user_id,checked_in_by,checked_in_at").eq("event_id",eventId),
   db.from("community_event_waitlist").select("event_id,user_id,joined_at,status,offered_at").eq("event_id",eventId).order("joined_at",{ascending:true})
  ]);
- if(rsvps.error||checkins.error||waitlist.error){status("event-organizer-status","Could not load the attendee roster: "+(rsvps.error?.message||checkins.error?.message),"error");return}
+ if(rsvps.error||checkins.error||waitlist.error){status("event-organizer-status","Could not load the attendee roster: "+(rsvps.error?.message||checkins.error?.message||waitlist.error?.message),"error");return}
  organizerRoster=rsvps.data||[];organizerWaitlist=waitlist.data||[];organizerCheckins={};
  (checkins.data||[]).forEach(c=>organizerCheckins[c.user_id]=c);
  const ids=[...organizerRoster.map(r=>r.user_id),...organizerWaitlist.map(r=>r.user_id)];
