@@ -128,13 +128,16 @@ create policy "Volunteers view finalized reviews and reviewers view their work" 
  volunteer_user_id=(select auth.uid()) and review_status in ('finalized','acknowledged') or reviewer_user_id=(select auth.uid()) or (select crowrules_is_admin()) or exists(select 1 from public.tn_vl_appointments_36 a join public.community_volunteer_teams t on t.id=a.team_id where a.id=appointment_id and (t.team_lead=(select auth.uid()) or t.created_by=(select auth.uid())))
 );
 create policy "Admins and team leads create reviews" on public.tn_vl_performance_reviews_36 for insert to authenticated with check(
- reviewer_user_id=(select auth.uid()) and exists(select 1 from public.tn_vl_appointments_36 a where a.id=appointment_id and a.volunteer_user_id=volunteer_user_id and ((select crowrules_is_admin()) or exists(select 1 from public.community_volunteer_teams t where t.id=a.team_id and (t.team_lead=(select auth.uid()) or t.created_by=(select auth.uid())))))
+ reviewer_user_id=(select auth.uid()) and exists(select 1 from public.tn_vl_appointments_36 a where a.id=appointment_id and a.volunteer_user_id=tn_vl_performance_reviews_36.volunteer_user_id and ((select crowrules_is_admin()) or exists(select 1 from public.community_volunteer_teams t where t.id=a.team_id and (t.team_lead=(select auth.uid()) or t.created_by=(select auth.uid())))))
 );
 create policy "Admins and reviewers update reviews" on public.tn_vl_performance_reviews_36 for update to authenticated using(
  (select crowrules_is_admin()) or reviewer_user_id=(select auth.uid())
 ) with check(
  (select crowrules_is_admin()) or (reviewer_user_id=(select auth.uid()) and review_status in ('draft','finalized'))
 );
+create policy "Volunteers acknowledge finalized reviews" on public.tn_vl_performance_reviews_36 for update to authenticated using(
+ volunteer_user_id=(select auth.uid()) and review_status='finalized'
+) with check(volunteer_user_id=(select auth.uid()) and review_status='acknowledged');
 
 create policy "Admins view succession plans" on public.tn_vl_succession_plans_36 for select to authenticated using((select crowrules_is_admin()));
 create policy "Admins manage succession plans" on public.tn_vl_succession_plans_36 for all to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()) and created_by=(select auth.uid()));
@@ -146,4 +149,7 @@ create policy "Leadership council admins manage sessions" on public.tn_vl_counci
 create policy "Leadership council admins view actions" on public.tn_vl_council_actions_36 for select to authenticated using((select crowrules_is_admin()));
 create policy "Leadership council admins manage actions" on public.tn_vl_council_actions_36 for all to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()) and created_by=(select auth.uid()));
 
-grant select,insert,update,delete on public.tn_vl_appointments_36,public.tn_vl_team_assignments_36,public.tn_vl_performance_reviews_36,public.tn_vl_succession_plans_36,public.tn_vl_succession_candidates_36,public.tn_vl_council_sessions_36,public.tn_vl_council_actions_36 to authenticated;
+grant select,insert,update,delete on public.tn_vl_appointments_36,public.tn_vl_team_assignments_36,public.tn_vl_succession_plans_36,public.tn_vl_succession_candidates_36,public.tn_vl_council_sessions_36,public.tn_vl_council_actions_36 to authenticated;
+grant select,insert on public.tn_vl_performance_reviews_36 to authenticated;
+grant update(overall_rating,competencies,strengths,growth_areas,goals,review_status,reviewed_at,updated_at) on public.tn_vl_performance_reviews_36 to authenticated;
+grant update(review_status,volunteer_response) on public.tn_vl_performance_reviews_36 to authenticated;
