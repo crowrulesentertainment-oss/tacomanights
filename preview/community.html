@@ -94,6 +94,16 @@
 .organizer-checkin.is-checked{background:#17261e;border-color:#5a9b70;color:#b8e3c4}
 @media(max-width:620px){#event-organizer-dashboard{padding:15px}.organizer-attendee{align-items:flex-start}.organizer-checkin{width:100%}}
 
+/* Community 13.0 QR tickets and door scanner */
+.event-ticket-box{margin-top:12px;padding:14px;background:#090b10;border:1px solid #ffffff26;border-left:3px solid var(--gold)}
+.event-ticket-box .ticket-qr{display:flex;justify-content:center;align-items:center;min-height:220px;margin:12px auto;background:#fff;padding:10px;width:max-content;max-width:100%}
+.event-ticket-box .ticket-code{display:block;overflow-wrap:anywhere;color:#e7d9b5;font:600 .72rem monospace;margin-top:8px}
+#event-qr-scanner{margin:18px 0;padding:16px;background:#080a10;border:1px solid #ffffff26}
+#qr-reader{width:min(100%,520px);margin:14px auto;overflow:hidden}
+#qr-reader video{border-radius:4px}
+#qr-scan-result{margin-top:10px}
+#qr-manual-token{width:100%;min-width:0;padding:12px;background:#080a10;border:1px solid #ffffff35;color:white;font:.85rem monospace}
+@media(max-width:620px){.event-ticket-box .ticket-qr{width:100%;overflow:hidden}#event-qr-scanner{padding:12px}}
 </style></head>
 <body>
 <div class="topline" id="topline"></div>
@@ -127,6 +137,15 @@
    <select id="event-organizer-select" style="width:100%;padding:12px;background:#07090e;color:#fff;border:1px solid #ffffff30"></select>
   </label>
   <div id="event-organizer-stats" class="profile-grid" style="margin:16px 0"></div>
+  <section id="event-qr-scanner" aria-labelledby="event-qr-title">
+   <p class="eyebrow">Fast door entry</p><h3 id="event-qr-title">SCAN EVENT TICKETS.</h3>
+   <p class="community-note">Start the camera and scan a member's QR pass, or paste the ticket code below. Camera access is requested only when you start scanning.</p>
+   <div class="community-actions"><button type="button" class="community-button" id="qr-start-camera">START CAMERA SCANNER</button><button type="button" id="qr-stop-camera" disabled>STOP SCANNER</button></div>
+   <div id="qr-reader"></div>
+   <label class="community-form" style="margin-top:12px">Manual ticket code<input id="qr-manual-token" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the 64-character ticket code"></label>
+   <div class="community-actions"><button type="button" class="community-button" id="qr-manual-check">VERIFY & CHECK IN</button></div>
+   <div id="qr-scan-result" class="community-status" role="status">Ready to scan.</div>
+  </section>
   <div id="event-organizer-roster" class="community-feed" aria-live="polite"><div class="community-empty">Choose an event to load its guest list.</div></div>
  </div>
 </section></section>
@@ -145,6 +164,8 @@
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div><div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div><div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community Hub</a><a href="partners.html">Partners</a><a href="about.html">About</a></div><div><h4>Connect</h4><a href="mailto:crowrulesentertainment@gmail.com">Contact</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · THE COMMUNITY NETWORK</span></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/v3.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 (()=> {
 const SUPABASE_URL="https://cevylpnoexugwgygvtgu.supabase.co",SUPABASE_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
@@ -214,6 +235,7 @@ async function loadEvents(){
    '<button type="button" data-rsvp="'+x.id+'" data-response="interested" class="'+(mine?.response==="interested"?'primary':'')+'" '+(mine?.response==="interested"?'disabled':'')+'>INTERESTED</button>'+
    '<button type="button" data-rsvp="'+x.id+'" data-response="cancelled" class="'+(mine?.response==="cancelled"?'primary':'')+'" '+(mine?.response==="cancelled"?'disabled':'')+'>CAN\'T MAKE IT</button></div>'+
    (x.capacity&&mine?.response!=="going"?(wait?'<div class="community-note">Waitlist status: '+esc(wait.status)+'.</div><button type="button" data-leave-waitlist="'+x.id+'">LEAVE WAITLIST</button>':'<button type="button" data-join-waitlist="'+x.id+'">JOIN WAITLIST IF FULL</button>'):'')+
+   (mine?.response==="going"&&!isHost?'<div class="event-ticket-box"><div class="community-meta"><span>YOUR ENTRY PASS</span><span>QR TICKET</span></div><p class="community-note">Generate or refresh your private QR ticket. Keep it to yourself and show it to the event organizer at check-in.</p><button type="button" class="community-button" data-ticket-event="'+x.id+'">VIEW MY QR TICKET</button><div class="ticket-display" data-ticket-display="'+x.id+'"></div></div>':'')+
    '<div class="event-preferences"><label><input type="checkbox" data-event-reminder="'+x.id+'" '+(mine?.reminders_enabled===false?'':'checked')+'> Enable 24-hour reminder preference</label>'+
    '<label><input type="checkbox" data-event-visibility="'+x.id+'" '+(mine?.show_attendance===true?'checked':'')+'> Show my attendance publicly</label></div></div>':
    (isHost?'<div class="community-actions">'+(!x.is_published?'<button class="primary" data-publish-event="'+x.id+'">PUBLISH EVENT</button>':'<button data-cancel-event="'+x.id+'">CANCEL EVENT</button>')+'</div>':'');
@@ -221,6 +243,21 @@ async function loadEvents(){
    (x.location?'<p>⌖ '+esc(x.location)+'</p>':'')+(x.capacity?'<p class="event-capacity">Limited capacity: '+x.capacity+' attendees. Going RSVPs are protected against overbooking.</p>':'<p class="event-capacity">Open attendance · No capacity limit</p>')+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Event details ↗</a>':'')+attendance+controls+
    '<div class="community-status community-hidden" data-event-status="'+x.id+'" role="status"></div></article>'
  }).join(""):'<div class="community-empty">No upcoming public events yet. Organize the first gathering for the Tacoma and South Sound community.</div>';
+ box.querySelectorAll("[data-ticket-event]").forEach(button=>button.addEventListener("click",async()=>{
+  if(!requireUser("auth-indicator"))return;
+  const eventId=button.dataset.ticketEvent,display=box.querySelector('[data-ticket-display="'+eventId+'"]');
+  button.disabled=true;button.textContent="GENERATING SECURE TICKET…";
+  const {data,error}=await db.rpc("issue_community_event_ticket",{p_event_id:eventId});
+  button.disabled=false;button.textContent="REFRESH MY QR TICKET";
+  if(error){display.innerHTML='<div class="community-status error">'+esc(error.message)+'</div>';return}
+  const token=typeof data==="string"?data:data?.token;
+  if(!token){display.innerHTML='<div class="community-status error">Ticket service returned an unexpected response.</div>';return}
+  display.innerHTML='<div class="ticket-qr" aria-label="Your event entry QR code"></div><span class="ticket-code"></span><p class="community-note">This QR ticket is valid for one check-in. Refreshing it replaces the previous code.</p>';
+  const qr=display.querySelector(".ticket-qr");
+  if(window.QRCode){new QRCode(qr,{text:token,width:220,height:220,colorDark:"#08090d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}
+  else{qr.textContent="QR generator unavailable. Use the code below."}
+  display.querySelector(".ticket-code").textContent=token;
+ }));
  box.querySelectorAll("[data-rsvp]").forEach(b=>b.addEventListener("click",async()=>{
   if(!requireUser("auth-indicator")){tab("profile");return}
   const id=b.dataset.rsvp,mine=myRsvps[id],card=b.closest(".community-card"),reminder=card.querySelector('[data-event-reminder="'+id+'"]')?.checked??true,show=card.querySelector('[data-event-visibility="'+id+'"]')?.checked??false;
@@ -327,7 +364,36 @@ async function loadOrganizerRoster(){
   await loadOrganizerRoster();
  }));
 }
-$("event-organizer-select").addEventListener("change",loadOrganizerRoster);
+let eventQrScanner=null,qrScanBusy=false;
+async function stopEventQrScanner(){
+ if(eventQrScanner){try{await eventQrScanner.stop();await eventQrScanner.clear()}catch(e){}eventQrScanner=null}
+ $("qr-start-camera").disabled=false;$("qr-stop-camera").disabled=true;
+}
+async function processEventQrToken(token){
+ if(qrScanBusy)return;qrScanBusy=true;
+ $("qr-scan-result").textContent="Verifying ticket…";
+ const eventId=$("event-organizer-select").value;
+ const {data,error}=await db.rpc("scan_community_event_ticket",{p_event_id:eventId,p_token:String(token||"").trim()});
+ if(error){status("qr-scan-result",error.message,"error");qrScanBusy=false;return}
+ const result=typeof data==="string"?JSON.parse(data):data;
+ const labels={checked_in:"✓ Ticket accepted. Attendee checked in.",already_checked_in:"This ticket has already been used or this attendee is already checked in.",invalid_ticket:"Invalid ticket for this event. Check the selected event and try again.",rsvp_not_eligible:"This RSVP is no longer eligible for entry."};
+ const success=result?.status==="checked_in";
+ status("qr-scan-result",labels[result?.status]||"Ticket could not be verified.",success?"success":"error");
+ $("qr-manual-token").value="";
+ if(success)await loadOrganizerRoster();
+ qrScanBusy=false;
+}
+$("qr-start-camera").addEventListener("click",async()=>{
+ if(!window.Html5Qrcode){status("qr-scan-result","Camera scanner library did not load. Use manual code entry instead.","error");return}
+ try{
+  eventQrScanner=new Html5Qrcode("qr-reader");
+  await eventQrScanner.start({facingMode:"environment"},{fps:10,qrbox:{width:240,height:240}},async(decoded)=>{await stopEventQrScanner();await processEventQrToken(decoded)});
+  $("qr-start-camera").disabled=true;$("qr-stop-camera").disabled=false;status("qr-scan-result","Camera is active. Hold the attendee QR code inside the frame.","success");
+ }catch(e){eventQrScanner=null;status("qr-scan-result","Camera could not start: "+e.message+". Check browser camera permissions or use manual entry.","error")}
+});
+$("qr-stop-camera").addEventListener("click",stopEventQrScanner);
+$("qr-manual-check").addEventListener("click",()=>processEventQrToken($("qr-manual-token").value));
+$("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster()});
 $("event-export-csv").addEventListener("click",()=>{
  const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event)return;
  const profileNames={};
