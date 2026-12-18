@@ -80,17 +80,23 @@ begin
 end $gov$;
 
 drop policy if exists "Public published resolutions" on public.tn_gov_resolutions_38;
-create policy "Public published resolutions" on public.tn_gov_resolutions_38 for select to anon,authenticated using(resolution_status='published' or (select crowrules_is_admin()));
+create policy "Public published resolutions" on public.tn_gov_resolutions_38 for select to anon using(resolution_status='published');
+drop policy if exists "Members published resolutions" on public.tn_gov_resolutions_38;
+create policy "Members published resolutions" on public.tn_gov_resolutions_38 for select to authenticated using(resolution_status='published' or (select crowrules_is_admin()));
 drop policy if exists "Admins manage resolutions" on public.tn_gov_resolutions_38;
 create policy "Admins manage resolutions" on public.tn_gov_resolutions_38 for all to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
 
 drop policy if exists "Public published annual reports" on public.tn_gov_annual_reports_38;
-create policy "Public published annual reports" on public.tn_gov_annual_reports_38 for select to anon,authenticated using(report_status='published' or (select crowrules_is_admin()));
+create policy "Public published annual reports" on public.tn_gov_annual_reports_38 for select to anon using(report_status='published');
+drop policy if exists "Members published annual reports" on public.tn_gov_annual_reports_38;
+create policy "Members published annual reports" on public.tn_gov_annual_reports_38 for select to authenticated using(report_status='published' or (select crowrules_is_admin()));
 drop policy if exists "Admins manage annual reports" on public.tn_gov_annual_reports_38;
 create policy "Admins manage annual reports" on public.tn_gov_annual_reports_38 for all to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
 
 drop policy if exists "Public published scorecards" on public.tn_gov_scorecards_38;
-create policy "Public published scorecards" on public.tn_gov_scorecards_38 for select to anon,authenticated using(scorecard_status='published' or (select crowrules_is_admin()));
+create policy "Public published scorecards" on public.tn_gov_scorecards_38 for select to anon using(scorecard_status='published');
+drop policy if exists "Members published scorecards" on public.tn_gov_scorecards_38;
+create policy "Members published scorecards" on public.tn_gov_scorecards_38 for select to authenticated using(scorecard_status='published' or (select crowrules_is_admin()));
 drop policy if exists "Admins manage scorecards" on public.tn_gov_scorecards_38;
 create policy "Admins manage scorecards" on public.tn_gov_scorecards_38 for all to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
 
@@ -106,7 +112,9 @@ revoke update on public.tn_gov_oversight_38 from authenticated;
 grant update(oversight_status,public_response,is_public,response_published_at,reviewed_by,reviewed_at) on public.tn_gov_oversight_38 to authenticated;
 
 drop policy if exists "Public published updates" on public.tn_gov_public_updates_38;
-create policy "Public published updates" on public.tn_gov_public_updates_38 for select to anon,authenticated using(update_status='published' or (select crowrules_is_admin()));
+create policy "Public published updates" on public.tn_gov_public_updates_38 for select to anon using(update_status='published');
+drop policy if exists "Members published updates" on public.tn_gov_public_updates_38;
+create policy "Members published updates" on public.tn_gov_public_updates_38 for select to authenticated using(update_status='published' or (select crowrules_is_admin()));
 drop policy if exists "Admins manage public updates" on public.tn_gov_public_updates_38;
 create policy "Admins manage public updates" on public.tn_gov_public_updates_38 for all to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
 
