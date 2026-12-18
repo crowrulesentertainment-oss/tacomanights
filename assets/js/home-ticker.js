@@ -30,7 +30,7 @@
       .limit(40);
     if (error || !data || !data.length) return;
     track.replaceChildren();
-    const items = [...data, ...data];
+    const items = data;
     items.forEach(item => track.append(createTickerNode(item)));
     if (ticker) ticker.dataset.managed = "true";
   }
