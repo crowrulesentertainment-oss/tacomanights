@@ -53,7 +53,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../../assets/js/supabase-client.js"></script>
 <script>
 "use strict";
-const sb=window.TACOMA_SUPABASE,$=id=>document.getElementById(id);\nconst MEDIA_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";\nconst MEDIA_FUNCTION="https://cevylpnoexugwgygvtgu.supabase.co/functions/v1/tacoma-nights-remote-media";
+const sb=window.TACOMA_SUPABASE,$=id=>document.getElementById(id);
+const MEDIA_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
+const MEDIA_FUNCTION="https://cevylpnoexugwgygvtgu.supabase.co/functions/v1/tacoma-nights-remote-media";
 let user=null,profile=null,access={},isAdmin=false,episodes=[],assignments=[],uploads=[],team=[];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>v?new Date(v).toLocaleString("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}):"Date not set";
