@@ -61,6 +61,23 @@ body{background:#08090d}
 .season-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
 .season-notes .info-card{height:100%}
 @media(max-width:760px){.season-hero{grid-template-columns:1fr}.season-stamp{padding:20px}.playlist-head{align-items:flex-start;flex-direction:column}.season-notes{grid-template-columns:1fr}}
+
+.episode-library{margin-top:44px}
+.episode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.episode-card{display:block;text-align:left;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:#141318;color:#fff;cursor:pointer;min-width:0;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.episode-card:hover,.episode-card:focus-visible{transform:translateY(-3px);border-color:#c42b4c;outline:2px solid transparent}
+.episode-card.is-active{border-color:#d43b5a;box-shadow:0 0 0 1px rgba(212,59,90,.35)}
+.episode-thumb{position:relative;display:block;aspect-ratio:16/9;background:#21151b;overflow:hidden}
+.episode-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.episode-card:hover .episode-thumb img{transform:scale(1.04)}
+.episode-number{position:absolute;top:10px;left:10px;padding:5px 8px;border-radius:4px;background:rgba(8,9,13,.88);font-size:.72rem;font-weight:800;letter-spacing:.08em}
+.episode-play{position:absolute;right:12px;bottom:12px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#b51e3e;color:#fff;box-shadow:0 3px 14px #0008}
+.episode-info{display:flex;flex-direction:column;gap:8px;padding:13px 14px 15px}
+.episode-info strong{font-size:.94rem;line-height:1.35}
+.episode-info>span{color:#b8b3bd;font-size:.78rem}
+@media(max-width:900px){.episode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.episode-grid{grid-template-columns:1fr}.episode-info strong{font-size:.98rem}}
+
 </style>
 </head>
 <body>
@@ -81,16 +98,18 @@ body{background:#08090d}
 </div>
 <div class="playlist-shell" aria-label="Tacoma Nights Season 1 playlist">
 <div class="playlist-head"><div><h3>Season 1 Playlist</h3><p>Official CrowRules TV playlist · Select an episode in the player</p></div><a class="btn btn-secondary" href="https://www.youtube.com/playlist?list=PLYK7RQq4_mhw" target="_blank" rel="noopener">Open playlist ↗</a></div>
-<div class="playlist-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLYK7RQq4_mhw" title="Tacoma Nights Season 1 episode playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<div class="playlist-frame"><iframe id="seasonPlayer" src="https://www.youtube-nocookie.com/embed/uTvqIQjsxII?rel=0" title="Tacoma Nights Season 1, Episode 1" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 </div>
-<section class="streaming-shelf" aria-label="Explore Tacoma Nights">
-<div class="shelf-heading"><h3>Explore the Tacoma Nights universe</h3><p>Choose where to go next</p></div>
-<div class="shelf-grid">
-<a class="shelf-card" href="https://www.youtube.com/playlist?list=PLYK7RQq4_mhw" target="_blank" rel="noopener"><div class="shelf-art">01</div><div class="shelf-copy"><strong>Season 1 Collection</strong><span>All available episodes in the official playlist ↗</span></div></a>
-<a class="shelf-card" href="schedule.html"><div class="shelf-art">ON AIR</div><div class="shelf-copy"><strong>What's Coming Up</strong><span>Explore the Tacoma Nights schedule</span></div></a>
-<a class="shelf-card" href="community.html"><div class="shelf-art">253</div><div class="shelf-copy"><strong>Your Place in the 253</strong><span>Join the community and take part</span></div></a>
+<section class="streaming-shelf episode-library" aria-label="All Tacoma Nights Season 1 episodes">
+<div class="shelf-heading"><h3>Season 1 · All Episodes</h3><p>6 episodes · Select any episode to play it above</p></div>
+<div class="episode-grid">
+<button class="episode-card is-active" type="button" data-video="uTvqIQjsxII" data-title="Tacoma Nights Episode 1 – My Life &amp; My Story | The Beginning" aria-pressed="true"><span class="episode-thumb"><img src="https://i.ytimg.com/vi/uTvqIQjsxII/hqdefault.jpg" alt="" loading="lazy"><span class="episode-number">S1 · E1</span><span class="episode-play" aria-hidden="true">▶</span></span><span class="episode-info"><strong>Tacoma Nights Episode 1 – My Life &amp; My Story | The Beginning</strong><span>33:09</span></span></button>
+<button class="episode-card" type="button" data-video="56i8PhnjFHI" data-title="Tacoma Nights Episode 2 – The Weight of Caregiving | Real Life in Tacoma" aria-pressed="false"><span class="episode-thumb"><img src="https://i.ytimg.com/vi/56i8PhnjFHI/hqdefault.jpg" alt="" loading="lazy"><span class="episode-number">S1 · E2</span><span class="episode-play" aria-hidden="true">▶</span></span><span class="episode-info"><strong>Tacoma Nights Episode 2 – The Weight of Caregiving | Real Life in Tacoma</strong><span>27:26</span></span></button>
+<button class="episode-card" type="button" data-video="rETdZlUY6qU" data-title="Tacoma Nights Episode 3 – Living with Depression | Real Life Documentary" aria-pressed="false"><span class="episode-thumb"><img src="https://i.ytimg.com/vi/rETdZlUY6qU/hqdefault.jpg" alt="" loading="lazy"><span class="episode-number">S1 · E3</span><span class="episode-play" aria-hidden="true">▶</span></span><span class="episode-info"><strong>Tacoma Nights Episode 3 – Living with Depression | Real Life Documentary</strong><span>32:24</span></span></button>
+<button class="episode-card" type="button" data-video="FsyCX-LTQT8" data-title="TACOMA NIGHTS S1 E4 | BUILDING COMMUNITY IN TACOMA" aria-pressed="false"><span class="episode-thumb"><img src="https://i.ytimg.com/vi/FsyCX-LTQT8/hqdefault.jpg" alt="" loading="lazy"><span class="episode-number">S1 · E4</span><span class="episode-play" aria-hidden="true">▶</span></span><span class="episode-info"><strong>TACOMA NIGHTS S1 E4 | BUILDING COMMUNITY IN TACOMA</strong><span>51:00</span></span></button>
+<button class="episode-card" type="button" data-video="7SGAQpnB8Yo" data-title="Tacoma Nights | Season 1, Episode 5 The People Behind the 253 | Tacoma, Washington" aria-pressed="false"><span class="episode-thumb"><img src="https://i.ytimg.com/vi/7SGAQpnB8Yo/hqdefault.jpg" alt="" loading="lazy"><span class="episode-number">S1 · E5</span><span class="episode-play" aria-hidden="true">▶</span></span><span class="episode-info"><strong>Tacoma Nights | Season 1, Episode 5 The People Behind the 253 | Tacoma, Washington</strong><span>1:02:43</span></span></button>
+<button class="episode-card" type="button" data-video="X3sm4WGnqXE" data-title="Tacoma Nights S1E6: What Makes a Community Strong? | Tacoma, WA" aria-pressed="false"><span class="episode-thumb"><img src="https://i.ytimg.com/vi/X3sm4WGnqXE/hqdefault.jpg" alt="" loading="lazy"><span class="episode-number">S1 · E6</span><span class="episode-play" aria-hidden="true">▶</span></span><span class="episode-info"><strong>Tacoma Nights S1E6: What Makes a Community Strong? | Tacoma, WA</strong><span>34:19</span></span></button>
 </div></section>
-<div class="season-notes">
 <article class="info-card"><p class="eyebrow">The flagship</p><h3>Tacoma Nights</h3><p>Community programming, local voices and stories from Tacoma, Pierce County and the South Sound.</p></article>
 <article class="info-card"><p class="eyebrow">Watch anywhere</p><h3>Pick your episode</h3><p>Use the playlist controls to browse the available Season 1 videos and choose what you want to watch next.</p></article>
 <article class="info-card"><p class="eyebrow">Stay connected</p><h3>More stories ahead</h3><p>Follow CrowRules TV for new Tacoma Nights broadcasts and future season updates.</p><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">Visit CrowRules TV ↗</a></article>
@@ -104,4 +123,27 @@ body{background:#08090d}
 <div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div>
 </div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · VERSION 3.0</span></div></div></footer>
 <script src="assets/js/v3.js" defer></script><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+
+<script>
+(() => {
+  const player = document.getElementById('seasonPlayer');
+  const cards = Array.from(document.querySelectorAll('.episode-card[data-video]'));
+  if (!player || !cards.length) return;
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const videoId = card.dataset.video;
+      const title = card.dataset.title || 'Tacoma Nights episode';
+      player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+      player.title = title;
+      cards.forEach((item) => {
+        const active = item === card;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      document.querySelector('.playlist-head h3')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+    });
+  });
+})();
+</script>
+
 </body></html>
