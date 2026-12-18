@@ -21,6 +21,7 @@
 .impact-empty{border:1px dashed #ffffff30;padding:28px;color:var(--muted);text-align:center;grid-column:1/-1}.impact-note{border-left:3px solid var(--gold);background:#151821;padding:18px;color:#c8ccd4;line-height:1.7;margin-top:24px}
 @media(max-width:850px){.impact-kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.impact-grid,.report-list{grid-template-columns:1fr}.impact-shell{padding:32px 16px 70px}.impact-hero{padding:52px 0 40px}}
 </style>
+<link rel="stylesheet" href="assets/css/platform.css">
 </head>
 <body>
 <div class="topline" id="topline"></div>
@@ -42,7 +43,8 @@
 </div>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div><div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div><div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Community impact</a></div><div><h4>Connect</h4><a href="partner-portal.html">Partner portal</a><a href="community.html">Get involved</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · COMMUNITY IMPACT</span></div></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/v3.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script><script src="assets/js/v3.js" defer></script>
 <script>
 (()=>{
 "use strict";
@@ -89,4 +91,5 @@ $("project-search").addEventListener("input",renderProjects);$("region-filter").
 load().catch(()=>{$("impact-kpis").innerHTML='<div class="impact-empty">Impact information could not be loaded. Please try again later.</div>';$("project-grid").innerHTML='<div class="impact-empty">Project stories could not be loaded.</div>';$("report-list").innerHTML='<div class="impact-empty">Reports could not be loaded.</div>'});
 })();
 </script>
-<script src="assets/js/site-navigation.js"></script></body></html>
+<script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+</body></html>
