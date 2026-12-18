@@ -190,14 +190,16 @@ async function loadEvents(){
  const {data,error}=await db.from("community_events").select("id,host_id,title,description,event_type,starts_at,ends_at,location,event_url,capacity,status,is_published").eq("visibility","public").is("circle_id",null).gte("starts_at",new Date(Date.now()-86400000).toISOString()).order("starts_at").limit(40);
  if(error){box.innerHTML='<div class="community-empty">The calendar is temporarily unavailable. '+esc(error.message)+'</div>';return}
  events=data||[];
- let myRsvps={},attendanceCounts={};
+ let myRsvps={},myWaitlist={},attendanceCounts={};
  if(user&&events.length){
   const ids=events.map(e=>e.id);
-  const [mine,publicRows]=await Promise.all([
+  const [mine,publicRows,waiting]=await Promise.all([
    db.from("community_event_rsvps").select("event_id,response,reminders_enabled,show_attendance").eq("user_id",user.id).in("event_id",ids),
-   db.from("community_event_rsvps").select("event_id,response").eq("show_attendance",true).in("event_id",ids)
+   db.from("community_event_rsvps").select("event_id,response").eq("show_attendance",true).in("event_id",ids),
+   db.from("community_event_waitlist").select("event_id,status").eq("user_id",user.id).in("event_id",ids)
   ]);
   (mine.data||[]).forEach(r=>myRsvps[r.event_id]=r);
+  (waiting.data||[]).forEach(r=>myWaitlist[r.event_id]=r);
   (publicRows.data||[]).forEach(r=>{if(r.response!=="cancelled")attendanceCounts[r.event_id]=(attendanceCounts[r.event_id]||0)+1});
  }
  $("stat-events").textContent=events.filter(x=>x.is_published&&x.status==="published").length;
@@ -205,12 +207,13 @@ async function loadEvents(){
  const own=events.filter(x=>user&&x.host_id===user.id&&!x.is_published);
  const all=[...own,...visible];
  box.innerHTML=all.length?all.map(x=>{
-  const link=safeUrl(x.event_url),mine=myRsvps[x.id],count=attendanceCounts[x.id]||0,isHost=user&&x.host_id===user.id;
+  const link=safeUrl(x.event_url),mine=myRsvps[x.id],wait=myWaitlist[x.id],count=attendanceCounts[x.id]||0,isHost=user&&x.host_id===user.id;
   const attendance=user&&(isHost||x.is_published)?'<div class="community-meta" style="margin-top:12px"><span>'+count+' public '+(count===1?'attendee':'attendees')+'</span></div>':'';
   const controls=user&&!isHost?'<div class="event-rsvp-controls"><div class="community-meta"><span>YOUR RESPONSE</span></div><div class="community-actions event-rsvp-actions">'+
    '<button type="button" data-rsvp="'+x.id+'" data-response="going" class="'+(mine?.response==="going"?'primary':'')+'" '+(mine?.response==="going"?'disabled':'')+'>I\'M GOING</button>'+
    '<button type="button" data-rsvp="'+x.id+'" data-response="interested" class="'+(mine?.response==="interested"?'primary':'')+'" '+(mine?.response==="interested"?'disabled':'')+'>INTERESTED</button>'+
    '<button type="button" data-rsvp="'+x.id+'" data-response="cancelled" class="'+(mine?.response==="cancelled"?'primary':'')+'" '+(mine?.response==="cancelled"?'disabled':'')+'>CAN\'T MAKE IT</button></div>'+
+   (x.capacity&&mine?.response!=="going"?(wait?'<div class="community-note">Waitlist status: '+esc(wait.status)+'.</div><button type="button" data-leave-waitlist="'+x.id+'">LEAVE WAITLIST</button>':'<button type="button" data-join-waitlist="'+x.id+'">JOIN WAITLIST IF FULL</button>'):'')+
    '<div class="event-preferences"><label><input type="checkbox" data-event-reminder="'+x.id+'" '+(mine?.reminders_enabled===false?'':'checked')+'> Enable 24-hour reminder preference</label>'+
    '<label><input type="checkbox" data-event-visibility="'+x.id+'" '+(mine?.show_attendance===true?'checked':'')+'> Show my attendance publicly</label></div></div>':
    (isHost?'<div class="community-actions">'+(!x.is_published?'<button class="primary" data-publish-event="'+x.id+'">PUBLISH EVENT</button>':'<button data-cancel-event="'+x.id+'">CANCEL EVENT</button>')+'</div>':'');
@@ -223,6 +226,21 @@ async function loadEvents(){
   const id=b.dataset.rsvp,mine=myRsvps[id],card=b.closest(".community-card"),reminder=card.querySelector('[data-event-reminder="'+id+'"]')?.checked??true,show=card.querySelector('[data-event-visibility="'+id+'"]')?.checked??false;
   b.disabled=true;
   const {error}=await db.from("community_event_rsvps").upsert({event_id:id,user_id:user.id,response:b.dataset.response,show_attendance:show,reminders_enabled:reminder},{onConflict:"event_id,user_id"});
+  if(error){b.disabled=false;status("auth-indicator",error.message,"error");return}
+  if(b.dataset.response==="going") await db.from("community_event_waitlist").delete().eq("event_id",id).eq("user_id",user.id);
+  await loadEvents();
+ }));
+ box.querySelectorAll("[data-join-waitlist]").forEach(b=>b.addEventListener("click",async()=>{
+  if(!requireUser("auth-indicator")){tab("profile");return}
+  b.disabled=true;
+  const {error}=await db.from("community_event_waitlist").insert({event_id:b.dataset.joinWaitlist,user_id:user.id});
+  if(error){b.disabled=false;status("auth-indicator",error.message,"error");return}
+  await loadEvents();
+ }));
+ box.querySelectorAll("[data-leave-waitlist]").forEach(b=>b.addEventListener("click",async()=>{
+  if(!requireUser("auth-indicator"))return;
+  b.disabled=true;
+  const {error}=await db.from("community_event_waitlist").delete().eq("event_id",b.dataset.leaveWaitlist).eq("user_id",user.id);
   if(error){b.disabled=false;status("auth-indicator",error.message,"error");return}
   await loadEvents();
  }));
@@ -238,7 +256,7 @@ async function loadEvents(){
  box.querySelectorAll("[data-cancel-event]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("Cancel this event?"))return;const {error}=await db.from("community_events").update({status:"cancelled"}).eq("id",b.dataset.cancelEvent).eq("host_id",user.id);if(error)alert(error.message);else loadEvents()}));
  loadOrganizerDashboard();
 }
-let organizerEvents=[],organizerRoster=[],organizerCheckins={},organizerProfileNames={};
+let organizerEvents=[],organizerRoster=[],organizerCheckins={},organizerProfileNames={},organizerWaitlist=[];
 async function loadOrganizerDashboard(){
  const panel=$("event-organizer-dashboard"),controls=$("event-organizer-controls"),message=$("event-organizer-status"),select=$("event-organizer-select");
  if(!user){panel.classList.add("community-hidden");return}
@@ -258,14 +276,15 @@ async function loadOrganizerRoster(){
  const event=organizerEvents.find(e=>e.id===eventId);
  if(!event){roster.innerHTML='<div class="community-empty">Choose an event to view attendees.</div>';exportButton.disabled=true;return}
  $("event-organizer-status").textContent="Loading the private attendee roster…";
- const [rsvps,checkins]=await Promise.all([
+ const [rsvps,checkins,waitlist]=await Promise.all([
   db.from("community_event_rsvps").select("event_id,user_id,response,created_at").eq("event_id",eventId).order("created_at",{ascending:true}),
-  db.from("community_event_checkins").select("event_id,user_id,checked_in_by,checked_in_at").eq("event_id",eventId)
+  db.from("community_event_checkins").select("event_id,user_id,checked_in_by,checked_in_at").eq("event_id",eventId),
+  db.from("community_event_waitlist").select("event_id,user_id,joined_at,status,offered_at").eq("event_id",eventId).order("joined_at",{ascending:true})
  ]);
- if(rsvps.error||checkins.error){status("event-organizer-status","Could not load the attendee roster: "+(rsvps.error?.message||checkins.error?.message),"error");return}
- organizerRoster=rsvps.data||[];organizerCheckins={};
+ if(rsvps.error||checkins.error||waitlist.error){status("event-organizer-status","Could not load the attendee roster: "+(rsvps.error?.message||checkins.error?.message||waitlist.error?.message),"error");return}
+ organizerRoster=rsvps.data||[];organizerWaitlist=waitlist.data||[];organizerCheckins={};
  (checkins.data||[]).forEach(c=>organizerCheckins[c.user_id]=c);
- const ids=organizerRoster.map(r=>r.user_id);
+ const ids=[...organizerRoster.map(r=>r.user_id),...organizerWaitlist.map(r=>r.user_id)];
  let profileById={};organizerProfileNames={};
  if(ids.length){
   const {data:profiles}=await db.from("community_profiles").select("id,display_name,username,is_public").eq("is_public",true).in("id",ids);
@@ -274,10 +293,11 @@ async function loadOrganizerRoster(){
  const count=(response)=>organizerRoster.filter(r=>r.response===response).length;
  const checked=Object.keys(organizerCheckins).length;
  stats.innerHTML=[
-  ["Going",count("going")],["Interested",count("interested")],["Can't make it",count("cancelled")],["Checked in",checked]
+  ["Going",count("going")],["Interested",count("interested")],["Can't make it",count("cancelled")],["Checked in",checked],["Waitlist",organizerWaitlist.filter(w=>w.status==="waiting").length]
  ].map(([label,value])=>'<div class="organizer-stat"><strong>'+value+'</strong><span>'+label+'</span></div>').join("");
  exportButton.disabled=organizerRoster.length===0;
- if(!organizerRoster.length){roster.innerHTML='<div class="community-empty">No RSVPs yet. Attendees will appear here when they respond to your event.</div>';status("event-organizer-status","You are managing: "+event.title,"success");return}
+ if(!organizerRoster.length&&!organizerWaitlist.length){roster.innerHTML='<div class="community-empty">No RSVPs or waitlist entries yet.</div>';status("event-organizer-status","You are managing: "+event.title,"success");return}
+ const firstWaitingUser=organizerWaitlist.find(w=>w.status==="waiting")?.user_id;
  roster.innerHTML=organizerRoster.map(r=>{
   const profile=profileById[r.user_id],checkedIn=!!organizerCheckins[r.user_id];
   const name=profile?.display_name||"Private member";
@@ -286,8 +306,15 @@ async function loadOrganizerRoster(){
   const checkedAt=checkedIn?"Checked in "+fmt(organizerCheckins[r.user_id].checked_in_at):"Not checked in";
   return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(name)+'</strong><small>'+esc(handle)+' · '+esc(responseLabel)+' · '+esc(checkedAt)+'</small></div>'+
    (r.response==="going"?'<button type="button" class="organizer-checkin '+(checkedIn?'is-checked':'')+'" data-checkin-user="'+r.user_id+'" '+(checkedIn?'aria-pressed="true"':'aria-pressed="false"')+'>'+(checkedIn?'✓ CHECKED IN · UNDO':'CHECK IN')+'</button>':'<span class="community-note">Check-in is available for Going RSVPs.</span>')+'</article>';
- }).join("");
- status("event-organizer-status","Managing "+event.title+" · "+organizerRoster.length+" RSVP records. Guest identities are shown only when a member has a public profile.","success");
+ }).join("")+
+ (organizerWaitlist.length?'<div class="community-card"><h3>WAITLIST QUEUE</h3>'+organizerWaitlist.map(w=>'<div class="organizer-attendee" style="padding:10px 0;border-bottom:1px solid #ffffff18"><div class="organizer-attendee-main"><strong>'+esc(organizerProfileNames[w.user_id]||"Private member")+'</strong><small>'+esc(w.status)+' · Joined '+fmt(w.joined_at)+'</small></div>'+(w.status==="waiting"&&w.user_id===firstWaitingUser?'<button type="button" class="organizer-checkin" data-offer-waitlist="'+w.user_id+'">OFFER SPOT</button>':'<span class="community-note">'+(w.status==="waiting"?"Waiting in queue":esc(w.status))+'</span>')+'</div>').join("")+'</div>':'');
+ status("event-organizer-status","Managing "+event.title+" · "+organizerRoster.length+" RSVP records · "+organizerWaitlist.length+" waitlist entries.","success");
+ roster.querySelectorAll("[data-offer-waitlist]").forEach(button=>button.addEventListener("click",async()=>{
+  button.disabled=true;
+  const {error}=await db.from("community_event_waitlist").update({status:"offered",offered_at:new Date().toISOString()}).eq("event_id",eventId).eq("user_id",button.dataset.offerWaitlist).eq("status","waiting");
+  if(error){button.disabled=false;status("event-organizer-status","Could not offer the spot: "+error.message,"error");return}
+  await loadOrganizerRoster();
+ }));
  roster.querySelectorAll("[data-checkin-user]").forEach(button=>button.addEventListener("click",async()=>{
   const attendeeId=button.dataset.checkinUser;button.disabled=true;
   let result;
