@@ -58,8 +58,10 @@ begin
  if new.status in ('requested','accepted') then
   select mentor_capacity into v_capacity from public.tn_volunteer_pathway_profiles_35 where user_id=new.mentor_user_id and mentor_opt_in=true;
   if not found then raise exception 'This volunteer is not currently accepting mentorship requests'; end if;
-  select count(*) into v_active from public.tn_volunteer_mentorships_35 m where m.mentor_user_id=new.mentor_user_id and m.status in ('requested','accepted') and m.id<>new.id;
-  if v_active>=v_capacity then raise exception 'This mentor has reached their current mentee capacity'; end if;
+  if new.status='accepted' then
+   select count(*) into v_active from public.tn_volunteer_mentorships_35 m where m.mentor_user_id=new.mentor_user_id and m.status='accepted' and m.id<>new.id;
+   if v_active>=v_capacity then raise exception 'This mentor has reached their current mentee capacity'; end if;
+  end if;
  end if;
  return new;
 end $;
