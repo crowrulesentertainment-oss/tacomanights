@@ -56,6 +56,15 @@ create table if not exists public.tn_gov_oversight_38 (
 );
 create index if not exists tn_gov38_oversight_user_idx on public.tn_gov_oversight_38(submitter_user_id,created_at desc);
 create index if not exists tn_gov38_oversight_status_idx on public.tn_gov_oversight_38(oversight_status,created_at desc);
+create table if not exists public.tn_gov_oversight_public_responses_38 (
+ id uuid primary key references public.tn_gov_oversight_38(id) on delete cascade,
+ reference_code text not null,
+ category text not null,
+ subject text not null,
+ public_response text not null,
+ published_at timestamptz not null default now(),
+ published_by uuid references auth.users(id)
+);
 create table if not exists public.tn_gov_public_updates_38 (
  id uuid primary key default gen_random_uuid(),
  update_type text not null check(update_type in ('council','resolution','report','accountability','community')),
@@ -72,7 +81,7 @@ create index if not exists tn_gov38_updates_published_idx on public.tn_gov_publi
 do $gov$
 declare t text;
 begin
- foreach t in array array['tn_gov_resolutions_38','tn_gov_annual_reports_38','tn_gov_scorecards_38','tn_gov_oversight_38','tn_gov_public_updates_38'] loop
+ foreach t in array array['tn_gov_resolutions_38','tn_gov_annual_reports_38','tn_gov_scorecards_38','tn_gov_oversight_38','tn_gov_oversight_public_responses_38','tn_gov_public_updates_38'] loop
   execute format('alter table public.%I enable row level security',t);
   execute format('grant select on public.%I to anon,authenticated',t);
   execute format('grant insert,update,delete on public.%I to authenticated',t);
@@ -101,9 +110,13 @@ drop policy if exists "Admins manage scorecards" on public.tn_gov_scorecards_38;
 create policy "Admins manage scorecards" on public.tn_gov_scorecards_38 for all to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
 
 drop policy if exists "Submitter or admin can read oversight" on public.tn_gov_oversight_38;
-create policy "Submitter or admin can read oversight" on public.tn_gov_oversight_38 for select to authenticated using(submitter_user_id=(select auth.uid()) or (select crowrules_is_admin()) or (is_public and oversight_status in ('answered','closed') and length(trim(public_response))>0));
+create policy "Submitter or admin can read oversight" on public.tn_gov_oversight_38 for select to authenticated using(submitter_user_id=(select auth.uid()) or (select crowrules_is_admin()));
 drop policy if exists "Public can read answered oversight" on public.tn_gov_oversight_38;
-create policy "Public can read answered oversight" on public.tn_gov_oversight_38 for select to anon using(is_public and oversight_status in ('answered','closed') and length(trim(public_response))>0);
+revoke select on public.tn_gov_oversight_38 from anon;
+drop policy if exists "Public can read published oversight responses" on public.tn_gov_oversight_public_responses_38;
+create policy "Public can read published oversight responses" on public.tn_gov_oversight_public_responses_38 for select to anon,authenticated using(true);
+drop policy if exists "Admins manage published oversight responses" on public.tn_gov_oversight_public_responses_38;
+create policy "Admins manage published oversight responses" on public.tn_gov_oversight_public_responses_38 for all to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
 drop policy if exists "Members submit oversight" on public.tn_gov_oversight_38;
 create policy "Members submit oversight" on public.tn_gov_oversight_38 for insert to authenticated with check(submitter_user_id=(select auth.uid()) and oversight_status='submitted' and is_public=false and public_response='');
 drop policy if exists "Admins review oversight" on public.tn_gov_oversight_38;
