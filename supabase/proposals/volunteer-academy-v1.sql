@@ -1,5 +1,5 @@
 -- Tacoma Nights Volunteer Academy v1
--- REVIEW-ONLY PROPOSAL. Not applied to Supabase.
+-- Review-approved migration source. Apply as volunteer_academy_v1.
 -- Requires existing public.is_moderator() and Supabase Auth.
 -- Apply only after review and authenticated RLS/browser tests.
 begin;
@@ -183,7 +183,17 @@ create policy academy_progress_own_insert on public.academy_lesson_progress for 
 create policy academy_progress_own_delete on public.academy_lesson_progress for delete to authenticated using (user_id=(select auth.uid()));
 
 create policy academy_certificates_own_read on public.academy_certificates for select to authenticated using (user_id=(select auth.uid()) or (select public.is_moderator()));
-create policy academy_certificates_moderator_insert on public.academy_certificates for insert to authenticated with check ((select public.is_moderator()) and issued_by=(select auth.uid()));
+create policy academy_certificates_moderator_insert on public.academy_certificates for insert to authenticated with check (
+ (select public.is_moderator())
+ and issued_by=(select auth.uid())
+ and exists(select 1 from public.academy_enrollments e where e.course_id=academy_certificates.course_id and e.user_id=academy_certificates.user_id and e.status='active')
+ and exists(select 1 from public.academy_lessons l where l.course_id=academy_certificates.course_id)
+ and not exists(
+  select 1 from public.academy_lessons l
+  where l.course_id=academy_certificates.course_id
+  and not exists(select 1 from public.academy_lesson_progress p where p.lesson_id=l.id and p.user_id=academy_certificates.user_id)
+ )
+);
 create policy academy_certificates_moderator_update on public.academy_certificates for update to authenticated using ((select public.is_moderator())) with check ((select public.is_moderator()));
 
 create policy academy_renewals_own_read on public.academy_certificate_renewal_requests for select to authenticated using (user_id=(select auth.uid()) or (select public.is_moderator()));
