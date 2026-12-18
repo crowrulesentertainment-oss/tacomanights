@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d">
+<meta name="description" content="Contact Tacoma Nights and CrowRules Entertainment. Send a question, community idea, partnership inquiry or production message.">
+<title>Contact | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v3.css"><link rel="stylesheet" href="assets/css/platform.css">
+<style>
+.contact-hero{padding:68px 0 48px;background:linear-gradient(90deg,#07080cf2,#08090d9c),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85") center 48%/cover;border-bottom:1px solid var(--line)}
+.contact-hero h1{font:900 clamp(4rem,9vw,7rem)/.82 "Barlow Condensed";text-transform:uppercase;margin:18px 0;max-width:850px}
+.contact-hero p:not(.eyebrow){max-width:680px;color:#d4d7dd;line-height:1.8}
+.contact-wrap{width:min(100% - 36px,1180px);margin:auto;padding:54px 0 90px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.contact-panel,.contact-aside{background:linear-gradient(145deg,#171a23,#0c0e13);border:1px solid var(--line);padding:clamp(20px,3vw,34px);min-width:0}
+.contact-panel h2,.contact-aside h2{font:800 2.2rem/1 "Barlow Condensed";text-transform:uppercase;margin:8px 0 20px}
+.contact-form{display:grid;gap:16px}.contact-form label{display:grid;gap:7px;color:#d8dbe1;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;min-width:0;padding:13px;background:#07090e;color:#fff;border:1px solid #ffffff30;border-radius:3px;font:500 .92rem "DM Sans"}
+.contact-form textarea{min-height:180px;resize:vertical}.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid #d3b276;outline-offset:2px}
+.contact-form button{padding:15px 18px;background:#a51f39;border:1px solid #df526a;color:#fff;font:900 .72rem "DM Sans";letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.contact-form button:disabled{opacity:.55;cursor:wait}.contact-status{min-height:24px;padding:12px 14px;background:#ffffff0b;border-left:3px solid #d3b276;color:#e3e4e8;font-size:.83rem;line-height:1.6}.contact-status.error{border-color:#df526a}.contact-status.success{border-color:#78c69a}
+.contact-aside p,.contact-aside li{color:var(--muted);font-size:.87rem;line-height:1.8}.contact-aside a{color:#e5c98e;text-decoration:underline;text-underline-offset:3px}.contact-aside ul{padding-left:19px}.contact-aside .contact-direct{padding:16px;margin-top:22px;background:#090b10;border:1px solid #ffffff20;overflow-wrap:anywhere}
+.contact-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:850px){.contact-wrap{grid-template-columns:1fr}.contact-aside{order:2}}@media(max-width:600px){.contact-wrap{width:min(100% - 28px,1180px);padding:32px 0 60px}.contact-hero{padding:48px 0 36px}}
+</style>
+</head>
+<body>
+<div class="topline" id="topline"></div>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
+<nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a><a class="nav-cta" href="community.html">Get involved ↗</a></nav>
+</div></header>
+<main>
+<section class="contact-hero"><div class="wrap"><p class="breadcrumb">Tacoma Nights / Contact</p><p class="eyebrow">The conversation starts here</p><h1>Let's Connect.</h1><p>Have a question, a story idea, a community event, or an interest in working together? Send our team a message.</p></div></section>
+<section class="contact-wrap">
+<div class="contact-panel">
+<p class="eyebrow">Send us a message</p><h2>What's on your mind?</h2>
+<form class="contact-form" id="contact-form">
+<div class="contact-trap" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<label for="contact-name">Your name<input id="contact-name" name="name" autocomplete="name" minlength="2" maxlength="100" required placeholder="Name"></label>
+<label for="contact-email">Email address<input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+<label for="contact-topic">What is this about?
+<select id="contact-topic" name="topic" required>
+<option value="general">General question</option><option value="community">Community story or event</option><option value="partnership">Community partnership</option><option value="volunteering">Volunteering</option><option value="programming">Shows and programming</option><option value="technical">Website or technical support</option><option value="press">Media or press</option><option value="other">Something else</option>
+</select></label>
+<label for="contact-subject">Subject<input id="contact-subject" name="subject" minlength="3" maxlength="160" required placeholder="A short subject"></label>
+<label for="contact-message">Your message<textarea id="contact-message" name="message" minlength="10" maxlength="5000" required placeholder="Tell us a little more..."></textarea></label>
+<button id="contact-submit" type="submit">Send Message ↗</button>
+<p class="contact-status" id="contact-status" role="status" aria-live="polite">Your message will be sent securely to the Tacoma Nights contact inbox.</p>
+</form>
+</div>
+<aside class="contact-aside">
+<p class="eyebrow">Tacoma · Pierce County · South Sound</p><h2>Good stories begin with people.</h2>
+<p>Tacoma Nights is a CrowRules Entertainment community television project. We welcome thoughtful questions and ideas from neighbors, local organizations, creators and community partners.</p>
+<ul><li>Share a local story or event.</li><li>Explore a mutual community partnership.</li><li>Ask about volunteering or contributing.</li><li>Send feedback about the website or shows.</li></ul>
+<div class="contact-direct"><p class="eyebrow">Prefer email?</p><a href="mailto:crowrulesentertainment@gmail.com">crowrulesentertainment@gmail.com</a></div>
+<p style="margin-top:18px">Please do not include passwords, payment information or sensitive personal details in your message.</p>
+</aside>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div>
+<div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div>
+<div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html">About</a></div>
+<div><h4>Connect</h4><a href="community.html">Get involved</a><a href="contact.html">Contact form</a><a href="mailto:crowrulesentertainment@gmail.com">Email us</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a></div>
+</div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · VERSION 3.0</span></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/supabase-client.js"></script><script src="assets/js/contact-form.js" defer></script><script src="assets/js/v3.js" defer></script><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+</body></html>
