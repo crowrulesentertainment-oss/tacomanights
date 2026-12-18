@@ -66,6 +66,27 @@ end $;
 revoke all on function public.tn_vlp35_check_mentor_capacity() from public,anon; grant execute on function public.tn_vlp35_check_mentor_capacity() to authenticated;
 drop trigger if exists tn_vlp35_mentor_capacity_guard on public.tn_volunteer_mentorships_35;
 create trigger tn_vlp35_mentor_capacity_guard before insert or update of status on public.tn_volunteer_mentorships_35 for each row execute function public.tn_vlp35_check_mentor_capacity();
+create or replace function public.tn_vlp35_complete_pathway_if_eligible() returns trigger language plpgsql security invoker set search_path=public as $
+declare v_user uuid; v_min_hours numeric; v_required integer; v_verified integer; v_hours numeric;
+begin
+ if new.verified_at is null then return new; end if;
+ select e.user_id,t.minimum_service_hours,jsonb_array_length(t.competencies)
+ into v_user,v_min_hours,v_required
+ from public.tn_volunteer_pathway_enrollments_35 e
+ join public.tn_volunteer_leadership_tracks_35 t on t.id=e.track_id
+ where e.id=new.enrollment_id;
+ if v_user is null then return new; end if;
+ select count(*) into v_verified from public.tn_volunteer_pathway_progress_35 p where p.enrollment_id=new.enrollment_id and p.verified_at is not null;
+ select coalesce(sum(h.hours),0) into v_hours from public.community_volunteer_service_hours h where h.user_id=v_user and h.status='approved';
+ if v_verified>=v_required and v_hours>=v_min_hours then
+  update public.tn_volunteer_pathway_enrollments_35 set status='completed',completed_at=coalesce(completed_at,now()) where id=new.enrollment_id;
+ end if;
+ return new;
+end $;
+revoke all on function public.tn_vlp35_complete_pathway_if_eligible() from public,anon;
+grant execute on function public.tn_vlp35_complete_pathway_if_eligible() to authenticated;
+drop trigger if exists tn_vlp35_pathway_completion on public.tn_volunteer_pathway_progress_35;
+create trigger tn_vlp35_pathway_completion after insert or update of verified_at on public.tn_volunteer_pathway_progress_35 for each row execute function public.tn_vlp35_complete_pathway_if_eligible();
 create index if not exists tn_vlp_enroll_user_idx on public.tn_volunteer_pathway_enrollments_35(user_id,status);
 create index if not exists tn_vlp_progress_enrollment_idx on public.tn_volunteer_pathway_progress_35(enrollment_id);
 create index if not exists tn_vlp_profile_mentor_idx on public.tn_volunteer_pathway_profiles_35(mentor_opt_in) where mentor_opt_in;
