@@ -324,9 +324,9 @@ let organizerEvents=[],organizerRoster=[],organizerCheckins={},organizerProfileN
 async function loadOrganizerDashboard(){
  const panel=$("event-organizer-dashboard"),controls=$("event-organizer-controls"),message=$("event-organizer-status"),select=$("event-organizer-select");
  if(!user){panel.classList.add("community-hidden");return}
- const [hosted,assigned]=await Promise.all([db.from("community_events").select("id,title,starts_at,status,is_published,capacity,host_id").eq("host_id",user.id).order("starts_at",{ascending:false}).limit(100),db.from("community_event_checkin_staff").select("event_id").eq("user_id",user.id)]);
+ const [hosted,assigned]=await Promise.all([db.from("community_events").select("id,title,starts_at,ends_at,status,is_published,capacity,host_id").eq("host_id",user.id).order("starts_at",{ascending:false}).limit(100),db.from("community_event_checkin_staff").select("event_id").eq("user_id",user.id)]);
  if(hosted.error||assigned.error){panel.classList.remove("community-hidden");status("event-organizer-status","Organizer tools unavailable: "+(hosted.error?.message||assigned.error?.message),"error");return}
- const assignedIds=(assigned.data||[]).map(x=>x.event_id);let assignedEvents=[];if(assignedIds.length){const result=await db.from("community_events").select("id,title,starts_at,status,is_published,capacity,host_id").in("id",assignedIds);if(result.error){status("event-organizer-status",result.error.message,"error");return}assignedEvents=result.data||[]}
+ const assignedIds=(assigned.data||[]).map(x=>x.event_id);let assignedEvents=[];if(assignedIds.length){const result=await db.from("community_events").select("id,title,starts_at,ends_at,status,is_published,capacity,host_id").in("id",assignedIds);if(result.error){status("event-organizer-status",result.error.message,"error");return}assignedEvents=result.data||[]}
  organizerEvents=[...(hosted.data||[]),...assignedEvents.filter(e=>!(hosted.data||[]).some(h=>h.id===e.id))];
  if(!organizerEvents.length){panel.classList.add("community-hidden");return}
  panel.classList.remove("community-hidden");controls.classList.remove("community-hidden");
