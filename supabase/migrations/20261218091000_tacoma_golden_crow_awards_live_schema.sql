@@ -92,7 +92,7 @@ select n.id,n.award_year,n.award_category,
  coalesce(p.display_name,p.username,'Community Member') nominee_name,
  n.statement,n.created_at,(n.nominee_user_id=auth.uid()) as is_own_nominee
 from public.community_golden_crow_nominations n
-left join public.member_profiles p on p.user_id=n.nominee_user_id and p.is_private=false and p.profile_visibility in('public','members')
+join public.member_profiles p on p.user_id=n.nominee_user_id and p.is_private=false and p.profile_visibility='public'
 where n.status='approved';
 
 create or replace view public.community_golden_crow_my_nominations as
@@ -225,7 +225,7 @@ select r.id,r.award_year,r.final_rank,r.vote_count,r.judge_average,r.final_score
 from public.community_golden_crow_results r
 join public.community_golden_crow_categories c on c.id=r.category_id
 join public.community_golden_crow_nominations n on n.id=r.nomination_id
-left join public.member_profiles p on p.user_id=n.nominee_user_id and p.is_private=false and p.profile_visibility in('public','members')
+join public.member_profiles p on p.user_id=n.nominee_user_id and p.is_private=false and p.profile_visibility='public'
 where r.is_published=true;
 
 alter table public.community_golden_crow_seasons enable row level security;
