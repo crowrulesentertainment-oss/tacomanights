@@ -1005,9 +1005,9 @@ function openModal(id){
  byId("modal-title").textContent=cfg.title;
  let html='<form id="mc-create-form" class="form-grid">';
  if(id==="show-modal"){
-  html+=mcModalField("mc-new-title","Show title")+mcModalField("mc-new-key","Show key")+ '<div class="full">'+mcModalField("mc-new-schedule","Schedule label", "text",false)+'</div><div class="full"><label for="mc-new-description">Description</label><textarea id="mc-new-description" rows="3"></textarea></div>'+mcModalField("mc-new-premiere","Premiere date and time","datetime-local",false);
+  html+=mcModalField("mc-new-title","Show title")+mcModalField("mc-new-key","Show key","text",false)+ '<div class="full">'+mcModalField("mc-new-schedule","Schedule label", "text",false)+'</div><div class="full"><label for="mc-new-description">Description</label><textarea id="mc-new-description" rows="3"></textarea></div>'+mcModalField("mc-new-premiere","Premiere date and time","datetime-local",false);
  }else if(id==="segment-modal"){
-  html+=mcModalField("mc-new-name","Segment name")+mcModalField("mc-new-key","Segment key")+'<div><label for="mc-new-show">Show</label><select id="mc-new-show">'+mcModalShowOptions()+'</select></div>'+mcModalField("mc-new-order","Display order","number",false)+'<div class="full"><label for="mc-new-description">Description</label><textarea id="mc-new-description" rows="3"></textarea></div>';
+  html+=mcModalField("mc-new-name","Segment name")+mcModalField("mc-new-key","Segment key","text",false)+'<div><label for="mc-new-show">Show</label><select id="mc-new-show">'+mcModalShowOptions()+'</select></div>'+mcModalField("mc-new-order","Display order","number",false)+'<div class="full"><label for="mc-new-description">Description</label><textarea id="mc-new-description" rows="3"></textarea></div>';
  }else if(id==="episode-modal"){
   html+=mcModalField("mc-new-episode-number","Episode number")+mcModalField("mc-new-title","Episode title")+'<div><label for="mc-new-show">Show</label><select id="mc-new-show">'+mcModalShowOptions()+'</select></div>'+mcModalField("mc-new-season","Season number","number",false)+mcModalField("mc-new-premiere","Premiere date and time","datetime-local",false)+'<div class="full"><label for="mc-new-topic">Topic / synopsis</label><textarea id="mc-new-topic" rows="3"></textarea></div>';
  }else if(id==="calendar-modal"){
