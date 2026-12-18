@@ -7,14 +7,19 @@
   const escapeText = value => String(value ?? "");
   const createTickerNode = item => {
     const span = document.createElement("span");
+    span.className = "ticker-item";
     const label = document.createElement("b");
+    label.className = "ticker-label";
     label.textContent = "◆ " + escapeText(item.label || "TACOMA NIGHTS");
-    span.append(label, document.createTextNode(" " + escapeText(item.message)));
+    const message = document.createElement("span");
+    message.className = "ticker-message";
+    message.textContent = escapeText(item.message);
+    span.append(label, message);
     if (item.link_url) {
       const link = document.createElement("a");
       link.href = item.link_url;
       link.setAttribute("aria-label", "Open " + escapeText(item.message));
-      link.append(span.cloneNode(true));
+      link.append(span);
       return link;
     }
     return span;
