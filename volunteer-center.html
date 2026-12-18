@@ -15,7 +15,8 @@
 <section class="vc-panel" data-panel="admin"><h2>Volunteer Administration</h2><p class="vc-muted">Review submitted service hours. Approval updates the volunteer's verified service total and milestone progress.</p><div id="vc-review-list"></div></section>
 </main><footer class="site-footer"><div class="wrap"><div class="footer-bottom"><span>© 2026 CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · COMMUNITY VOLUNTEER CENTER 31.0</span></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/supabase-client.js"></script><script src="assets/js/v3.js" defer></script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/tacoma-data.js" defer></script><script src="assets/js/v3.js" defer></script>
 <script>
 (()=>{"use strict";
 const URL="https://cevylpnoexugwgygvtgu.supabase.co",KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-",db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),split=s=>s.split(",").map(x=>x.trim()).filter(Boolean).slice(0,30),say=(id,msg,ok=false)=>{const x=$(id);x.textContent=msg;x.className="vc-status "+(ok?"success":"error")},fmt=d=>new Date(d).toLocaleString(),safeDate=d=>new Date(d).toLocaleDateString();
