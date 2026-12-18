@@ -80,11 +80,13 @@
           visibility: String(data.get("visibility") || "public"), owner_id: user.id, status: "active"
         }).select("id").single();
         if (result.error) { status.textContent = result.error.message; return; }
+        const ownerMembership = await db.from("group_members").insert({group_id:result.data.id,user_id:user.id,role:"member",status:"active"});
+        if (ownerMembership.error) { status.textContent = "Group created, but owner membership could not be initialized: " + ownerMembership.error.message; return; }
         await db.from("member_activity").insert({actor_id:user.id,activity_type:"group_created",group_id:result.data.id,summary:"Created a community group",visibility:"public"});
         await loadGroups();
       });
 
-      box.addEventListener("click", async event => {
+      box.onclick = async event => {
         const join = event.target.closest("[data-group-join]");
         const open = event.target.closest("[data-group-open]");
         if (join) {
@@ -96,7 +98,7 @@
         } else if (open) {
           await openGroup(open.dataset.groupOpen);
         }
-      });
+      };
     }
 
     async function openGroup(groupId) {
