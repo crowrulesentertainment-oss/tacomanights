@@ -185,6 +185,7 @@ const SUPABASE_KEY="sb_publishable_kiLbysK9lxAvHvf1hFKI0g_1mF5R2CE";
 const MEDIA_URL="https://cevylpnoexugwgygvtgu.supabase.co";
 const MEDIA_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
 const MEDIA_FUNCTION=MEDIA_URL+"/functions/v1/tacoma-nights-remote-media";
+const mediaClient=window.supabase.createClient(MEDIA_URL,MEDIA_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 let currentUser=null,currentSession=null,currentProfile=null,assignments=[],episodesById={},uploads=[],activeUpload=null;
@@ -425,9 +426,8 @@ $("upload-form").addEventListener("submit",async e=>{
  try{
   const prepared=await mediaRequest("create-upload",{assignment_id:assignment.id,filename:file.name,mime_type:file.type||"application/octet-stream",file_size:file.size});path=prepared.path;
   setStatus("upload-status","Uploading to CrowRules Entertainment Supabase Storage…");
-  const target=prepared.signedUrl.startsWith("http")?prepared.signedUrl:MEDIA_URL+prepared.signedUrl;
-  const sent=await fetch(target,{method:"POST",headers:{"Content-Type":file.type||"application/octet-stream","x-upsert":"false"},body:file});
-  if(!sent.ok)throw new Error((await sent.text().catch(()=>""))||"The secure file upload failed ("+sent.status+").");
+  const sent=await mediaClient.storage.from("tacoma-nights-clips").uploadToSignedUrl(prepared.path,prepared.token,file,{contentType:file.type||"application/octet-stream",upsert:false});
+  if(sent.error)throw new Error(sent.error.message||"The secure CrowRules upload failed.");
   setStatus("upload-status","File uploaded. Saving your Tacoma Nights submission record…");
   const row=await sb.from("tn_production_uploads").insert({episode_id:assignment.episode_id,assignment_id:assignment.id,uploader_id:currentUser.id,title:$("upload-title").value.trim(),notes:$("upload-notes").value.trim()||null,storage_path:path,original_filename:file.name,mime_type:file.type||null,file_size:file.size,status:"submitted"}).select("id").single();
   if(row.error)throw new Error("The file uploaded, but its submission record could not be saved: "+friendlyError(row.error));
