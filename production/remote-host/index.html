@@ -192,7 +192,7 @@ async function openWorkspace(session){
  $("welcome").textContent="WELCOME, "+(currentProfile.display_name||currentUser.email||"CREW MEMBER").toUpperCase()+".";
  $("profile-line").textContent=(currentProfile.role||"Crew").replaceAll("_"," ")+" · Your assignments, segment uploads, and producer feedback.";
  await loadWorkspace();
- if(["super_admin","admin","executive_producer","producer"].includes(currentProfile.role)){show("admin-tab");await loadAdminDesk();}
+ if(currentProfile.role==="admin"){show("admin-tab");await loadAdminDesk();}
 }
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
@@ -250,7 +250,7 @@ async function loadAdminDesk(){
 }
 $("admin-episode-form").addEventListener("submit",async e=>{
  e.preventDefault();
- if(!["super_admin","admin","executive_producer","producer"].includes(currentProfile?.role)){setStatus("episode-create-status","Your role cannot create episodes.","error");return;}
+ if(currentProfile?.role!=="admin"){setStatus("episode-create-status","Only a production administrator can create episodes.","error");return;}
  const btn=$("episode-create-btn");btn.disabled=true;setStatus("episode-create-status","Creating episode…");
  const premiere=$("episode-premiere").value;
  const payload={episode_number:$("episode-number").value.trim(),title:$("episode-title").value.trim(),topic:$("episode-topic").value.trim()||null,premiere_at:premiere?new Date(premiere).toISOString():null,status:$("episode-status").value,created_by:currentUser.id};
@@ -278,7 +278,7 @@ async function loadEpisodeDropdown(selectId){
 }
 $("admin-assignment-form").addEventListener("submit",async e=>{
  e.preventDefault();
- if(!["super_admin","admin","executive_producer","producer"].includes(currentProfile?.role)){setStatus("admin-status","Your role cannot create assignments.","error");return;}
+ if(currentProfile?.role!=="admin"){setStatus("admin-status","Only a production administrator can create assignments.","error");return;}
  const btn=$("admin-submit");btn.disabled=true;setStatus("admin-status","Creating assignment…");
  const due=$("admin-due").value;
  const selected=$("admin-assignee").value;
