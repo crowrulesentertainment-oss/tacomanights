@@ -12,6 +12,37 @@
 <link rel="stylesheet" href="assets/css/v3.css">
 <link rel="stylesheet" href="assets/css/platform.css">
 <style>
+/* Streaming-service inspired Season 1 experience */
+body{background:#08090d}
+.subhero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 30%,rgba(170,20,48,.38),transparent 42%),linear-gradient(110deg,#08090d 5%,#171018 58%,#300b18 100%);min-height:310px}
+.subhero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 75%),linear-gradient(0deg,#08090d,transparent 48%)}
+.subhero .wrap{padding-top:62px;padding-bottom:66px}
+.subhero h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(3.5rem,9vw,7rem);line-height:.86;letter-spacing:.015em;text-transform:uppercase;max-width:850px}
+.subhero p:not(.breadcrumb):not(.eyebrow){max-width:620px;color:#d0cbd0}
+.season-hero{position:relative;min-height:260px;padding:30px;border:1px solid rgba(255,255,255,.09);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 82% 35%,rgba(178,24,54,.35),transparent 42%),linear-gradient(105deg,#171218,#090a0e 72%);box-shadow:0 24px 70px rgba(0,0,0,.32)}
+.season-kicker{color:#f1b9c4}
+.season-copy h2{font-size:clamp(3rem,7vw,6rem);letter-spacing:.01em}
+.season-stamp{background:linear-gradient(145deg,rgba(155,18,47,.42),rgba(0,0,0,.3));border-color:rgba(220,48,78,.55)}
+.playlist-shell{margin-top:32px;border:0;border-radius:14px;background:#111216;box-shadow:0 22px 70px rgba(0,0,0,.5)}
+.playlist-head{padding:22px 24px;background:linear-gradient(90deg,#241018,#111216)}
+.playlist-head h3{font-size:2rem}
+.playlist-frame{aspect-ratio:16/9}
+.streaming-shelf{margin-top:42px}
+.shelf-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.shelf-heading h3{font-family:"Barlow Condensed",sans-serif;font-size:2rem;text-transform:uppercase;margin:0}
+.shelf-heading p{color:var(--muted,#aeb2bd);margin:0;font-size:.85rem}
+.shelf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shelf-card{display:block;min-height:170px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:0;background:#141318;color:#fff;text-decoration:none;transition:transform .2s ease,border-color .2s ease}
+.shelf-card:hover{transform:translateY(-4px);border-color:rgba(220,48,78,.8)}
+.shelf-art{height:112px;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-size:3.3rem;font-weight:900;letter-spacing:.06em;background:radial-gradient(circle at 70% 25%,rgba(220,38,72,.55),transparent 35%),linear-gradient(125deg,#32101d,#121116 72%)}
+.shelf-card:nth-child(2) .shelf-art{background:radial-gradient(circle at 25% 30%,rgba(184,143,83,.3),transparent 35%),linear-gradient(125deg,#25202a,#101115)}
+.shelf-card:nth-child(3) .shelf-art{background:radial-gradient(circle at 70% 20%,rgba(112,120,142,.35),transparent 35%),linear-gradient(125deg,#1a2630,#101115)}
+.shelf-copy{padding:12px 14px}
+.shelf-copy strong{display:block;font-size:.98rem}
+.shelf-copy span{display:block;color:var(--muted,#aeb2bd);font-size:.8rem;margin-top:4px}
+.season-notes{gap:14px}
+.season-notes .info-card{background:linear-gradient(145deg,#17151a,#0e0f13);border:1px solid rgba(255,255,255,.09);border-radius:10px}
+@media(max-width:760px){.season-hero{padding:22px}.shelf-grid{grid-template-columns:1fr}.shelf-card{min-height:150px}.shelf-art{height:100px}.shelf-heading{align-items:flex-start;flex-direction:column}}
 .season-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:28px;align-items:center}
 .season-kicker{display:inline-flex;align-items:center;gap:9px;color:#f2c7ce;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .season-kicker:before{content:"";width:28px;height:2px;background:#b91f3b}
@@ -52,6 +83,13 @@
 <div class="playlist-head"><div><h3>Season 1 Playlist</h3><p>Official CrowRules TV playlist · Select an episode in the player</p></div><a class="btn btn-secondary" href="https://www.youtube.com/playlist?list=PLYK7RQq4_mhw" target="_blank" rel="noopener">Open playlist ↗</a></div>
 <div class="playlist-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLYK7RQq4_mhw" title="Tacoma Nights Season 1 episode playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 </div>
+<section class="streaming-shelf" aria-label="Explore Tacoma Nights">
+<div class="shelf-heading"><h3>Explore the Tacoma Nights universe</h3><p>Choose where to go next</p></div>
+<div class="shelf-grid">
+<a class="shelf-card" href="https://www.youtube.com/playlist?list=PLYK7RQq4_mhw" target="_blank" rel="noopener"><div class="shelf-art">01</div><div class="shelf-copy"><strong>Season 1 Collection</strong><span>All available episodes in the official playlist ↗</span></div></a>
+<a class="shelf-card" href="schedule.html"><div class="shelf-art">ON AIR</div><div class="shelf-copy"><strong>What's Coming Up</strong><span>Explore the Tacoma Nights schedule</span></div></a>
+<a class="shelf-card" href="community.html"><div class="shelf-art">253</div><div class="shelf-copy"><strong>Your Place in the 253</strong><span>Join the community and take part</span></div></a>
+</div></section>
 <div class="season-notes">
 <article class="info-card"><p class="eyebrow">The flagship</p><h3>Tacoma Nights</h3><p>Community programming, local voices and stories from Tacoma, Pierce County and the South Sound.</p></article>
 <article class="info-card"><p class="eyebrow">Watch anywhere</p><h3>Pick your episode</h3><p>Use the playlist controls to browse the available Season 1 videos and choose what you want to watch next.</p></article>
