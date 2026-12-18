@@ -22,3 +22,20 @@ select verification_code,learner_name,course_id,issued_at,expires_at,
  case when revoked_at is not null then 'revoked' when expires_at is not null and expires_at<=now() then 'expired' else 'valid' end as credential_status
 from public.cr_academy_certificates_18 where is_public=true;
 grant select on public.cr_academy_public_certificate_verification_33 to anon,authenticated;
+
+create or replace function public.cr33_guard_certificate_update() returns trigger language plpgsql set search_path='' as $$
+begin
+ if not (select public.crowrules_is_admin()) then
+  if new.id is distinct from old.id or new.certificate_code is distinct from old.certificate_code
+   or new.verification_code is distinct from old.verification_code or new.user_id is distinct from old.user_id
+   or new.course_id is distinct from old.course_id or new.learner_name is distinct from old.learner_name
+   or new.issued_at is distinct from old.issued_at or new.expires_at is distinct from old.expires_at
+   or new.revoked_at is distinct from old.revoked_at or new.revoked_by is distinct from old.revoked_by
+   or new.revocation_reason is distinct from old.revocation_reason then
+   raise exception 'Only administrators may modify protected certificate fields';
+  end if;
+ end if;
+ return new;
+end $$;
+drop trigger if exists cr33_guard_certificate_update on public.cr_academy_certificates_18;
+create trigger cr33_guard_certificate_update before update on public.cr_academy_certificates_18 for each row execute function public.cr33_guard_certificate_update();
