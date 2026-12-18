@@ -95,10 +95,16 @@ async function refresh(){
  for(const x of [ir,tr,vr,mr,or])if(x.error)console.warn(x.error);
  initiatives=ir.data||[];opportunities=or.data||[];
  const tasks=tr.data||[],apps=vr.data||[],metrics=mr.data||[];
- $("stat-projects").textContent=initiatives.filter(x=>!["completed","cancelled"].includes(x.status)).length;
- $("stat-volunteers").textContent=apps.length;$("stat-metrics").textContent=metrics.length;$("stat-tasks").textContent=tasks.filter(x=>x.status!=="done"&&x.status!=="completed").length;
+ const myOpp=opportunities.filter(o=>orgIds.includes(o.organization_id));
+ const selectedOrgIds=currentOrg?[currentOrg]:orgIds;
+ const selectedInitiatives=initiatives.filter(i=>selectedOrgIds.includes(i.organization_a_id)||selectedOrgIds.includes(i.organization_b_id));
+ const selectedTasks=tasks.filter(t=>selectedInitiatives.some(i=>i.id===t.initiative_id));
+ const selectedApps=apps.filter(a=>myOpp.some(o=>o.id===a.opportunity_id&&selectedOrgIds.includes(o.organization_id)));
+ const selectedMetrics=metrics.filter(m=>selectedOrgIds.includes(m.organization_id));
+ $("stat-projects").textContent=selectedInitiatives.filter(x=>!["completed","cancelled"].includes(x.status)).length;
+ $("stat-volunteers").textContent=selectedApps.length;$("stat-metrics").textContent=selectedMetrics.length;$("stat-tasks").textContent=selectedTasks.filter(x=>x.status!=="done"&&x.status!=="completed").length;
  $("org-list").innerHTML=orgs.map(o=>'<div class="portal-row"><div><strong>'+esc(o.name)+'</strong><p>'+esc(o.category)+' · '+esc(o.verification_status)+'</p><span class="portal-badge">'+esc(o.status)+'</span></div></div>').join("");
- const activity=[...metrics.slice(0,3).map(x=>({label:"Impact: "+x.metric_name,when:x.created_at})),...tasks.slice(0,3).map(x=>({label:"Task: "+x.title,when:x.due_at||x.created_at})),...apps.slice(0,3).map(x=>({label:"Volunteer application · "+x.status,when:x.created_at}))].sort((a,b)=>new Date(b.when)-new Date(a.when)).slice(0,7);
+ const activity=[...selectedMetrics.slice(0,3).map(x=>({label:"Impact: "+x.metric_name,when:x.created_at})),...selectedTasks.slice(0,3).map(x=>({label:"Task: "+x.title,when:x.due_at||x.created_at})),...selectedApps.slice(0,3).map(x=>({label:"Volunteer application · "+x.status,when:x.created_at}))].sort((a,b)=>new Date(b.when)-new Date(a.when)).slice(0,7);
  $("activity-list").innerHTML=activity.length?activity.map(x=>'<div class="portal-row"><div><strong>'+esc(x.label)+'</strong><p>'+esc(dt(x.when))+'</p></div></div>').join(""):'<div class="portal-empty">Your partner activity will appear here.</div>';
  selectProjects("task-project");selectProjects("message-project");selectProjects("opportunity-project");selectProjects("impact-project");
  $("project-list").innerHTML=initiatives.length?initiatives.map(i=>{
