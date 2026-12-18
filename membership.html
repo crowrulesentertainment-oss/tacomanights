@@ -14,6 +14,7 @@ main{width:min(1120px,calc(100% - 32px));margin:auto;display:grid;grid-template-
 h2{font:800 2.5rem/1 "Barlow Condensed";text-transform:uppercase;margin:0 0 8px}.sub{font-size:.85rem;color:var(--muted);margin:0 0 24px}.field{display:grid;gap:7px;margin:16px 0}.field label{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d9dbe0}.field input{width:100%;padding:14px 15px;background:#080a10;border:1px solid #ffffff2c;border-radius:0;color:white;font:inherit;outline:none}.field input:focus{border-color:var(--red2);box-shadow:0 0 0 3px #df526a22}.primary{width:100%;padding:15px;background:var(--red);border:1px solid var(--red);color:white;font:900 .72rem "DM Sans";letter-spacing:.15em;text-transform:uppercase;cursor:pointer;margin-top:10px}.primary:hover{background:#c32d49}.primary:disabled{opacity:.6;cursor:wait}.message{min-height:28px;margin:14px 0 0;font-size:.82rem;color:var(--gold)}.muted-link{display:block;text-align:center;margin-top:17px;font-size:.8rem}.hidden{display:none!important}.member-summary{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.member-summary dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}.member-summary dt{font-size:.62rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.member-summary dd{margin:3px 0 0;font-weight:700}.foot{text-align:center;padding:20px;color:#858a94;font-size:.7rem;border-top:1px solid var(--line)}
 @media(max-width:800px){main{grid-template-columns:1fr;gap:32px;padding:45px 0}.intro h1{font-size:clamp(4rem,16vw,6rem)}}@media(max-width:480px){.top{padding:18px}.panel{padding:22px}.tabs button{font-size:.62rem}}
 </style>
+<link rel="stylesheet" href="assets/css/platform.css">
 </head>
 <body>
 <header class="top"><a class="brand" href="home.html">Tacoma Nights<small>Your City · Your Stories · Your World</small></a><nav><a href="home.html">← Home</a>　<a href="members.html">Member hub ↗</a></nav></header>
@@ -31,5 +32,7 @@ h2{font:800 2.5rem/1 "Barlow Condensed";text-transform:uppercase;margin:0 0 8px}
 </main>
 <footer class="foot">© <span id="year"></span> CrowRules Entertainment · Tacoma Nights</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/membership-auth.js"></script>
+<script src="assets/js/platform-shell.js" defer></script>
 </body></html>

@@ -39,6 +39,7 @@
 @media(max-width:780px){.landmark-grid{grid-template-columns:1fr 1fr}.landmark-rainier{grid-column:1/-1;min-height:250px}}
 @media(max-width:560px){.landmark-strip{padding:68px 0 25px}.landmark-grid{grid-template-columns:1fr}.landmark-card,.landmark-rainier{grid-column:auto;min-height:235px}.photo-credit{line-height:1.7}}
 \n</style>
+<link rel="stylesheet" href="assets/css/platform.css">
 </head>
 <body>
 <div class="topline" id="topline"></div>
@@ -98,4 +99,5 @@
 <script>
 (()=>{const menu=document.getElementById('menuToggle'),nav=document.getElementById('primaryNav');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}})}const line=document.getElementById('topline');const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(line)line.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',progress,{passive:true});progress();document.getElementById('year').textContent=new Date().getFullYear();const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'))})();
 </script>
-<script src="assets/js/site-navigation.js"></script></body></html>
+<script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+</body></html>

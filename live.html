@@ -44,6 +44,7 @@
 @media(max-width:850px){.live-layout{grid-template-columns:1fr}.chat-frame{min-height:260px}.program-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.command-hero{min-height:360px}.countdown-panel{padding:20px}.countdown-grid{gap:7px}.time-unit{padding:14px 4px}.time-unit span{font-size:8px}.panel-top{padding:15px}.player-placeholder{min-height:230px}}
 </style>
+<link rel="stylesheet" href="assets/css/platform.css">
 </head>
 <body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button>
@@ -66,6 +67,7 @@
 </main>
 <footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. Many stories. A community connected.</p></div><div class="footer-links"><a href="shows.html">Shows</a><a href="episodes.html">Episodes</a><a href="live.html">Live</a><a href="schedule.html">Schedule</a><a href="community.html">Community</a><a href="partners.html">Partners</a></div><div class="footer-bottom">© <span data-year></span> CROWRULES ENTERTAINMENT · TACOMA, WASHINGTON</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
 <script>
 (() => {
  const SUPABASE_URL="https://cevylpnoexugwgygvtgu.supabase.co";
@@ -121,4 +123,5 @@
  setInterval(drawCountdown,1000);
  addEventListener("pagehide",()=>sb.removeChannel(channel));
 })();
-</script><script src="assets/js/site-navigation.js"></script></body></html>
+</script><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+</body></html>
