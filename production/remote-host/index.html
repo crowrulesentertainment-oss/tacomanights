@@ -90,6 +90,11 @@
   <div class="eyebrow">PRODUCER WORKSPACE</div><h3>CREATE A REMOTE ASSIGNMENT</h3>
   <p>Assign a segment brief to an approved remote host or contributor. The recipient will see it in their private assignment list.</p>
   <div class="panel" style="margin-bottom:18px">
+   <div class="eyebrow">CREW ACCESS REVIEW</div><h3>APPROVE REMOTE HOST ACCOUNTS</h3>
+   <p>New accounts stay pending until a site administrator approves them. Approved crew members can receive assignments and upload production files.</p>
+   <div id="pending-crew-list" class="cards"><div class="empty">Loading account requests…</div></div>
+  </div>
+  <div class="panel" style="margin-bottom:18px">
    <div class="eyebrow">EPISODE MANAGEMENT</div><h3>CREATE A PRODUCTION EPISODE</h3>
    <p>Add the episode here first. It will immediately become available in the assignment dropdown.</p>
    <form id="admin-episode-form" class="form-grid">
@@ -181,7 +186,7 @@ async function openWorkspace(session){
  let p=await sb.from("tn_production_profiles").select("id,email,display_name,role,segment_interests,skills").eq("id",currentUser.id).maybeSingle();
  if(!p.error&&!p.data){await sb.rpc("tn_request_remote_host_account",{p_display_name:currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"Remote Host"});p=await sb.from("tn_production_profiles").select("id,email,display_name,role,segment_interests,skills").eq("id",currentUser.id).maybeSingle();}
  if(p.error){setStatus("login-status","Could not verify your production profile: "+friendlyError(p.error),"error");show("login-view");hide("signout");return;}
- if(!p.data||p.data.role==="pending"){ $("pending-name").textContent=p.data?.display_name?("Account: "+p.data.display_name):"Your production profile is not activated.";show("pending-view");return;}
+ if(!p.data||!["crew","producer","admin"].includes(p.data.role)){ $("pending-name").textContent=p.data?.role==="suspended"?"Your production access is currently suspended. Contact the production team.":(p.data?.display_name?("Account: "+p.data.display_name+" · Awaiting production approval."):"Your production profile is not activated.");show("pending-view");return;}
  currentProfile=p.data;
  show("dashboard");
  $("welcome").textContent="WELCOME, "+(currentProfile.display_name||currentUser.email||"CREW MEMBER").toUpperCase()+".";
@@ -227,15 +232,20 @@ function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const act
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 async function loadAdminDesk(){
  const [profiles,eps]=await Promise.all([
-  sb.from("tn_production_profiles").select("id,display_name,email,role").in("role",["crew","producer","admin"]).order("display_name"),
+  sb.from("tn_production_profiles").select("id,display_name,email,role,created_at").order("created_at",{ascending:true}),
   sb.from("tn_production_episodes").select("id,episode_number,title,premiere_at,status").order("created_at",{ascending:false})
  ]);
  if(profiles.error){setStatus("admin-status","Could not load approved production accounts: "+friendlyError(profiles.error),"error");return;}
  if(eps.error){setStatus("admin-status","Could not load episodes: "+friendlyError(eps.error),"error");return;}
- const eligible=profiles.data||[];
+ const allProfiles=profiles.data||[];
+ const eligible=allProfiles.filter(p=>["crew","producer","admin"].includes(p.role));
+ const pending=allProfiles.filter(p=>p.role==="pending");
+ $("pending-crew-list").innerHTML=pending.length?pending.map(p=>'<article class="assignment"><div class="assignment-top"><div><h3>'+safe(p.display_name||"Remote host")+'</h3><p>'+safe(p.email||"No email on file")+'</p><span class="tag gold">PENDING APPROVAL</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-approve-crew="'+safe(p.id)+'">APPROVE CREW</button><button class="btn secondary" data-suspend-crew="'+safe(p.id)+'">DECLINE</button></div></div></article>').join(""):'<div class="empty"><strong>NO PENDING REQUESTS</strong>New remote host account requests will appear here.</div>';
+ $("pending-crew-list").querySelectorAll("[data-approve-crew]").forEach(b=>b.addEventListener("click",()=>reviewCrewProfile(b.dataset.approveCrew,"crew",b)));
+ $("pending-crew-list").querySelectorAll("[data-suspend-crew]").forEach(b=>b.addEventListener("click",()=>reviewCrewProfile(b.dataset.suspendCrew,"suspended",b)));
  const options=eligible.map(p=>'<option value="user|'+safe(p.id)+'">'+safe(p.display_name||p.email||"Production account")+' · '+safe((p.role||"").replaceAll("_"," "))+'</option>').join("");
  $("admin-assignee").innerHTML='<option value="">Choose an approved Tacoma Nights host</option>'+options;
- setStatus("admin-status",eligible.length+" approved production accounts available. Pending accounts are excluded until approved by a site administrator.");
+ setStatus("admin-status",eligible.length+" approved production accounts available · "+pending.length+" pending access requests.");
  $("admin-episode").innerHTML='<option value="">Choose an episode</option>'+(eps.data||[]).map(ep=>'<option value="'+safe(ep.id)+'">'+safe(ep.episode_number)+" · "+safe(ep.title)+" · "+safe(ep.status)+'</option>').join("");
 }
 $("admin-episode-form").addEventListener("submit",async e=>{
@@ -251,6 +261,14 @@ $("admin-episode-form").addEventListener("submit",async e=>{
  await loadEpisodeDropdown(r.data.id);
  setStatus("episode-create-status","Episode "+r.data.episode_number+" created and added to the assignment dropdown.","success");
 });
+async function reviewCrewProfile(profileId,role,button){
+ if(!["admin","producer"].includes(currentProfile?.role) && currentProfile?.role!=="admin"){setStatus("admin-status","Only production administrators can review crew access.","error");return;}
+ button.disabled=true;
+ const result=await sb.from("tn_production_profiles").update({role,updated_at:new Date().toISOString()}).eq("id",profileId).select("id").maybeSingle();
+ if(result.error){button.disabled=false;setStatus("admin-status","Account review failed: "+friendlyError(result.error),"error");return;}
+ setStatus("admin-status",role==="crew"?"Remote host approved. They can now sign in and receive assignments.":"Remote host request declined.","success");
+ await loadAdminDesk();
+}
 async function loadEpisodeDropdown(selectId){
  const eps=await sb.from("tn_production_episodes").select("id,episode_number,title,premiere_at,status").eq("created_by",currentUser.id).order("created_at",{ascending:false});
  if(eps.error){setStatus("admin-status","Episode list could not be refreshed: "+friendlyError(eps.error),"error");return;}
