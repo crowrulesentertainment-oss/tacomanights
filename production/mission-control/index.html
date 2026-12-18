@@ -191,7 +191,16 @@ $("record-form").addEventListener("submit",async e=>{
 });
 async function handleAction(action,id,value){
  if(action==="submission"){const r=await sb.from("tn_submissions").update({status:value,reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();if(r.error||!r.data){alert(r.error?.message||"No submission updated.");return;}if(document.querySelector(".view.active")?.id==="view-contact")await loadContact();else await loadSubmissions();return;}
- if(action==="application"){const r=await sb.from("tn_submissions").update({status:value,reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();if(r.error||!r.data){alert(r.error?.message||"No application updated.");return;}await loadContributors();return;}
+ if(action==="application"){
+  const app=(cache.apps||[]).find(x=>x.id===id);
+  const r=await sb.from("tn_submissions").update({status:value,reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();
+  if(r.error||!r.data){alert(r.error?.message||"No application updated.");return;}
+  if(value==="approved"&&app?.submitter_email&&can("contributors","update")){
+   const p=await sb.from("tn_production_profiles").update({role:"crew",updated_at:new Date().toISOString()}).ilike("email",app.submitter_email.trim()).eq("role","pending").select("id");
+   if(p.error)alert("Application approved, but profile activation failed: "+p.error.message);
+  }
+  await loadContributors();return;
+ }
  if(action==="member"){if(value==="admin"&&!isAdmin){alert("Only the Main Administrator can grant the admin role.");return;}if(!confirm("Change this member's role to "+value+"?"))return;const r=await sb.from("tn_production_profiles").update({role:value,updated_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();if(r.error||!r.data){alert(r.error?.message||"No profile updated.");return;}await loadContributors();return;}
  if(action==="post"||action==="comment"){const table=action==="post"?"community_posts":"community_comments";const r=await sb.from(table).update({status:value,...(action==="post"?{updated_at:new Date().toISOString()}:{})}).eq("id",id).select("id").maybeSingle();if(r.error||!r.data){alert(r.error?.message||"No moderation record updated.");return;}await loadModeration();return;}
  if(action==="report"){const r=await sb.from("community_reports").update({status:value,moderator_id:user.id,resolved_at:["resolved","dismissed"].includes(value)?new Date().toISOString():null}).eq("id",id).select("id").maybeSingle();if(r.error||!r.data){alert(r.error?.message||"No report updated.");return;}await loadModeration();return;}
