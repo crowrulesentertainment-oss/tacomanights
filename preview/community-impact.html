@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d">
+<meta name="description" content="Explore verified community projects, published partner impact reports and measurable local outcomes across Tacoma and the South Sound.">
+<title>Community Impact | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v3.css">
+<style>
+.impact-hero{padding:68px 0 56px;background:linear-gradient(90deg,#07080cf5,#08090da8),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85") center 45%/cover;border-bottom:1px solid var(--line)}
+.impact-hero h1{font:900 clamp(3.8rem,9vw,7.5rem)/.82 "Barlow Condensed";text-transform:uppercase;margin:18px 0}.impact-hero h1 span{color:var(--gold)}
+.impact-hero p:not(.eyebrow){max-width:740px;color:#d1d4db;line-height:1.8}
+.impact-shell{max-width:1320px;margin:auto;padding:44px 24px 90px}.impact-section{margin:0 0 52px}.impact-section>h2{font:800 2.5rem "Barlow Condensed";text-transform:uppercase;margin:0 0 8px}.impact-lede{color:var(--muted);line-height:1.7;margin:0 0 22px}
+.impact-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.impact-kpi,.impact-card,.report-card{background:linear-gradient(145deg,#171a23,#0b0d12);border:1px solid var(--line);padding:22px;min-width:0}.impact-kpi strong{display:block;font:900 clamp(2rem,4vw,3.3rem)/1 "Barlow Condensed";color:var(--gold)}.impact-kpi span{display:block;color:#c5c9d1;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.impact-filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.impact-filters input,.impact-filters select{background:#10131a;border:1px solid var(--line);color:#fff;padding:12px 14px;min-width:180px;font:inherit}
+.impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.impact-card h3,.report-card h3{font:800 1.8rem/1.05 "Barlow Condensed";text-transform:uppercase;margin:10px 0}.impact-card p,.report-card p{color:#c1c5cd;line-height:1.7;font-size:.88rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.impact-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--gold);font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.impact-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.impact-tags span{border:1px solid #ffffff26;padding:6px 9px;color:#e2e4e8;font-size:.68rem}
+.impact-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.impact-metrics div{background:#090b10;padding:10px}.impact-metrics strong{display:block;color:var(--gold);font-size:1.15rem}.impact-metrics small{color:#aeb4bf;font-size:.65rem;text-transform:uppercase}
+.report-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.report-card details{margin-top:14px}.report-card summary{cursor:pointer;color:var(--gold);font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}.report-json{display:grid;gap:8px;margin-top:12px}.report-json div{padding:10px;background:#090b10;color:#d7dae0;font-size:.8rem;overflow-wrap:anywhere}
+.impact-empty{border:1px dashed #ffffff30;padding:28px;color:var(--muted);text-align:center;grid-column:1/-1}.impact-note{border-left:3px solid var(--gold);background:#151821;padding:18px;color:#c8ccd4;line-height:1.7;margin-top:24px}
+@media(max-width:850px){.impact-kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.impact-grid,.report-list{grid-template-columns:1fr}.impact-shell{padding:32px 16px 70px}.impact-hero{padding:52px 0 40px}}
+</style>
+</head>
+<body>
+<div class="topline" id="topline"></div>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html" aria-current="page">Impact</a><a href="about.html">About</a><a class="nav-cta" href="community.html">Get involved ↗</a></nav></div></header>
+<main>
+<section class="impact-hero"><div class="wrap"><p class="eyebrow">TACOMA · PIERCE COUNTY · SOUTH SOUND</p><h1>COMMUNITY<br><span>IN ACTION.</span></h1><p>Real projects. Shared effort. Measurable outcomes. Explore community initiatives approved for public sharing and annual impact reports published by Tacoma Nights.</p></div></section>
+<div class="impact-shell">
+<section class="impact-section"><p class="eyebrow">The regional picture</p><h2>Impact at a glance</h2><p class="impact-lede">These totals are calculated from approved public project records. They are not estimates of all community activity.</p>
+<div class="impact-kpis" id="impact-kpis"><div class="impact-empty">Loading published impact totals…</div></div>
+</section>
+<section class="impact-section"><p class="eyebrow">Stories from the 253</p><h2>Published community projects</h2><p class="impact-lede">Discover collaborative work shared by participating organizations. Only approved public stories appear here.</p>
+<div class="impact-filters"><input id="project-search" type="search" placeholder="Search projects, partners or stories" aria-label="Search projects"><select id="region-filter" aria-label="Filter by region"><option value="">All regions</option></select><select id="category-filter" aria-label="Filter by category"><option value="">All categories</option></select></div>
+<div class="impact-grid" id="project-grid"><div class="impact-empty">Loading approved community projects…</div></div>
+</section>
+<section class="impact-section"><p class="eyebrow">Accountability and transparency</p><h2>Annual impact reports</h2><p class="impact-lede">Read the published yearly summaries, including their methodology, regional highlights and reported metrics.</p>
+<div class="report-list" id="report-list"><div class="impact-empty">Loading published reports…</div></div>
+<div class="impact-note">Community impact figures are reported by participating organizations and reviewed before public publication. Reporting methods and evidence vary by project. Figures should be read with the context provided in each published report and project story.</div>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div><div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div><div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Community impact</a></div><div><h4>Connect</h4><a href="partner-portal.html">Partner portal</a><a href="community.html">Get involved</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · COMMUNITY IMPACT</span></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/v3.js" defer></script>
+<script>
+(()=>{
+"use strict";
+const URL="https://cevylpnoexugwgygvtgu.supabase.co",KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-",db=window.supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>Number(v||0).toLocaleString("en-US",{maximumFractionDigits:1});
+let projects=[];
+function metricCards(data){
+ const items=[["published_initiatives","Published initiatives"],["regions_represented","Regions represented"],["participating_organizations","Participating organizations"],["people_reached","People reached"],["volunteers","Volunteer contributions"],["events_held","Events held"],["resources_distributed","Resources distributed"]];
+ $("impact-kpis").innerHTML=items.map(([key,label])=>'<div class="impact-kpi"><strong>'+num(data?.[key])+'</strong><span>'+label+'</span></div>').join("");
+}
+function projectCard(p){
+ const metrics=p.impact_metrics&&typeof p.impact_metrics==="object"?Object.entries(p.impact_metrics):[];
+ return '<article class="impact-card"><div class="impact-meta"><span>'+esc(p.region||"South Sound")+'</span><span>·</span><span>'+esc(p.category||"Community project")+'</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.summary||"")+'</p><p>'+esc(p.story||"")+'</p><div class="impact-tags">'+(p.participating_organizations||[]).map(x=>'<span>'+esc(x)+'</span>').join("")+'</div>'+(metrics.length?'<div class="impact-metrics">'+metrics.slice(0,6).map(([k,v])=>'<div><strong>'+esc(num(v))+'</strong><small>'+esc(k.replaceAll("_"," "))+'</small></div>').join("")+'</div>':"")+'<p class="impact-meta" style="margin-top:14px">Published '+esc(p.published_at?new Date(p.published_at).toLocaleDateString():"")+'</p></article>';
+}
+function renderProjects(){
+ const term=$("project-search").value.trim().toLowerCase(),region=$("region-filter").value,category=$("category-filter").value;
+ const rows=projects.filter(p=>(!region||p.region===region)&&(!category||p.category===category)&&(!term||[p.title,p.summary,p.story,p.region,p.category,...(p.participating_organizations||[])].join(" ").toLowerCase().includes(term)));
+ $("project-grid").innerHTML=rows.length?rows.map(projectCard).join(""):'<div class="impact-empty">No published projects match those filters.</div>';
+}
+function reportCard(r){
+ const highlights=Array.isArray(r.regional_highlights)?r.regional_highlights:[];
+ const metrics=r.metrics&&typeof r.metrics==="object"?Object.entries(r.metrics):[];
+ return '<article class="report-card"><div class="impact-meta"><span>Annual report</span><span>·</span><span>'+esc(r.report_year)+'</span></div><h3>'+esc(r.title)+'</h3><p>'+esc(r.executive_summary)+'</p><details><summary>Read methodology and results</summary><div class="report-json"><div><strong>Methodology</strong><br>'+esc(r.methodology||"Not provided")+'</div>'+highlights.map(h=>'<div><strong>'+esc(h.title||h.region||"Regional highlight")+'</strong><br>'+esc(h.summary||h.description||"")+'</div>').join("")+metrics.map(([k,v])=>'<div><strong>'+esc(k.replaceAll("_"," "))+'</strong><br>'+esc(typeof v==="object"?JSON.stringify(v):v)+'</div>').join("")+'</div></details><p class="impact-meta" style="margin-top:16px">Published '+esc(r.published_at?new Date(r.published_at).toLocaleDateString():"")+'</p></article>';
+}
+async function load(){
+ const [regional,stories,reports]=await Promise.all([
+  db.from("tn_partner_regional_impact_dashboard").select("*").maybeSingle(),
+  db.from("tn_partner_initiative_public_results").select("id,public_slug,title,summary,story,region,category,participating_organizations,impact_metrics,published_at").eq("status","approved").order("published_at",{ascending:false}).limit(100),
+  db.from("tn_partner_annual_impact_reports").select("id,report_year,title,executive_summary,methodology,regional_highlights,metrics,published_at").eq("status","published").order("report_year",{ascending:false}).limit(20)
+ ]);
+ if(regional.error)$("impact-kpis").innerHTML='<div class="impact-empty">Regional totals are temporarily unavailable.</div>';else metricCards(regional.data||{});
+ if(stories.error)$("project-grid").innerHTML='<div class="impact-empty">Published project stories are temporarily unavailable.</div>';
+ else{
+  projects=stories.data||[];
+  const regions=[...new Set(projects.map(p=>p.region).filter(Boolean))].sort(),categories=[...new Set(projects.map(p=>p.category).filter(Boolean))].sort();
+  $("region-filter").innerHTML='<option value="">All regions</option>'+regions.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+  $("category-filter").innerHTML='<option value="">All categories</option>'+categories.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");
+  renderProjects();
+ }
+ $("report-list").innerHTML=reports.error?'<div class="impact-empty">Published reports are temporarily unavailable.</div>':(reports.data||[]).length?reports.data.map(reportCard).join(""):'<div class="impact-empty">No annual impact reports have been published yet.</div>';
+}
+$("project-search").addEventListener("input",renderProjects);$("region-filter").addEventListener("change",renderProjects);$("category-filter").addEventListener("change",renderProjects);
+load().catch(()=>{$("impact-kpis").innerHTML='<div class="impact-empty">Impact information could not be loaded. Please try again later.</div>';$("project-grid").innerHTML='<div class="impact-empty">Project stories could not be loaded.</div>';$("report-list").innerHTML='<div class="impact-empty">Reports could not be loaded.</div>'});
+})();
+</script>
+</body></html>
