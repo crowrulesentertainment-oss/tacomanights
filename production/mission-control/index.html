@@ -982,21 +982,67 @@ renderHomepageModules();
 /* -------------------------------------------------------
    MODALS — UI ENTRY POINTS
 ------------------------------------------------------- */
-const modalTemplates={
-  "show-modal":["Add Show",`<p>Show creation will use the existing show/content records after schema verification.</p>`],
-  "segment-modal":["New Segment",`<p>Segment creation will be connected to the existing content metadata structure.</p>`],
-  "episode-modal":["New Episode",`<p>Episode creation will use the existing episode and content tables.</p>`],
-  "calendar-modal":["Add Calendar Item",`<p>Calendar items will be connected to tn_production_calendar.</p>`],
-  "contributor-modal":["Invite Contributor",`<p>Contributor invitations will use the existing authentication and membership workflow.</p>`],
-  "partner-modal":["Add Community Partner",`<p>Partner records will be connected to the approved partner directory.</p>`]
-};
+function mcModalField(id,label,type="text",required=true,placeholder=""){
+ return '<label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" '+(required?"required":"")+' placeholder="'+placeholder+'">';
+}
+function mcModalShowOptions(){
+ return '<option value="">Shared / unassigned</option>'+(mcShowsData||[]).map(s=>'<option value="'+s.id+'">'+mcEsc2(s.title)+'</option>').join("");
+}
 function openModal(id){
-  const data=modalTemplates[id];
-  if(!data)return;
-  byId("modal-title").textContent=data[0];
-  byId("modal-body").innerHTML=data[1]+
-    `<div class="notice">This action is not enabled yet. The existing database fields and permissions must be verified before writing records.</div>`;
-  byId("general-modal").classList.add("open");
+ const configs={
+  "show-modal":{page:"shows",title:"Add Show"},
+  "segment-modal":{page:"segments",title:"New Segment"},
+  "episode-modal":{page:"episodes",title:"New Episode"},
+  "calendar-modal":{page:"calendar",title:"Add Calendar Item"},
+  "approval-modal":{page:"approvals",title:"Submit for Editorial Review"}
+ };
+ if(id==="contributor-modal"){
+  if(!isMainAdmin){alert("New contributor accounts must be invited through the approved authentication workflow. Ask a Main Administrator to assign page roles after the person registers.");return;}
+  showView("access");return;
+ }
+ const cfg=configs[id];if(!cfg)return;
+ if(!mcCan(cfg.page,"create")){alert("Your role does not have permission to create items in "+cfg.page+".");return;}
+ byId("modal-title").textContent=cfg.title;
+ let html='<form id="mc-create-form" class="form-grid">';
+ if(id==="show-modal"){
+  html+=mcModalField("mc-new-title","Show title")+mcModalField("mc-new-key","Show key")+ '<div class="full">'+mcModalField("mc-new-schedule","Schedule label", "text",false)+'</div><div class="full"><label for="mc-new-description">Description</label><textarea id="mc-new-description" rows="3"></textarea></div>'+mcModalField("mc-new-premiere","Premiere date and time","datetime-local",false);
+ }else if(id==="segment-modal"){
+  html+=mcModalField("mc-new-name","Segment name")+mcModalField("mc-new-key","Segment key")+'<div><label for="mc-new-show">Show</label><select id="mc-new-show">'+mcModalShowOptions()+'</select></div>'+mcModalField("mc-new-order","Display order","number",false)+'<div class="full"><label for="mc-new-description">Description</label><textarea id="mc-new-description" rows="3"></textarea></div>';
+ }else if(id==="episode-modal"){
+  html+=mcModalField("mc-new-episode-number","Episode number")+mcModalField("mc-new-title","Episode title")+'<div><label for="mc-new-show">Show</label><select id="mc-new-show">'+mcModalShowOptions()+'</select></div>'+mcModalField("mc-new-season","Season number","number",false)+mcModalField("mc-new-premiere","Premiere date and time","datetime-local",false)+'<div class="full"><label for="mc-new-topic">Topic / synopsis</label><textarea id="mc-new-topic" rows="3"></textarea></div>';
+ }else if(id==="calendar-modal"){
+  html+=mcModalField("mc-new-title","Event title")+'<div><label for="mc-new-type">Event type</label><select id="mc-new-type"><option value="production">Production</option><option value="recording">Recording</option><option value="meeting">Meeting</option><option value="review">Review</option><option value="release">Release</option><option value="live">Live broadcast</option></select></div><div><label for="mc-new-show">Show</label><select id="mc-new-show">'+mcModalShowOptions()+'</select></div>'+mcModalField("mc-new-start","Starts at","datetime-local")+mcModalField("mc-new-end","Ends at","datetime-local",false)+mcModalField("mc-new-location","Location","text",false)+'<div class="full"><label for="mc-new-description">Description</label><textarea id="mc-new-description" rows="3"></textarea></div>';
+ }else{
+  html+=mcModalField("mc-new-title","Review title")+'<div><label for="mc-new-type">Content type</label><select id="mc-new-type"><option value="editorial">Editorial</option><option value="episode">Episode</option><option value="homepage">Homepage</option><option value="video">Video</option><option value="social">Social post</option><option value="other">Other</option></select></div>'+mcModalField("mc-new-content-id","Related content ID (optional)","text",false)+'<div class="full"><label for="mc-new-summary">Summary / review notes</label><textarea id="mc-new-summary" rows="4"></textarea></div>';
+ }
+ html+='<div class="full editor-actions"><button class="btn" type="submit">Save to Supabase</button><button class="btn secondary" type="button" id="mc-create-cancel">Cancel</button><span id="mc-create-status" class="admin-footnote" role="status"></span></div></form>';
+ byId("modal-body").innerHTML=html;
+ byId("mc-create-cancel").onclick=closeModal;
+ byId("mc-create-form").onsubmit=async e=>{
+  e.preventDefault();const button=e.currentTarget.querySelector('button[type="submit"]');const status=byId("mc-create-status");button.disabled=true;status.textContent="Saving…";
+  const val=x=>byId(x)?.value?.trim()||null;
+  const date=x=>val(x)?new Date(val(x)).toISOString():null;
+  let table,payload,refresh;
+  if(id==="show-modal"){
+   const title=val("mc-new-title");const key=(val("mc-new-key")||title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")).slice(0,80);
+   table="tn_shows";payload={title,show_key:key,description:val("mc-new-description")||"",schedule_label:val("mc-new-schedule"),premiere_at:date("mc-new-premiere"),status:"active",created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadShows;
+  }else if(id==="segment-modal"){
+   const name=val("mc-new-name");const key=(val("mc-new-key")||name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")).slice(0,80);
+   table="tn_segments";payload={name,segment_key:key,show_id:val("mc-new-show"),description:val("mc-new-description")||"",sort_order:Number(val("mc-new-order")||0),is_active:true,created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadSegments;
+  }else if(id==="episode-modal"){
+   table="tn_production_episodes";payload={episode_number:val("mc-new-episode-number"),title:val("mc-new-title"),topic:val("mc-new-topic"),show_id:val("mc-new-show"),season_number:val("mc-new-season")?Number(val("mc-new-season")):null,premiere_at:date("mc-new-premiere"),status:"idea",created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadEpisodes;
+  }else if(id==="calendar-modal"){
+   table="tn_production_calendar";payload={title:val("mc-new-title"),event_type:val("mc-new-type"),show_id:val("mc-new-show"),starts_at:date("mc-new-start"),ends_at:date("mc-new-end"),location:val("mc-new-location"),description:val("mc-new-description"),status:"scheduled",created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadCalendar;
+  }else{
+   table="tn_editorial_approvals";payload={title:val("mc-new-title"),content_type:val("mc-new-type"),content_id:val("mc-new-content-id"),summary:val("mc-new-summary"),status:"pending",submitted_by:mcUser.id,submitted_at:new Date().toISOString(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()};refresh=mcLoadApprovals;
+  }
+  try{
+   const result=await sb.from(table).insert(payload).select("id").single();
+   if(result.error)throw result.error;
+   closeModal();await refresh();alert(cfg.title+" saved successfully.");
+  }catch(err){status.textContent=err?.message||"Save failed.";button.disabled=false;}
+ };
+ byId("general-modal").classList.add("open");
 }
 function closeModal(){byId("general-modal").classList.remove("open")}
 byId("general-modal").addEventListener("click",e=>{
