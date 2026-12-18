@@ -43,4 +43,4 @@ insertForm("outcomeform","tn_gov_joint_project_outcomes_44",function(f){return {
 async function start(){db=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-");var u=await db.auth.getUser();user=u.data.user;var a=await db.rpc("crowrules_is_admin");isAdmin=!!a.data;say(user?"Signed in. You can submit a private project proposal.":"Browse public projects. Sign in through Community to submit a proposal.");try{await load()}catch(e){say("Unable to load project portfolio: "+e.message)}}
 start();
 })();
-</script></body></html>
+</script><script src="assets/js/site-navigation.js"></script></body></html>
