@@ -177,7 +177,7 @@
               return '<div class="side-stat"><span><strong>' + esc(item.name || "Community achievement") +
                 '</strong><br><span class="community-note">' + esc(item.description || "") + '</span></span><span>' +
                 esc(item.icon || "★") + '</span></div>';
-            }).join("") : '<p class="community-note">Your achievement shelf is ready. Keep participating to earn community recognition.</p>')) +
+            }).join("") : '<p class="community-note">Your achievement shelf is ready. Keep participating to earn community recognition.</p>'))) +
         '</article>';
     }
     async function loadControls() {
