@@ -25,16 +25,16 @@ async function init(){
  bindForms();
 }
 async function loadMatches(){
- const {data,error}=await db.from("regional_partner_matches")
-  .select("id,match_score,match_reason,status,need:regional_needs!regional_partner_matches_need_id_fkey(title,category,service_area,urgency),capacity:organization_capacity_offers!regional_partner_matches_capacity_offer_id_fkey(capacity_type,description,quantity,unit),need_org:community_organizations!regional_partner_matches_need_organization_id_fkey(name),capacity_org:community_organizations!regional_partner_matches_capacity_organization_id_fkey(name)")
-  .in("status",["suggested","accepted","contacted","converted"]).order("match_score",{ascending:false}).limit(100);
- if(error){$("matches").innerHTML='<p class="muted">Partner match records are unavailable: '+esc(error.message)+'</p>';return;}
- $("matches").innerHTML=(data||[]).map(x=>card(x.need?.title||"Regional need",
+ const {data,error}=await db.from("regional_smart_partner_matches")
+  .select("need_id,need_title,category,service_area,urgency,need_organization_name,capacity_offer_id,capacity_organization_name,capacity_type,quantity,unit,capacity_description,match_score,match_reason")
+  .order("match_score",{ascending:false}).limit(100);
+ if(error){$("matches").innerHTML='<p class="muted">Partner match recommendations are unavailable: '+esc(error.message)+'</p>';return;}
+ $("matches").innerHTML=(data||[]).map(x=>card(x.need_title,
   '<b>'+Number(x.match_score||0)+'% match</b> · '+esc(x.match_reason||"No match rationale recorded")+
-  '<br>Need: '+esc(x.need_org?.name||"Partner")+' · '+esc(x.need?.category||"Need")+' · '+esc(x.need?.service_area||"")+' · '+esc(x.need?.urgency||"")+
-  '<br>Capacity: '+esc(x.capacity_org?.name||"Partner")+' · '+esc(x.capacity?.capacity_type||"")+' · '+esc(x.capacity?.quantity??"Flexible")+' '+esc(x.capacity?.unit||"")+
-  '<br>'+esc(x.capacity?.description||""),
-  "Match status: "+esc(x.status))).join("")||'<p class="muted">No match records are available yet. Verified needs and active capacity offers must be reviewed and matched through the partner network.</p>';
+  '<br>Need: '+esc(x.need_organization_name||"Partner")+' · '+esc(x.category||"Need")+' · '+esc(x.service_area||"")+' · '+esc(x.urgency||"")+
+  '<br>Capacity: '+esc(x.capacity_organization_name||"Partner")+' · '+esc(x.capacity_type||"")+' · '+esc(x.quantity??"Flexible")+' '+esc(x.unit||"")+
+  '<br>'+esc(x.capacity_description||"")
+ )).join("")||'<p class="muted">No cross-organization matches are available yet. Verified needs and active capacity offers are required.</p>';
 }
 async function loadProposals(){
  const {data,error}=await db.from("regional_project_proposals")
@@ -73,14 +73,14 @@ async function loadPriorities(){
  )).join("")||'<p class="muted">No strategic priorities have been proposed.</p>';
 }
 async function loadRoadmap(){
- const {data,error}=await db.from("regional_roadmap_items")
-  .select("id,priority_id,title,description,service_area,phase,target_quarter,lead_organization_id,status,public_visible")
+ const {data,error}=await db.from("regional_public_roadmap")
+  .select("id,title,description,service_area,phase,target_quarter,status,priority_title,lead_organization")
   .order("phase",{ascending:true}).limit(100);
  $("roadmap").innerHTML=error?'<p class="muted">Roadmap unavailable: '+esc(error.message)+'</p>':(data||[]).map(r=>card(r.title,
   esc(r.phase)+' · '+esc(r.service_area||"Regional")+' · '+esc(r.status)+'<br>'+esc(r.description||"")+
-  '<br><small>'+esc(r.target_quarter||"Timeline TBD")+' · '+esc(orgs.find(o=>o.id===r.lead_organization_id)?.name||"Regional initiative")+
-  ' · '+(r.public_visible?"Public":"Partner workspace")+'</small>'
- )).join("")||'<p class="muted">No roadmap initiatives have been added yet.</p>';
+  '<br><small>'+esc(r.target_quarter||"Timeline TBD")+' · '+esc(r.lead_organization||"Regional initiative")+
+  (r.priority_title?' · Priority: '+esc(r.priority_title):"")+'</small>'
+ )).join("")||'<p class="muted">No public roadmap initiatives have been published yet.</p>';
 }
 function bindForms(){
  $("proposalForm").onsubmit=async e=>{
