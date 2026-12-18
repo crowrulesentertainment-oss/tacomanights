@@ -1,73 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09090d">
-<meta name="description" content="An invitation to join the Tacoma Nights Community Partners Network — free, voluntary community collaboration across Tacoma and the South Sound.">
-<title>You're Invited | Tacoma Nights Community Partners</title>
-<style>
-:root{--bg:#09090d;--panel:#14141c;--crimson:#a91432;--red:#e52b4d;--gold:#d5b36a;--white:#f7f5f2;--muted:#b9b5bf;--line:rgba(255,255,255,.13);--max:1120px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.7 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:5;background:rgba(7,7,11,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:1.5px}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:3px}.nav a:last-child{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px}
-.hero{position:relative;isolation:isolate;min-height:min(880px,calc(100svh - 72px));display:flex;align-items:center;padding:clamp(90px,12vw,160px) 0 120px;overflow:hidden;background:#08090d url('https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400') center 48%/cover no-repeat}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,5,9,.94) 0%,rgba(4,5,9,.78) 42%,rgba(4,5,9,.22) 100%),linear-gradient(0deg,#09090d 0%,rgba(9,9,13,.08) 38%,rgba(5,5,9,.25) 100%),radial-gradient(ellipse at 72% 45%,rgba(169,20,50,.13),transparent 45%)}
-.hero:after{content:"";position:absolute;inset:22px;z-index:-1;border:1px solid rgba(213,179,106,.26);pointer-events:none}
-.hero-inner{max-width:900px;position:relative;padding:34px 0}
-.hero-kicker{display:inline-flex;align-items:center;gap:11px;padding:9px 14px;border:1px solid rgba(213,179,106,.45);background:rgba(8,8,13,.48);backdrop-filter:blur(8px);color:#f0d99e;font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
-.hero-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
-.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:4px;text-transform:uppercase}
-.hero h1{font-size:clamp(58px,9.5vw,118px);line-height:.88;letter-spacing:-4px;text-transform:uppercase;margin:27px 0 24px;text-shadow:0 8px 35px rgba(0,0,0,.55)}
-.hero h1 span{color:#f04461;display:inline-block}
-.lead{font-size:clamp(18px,2.3vw,23px);line-height:1.55;color:#f0edf0;max-width:720px;text-shadow:0 2px 15px rgba(0,0,0,.8)}
-.hero-location{display:flex;align-items:center;gap:10px;margin-top:26px;color:#e7d9c0;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.hero-location:before{content:"";width:32px;height:1px;background:var(--gold)}
-.hero-bottom{position:absolute;left:0;right:0;bottom:0;padding:22px 0;background:linear-gradient(90deg,rgba(5,5,9,.88),rgba(5,5,9,.2));border-top:1px solid rgba(255,255,255,.15)}
-.hero-bottom-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#e6e0e5;font-size:11px;letter-spacing:2px;text-transform:uppercase}
-.hero-bottom strong{color:var(--gold)}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.photo-credit{font-size:10px;color:#aaa;margin-top:8px}.photo-credit a{text-decoration:underline;text-underline-offset:3px}
-.photo-break{position:relative;min-height:290px;display:flex;align-items:flex-end;padding:38px 0;background:linear-gradient(0deg,rgba(5,5,9,.88),rgba(5,5,9,.05) 70%),url('https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=1800') center 62%/cover no-repeat;border-top:1px solid rgba(213,179,106,.28);border-bottom:1px solid rgba(213,179,106,.28)}
-.photo-break-label{font-size:clamp(20px,4vw,34px);font-weight:900;letter-spacing:2px;text-transform:uppercase;text-shadow:0 3px 18px #000}.photo-break-label span{color:var(--gold)}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;background:var(--crimson);border:1px solid var(--crimson);color:#fff;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer}.btn:hover{background:#d31d40}.btn.alt{background:transparent;border-color:var(--gold);color:var(--gold)}.btn.alt:hover{background:var(--gold);color:var(--bg)}
-section.content{padding:86px 0}.dark{background:#0e0e14}.heading{max-width:760px;margin-bottom:36px}.heading h2{font-size:clamp(30px,5vw,54px);line-height:1.05;text-transform:uppercase;margin:12px 0}.heading p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{padding:27px;background:linear-gradient(145deg,#1a1a23,var(--panel));border:1px solid var(--line)}.card .num{color:var(--gold);font-weight:900;letter-spacing:2px}.card h3{text-transform:uppercase;margin:10px 0}.card p{color:var(--muted);font-size:14px;margin-bottom:0}.callout{padding:38px;background:linear-gradient(110deg,rgba(115,10,32,.95),rgba(30,8,17,.96));border:1px solid rgba(213,179,106,.4);text-align:center}.callout h2{font-size:clamp(28px,5vw,48px);line-height:1.05;text-transform:uppercase;margin:0 0 12px}.callout p{max-width:720px;margin:0 auto 24px;color:#eee0e3}.share-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}.share-note{font-size:12px;color:#c7c1ca;margin-top:15px}.fine{font-size:13px;color:var(--muted);max-width:850px;margin:24px auto 0;text-align:center}footer{padding:32px 0;background:#050507;border-top:1px solid var(--line);color:#88838d;font-size:12px;text-align:center}
-@media(max-width:760px){.hero{min-height:620px;padding:75px 0}.grid{grid-template-columns:1fr}.actions .btn{width:100%}.nav{min-height:64px}.hero h1{letter-spacing:-2px}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="A personal invitation to join the Tacoma Nights Community Partners Network — free, voluntary community collaboration across Tacoma and the South Sound.">
+<title>Partner Invitation | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v3.css">
 <link rel="stylesheet" href="assets/css/platform.css">
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html">TACOMA NIGHTS<small>COMMUNITY PARTNERS NETWORK</small></a><a href="partners.html">EXPLORE THE NETWORK ↗</a></div></header>
+<div class="topline" id="topline"></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
+    <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+      <a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Impact</a><a href="about.html">About</a><a class="nav-cta" href="contact.html">Contact ↗</a>
+    </nav>
+  </div>
+</header>
 <main>
-<section class="hero"><div class="wrap"><div class="hero-inner">
-<div class="hero-kicker">A personal invitation · The 253</div>
-<h1>Let's build<br><span>together.</span></h1>
-<p class="lead">You help make this community what it is. Tacoma Nights would like to get to know you — and explore how we can support one another through genuine local connections.</p>
-<div class="actions"><a class="btn" href="partners.html#application">I'm Interested — Let's Connect ↗</a><a class="btn alt" href="#why">What Is This Invitation?</a></div>
-<p class="muted" style="margin-top:30px;font-size:13px">This is an invitation to a conversation, not a sales pitch.</p>
-<div class="hero-location">Tacoma · Pierce County · South Sound · Pacific Northwest</div>
-<div class="photo-credit">Waterfront photograph by William Jacobs via <a href="https://www.pexels.com/photo/scenic-view-of-tacoma-waterfront-with-mount-rainier-33980998/" target="_blank" rel="noopener">Pexels</a>.</div>
-</div></div><div class="hero-bottom"><div class="wrap hero-bottom-inner"><span><strong>THE 253</strong> · ROOTED HERE. CONNECTED EVERYWHERE.</span><span>ONE COMMUNITY. MANY VOICES.</span></div></div></section>
-<section class="photo-break" aria-label="Tacoma waterfront and Mount Rainier"><div class="wrap"><div class="photo-break-label">This is <span>our place.</span> Our people. Our story.</div></div></section>
-<section class="content" id="why"><div class="wrap">
-<div class="heading"><div class="eyebrow">Stronger Together</div><h2>A community partnership should work <span style="color:var(--red)">both ways.</span></h2><p>Tacoma Nights is building a community network that brings local businesses, nonprofits, organizations, artists, creators and neighbors into the same conversation.</p></div>
-<div class="grid">
-<article class="card"><div class="num">01 / CONNECT</div><h3>Get to know each other</h3><p>Share what you do, what matters to you and what is happening in your corner of the South Sound.</p></article>
-<article class="card"><div class="num">02 / COLLABORATE</div><h3>Explore ideas together</h3><p>Consider community conversations, introductions, local stories, event awareness or other mutually useful ideas.</p></article>
-<article class="card"><div class="num">03 / GROW</div><h3>Build real relationships</h3><p>Create connections that can continue beyond a single post, interview or event.</p></article>
-</div></div></section>
-<section class="content dark"><div class="wrap"><div class="heading"><div class="eyebrow">No strings attached</div><h2>Not a sponsorship request. <span style="color:var(--gold)">A community invitation.</span></h2><p>There is no fee to apply or participate, and no requirement to buy advertising, provide funding or become a sponsor. We are inviting people to explore free, voluntary, mutual collaboration.</p></div>
-<div class="grid">
-<article class="card"><h3>No membership fee</h3><p>Joining the conversation and applying to the network are free.</p></article>
-<article class="card"><h3>No paid promotion promise</h3><p>Participation does not guarantee advertising, media coverage, audience reach or business results.</p></article>
-<article class="card"><h3>Your choice, your pace</h3><p>Any collaboration is discussed and agreed upon separately. You can simply start with a conversation.</p></article>
-</div></div></section>
-<section class="content"><div class="wrap"><div class="callout"><div class="eyebrow">Your community. Your voice.</div><h2>Would you be open to a conversation?</h2><p>If this sounds interesting, tell us a little about yourself or your organization. We would be glad to hear your ideas and see whether there is a natural way to work together.</p><a class="btn" href="partners.html#application">Explore the Community Partners Network ↗</a>
-<div class="share-row"><button class="btn alt" type="button" id="copyLink">COPY INVITATION LINK</button><a class="btn alt" id="emailInvite" href="#">EMAIL THIS INVITATION</a><a class="btn alt" id="shareInvite" href="#" target="_blank" rel="noopener">SHARE</a></div><div class="share-note" id="shareStatus" role="status" aria-live="polite">Share this page with a business, organization, creator or neighbor you would like to connect with.</div></div>
-<p class="fine">Tacoma Nights is a CrowRules Entertainment community project. The network is being developed around voluntary collaboration and respectful community relationships. Submitting an interest form does not create a formal partnership or guarantee selection for a feature or event.</p></div></section>
+<section class="subhero"><div class="wrap">
+<p class="breadcrumb">Tacoma Nights / Community Partners / Invitation</p>
+<p class="eyebrow">A personal invitation · The 253</p>
+<h1>Let's build together.</h1>
+<p>You help make this community what it is. Tacoma Nights would like to get to know you — and explore how we can support one another through genuine local connections.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="partners.html#application">I'm Interested — Let's Connect ↗</a><a class="btn btn-secondary" href="#why">What Is This Invitation?</a></div>
+<p class="muted">This is an invitation to a conversation, not a sales pitch.</p>
+</div></section>
+<section class="content"><div class="wrap">
+<div class="section-heading"><p class="eyebrow">Stronger Together</p><h2>A community partnership should work both ways.</h2><p>Tacoma Nights is building a community network that brings local businesses, nonprofits, organizations, artists, creators and neighbors into the same conversation.</p></div>
+<div class="card-grid" id="why">
+<article class="feature-card"><span class="eyebrow">01 / Connect</span><h3>Get to know each other</h3><p>Share what you do, what matters to you and what is happening in your corner of the South Sound.</p></article>
+<article class="feature-card"><span class="eyebrow">02 / Collaborate</span><h3>Explore ideas together</h3><p>Consider community conversations, introductions, local stories, event awareness or other mutually useful ideas.</p></article>
+<article class="feature-card"><span class="eyebrow">03 / Grow</span><h3>Build real relationships</h3><p>Create connections that can continue beyond a single post, interview or event.</p></article>
+</div>
+</div></section>
+<section class="content content-dark"><div class="wrap">
+<div class="section-heading"><p class="eyebrow">No strings attached</p><h2>Not a sponsorship request. A community invitation.</h2><p>There is no fee to apply or participate, and no requirement to buy advertising, provide funding or become a sponsor. We are inviting people to explore free, voluntary, mutual collaboration.</p></div>
+<div class="card-grid">
+<article class="feature-card"><h3>No membership fee</h3><p>Joining the conversation and applying to the network are free.</p></article>
+<article class="feature-card"><h3>No paid-promotion promise</h3><p>Participation does not guarantee advertising, media coverage, audience reach or business results.</p></article>
+<article class="feature-card"><h3>Your choice, your pace</h3><p>Any collaboration is discussed and agreed upon separately. You can simply start with a conversation.</p></article>
+</div>
+</div></section>
+<section class="content"><div class="wrap">
+<div class="cta-panel"><p class="eyebrow">Your community. Your voice.</p><h2>Would you be open to a conversation?</h2><p>If this sounds interesting, tell us a little about yourself or your organization. We would be glad to hear your ideas and see whether there is a natural way to work together.</p>
+<a class="btn btn-primary" href="partners.html#application">Explore the Community Partners Network ↗</a>
+<div class="hero-actions share-actions"><button class="btn btn-secondary" type="button" id="copyLink">Copy invitation link</button><a class="btn btn-secondary" id="emailInvite" href="#">Email this invitation</a><a class="btn btn-secondary" id="shareInvite" href="#" target="_blank" rel="noopener">Share</a></div>
+<p class="muted" id="shareStatus" role="status" aria-live="polite">Share this page with a business, organization, creator or neighbor you would like to connect with.</p>
+</div>
+<p class="fine-print">Tacoma Nights is a CrowRules Entertainment community project. The network is being developed around voluntary collaboration and respectful community relationships. Submitting an interest form does not create a formal partnership or guarantee selection for a feature or event.</p>
+</div></section>
 </main>
-<footer><div class="wrap">© <span id="year"></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON<br>One company. One universe. · <a href="partners.html" style="color:var(--gold)">Community Partners Network</a></div></footer>
-<script>
-(()=>{const url=location.href.split("#")[0],subject="An invitation to connect with Tacoma Nights",body="I wanted to share this invitation from Tacoma Nights. They are building a free, voluntary Community Partners Network to connect local businesses, organizations, creators and neighbors through mutual community collaboration. It is not a sponsorship or advertising request.\n\nTake a look: "+url;document.getElementById("year").textContent=new Date().getFullYear();document.getElementById("emailInvite").href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);document.getElementById("shareInvite").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);document.getElementById("copyLink").addEventListener("click",async()=>{const status=document.getElementById("shareStatus");try{await navigator.clipboard.writeText(url);status.textContent="Invitation link copied. You can paste it into a message, email or social post.";}catch(e){status.textContent="Copy is unavailable in this browser. Copy the page address from your browser bar.";}});})();
-</script>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid">
+  <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div>
+  <div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div>
+  <div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Community impact</a><a href="about.html">About</a></div>
+  <div><h4>Connect</h4><a href="partner-portal.html">Partner Portal</a><a href="partner-volunteer-operations.html">Volunteer Operations</a><a href="partner-invite.html">Partner Invitation</a><a href="contact.html">Contact</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a></div>
+</div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · COMMUNITY PARTNERS</span></div></div></footer>
+<script src="assets/js/v3.js" defer></script>
+<script src="assets/js/site-navigation.js"></script>
 <script src="assets/js/platform-shell.js" defer></script>
+<script>
+(()=>{const url=location.href.split("#")[0],subject="An invitation to connect with Tacoma Nights",body="I wanted to share this invitation from Tacoma Nights. They are building a free, voluntary Community Partners Network to connect local businesses, organizations, creators and neighbors through mutual community collaboration. It is not a sponsorship or advertising request.\n\nTake a look: "+url;const email=document.getElementById("emailInvite"),share=document.getElementById("shareInvite"),copy=document.getElementById("copyLink"),status=document.getElementById("shareStatus");email.href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);share.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url);status.textContent="Invitation link copied. You can paste it into a message, email or social post.";}catch(e){status.textContent="Copy is unavailable in this browser. Copy the page address from your browser bar.";}});})();
+</script>
 </body>
 </html>
