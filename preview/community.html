@@ -95,6 +95,7 @@
 @media(max-width:620px){#event-organizer-dashboard{padding:15px}.organizer-attendee{align-items:flex-start}.organizer-checkin{width:100%}}
 
 /* Community 16.0 event operations toolkit */
+.event-registration-extra,.event-program-panel,.event-feedback-form{display:grid;gap:10px;margin:12px 0;padding:12px;border:1px solid #ffffff20;border-radius:12px;background:#080a10}.event-registration-extra label,.event-feedback-form label{display:grid;gap:6px;color:#d8dbe1;font-size:.75rem}.event-registration-extra input,.event-registration-extra textarea,.event-feedback-form select,.event-feedback-form textarea,.event-program-form input,.event-program-form textarea{width:100%;padding:10px;background:#080a10;color:#fff;border:1px solid #ffffff30;border-radius:8px}.event-program-item,.event-ops-item{padding:12px;border-bottom:1px solid #ffffff20}.event-program-item small{display:block;color:#aeb4c0;margin-top:5px}.event-program-item p,.event-ops-item p{white-space:pre-wrap;color:#d8dbe1}.event-program-panel>button,.event-registration-extra>button,.event-feedback-form>button{padding:10px;border:1px solid #a92b43;background:#1b0d13;color:#fff;border-radius:8px;font-weight:800}
 #event-comms-center{margin-top:14px}#event-comms-center .community-form{margin-top:12px}#event-comms-center .community-form button{width:100%}#event-comms-history p{color:#d8dbe1;font-size:.78rem;white-space:pre-wrap;margin:7px 0 0}
 
 .event-ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.event-ops-card{padding:16px;background:#090b10;border:1px solid #ffffff24;min-width:0}.event-ops-list{display:grid;gap:9px;margin-top:12px}.event-ops-item{display:flex;align-items:flex-start;gap:10px;padding:11px;background:#11141b;border:1px solid #ffffff1c}.event-ops-item>div{flex:1;min-width:0}.event-ops-item strong{display:block;color:#fff;font-size:.84rem}.event-ops-item small{display:block;color:var(--muted);font-size:.7rem;line-height:1.5;margin-top:4px}.event-ops-item button{flex:0 0 auto}.event-incident{border-left:3px solid #b88b42}.event-incident[data-severity=urgent],.event-incident[data-severity=high]{border-left-color:#df526a}.event-ops-card .community-form{margin-top:12px}.event-ops-card .community-form button{width:100%}@media(max-width:700px){.event-ops-grid{grid-template-columns:1fr}.event-ops-item{flex-wrap:wrap}}
@@ -143,6 +144,10 @@
    <select id="event-organizer-select" style="width:100%;padding:12px;background:#07090e;color:#fff;border:1px solid #ffffff30"></select>
   </label>
   <div id="event-organizer-stats" class="profile-grid" style="margin:16px 0"></div>
+  
+<section class="event-ops-card" id="event-program-admin"><p class="eyebrow">Digital program editor</p><h3>BUILD THE EVENT PROGRAM.</h3>
+<form id="event-program-form" class="community-form"><label>Agenda item<input name="title" required minlength="2" maxlength="120" placeholder="Welcome & introductions"></label><label>Details<textarea name="details" maxlength="1200" placeholder="What attendees can expect"></textarea></label><label>Start time<input name="starts_at" type="datetime-local"></label><label>Location<input name="location" maxlength="200" placeholder="Main stage / Room A"></label><button type="submit">ADD PROGRAM ITEM</button><div id="event-program-status" class="community-status" role="status"></div></form><div id="event-program-admin-list" class="event-ops-list"></div></section>
+<section class="event-ops-card" id="event-feedback-admin"><p class="eyebrow">Attendee experience</p><h3>POST-EVENT FEEDBACK.</h3><div id="event-feedback-summary" class="event-ops-list">Feedback summary appears after attendees submit surveys.</div></section>
   <section id="event-day-command" class="community-card" style="margin:16px 0"><p class="eyebrow">Live event operations</p><h3>EVENT-DAY COMMAND CENTER.</h3><div id="event-day-progress-label" class="community-note">Attendance progress appears when an event is selected.</div><div id="event-day-progress" role="progressbar" aria-label="Event attendance progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><div class="event-day-tools"><label class="community-form">Find an attendee<input id="event-attendee-search" type="search" placeholder="Search public name or username"></label><label class="community-form">Roster filter<select id="event-attendee-filter"><option value="all">Everyone</option><option value="going">Going</option><option value="checked">Checked in</option><option value="pending">Not checked in</option></select></label></div><div id="event-staff-management" class="community-card community-hidden"><p class="eyebrow">Host controls</p><h3>ASSIGN CHECK-IN STAFF.</h3><p class="community-note">Enter a member Supabase user ID. Staff can scan tickets for this event only; they cannot access the private roster or event settings.</p><form id="event-staff-form" class="community-form"><label>Member user ID<input name="user_id" required maxlength="36" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label><button type="submit">ASSIGN STAFF MEMBER</button><div id="event-staff-status" class="community-status" role="status"></div></form><div id="event-staff-list"></div></div><div id="event-staff-mode" class="community-status community-hidden">Staff access active. Use the scanner below; attendee details remain private to the host.</div><div class="community-actions"><button type="button" class="community-button" id="event-export-completion" disabled>EXPORT EVENT COMPLETION REPORT</button></div><div class="event-ops-grid">
  <section class="event-ops-card" aria-labelledby="event-ops-tasks-title"><p class="eyebrow">Event crew workflow</p><h3 id="event-ops-tasks-title">STAFF CHECKLIST.</h3><p class="community-note">Hosts create tasks and assign them to event staff. Staff can update only tasks assigned to them.</p><form id="event-ops-task-form" class="community-form community-hidden"><label>Task title<input name="title" required minlength="3" maxlength="120" placeholder="Example: Set up welcome table"></label><label>Instructions<textarea name="description" maxlength="1000" placeholder="Optional details for the crew"></textarea></label><label>Assign to staff member<select name="assigned_user_id"><option value="">Unassigned — host only</option></select></label><button type="submit">ADD CHECKLIST TASK</button><div id="event-ops-task-status" class="community-status" role="status"></div></form><div id="event-ops-task-list" class="event-ops-list"><div class="community-empty">Choose an event to view its checklist.</div></div></section>
  <section class="event-ops-card" aria-labelledby="event-ops-incidents-title"><p class="eyebrow">Private organizer report</p><h3 id="event-ops-incidents-title">INCIDENT REPORTS.</h3><p class="community-note">Reports are private to the event host. Assigned staff can submit a report but cannot read other reports.</p><form id="event-ops-incident-form" class="community-form community-hidden"><label>Category<select name="category"><option value="safety">Safety</option><option value="facility">Facility</option><option value="schedule">Schedule</option><option value="accessibility">Accessibility</option><option value="conduct">Conduct</option><option value="other">Other</option></select></label><label>Severity<select name="severity"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select></label><label>Short summary<input name="summary" required minlength="5" maxlength="140" placeholder="Brief factual description"></label><label>Details<textarea name="details" maxlength="3000" placeholder="Record relevant facts and actions taken. Avoid unnecessary personal or medical information."></textarea></label><button type="submit">SUBMIT PRIVATE REPORT</button><div id="event-ops-incident-status" class="community-status" role="status"></div></form><div id="event-ops-incident-list" class="event-ops-list"><div class="community-empty">Incident reports are visible only to the event host.</div></div></section>
@@ -238,17 +243,23 @@ async function loadEvents(){
  const {data,error}=await db.from("community_events").select("id,host_id,title,description,event_type,starts_at,ends_at,location,event_url,capacity,status,is_published").eq("visibility","public").is("circle_id",null).gte("starts_at",new Date(Date.now()-86400000).toISOString()).order("starts_at").limit(40);
  if(error){box.innerHTML='<div class="community-empty">The calendar is temporarily unavailable. '+esc(error.message)+'</div>';return}
  events=data||[];
- let myRsvps={},myWaitlist={},attendanceCounts={};
+ let myRsvps={},myWaitlist={},attendanceCounts={},myCheckins={},myFeedback={},myRegistrationDetails={};
  if(user&&events.length){
   const ids=events.map(e=>e.id);
-  const [mine,publicRows,waiting]=await Promise.all([
-   db.from("community_event_rsvps").select("event_id,response,reminders_enabled,show_attendance").eq("user_id",user.id).in("event_id",ids),
-   db.from("community_event_rsvps").select("event_id,response").eq("show_attendance",true).in("event_id",ids),
-   db.from("community_event_waitlist").select("event_id,status").eq("user_id",user.id).in("event_id",ids)
+  const [mine,publicRows,waiting,checkins,feedback,registrationDetails]=await Promise.all([
+   db.from("community_event_rsvps").select("event_id,response,reminders_enabled,show_attendance,guest_count").eq("user_id",user.id).in("event_id",ids),
+   db.from("community_event_rsvps").select("event_id,response,guest_count").eq("show_attendance",true).in("event_id",ids),
+   db.from("community_event_waitlist").select("event_id,status").eq("user_id",user.id).in("event_id",ids),
+   db.from("community_event_checkins").select("event_id").eq("user_id",user.id).in("event_id",ids),
+   db.from("community_event_feedback").select("event_id,rating,feedback").eq("user_id",user.id).in("event_id",ids),
+   db.from("community_event_registration_details").select("event_id,registration_note").eq("user_id",user.id).in("event_id",ids)
   ]);
   (mine.data||[]).forEach(r=>myRsvps[r.event_id]=r);
   (waiting.data||[]).forEach(r=>myWaitlist[r.event_id]=r);
-  (publicRows.data||[]).forEach(r=>{if(r.response!=="cancelled")attendanceCounts[r.event_id]=(attendanceCounts[r.event_id]||0)+1});
+  (checkins.data||[]).forEach(r=>myCheckins[r.event_id]=true);
+  (feedback.data||[]).forEach(r=>myFeedback[r.event_id]=r);
+  (registrationDetails.data||[]).forEach(r=>myRegistrationDetails[r.event_id]=r);
+  (publicRows.data||[]).forEach(r=>{if(r.response!=="cancelled")attendanceCounts[r.event_id]=(attendanceCounts[r.event_id]||0)+(r.guest_count||1)});
  }
  $("stat-events").textContent=events.filter(x=>x.is_published&&x.status==="published").length;
  const visible=events.filter(x=>x.is_published&&x.status==="published");
@@ -262,15 +273,55 @@ async function loadEvents(){
    '<button type="button" data-rsvp="'+x.id+'" data-response="interested" class="'+(mine?.response==="interested"?'primary':'')+'" '+(mine?.response==="interested"?'disabled':'')+'>INTERESTED</button>'+
    '<button type="button" data-rsvp="'+x.id+'" data-response="cancelled" class="'+(mine?.response==="cancelled"?'primary':'')+'" '+(mine?.response==="cancelled"?'disabled':'')+'>CAN\'T MAKE IT</button></div>'+
    (x.capacity&&mine?.response!=="going"?(wait?'<div class="community-note">Waitlist status: '+esc(wait.status)+'.</div><button type="button" data-leave-waitlist="'+x.id+'">LEAVE WAITLIST</button>':'<button type="button" data-join-waitlist="'+x.id+'">JOIN WAITLIST IF FULL</button>'):'')+
-   (mine?.response==="going"&&!isHost?'<div class="event-ticket-box"><div class="community-meta"><span>YOUR ENTRY PASS</span><span>QR TICKET</span></div><p class="community-note">Generate or refresh your private QR ticket. Keep it to yourself and show it to the event organizer at check-in.</p><button type="button" class="community-button" data-ticket-event="'+x.id+'">VIEW MY QR TICKET</button><div class="ticket-display" data-ticket-display="'+x.id+'"></div></div>':'')+
+   (mine?.response==="going"&&!isHost?'<div class="event-registration-extra"><label>Guests including you <input type="number" min="1" max="6" value="'+(mine.guest_count||1)+'" data-guest-count="'+x.id+'"></label><label>Private note for event host <textarea maxlength="500" data-registration-note="'+x.id+'" placeholder="Optional note for the organizer">'+esc(myRegistrationDetails[x.id]?.registration_note||"")+'</textarea></label><button type="button" data-save-registration="'+x.id+'">SAVE REGISTRATION</button></div><div class="event-ticket-box"><div class="community-meta"><span>YOUR ENTRY PASS</span><span>QR TICKET</span></div><p class="community-note">Generate or refresh your private QR ticket. Keep it to yourself and show it to the event organizer at check-in.</p><button type="button" class="community-button" data-ticket-event="'+x.id+'">VIEW MY QR TICKET</button><div class="ticket-display" data-ticket-display="'+x.id+'"></div></div>':'')+
    '<div class="event-preferences"><label><input type="checkbox" data-event-reminder="'+x.id+'" '+(mine?.reminders_enabled===false?'':'checked')+'> Enable 24-hour reminder preference</label>'+
    '<label><input type="checkbox" data-event-visibility="'+x.id+'" '+(mine?.show_attendance===true?'checked':'')+'> Show my attendance publicly</label></div></div>':
    (isHost?'<div class="community-actions">'+(!x.is_published?'<button class="primary" data-publish-event="'+x.id+'">PUBLISH EVENT</button>':'<button data-cancel-event="'+x.id+'">CANCEL EVENT</button>')+'</div>':'');
   return '<article class="community-card"><div class="community-meta"><span>'+esc(x.event_type.replaceAll("_"," "))+'</span><span>'+(x.is_published?"Published":"Your draft")+'</span></div><div class="event-date">'+fmt(x.starts_at)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||"Community gathering")+'</p>'+
    (x.location?'<p>⌖ '+esc(x.location)+'</p>':'')+(x.capacity?'<p class="event-capacity">Limited capacity: '+x.capacity+' attendees. Going RSVPs are protected against overbooking.</p>':'<p class="event-capacity">Open attendance · No capacity limit</p>')+(link?'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Event details ↗</a>':'')+attendance+controls+
+   (user&&x.is_published?'<section class="event-program-panel"><button type="button" data-open-program="'+x.id+'">VIEW DIGITAL PROGRAM & MY ITINERARY</button><div data-program-content="'+x.id+'" class="community-hidden"></div></section>':'')+
+   (user&&myCheckins[x.id]&&new Date(x.ends_at||x.starts_at)<new Date()?'<form class="event-feedback-form" data-feedback-event="'+x.id+'"><h4>HOW WAS THE EVENT?</h4><label>Rating <select name="rating"><option value="5" '+(myFeedback[x.id]?.rating===5?'selected':'')+'>5 · Excellent</option><option value="4" '+(myFeedback[x.id]?.rating===4?'selected':'')+'>4 · Great</option><option value="3" '+(myFeedback[x.id]?.rating===3?'selected':'')+'>3 · Good</option><option value="2" '+(myFeedback[x.id]?.rating===2?'selected':'')+'>2 · Fair</option><option value="1" '+(myFeedback[x.id]?.rating===1?'selected':'')+'>1 · Poor</option></select></label><label>Feedback <textarea name="feedback" maxlength="2000" placeholder="What worked well? What could improve?">'+esc(myFeedback[x.id]?.feedback||"")+'</textarea></label><button type="submit">'+(myFeedback[x.id]?"UPDATE FEEDBACK":"SEND FEEDBACK")+'</button><div class="community-note" role="status">'+(myFeedback[x.id]?"Your current rating: "+myFeedback[x.id].rating+"/5":"Feedback is private to the event host.")+'</div></form>':'')+
    '<div class="community-status community-hidden" data-event-status="'+x.id+'" role="status"></div></article>'
  }).join(""):'<div class="community-empty">No upcoming public events yet. Organize the first gathering for the Tacoma and South Sound community.</div>';
- box.querySelectorAll("[data-ticket-event]").forEach(button=>button.addEventListener("click",async()=>{
+ 
+ box.querySelectorAll("[data-save-registration]").forEach(b=>b.addEventListener("click",async()=>{
+  if(!requireUser("auth-indicator"))return;
+  const id=b.dataset.saveRegistration,card=b.closest(".community-card"),count=Math.max(1,Math.min(6,Number(card.querySelector('[data-guest-count="'+id+'"]').value)||1)),note=card.querySelector('[data-registration-note="'+id+'"]').value.trim();
+  b.disabled=true;
+  const r=await db.from("community_event_rsvps").update({guest_count:count}).eq("event_id",id).eq("user_id",user.id);
+  if(r.error){b.disabled=false;status("auth-indicator",r.error.message,"error");return}
+  const d=await db.from("community_event_registration_details").upsert({event_id:id,user_id:user.id,registration_note:note||null},{onConflict:"event_id,user_id"});
+  b.disabled=false;if(d.error){status("auth-indicator",d.error.message,"error");return}
+  status("auth-indicator","Registration details saved. Your note is private to you and the event host.","success");
+ }));
+ box.querySelectorAll("[data-open-program]").forEach(b=>b.addEventListener("click",async()=>{
+  if(!requireUser("auth-indicator"))return;
+  const id=b.dataset.openProgram,boxProgram=box.querySelector('[data-program-content="'+id+'"]');
+  if(!boxProgram.classList.contains("community-hidden")){boxProgram.classList.add("community-hidden");return}
+  boxProgram.classList.remove("community-hidden");boxProgram.innerHTML='<p class="community-note">Loading digital program…</p>';
+  const [agenda,itinerary]=await Promise.all([
+   db.from("community_event_program_items").select("id,title,details,starts_at,location,sort_order").eq("event_id",id).order("sort_order").order("starts_at"),
+   db.from("community_event_personal_itinerary").select("id,program_item_id,completed_at,personal_note").eq("event_id",id).eq("user_id",user.id)
+  ]);
+  if(agenda.error||itinerary.error){boxProgram.innerHTML='<p class="community-status error">'+esc(agenda.error?.message||itinerary.error?.message)+'</p>';return}
+  const saved=itinerary.data||[],going=myRsvps[id]?.response==="going";
+  boxProgram.innerHTML=(agenda.data||[]).length?(agenda.data||[]).map(a=>{
+   const mine=saved.find(x=>x.program_item_id===a.id);
+   return '<article class="event-program-item"><strong>'+esc(a.title)+'</strong><small>'+(a.starts_at?esc(fmt(a.starts_at))+" · ":"")+esc(a.location||"")+'</small><p>'+esc(a.details||"")+'</p>'+(going?(mine?'<label><input type="checkbox" data-itinerary-done="'+mine.id+'" '+(mine.completed_at?'checked':'')+'> Completed</label><label>My private note<textarea data-itinerary-note="'+mine.id+'" maxlength="500" placeholder="What do I want to remember?">'+esc(mine.personal_note||"")+'</textarea></label><button type="button" data-itinerary-save-note="'+mine.id+'">SAVE NOTE</button><button type="button" data-itinerary-remove="'+mine.id+'">REMOVE FROM MY ITINERARY</button>':'<button type="button" data-itinerary-add="'+a.id+'" data-itinerary-event="'+id+'">ADD TO MY ITINERARY</button>'):'')+'</article>';
+  }).join(""):'<p class="community-empty">The host has not published a digital program yet.</p>';
+  boxProgram.querySelectorAll("[data-itinerary-add]").forEach(btn=>btn.addEventListener("click",async()=>{btn.disabled=true;const {error}=await db.from("community_event_personal_itinerary").insert({event_id:btn.dataset.itineraryEvent,user_id:user.id,program_item_id:btn.dataset.itineraryAdd});if(error){btn.disabled=false;status("auth-indicator",error.message,"error");return}b.click();b.click()}));
+  boxProgram.querySelectorAll("[data-itinerary-remove]").forEach(btn=>btn.addEventListener("click",async()=>{const {error}=await db.from("community_event_personal_itinerary").delete().eq("id",btn.dataset.itineraryRemove);if(error){status("auth-indicator",error.message,"error");return}b.click();b.click()}));
+  boxProgram.querySelectorAll("[data-itinerary-save-note]").forEach(btn=>btn.addEventListener("click",async()=>{const id=btn.dataset.itinerarySaveNote,note=boxProgram.querySelector('[data-itinerary-note="'+id+'"]').value.trim();btn.disabled=true;const {error}=await db.from("community_event_personal_itinerary").update({personal_note:note||null}).eq("id",id);btn.disabled=false;if(error){status("auth-indicator",error.message,"error");return}status("auth-indicator","Your private itinerary note was saved.","success")}));
+  boxProgram.querySelectorAll("[data-itinerary-done]").forEach(chk=>chk.addEventListener("change",async()=>{const {error}=await db.from("community_event_personal_itinerary").update({completed_at:chk.checked?new Date().toISOString():null}).eq("id",chk.dataset.itineraryDone);if(error){chk.checked=!chk.checked;status("auth-indicator",error.message,"error")}}));
+ }));
+ box.querySelectorAll("[data-feedback-event]").forEach(form=>form.addEventListener("submit",async e=>{
+  e.preventDefault();const id=form.dataset.feedbackEvent,button=form.querySelector("button");button.disabled=true;
+  const {error}=await db.from("community_event_feedback").upsert({event_id:id,user_id:user.id,rating:Number(form.elements.rating.value),feedback:form.elements.feedback.value.trim()||null},{onConflict:"event_id,user_id"});
+  button.disabled=false;if(error){status("auth-indicator",error.message,"error");return}
+  status("auth-indicator","Thank you. Your feedback was sent privately to the event host.","success");await loadEvents();
+ }));
+
+box.querySelectorAll("[data-ticket-event]").forEach(button=>button.addEventListener("click",async()=>{
   if(!requireUser("auth-indicator"))return;
   const eventId=button.dataset.ticketEvent,display=box.querySelector('[data-ticket-display="'+eventId+'"]');
   button.disabled=true;button.textContent="GENERATING SECURE TICKET…";
@@ -279,7 +330,7 @@ async function loadEvents(){
   if(error){display.innerHTML='<div class="community-status error">'+esc(error.message)+'</div>';return}
   const token=typeof data==="string"?data:data?.token;
   if(!token){display.innerHTML='<div class="community-status error">Ticket service returned an unexpected response.</div>';return}
-  display.innerHTML='<div class="ticket-qr" aria-label="Your event entry QR code"></div><span class="ticket-code"></span><p class="community-note">This QR ticket is valid for one check-in. Refreshing it replaces the previous code.</p>';
+  display.innerHTML='<div class="ticket-qr" aria-label="Your event entry QR code"></div><span class="ticket-code"></span><p class="community-note">This QR ticket checks in your registered group together. Refreshing it replaces the previous code.</p>';
   const qr=display.querySelector(".ticket-qr");
   if(window.QRCode){new QRCode(qr,{text:token,width:220,height:220,colorDark:"#08090d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}
   else{qr.textContent="QR generator unavailable. Use the code below."}
@@ -289,7 +340,7 @@ async function loadEvents(){
   if(!requireUser("auth-indicator")){tab("profile");return}
   const id=b.dataset.rsvp,mine=myRsvps[id],card=b.closest(".community-card"),reminder=card.querySelector('[data-event-reminder="'+id+'"]')?.checked??true,show=card.querySelector('[data-event-visibility="'+id+'"]')?.checked??false;
   b.disabled=true;
-  const {error}=await db.from("community_event_rsvps").upsert({event_id:id,user_id:user.id,response:b.dataset.response,show_attendance:show,reminders_enabled:reminder},{onConflict:"event_id,user_id"});
+  const {error}=await db.from("community_event_rsvps").upsert({event_id:id,user_id:user.id,response:b.dataset.response,show_attendance:show,reminders_enabled:reminder,guest_count:1},{onConflict:"event_id,user_id"});
   if(error){b.disabled=false;status("auth-indicator",error.message,"error");return}
   if(b.dataset.response==="going") await db.from("community_event_waitlist").delete().eq("event_id",id).eq("user_id",user.id);
   await loadEvents();
@@ -321,6 +372,27 @@ async function loadEvents(){
  loadOrganizerDashboard();
 }
 let organizerEvents=[],organizerRoster=[],organizerCheckins={},organizerProfileNames={},organizerWaitlist=[];
+
+async function loadEventExperienceAdmin(){
+ const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event)return;
+ const host=event.host_id===user?.id,programForm=$("event-program-form");
+ programForm.classList.toggle("community-hidden",!host);
+ const {data:items,error}=await db.from("community_event_program_items").select("id,title,details,starts_at,location,sort_order").eq("event_id",event.id).order("sort_order").order("starts_at");
+ if(error){$("event-program-admin-list").textContent=error.message;return}
+ $("event-program-admin-list").innerHTML=(items||[]).map(x=>'<article class="event-ops-item"><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.starts_at?fmt(x.starts_at):"Time not set")+' · '+esc(x.location||"")+'</small><p>'+esc(x.details||"")+'</p></div>'+(host?'<button type="button" data-delete-program="'+x.id+'">DELETE</button>':'')+'</article>').join("")||'<div class="community-empty">No program items have been added yet.</div>';
+ $("event-program-admin-list").querySelectorAll("[data-delete-program]").forEach(b=>b.addEventListener("click",async()=>{b.disabled=true;const {error}=await db.from("community_event_program_items").delete().eq("id",b.dataset.deleteProgram);if(error){b.disabled=false;status("event-program-status",error.message,"error");return}loadEventExperienceAdmin()}));
+ const {data:feedback,error:feedbackError}=host?await db.from("community_event_feedback").select("rating,feedback,created_at").eq("event_id",event.id).order("created_at",{ascending:false}):{data:[],error:null};
+ if(feedbackError){$("event-feedback-summary").textContent=feedbackError.message;return}
+ if(!host){$("event-feedback-summary").textContent="Feedback is private to the event host.";return}
+ const rows=feedback||[],avg=rows.length?(rows.reduce((sum,x)=>sum+x.rating,0)/rows.length).toFixed(1):"—";
+ $("event-feedback-summary").innerHTML='<div class="community-meta"><strong>'+avg+'/5 average</strong><span>'+rows.length+' responses</span></div>'+rows.map(x=>'<article class="event-ops-item"><strong>'+x.rating+'/5</strong><p>'+esc(x.feedback||"No written comment")+'</p><small>'+esc(fmt(x.created_at))+'</small></article>').join("")||'<div class="community-empty">No feedback has been submitted yet.</div>';
+}
+$("event-program-form").addEventListener("submit",async e=>{
+ e.preventDefault();const f=e.currentTarget,event=organizerEvents.find(x=>x.id===$("event-organizer-select").value);if(!event||event.host_id!==user?.id)return;
+ const {error}=await db.from("community_event_program_items").insert({event_id:event.id,title:f.elements.title.value.trim(),details:f.elements.details.value.trim()||null,starts_at:f.elements.starts_at.value?new Date(f.elements.starts_at.value).toISOString():null,location:f.elements.location.value.trim()||null,created_by:user.id});
+ if(error){status("event-program-status",error.message,"error");return}f.reset();status("event-program-status","Program item published to the digital event program.","success");loadEventExperienceAdmin();
+});
+
 async function loadOrganizerDashboard(){
  const panel=$("event-organizer-dashboard"),controls=$("event-organizer-controls"),message=$("event-organizer-status"),select=$("event-organizer-select");
  if(!user){panel.classList.add("community-hidden");return}
@@ -336,6 +408,7 @@ async function loadOrganizerDashboard(){
  await loadOrganizerRoster();
  if(organizerEvents.find(e=>e.id===select.value)?.host_id===user.id)await loadEventStaff();
  await loadEventOps();
+ await loadEventExperienceAdmin();
 }
 async function loadOrganizerRoster(){
  const eventId=$("event-organizer-select").value;
@@ -347,7 +420,7 @@ async function loadOrganizerRoster(){
  $("event-organizer-status").textContent="Loading the private attendee roster…";
  const historyList=$("event-checkin-history-list"),historyExport=$("event-export-checkin-history");
  const [rsvps,checkins,waitlist,activity]=await Promise.all([
-  db.from("community_event_rsvps").select("event_id,user_id,response,created_at").eq("event_id",eventId).order("created_at",{ascending:true}),
+  db.from("community_event_rsvps").select("event_id,user_id,response,guest_count,created_at").eq("event_id",eventId).order("created_at",{ascending:true}),
   db.from("community_event_checkins").select("event_id,user_id,checked_in_by,checked_in_at").eq("event_id",eventId),
   db.from("community_event_waitlist").select("event_id,user_id,joined_at,status,offered_at").eq("event_id",eventId).order("joined_at",{ascending:true}),
   db.from("community_event_checkin_activity").select("id,event_id,attendee_user_id,actor_user_id,action,occurred_at").eq("event_id",eventId).order("occurred_at",{ascending:false}).limit(100)
@@ -369,7 +442,7 @@ async function loadOrganizerRoster(){
   return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(attendee)+'</strong><small>'+action+' · '+esc(fmt(a.occurred_at))+'</small></div><span class="community-note">'+(a.action==="checked_in"?"Entry recorded":"Entry reversal recorded")+'</span></article>';
  }).join(""):'<div class="community-empty">No check-in activity has been recorded for this event yet. New check-ins and reversals will appear here.</div>';
  const count=(response)=>organizerRoster.filter(r=>r.response===response).length;
- const checked=Object.keys(organizerCheckins).length,going=count("going"),progress=going?Math.min(100,Math.round(checked/going*100)):0;
+ const checked=organizerRoster.filter(r=>r.response==="going"&&organizerCheckins[r.user_id]).reduce((n,r)=>n+(r.guest_count||1),0),going=organizerRoster.filter(r=>r.response==="going").reduce((n,r)=>n+(r.guest_count||1),0),progress=going?Math.min(100,Math.round(checked/going*100)):0;
  $("event-day-progress-label").textContent=checked+" of "+going+" Going attendees checked in · "+progress+"% complete";$("event-day-progress").setAttribute("aria-valuenow",String(progress));$("event-day-progress").firstElementChild.style.width=progress+"%";$("event-export-completion").disabled=false;
  stats.innerHTML=[
   ["Going",count("going")],["Interested",count("interested")],["Can't make it",count("cancelled")],["Checked in",checked],["Waitlist",organizerWaitlist.filter(w=>w.status==="waiting").length]
@@ -385,7 +458,7 @@ async function loadOrganizerRoster(){
   const handle=profile?.username?"@"+profile.username:"Attendance details visible to event host only";
   const responseLabel=r.response==="going"?"Going":r.response==="interested"?"Interested":"Can't make it";
   const checkedAt=checkedIn?"Checked in "+fmt(organizerCheckins[r.user_id].checked_in_at):"Not checked in";
-  return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(name)+'</strong><small>'+esc(handle)+' · '+esc(responseLabel)+' · '+esc(checkedAt)+'</small></div>'+
+  return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(name)+'</strong><small>'+esc(handle)+' · '+esc(responseLabel)+' · '+esc(checkedAt)+' · '+(r.guest_count||1)+' registered '+((r.guest_count||1)===1?'person':'people')+'</small></div>'+
    (r.response==="going"?'<button type="button" class="organizer-checkin '+(checkedIn?'is-checked':'')+'" data-checkin-user="'+r.user_id+'" '+(checkedIn?'aria-pressed="true"':'aria-pressed="false"')+'>'+(checkedIn?'✓ CHECKED IN · UNDO':'CHECK IN')+'</button>':'<span class="community-note">Check-in is available for Going RSVPs.</span>')+'</article>';
  }).join("")+
  (organizerWaitlist.length?'<div class="community-card"><h3>WAITLIST QUEUE</h3>'+organizerWaitlist.map(w=>'<div class="organizer-attendee" style="padding:10px 0;border-bottom:1px solid #ffffff18"><div class="organizer-attendee-main"><strong>'+esc(organizerProfileNames[w.user_id]||"Private member")+'</strong><small>'+esc(w.status)+' · Joined '+fmt(w.joined_at)+'</small></div>'+(w.status==="waiting"&&w.user_id===firstWaitingUser?'<button type="button" class="organizer-checkin" data-offer-waitlist="'+w.user_id+'">OFFER SPOT</button>':'<span class="community-note">'+(w.status==="waiting"?"Waiting in queue":esc(w.status))+'</span>')+'</div>').join("")+'</div>':'');
@@ -437,7 +510,7 @@ $("qr-start-camera").addEventListener("click",async()=>{
 });
 $("qr-stop-camera").addEventListener("click",stopEventQrScanner);
 $("qr-manual-check").addEventListener("click",()=>processEventQrToken($("qr-manual-token").value));
-$("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster();loadEventStaff();loadEventOps()});
+$("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster();loadEventStaff();loadEventOps();loadEventExperienceAdmin()});
 
 async function loadEventOps(){
  const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event||!user)return;

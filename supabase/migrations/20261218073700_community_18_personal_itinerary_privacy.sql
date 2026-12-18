@@ -1,0 +1,2 @@
+drop policy if exists "Members read own itineraries and hosts read event itinerary" on public.community_event_personal_itinerary;
+create policy "Members read own itineraries" on public.community_event_personal_itinerary for select to authenticated using(user_id=(select auth.uid()));
