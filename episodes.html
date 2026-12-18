@@ -20,7 +20,10 @@ body{background:#08090d}
 .subhero .wrap{padding-top:62px;padding-bottom:66px}
 .subhero h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(3.5rem,9vw,7rem);line-height:.86;letter-spacing:.015em;text-transform:uppercase;max-width:850px}
 .subhero p:not(.breadcrumb):not(.eyebrow){max-width:620px;color:#d0cbd0}
-.season-hero{position:relative;min-height:260px;padding:30px;border:1px solid rgba(255,255,255,.09);border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 82% 35%,rgba(178,24,54,.35),transparent 42%),linear-gradient(105deg,#171218,#090a0e 72%);box-shadow:0 24px 70px rgba(0,0,0,.32)}
+.season-hero{position:relative;min-height:330px;padding:clamp(28px,4vw,48px);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;background:linear-gradient(90deg,rgba(7,8,13,.96) 0%,rgba(8,9,14,.88) 42%,rgba(8,9,14,.34) 100%),linear-gradient(0deg,rgba(8,9,14,.42),rgba(8,9,14,.08)),url("https://images.unsplash.com/photo-1713598034273-88e7130ff757?auto=format&fit=crop&w=2400&q=88") center 48%/cover no-repeat;box-shadow:0 24px 70px rgba(0,0,0,.42)}
+.season-copy{position:relative;z-index:1;max-width:790px}
+.season-stamp{position:relative;z-index:1;backdrop-filter:blur(5px)}
+@media(max-width:650px){.season-hero{background-position:center,center,58% center}.season-stamp{margin-top:18px}}
 .season-kicker{color:#f1b9c4}
 .season-copy h2{font-size:clamp(3rem,7vw,6rem);letter-spacing:.01em}
 .season-stamp{background:linear-gradient(145deg,rgba(155,18,47,.42),rgba(0,0,0,.3));border-color:rgba(220,48,78,.55)}
