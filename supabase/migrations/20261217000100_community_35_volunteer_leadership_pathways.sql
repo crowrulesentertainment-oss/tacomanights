@@ -63,7 +63,7 @@ begin
  end if;
  return new;
 end $;
-revoke all on function public.tn_vlp35_check_mentor_capacity() from public,anon,authenticated;
+revoke all on function public.tn_vlp35_check_mentor_capacity() from public,anon; grant execute on function public.tn_vlp35_check_mentor_capacity() to authenticated;
 drop trigger if exists tn_vlp35_mentor_capacity_guard on public.tn_volunteer_mentorships_35;
 create trigger tn_vlp35_mentor_capacity_guard before insert or update of status on public.tn_volunteer_mentorships_35 for each row execute function public.tn_vlp35_check_mentor_capacity();
 create index if not exists tn_vlp_enroll_user_idx on public.tn_volunteer_pathway_enrollments_35(user_id,status);
