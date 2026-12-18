@@ -320,6 +320,7 @@ async function loadOrganizerDashboard(){
  if(organizerEvents.some(e=>e.id===previous))select.value=previous;
  await loadOrganizerRoster();
  if(organizerEvents.find(e=>e.id===select.value)?.host_id===user.id)await loadEventStaff();
+ await loadEventOps();
 }
 async function loadOrganizerRoster(){
  const eventId=$("event-organizer-select").value;
@@ -421,7 +422,7 @@ $("qr-start-camera").addEventListener("click",async()=>{
 });
 $("qr-stop-camera").addEventListener("click",stopEventQrScanner);
 $("qr-manual-check").addEventListener("click",()=>processEventQrToken($("qr-manual-token").value));
-$("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster();loadEventStaff()});
+$("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster();loadEventStaff();loadEventOps()});
 
 async function loadEventOps(){
  const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event||!user)return;
