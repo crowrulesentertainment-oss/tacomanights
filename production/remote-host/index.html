@@ -40,16 +40,9 @@
    <label class="field">Password<input id="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
    <button class="btn full" id="login-btn" type="submit">SIGN IN TO YOUR WORKSPACE ↗</button>
   </form>
-  <div class="oauth-divider"><span>SIGN UP OR LOG IN WITH</span></div>
-  <p class="file-note" style="margin:0 0 12px">New here? Your first successful provider sign-in creates your account automatically. Returning crew members are signed in to their existing account.</p>
-  <div class="oauth-grid" aria-label="Social sign-in options">
-   <button class="btn secondary oauth-btn" type="button" data-oauth-provider="google">CONTINUE WITH GOOGLE ↗</button>
-   <button class="btn secondary oauth-btn" type="button" data-oauth-provider="azure">CONTINUE WITH MICROSOFT ↗</button>
-   <button class="btn secondary oauth-btn" type="button" data-oauth-provider="discord">CONTINUE WITH DISCORD ↗</button>
-  </div>
-  <p class="status" id="oauth-status" role="status"></p>
+  <p class="file-note" style="margin:12px 0">Use your email address and password to access your production workspace. New remote hosts can create an account below.</p>
   <p class="status" id="login-status" role="status"></p>
-  <div class="notice">Don't have a production login yet? Contact the production team at <a href="mailto:crowrulesentertainment@gmail.com" style="color:var(--gold)">crowrulesentertainment@gmail.com</a>. A first-time Google, Microsoft / Azure, or Discord sign-in automatically creates your login. The production profile is then submitted for approval; sign-in alone does not grant private crew access.</div>
+  <div class="notice">New remote hosts can register using the email address and password form below. Email registration creates your login; production access remains pending until an administrator approves your crew profile. Need help? Contact <a href="mailto:crowrulesentertainment@gmail.com" style="color:var(--gold)">crowrulesentertainment@gmail.com</a>.</div>
   <div class="divider" style="height:1px;background:var(--line);margin:22px 0"></div>
   <div class="eyebrow">NEW TO THE CREW?</div><h3>CREATE YOUR PRODUCTION ACCOUNT.</h3>
   <p>Remote hosts can create an account here. Your account will be submitted for production approval; creating an account does not automatically grant access to private crew tools.</p>
@@ -465,23 +458,6 @@ $("admin-assignment-form").addEventListener("submit",async e=>{
 $("assignment-filter").addEventListener("change",renderAssignments);
 $("refresh").addEventListener("click",loadWorkspace);
 $("remote-signup-form").addEventListener("submit",async e=>{e.preventDefault();const btn=$("remote-signup-btn");const name=$("remote-signup-name").value.trim();const email=$("remote-signup-email").value.trim();const password=$("remote-signup-password").value;btn.disabled=true;setStatus("remote-signup-status","Creating your account…");try{const r=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});if(r.error){setStatus("remote-signup-status",friendlyError(r.error),"error");return;}if(r.data.session){const request=await sb.rpc("tn_request_remote_host_account",{p_display_name:name});if(request.error){setStatus("remote-signup-status","Your login was created, but the production access request could not be submitted: "+friendlyError(request.error)+". Contact production for help.","error");return;}setStatus("remote-signup-status","Account created and production access requested. Your access is pending approval. You can sign in after approval.","success");$("remote-signup-form").reset();}else{setStatus("remote-signup-status","Account registration started. Check your email for any confirmation step, then sign in. Your production access request will be created when you first sign in; access remains pending until approved.","success");$("remote-signup-form").reset();}}catch(error){setStatus("remote-signup-status","Could not create your account: "+friendlyError(error),"error");}finally{btn.disabled=false;}});
-const oauthRedirectUrl=location.origin+location.pathname;
-document.querySelectorAll("[data-oauth-provider]").forEach(button=>button.addEventListener("click",async()=>{
- const provider=button.dataset.oauthProvider;
- const label={google:"Google",azure:"Microsoft / Azure",discord:"Discord"}[provider]||provider;
- const buttons=[...document.querySelectorAll("[data-oauth-provider]")];
- buttons.forEach(b=>b.disabled=true);
- setStatus("oauth-status","Connecting to "+label+"…");
- try{
-  const options={redirectTo:oauthRedirectUrl,skipBrowserRedirect:true};
-  if(provider==="azure")options.scopes="email";
-  const result=await sb.auth.signInWithOAuth({provider,options});
-  if(result.error){setStatus("oauth-status",label+" sign-in could not start: "+friendlyError(result.error),"error");buttons.forEach(b=>b.disabled=false);return;}
-  if(!result.data?.url){setStatus("oauth-status",label+" sign-in did not return a provider URL. Check that this provider is enabled in Supabase Authentication.","error");buttons.forEach(b=>b.disabled=false);return;}
-  setStatus("oauth-status","Redirecting to "+label+"…","success");
-  window.location.href=result.data.url;
- }catch(error){setStatus("oauth-status",label+" sign-in failed: "+friendlyError(error),"error");buttons.forEach(b=>b.disabled=false);}
-}));
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;setStatus("login-status","Signing in securely…");try{const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error){setStatus("login-status",friendlyError(r.error),"error");return;}if(!r.data?.session){setStatus("login-status","Sign-in returned no active session. Please try again or contact production.","error");return;}setStatus("login-status","Signed in. Opening your production workspace…","success");await openWorkspace(r.data.session);}catch(error){setStatus("login-status","Sign-in completed, but the workspace could not open: "+friendlyError(error),"error");}finally{b.disabled=false;}});
 $("pending-signout").addEventListener("click",()=>sb.auth.signOut());
 $("signout").addEventListener("click",()=>sb.auth.signOut());
