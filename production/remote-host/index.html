@@ -224,6 +224,19 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefre
 const $=id=>document.getElementById(id);
 let currentUser=null,currentSession=null,currentProfile=null,assignments=[],episodesById={},uploads=[],adminUploads=[],activeUpload=null;
 $("year").textContent=new Date().getFullYear();
+(function handleAuthRedirectError(){
+ const params=new URLSearchParams(location.hash.replace(/^#/,""));
+ const code=params.get("error_code")||params.get("error");
+ const description=params.get("error_description")||"";
+ if(!code&&!description)return;
+ const expired=/expired|invalid|otp_expired/i.test(code+" "+description);
+ setStatus("login-status",expired
+  ?"That confirmation link has expired or has already been used. Enter your email above and request a new confirmation email."
+  :"Email confirmation could not be completed: "+decodeURIComponent(description.replace(/\+/g," ")),
+  "error");
+ if(expired||/email_not_confirmed/i.test(code||""))$("resend-confirmation").classList.remove("hidden");
+ history.replaceState(null,document.title,location.pathname+location.search);
+})();
 
 function setStatus(id,message,type=""){const el=$(id);el.textContent=message||"";el.className="status"+(type?" "+type:"");}
 function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
