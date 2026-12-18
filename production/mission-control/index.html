@@ -279,7 +279,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
 </head>
 
 <body class="mc-locked">
-<div class="auth-gate" id="auth-gate"><form class="auth-card" id="mc-login-form"><div class="brand-mark">♟</div><span class="eyebrow">CROWRULES ENTERTAINMENT</span><h1>Mission Control</h1><p>Sign in with your existing Tacoma Nights production account. Access is restricted to active production staff.</p><label for="mc-email">Email address</label><input id="mc-email" type="email" autocomplete="username" required><label for="mc-password">Password</label><input id="mc-password" type="password" autocomplete="current-password" required><button class="btn" id="mc-login-submit" type="submit">Sign In Securely</button><div class="auth-status" id="mc-auth-status" role="status" aria-live="polite"></div></form></div>
+<div class="auth-gate" id="auth-gate"><form class="auth-card" id="mc-login-form"><div class="brand-mark">♟</div><span class="eyebrow">CROWRULES ENTERTAINMENT</span><h1>Mission Control</h1><p>Sign in with the authorized Tacoma Nights administrator account. Access is verified against the primary project admin allowlist.</p><label for="mc-email">Email address</label><input id="mc-email" type="email" autocomplete="username" required><label for="mc-password">Password</label><input id="mc-password" type="password" autocomplete="current-password" required><button class="btn" id="mc-login-submit" type="submit">Sign In Securely</button><div class="auth-status" id="mc-auth-status" role="status" aria-live="polite"></div></form></div>
 <div class="app">
 
 <aside class="sidebar" id="sidebar">
@@ -1035,7 +1035,7 @@ async function enterMissionControl(session){
  if(!session||!session.user){mcUser=null;document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";return;}
  authMessage("Checking production permissions…");
  const check=await sb.rpc("tn_is_staff");
- if(check.error||check.data!==true){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("This account does not have active Tacoma Nights staff access.");return;}
+ if(check.error||check.data!==true){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("This account does not have authorized Tacoma Nights Mission Control access.");return;}
  mcUser=session.user;const adminCheck=await sb.rpc("tn_is_admin");isMainAdmin=!adminCheck.error&&adminCheck.data===true;const adminNav=byId("main-admin-nav");if(adminNav)adminNav.classList.toggle("hidden",!isMainAdmin);if(!isMainAdmin){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("This account does not have Mission Control administrator access.");return;}document.body.classList.remove("mc-locked");byId("auth-gate").style.display="none";await Promise.all([loadSiteSections(),loadTickerItems(),loadContactInbox(),loadAdminOverview()]);
 }
 byId("mc-login-form").addEventListener("submit",async e=>{
