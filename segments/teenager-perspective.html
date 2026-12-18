@@ -31,6 +31,25 @@
 .youth-topic-grid article>span{font-size:.72rem;color:#e8c27e;font-weight:900;letter-spacing:.14em}
 .youth-topic-grid h3{font-size:1.18rem;margin:23px 0 11px;line-height:1.15}
 .youth-topic-grid p{color:#aaa8b0;font-size:.9rem;line-height:1.65}
+
+.youth-pathways{padding:88px 24px;background:radial-gradient(circle at 12% 20%,#64203944,transparent 35%),#0b0d13;border-block:1px solid #ffffff19}
+.youth-pathways-inner{max-width:1180px;margin:0 auto}
+.youth-pathways-head{max-width:760px;margin-bottom:36px}
+.youth-pathways-head>p:last-child{color:#bdbac4;line-height:1.8}
+.youth-pathway-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.youth-pathway{padding:27px;background:#14151d;border:1px solid #ffffff20;min-height:220px;display:flex;flex-direction:column}
+.youth-pathway .number{color:#e8c27e;font-size:.7rem;font-weight:900;letter-spacing:.16em}
+.youth-pathway h3{font-size:1.35rem;margin:18px 0 10px}
+.youth-pathway p{color:#b9b6c0;line-height:1.7;font-size:.94rem;margin:0}
+.youth-safety{max-width:1180px;margin:78px auto;padding:35px 40px;display:grid;grid-template-columns:.7fr 1.3fr;gap:35px;background:#17151b;border:1px solid #d5b16b55}
+.youth-safety h2{font-size:clamp(2rem,4vw,3.3rem);line-height:.98;margin:10px 0}
+.youth-safety p{color:#c6c2cb;line-height:1.8;margin:0}
+.youth-safety ul{margin:0;padding-left:20px;color:#c6c2cb;line-height:1.9}
+.youth-pathway-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;color:#f0c77d;font-size:.72rem;font-weight:900;letter-spacing:.1em;text-decoration:none}
+.youth-pathway-link:hover{color:#fff}
+@media(max-width:850px){.youth-pathway-grid{grid-template-columns:1fr 1fr}.youth-safety{margin:55px 24px;grid-template-columns:1fr;gap:16px}}
+@media(max-width:600px){.youth-pathway-grid{grid-template-columns:1fr}.youth-safety{padding:27px 22px}}
+
 .youth-host{max-width:1180px;margin:85px auto;padding:40px 48px;display:grid;grid-template-columns:130px 1fr;gap:34px;align-items:center;background:radial-gradient(circle at 90% 10%,#63203355,transparent 40%),#17151b;border:1px solid #c33a5255}
 .youth-host-badge{width:118px;height:118px;border-radius:50%;border:1px solid #e8c27e;display:grid;place-items:center;color:#e8c27e;font-size:2.5rem;font-weight:900;background:#0d0f15}
 .youth-host h2{margin:7px 0;font-size:clamp(2.5rem,5vw,4rem)}
@@ -103,6 +122,25 @@
   <article><span>04</span><h3>YOUTH POINT OF VIEW</h3><p>Honest opinions, different experiences and respectful conversations.</p></article>
  </div>
 </div></section>
+
+<section class="youth-pathways" aria-labelledby="youth-pathways-title">
+ <div class="youth-pathways-inner">
+  <div class="youth-pathways-head"><p class="youth-kicker">MORE THAN A SINGLE SEGMENT</p><h2 id="youth-pathways-title">A PLACE TO GROW YOUR VOICE.</h2><p>Teenager Perspective can grow with its contributors. These recurring formats create different ways to ask questions, compare experiences and spotlight the ideas young people are bringing into the world.</p></div>
+  <div class="youth-pathway-grid">
+   <article class="youth-pathway"><span class="number">01 / GROUP CONVERSATION</span><h3>The Teen Roundtable</h3><p>Several youth viewpoints meet around one topic. Different opinions are welcome; respect is the ground rule.</p></article>
+   <article class="youth-pathway"><span class="number">02 / QUESTIONS & ANSWERS</span><h3>Ask Triton</h3><p>Questions from viewers can inspire short responses and future conversations with the segment host.</p></article>
+   <article class="youth-pathway"><span class="number">03 / LOCAL SPOTLIGHT</span><h3>253 Youth Spotlight</h3><p>Recognize young people creating, helping, learning, competing and making a positive difference.</p></article>
+   <article class="youth-pathway"><span class="number">04 / WHAT'S NEXT</span><h3>Future Forward</h3><p>Explore careers, education, entrepreneurship, technology and the many paths ahead.</p></article>
+   <article class="youth-pathway"><span class="number">05 / SHARED EXPERIENCE</span><h3>Generation to Generation</h3><p>Bring young people and adults together to compare experiences and learn from one another.</p></article>
+   <article class="youth-pathway"><span class="number">06 / CREATIVE COLLABORATION</span><h3>Teen Takeover</h3><p>Approved youth contributors help shape a special topic, question or episode with production guidance.</p></article>
+  </div>
+ </div>
+</section>
+<section class="youth-safety" aria-labelledby="youth-safety-title">
+ <div><p class="youth-kicker">A RESPECTFUL SPACE</p><h2 id="youth-safety-title">YOUR VOICE. YOUR BOUNDARIES.</h2></div>
+ <div><p>Good conversations start with trust. Participation is optional, contributions are reviewed before publication, and nobody needs to reveal private details to be heard.</p><ul><li>Use a first name or alias; never post your address, school schedule, phone number or private contact details.</li><li>Only share your own words, images and recordings, and get permission before including anyone else.</li><li>Submissions are reviewed by the production team; nothing is published automatically.</li><li>Disagreement is okay. Harassment, personal attacks and identifying information are not.</li></ul></div>
+</section>
+
 <section class="youth-host"><div class="youth-host-badge">TP</div><div><p class="youth-kicker">MEET THE SEGMENT HOST</p><h2>TRITON PETERSON</h2><p>Lakewood, Washington · The 253</p><p>Triton brings a young voice to Tacoma Nights, sharing perspectives shaped by life in the South Sound and the experiences of his generation.</p></div></section>
 <section class="youth-archive" id="past-segments" aria-labelledby="youth-archive-title">
  <div class="youth-archive-inner">
@@ -113,8 +151,8 @@
   </div>
  </div>
 </section>
-<section class="youth-cta"><p class="youth-kicker">HAVE A TOPIC WORTH TALKING ABOUT?</p><h2>YOUR PERSPECTIVE MATTERS.</h2><p>Suggest a topic or share an idea for a future Teenager Perspective conversation through the Tacoma Nights community.</p><a class="btn btn-red" href="../community.html">SHARE AN IDEA ↗</a></section>
+<section class="youth-cta"><p class="youth-kicker">HAVE A TOPIC WORTH TALKING ABOUT?</p><h2>YOUR PERSPECTIVE MATTERS.</h2><p>Suggest a topic or share an idea for a future Teenager Perspective conversation through the Tacoma Nights community.</p><a class="btn btn-red" href="../perspectives/teenager/">SUBMIT YOUR PERSPECTIVE ↗</a><a class="btn btn-outline" href="../community.html">VISIT THE COMMUNITY</a></section>
 <div class="youth-nav"><a class="text-link" href="../shows.html">← BACK TO THE SHOWS</a><a class="text-link" href="../segments.html">EXPLORE ALL SEGMENTS ↗</a></div>
 </main>
-<footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../community.html">Community</a><a href="../about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253</div></footer><script src="../assets/js/site-navigation.js"></script><script src="../assets/js/platform-shell.js" defer></script>
+<footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../perspectives/teenager/">Teenager Perspective</a><a href="../community.html">Community</a><a href="../about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253</div></footer><script src="../assets/js/site-navigation.js"></script><script src="../assets/js/platform-shell.js" defer></script>
 </body></html>
