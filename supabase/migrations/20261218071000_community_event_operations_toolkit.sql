@@ -18,11 +18,11 @@ revoke all on public.community_event_ops_tasks from anon,authenticated;
 grant select,insert,delete on public.community_event_ops_tasks to authenticated;
 create policy "Hosts and assigned staff view event tasks" on public.community_event_ops_tasks for select to authenticated using(
  exists(select 1 from public.community_events e where e.id=event_id and e.host_id=(select auth.uid()))
- or exists(select 1 from public.community_event_checkin_staff s where s.event_id=event_id and s.user_id=(select auth.uid()))
+ or exists(select 1 from public.community_event_checkin_staff s where s.event_id=public.community_event_ops_tasks.event_id and s.user_id=(select auth.uid()))
 );
 create policy "Hosts create event tasks" on public.community_event_ops_tasks for insert to authenticated with check(
  created_by=(select auth.uid()) and exists(select 1 from public.community_events e where e.id=event_id and e.host_id=(select auth.uid()))
- and (assigned_user_id is null or exists(select 1 from public.community_event_checkin_staff s where s.event_id=event_id and s.user_id=assigned_user_id))
+ and (assigned_user_id is null or exists(select 1 from public.community_event_checkin_staff s where s.event_id=public.community_event_ops_tasks.event_id and s.user_id=assigned_user_id))
 );
 create policy "Hosts delete event tasks" on public.community_event_ops_tasks for delete to authenticated using(
  exists(select 1 from public.community_events e where e.id=event_id and e.host_id=(select auth.uid()))
@@ -69,7 +69,7 @@ create policy "Hosts read event incidents" on public.community_event_incidents f
 create policy "Hosts and assigned staff report incidents" on public.community_event_incidents for insert to authenticated with check(
  reported_by=(select auth.uid()) and (
   exists(select 1 from public.community_events e where e.id=event_id and e.host_id=(select auth.uid()))
-  or exists(select 1 from public.community_event_checkin_staff s where s.event_id=event_id and s.user_id=(select auth.uid()))
+  or exists(select 1 from public.community_event_checkin_staff s where s.event_id=public.community_event_ops_tasks.event_id and s.user_id=(select auth.uid()))
  )
 );
 create policy "Hosts resolve event incidents" on public.community_event_incidents for update to authenticated using(
