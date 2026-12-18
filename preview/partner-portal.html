@@ -171,4 +171,4 @@ async function boot(){
 db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user)load().catch(e=>say(e.message,"error"));else location.reload()});
 boot();
 })();
-</script></body></html>
+</script><script src="assets/js/site-navigation.js"></script></body></html>
