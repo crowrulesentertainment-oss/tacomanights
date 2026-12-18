@@ -35,15 +35,24 @@
   };
   const nextOccurrence = (card, now) => {
     const start = card.dataset.start.split('-').map(Number);
-    const weekday = Number(card.dataset.weekday);
     const hour = Number(card.dataset.hour);
     const minute = Number(card.dataset.minute);
     const first = pacificInstant(start[0], start[1], start[2], hour, minute);
-    const interval = 7 * 86400000;
     if (now.getTime() < first) return {time:first, first:true};
-    const weeksSinceFirst = Math.floor((now.getTime() - first) / interval);
-    let candidate = first + (weeksSinceFirst + 1) * interval;
-    while (candidate <= now.getTime()) candidate += interval;
+
+    // Advance by Pacific calendar weeks, not fixed 168-hour blocks,
+    // so the scheduled local time remains correct across daylight saving.
+    const today = partsAt(now);
+    const firstDay = Date.UTC(start[0], start[1] - 1, start[2]);
+    const todayDay = Date.UTC(today.year, today.month - 1, today.day);
+    const weeksSinceFirst = Math.max(0, Math.floor((todayDay - firstDay) / (7 * 86400000)));
+    let week = weeksSinceFirst + 1;
+    let candidate;
+    do {
+      const localDate = new Date(firstDay + week * 7 * 86400000);
+      candidate = pacificInstant(localDate.getUTCFullYear(), localDate.getUTCMonth() + 1, localDate.getUTCDate(), hour, minute);
+      week++;
+    } while (candidate <= now.getTime());
     return {time:candidate, first:false};
   };
   const update = () => {
