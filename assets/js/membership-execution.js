@@ -1,5 +1,6 @@
 (()=>{"use strict";
-const db=window.supabase.createClient("https://tmcdmxolvsawgfnqirmy","sb_publishable_kiLbysK9lxAvHvf1hFKI0g_1mF5R2CE"),$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const db=window.TACOMA_SUPABASE;if(!db)throw new Error("Shared Tacoma Nights database client is unavailable.");
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let user,managed=[],orgs=[],proposals=[],priorities=[];
 const say=(id,s)=>$(id).textContent=s,options=(a,first="")=>first+a.map(x=>'<option value="'+x.id+'">'+esc(x.name||x.title)+'</option>').join(""),item=(title,body,actions="")=>'<article class="item"><b>'+esc(title)+'</b><p>'+body+'</p>'+actions+'</article>';
 async function run(form,table,payload,msgId,after){$(form).onsubmit=async e=>{e.preventDefault();const {error}=await db.from(table).insert(payload());say(msgId,error?.message||"Saved successfully.");if(!error){e.target.reset();after&&await after();}};}
