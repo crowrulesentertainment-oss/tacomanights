@@ -17,6 +17,15 @@
 @media(max-width:480px){.wrap{width:calc(100% - 26px)}.hero-inner{padding:48px 0}.hero h1{font-size:3.8rem}.panel{padding:18px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.assignment-top,.upload-top{display:block}}
 </style>
 <link rel="stylesheet" href="../../assets/css/platform.css">
+<style>
+.media-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.submission-preview{margin:14px 0;padding:14px;border:1px solid rgba(190,35,55,.35);border-radius:12px;background:rgba(0,0,0,.22)}
+.submission-preview[hidden]{display:none}
+.submission-preview video,.submission-preview audio,.submission-preview img{display:block;max-width:100%;max-height:560px;width:auto;margin:0 auto 12px;border-radius:8px}
+.submission-preview audio{width:100%}
+.submission-preview a{display:inline-block;margin:8px 0;color:inherit}
+@media(max-width:640px){.media-actions .btn{width:100%}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="../../preview/index.html">TACOMA <b>NIGHTS</b><small>REMOTE PRODUCTION PORTAL</small></a><div class="nav-right"><a href="../../preview/index.html">PUBLIC SITE ↗</a><a href="../mission-control/">MISSION CONTROL</a><button id="signout" class="hidden">SIGN OUT ↗</button></div></div></header>
@@ -126,7 +135,7 @@
  </section>
  <section id="panel-upload" class="section-panel">
   <div class="eyebrow">SEND YOUR WORK TO PRODUCTION</div><h3>UPLOAD YOUR SEGMENT</h3>
-  <p>Choose the assignment this recording belongs to. Your upload is private and will be available to the authorized production team for review.</p>
+  <p>Choose the assignment this recording belongs to. Your upload is private and will be available to the authorized production team for review. Secure CrowRules storage supports files up to 5 GB per upload.</p>
   <div class="upload-layout">
    <form id="upload-form" class="panel">
     <label class="field">Assignment<select id="upload-assignment" required><option value="">Choose one of your assignments</option></select></label>
@@ -169,7 +178,6 @@
 <script src="../../assets/js/supabase-client.js"></script>
 <script src="../../assets/js/tacoma-data.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <script>
 "use strict";
 const SUPABASE_URL="https://tmcdmxolvsawgfnqirmy.supabase.co";
