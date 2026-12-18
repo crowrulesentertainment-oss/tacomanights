@@ -147,6 +147,10 @@
    <div id="qr-scan-result" class="community-status" role="status">Ready to scan.</div>
   </section>
   <div id="event-organizer-roster" class="community-feed" aria-live="polite"><div class="community-empty">Choose an event to load its guest list.</div></div>
+  <section class="community-card" id="event-checkin-history" aria-labelledby="event-checkin-history-title" style="margin-top:16px">
+   <div class="community-toolbar"><div><p class="eyebrow">Accountability record</p><h3 id="event-checkin-history-title">CHECK-IN ACTIVITY.</h3><p class="community-note">Recent check-ins and reversals recorded for this event.</p></div><button type="button" class="community-button" id="event-export-checkin-history" disabled>EXPORT ACTIVITY CSV</button></div>
+   <div id="event-checkin-history-list" class="community-feed"><div class="community-empty">Choose an event to view its check-in activity.</div></div>
+  </section>
  </div>
 </section></section>
 <section class="community-panel community-hidden" data-panel="profile"><p class="eyebrow">Your place in the 253</p><h2>MY MEMBER PROFILE.</h2><div id="profile-auth-prompt" class="community-status">Sign in to create your community profile.</div><form id="profile-form" class="community-form community-hidden" style="margin-top:18px"><div class="row2"><label>Display name<input name="display_name" required maxlength="80"></label><label>Username<input name="username" maxlength="30" pattern="[A-Za-z0-9_]+" placeholder="YourHandle"></label></div><label>Short bio<textarea name="bio" maxlength="500" placeholder="Tell the community a little about yourself."></textarea></label><div class="row2"><label>Location<input name="location" maxlength="100" placeholder="Tacoma, WA"></label><label>Member type<select name="member_type"><option value="listener">Community member</option><option value="creator">Creator</option><option value="guest">Guest</option><option value="producer">Producer</option></select></label></div><label>Interests (comma-separated)<input name="interests" maxlength="300" placeholder="Local arts, music, volunteering"></label><label>Website (optional)<input name="website" type="url" maxlength="300" placeholder="https://"></label><label style="display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0"><input name="is_public" type="checkbox" style="width:auto"> Make my profile visible in the public member directory</label><button type="submit">SAVE MY PROFILE</button><div id="profile-status" class="community-status" role="status"></div></form>
@@ -313,12 +317,15 @@ async function loadOrganizerRoster(){
  const event=organizerEvents.find(e=>e.id===eventId);
  if(!event){roster.innerHTML='<div class="community-empty">Choose an event to view attendees.</div>';exportButton.disabled=true;return}
  $("event-organizer-status").textContent="Loading the private attendee roster…";
- const [rsvps,checkins,waitlist]=await Promise.all([
+ const historyList=$("event-checkin-history-list"),historyExport=$("event-export-checkin-history");
+ const [rsvps,checkins,waitlist,activity]=await Promise.all([
   db.from("community_event_rsvps").select("event_id,user_id,response,created_at").eq("event_id",eventId).order("created_at",{ascending:true}),
   db.from("community_event_checkins").select("event_id,user_id,checked_in_by,checked_in_at").eq("event_id",eventId),
-  db.from("community_event_waitlist").select("event_id,user_id,joined_at,status,offered_at").eq("event_id",eventId).order("joined_at",{ascending:true})
+  db.from("community_event_waitlist").select("event_id,user_id,joined_at,status,offered_at").eq("event_id",eventId).order("joined_at",{ascending:true}),
+  db.from("community_event_checkin_activity").select("id,event_id,attendee_user_id,actor_user_id,action,occurred_at").eq("event_id",eventId).order("occurred_at",{ascending:false}).limit(100)
  ]);
- if(rsvps.error||checkins.error||waitlist.error){status("event-organizer-status","Could not load the attendee roster: "+(rsvps.error?.message||checkins.error?.message||waitlist.error?.message),"error");return}
+ if(rsvps.error||checkins.error||waitlist.error||activity.error){status("event-organizer-status","Could not load the attendee roster: "+(rsvps.error?.message||checkins.error?.message||waitlist.error?.message||activity.error?.message),"error");return}
+ window.communityCheckinActivity=activity.data||[];
  organizerRoster=rsvps.data||[];organizerWaitlist=waitlist.data||[];organizerCheckins={};
  (checkins.data||[]).forEach(c=>organizerCheckins[c.user_id]=c);
  const ids=[...organizerRoster.map(r=>r.user_id),...organizerWaitlist.map(r=>r.user_id)];
@@ -327,6 +334,12 @@ async function loadOrganizerRoster(){
   const {data:profiles}=await db.from("community_profiles").select("id,display_name,username,is_public").eq("is_public",true).in("id",ids);
   (profiles||[]).forEach(p=>{profileById[p.id]=p;organizerProfileNames[p.id]=p.display_name});
  }
+ historyExport.disabled=window.communityCheckinActivity.length===0;
+ historyList.innerHTML=window.communityCheckinActivity.length?window.communityCheckinActivity.slice(0,20).map(a=>{
+  const attendee=organizerProfileNames[a.attendee_user_id]||"Private member";
+  const action=a.action==="checked_in"?"CHECKED IN":"CHECK-IN UNDONE";
+  return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(attendee)+'</strong><small>'+action+' · '+esc(fmt(a.occurred_at))+'</small></div><span class="community-note">'+(a.action==="checked_in"?"Entry recorded":"Entry reversal recorded")+'</span></article>';
+ }).join(""):'<div class="community-empty">No check-in activity has been recorded for this event yet. New check-ins and reversals will appear here.</div>';
  const count=(response)=>organizerRoster.filter(r=>r.response===response).length;
  const checked=Object.keys(organizerCheckins).length;
  stats.innerHTML=[
@@ -394,6 +407,16 @@ $("qr-start-camera").addEventListener("click",async()=>{
 $("qr-stop-camera").addEventListener("click",stopEventQrScanner);
 $("qr-manual-check").addEventListener("click",()=>processEventQrToken($("qr-manual-token").value));
 $("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster()});
+$("event-export-checkin-history").addEventListener("click",()=>{
+ const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event)return;
+ const rows=[["Event","Attendee","Action","Occurred At"]];
+ (window.communityCheckinActivity||[]).forEach(a=>rows.push([event.title,organizerProfileNames[a.attendee_user_id]||"Private member",a.action,a.occurred_at]));
+ const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["﻿",csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="tacoma-nights-checkin-activity-"+event.starts_at.slice(0,10)+".csv";
+ document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+});
 $("event-export-csv").addEventListener("click",()=>{
  const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event)return;
  const profileNames={};
