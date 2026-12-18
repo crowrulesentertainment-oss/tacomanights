@@ -1032,6 +1032,9 @@ function mcMissionControlOpenModal(id){
   }else if(id==="episode-modal"){
    table="tn_production_episodes";payload={episode_number:val("mc-new-episode-number"),title:val("mc-new-title"),topic:val("mc-new-topic"),show_id:val("mc-new-show")||null,season_number:val("mc-new-season")?Number(val("mc-new-season")):null,premiere_at:date("mc-new-premiere"),status:"idea",created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadEpisodes;
   }else if(id==="calendar-modal"){
+   const starts=val("mc-new-start"),ends=val("mc-new-end");
+   if(!starts){status.textContent="Choose a start date and time.";button.disabled=false;return;}
+   if(ends&&new Date(ends)<new Date(starts)){status.textContent="End time cannot be earlier than start time.";button.disabled=false;byId("mc-new-end").focus();return;}
    table="tn_production_calendar";payload={title:val("mc-new-title"),event_type:val("mc-new-type"),show_id:val("mc-new-show")||null,starts_at:date("mc-new-start"),ends_at:date("mc-new-end"),location:val("mc-new-location"),description:val("mc-new-description"),status:"scheduled",created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadCalendar;
   }else{
    table="tn_editorial_approvals";payload={title:val("mc-new-title"),content_type:val("mc-new-type"),content_id:val("mc-new-content-id")||null,summary:val("mc-new-summary"),status:"pending",submitted_by:mcUser.id,submitted_at:new Date().toISOString(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()};refresh=mcLoadApprovals;
