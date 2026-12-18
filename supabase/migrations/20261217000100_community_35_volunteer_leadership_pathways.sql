@@ -122,7 +122,12 @@ grant update(is_public) on public.tn_volunteer_partner_endorsements_35 to authen
 revoke update on public.tn_volunteer_mentorships_35 from authenticated;
 grant update(status,mentor_note) on public.tn_volunteer_mentorships_35 to authenticated;
 grant select on public.tn_volunteer_leadership_tracks_35 to anon,authenticated;
+grant select on public.tn_volunteer_portfolio_entries_35,public.tn_volunteer_partner_endorsements_35 to anon;
 grant all on public.tn_volunteer_leadership_tracks_35,public.tn_volunteer_pathway_enrollments_35,public.tn_volunteer_pathway_progress_35,public.tn_volunteer_pathway_profiles_35,public.tn_volunteer_mentorships_35,public.tn_volunteer_portfolio_entries_35,public.tn_volunteer_partner_endorsements_35 to authenticated;
+revoke update on public.tn_volunteer_partner_endorsements_35 from authenticated;
+grant update(is_public) on public.tn_volunteer_partner_endorsements_35 to authenticated;
+revoke update on public.tn_volunteer_mentorships_35 from authenticated;
+grant update(status,mentor_note) on public.tn_volunteer_mentorships_35 to authenticated;
 insert into public.tn_volunteer_leadership_tracks_35(title,slug,description,level,competencies,minimum_service_hours) values
 ('Community Team Leader','community-team-leader','Build the skills to coordinate volunteers, communicate clearly, and support reliable team delivery.','emerging','[{"key":"briefing","title":"Lead a volunteer briefing","description":"Prepare and deliver a clear role and safety briefing."},{"key":"coordination","title":"Coordinate a team","description":"Assign tasks, confirm coverage, and support volunteers."},{"key":"communication","title":"Communicate with partners","description":"Share timely updates and escalate issues appropriately."}]'::jsonb,10),
 ('Event Captain','event-captain','Prepare to lead event-day operations, guest experience, check-in, and incident escalation.','developing','[{"key":"run_of_show","title":"Manage an event run-of-show","description":"Coordinate the event timeline and volunteer positions."},{"key":"guest_support","title":"Support guest experience","description":"Coordinate welcoming, accessibility, and attendee support."},{"key":"incident_response","title":"Escalate an incident","description":"Use the designated escalation and reporting process."}]'::jsonb,20),
