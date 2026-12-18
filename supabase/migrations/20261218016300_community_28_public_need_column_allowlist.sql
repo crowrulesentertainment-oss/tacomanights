@@ -1,0 +1,2 @@
+revoke select on public.tn_community_service_needs from anon;
+grant select(id,title,category,description,region,skills,quantity_label,needed_by,status,created_at) on public.tn_community_service_needs to anon;
