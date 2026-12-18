@@ -52,6 +52,20 @@ create table if not exists public.tn_volunteer_partner_endorsements_35 (
  statement text not null check(length(trim(statement)) between 10 and 1200), evidence_url text,
  is_public boolean not null default true, created_at timestamptz not null default now()
 );
+create or replace function public.tn_vlp35_check_mentor_capacity() returns trigger language plpgsql security invoker set search_path=public as $
+declare v_capacity integer; v_active integer;
+begin
+ if new.status in ('requested','accepted') then
+  select mentor_capacity into v_capacity from public.tn_volunteer_pathway_profiles_35 where user_id=new.mentor_user_id and mentor_opt_in=true;
+  if not found then raise exception 'This volunteer is not currently accepting mentorship requests'; end if;
+  select count(*) into v_active from public.tn_volunteer_mentorships_35 m where m.mentor_user_id=new.mentor_user_id and m.status in ('requested','accepted') and m.id<>new.id;
+  if v_active>=v_capacity then raise exception 'This mentor has reached their current mentee capacity'; end if;
+ end if;
+ return new;
+end $;
+revoke all on function public.tn_vlp35_check_mentor_capacity() from public,anon,authenticated;
+drop trigger if exists tn_vlp35_mentor_capacity_guard on public.tn_volunteer_mentorships_35;
+create trigger tn_vlp35_mentor_capacity_guard before insert or update of status on public.tn_volunteer_mentorships_35 for each row execute function public.tn_vlp35_check_mentor_capacity();
 create index if not exists tn_vlp_enroll_user_idx on public.tn_volunteer_pathway_enrollments_35(user_id,status);
 create index if not exists tn_vlp_progress_enrollment_idx on public.tn_volunteer_pathway_progress_35(enrollment_id);
 create index if not exists tn_vlp_profile_mentor_idx on public.tn_volunteer_pathway_profiles_35(mentor_opt_in) where mentor_opt_in;
@@ -110,7 +124,7 @@ create policy "Members update own portfolio entries" on public.tn_volunteer_port
 drop policy if exists "Members delete own portfolio entries" on public.tn_volunteer_portfolio_entries_35;
 create policy "Members delete own portfolio entries" on public.tn_volunteer_portfolio_entries_35 for delete to authenticated using(user_id=(select auth.uid()));
 drop policy if exists "Public endorsements and recipient access" on public.tn_volunteer_partner_endorsements_35;
-create policy "Public endorsements and recipient access" on public.tn_volunteer_partner_endorsements_35 for select to anon,authenticated using(is_public or volunteer_user_id=(select auth.uid()) or (select crowrules_is_admin()) or exists(select 1 from public.tn_partner_members m where m.organization_id=tn_volunteer_partner_endorsements_35.organization_id and m.user_id=(select auth.uid()) and m.status='active' and m.member_role in ('primary_contact','administrator','manager')));
+create policy "Public endorsements and recipient access" on public.tn_volunteer_partner_endorsements_35 for select to anon,authenticated using(is_public or volunteer_user_id=(select auth.uid()) or issued_by=(select auth.uid()) or (select crowrules_is_admin()));
 drop policy if exists "Partner managers issue endorsements" on public.tn_volunteer_partner_endorsements_35;
 create policy "Partner managers issue endorsements" on public.tn_volunteer_partner_endorsements_35 for insert to authenticated with check(issued_by=(select auth.uid()) and volunteer_user_id<>(select auth.uid()) and exists(select 1 from public.tn_partner_members m join public.tn_partner_organizations o on o.id=m.organization_id where m.organization_id=tn_volunteer_partner_endorsements_35.organization_id and m.user_id=(select auth.uid()) and m.status='active' and m.member_role in ('primary_contact','administrator','manager') and o.status='approved' and o.verification_status='verified'));
 drop policy if exists "Recipients manage endorsement visibility" on public.tn_volunteer_partner_endorsements_35;
