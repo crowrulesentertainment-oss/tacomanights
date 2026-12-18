@@ -103,6 +103,57 @@ body{background:#08090d}
 .backdeck-card-copy{display:flex;flex:1;flex-direction:column;gap:8px;padding:15px}.backdeck-card-copy strong{font-size:.94rem;line-height:1.4}.backdeck-card-copy>span:nth-child(2){font-size:.77rem;color:#aaa4ad}.backdeck-watch{font-size:.75rem;color:#e4a98b;font-weight:800;margin-top:auto;padding-top:6px}
 @media(max-width:900px){.backdeck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.backdeck-hero{grid-template-columns:1fr auto}.backdeck-emblem{width:150px}}
 @media(max-width:600px){.backdeck-grid{grid-template-columns:1fr}.backdeck-hero{grid-template-columns:1fr}.backdeck-emblem{display:none}.backdeck-section-heading{align-items:flex-start;flex-direction:column}.backdeck-art{height:165px}}
+
+/* Episodes page layout refinement */
+.subhero{min-height:420px;padding:88px 0 72px;background-position:center 46%;border-bottom:1px solid #ffffff18}
+.subhero .wrap{max-width:1180px}
+.subhero .eyebrow{color:#e1bd78}
+.subhero h1{max-width:900px;font-size:clamp(4rem,9vw,7.4rem);letter-spacing:-.025em}
+.subhero p:not(.breadcrumb):not(.eyebrow){max-width:680px;line-height:1.8}
+.archive-jump-links{margin-top:26px}
+.archive-jump-links .btn{background:#a51f39;border-color:#a51f39}
+.archive-jump-links .btn-secondary{background:#10131a;border-color:#ffffff45}
+section.content{padding:clamp(52px,6vw,82px) 0}
+section.content>.wrap{max-width:1180px}
+.season-hero{min-height:300px;grid-template-columns:minmax(0,1.25fr) minmax(190px,.55fr);gap:34px;border-radius:4px;border-top:3px solid #b52c49}
+.season-copy h2{max-width:700px;font-size:clamp(3rem,6vw,5.2rem)}
+.season-copy p{max-width:660px}
+.season-stamp{border-radius:4px}
+.playlist-shell{margin-top:24px;border-radius:4px}
+.playlist-head{padding:19px 22px}
+.playlist-frame{max-height:680px}
+.episode-library{margin-top:48px}
+.episode-library .shelf-heading{align-items:end}
+.episode-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.episode-card{border-radius:4px;background:linear-gradient(145deg,#171a22,#0d0f14)}
+.episode-card.is-active{border-color:#d3b276;box-shadow:0 0 0 1px #d3b27655}
+.episode-thumb{background:#08090d}
+.episode-number{background:#08090dee;color:#f1d49d}
+.episode-play{width:40px;height:40px}
+.episode-info{padding:15px 16px 17px}
+.episode-info strong{font-size:.96rem;line-height:1.4}
+.backdeck-archive{margin:0;padding:clamp(58px,7vw,90px) 0;background:linear-gradient(180deg,#101219,#08090d);border-top:1px solid #ffffff18}
+.backdeck-archive>.wrap{max-width:1180px}
+.backdeck-hero{min-height:300px;border-radius:4px;border-top:3px solid #c17a58;grid-template-columns:minmax(0,1.35fr) minmax(170px,.55fr)}
+.backdeck-hero h2{font-size:clamp(3.8rem,8vw,6.6rem)}
+.backdeck-section-heading{margin-top:42px}
+.backdeck-section-heading h3{font-size:clamp(2.3rem,4vw,3.3rem)}
+.backdeck-section-heading .eyebrow{color:#e1bd78}
+.backdeck-playlist-shell{margin-top:22px}
+.backdeck-library{margin-top:34px}
+.backdeck-library .shelf-heading{align-items:end}
+.backdeck-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.backdeck-video-card{border-radius:4px;background:linear-gradient(145deg,#1a1d25,#101116)}
+.backdeck-video-card.is-active{border-color:#e1bd78;box-shadow:0 0 0 1px #e1bd7855}
+.backdeck-video-thumb{aspect-ratio:16/9}
+.backdeck-video-copy{padding:15px 16px 17px}
+.backdeck-video-copy strong{font-size:.94rem;line-height:1.4}
+.backdeck-watch{color:#e1bd78}
+.backdeck-note{line-height:1.7}
+@media(max-width:900px){.episode-grid,.backdeck-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.season-hero{grid-template-columns:1fr}.season-stamp{max-width:220px}.backdeck-hero{grid-template-columns:1fr auto}}
+@media(max-width:600px){.subhero{min-height:0;padding:68px 0 54px}.episode-grid,.backdeck-grid{grid-template-columns:1fr}.backdeck-hero{grid-template-columns:1fr}.backdeck-emblem{display:none}.backdeck-section-heading{align-items:flex-start;flex-direction:column}.backdeck-art{height:165px}.season-hero{padding:22px}.shelf-heading{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -135,12 +186,13 @@ body{background:#08090d}
 <button class="episode-card" type="button" data-video="7SGAQpnB8Yo" data-title="Tacoma Nights | Season 1, Episode 5 The People Behind the 253 | Tacoma, Washington" aria-pressed="false"><span class="episode-thumb"><img src="https://i.ytimg.com/vi/7SGAQpnB8Yo/hqdefault.jpg" alt="" loading="lazy"><span class="episode-number">S1 · E5</span><span class="episode-play" aria-hidden="true">▶</span></span><span class="episode-info"><strong>Tacoma Nights | Season 1, Episode 5 The People Behind the 253 | Tacoma, Washington</strong><span>1:02:43</span></span></button>
 <button class="episode-card" type="button" data-video="X3sm4WGnqXE" data-title="Tacoma Nights S1E6: What Makes a Community Strong? | Tacoma, WA" aria-pressed="false"><span class="episode-thumb"><img src="https://i.ytimg.com/vi/X3sm4WGnqXE/hqdefault.jpg" alt="" loading="lazy"><span class="episode-number">S1 · E6</span><span class="episode-play" aria-hidden="true">▶</span></span><span class="episode-info"><strong>Tacoma Nights S1E6: What Makes a Community Strong? | Tacoma, WA</strong><span>34:19</span></span></button>
 </div></section>
-<section class="backdeck-archive" id="back-deck-live" aria-labelledby="backdeck-title">
+</div></section>
+<section class="backdeck-archive" id="back-deck-live" aria-labelledby="backdeck-title"><div class="wrap">
 <div class="backdeck-hero"><div class="backdeck-hero-copy"><span class="backdeck-kicker">The other side of the conversation · Saturdays</span><h2 id="backdeck-title">Back Deck <em>Live.</em></h2><p>Pull up a chair. Stay awhile. Revisit relaxed conversations about everyday life, personal experiences, ideas and community — from the first gathering to the latest special.</p><div class="backdeck-meta"><span>Season 1</span><span>Official YouTube playlist</span><span>Saturday conversations</span><span>Pacific Northwest</span></div></div><div class="backdeck-emblem" aria-hidden="true"><span>BDL</span><small>THE CONVERSATION<br>CONTINUES</small></div></div>
 <div class="backdeck-section-heading"><div><p class="eyebrow">Back Deck Live · Archive</p><h3>Every gathering has a story.</h3></div><a class="btn btn-secondary" href="https://www.youtube.com/playlist?list=PLKfh6Jm08P-c" target="_blank" rel="noopener">Open Back Deck Live playlist ↗</a></div>
 <div class="playlist-shell backdeck-playlist-shell" aria-label="Back Deck Live official playlist"><div class="playlist-head"><div><h3>Back Deck Live Playlist</h3><p>Official CrowRules TV playlist · Browse and select episodes in the player</p></div><a class="btn btn-secondary" href="https://www.youtube.com/playlist?list=PLKfh6Jm08P-c" target="_blank" rel="noopener">Open playlist ↗</a></div><div class="playlist-frame"><iframe id="backdeckPlayer" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLKfh6Jm08P-c&rel=0" title="Back Deck Live official episode playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
  <p class="backdeck-note">The archive below is built from the supplied Back Deck Live episode export. Select any episode to play it in the featured player. View counts reflect the CSV snapshot and may change on YouTube.</p>
-<div class="backdeck-library"><div class="shelf-heading"><h3>All Back Deck Live Episodes</h3><p>14 videos · 13 numbered episodes + 1 Halloween special</p></div><div class="backdeck-grid" id="backdeckEpisodeGrid" aria-live="polite"></div></div><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+<div class="backdeck-library"><div class="shelf-heading"><h3>All Back Deck Live Episodes</h3><p>14 videos · 13 numbered episodes + 1 Halloween special</p></div><div class="backdeck-grid" id="backdeckEpisodeGrid" aria-live="polite"></div></div></div></section><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
 
 <script>
 (() => {
@@ -163,65 +215,6 @@ body{background:#08090d}
   });
 })();
 </script>
-
-<script>
-(() => {
-  const frame = document.getElementById('backdeckPlayer');
-  const grid = document.getElementById('backdeckEpisodeGrid');
-  const count = document.getElementById('backdeckEpisodeCount');
-  if (!frame || !grid || !count) return;
-  const playlistId = 'PLKfh6Jm08P-c';
-  let player;
-  const makeCard = (videoId, index, title) => {
-    const card = document.createElement('button');
-    card.type = 'button'; card.className = 'backdeck-video-card';
-    card.setAttribute('aria-label', 'Play ' + title);
-    const thumb = document.createElement('span'); thumb.className = 'backdeck-video-thumb';
-    const img = document.createElement('img'); img.loading = 'lazy'; img.alt = ''; img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/hqdefault.jpg';
-    const number = document.createElement('b'); number.textContent = 'EPISODE ' + String(index + 1).padStart(2, '0'); thumb.append(img, number);
-    const copy = document.createElement('span'); copy.className = 'backdeck-video-copy';
-    const heading = document.createElement('strong'); heading.textContent = title;
-    const sub = document.createElement('span'); sub.textContent = 'Back Deck Live · Official playlist'; copy.append(heading, sub);
-    card.append(thumb, copy);
-    card.addEventListener('click', () => {
-      if (player) player.loadVideoById(videoId);
-      grid.querySelectorAll('.backdeck-video-card').forEach(item => item.classList.toggle('is-active', item === card));
-      document.querySelector('.backdeck-playlist-shell')?.scrollIntoView({behavior:'smooth',block:'start'});
-    });
-    return card;
-  };
-  window.onYouTubeIframeAPIReady = () => {
-    player = new YT.Player('backdeckPlayer', {
-      events: { onReady: async event => {
-        const ids = event.target.getPlaylist() || [];
-        if (!ids.length) { count.textContent = 'Playlist unavailable'; grid.textContent = 'Open the official playlist on YouTube to view its episodes.'; return; }
-        count.textContent = ids.length + ' episodes · Select any episode to play above';
-        grid.replaceChildren();
-        ids.forEach((id, index) => {
-          const card = makeCard(id, index, 'Back Deck Live · Episode ' + String(index + 1).padStart(2, '0'));
-          grid.append(card);
-        });
-        const active = event.target.getVideoData()?.video_id;
-        const first = grid.querySelector('.backdeck-video-card');
-        if (first && active === ids[0]) first.classList.add('is-active');
-        await Promise.all(ids.map(async (id, index) => {
-          try {
-            const response = await fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id) + '&format=json');
-            if (!response.ok) return;
-            const data = await response.json();
-            const title = data.title || '';
-            const card = grid.children[index];
-            const heading = card?.querySelector('strong');
-            if (heading && title) { heading.textContent = title; card.setAttribute('aria-label', 'Play ' + title); }
-          } catch (_) { /* Keep the numbered episode card if title lookup is unavailable. */ }
-        }));
-      } }
-    });
-  };
-  const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(api);
-})();
-</script>
-
 
 <script>
 (() => {
@@ -256,7 +249,8 @@ body{background:#08090d}
     img.alt = '';
     img.src = 'https://i.ytimg.com/vi/' + episode.id + '/hqdefault.jpg';
     const number = document.createElement('b');
-    const episodeNumber = episode.title.match(/#(\d{3})/);\n    number.textContent = episode.special ? 'HALLOWEEN SPECIAL' : 'EPISODE ' + (episodeNumber ? episodeNumber[1] : String(index + 1).padStart(3, '0'));
+    const episodeNumber = episode.title.match(/#(\d{3})/);
+    number.textContent = episode.special ? 'HALLOWEEN SPECIAL' : 'EPISODE ' + (episodeNumber ? episodeNumber[1] : String(index + 1).padStart(3, '0'));
     thumb.append(img, number);
     const copy = document.createElement('span');
     copy.className = 'backdeck-video-copy';
