@@ -525,7 +525,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
 
 
     <!-- COMMUNITY MODERATION -->
-    <section class="view" id="view-community"><div class="page-head"><div><span class="eyebrow">PUBLIC COMMUNITY · MODERATION DESK</span><h1>Community Moderation</h1><p>Review member posts and replies before they become part of the public conversation.</p></div><button class="btn secondary" type="button" onclick="loadCommunityModeration()">↻ Refresh Queue</button></div><div class="partner-metrics"><div class="partner-metric"><span class="stat-label">WAITING FOR REVIEW</span><strong id="community-mod-pending">—</strong></div><div class="partner-metric"><span class="stat-label">PUBLISHED POSTS</span><strong id="community-mod-published">—</strong></div><div class="partner-metric"><span class="stat-label">HIDDEN / REJECTED</span><strong id="community-mod-hidden">—</strong></div><div class="partner-metric"><span class="stat-label">REPLIES WAITING</span><strong id="community-mod-replies">—</strong></div></div><div class="card"><div class="toolbar"><input id="community-mod-search" placeholder="Search community post title or text…" style="max-width:340px"><select id="community-mod-filter" style="max-width:200px"><option value="">All post statuses</option><option value="pending">Pending</option><option value="published">Published</option><option value="hidden">Hidden</option><option value="removed">Removed</option></select></div><div id="community-mod-list" class="empty">Loading community moderation queue…</div></div><div class="card" style="margin-top:16px"><h2>Recent Replies</h2><p>Keep conversations constructive. Hidden replies remain in the database for staff review.</p><div id="community-reply-mod-list" class="empty">Loading replies…</div></div></section>
+    <section class="view" id="view-community"><div class="page-head"><div><span class="eyebrow">PUBLIC COMMUNITY · MODERATION DESK</span><h1>Community Moderation</h1><p>Review member posts and replies before they become part of the public conversation.</p></div><button class="btn secondary" type="button" onclick="loadCommunityModeration()">↻ Refresh Queue</button></div><div class="partner-metrics"><div class="partner-metric"><span class="stat-label">WAITING FOR REVIEW</span><strong id="community-mod-pending">—</strong></div><div class="partner-metric"><span class="stat-label">PUBLISHED POSTS</span><strong id="community-mod-published">—</strong></div><div class="partner-metric"><span class="stat-label">HIDDEN / REJECTED</span><strong id="community-mod-hidden">—</strong></div><div class="partner-metric"><span class="stat-label">REPLIES WAITING</span><strong id="community-mod-replies">—</strong></div></div><div class="card"><div class="toolbar"><input id="community-mod-search" placeholder="Search community post title or text…" style="max-width:340px"><select id="community-mod-filter" style="max-width:200px"><option value="">All post statuses</option><option value="published">Published</option><option value="hidden">Hidden</option><option value="removed">Removed</option></select></div><div id="community-mod-list" class="empty">Loading community moderation queue…</div></div><div class="card" style="margin-top:16px"><h2>Recent Replies</h2><p>Keep conversations constructive. Hidden replies remain in the database for staff review.</p><div id="community-reply-mod-list" class="empty">Loading replies…</div></div></section>
     <!-- PARTNERS -->
     <section class="view" id="view-partners">
       <div class="page-head"><div><span class="eyebrow">LOCAL CONNECTIONS · SHARED NETWORK</span><h1>Community Partners</h1><p>Review applications, manage approved organizations, and coordinate relationships across both shows.</p></div><button class="btn secondary" type="button" onclick="loadPartnerWorkspace()">↻ Refresh Network</button></div>
@@ -1494,6 +1494,21 @@ byId("community-mod-search")?.addEventListener("input",renderCommunityModeration
 byId("community-mod-filter")?.addEventListener("change",renderCommunityModeration);
 sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED"].includes(event))setTimeout(mcLoadAll,200);});
 if(mcUser)setTimeout(mcLoadAll,250);
+</script>
+
+
+<script>
+const mcOpenModalBaseV3=mcOpenModal;
+mcOpenModal=function(id){
+ if(id!=="approval-modal"){mcOpenModalBaseV3(id);return;}
+ byId("modal-title").textContent="Submit Editorial Item for Review";
+ byId("modal-body").innerHTML='<form id="mc-approval-form"><label>Title</label><input name="title" required maxlength="180"><label>Content type</label><select name="type"><option value="episode">Episode</option><option value="segment">Segment</option><option value="homepage">Homepage</option><option value="announcement">Announcement</option><option value="social">Social media</option><option value="editorial">Editorial</option><option value="other">Other</option></select><label>Summary / review instructions</label><textarea name="summary" rows="4"></textarea><button class="btn" type="submit">Submit for Review</button></form>';
+ byId("general-modal").classList.add("open");
+ byId("mc-approval-form").onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,data=Object.fromEntries(new FormData(form).entries()),button=form.querySelector("button");button.disabled=true;const r=await sb.from("tn_editorial_approvals").insert({title:data.title,content_type:data.type,summary:data.summary||null,submitted_by:mcUser.id});button.disabled=false;if(r.error){alert("Could not submit for review: "+r.error.message);return;}closeModal();await mcLoadApprovals();};
+};
+openModal=mcOpenModal;
+const mcApplyControlsBaseV3=mcApplyPageControlsV2;
+mcApplyPageControlsV2=function(){mcApplyControlsBaseV3();if(byId("approval-create"))byId("approval-create").disabled=!mcCan("approvals","create");};
 </script>
 
 </body>
