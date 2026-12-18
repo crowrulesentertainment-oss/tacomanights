@@ -109,7 +109,7 @@ async function safeLoad(id,fn){try{await fn();}catch(e){$(id).innerHTML=empty("U
 async function loadView(name){
  if(!user)return;
  const loaders={overview:loadOverview,admin:loadAdmin,access:loadAccess,shows:loadShows,segments:loadSegments,episodes:loadEpisodes,calendar:loadCalendar,contributors:loadContributors,submissions:loadSubmissions,community:loadModeration,partners:loadPartners,sections:loadSections,ticker:loadTicker,contact:loadContact,approvals:loadApprovals,settings:async()=>{},tools:async()=>{}};
- if(loaders[name])await loaders[name]();
+ if(loaders[name]){try{await loaders[name]();}catch(err){const section=$("view-"+name);const target=section?.querySelector(".list")||section?.querySelector(".grid")||section;if(target)target.innerHTML=empty("Could not load this workspace: "+(err.message||"Unknown error"));}}
 }
 async function loadOverview(){
  const [s,e,c,a,p]=await Promise.all([query("tn_shows","title"),query("tn_production_episodes","created_at"),query("tn_production_calendar","starts_at"),query("tn_submissions","created_at"),query("tn_community_partner_applications","created_at")]);
@@ -179,9 +179,9 @@ $("record-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!activeEditor)return;const {kind,id,record}=activeEditor,cfg=configs[kind],payload={};
  for(const [key,,type] of cfg.fields){const el=e.currentTarget.elements[key];let v=type==="checkbox"?el.checked:el.value;if(type==="number")v=v===""?null:Number(v);else if(type==="datetime-local")v=v?new Date(v).toISOString():null;else if(v==="")v=null;payload[key]=v;}
  if(kind==="shows"||kind==="segments")payload.updated_at=new Date().toISOString();
- if(kind==="shows"||kind==="segments"||kind==="episodes"||kind==="calendar")payload.created_by??=user.id;
- if(kind==="ticker")payload.created_by??=user.id;
- if(kind==="sections"||kind==="ticker")payload.updated_by=user.id;
+ if(!id&&(kind==="shows"||kind==="segments"||kind==="episodes"||kind==="calendar"))payload.created_by=user.id;
+ if(kind==="ticker"&&!id)payload.created_by=user.id;
+ if(kind==="sections")payload.updated_by=user.id;
  if(kind==="approvals"){payload.submitted_by=user.id;}
  $("modal-save").disabled=true;msg("modal-status","Saving…");
  let r=id?await sb.from(cfg.table).update(payload).eq("id",id).select("id").maybeSingle():await sb.from(cfg.table).insert(payload).select("id").maybeSingle();
