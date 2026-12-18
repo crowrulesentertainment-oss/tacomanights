@@ -59,7 +59,7 @@
 const URL="https://cevylpnoexugwgygvtgu.supabase.co",KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-",db=window.supabase.createClient(URL,KEY);
 const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dt=v=>v?new Date(v).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"}):"Date to be arranged";
-let user=null,orgs=[],currentOrg=null,initiatives=[],opportunities=[];
+let user=null,orgs=[],currentOrg=null,initiatives=[],opportunities=[],manageOrgIds=[];
 function say(msg,type=""){const el=$("portal-message");el.textContent=msg;el.className="portal-status"+(type?" "+type:"")}
 function fill(id,items,placeholder){const el=$(id);if(!el)return;el.innerHTML=(placeholder?'<option value="">'+esc(placeholder)+'</option>':"")+items.map(x=>'<option value="'+esc(x.value)+'">'+esc(x.label)+'</option>').join("")}
 function selectOrg(id){fill(id,orgs.map(o=>({value:o.id,label:o.name})))}
@@ -74,11 +74,11 @@ async function load(){
  if(!ids.length){$("portal-app").classList.add("portal-hidden");$("portal-signin").classList.remove("portal-hidden");$("portal-signin").innerHTML='<h2>No active partner membership found</h2><p class="portal-muted">This account is signed in, but it is not yet an active member of an approved partner organization. Contact the Tacoma Nights partner team to request access.</p><a class="portal-link" href="partners.html">Partner information ↗</a>';say("Signed in · partner access not yet assigned","error");return}
  const {data:orgRows,error:orgError}=await db.from("tn_partner_organizations").select("id,name,category,short_description,status,verification_status").in("id",ids);
  if(orgError)throw orgError;
- orgs=orgRows||[];currentOrg=orgs[0]?.id||null;
+ orgs=orgRows||[];manageOrgIds=mem.filter(x=>["primary_contact","administrator"].includes(x.member_role)).map(x=>x.organization_id);currentOrg=orgs[0]?.id||null;
  $("portal-signin").classList.add("portal-hidden");$("portal-app").classList.remove("portal-hidden");
  $("org-picker-wrap").classList.toggle("portal-hidden",orgs.length<2);
  fill("org-picker",orgs.map(o=>({value:o.id,label:o.name})));
- ["collab-from","opportunity-org","impact-org"].forEach(selectOrg);
+ fill("collab-from",orgs.filter(o=>manageOrgIds.includes(o.id)).map(o=>({value:o.id,label:o.name})));["opportunity-org","impact-org"].forEach(selectOrg);
  const directory=await db.from("tn_partner_organizations").select("id,name,category,short_description").eq("status","approved").eq("verification_status","verified").eq("is_published",true).order("name");
  fill("collab-to",(directory.data||[]).filter(o=>!ids.includes(o.id)).map(o=>({value:o.id,label:o.name+" · "+o.category})),"Choose a partner organization");
  await refresh();
@@ -109,7 +109,7 @@ async function refresh(){
  const orgNames=new Map((directory.data||[]).map(o=>[o.id,o.name]));orgs.forEach(o=>orgNames.set(o.id,o.name));
  $("request-list").innerHTML=(allRequests.data||[]).length?(allRequests.data||[]).map(r=>{
  const incoming=orgIds.includes(r.to_organization_id),outgoing=orgIds.includes(r.from_organization_id);
- return '<div class="portal-row"><div><strong>'+esc(r.title)+'</strong><p>'+esc(orgNames.get(incoming?r.from_organization_id:r.to_organization_id)||"Partner organization")+' · '+esc(r.proposal||"")+'</p><span class="portal-badge">'+esc(r.status)+'</span></div><div class="portal-actions">'+(r.status==="pending"&&incoming?'<button data-request="'+r.id+'" data-request-status="accepted">ACCEPT</button><button data-request="'+r.id+'" data-request-status="declined">DECLINE</button>':"")+(r.status==="pending"&&outgoing&&r.created_by===user.id?'<button data-request="'+r.id+'" data-request-status="withdrawn">WITHDRAW</button>':"")+'</div></div>'
+ return '<div class="portal-row"><div><strong>'+esc(r.title)+'</strong><p>'+esc(orgNames.get(incoming?r.from_organization_id:r.to_organization_id)||"Partner organization")+' · '+esc(r.proposal||"")+'</p><span class="portal-badge">'+esc(r.status)+'</span></div><div class="portal-actions">'+(r.status==="pending"&&incoming&&manageOrgIds.includes(r.to_organization_id)?'<button data-request="'+r.id+'" data-request-status="accepted">ACCEPT</button><button data-request="'+r.id+'" data-request-status="declined">DECLINE</button>':"")+(r.status==="pending"&&outgoing&&r.created_by===user.id?'<button data-request="'+r.id+'" data-request-status="withdrawn">WITHDRAW</button>':"")+'</div></div>'
  }).join(""):'<div class="portal-empty">No collaboration requests yet.</div>';
  const accepted={data:(allRequests.data||[]).filter(r=>r.status==="accepted")};
  $("accepted-requests").innerHTML=(accepted.data||[]).length?(accepted.data||[]).map(r=>'<div class="portal-row"><div><strong>'+esc(r.title)+'</strong><p>'+esc(r.proposal)+'</p></div><button class="portal-btn" data-create-initiative="'+r.id+'" data-a="'+r.from_organization_id+'" data-b="'+r.to_organization_id+'" data-title="'+esc(r.title)+'">CREATE PROJECT</button></div>').join(""):'<div class="portal-empty">Accepted collaboration requests will appear here.</div>';
