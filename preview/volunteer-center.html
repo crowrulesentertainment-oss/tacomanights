@@ -34,6 +34,7 @@ async function refresh(){const {data}=await db.auth.getUser();user=data.user||nu
 
 $("vc-recognition-form").addEventListener("submit",async e=>{e.preventDefault();if(!admin)return;const f=e.currentTarget,{error}=await db.from("community_volunteer_recognition").insert({user_id:f.elements.user_id.value.trim(),recognition_type:f.elements.type.value,title:f.elements.title.value.trim(),message:f.elements.message.value.trim(),is_published:f.elements.publish.checked,awarded_by:user.id});say("vc-recognition-status",error?error.message:"Recognition saved.",!error);if(!error){f.reset();loadRecognition()}});
 $("vc-export-hours").addEventListener("click",()=>{if(!user)return;const rows=[["Service date","Hours","Activity","Status","Review note"],...hours.map(x=>[x.service_date,x.hours,x.activity,x.status,x.review_note||""])];const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");const blob=new Blob(["\\uFEFF",csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="tacoma-nights-volunteer-hours.csv";a.click();URL.revokeObjectURL(url)});
-\ndb.auth.onAuthStateChange(()=>refresh());refresh();
+
+db.auth.onAuthStateChange(()=>refresh());refresh();
 })();
 </script></body></html>
