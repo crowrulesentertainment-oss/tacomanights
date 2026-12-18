@@ -1061,7 +1061,7 @@ async function enterMissionControl(session){
  document.querySelectorAll(".view").forEach(v=>{const p=v.id.replace("view-","");v.classList.toggle("hidden",p==="mainadmin"||p==="access"?!isMainAdmin:(!isMainAdmin&&!mcPageAccess[p]?.can_view));});
  document.body.classList.remove("mc-locked");byId("auth-gate").style.display="none";
  const first=isMainAdmin?"overview":(mcPageAccess.overview?.can_view?"overview":rows.find(p=>p.can_view)?.page_key||"overview");showView(first);
- await Promise.all([loadSiteSections(),loadTickerItems(),loadContactInbox(),loadAdminOverview()]);if(isMainAdmin)await loadAccessControl();
+ const tasks=[];if(isMainAdmin||mcPageAccess.sections?.can_view)tasks.push(loadSiteSections());if(isMainAdmin||mcPageAccess.ticker?.can_view)tasks.push(loadTickerItems());if(isMainAdmin||mcPageAccess.contact?.can_view)tasks.push(loadContactInbox());if(isMainAdmin)tasks.push(loadAdminOverview(),loadAccessControl());await Promise.all(tasks);
 }
 byId("mc-login-form").addEventListener("submit",async e=>{
  e.preventDefault();const btn=byId("mc-login-submit");btn.disabled=true;authMessage("Signing in…");
