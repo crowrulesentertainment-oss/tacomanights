@@ -17,7 +17,8 @@
 <p class="p45muted">Partner progress reports are private to the submitting organization and authorized administrators. Only administrator-approved material may be used for public impact reporting. No contracts, payments or external email delivery are handled by this portal.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/supabase-client.js"></script><script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/tacoma-data.js" defer></script><script>
 (function(){
 const db=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-");
 let user=null,isAdmin=false,orgs=[],projects=[],assignments=[],tasks=[],milestones=[],reports=[],currentOrg="";
