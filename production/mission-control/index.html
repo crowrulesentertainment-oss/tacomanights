@@ -341,52 +341,15 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
 
     <!-- MAIN ADMINISTRATOR -->
     <section class="view" id="view-mainadmin">
-      <div class="page-head">
-        <div><span class="eyebrow">ROOT AUTHORITY · TACOMA NIGHTS</span><h1>Main Administrator</h1><p>One secure command center for platform access, production operations, community programs and publishing.</p></div>
-        <button class="btn gold" id="admin-refresh">↻ Refresh control room</button>
+      <div class="page-head"><div><span class="eyebrow">ROOT AUTHORITY · PRIMARY SUPABASE</span><h1>Main Administrator</h1><p>One secure command center for the Tacoma Nights public site and production operations.</p></div><button class="btn gold" id="admin-refresh">↻ Refresh control room</button></div>
+      <div class="notice">Mission Control is connected to the single primary Tacoma Nights Supabase project. Admin access is checked server-side through the tn_site_admins allowlist and Row Level Security. The browser uses only the publishable key.</div>
+      <div class="partner-metrics"><div class="partner-metric"><span class="stat-label">HOMEPAGE SECTIONS</span><strong id="admin-section-count">—</strong></div><div class="partner-metric"><span class="stat-label">ACTIVE TICKER ITEMS</span><strong id="admin-ticker-count">—</strong></div><div class="partner-metric"><span class="stat-label">CONTACT MESSAGES</span><strong id="admin-contact-count">—</strong></div><div class="partner-metric"><span class="stat-label">NEW MESSAGES</span><strong id="admin-new-contact-count">—</strong></div></div>
+      <div class="grid three-col">
+        <div class="card"><h2>Website Sections</h2><p>Manage all homepage section visibility, display order, headings, descriptions and custom sections.</p><button class="btn" data-admin-open="sections">Manage Sections →</button></div>
+        <div class="card"><h2>Home Ticker</h2><p>Publish, pause, schedule, reorder or remove scrolling homepage announcements.</p><button class="btn" data-admin-open="ticker">Manage Ticker →</button></div>
+        <div class="card"><h2>Contact Inbox</h2><p>Review public contact form submissions and track each message through response and closure.</p><button class="btn" data-admin-open="contact">Open Inbox →</button></div>
       </div>
-      <div class="notice">SCOPE: TACOMA NIGHTS ONLY. Access and member management are verified exclusively against the Tacoma Nights tn_memberships directory. CrowRules Podcasting accounts, memberships, and roles do not grant access or appear in this administrator console. All existing row-level security remains enabled. Your own administrator account is protected from self-demotion.</div>
-      <div class="grid stats">
-        <div class="card"><div class="stat-label">PLATFORM ACCOUNTS</div><div class="stat-number" id="admin-member-count">—</div><div class="stat-note">Tacoma Nights memberships</div></div>
-        <div class="card"><div class="stat-label">PRODUCTION STAFF</div><div class="stat-number" id="admin-staff-count">—</div><div class="stat-note">Active staff and contributors</div></div>
-        <div class="card"><div class="stat-label">PARTNER APPLICATIONS</div><div class="stat-number" id="admin-application-count">—</div><div class="stat-note">Organization onboarding queue</div></div>
-        <div class="card"><div class="stat-label">COMMUNITY PARTNERS</div><div class="stat-number" id="admin-partner-count">—</div><div class="stat-note">Partner organization records</div></div>
-      </div>
-      <div class="grid two-col">
-        <div class="card">
-          <div class="admin-section-head"><div><h2>People, Roles & Access</h2><p>Manage existing Tacoma Nights accounts and staff permissions.</p></div><span class="pill gold">ADMIN ONLY</span></div>
-          <div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>ROLE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="admin-members-list"><tr><td colspan="4">Loading authorized membership directory…</td></tr></tbody></table></div>
-          <p class="admin-footnote">Role changes apply to the existing membership record. Users cannot grant themselves staff or administrator access.</p>
-        </div>
-        <div class="card">
-          <h2>Platform Command Links</h2><p>Jump directly into the connected Tacoma Nights operating areas.</p>
-          <div class="admin-link-grid">
-            <a href="index.html"><strong>Production Mission Control</strong><small>Shows, episodes, crew, editorial and settings</small></a>
-            <a href="../../community.html"><strong>Community Network</strong><small>Members, discussions, events and moderation</small></a>
-            <a href="../../partner-portal.html"><strong>Partner Portal</strong><small>Organization access and partner workflows</small></a>
-            <a href="../../service-marketplace.html"><strong>Service Marketplace</strong><small>Community needs and service responses</small></a>
-            <a href="../../volunteer-center.html"><strong>Volunteer Operations</strong><small>Opportunities, applications and participation</small></a>
-            <a href="../../volunteer-training.html"><strong>Training & Development</strong><small>Learning, training and certifications</small></a>
-            <a href="../../governance-transparency.html"><strong>Governance & Accountability</strong><small>Public reporting and transparency</small></a>
-            <a href="../../home.html"><strong>Public Website</strong><small>View the live Tacoma Nights experience</small></a>
-          </div>
-        </div>
-      </div>
-      <div class="card admin-scope-card">
-        <h2>Central Authority</h2>
-        <div class="admin-scope-grid">
-          <div><strong>Programming</strong><span>Shows · segments · episodes · schedule</span></div>
-          <div><strong>Production</strong><span>Crew · assignments · live sessions · tools</span></div>
-          <div><strong>Community</strong><span>Members · posts · events · reports · awards</span></div>
-          <div><strong>Partnerships</strong><span>Applications · organizations · joint projects</span></div>
-          <div><strong>Volunteers</strong><span>Recruitment · matching · training · recognition</span></div>
-          <div><strong>Publishing</strong><span>Homepage · featured content · editorial approvals</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- OVERVIEW -->
-    <section class="view active" id="view-overview">
+    </section><section class="view active" id="view-overview">
       <div class="page-head">
         <div>
           <span class="eyebrow">CROW RULES ENTERTAINMENT</span>
@@ -788,7 +751,7 @@ const titles = {
   contributors:"Contributors",submissions:"Community Submissions",community:"Community Moderation",
   partners:"Community Partners",homepage:"Homepage Builder",
   approvals:"Editorial & Approvals",tools:"Existing Production Tools",
-  settings:"Settings & Access"
+  settings:"Settings & Access",sections:"Website Sections",ticker:"Home Ticker Manager",contact:"Contact Inbox"
 };
 
 function showView(name){
@@ -1073,7 +1036,7 @@ async function enterMissionControl(session){
  authMessage("Checking production permissions…");
  const check=await sb.rpc("tn_is_staff");
  if(check.error||check.data!==true){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("This account does not have active Tacoma Nights staff access.");return;}
- mcUser=session.user;const adminCheck=await sb.rpc("tn_is_admin");isMainAdmin=!adminCheck.error&&adminCheck.data===true;const adminNav=byId("main-admin-nav");if(adminNav)adminNav.classList.toggle("hidden",!isMainAdmin);if(!isMainAdmin){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("This account does not have Mission Control administrator access.");return;}document.body.classList.remove("mc-locked");byId("auth-gate").style.display="none";await Promise.all([loadSiteSections(),loadTickerItems(),loadContactInbox()]);
+ mcUser=session.user;const adminCheck=await sb.rpc("tn_is_admin");isMainAdmin=!adminCheck.error&&adminCheck.data===true;const adminNav=byId("main-admin-nav");if(adminNav)adminNav.classList.toggle("hidden",!isMainAdmin);if(!isMainAdmin){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("This account does not have Mission Control administrator access.");return;}document.body.classList.remove("mc-locked");byId("auth-gate").style.display="none";await Promise.all([loadSiteSections(),loadTickerItems(),loadContactInbox(),loadAdminOverview()]);
 }
 byId("mc-login-form").addEventListener("submit",async e=>{
  e.preventDefault();const btn=byId("mc-login-submit");btn.disabled=true;authMessage("Signing in…");
@@ -1281,6 +1244,20 @@ byId("ticker-form")?.addEventListener("submit",async e=>{e.preventDefault();cons
 byId("ticker-reset")?.addEventListener("click",resetTickerForm);byId("ticker-refresh")?.addEventListener("click",loadTickerItems);
 async function toggleTickerItem(id){const x=tickerItems.find(v=>v.id===id);if(!x)return;const r=await sb.from("tn_home_ticker_items").update({is_active:!x.is_active,updated_at:new Date().toISOString()}).eq("id",id);if(r.error){alert(r.error.message);return;}await loadTickerItems();}
 async function deleteTickerItem(id){if(!confirm("Delete this ticker message?"))return;const r=await sb.from("tn_home_ticker_items").delete().eq("id",id);if(r.error){alert(r.error.message);return;}await loadTickerItems();}
+async function loadAdminOverview(){
+ const [sections,ticker,contacts,newContacts]=await Promise.all([
+  sb.from("tn_homepage_sections").select("id",{count:"exact",head:true}),
+  sb.from("tn_home_ticker_items").select("id",{count:"exact",head:true}).eq("is_active",true),
+  sb.from("contact_submissions").select("id",{count:"exact",head:true}),
+  sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("status","new")
+ ]);
+ byId("admin-section-count").textContent=sections.count??"—";
+ byId("admin-ticker-count").textContent=ticker.count??"—";
+ byId("admin-contact-count").textContent=contacts.count??"—";
+ byId("admin-new-contact-count").textContent=newContacts.count??"—";
+}
+byId("admin-refresh")?.addEventListener("click",loadAdminOverview);
+document.querySelectorAll("[data-admin-open]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.adminOpen)));
 function renderContactInbox(){
  const q=(byId("contact-search")?.value||"").toLowerCase(),status=byId("contact-filter")?.value||"",rows=contactItems.filter(x=>(!status||x.status===status)&&(!q||[x.name,x.email,x.subject,x.message,x.topic].join(" ").toLowerCase().includes(q))),box=byId("contact-inbox-list");
  byId("contact-new-count").textContent=contactItems.filter(x=>x.status==="new").length;byId("contact-review-count").textContent=contactItems.filter(x=>x.status==="reviewing").length;byId("contact-responded-count").textContent=contactItems.filter(x=>x.status==="responded").length;byId("contact-total-count").textContent=contactItems.length;
