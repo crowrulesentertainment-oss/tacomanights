@@ -144,7 +144,12 @@ grant select on public.academy_courses,public.academy_lessons,public.academy_lea
 grant select,insert,update,delete on public.academy_courses,public.academy_lessons,public.academy_enrollments,public.academy_lesson_progress,public.academy_certificates,public.academy_leadership_positions to authenticated;
 grant select,insert on public.academy_certificate_renewal_requests to authenticated;
 grant select,insert on public.academy_leadership_applications to authenticated;
-grant update(status,updated_at) on public.academy_leadership_applications to authenticated;\ngrant select,insert,delete on public.academy_mentor_profiles to authenticated;\ngrant update(headline,bio,expertise,availability,updated_at,is_active) on public.academy_mentor_profiles to authenticated;\ngrant select,insert on public.academy_mentorship_requests to authenticated;\ngrant update(status,responded_at) on public.academy_mentorship_requests to authenticated;\ngrant update(status,reviewed_at,reviewed_by) on public.academy_certificate_renewal_requests to authenticated;\ngrant update(status,updated_at) on public.academy_leadership_applications to authenticated;
+grant update(status,updated_at) on public.academy_leadership_applications to authenticated;
+grant select,insert,delete on public.academy_mentor_profiles to authenticated;
+grant update(headline,bio,expertise,availability,updated_at,is_active) on public.academy_mentor_profiles to authenticated;
+grant select,insert on public.academy_mentorship_requests to authenticated;
+grant update(status,responded_at) on public.academy_mentorship_requests to authenticated;
+grant update(status,reviewed_at,reviewed_by) on public.academy_certificate_renewal_requests to authenticated;
 
 create policy academy_courses_public_read on public.academy_courses for select to anon using (status='published');
 create policy academy_courses_member_read on public.academy_courses for select to authenticated using (status='published' or (select public.is_moderator()));
