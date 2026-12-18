@@ -11,6 +11,51 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/v3.css">
 <link rel="stylesheet" href="assets/css/platform.css">
+
+<style>
+/* Photographic Tacoma partnership experience */
+body{background:#08090d}
+.subhero{position:relative;isolation:isolate;min-height:clamp(560px,72vh,790px);display:flex;align-items:flex-end;overflow:hidden;background:#111 url("https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Rainier_overlooking_the_Port_of_Tacoma.jpg?width=2400") center 48%/cover no-repeat}
+.subhero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,7,11,.94) 0%,rgba(5,7,11,.72) 43%,rgba(5,7,11,.18) 100%),linear-gradient(0deg,#08090d 0%,rgba(8,9,13,.1) 68%,rgba(8,9,13,.12) 100%)}
+.subhero:after{content:"";position:absolute;z-index:-1;inset:0;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:inset 0 -100px 100px -90px #08090d}
+.subhero .wrap{padding-top:120px;padding-bottom:84px;max-width:1240px}
+.subhero .eyebrow{color:#f0b6c2;letter-spacing:.22em}
+.subhero h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(4.2rem,10vw,8.8rem);line-height:.82;letter-spacing:.01em;text-transform:uppercase;max-width:900px;text-shadow:0 5px 35px #0009}
+.subhero p:not(.eyebrow):not(.breadcrumb){max-width:680px;color:#f0edf0;font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.8;text-shadow:0 2px 18px #000}
+.breadcrumb{color:#ddd7dc}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.subhero .muted{color:#e3d9df}
+.content{position:relative}
+.section-heading{max-width:900px}
+.section-heading h2,.cta-panel h2{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(2.6rem,5.6vw,5rem);line-height:.95}
+.section-heading>p:last-child{max-width:760px;line-height:1.8}
+.card-grid{gap:18px}
+.feature-card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(29,27,31,.96),rgba(12,13,17,.98));border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:26px;min-height:220px;box-shadow:0 18px 45px rgba(0,0,0,.18)}
+.feature-card:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(#d34461,#6c172b);opacity:.9}
+.feature-card .eyebrow{color:#e9a6b4}
+.feature-card h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-size:1.8rem;letter-spacing:.02em}
+.feature-card p{color:#c5c0c8;line-height:1.7}
+.content-dark{background:linear-gradient(180deg,#0c0d12,#121016 55%,#0a0b0f);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06)}
+.partner-photo-band{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin:0 0 52px}
+.partner-photo{position:relative;min-height:250px;border-radius:13px;overflow:hidden;background:#17151a center/cover no-repeat;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 48px #0005}
+.partner-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,6,9,.88),transparent 65%),linear-gradient(90deg,rgba(5,6,9,.15),transparent)}
+.partner-photo span{position:absolute;z-index:1;left:20px;right:20px;bottom:18px;font-family:"Barlow Condensed",sans-serif;font-size:1.55rem;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.partner-photo.water{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_photo_of_Port_of_Tacoma.jpg?width=1800")}
+.partner-photo.skyline{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma_Skyline_25.Feb_2017_08.jpg?width=1400")}
+.partner-photo.rainier{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Rainier_overlooking_the_Port_of_Tacoma.jpg?width=1400")}
+.partnership-principle{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:34px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:linear-gradient(115deg,rgba(133,20,47,.2),rgba(255,255,255,.025)),#101116;margin-top:32px}
+.partnership-principle h3{font-family:"Barlow Condensed",sans-serif;font-size:clamp(2rem,4vw,3.2rem);line-height:.95;text-transform:uppercase;margin:0}
+.partnership-principle p{color:#c9c4cc;line-height:1.8;margin:0}
+.cta-panel{position:relative;overflow:hidden;border:1px solid rgba(206,54,83,.4);border-radius:18px;padding:clamp(26px,5vw,54px);background:linear-gradient(90deg,rgba(7,8,12,.96),rgba(7,8,12,.83)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma_Skyline_25.Feb_2017_08.jpg?width=1800") center 45%/cover no-repeat;box-shadow:0 24px 65px #0006}
+.cta-panel:after{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#8e142e,#e34c69,#8e142e)}
+.cta-panel>*{position:relative;z-index:1}
+.cta-panel>p:not(.eyebrow){max-width:720px;color:#d0cbd1;line-height:1.8}
+.share-actions{margin-top:24px}
+.fine-print{color:#98939d;line-height:1.7}
+.photo-credit{font-size:.74rem;color:#96919b;margin:14px 0 0}
+.photo-credit a{color:#c9aab2;text-decoration:underline}
+@media(max-width:760px){.subhero{min-height:650px;background-position:58% center}.subhero:before{background:linear-gradient(90deg,rgba(5,7,11,.88),rgba(5,7,11,.48)),linear-gradient(0deg,#08090d 0%,transparent 75%)}.subhero .wrap{padding-top:110px;padding-bottom:62px}.partner-photo-band{grid-template-columns:1fr}.partner-photo{min-height:210px}.partnership-principle{grid-template-columns:1fr;padding:25px}.feature-card{min-height:0}}
+</style>
 </head>
 <body>
 <div class="topline" id="topline"></div>
@@ -24,7 +69,7 @@
   </div>
 </header>
 <main>
-<section class="subhero"><div class="wrap">
+<section class="subhero" aria-label="Tacoma waterfront and Mount Rainier"><div class="wrap">
 <p class="breadcrumb">Tacoma Nights / Community Partners / Invitation</p>
 <p class="eyebrow">A personal invitation · The 253</p>
 <h1>Let's build together.</h1>
@@ -33,12 +78,15 @@
 <p class="muted">This is an invitation to a conversation, not a sales pitch.</p>
 </div></section>
 <section class="content"><div class="wrap">
+<div class="partner-photo-band" aria-label="Real Tacoma scenery"><div class="partner-photo water"><span>Where the South Sound connects</span></div><div class="partner-photo skyline"><span>Rooted in Tacoma</span></div><div class="partner-photo rainier"><span>Built for the 253</span></div></div>
+<p class="photo-credit">Tacoma-area photographs: Wikimedia Commons contributors. <a href="https://commons.wikimedia.org/wiki/File:Mount_Rainier_overlooking_the_Port_of_Tacoma.jpg" target="_blank" rel="noopener">Mount Rainier and Port of Tacoma</a> (public domain), <a href="https://commons.wikimedia.org/wiki/File:Aerial_photo_of_Port_of_Tacoma.jpg" target="_blank" rel="noopener">Aerial Port of Tacoma</a> (CC0), and <a href="https://commons.wikimedia.org/wiki/File:Tacoma_Skyline_25.Feb_2017_08.jpg" target="_blank" rel="noopener">Tacoma skyline</a> (CC BY-SA).</p>
 <div class="section-heading"><p class="eyebrow">Stronger Together</p><h2>A community partnership should work both ways.</h2><p>Tacoma Nights is building a community network that brings local businesses, nonprofits, organizations, artists, creators and neighbors into the same conversation.</p></div>
 <div class="card-grid" id="why">
 <article class="feature-card"><span class="eyebrow">01 / Connect</span><h3>Get to know each other</h3><p>Share what you do, what matters to you and what is happening in your corner of the South Sound.</p></article>
 <article class="feature-card"><span class="eyebrow">02 / Collaborate</span><h3>Explore ideas together</h3><p>Consider community conversations, introductions, local stories, event awareness or other mutually useful ideas.</p></article>
 <article class="feature-card"><span class="eyebrow">03 / Grow</span><h3>Build real relationships</h3><p>Create connections that can continue beyond a single post, interview or event.</p></article>
 </div>
+<div class="partnership-principle"><h3>Local roots.<br>Shared opportunity.<br>Real relationships.</h3><p>We believe strong communities are built when people know one another, share ideas and make room for practical collaboration. Tacoma Nights is creating a place for those connections to begin — without a fee, a sponsorship pitch or pressure to participate.</p></div>
 </div></section>
 <section class="content content-dark"><div class="wrap">
 <div class="section-heading"><p class="eyebrow">No strings attached</p><h2>Not a sponsorship request. A community invitation.</h2><p>There is no fee to apply or participate, and no requirement to buy advertising, provide funding or become a sponsor. We are inviting people to explore free, voluntary, mutual collaboration.</p></div>
