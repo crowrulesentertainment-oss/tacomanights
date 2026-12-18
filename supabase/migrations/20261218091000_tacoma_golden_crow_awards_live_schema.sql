@@ -147,7 +147,7 @@ returns void language plpgsql security definer set search_path='' as $$
 declare v_year integer; v_phase text;
 begin
  if auth.uid() is null then raise exception 'Sign in required'; end if;
- select n.award_year,s.phase into v_year,v_phase from public.community_golden_crow_nominations n join public.community_golden_crow_seasons s using(award_year) where n.id=p_nomination_id and n.status='approved';
+ select n.award_year,s.phase into v_year,v_phase from public.community_golden_crow_nominations n join public.community_golden_crow_seasons s using(award_year) where n.id=p_nomination_id and n.status='approved' and n.nominee_user_id<>auth.uid() and n.nominator_user_id<>auth.uid();
  if not found or v_phase not in('judging','voting') then raise exception 'Nomination is not open for judging'; end if;
  if not exists(select 1 from public.community_golden_crow_judges where award_year=v_year and user_id=auth.uid()) and not public.is_moderator() then raise exception 'Assigned judge access required'; end if;
  if p_score not between 1 and 10 or char_length(btrim(p_rationale)) not between 20 and 1000 then raise exception 'Provide a score from 1 to 10 and a 20–1000 character rationale'; end if;
