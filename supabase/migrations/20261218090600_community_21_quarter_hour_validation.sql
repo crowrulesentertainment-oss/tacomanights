@@ -1,0 +1,1 @@
+alter table public.community_impact_entries drop constraint if exists community_impact_hours_quarter_hour_check; alter table public.community_impact_entries add constraint community_impact_hours_quarter_hour_check check (hours * 4 = trunc(hours * 4));
