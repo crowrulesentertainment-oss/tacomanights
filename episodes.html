@@ -139,21 +139,8 @@ body{background:#08090d}
 <div class="backdeck-hero"><div class="backdeck-hero-copy"><span class="backdeck-kicker">The other side of the conversation · Saturdays</span><h2 id="backdeck-title">Back Deck <em>Live.</em></h2><p>Pull up a chair. Stay awhile. Revisit relaxed conversations about everyday life, personal experiences, ideas and community — from the first gathering to the latest special.</p><div class="backdeck-meta"><span>Season 1</span><span>Official YouTube playlist</span><span>Saturday conversations</span><span>Pacific Northwest</span></div></div><div class="backdeck-emblem" aria-hidden="true"><span>BDL</span><small>THE CONVERSATION<br>CONTINUES</small></div></div>
 <div class="backdeck-section-heading"><div><p class="eyebrow">Back Deck Live · Archive</p><h3>Every gathering has a story.</h3></div><a class="btn btn-secondary" href="https://www.youtube.com/playlist?list=PLKfh6Jm08P-c" target="_blank" rel="noopener">Open Back Deck Live playlist ↗</a></div>
 <div class="playlist-shell backdeck-playlist-shell" aria-label="Back Deck Live official playlist"><div class="playlist-head"><div><h3>Back Deck Live Playlist</h3><p>Official CrowRules TV playlist · Browse and select episodes in the player</p></div><a class="btn btn-secondary" href="https://www.youtube.com/playlist?list=PLKfh6Jm08P-c" target="_blank" rel="noopener">Open playlist ↗</a></div><div class="playlist-frame"><iframe id="backdeckPlayer" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLKfh6Jm08P-c&rel=0" title="Back Deck Live official episode playlist" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
-<p class="backdeck-note">The featured player is the official Back Deck Live playlist. Use its playlist controls to browse and play episodes; the archive cards below provide episode titles and direct YouTube searches.</p>
-<div class="backdeck-library"><div class="shelf-heading"><h3>All Back Deck Live Episodes</h3><p id="backdeckEpisodeCount">Loading the complete official playlist…</p></div><div class="backdeck-grid" id="backdeckEpisodeGrid" aria-live="polite"><p class="backdeck-note">Connecting to the official Back Deck Live playlist…</p></div></div>
-<article class="info-card"><p class="eyebrow">The flagship</p><h3>Tacoma Nights</h3><p>Community programming, local voices and stories from Tacoma, Pierce County and the South Sound.</p></article>
-<article class="info-card"><p class="eyebrow">Watch anywhere</p><h3>Pick your episode</h3><p>Use the playlist controls to browse the available Season 1 videos and choose what you want to watch next.</p></article>
-<article class="info-card"><p class="eyebrow">Stay connected</p><h3>More stories ahead</h3><p>Follow CrowRules TV for new Tacoma Nights broadcasts and future season updates.</p><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">Visit CrowRules TV ↗</a></article>
-</div>
-</div></section>
-</main>
-<footer class="site-footer"><div class="wrap"><div class="footer-grid">
-<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div>
-<div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Season 1 episodes</a><a href="schedule.html">Schedule</a></div>
-<div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html">About</a></div>
-<div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div>
-</div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · VERSION 3.0</span></div></div></footer>
-<script src="assets/js/v3.js" defer></script><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+ <p class="backdeck-note">The archive below is built from the supplied Back Deck Live episode export. Select any episode to play it in the featured player. View counts reflect the CSV snapshot and may change on YouTube.</p>
+<div class="backdeck-library"><div class="shelf-heading"><h3>All Back Deck Live Episodes</h3><p>14 videos · 13 numbered episodes + 1 Halloween special</p></div><div class="backdeck-grid" id="backdeckEpisodeGrid" aria-live="polite"></div></div><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
 
 <script>
 (() => {
@@ -232,6 +219,64 @@ body{background:#08090d}
     });
   };
   const api = document.createElement('script'); api.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(api);
+})();
+</script>
+
+
+<script>
+(() => {
+  const frame = document.getElementById('backdeckPlayer');
+  const grid = document.getElementById('backdeckEpisodeGrid');
+  if (!frame || !grid) return;
+  const episodes = [
+    {id:'RjxeF7IQ8Ok', title:'Back Deck Live #001 | Building a Community', date:'Aug 16, 2026', views:78},
+    {id:'ubKW6jzdJdU', title:'Back Deck Live #002 | Growing in Tacoma', date:'Aug 23, 2026', views:50},
+    {id:'46Q-KGIPMQc', title:'Back Deck Live #003 | Dreams and Goals', date:'Sep 6, 2026', views:38},
+    {id:'IqsUhZfS7Ws', title:'Back Deck Live #004 | Fall on the Back Deck', date:'Sep 13, 2026', views:82},
+    {id:'N9Gp4-VZ6ec', title:'Back Deck Live #005 | Where Do We Go From Here?', date:'Sep 19, 2026', views:91},
+    {id:'eUx7k84lu5M', title:'Back Deck Live #006 | Building CrowRules One Step at a Time', date:'Sep 27, 2026', views:111},
+    {id:'IWi7S6GGdOs', title:'Back Deck Live #007 | What Are We Building?', date:'Oct 4, 2026', views:43},
+    {id:'Fe9so6aSOcY', title:'Back Deck Live #008 | Where Do We Go From Here?', date:'Oct 18, 2026', views:65},
+    {id:'9BIlT-6fHho', title:'Back Deck Live #009 | Building CrowRules One Step at a Time', date:'Oct 25, 2026', views:38},
+    {id:'4Ong9UayDTQ', title:'Halloween Back Deck Live | Trick or Treating', date:'Nov 1, 2026', views:205, special:true},
+    {id:'WEfpTqMxMBo', title:'Back Deck Live #010 | Welcome to November', date:'Nov 8, 2026', views:28},
+    {id:'xM9uJB60sc4', title:'Back Deck Live #011 | Things I am Thankful for', date:'Nov 15, 2026', views:27},
+    {id:'zLQ5Zs1_z6U', title:'Back Deck Live #012 | Thanksgiving Special 🦃 | Celebrating Community & Togetherness', date:'Nov 22, 2026', views:23},
+    {id:'g2d8B99B0jo', title:'Back Deck Live #013', date:'Nov 29, 2026', views:24}
+  ];
+  episodes.forEach((episode, index) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'backdeck-video-card';
+    card.setAttribute('aria-label', 'Play ' + episode.title);
+    const thumb = document.createElement('span');
+    thumb.className = 'backdeck-video-thumb';
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.alt = '';
+    img.src = 'https://i.ytimg.com/vi/' + episode.id + '/hqdefault.jpg';
+    const number = document.createElement('b');
+    number.textContent = episode.special ? 'HALLOWEEN SPECIAL' : 'EPISODE ' + String(index + 1).padStart(2, '0');
+    thumb.append(img, number);
+    const copy = document.createElement('span');
+    copy.className = 'backdeck-video-copy';
+    const heading = document.createElement('strong');
+    heading.textContent = episode.title;
+    const meta = document.createElement('span');
+    meta.textContent = episode.date + ' · ' + episode.views.toLocaleString() + ' views';
+    const watch = document.createElement('span');
+    watch.className = 'backdeck-watch';
+    watch.textContent = '▶ Watch episode';
+    copy.append(heading, meta, watch);
+    card.append(thumb, copy);
+    card.addEventListener('click', () => {
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(episode.id) + '?autoplay=1&rel=0';
+      frame.title = episode.title;
+      grid.querySelectorAll('.backdeck-video-card').forEach(item => item.classList.toggle('is-active', item === card));
+      document.querySelector('.backdeck-playlist-shell')?.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    grid.append(card);
+  });
 })();
 </script>
 
