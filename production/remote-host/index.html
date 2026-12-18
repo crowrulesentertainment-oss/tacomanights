@@ -43,6 +43,7 @@
   </form>
   <p class="file-note" style="margin:12px 0">Use your email address and password to access your production workspace. New remote hosts can create an account below.</p>
   <p class="status" id="login-status" role="status"></p>
+  <button class="btn ghost full hidden" id="resend-confirmation" type="button" style="margin-top:10px">RESEND CONFIRMATION EMAIL ↗</button>
   <div class="notice">New remote hosts can register using the email address and password form below. Email registration creates your login; production access remains pending until an administrator approves your crew profile. Need help? Contact <a href="mailto:crowrulesentertainment@gmail.com" style="color:var(--gold)">crowrulesentertainment@gmail.com</a>.</div>
   <div class="divider" style="height:1px;background:var(--line);margin:22px 0"></div>
   <div class="eyebrow">NEW TO THE CREW?</div><h3>CREATE YOUR PRODUCTION ACCOUNT.</h3>
@@ -208,9 +209,7 @@
 </main>
 <footer class="footer"><div class="wrap"><span>© <span id="year"></span> CrowRules Entertainment · Tacoma Nights</span><span>ONE CITY. ONE COMMUNITY. MANY VOICES.</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../../assets/js/supabase-client.js"></script>
 <script src="../../assets/js/tacoma-data.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.2.3/dist/tus.min.js"></script>
 <script>
 "use strict";
@@ -220,7 +219,8 @@ const MEDIA_URL="https://cevylpnoexugwgygvtgu.supabase.co";
 const MEDIA_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
 const MEDIA_FUNCTION=MEDIA_URL+"/functions/v1/tacoma-nights-remote-media";
 const mediaClient=window.supabase.createClient(MEDIA_URL,MEDIA_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+const REMOTE_HOST_REDIRECT=location.origin+location.pathname;
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:"implicit"}});
 const $=id=>document.getElementById(id);
 let currentUser=null,currentSession=null,currentProfile=null,assignments=[],episodesById={},uploads=[],adminUploads=[],activeUpload=null;
 $("year").textContent=new Date().getFullYear();
@@ -526,8 +526,9 @@ $("admin-assignment-form").addEventListener("submit",async e=>{
 });
 $("assignment-filter").addEventListener("change",renderAssignments);
 $("refresh").addEventListener("click",loadWorkspace);
-$("remote-signup-form").addEventListener("submit",async e=>{e.preventDefault();const btn=$("remote-signup-btn");const name=$("remote-signup-name").value.trim();const email=$("remote-signup-email").value.trim();const password=$("remote-signup-password").value;btn.disabled=true;setStatus("remote-signup-status","Creating your account…");try{const r=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});if(r.error){setStatus("remote-signup-status",friendlyError(r.error),"error");return;}if(r.data.session){const request=await sb.rpc("tn_request_remote_host_account",{p_display_name:name});if(request.error){setStatus("remote-signup-status","Your login was created, but the production access request could not be submitted: "+friendlyError(request.error)+". Contact production for help.","error");return;}setStatus("remote-signup-status","Account created and production access requested. Your access is pending approval. You can sign in after approval.","success");$("remote-signup-form").reset();}else{setStatus("remote-signup-status","Account registration started. Check your email for any confirmation step, then sign in. Your production access request will be created when you first sign in; access remains pending until approved.","success");$("remote-signup-form").reset();}}catch(error){setStatus("remote-signup-status","Could not create your account: "+friendlyError(error),"error");}finally{btn.disabled=false;}});
-$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;setStatus("login-status","Signing in securely…");try{const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error){setStatus("login-status",friendlyError(r.error),"error");return;}if(!r.data?.session){setStatus("login-status","Sign-in returned no active session. Please try again or contact production.","error");return;}setStatus("login-status","Signed in. Opening your production workspace…","success");await openWorkspace(r.data.session);}catch(error){setStatus("login-status","Sign-in completed, but the workspace could not open: "+friendlyError(error),"error");}finally{b.disabled=false;}});
+$("remote-signup-form").addEventListener("submit",async e=>{e.preventDefault();const btn=$("remote-signup-btn");const name=$("remote-signup-name").value.trim();const email=$("remote-signup-email").value.trim();const password=$("remote-signup-password").value;btn.disabled=true;setStatus("remote-signup-status","Creating your account…");try{const r=await sb.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:REMOTE_HOST_REDIRECT}});if(r.error){setStatus("remote-signup-status",friendlyError(r.error),"error");return;}if(r.data.session){const request=await sb.rpc("tn_request_remote_host_account",{p_display_name:name});if(request.error){setStatus("remote-signup-status","Your login was created, but the production access request could not be submitted: "+friendlyError(request.error)+". Contact production for help.","error");return;}setStatus("remote-signup-status","Account created and production access requested. Your access is pending approval. You can sign in after approval.","success");$("remote-signup-form").reset();}else{setStatus("remote-signup-status","Registration email sent. Open the confirmation email and follow its link to finish creating your login. After confirming, return here and sign in. Your production access request will be created at first sign-in and remains pending until approved.","success");$("remote-signup-form").reset();$("resend-confirmation").classList.remove("hidden");}}catch(error){setStatus("remote-signup-status","Could not create your account: "+friendlyError(error),"error");}finally{btn.disabled=false;}});
+$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-btn");b.disabled=true;setStatus("login-status","Signing in securely…");try{const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error){const msg=friendlyError(r.error);setStatus("login-status",/email.not.confirmed|confirm.*email/i.test(msg)?"Your email address has not been confirmed yet. Open the confirmation email or resend it below.":msg,"error");if(/email.not.confirmed|confirm.*email/i.test(msg))$("resend-confirmation").classList.remove("hidden");return;}if(!r.data?.session){setStatus("login-status","Sign-in returned no active session. Please try again or contact production.","error");return;}$("resend-confirmation").classList.add("hidden");setStatus("login-status","Signed in. Opening your production workspace…","success");await openWorkspace(r.data.session);}catch(error){setStatus("login-status","Sign-in completed, but the workspace could not open: "+friendlyError(error),"error");}finally{b.disabled=false;}});
+$("resend-confirmation").addEventListener("click",async()=>{const email=$("email").value.trim();if(!email){setStatus("login-status","Enter your email address above first, then request a new confirmation email.","error");$("email").focus();return;}const button=$("resend-confirmation");button.disabled=true;setStatus("login-status","Sending a new confirmation email…");try{const result=await sb.auth.resend({type:"signup",email,options:{emailRedirectTo:REMOTE_HOST_REDIRECT}});if(result.error)throw result.error;setStatus("login-status","A new confirmation email has been requested. Check your inbox and spam folder. Use the newest message because older confirmation links may expire.","success");}catch(error){setStatus("login-status",friendlyError(error),"error");}finally{button.disabled=false;}});
 $("pending-signout").addEventListener("click",()=>sb.auth.signOut());
 $("signout").addEventListener("click",()=>sb.auth.signOut());
 sb.auth.onAuthStateChange((event,session)=>{if(["TOKEN_REFRESHED","SIGNED_OUT"].includes(event))setTimeout(()=>openWorkspace(session),0);});
@@ -545,11 +546,11 @@ async function loadGuestAssignment(){
 $("guest-signup-form").addEventListener("submit",async e=>{
  e.preventDefault();const btn=$("guest-signup-btn");btn.disabled=true;setStatus("guest-signup-status","Creating your optional account…");
  const name=$("guest-name").value.trim(),email=$("guest-email").value.trim(),password=$("guest-password").value;
- const r=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});
+ const r=await sb.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:REMOTE_HOST_REDIRECT}});
  btn.disabled=false;
  if(r.error){setStatus("guest-signup-status",friendlyError(r.error),"error");return;}
  if(r.data.session){await sb.rpc("tn_request_remote_host_account",{p_display_name:name});setStatus("guest-signup-status","Account created. Your production access request is pending approval. You can continue using this assignment link without signing in.","success");}
- else setStatus("guest-signup-status","Account request started. Check your email to confirm the address, then sign in to request production access. Your assignment link remains available without an account.","success");
+ else setStatus("guest-signup-status","Confirmation email sent. Open it to verify your email address, then return here and sign in to request production access. Your assignment link remains available without an account.","success");
 });
 loadGuestAssignment().then(hasGuestAssignment=>{if(!hasGuestAssignment)return sb.auth.getSession().then(r=>openWorkspace(r.data.session));}).catch(error=>{setStatus("login-status","The portal could not initialize: "+friendlyError(error),"error");});
 $("upload-form").addEventListener("submit",async e=>{
