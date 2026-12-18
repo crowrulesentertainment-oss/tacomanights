@@ -253,7 +253,7 @@ create policy golden_crow_results_public on public.community_golden_crow_results
 
 revoke all on public.community_golden_crow_votes,public.community_golden_crow_judges,public.community_golden_crow_judging_scores,public.community_golden_crow_results from public,anon,authenticated;
 revoke all on public.community_golden_crow_seasons,public.community_golden_crow_categories,public.community_golden_crow_nominations from public,anon,authenticated;
-grant select on public.community_golden_crow_seasons,public.community_golden_crow_categories to anon,authenticated;
+grant select on public.community_golden_crow_seasons,public.community_golden_crow_categories,public.community_golden_crow_nominations to anon,authenticated;
 grant select,insert,update,delete on public.community_golden_crow_nominations to authenticated;
 grant insert on public.community_golden_crow_votes to authenticated;
 grant select on public.community_golden_crow_judges,public.community_golden_crow_judging_scores to authenticated;
