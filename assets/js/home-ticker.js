@@ -76,7 +76,22 @@
       if (!section || section === tickerEl) return;
       section.hidden = !item.is_enabled;
       section.dataset.layout = item.layout || "standard";
-      if (item.image_url) section.style.setProperty("--managed-section-image", 'url("' + item.image_url.replace(/["\\]/g, "") + '")');
+      section.classList.add("managed-layout-" + (item.layout || "standard"));
+      if (item.image_url) {
+        const safeImage = item.image_url.replace(/["\\]/g, "");
+        section.style.backgroundImage = 'linear-gradient(145deg,rgba(8,9,13,.92),rgba(8,9,13,.72)),url("' + safeImage + '")';
+        section.style.backgroundSize = "cover";
+        section.style.backgroundPosition = "center";
+      }
+      section.querySelectorAll(".managed-extra-copy").forEach(node => node.remove());
+      if (item.body) {
+        const extra = document.createElement("p");
+        extra.className = "managed-extra-copy";
+        extra.textContent = item.body;
+        extra.style.color = "var(--muted)";
+        extra.style.lineHeight = "1.8";
+        section.append(extra);
+      }
       const config = sectionMap[item.section_key];
       if (config) {
         const title = section.querySelector(config.title);
