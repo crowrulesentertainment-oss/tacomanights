@@ -314,6 +314,7 @@ async function loadOrganizerDashboard(){
  select.innerHTML=organizerEvents.map(e=>'<option value="'+e.id+'">'+esc(e.title)+' · '+fmt(e.starts_at)+' · '+esc(e.status)+'</option>').join("");
  if(organizerEvents.some(e=>e.id===previous))select.value=previous;
  await loadOrganizerRoster();
+ if(organizerEvents.find(e=>e.id===select.value)?.host_id===user.id)await loadEventStaff();
 }
 async function loadOrganizerRoster(){
  const eventId=$("event-organizer-select").value;
