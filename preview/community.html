@@ -95,6 +95,8 @@
 @media(max-width:620px){#event-organizer-dashboard{padding:15px}.organizer-attendee{align-items:flex-start}.organizer-checkin{width:100%}}
 
 /* Community 16.0 event operations toolkit */
+#event-comms-center{margin-top:14px}#event-comms-center .community-form{margin-top:12px}#event-comms-center .community-form button{width:100%}#event-comms-history p{color:#d8dbe1;font-size:.78rem;white-space:pre-wrap;margin:7px 0 0}
+
 .event-ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.event-ops-card{padding:16px;background:#090b10;border:1px solid #ffffff24;min-width:0}.event-ops-list{display:grid;gap:9px;margin-top:12px}.event-ops-item{display:flex;align-items:flex-start;gap:10px;padding:11px;background:#11141b;border:1px solid #ffffff1c}.event-ops-item>div{flex:1;min-width:0}.event-ops-item strong{display:block;color:#fff;font-size:.84rem}.event-ops-item small{display:block;color:var(--muted);font-size:.7rem;line-height:1.5;margin-top:4px}.event-ops-item button{flex:0 0 auto}.event-incident{border-left:3px solid #b88b42}.event-incident[data-severity=urgent],.event-incident[data-severity=high]{border-left-color:#df526a}.event-ops-card .community-form{margin-top:12px}.event-ops-card .community-form button{width:100%}@media(max-width:700px){.event-ops-grid{grid-template-columns:1fr}.event-ops-item{flex-wrap:wrap}}
 /* Community 15.0 event-day command center */
 #event-day-progress{height:12px;background:#242833;border:1px solid #ffffff24;overflow:hidden;margin:10px 0 18px}#event-day-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a91e39,#e1b85b);transition:width .25s ease}.event-day-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:12px;margin:16px 0}.event-day-tools input,.event-day-tools select{width:100%;padding:12px;background:#07090e;color:#fff;border:1px solid #ffffff30;min-width:0}#event-staff-list{display:grid;gap:8px;margin-top:12px}.event-staff-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;background:#090b10;border:1px solid #ffffff20}@media(max-width:620px){.event-day-tools{grid-template-columns:1fr}.event-staff-row{align-items:flex-start;flex-direction:column}}
@@ -145,6 +147,19 @@
  <section class="event-ops-card" aria-labelledby="event-ops-tasks-title"><p class="eyebrow">Event crew workflow</p><h3 id="event-ops-tasks-title">STAFF CHECKLIST.</h3><p class="community-note">Hosts create tasks and assign them to event staff. Staff can update only tasks assigned to them.</p><form id="event-ops-task-form" class="community-form community-hidden"><label>Task title<input name="title" required minlength="3" maxlength="120" placeholder="Example: Set up welcome table"></label><label>Instructions<textarea name="description" maxlength="1000" placeholder="Optional details for the crew"></textarea></label><label>Assign to staff member<select name="assigned_user_id"><option value="">Unassigned — host only</option></select></label><button type="submit">ADD CHECKLIST TASK</button><div id="event-ops-task-status" class="community-status" role="status"></div></form><div id="event-ops-task-list" class="event-ops-list"><div class="community-empty">Choose an event to view its checklist.</div></div></section>
  <section class="event-ops-card" aria-labelledby="event-ops-incidents-title"><p class="eyebrow">Private organizer report</p><h3 id="event-ops-incidents-title">INCIDENT REPORTS.</h3><p class="community-note">Reports are private to the event host. Assigned staff can submit a report but cannot read other reports.</p><form id="event-ops-incident-form" class="community-form community-hidden"><label>Category<select name="category"><option value="safety">Safety</option><option value="facility">Facility</option><option value="schedule">Schedule</option><option value="accessibility">Accessibility</option><option value="conduct">Conduct</option><option value="other">Other</option></select></label><label>Severity<select name="severity"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select></label><label>Short summary<input name="summary" required minlength="5" maxlength="140" placeholder="Brief factual description"></label><label>Details<textarea name="details" maxlength="3000" placeholder="Record relevant facts and actions taken. Avoid unnecessary personal or medical information."></textarea></label><button type="submit">SUBMIT PRIVATE REPORT</button><div id="event-ops-incident-status" class="community-status" role="status"></div></form><div id="event-ops-incident-list" class="event-ops-list"><div class="community-empty">Incident reports are visible only to the event host.</div></div></section>
 </div></section>
+  
+<section class="event-ops-card" id="event-comms-center" aria-labelledby="event-comms-title">
+ <p class="eyebrow">Event communications · Community 17.0</p><h3 id="event-comms-title">COMMUNICATIONS CENTER.</h3>
+ <p class="community-note">Send event updates to the right people through their in-app notifications. No email is sent.</p>
+ <form id="event-comms-form" class="community-form community-hidden">
+  <label>Message type<select name="communication_type"><option value="announcement">Attendee announcement</option><option value="staff_update">Staff operational update</option><option value="post_event_followup">Post-event follow-up</option></select></label>
+  <label>Audience<select name="audience"><option value="going">Going attendees</option><option value="interested">Interested members</option><option value="all_rsvps">Everyone who RSVP'd</option><option value="checked_in">Checked-in attendees</option><option value="staff">Assigned event staff</option></select></label>
+  <label>Headline<input name="title" required minlength="3" maxlength="120" placeholder="A quick update for everyone"></label>
+  <label>Message<textarea name="body" required minlength="3" maxlength="3000" placeholder="Share the details people need to know…"></textarea></label>
+  <button type="submit">PUBLISH & NOTIFY</button><div id="event-comms-status" class="community-status" role="status"></div>
+ </form>
+ <div id="event-comms-history" class="event-ops-list"><div class="community-empty">Choose an event to view communications.</div></div>
+</section>
   <section id="event-qr-scanner" aria-labelledby="event-qr-title">
    <p class="eyebrow">Fast door entry</p><h3 id="event-qr-title">SCAN EVENT TICKETS.</h3>
    <p class="community-note">Start the camera and scan a member's QR pass, or paste the ticket code below. Camera access is requested only when you start scanning.</p>
@@ -309,9 +324,9 @@ let organizerEvents=[],organizerRoster=[],organizerCheckins={},organizerProfileN
 async function loadOrganizerDashboard(){
  const panel=$("event-organizer-dashboard"),controls=$("event-organizer-controls"),message=$("event-organizer-status"),select=$("event-organizer-select");
  if(!user){panel.classList.add("community-hidden");return}
- const [hosted,assigned]=await Promise.all([db.from("community_events").select("id,title,starts_at,status,is_published,capacity,host_id").eq("host_id",user.id).order("starts_at",{ascending:false}).limit(100),db.from("community_event_checkin_staff").select("event_id").eq("user_id",user.id)]);
+ const [hosted,assigned]=await Promise.all([db.from("community_events").select("id,title,starts_at,ends_at,status,is_published,capacity,host_id").eq("host_id",user.id).order("starts_at",{ascending:false}).limit(100),db.from("community_event_checkin_staff").select("event_id").eq("user_id",user.id)]);
  if(hosted.error||assigned.error){panel.classList.remove("community-hidden");status("event-organizer-status","Organizer tools unavailable: "+(hosted.error?.message||assigned.error?.message),"error");return}
- const assignedIds=(assigned.data||[]).map(x=>x.event_id);let assignedEvents=[];if(assignedIds.length){const result=await db.from("community_events").select("id,title,starts_at,status,is_published,capacity,host_id").in("id",assignedIds);if(result.error){status("event-organizer-status",result.error.message,"error");return}assignedEvents=result.data||[]}
+ const assignedIds=(assigned.data||[]).map(x=>x.event_id);let assignedEvents=[];if(assignedIds.length){const result=await db.from("community_events").select("id,title,starts_at,ends_at,status,is_published,capacity,host_id").in("id",assignedIds);if(result.error){status("event-organizer-status",result.error.message,"error");return}assignedEvents=result.data||[]}
  organizerEvents=[...(hosted.data||[]),...assignedEvents.filter(e=>!(hosted.data||[]).some(h=>h.id===e.id))];
  if(!organizerEvents.length){panel.classList.add("community-hidden");return}
  panel.classList.remove("community-hidden");controls.classList.remove("community-hidden");
@@ -449,7 +464,50 @@ async function loadEventOps(){
   $("event-ops-incident-list").innerHTML=(data||[]).length?(data||[]).map(x=>'<article class="event-ops-item event-incident" data-severity="'+x.severity+'"><div><strong>'+esc(x.summary)+'</strong><small>'+esc(x.category.toUpperCase())+' · '+esc(x.severity.toUpperCase())+' · '+esc(x.status.toUpperCase())+' · '+esc(fmt(x.created_at))+(x.details?' · '+esc(x.details):'')+'</small></div>'+(x.status==="open"?'<button type="button" data-resolve-incident="'+x.id+'">RESOLVE</button>':'')+'</article>').join(""):'<div class="community-empty">No incident reports have been filed.</div>';
   $("event-ops-incident-list").querySelectorAll("[data-resolve-incident]").forEach(btn=>btn.addEventListener("click",async()=>{btn.disabled=true;const {error}=await db.from("community_event_incidents").update({status:"resolved",resolved_by:user.id,resolved_at:new Date().toISOString()}).eq("id",btn.dataset.resolveIncident);if(error){btn.disabled=false;status("event-ops-incident-status",error.message,"error");return}loadEventOps()}));
  }else{$("event-ops-incident-list").innerHTML='<div class="community-status">Reports submitted by staff are private to the event host.</div>'}
+ await loadEventComms();
 }
+
+async function loadEventComms(){
+ const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);
+ const form=$("event-comms-form"),history=$("event-comms-history");
+ if(!event||!user){form.classList.add("community-hidden");return}
+ const isHost=event.host_id===user.id;
+ const {data:staff,error:staffError}=await db.from("community_event_checkin_staff").select("user_id").eq("event_id",event.id);
+ if(staffError){status("event-comms-status",staffError.message,"error");return}
+ const isStaff=(staff||[]).some(x=>x.user_id===user.id);
+ form.classList.toggle("community-hidden",!isHost&&!isStaff);
+ if(!isHost&&!isStaff){history.innerHTML='<div class="community-empty">Communications are available to this event\'s host and assigned staff.</div>';return}
+ const type=form.elements.communication_type,audience=form.elements.audience;
+ const refreshAudience=()=>{
+  const t=type.value,old=audience.value;
+  const opts=t==="staff_update"?[["staff","Assigned event staff"]]:t==="post_event_followup"?[["checked_in","Checked-in attendees"]]:[["going","Going attendees"],["interested","Interested members"],["all_rsvps","Everyone who RSVP'd"],["checked_in","Checked-in attendees"]];
+  audience.innerHTML=opts.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join("");
+  if(opts.some(x=>x[0]===old))audience.value=old;
+ };
+ if(!form.dataset.bound){type.addEventListener("change",refreshAudience);form.dataset.bound="1"}
+ refreshAudience();
+ if(!isHost){type.value="staff_update";type.disabled=true;refreshAudience();form.elements.audience.disabled=true}
+ else{type.disabled=false;audience.disabled=false}
+ const {data,error}=await db.from("community_event_communications").select("id,communication_type,audience,title,body,published_at,published_by").eq("event_id",event.id).order("published_at",{ascending:false}).limit(20);
+ if(error){history.innerHTML='<div class="community-empty">Communications unavailable: '+esc(error.message)+'</div>';return}
+ history.innerHTML=(data||[]).length?(data||[]).map(x=>'<article class="event-ops-item"><div><strong>'+esc(x.title)+'</strong><small>'+esc(x.communication_type.replaceAll("_"," "))+' · '+esc(x.audience.replaceAll("_"," "))+' · '+esc(fmt(x.published_at))+'</small><p>'+esc(x.body)+'</p></div></article>').join(""):'<div class="community-empty">No event communications have been sent yet.</div>';
+ const followup=form.querySelector('option[value="post_event_followup"]');
+ if(followup)followup.disabled=!isHost||new Date(event.ends_at||event.starts_at)>new Date();
+}
+$("event-comms-form").addEventListener("submit",async e=>{
+ e.preventDefault();const f=e.currentTarget,event=organizerEvents.find(x=>x.id===$("event-organizer-select").value);
+ if(!event||!user)return;
+ const type=f.elements.communication_type.value,audience=f.elements.audience.value;
+ if(type==="post_event_followup"&&new Date(event.ends_at||event.starts_at)>new Date()){status("event-comms-status","Post-event follow-ups unlock after the event ends.","error");return}
+ const button=f.querySelector('button[type="submit"]');button.disabled=true;
+ const {data,error}=await db.rpc("publish_community_event_communication",{p_event_id:event.id,p_communication_type:type,p_audience:audience,p_title:f.elements.title.value.trim(),p_body:f.elements.body.value.trim()});
+ button.disabled=false;
+ if(error){status("event-comms-status",error.message,"error");return}
+ f.elements.title.value="";f.elements.body.value="";
+ status("event-comms-status","Published successfully. "+(type==="post_event_followup"?"The post-event follow-up was sent to checked-in attendees.":"In-app notifications were delivered to the selected audience."),"success");
+ await loadEventComms();
+});
+
 $("event-ops-task-form").addEventListener("submit",async e=>{e.preventDefault();const event=organizerEvents.find(x=>x.id===$("event-organizer-select").value),f=e.currentTarget;if(!event||event.host_id!==user?.id)return;const {error}=await db.from("community_event_ops_tasks").insert({event_id:event.id,title:f.elements.title.value.trim(),description:f.elements.description.value.trim()||null,assigned_user_id:f.elements.assigned_user_id.value||null,created_by:user.id});if(error){status("event-ops-task-status",error.message,"error");return}f.reset();status("event-ops-task-status","Checklist task added.","success");loadEventOps()});
 $("event-ops-incident-form").addEventListener("submit",async e=>{e.preventDefault();const event=organizerEvents.find(x=>x.id===$("event-organizer-select").value),f=e.currentTarget;if(!event)return;const {error}=await db.from("community_event_incidents").insert({event_id:event.id,reported_by:user.id,category:f.elements.category.value,severity:f.elements.severity.value,summary:f.elements.summary.value.trim(),details:f.elements.details.value.trim()||null});if(error){status("event-ops-incident-status",error.message,"error");return}f.reset();status("event-ops-incident-status","Private incident report sent to the event host.","success");if(event.host_id===user.id)loadEventOps()});
 
