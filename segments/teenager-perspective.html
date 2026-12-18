@@ -61,6 +61,16 @@
 .youth-archive-head>p{max-width:490px;color:#bcb9c2;line-height:1.75;margin:0}
 .youth-archive h2{margin:12px 0}
 .youth-archive-panel{display:grid;grid-template-columns:1fr 1.1fr;min-height:260px;border:1px solid #c33a5255;background:linear-gradient(110deg,#1b151c,#111219);overflow:hidden}
+
+.youth-clip-card{display:grid;grid-template-columns:1.15fr .85fr;gap:0;border:1px solid #c33a5255;background:linear-gradient(110deg,#1b151c,#111219);overflow:hidden}
+.youth-clip-player{position:relative;aspect-ratio:16/9;background:#050609;align-self:center}
+.youth-clip-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.youth-clip-details{padding:clamp(25px,4vw,48px);align-self:center}
+.youth-clip-details h3{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.05;margin:18px 0 12px}
+.youth-clip-details p{color:#c9c7cd;line-height:1.75}
+.youth-clip-details .youth-archive-foot a{color:#e8c27e;text-decoration:none;font-weight:900}
+@media(max-width:650px){.youth-clip-card{grid-template-columns:1fr}.youth-clip-details{padding:25px 22px}}
+
 .youth-archive-art{min-height:260px;background:linear-gradient(0deg,#090a1077,#090a1022),url("https://cityoflakewood.us/wp-content/uploads/2018/09/IMG_2725-974x649.jpg") center/cover}
 .youth-archive-copy{padding:clamp(28px,5vw,54px);align-self:center}
 .youth-archive-label{display:inline-block;color:#e8c27e;border:1px solid #d8b67566;padding:7px 10px;font-size:.63rem;font-weight:900;letter-spacing:.14em}
@@ -145,9 +155,9 @@
 <section class="youth-archive" id="past-segments" aria-labelledby="youth-archive-title">
  <div class="youth-archive-inner">
   <div class="youth-archive-head"><div><p class="youth-kicker">THE TEENAGER PERSPECTIVE · ON DEMAND</p><h2 id="youth-archive-title">PAST SEGMENT CLIPS.<br>YOUTH VOICES, SAVED.</h2></div><p>Revisit Triton Peterson's individual Teenager Perspective clips. This archive is exclusively for clips from this segment — not complete Tacoma Nights episodes.</p></div>
-  <div class="youth-archive-panel">
-   <div class="youth-archive-art" role="img" aria-label="American Lake and Mount Rainier in Lakewood"></div>
-   <div class="youth-archive-copy"><span class="youth-archive-label">SEGMENT CLIPS ONLY</span><h3>THE CONVERSATION CONTINUES.</h3><p>Standalone Teenager Perspective clips will be collected here as they are published, making it easy to catch an individual segment or revisit a past conversation. Full Tacoma Nights episodes are kept separate.</p><div class="youth-archive-foot"><span>HOST · TRITON PETERSON</span><span>LAKEWOOD · THE 253</span></div></div>
+  <div class="youth-clip-card">
+   <div class="youth-clip-player"><iframe src="https://www.youtube-nocookie.com/embed/sDPeiyWsAlk" title="The Teenager Perspective — past segment clip" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+   <div class="youth-clip-details"><span class="youth-archive-label">PAST SEGMENT CLIP · 01</span><h3>THE TEENAGER PERSPECTIVE</h3><p>Watch this individual segment clip featuring the Teenager Perspective. More clips can be added to this archive as they are released.</p><div class="youth-archive-foot"><span>HOST · TRITON PETERSON</span><a href="https://youtu.be/sDPeiyWsAlk" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a></div></div>
   </div>
  </div>
 </section>
