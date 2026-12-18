@@ -323,7 +323,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
   <div class="sidebar-bottom">
     <div class="nav-label">SYSTEM STATUS</div>
     <div style="padding:8px 12px;font-size:11px;color:var(--muted)">
-      <span class="status-dot"></span> Mission Control interface ready
+      <span class="status-dot"></span> <span id="mc-system-status">Waiting for secure sign-in</span>
     </div>
     <button class="nav-btn" id="signout">↪ Sign out</button>
   </div>
@@ -1028,13 +1028,13 @@ function mcMissionControlOpenModal(id){
    table="tn_shows";payload={title,show_key:key,description:val("mc-new-description")||"",schedule_label:val("mc-new-schedule"),premiere_at:date("mc-new-premiere"),status:"active",created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadShows;
   }else if(id==="segment-modal"){
    const name=val("mc-new-name");const key=(val("mc-new-key")||name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
-   table="tn_segments";payload={name,segment_key:key,show_id:val("mc-new-show"),description:val("mc-new-description")||"",sort_order:Number(val("mc-new-order")||0),is_active:true,created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadSegments;
+   table="tn_segments";payload={name,segment_key:key,show_id:val("mc-new-show")||null,description:val("mc-new-description")||"",sort_order:Number(val("mc-new-order")||0),is_active:true,created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadSegments;
   }else if(id==="episode-modal"){
-   table="tn_production_episodes";payload={episode_number:val("mc-new-episode-number"),title:val("mc-new-title"),topic:val("mc-new-topic"),show_id:val("mc-new-show"),season_number:val("mc-new-season")?Number(val("mc-new-season")):null,premiere_at:date("mc-new-premiere"),status:"idea",created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadEpisodes;
+   table="tn_production_episodes";payload={episode_number:val("mc-new-episode-number"),title:val("mc-new-title"),topic:val("mc-new-topic"),show_id:val("mc-new-show")||null,season_number:val("mc-new-season")?Number(val("mc-new-season")):null,premiere_at:date("mc-new-premiere"),status:"idea",created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadEpisodes;
   }else if(id==="calendar-modal"){
-   table="tn_production_calendar";payload={title:val("mc-new-title"),event_type:val("mc-new-type"),show_id:val("mc-new-show"),starts_at:date("mc-new-start"),ends_at:date("mc-new-end"),location:val("mc-new-location"),description:val("mc-new-description"),status:"scheduled",created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadCalendar;
+   table="tn_production_calendar";payload={title:val("mc-new-title"),event_type:val("mc-new-type"),show_id:val("mc-new-show")||null,starts_at:date("mc-new-start"),ends_at:date("mc-new-end"),location:val("mc-new-location"),description:val("mc-new-description"),status:"scheduled",created_by:mcUser.id,updated_at:new Date().toISOString()};refresh=mcLoadCalendar;
   }else{
-   table="tn_editorial_approvals";payload={title:val("mc-new-title"),content_type:val("mc-new-type"),content_id:val("mc-new-content-id"),summary:val("mc-new-summary"),status:"pending",submitted_by:mcUser.id,submitted_at:new Date().toISOString(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()};refresh=mcLoadApprovals;
+   table="tn_editorial_approvals";payload={title:val("mc-new-title"),content_type:val("mc-new-type"),content_id:val("mc-new-content-id")||null,summary:val("mc-new-summary"),status:"pending",submitted_by:mcUser.id,submitted_at:new Date().toISOString(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()};refresh=mcLoadApprovals;
   }
   try{
    const result=await sb.from(table).insert(payload).select("id").single();
@@ -1074,25 +1074,62 @@ byId("signout").addEventListener("click",async()=>{await sb.auth.signOut();docum
 
 /* AUTHENTICATION: existing Supabase Auth + staff RLS */
 function authMessage(s){byId("mc-auth-status").textContent=s||"";}
+let mcAuthSequence=0,mcLoadedUserId=null;
 async function enterMissionControl(session){
- if(!session||!session.user){mcUser=null;mcPageAccess={};document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";return;}
- authMessage("Checking production permissions…");mcUser=session.user;
- const [staffCheck,adminCheck,accessResult]=await Promise.all([sb.rpc("tn_is_staff"),sb.rpc("tn_is_admin"),sb.rpc("tn_mc_my_access")]);
- isMainAdmin=!adminCheck.error&&adminCheck.data===true;
- if(staffCheck.error||staffCheck.data!==true||accessResult.error){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("This account does not have an active Tacoma Nights production role.");return;}
- const rows=Array.isArray(accessResult.data?.pages)?accessResult.data.pages:[];mcPageAccess=Object.fromEntries(rows.map(p=>[p.page_key,p]));
- if(!isMainAdmin&&!rows.some(p=>p.can_view)){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("No Mission Control pages have been assigned to this account.");return;}
- byId("main-admin-nav")?.classList.toggle("hidden",!isMainAdmin);byId("role-access-nav")?.classList.toggle("hidden",!isMainAdmin);
- document.querySelectorAll(".nav-btn[data-view]").forEach(n=>{const p=n.dataset.view;n.classList.toggle("hidden",p==="mainadmin"||p==="access"?!isMainAdmin:(!isMainAdmin&&!mcPageAccess[p]?.can_view));});
- document.querySelectorAll(".view").forEach(v=>{const p=v.id.replace("view-","");v.classList.toggle("hidden",p==="mainadmin"||p==="access"?!isMainAdmin:(!isMainAdmin&&!mcPageAccess[p]?.can_view));});
- document.body.classList.remove("mc-locked");byId("auth-gate").style.display="none";
- const first=isMainAdmin?"overview":(mcPageAccess.overview?.can_view?"overview":rows.find(p=>p.can_view)?.page_key||"overview");showView(first);
- const tasks=[];if(isMainAdmin||mcPageAccess.sections?.can_view)tasks.push(loadSiteSections());if(isMainAdmin||mcPageAccess.ticker?.can_view)tasks.push(loadTickerItems());if(isMainAdmin||mcPageAccess.contact?.can_view)tasks.push(loadContactInbox());if(isMainAdmin)tasks.push(loadAdminOverview(),loadAccessControl());await Promise.all(tasks);
+ const sequence=++mcAuthSequence;
+ if(!session||!session.user){
+  mcUser=null;mcPageAccess={};isMainAdmin=false;mcLoadedUserId=null;
+  document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";
+  const status=byId("mc-system-status");if(status)status.textContent="Signed out";
+  return;
+ }
+ if(mcLoadedUserId===session.user.id&&!document.body.classList.contains("mc-locked"))return;
+ authMessage("Checking production permissions…");mcUser=session.user;mcPageAccess={};isMainAdmin=false;
+ try{
+  const [staffCheck,adminCheck,accessResult]=await Promise.all([sb.rpc("tn_is_staff"),sb.rpc("tn_is_admin"),sb.rpc("tn_mc_my_access")]);
+  if(sequence!==mcAuthSequence)return;
+  const rpcError=staffCheck.error||adminCheck.error||accessResult.error;
+  if(rpcError)throw new Error(rpcError.message||"Permission verification failed.");
+  isMainAdmin=adminCheck.data===true;
+  if(staffCheck.data!==true){
+   mcUser=null;await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";
+   authMessage("This account does not have an active Tacoma Nights production role.");return;
+  }
+  const rows=Array.isArray(accessResult.data?.pages)?accessResult.data.pages:[];
+  mcPageAccess=Object.fromEntries(rows.map(p=>[p.page_key,p]));
+  if(!isMainAdmin&&!rows.some(p=>p.can_view)){
+   mcUser=null;await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";
+   authMessage("No Mission Control pages have been assigned to this account.");return;
+  }
+  byId("main-admin-nav")?.classList.toggle("hidden",!isMainAdmin);byId("role-access-nav")?.classList.toggle("hidden",!isMainAdmin);
+  document.querySelectorAll(".nav-btn[data-view]").forEach(n=>{const p=n.dataset.view;n.classList.toggle("hidden",p==="mainadmin"||p==="access"?!isMainAdmin:(!isMainAdmin&&!mcPageAccess[p]?.can_view));});
+  document.querySelectorAll(".view").forEach(v=>{const p=v.id.replace("view-","");v.classList.toggle("hidden",p==="mainadmin"||p==="access"?!isMainAdmin:(!isMainAdmin&&!mcPageAccess[p]?.can_view));});
+  document.body.classList.remove("mc-locked");byId("auth-gate").style.display="none";
+  const first=isMainAdmin?"overview":(mcPageAccess.overview?.can_view?"overview":rows.find(p=>p.can_view)?.page_key||"overview");showView(first);
+  mcLoadedUserId=session.user.id;
+  const tasks=[];
+  if(isMainAdmin||mcPageAccess.sections?.can_view)tasks.push(loadSiteSections());
+  if(isMainAdmin||mcPageAccess.ticker?.can_view)tasks.push(loadTickerItems());
+  if(isMainAdmin||mcPageAccess.contact?.can_view)tasks.push(loadContactInbox());
+  if(isMainAdmin)tasks.push(loadAdminOverview(),loadAccessControl());
+  await Promise.allSettled(tasks);
+  if(sequence!==mcAuthSequence)return;
+  if(typeof mcLoadAll==="function")await mcLoadAll();
+  const status=byId("mc-system-status");if(status)status.textContent="Supabase connected · permissions verified";
+ }catch(error){
+  if(sequence!==mcAuthSequence)return;
+  mcUser=null;mcLoadedUserId=null;document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";
+  const status=byId("mc-system-status");if(status)status.textContent="Connection or permission check failed";
+  authMessage("Could not verify Mission Control access: "+(error?.message||"Unknown error")+". Your session was not automatically revoked; refresh and try again.");
+ }
 }
 byId("mc-login-form").addEventListener("submit",async e=>{
  e.preventDefault();const btn=byId("mc-login-submit");btn.disabled=true;authMessage("Signing in…");
- const r=await sb.auth.signInWithPassword({email:byId("mc-email").value.trim(),password:byId("mc-password").value});
- btn.disabled=false;if(r.error){authMessage(r.error.message);return;}await enterMissionControl(r.data.session);
+ try{
+  const r=await sb.auth.signInWithPassword({email:byId("mc-email").value.trim(),password:byId("mc-password").value});
+  if(r.error)throw r.error;
+ }catch(error){authMessage(error?.message||"Sign-in failed.");}
+ finally{btn.disabled=false;}
 });
 sb.auth.getSession().then(r=>enterMissionControl(r.data.session));
 sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED","SIGNED_OUT"].includes(event))setTimeout(()=>enterMissionControl(session),0);});
@@ -1445,9 +1482,8 @@ byId("tools-refresh")?.addEventListener("click",mcLoadTools);
 byId("episode-search")?.addEventListener("input",mcLoadEpisodes);
 byId("episode-filter")?.addEventListener("change",mcLoadEpisodes);
 byId("shows-refresh")?.addEventListener("click",mcLoadShows);
-byId("signout")?.addEventListener("click",()=>{mcUser=null;});
-sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED"].includes(event))setTimeout(mcLoadAll,150);});
-if(mcUser)setTimeout(mcLoadAll,250);
+/* Session sign-out is handled by the primary auth listener. */
+/* Data loading is performed once after permissions are verified. */
 </script>
 
 
