@@ -248,7 +248,7 @@ async function loadEvents(){
   const ids=events.map(e=>e.id);
   const [mine,publicRows,waiting,checkins,feedback,registrationDetails]=await Promise.all([
    db.from("community_event_rsvps").select("event_id,response,reminders_enabled,show_attendance,guest_count").eq("user_id",user.id).in("event_id",ids),
-   db.from("community_event_rsvps").select("event_id,response").eq("show_attendance",true).in("event_id",ids),
+   db.from("community_event_rsvps").select("event_id,response,guest_count").eq("show_attendance",true).in("event_id",ids),
    db.from("community_event_waitlist").select("event_id,status").eq("user_id",user.id).in("event_id",ids),
    db.from("community_event_checkins").select("event_id").eq("user_id",user.id).in("event_id",ids),
    db.from("community_event_feedback").select("event_id,rating,feedback").eq("user_id",user.id).in("event_id",ids),
@@ -259,7 +259,7 @@ async function loadEvents(){
   (checkins.data||[]).forEach(r=>myCheckins[r.event_id]=true);
   (feedback.data||[]).forEach(r=>myFeedback[r.event_id]=r);
   (registrationDetails.data||[]).forEach(r=>myRegistrationDetails[r.event_id]=r);
-  (publicRows.data||[]).forEach(r=>{if(r.response!=="cancelled")attendanceCounts[r.event_id]=(attendanceCounts[r.event_id]||0)+1});
+  (publicRows.data||[]).forEach(r=>{if(r.response!=="cancelled")attendanceCounts[r.event_id]=(attendanceCounts[r.event_id]||0)+(r.guest_count||1)});
  }
  $("stat-events").textContent=events.filter(x=>x.is_published&&x.status==="published").length;
  const visible=events.filter(x=>x.is_published&&x.status==="published");
@@ -330,7 +330,7 @@ box.querySelectorAll("[data-ticket-event]").forEach(button=>button.addEventListe
   if(error){display.innerHTML='<div class="community-status error">'+esc(error.message)+'</div>';return}
   const token=typeof data==="string"?data:data?.token;
   if(!token){display.innerHTML='<div class="community-status error">Ticket service returned an unexpected response.</div>';return}
-  display.innerHTML='<div class="ticket-qr" aria-label="Your event entry QR code"></div><span class="ticket-code"></span><p class="community-note">This QR ticket is valid for one check-in. Refreshing it replaces the previous code.</p>';
+  display.innerHTML='<div class="ticket-qr" aria-label="Your event entry QR code"></div><span class="ticket-code"></span><p class="community-note">This QR ticket checks in your registered group together. Refreshing it replaces the previous code.</p>';
   const qr=display.querySelector(".ticket-qr");
   if(window.QRCode){new QRCode(qr,{text:token,width:220,height:220,colorDark:"#08090d",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}
   else{qr.textContent="QR generator unavailable. Use the code below."}
@@ -442,7 +442,7 @@ async function loadOrganizerRoster(){
   return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(attendee)+'</strong><small>'+action+' · '+esc(fmt(a.occurred_at))+'</small></div><span class="community-note">'+(a.action==="checked_in"?"Entry recorded":"Entry reversal recorded")+'</span></article>';
  }).join(""):'<div class="community-empty">No check-in activity has been recorded for this event yet. New check-ins and reversals will appear here.</div>';
  const count=(response)=>organizerRoster.filter(r=>r.response===response).length;
- const checked=Object.keys(organizerCheckins).length,going=count("going"),progress=going?Math.min(100,Math.round(checked/going*100)):0;
+ const checked=organizerRoster.filter(r=>r.response==="going"&&organizerCheckins[r.user_id]).reduce((n,r)=>n+(r.guest_count||1),0),going=organizerRoster.filter(r=>r.response==="going").reduce((n,r)=>n+(r.guest_count||1),0),progress=going?Math.min(100,Math.round(checked/going*100)):0;
  $("event-day-progress-label").textContent=checked+" of "+going+" Going attendees checked in · "+progress+"% complete";$("event-day-progress").setAttribute("aria-valuenow",String(progress));$("event-day-progress").firstElementChild.style.width=progress+"%";$("event-export-completion").disabled=false;
  stats.innerHTML=[
   ["Going",count("going")],["Interested",count("interested")],["Can't make it",count("cancelled")],["Checked in",checked],["Waitlist",organizerWaitlist.filter(w=>w.status==="waiting").length]
