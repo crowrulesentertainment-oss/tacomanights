@@ -1,0 +1,3 @@
+create or replace view public.tn_marketplace_public_partners with (security_invoker=false) as select id,slug,name,category,short_description,mission,service_areas,website from public.tn_partner_organizations where status='approved' and verification_status='verified' and is_published=true;
+revoke all on public.tn_marketplace_public_partners from anon,authenticated;
+grant select on public.tn_marketplace_public_partners to anon,authenticated;
