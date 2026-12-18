@@ -1,0 +1,69 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const SOURCE_URL="https://tmcdmxolvsawgfnqirmy.supabase.co";
+const SOURCE_ANON="sb_publishable_kiLbysK9lxAvHvf1hFKI0g_1mF5R2CE";
+const DEST_URL=Deno.env.get("SUPABASE_URL")!;
+const secretKeys=Deno.env.get("SUPABASE_SECRET_KEYS");
+const DEST_SERVICE=secretKeys?JSON.parse(secretKeys)["default"]:Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const BUCKET="tacoma-nights-clips";
+const cors={"Access-Control-Allow-Origin":"https://crowrulesentertainment-oss.github.io","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"};
+const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
+async function sourceRequest(path:string,token:string){return fetch(SOURCE_URL+path,{headers:{apikey:SOURCE_ANON,Authorization:"Bearer "+token,Accept:"application/json"}});}
+Deno.serve(async(req:Request)=>{
+ if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
+ if(req.method!=="POST")return json({error:"Method not allowed"},405);
+ try{
+  const auth=req.headers.get("authorization")||"",token=auth.replace(/^Bearer\s+/i,"");
+  if(!token||token===auth)return json({error:"A Tacoma Nights session is required."},401);
+  const who=await fetch(SOURCE_URL+"/auth/v1/user",{headers:{apikey:SOURCE_ANON,Authorization:"Bearer "+token}});
+  if(!who.ok)return json({error:"Your Tacoma Nights session is invalid or expired. Sign in again."},401);
+  const user=await who.json();if(!user?.id)return json({error:"Unable to verify your Tacoma Nights account."},401);
+  const body=await req.json(),action=String(body.action||"");
+  const profileRes=await sourceRequest("/rest/v1/tn_production_profiles?id=eq."+encodeURIComponent(user.id)+"&select=id,role",token);
+  if(!profileRes.ok)return json({error:"Could not verify your production permissions."},403);
+  const profiles=await profileRes.json(),role=profiles?.[0]?.role;
+  if(!["crew","producer","admin"].includes(role))return json({error:"Approved production access is required."},403);
+  const media=createClient(DEST_URL,DEST_SERVICE,{auth:{persistSession:false,autoRefreshToken:false}});
+  if(action==="create-upload"){
+   const assignmentId=String(body.assignment_id||"");
+   const assignmentRes=await sourceRequest("/rest/v1/tn_production_assignments?id=eq."+encodeURIComponent(assignmentId)+"&assignee_id=eq."+encodeURIComponent(user.id)+"&select=id,episode_id,status",token);
+   if(!assignmentRes.ok)return json({error:"Could not verify this assignment."},403);
+   const rows=await assignmentRes.json();
+   if(!rows?.length||["complete","cancelled"].includes(rows[0].status))return json({error:"This assignment is unavailable for uploads."},403);
+   const mime=String(body.mime_type||"").toLowerCase(),size=Number(body.file_size||0);
+   const allowed=["video/mp4","video/webm","video/quicktime","video/x-m4v","audio/aac","audio/mp3","audio/mp4","audio/mpeg","audio/ogg","audio/wav","audio/webm","audio/x-m4a","audio/x-wav","image/jpeg","image/png","image/webp"];
+   if(!Number.isFinite(size)||size<=0||size>5*1024*1024*1024)return json({error:"Uploads must be between 1 byte and 5 GB with this secure upload method."},413);
+   if(!allowed.includes(mime))return json({error:"This file type is not supported by the Tacoma Nights media vault. Use MP4, WebM, MOV, M4V, supported audio, JPG, PNG or WebP."},415);
+   const clean=String(body.filename||"segment-file").normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"").slice(-120)||"segment-file";
+   const path="public-inbox/"+user.id+"/"+rows[0].episode_id+"/"+crypto.randomUUID()+"-"+clean;
+   const signed=await media.storage.from(BUCKET).createSignedUploadUrl(path,{upsert:false});
+   if(signed.error)return json({error:signed.error.message},502);
+   return json({path,token:signed.data.token,bucket:BUCKET});
+  }
+  if(action==="create-download"){
+   const uploadId=String(body.upload_id||"");
+   const uploadRes=await sourceRequest("/rest/v1/tn_production_uploads?id=eq."+encodeURIComponent(uploadId)+"&select=id,uploader_id,storage_path",token);
+   if(!uploadRes.ok)return json({error:"Could not verify submission access."},403);
+   const rows=await uploadRes.json();if(!rows?.length)return json({error:"Submission not found or access denied."},404);
+   const row=rows[0];
+   if(row.uploader_id!==user.id&&!["producer","admin"].includes(role))return json({error:"You cannot access this submission."},403);
+   if(String(row.storage_path||"").startsWith("public-inbox/")){
+    const signed=await media.storage.from(BUCKET).createSignedUrl(row.storage_path,900);
+    if(signed.error)return json({error:signed.error.message},502);
+    return json({signedUrl:signed.data.signedUrl,expiresIn:900,storage:"crowrules"});
+   }
+   const sourceMedia=createClient(SOURCE_URL,SOURCE_ANON,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
+   const legacy=await sourceMedia.storage.from("tn-production-private").createSignedUrl(row.storage_path,900);
+   if(legacy.error)return json({error:legacy.error.message},502);
+   return json({signedUrl:legacy.data.signedUrl,expiresIn:900,storage:"tacoma-nights-legacy"});
+  }
+  if(action==="delete-upload"){
+   const path=String(body.path||"");
+   if(!path.startsWith("public-inbox/"+user.id+"/"))return json({error:"Invalid cleanup path."},403);
+   const removed=await media.storage.from(BUCKET).remove([path]);
+   if(removed.error)return json({error:removed.error.message},502);
+   return json({ok:true});
+  }
+  return json({error:"Unknown action."},400);
+ }catch(error){return json({error:error instanceof Error?error.message:"Unexpected media service error."},500);}
+});
