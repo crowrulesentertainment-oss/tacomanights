@@ -394,6 +394,16 @@ $("qr-start-camera").addEventListener("click",async()=>{
 $("qr-stop-camera").addEventListener("click",stopEventQrScanner);
 $("qr-manual-check").addEventListener("click",()=>processEventQrToken($("qr-manual-token").value));
 $("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster()});
+$("event-export-checkin-history").addEventListener("click",()=>{
+ const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event)return;
+ const rows=[["Event","Attendee","Action","Occurred At"]];
+ (window.communityCheckinActivity||[]).forEach(a=>rows.push([event.title,organizerProfileNames[a.attendee_user_id]||"Private member",a.action,a.occurred_at]));
+ const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["﻿",csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="tacoma-nights-checkin-activity-"+event.starts_at.slice(0,10)+".csv";
+ document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+});
 $("event-export-csv").addEventListener("click",()=>{
  const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event)return;
  const profileNames={};
