@@ -19,3 +19,6 @@
 .vp-card[id]{scroll-margin-top:90px}
 .vp-item a{color:var(--vp-gold)}
 @media(max-width:650px){.vp-partner-tabs{position:static}.vp-partner-subhead{align-items:flex-start;flex-direction:column}}
+
+/* Partner portal integration with the Tacoma Nights public-site shell */
+#volunteer-platform-root{width:100%}.vp-wrap{max-width:none;padding:0 0 28px;background:transparent}.vp-workspace-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:8px 0 22px;border-bottom:1px solid var(--vp-line)}.vp-workspace-title{font:900 clamp(30px,4vw,46px)/1.02 "Barlow Condensed",Arial,sans-serif;text-transform:uppercase;margin-top:7px}.vp-workspace-sub{color:var(--vp-muted);max-width:760px;margin:8px 0 0}.vp-nav{border:0;border-radius:0;background:transparent;padding:14px 0;margin:8px 0 18px;position:static}.vp-nav a{border-radius:5px;background:#ffffff08;font-size:13px}.vp-nav a:hover{border-color:var(--vp-gold);color:var(--vp-gold)}.vp-status{margin:12px 0 18px}.vp-card{box-shadow:0 12px 34px #0002}.vp-partner-tabs{top:12px}@media(max-width:650px){.vp-workspace-head{flex-direction:column}.vp-workspace-title{font-size:34px}.vp-partner-tabs{position:static}}
