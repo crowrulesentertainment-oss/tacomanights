@@ -23,4 +23,4 @@ document.addEventListener("submit",async e=>{const f=e.target.closest("form[data
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-project]");if(!b)return;const update={project_status:b.dataset.status,updated_at:new Date().toISOString()};if(b.dataset.status==="completed")update.completed_at=new Date().toISOString();const {error}=await db.from("tn_gov_delivery_projects_40").update(update).eq("id",b.dataset.project);say(error?"Project status could not be updated: "+error.message:"Project status updated.");if(!error)await load()});
 db.auth.onAuthStateChange(()=>setTimeout(load,0));load();
 })();
-</script></body></html>
+</script><script src="assets/js/site-navigation.js"></script></body></html>
