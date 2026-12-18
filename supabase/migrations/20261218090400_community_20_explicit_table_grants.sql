@@ -1,0 +1,7 @@
+revoke all on public.community_golden_crow_seasons,public.community_golden_crow_categories,public.community_golden_crow_judges,public.community_golden_crow_judging_scores,public.community_golden_crow_results,public.community_golden_crow_votes from anon,public;
+grant select on public.community_golden_crow_seasons,public.community_golden_crow_categories,public.community_golden_crow_results to anon;
+grant select,insert,update,delete on public.community_golden_crow_seasons,public.community_golden_crow_categories to authenticated;
+grant select on public.community_golden_crow_judges,public.community_golden_crow_judging_scores to authenticated;
+grant select on public.community_golden_crow_results to authenticated;
+grant select,insert on public.community_golden_crow_votes to authenticated;
+grant select on public.community_golden_crow_vote_totals to anon,authenticated;
