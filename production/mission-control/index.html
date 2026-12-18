@@ -307,6 +307,9 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
 
   <div class="nav-label">PUBLIC WEBSITE</div>
   <button class="nav-btn" data-view="homepage"><span class="nav-icon">▤</span>Homepage Builder</button>
+  <button class="nav-btn" data-view="sections"><span class="nav-icon">▦</span>Website Sections</button>
+  <button class="nav-btn" data-view="ticker"><span class="nav-icon">▰</span>Home Ticker Manager</button>
+  <button class="nav-btn" data-view="contact"><span class="nav-icon">✉</span>Contact Inbox</button>
   <button class="nav-btn" data-view="approvals"><span class="nav-icon">✓</span>Editorial & Approvals</button>
 
   <div class="nav-label">PRODUCTION SYSTEM</div>
@@ -646,6 +649,55 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
       </div>
     </section>
 
+    
+    <!-- WEBSITE SECTIONS -->
+    <section class="view" id="view-sections">
+      <div class="page-head"><div><span class="eyebrow">PUBLIC WEBSITE CONTROL</span><h1>Website Sections</h1><p>Manage the live home.html sections, visibility, order and copy from one place.</p></div><button class="btn gold" id="sections-refresh">↻ Refresh sections</button></div>
+      <div class="notice">Changes are saved to the primary Tacoma Nights Supabase project. Public home.html reads enabled sections and applies their display order. The original index.html remains untouched.</div>
+      <div class="grid two-col">
+        <div class="card"><div class="module-top"><div><h2>Homepage section map</h2><p>Enable, disable, reorder or edit each section.</p></div><span class="pill gold" id="section-count">0 sections</span></div><div id="section-list" class="list"><div class="empty">Loading sections…</div></div></div>
+        <div class="card"><h2 id="section-editor-title">Add a homepage section</h2><form id="section-form">
+          <input type="hidden" id="section-id">
+          <label for="section-key">Section key</label><input id="section-key" required maxlength="80" pattern="[a-z0-9-]{2,80}" placeholder="e.g. community-stories">
+          <label for="section-title">Title</label><input id="section-title" required maxlength="120">
+          <label for="section-eyebrow">Eyebrow</label><input id="section-eyebrow" maxlength="120">
+          <label for="section-description">Description</label><textarea id="section-description" rows="3"></textarea>
+          <label for="section-body">Additional copy</label><textarea id="section-body" rows="3"></textarea>
+          <div class="form-grid"><div><label for="section-layout">Layout</label><select id="section-layout"><option value="standard">Standard</option><option value="wide">Wide</option><option value="cards">Cards</option><option value="feature">Feature</option><option value="banner">Banner</option><option value="split">Split</option><option value="grid">Grid</option></select></div><div><label for="section-order">Display order</label><input id="section-order" type="number" value="90"></div></div>
+          <label for="section-image">Image URL (optional)</label><input id="section-image" type="url" placeholder="https://…">
+          <label for="section-link">Destination URL (optional)</label><input id="section-link" placeholder="community.html or https://…">
+          <label class="check-row"><input id="section-enabled" type="checkbox" checked> Publish this section</label>
+          <div class="editor-actions"><button class="btn" type="submit">Save section</button><button class="btn secondary" type="button" id="section-reset">Clear</button></div><p id="section-status" class="admin-footnote" role="status" aria-live="polite"></p>
+        </form></div>
+      </div>
+    </section>
+
+    <!-- HOME TICKER MANAGER -->
+    <section class="view" id="view-ticker">
+      <div class="page-head"><div><span class="eyebrow">HOME.HTML · LIVE ANNOUNCEMENTS</span><h1>Home Ticker Manager</h1><p>Control the scrolling ticker displayed on the public Tacoma Nights homepage.</p></div><button class="btn gold" id="ticker-refresh">↻ Refresh ticker</button></div>
+      <div class="grid two-col">
+        <div class="card"><div class="module-top"><div><h2>Ticker queue</h2><p>Only active items within their schedule appear publicly.</p></div><span class="pill gold" id="ticker-count">0 items</span></div><div id="ticker-list" class="list"><div class="empty">Loading ticker items…</div></div></div>
+        <div class="card"><h2 id="ticker-editor-title">Add ticker message</h2><form id="ticker-form">
+          <input type="hidden" id="ticker-id">
+          <label for="ticker-label">Label / prefix</label><input id="ticker-label" maxlength="40" value="TACOMA NIGHTS" required>
+          <label for="ticker-message">Ticker message</label><textarea id="ticker-message" rows="3" maxlength="180" required placeholder="Your announcement or update…"></textarea>
+          <label for="ticker-link">Optional link</label><input id="ticker-link" placeholder="schedule.html or https://…">
+          <div class="form-grid"><div><label for="ticker-order">Display order</label><input id="ticker-order" type="number" value="100"></div><div><label for="ticker-active">Status</label><select id="ticker-active"><option value="true">Active</option><option value="false">Paused</option></select></div></div>
+          <div class="form-grid"><div><label for="ticker-start">Starts at</label><input id="ticker-start" type="datetime-local"></div><div><label for="ticker-end">Ends at</label><input id="ticker-end" type="datetime-local"></div></div>
+          <div class="editor-actions"><button class="btn" type="submit">Save ticker item</button><button class="btn secondary" type="button" id="ticker-reset">Clear</button></div><p id="ticker-status" class="admin-footnote" role="status" aria-live="polite"></p>
+        </form></div>
+      </div>
+      <div class="notice">Ticker content is public. Do not place private contact details or sensitive information in announcements. You can pause, schedule, edit or remove any ticker item.</div>
+    </section>
+
+    <!-- CONTACT INBOX -->
+    <section class="view" id="view-contact">
+      <div class="page-head"><div><span class="eyebrow">PUBLIC CONTACT FORM</span><h1>Contact Inbox</h1><p>Review messages submitted through the Tacoma Nights contact page.</p></div><button class="btn gold" id="contact-refresh">↻ Refresh inbox</button></div>
+      <div class="partner-metrics"><div class="partner-metric"><span class="stat-label">NEW</span><strong id="contact-new-count">—</strong></div><div class="partner-metric"><span class="stat-label">REVIEWING</span><strong id="contact-review-count">—</strong></div><div class="partner-metric"><span class="stat-label">RESPONDED</span><strong id="contact-responded-count">—</strong></div><div class="partner-metric"><span class="stat-label">TOTAL</span><strong id="contact-total-count">—</strong></div></div>
+      <div class="toolbar"><input id="contact-search" placeholder="Search name, email, subject or message…" style="max-width:360px"><select id="contact-filter" style="max-width:190px"><option value="">All messages</option><option value="new">New</option><option value="reviewing">Reviewing</option><option value="responded">Responded</option><option value="closed">Closed</option></select></div>
+      <div class="card"><div id="contact-inbox-list" class="empty">Loading contact messages…</div></div>
+    </section>
+
     <!-- APPROVALS -->
     <section class="view" id="view-approvals">
       <div class="page-head">
@@ -725,7 +777,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
 <script src="../../assets/js/supabase-client.js"></script>
 <script src="../../assets/js/tacoma-data.js" defer></script>
 <script>
-const sb=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-");
+const sb=window.TACOMA_SUPABASE;
 let mcUser=null,isMainAdmin=false,adminMemberships=[],partnerApplications=[],approvedPartners=[],communitySubmissions=[],communityModItems=[],communityModReplies=[];
 /* -------------------------------------------------------
    MISSION CONTROL NAVIGATION
@@ -1021,7 +1073,7 @@ async function enterMissionControl(session){
  authMessage("Checking production permissions…");
  const check=await sb.rpc("tn_is_staff");
  if(check.error||check.data!==true){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("This account does not have active Tacoma Nights staff access.");return;}
- mcUser=session.user;const adminCheck=await sb.rpc("tn_is_admin");isMainAdmin=!adminCheck.error&&adminCheck.data===true;const adminNav=byId("main-admin-nav");if(adminNav)adminNav.classList.toggle("hidden",!isMainAdmin);document.body.classList.remove("mc-locked");byId("auth-gate").style.display="none";if(!isMainAdmin&&byId("view-mainadmin")?.classList.contains("active"))showView("overview");await Promise.all([loadPartnerWorkspace(),loadCommunitySubmissions(),loadCommunityModeration(),...(isMainAdmin?[loadMainAdmin()]:[])]);
+ mcUser=session.user;const adminCheck=await sb.rpc("tn_is_admin");isMainAdmin=!adminCheck.error&&adminCheck.data===true;const adminNav=byId("main-admin-nav");if(adminNav)adminNav.classList.toggle("hidden",!isMainAdmin);if(!isMainAdmin){await sb.auth.signOut();document.body.classList.add("mc-locked");byId("auth-gate").style.display="grid";authMessage("This account does not have Mission Control administrator access.");return;}document.body.classList.remove("mc-locked");byId("auth-gate").style.display="none";await Promise.all([loadSiteSections(),loadTickerItems(),loadContactInbox()]);
 }
 byId("mc-login-form").addEventListener("submit",async e=>{
  e.preventDefault();const btn=byId("mc-login-submit");btn.disabled=true;authMessage("Signing in…");
@@ -1160,6 +1212,85 @@ byId("admin-refresh")?.addEventListener("click",loadMainAdmin);
 ------------------------------------------------------- */
 byId("episode-count").textContent="—";
 byId("submission-count").textContent="—";
+
+// MISSION CONTROL — PRIMARY PROJECT CONTENT MANAGERS
+const mcEsc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mcStatus=(id,msg)=>{const el=byId(id);if(el)el.textContent=msg;};
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.querySelectorAll(".nav-btn[data-view]").forEach(b=>b.classList.remove("active"));
+  const view=byId("view-"+name);if(!view)return;
+  view.classList.add("active");
+  document.querySelector('.nav-btn[data-view="'+name+'"]')?.classList.add("active");
+  byId("top-title").textContent=titles[name]||name;
+  byId("sidebar").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="sections")loadSiteSections();
+  if(name==="ticker")loadTickerItems();
+  if(name==="contact")loadContactInbox();
+}
+let siteSections=[],tickerItems=[],contactItems=[];
+function renderSiteSections(){
+ const box=byId("section-list");if(!box)return;
+ byId("section-count").textContent=siteSections.length+" sections";
+ if(!siteSections.length){box.className="empty";box.textContent="No homepage sections configured yet.";return;}
+ box.className="list";
+ box.innerHTML=siteSections.map(x=>'<div class="list-row" style="align-items:flex-start"><div style="min-width:0"><strong>'+mcEsc(x.title)+'</strong><br><small>'+mcEsc(x.section_key)+' · '+mcEsc(x.layout)+' · order '+x.sort_order+'</small><br><span class="pill '+(x.is_enabled?'green':'')+'">'+(x.is_enabled?'Published':'Hidden')+'</span></div><div class="partner-actions"><button class="btn secondary" data-section-edit="'+x.id+'">Edit</button><button class="btn secondary" data-section-toggle="'+x.id+'">'+(x.is_enabled?'Hide':'Publish')+'</button><button class="btn secondary" data-section-up="'+x.id+'">↑</button><button class="btn secondary" data-section-down="'+x.id+'">↓</button></div></div>').join("");
+ box.querySelectorAll("[data-section-edit]").forEach(b=>b.onclick=()=>editSiteSection(b.dataset.sectionEdit));
+ box.querySelectorAll("[data-section-toggle]").forEach(b=>b.onclick=()=>toggleSiteSection(b.dataset.sectionToggle));
+ box.querySelectorAll("[data-section-up],[data-section-down]").forEach(b=>b.onclick=()=>moveSiteSection(b.dataset.sectionUp||b.dataset.sectionDown,b.hasAttribute("data-section-up")?-10:10));
+}
+async function loadSiteSections(){
+ const box=byId("section-list");if(box)box.textContent="Loading homepage sections…";
+ const r=await sb.from("tn_homepage_sections").select("*").order("sort_order").order("created_at");
+ if(r.error){if(box){box.className="empty";box.textContent="Could not load sections: "+r.error.message;}return;}
+ siteSections=r.data||[];renderSiteSections();
+}
+function resetSectionForm(){byId("section-form").reset();byId("section-id").value="";byId("section-order").value=String((siteSections.at(-1)?.sort_order||80)+10);byId("section-enabled").checked=true;byId("section-key").disabled=false;byId("section-editor-title").textContent="Add a homepage section";mcStatus("section-status","");}
+function editSiteSection(id){
+ const x=siteSections.find(v=>v.id===id);if(!x)return;
+ byId("section-id").value=x.id;byId("section-key").value=x.section_key;byId("section-key").disabled=true;
+ byId("section-title").value=x.title||"";byId("section-eyebrow").value=x.eyebrow||"";byId("section-description").value=x.description||"";byId("section-body").value=x.body||"";
+ byId("section-layout").value=x.layout||"standard";byId("section-order").value=x.sort_order;byId("section-image").value=x.image_url||"";byId("section-link").value=x.link_url||"";byId("section-enabled").checked=!!x.is_enabled;
+ byId("section-editor-title").textContent="Edit "+x.section_key;byId("section-form").scrollIntoView({behavior:"smooth",block:"start"});
+}
+byId("section-form")?.addEventListener("submit",async e=>{
+ e.preventDefault();const id=byId("section-id").value;
+ const payload={section_key:byId("section-key").value.trim(),title:byId("section-title").value.trim(),eyebrow:byId("section-eyebrow").value.trim()||null,description:byId("section-description").value.trim()||null,body:byId("section-body").value.trim()||null,layout:byId("section-layout").value,sort_order:Number(byId("section-order").value)||0,image_url:byId("section-image").value.trim()||null,link_url:byId("section-link").value.trim()||null,is_enabled:byId("section-enabled").checked,updated_by:mcUser.id,updated_at:new Date().toISOString()};
+ const b=e.submitter;b.disabled=true;mcStatus("section-status","Saving section…");
+ const r=id?await sb.from("tn_homepage_sections").update(payload).eq("id",id):await sb.from("tn_homepage_sections").insert(payload);
+ b.disabled=false;if(r.error){mcStatus("section-status","Save failed: "+r.error.message);return;}
+ mcStatus("section-status","Section saved.");resetSectionForm();await loadSiteSections();
+});
+byId("section-reset")?.addEventListener("click",resetSectionForm);
+byId("sections-refresh")?.addEventListener("click",loadSiteSections);
+async function toggleSiteSection(id){const x=siteSections.find(v=>v.id===id);if(!x)return;const r=await sb.from("tn_homepage_sections").update({is_enabled:!x.is_enabled,updated_by:mcUser.id,updated_at:new Date().toISOString()}).eq("id",id);if(r.error){alert(r.error.message);return;}await loadSiteSections();}
+async function moveSiteSection(id,delta){const i=siteSections.findIndex(x=>x.id===id),j=i+(delta<0?-1:1);if(i<0||j<0||j>=siteSections.length)return;const a=siteSections[i],b=siteSections[j],updates=await Promise.all([sb.from("tn_homepage_sections").update({sort_order:b.sort_order,updated_by:mcUser.id,updated_at:new Date().toISOString()}).eq("id",a.id),sb.from("tn_homepage_sections").update({sort_order:a.sort_order,updated_by:mcUser.id,updated_at:new Date().toISOString()}).eq("id",b.id)]);if(updates.some(x=>x.error)){alert(updates.find(x=>x.error)?.error.message||"Could not reorder sections.");return;}await loadSiteSections();}
+function renderTickerItems(){
+ const box=byId("ticker-list");if(!box)return;byId("ticker-count").textContent=tickerItems.length+" items";
+ if(!tickerItems.length){box.className="empty";box.textContent="No ticker messages configured.";return;}
+ box.className="list";box.innerHTML=tickerItems.map(x=>'<div class="list-row" style="align-items:flex-start"><div style="min-width:0"><strong>'+mcEsc(x.message)+'</strong><br><small>'+mcEsc(x.label)+' · order '+x.sort_order+'</small><br><span class="pill '+(x.is_active?'green':'')+'">'+(x.is_active?'Active':'Paused')+'</span></div><div class="partner-actions"><button class="btn secondary" data-ticker-edit="'+x.id+'">Edit</button><button class="btn secondary" data-ticker-toggle="'+x.id+'">'+(x.is_active?'Pause':'Activate')+'</button><button class="btn secondary" data-ticker-delete="'+x.id+'">Delete</button></div></div>').join("");
+ box.querySelectorAll("[data-ticker-edit]").forEach(b=>b.onclick=()=>editTickerItem(b.dataset.tickerEdit));
+ box.querySelectorAll("[data-ticker-toggle]").forEach(b=>b.onclick=()=>toggleTickerItem(b.dataset.tickerToggle));
+ box.querySelectorAll("[data-ticker-delete]").forEach(b=>b.onclick=()=>deleteTickerItem(b.dataset.tickerDelete));
+}
+async function loadTickerItems(){const box=byId("ticker-list");if(box)box.textContent="Loading ticker items…";const r=await sb.from("tn_home_ticker_items").select("*").order("sort_order").order("created_at");if(r.error){if(box){box.className="empty";box.textContent="Could not load ticker: "+r.error.message;}return;}tickerItems=r.data||[];renderTickerItems();}
+function resetTickerForm(){byId("ticker-form").reset();byId("ticker-id").value="";byId("ticker-label").value="TACOMA NIGHTS";byId("ticker-order").value=String((tickerItems.at(-1)?.sort_order||90)+10);byId("ticker-active").value="true";byId("ticker-editor-title").textContent="Add ticker message";mcStatus("ticker-status","");}
+function editTickerItem(id){const x=tickerItems.find(v=>v.id===id);if(!x)return;byId("ticker-id").value=x.id;byId("ticker-label").value=x.label;byId("ticker-message").value=x.message;byId("ticker-link").value=x.link_url||"";byId("ticker-order").value=x.sort_order;byId("ticker-active").value=String(x.is_active);byId("ticker-start").value=x.starts_at?new Date(x.starts_at).toISOString().slice(0,16):"";byId("ticker-end").value=x.ends_at?new Date(x.ends_at).toISOString().slice(0,16):"";byId("ticker-editor-title").textContent="Edit ticker message";byId("ticker-form").scrollIntoView({behavior:"smooth",block:"start"});}
+byId("ticker-form")?.addEventListener("submit",async e=>{e.preventDefault();const id=byId("ticker-id").value,start=byId("ticker-start").value,end=byId("ticker-end").value,payload={label:byId("ticker-label").value.trim(),message:byId("ticker-message").value.trim(),link_url:byId("ticker-link").value.trim()||null,sort_order:Number(byId("ticker-order").value)||0,is_active:byId("ticker-active").value==="true",starts_at:start?new Date(start).toISOString():null,ends_at:end?new Date(end).toISOString():null,updated_at:new Date().toISOString()};const b=e.submitter;b.disabled=true;mcStatus("ticker-status","Saving ticker message…");const r=id?await sb.from("tn_home_ticker_items").update(payload).eq("id",id):await sb.from("tn_home_ticker_items").insert({...payload,created_by:mcUser.id});b.disabled=false;if(r.error){mcStatus("ticker-status","Save failed: "+r.error.message);return;}mcStatus("ticker-status","Ticker message saved.");resetTickerForm();await loadTickerItems();});
+byId("ticker-reset")?.addEventListener("click",resetTickerForm);byId("ticker-refresh")?.addEventListener("click",loadTickerItems);
+async function toggleTickerItem(id){const x=tickerItems.find(v=>v.id===id);if(!x)return;const r=await sb.from("tn_home_ticker_items").update({is_active:!x.is_active,updated_at:new Date().toISOString()}).eq("id",id);if(r.error){alert(r.error.message);return;}await loadTickerItems();}
+async function deleteTickerItem(id){if(!confirm("Delete this ticker message?"))return;const r=await sb.from("tn_home_ticker_items").delete().eq("id",id);if(r.error){alert(r.error.message);return;}await loadTickerItems();}
+function renderContactInbox(){
+ const q=(byId("contact-search")?.value||"").toLowerCase(),status=byId("contact-filter")?.value||"",rows=contactItems.filter(x=>(!status||x.status===status)&&(!q||[x.name,x.email,x.subject,x.message,x.topic].join(" ").toLowerCase().includes(q))),box=byId("contact-inbox-list");
+ byId("contact-new-count").textContent=contactItems.filter(x=>x.status==="new").length;byId("contact-review-count").textContent=contactItems.filter(x=>x.status==="reviewing").length;byId("contact-responded-count").textContent=contactItems.filter(x=>x.status==="responded").length;byId("contact-total-count").textContent=contactItems.length;
+ if(!rows.length){box.className="empty";box.textContent="No contact messages match this filter.";return;}
+ box.className="list";box.innerHTML=rows.map(x=>'<article class="card"><div class="module-top"><div><strong>'+mcEsc(x.subject)+'</strong><p>'+mcEsc(x.name)+' · <a href="mailto:'+encodeURIComponent(x.email)+'">'+mcEsc(x.email)+'</a> · '+new Date(x.created_at).toLocaleString()+'</p><span class="pill">'+mcEsc(x.topic)+'</span> <span class="pill '+(x.status==="new"?"gold":x.status==="responded"?"green":"")+'">'+mcEsc(x.status)+'</span></div><select data-contact-status="'+x.id+'" aria-label="Message status"><option value="new" '+(x.status==="new"?"selected":"")+'>New</option><option value="reviewing" '+(x.status==="reviewing"?"selected":"")+'>Reviewing</option><option value="responded" '+(x.status==="responded"?"selected":"")+'>Responded</option><option value="closed" '+(x.status==="closed"?"selected":"")+'>Closed</option></select></div><p style="white-space:pre-wrap">'+mcEsc(x.message)+'</p><div class="partner-actions"><a class="btn secondary" href="mailto:'+encodeURIComponent(x.email)+'?subject='+encodeURIComponent("Re: "+x.subject)+'">Reply by email ↗</a></div></article>').join("");
+ box.querySelectorAll("[data-contact-status]").forEach(sel=>sel.onchange=async()=>{const r=await sb.from("contact_submissions").update({status:sel.value}).eq("id",sel.dataset.contactStatus);if(r.error){alert("Status update failed: "+r.error.message);await loadContactInbox();return;}const x=contactItems.find(v=>v.id===sel.dataset.contactStatus);if(x)x.status=sel.value;renderContactInbox();});
+}
+async function loadContactInbox(){const box=byId("contact-inbox-list");if(box)box.textContent="Loading contact messages…";const r=await sb.from("contact_submissions").select("*").order("created_at",{ascending:false}).limit(300);if(r.error){if(box){box.className="empty";box.textContent="Inbox unavailable: "+r.error.message;}return;}contactItems=r.data||[];renderContactInbox();}
+byId("contact-refresh")?.addEventListener("click",loadContactInbox);byId("contact-search")?.addEventListener("input",renderContactInbox);byId("contact-filter")?.addEventListener("change",renderContactInbox);
+
 </script>
 <script src="../../assets/js/platform-shell.js" defer></script>
 </body>
