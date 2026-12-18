@@ -23,10 +23,123 @@
         root.querySelectorAll("[data-panel]").forEach(item => item.classList.toggle("community-hidden", item !== panel));
         if (id === "honors") loadHonors();
         if (id === "controls") loadControls();
+        if (id === "groups") loadGroups();
       });
     };
     tab("honors", "Honors & leaderboard");
     tab("controls", "Member controls");
+    tab("groups", "Groups & clubs");
+    async function loadGroups() {
+      const box = document.getElementById("v3-groups-content");
+      if (!box) return;
+      if (!user) {
+        box.innerHTML = '<p class="community-note">Sign in to discover groups, join local communities, or create a group.</p>';
+        return;
+      }
+      box.innerHTML = '<p class="community-note">Loading groups and clubs…</p>';
+      const [groupsResult, mineResult] = await Promise.all([
+        db.from("member_groups").select("id,name,slug,description,visibility,owner_id,created_at").eq("status","active").eq("visibility","public").order("name").limit(100),
+        db.from("group_members").select("group_id,status,role").eq("user_id",user.id)
+      ]);
+      if (groupsResult.error) {
+        box.innerHTML = '<p class="community-note">Groups could not be loaded: ' + esc(groupsResult.error.message) + '</p>';
+        return;
+      }
+      const memberships = new Map((mineResult.data || []).map(row => [row.group_id,row]));
+      const groups = groupsResult.data || [];
+      box.innerHTML =
+        '<article class="community-card featured"><div class="community-meta">CREATE A COMMUNITY GROUP</div>' +
+        '<form id="v3-create-group-form" class="community-form">' +
+        '<label>Group name<input name="name" maxlength="80" minlength="3" required placeholder="e.g. Tacoma Creators Network"></label>' +
+        '<label>Description<textarea name="description" maxlength="2000" placeholder="What brings this group together?"></textarea></label>' +
+        '<label>Visibility<select name="visibility"><option value="public">Public — discoverable by members</option><option value="private">Private — owner and invited members only</option></select></label>' +
+        '<button type="submit">Create group</button><p id="v3-group-create-status" class="community-note" aria-live="polite"></p></form></article>' +
+        '<div class="community-meta">DISCOVER GROUPS · ' + groups.length + ' ACTIVE</div>' +
+        (groups.length ? groups.map(group => {
+          const membership = memberships.get(group.id);
+          const action = membership?.status === "active"
+            ? '<button class="primary" data-group-open="' + esc(group.id) + '">Open group</button>'
+            : membership?.status === "pending"
+              ? '<button disabled>Join request pending</button>'
+              : '<button class="primary" data-group-join="' + esc(group.id) + '">Join group</button>';
+          return '<article class="community-card"><div class="community-meta">PUBLIC GROUP</div><h3>' + esc(group.name) + '</h3><p>' + esc(group.description || "A Tacoma Nights member group.") + '</p><div class="community-actions">' + action + '</div></article>';
+        }).join("") : '<div class="community-empty">No public groups have been created yet. Start the first Tacoma Nights group.</div>') +
+        '<section id="v3-group-detail" class="community-card" hidden></section>';
+
+      box.querySelector("#v3-create-group-form")?.addEventListener("submit", async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const data = new FormData(form);
+        const name = String(data.get("name") || "").trim();
+        const slugBase = name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
+        const slug = slugBase + "-" + (window.crypto?.randomUUID ? window.crypto.randomUUID().slice(0,8) : String(Date.now()).slice(-8));
+        const status = document.getElementById("v3-group-create-status");
+        status.textContent = "Creating group…";
+        const result = await db.from("member_groups").insert({
+          name, slug, description: String(data.get("description") || "").trim(),
+          visibility: String(data.get("visibility") || "public"), owner_id: user.id, status: "active"
+        }).select("id").single();
+        if (result.error) { status.textContent = result.error.message; return; }
+        await db.from("member_activity").insert({actor_id:user.id,activity_type:"group_created",group_id:result.data.id,summary:"Created a community group",visibility:"public"});
+        await loadGroups();
+      });
+
+      box.addEventListener("click", async event => {
+        const join = event.target.closest("[data-group-join]");
+        const open = event.target.closest("[data-group-open]");
+        if (join) {
+          join.disabled = true;
+          const result = await db.from("group_members").insert({group_id:join.dataset.groupJoin,user_id:user.id,role:"member",status:"active"});
+          if (result.error) { join.disabled = false; join.textContent = result.error.code === "23505" ? "Already joined" : "Try again"; join.title = result.error.message; return; }
+          await db.from("member_activity").insert({actor_id:user.id,activity_type:"group_joined",group_id:join.dataset.groupJoin,summary:"Joined a community group",visibility:"public"});
+          await loadGroups();
+        } else if (open) {
+          await openGroup(open.dataset.groupOpen);
+        }
+      });
+    }
+
+    async function openGroup(groupId) {
+      const detail = document.getElementById("v3-group-detail");
+      if (!detail) return;
+      detail.hidden = false;
+      detail.innerHTML = '<p class="community-note">Loading group discussion…</p>';
+      const [groupResult, membershipResult, postsResult] = await Promise.all([
+        db.from("member_groups").select("id,name,description,visibility,owner_id").eq("id",groupId).maybeSingle(),
+        db.from("group_members").select("status,role").eq("group_id",groupId).eq("user_id",user.id).maybeSingle(),
+        db.from("group_posts").select("id,author_id,body,created_at").eq("group_id",groupId).eq("status","published").order("created_at",{ascending:false}).limit(40)
+      ]);
+      if (groupResult.error || !groupResult.data) { detail.textContent = groupResult.error?.message || "This group is unavailable."; return; }
+      const group = groupResult.data;
+      const isMember = membershipResult.data?.status === "active";
+      const posts = postsResult.data || [];
+      let names = {};
+      if (posts.length) {
+        const ids = [...new Set(posts.map(post => post.author_id))];
+        const profiles = await db.from("member_profiles").select("user_id,display_name").in("user_id",ids);
+        names = Object.fromEntries((profiles.data || []).map(profile => [profile.user_id,profile.display_name || "Member"]));
+      }
+      detail.innerHTML =
+        '<div class="community-meta">GROUP DISCUSSION · ' + esc(group.visibility) + '</div><h3>' + esc(group.name) + '</h3><p>' + esc(group.description || "") + '</p>' +
+        (postsResult.error ? '<p class="community-note">Posts could not be loaded: ' + esc(postsResult.error.message) + '</p>' :
+          (posts.length ? posts.map(post => '<article class="community-card"><div class="community-meta">' + esc(names[post.author_id] || "Community member") + ' · ' + new Date(post.created_at).toLocaleString() + '</div><p>' + esc(post.body) + '</p></article>').join("") : '<p class="community-note">No posts yet. Start the conversation when you are a member.</p>')) +
+        (isMember ? '<form id="v3-group-post-form" class="community-form"><label>Share with this group<textarea name="body" maxlength="5000" required placeholder="Write a group update…"></textarea></label><button type="submit">Publish group post</button><p id="v3-group-post-status" class="community-note" aria-live="polite"></p></form>' :
+          '<p class="community-note">Join this public group to publish posts and participate in its discussion.</p>') +
+        '<div class="community-actions"><button type="button" data-group-close>Close group</button></div>';
+      detail.querySelector("[data-group-close]")?.addEventListener("click", () => { detail.hidden = true; });
+      detail.querySelector("#v3-group-post-form")?.addEventListener("submit", async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const body = String(new FormData(form).get("body") || "").trim();
+        const status = document.getElementById("v3-group-post-status");
+        status.textContent = "Publishing…";
+        const result = await db.from("group_posts").insert({group_id:groupId,author_id:user.id,body,status:"published"});
+        if (result.error) { status.textContent = result.error.message; return; }
+        await db.from("member_activity").insert({actor_id:user.id,activity_type:"group_post",group_id:groupId,summary:"Shared a group post",visibility:"members"});
+        await openGroup(groupId);
+      });
+    }
+
     async function loadHonors() {
       const box = document.getElementById("v3-honors-content");
       if (!box) return;
@@ -81,6 +194,7 @@
       const button = event.target.closest("[data-tab]");
       if (button?.dataset.tab === "honors") loadHonors();
       if (button?.dataset.tab === "controls") loadControls();
+      if (button?.dataset.tab === "groups") loadGroups();
     });
     db.auth.onAuthStateChange(() => refresh().then(() => {
       if (document.querySelector('[data-panel="honors"]:not(.community-hidden)')) loadHonors();
