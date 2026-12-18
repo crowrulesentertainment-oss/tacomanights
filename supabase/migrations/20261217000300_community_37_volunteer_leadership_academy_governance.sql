@@ -62,17 +62,17 @@ create table if not exists public.tn_gov_policy_versions_37 (
  created_by uuid not null references auth.users(id), created_at timestamptz not null default now(),
  unique(policy_id,version_number)
 );
-do $ begin
+do $gov$ begin
  if not exists(select 1 from pg_constraint where conname='tn_gov_policies_37_current_version_fk') then
   alter table public.tn_gov_policies_37 add constraint tn_gov_policies_37_current_version_fk foreign key(current_version_id) references public.tn_gov_policy_versions_37(id) on delete set null;
  end if;
-end $;
+end $gov$;
 alter table public.tn_gov_motions_37 add column if not exists quorum_required integer not null default 1 check(quorum_required between 1 and 500);
-do $ begin
+do $gov$ begin
  if not exists(select 1 from pg_constraint where conname='tn_gov_documents_37_file_url_https') then
   alter table public.tn_gov_documents_37 add constraint tn_gov_documents_37_file_url_https check(file_url ~ '^https://');
  end if;
-end $;
+end $gov$;
 create table if not exists public.tn_gov_documents_37 (
  id uuid primary key default gen_random_uuid(), title text not null check(length(trim(title)) between 3 and 180),
  document_type text not null check(document_type in ('bylaws','procedure','minutes','resolution','report','other')),
@@ -87,7 +87,7 @@ create table if not exists public.tn_gov_attestations_37 (
  statement text not null default '', acknowledged_at timestamptz not null default now(),
  unique(user_id,attestation_type,policy_version_id)
 );
-create unique index tn_gov37_code_ack_once on public.tn_gov_attestations_37(user_id,attestation_type) where attestation_type='code_of_conduct';
+create unique index if not exists tn_gov37_code_ack_once on public.tn_gov_attestations_37(user_id,attestation_type) where attestation_type='code_of_conduct';
 create table if not exists public.tn_gov_conflicts_37 (
  id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade,
  declaration text not null check(length(trim(declaration)) between 5 and 4000),
