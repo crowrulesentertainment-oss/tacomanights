@@ -135,3 +135,5 @@ end $$;
 revoke all on function public.cr34_invoke_email_worker() from public,anon,authenticated;
 select cron.unschedule(jobid) from cron.job where jobname='cr34-volunteer-renewal-email-worker';
 select cron.schedule('cr34-volunteer-renewal-email-worker','10 17 * * *','select public.cr34_invoke_email_worker();');
+
+create policy cr34_worker_secret_service_only on cr_internal.cr34_worker_secrets for select to service_role using(true);
