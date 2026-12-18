@@ -196,8 +196,8 @@
           visibility: String(data.get("visibility") || "public"), owner_id: user.id, status: "active"
         }).select("id").single();
         if (result.error) { status.textContent = result.error.message; return; }
-        const ownerMembership = await db.from("group_members").insert({group_id:result.data.id,user_id:user.id,role:"member",status:"active"});
-        if (ownerMembership.error) { status.textContent = "Group created, but owner membership could not be initialized: " + ownerMembership.error.message; return; }
+        // member_group_owner_admin trigger creates the owner's active admin membership.
+        // Do not insert a second row: group_members has a (group_id, user_id) primary key.
         await db.from("member_activity").insert({actor_id:user.id,activity_type:"group_created",group_id:result.data.id,summary:"Created a community group",visibility:"public"});
         await loadGroups();
       });
