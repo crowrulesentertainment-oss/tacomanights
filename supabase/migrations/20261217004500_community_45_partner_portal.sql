@@ -51,8 +51,6 @@ grant select,insert on public.tn_partner_portal_invitations_45 to authenticated;
 grant update(status,accepted_by,accepted_at) on public.tn_partner_portal_invitations_45 to authenticated;
 drop policy if exists "Accepted invite creates own partner membership" on public.tn_partner_members;
 create policy "Accepted invite creates own partner membership" on public.tn_partner_members for insert to authenticated with check (user_id=auth.uid() and lower(coalesce(contact_email,''))=lower(coalesce(auth.jwt()->>'email','')) and status='active' and member_role='member' and exists (select 1 from public.tn_partner_portal_invitations_45 i where i.organization_id=tn_partner_members.organization_id and lower(i.invitee_email)=lower(coalesce(auth.jwt()->>'email','')) and i.status='accepted' and i.accepted_by=auth.uid()));
-drop policy if exists "Partner members read own organization roster" on public.tn_partner_members;
-create policy "Partner members read own organization roster" on public.tn_partner_members for select to authenticated using (exists (select 1 from public.tn_partner_members self where self.organization_id=tn_partner_members.organization_id and self.user_id=auth.uid() and self.status='active'));
 drop policy if exists "Partner organizations read assigned joint projects" on public.tn_gov_joint_projects_44;
 create policy "Partner organizations read assigned joint projects" on public.tn_gov_joint_projects_44 for select to authenticated using (exists (select 1 from public.tn_gov_joint_project_partners_44 jp join public.tn_partner_members m on m.organization_id=jp.partner_id where jp.project_id=tn_gov_joint_projects_44.id and m.user_id=auth.uid() and m.status='active'));
 drop policy if exists "Partner members view accepted project assignments" on public.tn_gov_joint_project_partners_44;
@@ -75,5 +73,5 @@ drop policy if exists "Partner members read own organization reports" on public.
 create policy "Partner members read own organization reports" on public.tn_partner_progress_reports_45 for select to authenticated using (exists (select 1 from public.tn_partner_members m where m.organization_id=tn_partner_progress_reports_45.partner_id and m.user_id=auth.uid() and m.status='active'));
 drop policy if exists "Staff review partner progress reports" on public.tn_partner_progress_reports_45;
 create policy "Staff review partner progress reports" on public.tn_partner_progress_reports_45 for all to authenticated using (public.tn_is_staff()) with check (public.tn_is_staff());
-grant select,insert on public.tn_partner_progress_reports_45 to authenticated;
+grant select,insert,update on public.tn_partner_progress_reports_45 to authenticated;
 revoke all on public.tn_partner_progress_reports_45 from anon;
