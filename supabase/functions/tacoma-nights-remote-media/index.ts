@@ -32,13 +32,38 @@ Deno.serve(async(req:Request)=>{
    if(!rows?.length||["complete","cancelled"].includes(rows[0].status))return json({error:"This assignment is unavailable for uploads."},403);
    const mime=String(body.mime_type||"").toLowerCase(),size=Number(body.file_size||0);
    const allowed=["video/mp4","video/webm","video/quicktime","video/x-m4v","audio/aac","audio/mp3","audio/mp4","audio/mpeg","audio/ogg","audio/wav","audio/webm","audio/x-m4a","audio/x-wav","image/jpeg","image/png","image/webp"];
-   if(!Number.isFinite(size)||size<=0||size>5*1024*1024*1024)return json({error:"Uploads must be between 1 byte and 5 GB with this secure upload method."},413);
+   if(!Number.isFinite(size)||size<=0||size>50*1024*1024*1024)return json({error:"Uploads must be between 1 byte and 50 GB."},413);
    if(!allowed.includes(mime))return json({error:"This file type is not supported by the Tacoma Nights media vault. Use MP4, WebM, MOV, M4V, supported audio, JPG, PNG or WebP."},415);
    const clean=String(body.filename||"segment-file").normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"").slice(-120)||"segment-file";
    const path="public-inbox/"+user.id+"/"+rows[0].episode_id+"/"+crypto.randomUUID()+"-"+clean;
    const signed=await media.storage.from(BUCKET).createSignedUploadUrl(path,{upsert:false});
    if(signed.error)return json({error:signed.error.message},502);
    return json({path,token:signed.data.token,bucket:BUCKET});
+  }
+  if(action==="list-admin-uploads"){
+   if(role!=="admin")return json({error:"Only production administrators can view the full media vault."},403);
+   const listRes=await sourceRequest("/rest/v1/tn_production_uploads?select=id,episode_id,assignment_id,uploader_id,title,notes,storage_path,original_filename,mime_type,file_size,status,producer_note,created_at,reviewed_at&order=created_at.desc&limit=500",token);
+   if(!listRes.ok)return json({error:"Could not load the production media index. Verify administrator access to production submissions."},403);
+   const list=await listRes.json();
+   const userIds=[...new Set((list||[]).map((x:any)=>x.uploader_id).filter(Boolean))];
+   const assignmentIds=[...new Set((list||[]).map((x:any)=>x.assignment_id).filter(Boolean))];
+   const episodeIds=[...new Set((list||[]).map((x:any)=>x.episode_id).filter(Boolean))];
+   const [profilesRes,assignmentsRes,episodesRes]=await Promise.all([
+    userIds.length?sourceRequest("/rest/v1/tn_production_profiles?id=in.("+userIds.map(encodeURIComponent).join(",")+")&select=id,display_name,email",token):Promise.resolve(new Response("[]",{status:200})),
+    assignmentIds.length?sourceRequest("/rest/v1/tn_production_assignments?id=in.("+assignmentIds.map(encodeURIComponent).join(",")+")&select=id,title",token):Promise.resolve(new Response("[]",{status:200})),
+    episodeIds.length?sourceRequest("/rest/v1/tn_production_episodes?id=in.("+episodeIds.map(encodeURIComponent).join(",")+")&select=id,episode_number,title",token):Promise.resolve(new Response("[]",{status:200}))
+   ]);
+   const [profiles,assignments,episodes]=await Promise.all([profilesRes.json(),assignmentsRes.json(),episodesRes.json()]);
+   const pm=new Map((profiles||[]).map((x:any)=>[x.id,x])),am=new Map((assignments||[]).map((x:any)=>[x.id,x])),em=new Map((episodes||[]).map((x:any)=>[x.id,x]));
+   return json({uploads:(list||[]).map((x:any)=>({...x,uploader_name:pm.get(x.uploader_id)?.display_name||null,uploader_email:pm.get(x.uploader_id)?.email||null,assignment_title:am.get(x.assignment_id)?.title||null,episode_number:em.get(x.episode_id)?.episode_number||null,episode_title:em.get(x.episode_id)?.title||null}))});
+  }
+  if(action==="configure-bucket"){
+   if(role!=="admin")return json({error:"Only production administrators can change media bucket limits."},403);
+   const current=await media.storage.getBucket(BUCKET);
+   if(current.error)return json({error:current.error.message},502);
+   const updated=await media.storage.updateBucket(BUCKET,{public:current.data.public,fileSizeLimit:50*1024*1024*1024,allowedMimeTypes:current.data.allowedMimeTypes??undefined});
+   if(updated.error)return json({error:updated.error.message},502);
+   return json({ok:true,fileSizeLimit:50*1024*1024*1024,message:"Private media bucket configured for files up to 50 GB. Confirm the project's global Storage limit is also at least 50 GB."});
   }
   if(action==="create-download"){
    const uploadId=String(body.upload_id||"");
