@@ -988,7 +988,7 @@ function mcModalField(id,label,type="text",required=true,placeholder=""){
 function mcModalShowOptions(){
  return '<option value="">Shared / unassigned</option>'+(mcShowsData||[]).map(s=>'<option value="'+s.id+'">'+mcEsc2(s.title)+'</option>').join("");
 }
-function openModal(id){
+function mcMissionControlOpenModal(id){
  const configs={
   "show-modal":{page:"shows",title:"Add Show"},
   "segment-modal":{page:"segments",title:"New Segment"},
@@ -1418,7 +1418,7 @@ function mcOpenModal(id){
  button.disabled=false;if(result.error){alert("Save failed: "+result.error.message);return;}closeModal();if(id==="show-modal"){await mcLoadShows();await mcLoadEpisodes();}if(id==="segment-modal")mcLoadSegments();if(id==="episode-modal")mcLoadEpisodes();if(id==="calendar-modal")mcLoadCalendar();
  };
 }
-openModal=mcOpenModal;
+openModal=mcMissionControlOpenModal;
 async function mcLoadAll(){
  if(!mcUser)return;
  const jobs=[];
