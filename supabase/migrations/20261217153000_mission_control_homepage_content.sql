@@ -94,6 +94,20 @@ drop policy if exists "Site admins can update contact submissions" on public.con
 create policy "Site admins can update contact submissions" on public.contact_submissions
 for update to authenticated using (public.tn_is_site_admin()) with check (public.tn_is_site_admin());
 
+
+do $
+begin
+  if not exists (select 1 from pg_constraint where conname='tn_homepage_sections_safe_image_url') then
+    alter table public.tn_homepage_sections add constraint tn_homepage_sections_safe_image_url check (image_url is null or image_url !~* '^\\s*(javascript|data|vbscript):');
+  end if;
+  if not exists (select 1 from pg_constraint where conname='tn_homepage_sections_safe_link_url') then
+    alter table public.tn_homepage_sections add constraint tn_homepage_sections_safe_link_url check (link_url is null or link_url !~* '^\\s*(javascript|data|vbscript):');
+  end if;
+  if not exists (select 1 from pg_constraint where conname='tn_home_ticker_items_safe_link_url') then
+    alter table public.tn_home_ticker_items add constraint tn_home_ticker_items_safe_link_url check (link_url is null or link_url !~* '^\\s*(javascript|data|vbscript):');
+  end if;
+end $;
+
 insert into public.tn_homepage_sections(section_key,title,eyebrow,description,layout,sort_order,is_enabled)
 values
 ('hero','Your City. Your Stories. Your World.','CrowRules Entertainment presents · The 253','A community television network rooted in Tacoma and the 253.','banner',10,true),
