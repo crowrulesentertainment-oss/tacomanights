@@ -25,6 +25,7 @@
       .select("id,label,message,link_url,sort_order")
       .eq("is_active", true)
       .or("starts_at.is.null,starts_at.lte." + new Date().toISOString())
+      .or("ends_at.is.null,ends_at.gt." + new Date().toISOString())
       .order("sort_order", { ascending: true })
       .limit(40);
     if (error || !data || !data.length) return;
