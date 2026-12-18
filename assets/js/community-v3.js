@@ -261,15 +261,10 @@
       if (error) { status(error.message); return; }
       user = data.user || null;
     };
-    root.addEventListener("click", event => {
-      const button = event.target.closest("[data-tab]");
-      if (button?.dataset.tab === "honors") loadHonors();
-      if (button?.dataset.tab === "controls") loadControls();
-      if (button?.dataset.tab === "groups") loadGroups();
-    });
     db.auth.onAuthStateChange(() => refresh().then(() => {
       if (document.querySelector('[data-panel="honors"]:not(.community-hidden)')) loadHonors();
       if (document.querySelector('[data-panel="controls"]:not(.community-hidden)')) loadControls();
+      if (document.querySelector('[data-panel="groups"]:not(.community-hidden)')) loadGroups();
     }));
     refresh();
   };
