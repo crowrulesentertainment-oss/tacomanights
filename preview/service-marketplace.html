@@ -25,8 +25,9 @@ async function toggleBookmark(type,id){if(!user)return;const exists=saved.has(ty
 
 function tokens(v){return String(v||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,30)}
 function textMatch(item,term){if(!term)return true;return [item.title,item.description,item.name,item.category,(item.skills||[]).join(" ")].join(" ").toLowerCase().includes(term.toLowerCase())}
-function matchesSearch(item,s){return textMatch(item,s.query)&&(!s.regions.length||s.regions.some(x=>(item.region||item.location||"").toLowerCase().includes(x.toLowerCase())))&&(!s.causes.length||s.causes.includes(item.category))&&(!s.skills.length||s.skills.some(k=>(item.skills||[]).some(v=>v.toLowerCase().includes(k.toLowerCase()))))}
+function matchesSearch(item,s){return textMatch(item,s.query)&&(!s.regions.length||s.regions.some(x=>(item.region||item.location||"").toLowerCase().includes(x.toLowerCase())))&&(!s.causes.length||s.causes.some(c=>item.category===c||[item.title,item.description,(item.skills||[]).join(" ")].join(" ").toLowerCase().includes(c.toLowerCase())))&&(!s.skills.length||s.skills.some(k=>(item.skills||[]).some(v=>v.toLowerCase().includes(k.toLowerCase()))))}
 async function loadVolunteerTools(){
+ if(!user){empty("saved-search-list","Sign in to save searches.");empty("match-alert-list","Sign in to view match alerts.");$("profile-status").textContent="Sign in to create a private volunteer profile.";return}
  const [pr,sr,ar]=await Promise.all([
  db.from("tn_volunteer_member_profiles").select("*").eq("user_id",user.id).maybeSingle(),
  db.from("tn_volunteer_saved_searches").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),
