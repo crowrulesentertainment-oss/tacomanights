@@ -71,9 +71,8 @@
 <script src="assets/js/tacoma-data.js" defer></script>
 <script>
 (() => {
- const SUPABASE_URL="https://tmcdmxolvsawgfnqirmy.supabase.co";
- const SUPABASE_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
- const sb=window.TACOMA_SUPABASE || window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ const sb=window.TACOMA_SUPABASE;
+ if(!sb){console.error("Tacoma Nights Supabase client is unavailable.");return;}
  const $=id=>document.getElementById(id);
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const REPLAY_ID="7SGAQpnB8Yo";
