@@ -86,6 +86,31 @@ select v.nomination_id,count(*)::integer as vote_count from public.community_gol
 join public.community_golden_crow_nominations n on n.id=v.nomination_id and n.status='approved'
 group by v.nomination_id;
 
+-- Public views expose only approved nominee information and aggregate vote totals.
+create or replace view public.community_golden_crow_public_nominations as
+select n.id,n.award_year,n.award_category,
+ coalesce(p.display_name,p.username,'Community Member') nominee_name,
+ n.statement,n.created_at,(n.nominee_user_id=auth.uid()) as is_own_nominee
+from public.community_golden_crow_nominations n
+left join public.member_profiles p on p.user_id=n.nominee_user_id and p.is_private=false and p.profile_visibility in('public','members')
+where n.status='approved';
+
+create or replace view public.community_golden_crow_my_nominations as
+select n.id,n.award_year,n.award_category,
+ coalesce(p.display_name,p.username,'Community Member') nominee_name,
+ n.statement,n.status,n.created_at
+from public.community_golden_crow_nominations n
+left join public.member_profiles p on p.user_id=n.nominee_user_id and p.is_private=false and p.profile_visibility in('public','members')
+where n.nominator_user_id=auth.uid();
+
+create or replace view public.community_golden_crow_moderation_queue as
+select n.id,n.award_year,n.award_category,
+ coalesce(p.display_name,p.username,'Community Member') nominee_name,
+ n.statement,n.created_at
+from public.community_golden_crow_nominations n
+left join public.member_profiles p on p.user_id=n.nominee_user_id and p.is_private=false and p.profile_visibility in('public','members')
+where n.status='pending' and public.is_moderator();
+
 create or replace function public.community_golden_crow_create_season(
  p_year integer,p_title text,p_description text default '',
  p_nominations_open timestamptz default null,p_nominations_close timestamptz default null,
@@ -253,12 +278,13 @@ create policy golden_crow_results_public on public.community_golden_crow_results
 
 revoke all on public.community_golden_crow_votes,public.community_golden_crow_judges,public.community_golden_crow_judging_scores,public.community_golden_crow_results from public,anon,authenticated;
 revoke all on public.community_golden_crow_seasons,public.community_golden_crow_categories,public.community_golden_crow_nominations from public,anon,authenticated;
-grant select on public.community_golden_crow_seasons,public.community_golden_crow_categories,public.community_golden_crow_nominations to anon,authenticated;
-grant select,insert,update,delete on public.community_golden_crow_nominations to authenticated;
+grant select on public.community_golden_crow_seasons,public.community_golden_crow_categories to anon,authenticated;
+grant insert(award_year,award_category,nominee_user_id,nominator_user_id,statement,status) on public.community_golden_crow_nominations to authenticated;
 grant insert on public.community_golden_crow_votes to authenticated;
 grant select on public.community_golden_crow_judges,public.community_golden_crow_judging_scores to authenticated;
 grant select on public.community_golden_crow_results to anon,authenticated;
-grant select on public.community_golden_crow_vote_totals,public.community_golden_crow_public_results to anon,authenticated;
+grant select on public.community_golden_crow_vote_totals,public.community_golden_crow_public_results,public.community_golden_crow_public_nominations to anon,authenticated;
+grant select on public.community_golden_crow_my_nominations,public.community_golden_crow_moderation_queue to authenticated;
 revoke all on function public.community_golden_crow_create_season(integer,text,text,timestamptz,timestamptz,timestamptz,timestamptz) from public,anon;
 revoke all on function public.community_golden_crow_set_phase(integer,text) from public,anon;
 revoke all on function public.community_golden_crow_review_nomination(uuid,text,text) from public,anon;
