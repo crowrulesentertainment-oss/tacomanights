@@ -51,4 +51,4 @@ $("r43-match-form").addEventListener("submit",async e=>{e.preventDefault();if(!i
 async function start(){if(!window.supabase){say("Community data client did not load. Please refresh.",true);return}if(!SUPABASE_KEY){say("The site publishable key was not available to this page. Please contact the site administrator.",true);return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const {data}=await db.auth.getUser();user=data.user||null;const admin=await db.rpc("crowrules_is_admin");isAdmin=!!admin.data;say(user?"Signed in. Submit an offer or project request below.":"Browse published offers. Sign in through the Community page to submit an offer or request.");try{await load()}catch(err){say("Could not load the exchange: "+err.message,true)}}
 start();
 })();
-</script></body></html>
+</script><script src="assets/js/site-navigation.js"></script></body></html>
