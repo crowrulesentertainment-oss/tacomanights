@@ -262,7 +262,7 @@ $("admin-episode-form").addEventListener("submit",async e=>{
  setStatus("episode-create-status","Episode "+r.data.episode_number+" created and added to the assignment dropdown.","success");
 });
 async function reviewCrewProfile(profileId,role,button){
- if(!["admin","producer"].includes(currentProfile?.role) && currentProfile?.role!=="admin"){setStatus("admin-status","Only production administrators can review crew access.","error");return;}
+ if(currentProfile?.role!=="admin"){setStatus("admin-status","Only production administrators can review crew access.","error");return;}
  button.disabled=true;
  const result=await sb.from("tn_production_profiles").update({role,updated_at:new Date().toISOString()}).eq("id",profileId).select("id").maybeSingle();
  if(result.error){button.disabled=false;setStatus("admin-status","Account review failed: "+friendlyError(result.error),"error");return;}
