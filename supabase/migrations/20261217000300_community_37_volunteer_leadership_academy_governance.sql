@@ -68,7 +68,7 @@ create table public.tn_gov_documents_37 (
  document_type text not null check(document_type in ('bylaws','procedure','minutes','resolution','report','other')),
  description text not null default '', file_url text not null, visibility text not null default 'admin' check(visibility in ('public','members','council','admin')),
  document_status text not null default 'active' check(document_status in ('draft','active','archived')),
- version_label text not null default '1.0', published_at timestamptz, uploaded_by uuid not null references auth.users(id), created_at timestamptz not null default now()
+ version_label text not null default '1.0', published_at timestamptz, uploaded_by uuid not null references auth.users(id), created_at timestamptz not null default now(), check(file_url ~ '^https://')
 );
 create table public.tn_gov_attestations_37 (
  id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade,
@@ -158,7 +158,18 @@ revoke insert on public.tn_gov_audit_37 from authenticated;
 create policy "Published elections visible to members" on public.tn_gov_elections_37 for select to authenticated using(election_status in ('nominations','voting','closed') or (select crowrules_is_admin()));
 create policy "Admins manage elections" on public.tn_gov_elections_37 for all to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
 create policy "Candidates visible for active elections" on public.tn_gov_candidates_37 for select to authenticated using((select crowrules_is_admin()) or candidate_user_id=(select auth.uid()) or exists(select 1 from public.tn_gov_elections_37 e where e.id=election_id and e.election_status in ('nominations','voting','closed')));
-create policy "Members nominate themselves during window" on public.tn_gov_candidates_37 for insert to authenticated with check(candidate_user_id=(select auth.uid()) and nomination_status='pending' and exists(select 1 from public.tn_gov_elections_37 e where e.id=election_id and e.election_status='nominations' and now() between coalesce(e.nominations_open_at,now()) and coalesce(e.nominations_close_at,'infinity'::timestamptz)));
+create policy "Members nominate themselves during window" on public.tn_gov_candidates_37 for insert to authenticated with check(
+ candidate_user_id=(select auth.uid()) and nomination_status='pending' and exists(
+  select 1 from public.tn_gov_elections_37 e where e.id=election_id and e.election_status='nominations'
+  and now() between coalesce(e.nominations_open_at,now()) and coalesce(e.nominations_close_at,'infinity'::timestamptz)
+  and (e.eligibility='all_members'
+   or (e.eligibility='leadership_only' and exists(select 1 from public.tn_vl_appointments_36 a where a.volunteer_user_id=(select auth.uid()) and a.status='active'))
+   or (e.eligibility='council_only' and exists(select 1 from public.tn_vl_appointments_36 a where a.volunteer_user_id=(select auth.uid()) and a.status='active' and a.leadership_level in ('council_member','director'))))
+ )
+);
+revoke update on public.tn_gov_candidates_37 from authenticated;
+grant update(statement) on public.tn_gov_candidates_37 to authenticated;
+grant update(nomination_status,reviewed_by,reviewed_at) on public.tn_gov_candidates_37 to authenticated;
 create policy "Candidates edit own pending statement" on public.tn_gov_candidates_37 for update to authenticated using(candidate_user_id=(select auth.uid()) and nomination_status='pending') with check(candidate_user_id=(select auth.uid()) and nomination_status='pending');
 create policy "Admins review nominations" on public.tn_gov_candidates_37 for update to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
 create policy "Voters cast one private ballot" on public.tn_gov_ballots_37 for insert to authenticated with check(voter_user_id=(select auth.uid()) and exists(select 1 from public.tn_gov_elections_37 e where e.id=tn_gov_ballots_37.election_id and e.election_status='voting' and now() between coalesce(e.voting_opens_at,now()) and coalesce(e.voting_closes_at,'infinity'::timestamptz) and (e.eligibility='all_members' or (e.eligibility='leadership_only' and exists(select 1 from public.tn_vl_appointments_36 a where a.volunteer_user_id=(select auth.uid()) and a.status='active')) or (e.eligibility='council_only' and exists(select 1 from public.tn_vl_appointments_36 a where a.volunteer_user_id=(select auth.uid()) and a.status='active' and a.leadership_level in ('council_member','director')))) and exists(select 1 from public.tn_gov_candidates_37 c where c.id=tn_gov_ballots_37.candidate_id and c.election_id=tn_gov_ballots_37.election_id and c.nomination_status='approved')));
