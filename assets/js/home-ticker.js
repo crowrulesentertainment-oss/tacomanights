@@ -37,6 +37,13 @@
     track.replaceChildren();
     const items = data;
     items.forEach(item => track.append(createTickerNode(item)));
+    // Repeat the same aligned items to create a seamless continuous marquee.
+    Array.from(track.children).forEach(node => {
+      const clone = node.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      if (clone.matches("a")) clone.removeAttribute("href");
+      track.append(clone);
+    });
     if (ticker) ticker.dataset.managed = "true";
   }
   loadTicker();
