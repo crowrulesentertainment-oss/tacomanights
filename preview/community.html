@@ -111,6 +111,22 @@
 #qr-scan-result{margin-top:10px}
 #qr-manual-token{width:100%;min-width:0;padding:12px;background:#080a10;border:1px solid #ffffff35;color:white;font:.85rem monospace}
 @media(max-width:620px){.event-ticket-box .ticket-qr{width:100%;overflow:hidden}#event-qr-scanner{padding:12px}}
+
+/* Community 19.0 event memories */
+.event-memory-wall{margin-top:14px;padding:14px;background:#090b10;border:1px solid #ffffff24;border-top:2px solid var(--gold)}
+.event-memory-wall>button{width:100%;padding:11px;background:#171a23;border:1px solid #ffffff30;color:#fff;font:800 .68rem "DM Sans";letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.event-memory-content{display:grid;gap:12px;margin-top:12px}
+.event-memory-form{display:grid;gap:9px;padding:12px;background:#11141b;border:1px solid #ffffff20}
+.event-memory-form label{display:grid;gap:6px;color:#d8dbe1;font-size:.72rem;font-weight:800}
+.event-memory-form textarea,.event-memory-form input{width:100%;min-width:0;padding:10px;background:#080a10;color:#fff;border:1px solid #ffffff30}
+.event-memory-form textarea{min-height:85px;resize:vertical}
+.event-memory-form button,.event-memory-card button{padding:9px 11px;background:#201019;border:1px solid var(--red);color:#fff;font-weight:800;font-size:.65rem;letter-spacing:.07em;cursor:pointer}
+.event-memory-card{padding:13px;background:#11141b;border:1px solid #ffffff20;min-width:0}
+.event-memory-card.featured{border-left:3px solid var(--gold)}
+.event-memory-card p{color:#d8dbe1;white-space:pre-wrap;overflow-wrap:anywhere}
+.event-memory-card small{color:var(--muted);font-size:.68rem}
+.event-memory-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+@media(max-width:620px){.event-memory-wall{padding:11px}.event-memory-form{padding:10px}}
 </style></head>
 <body>
 <div class="topline" id="topline"></div>
@@ -240,7 +256,7 @@ $("poll-form").addEventListener("submit",async e=>{e.preventDefault();if(!requir
 async function loadSpotlights(){const box=$("spotlight-list");const {data,error}=await db.from("community_posts").select("id,author_id,title,body,created_at,category").eq("status","published").eq("is_published",true).eq("post_type","showcase").order("created_at",{ascending:false}).limit(30);if(error){box.innerHTML='<div class="community-empty">Spotlights are temporarily unavailable.</div>';return}box.innerHTML=data?.length?data.map(p=>'<article class="community-card featured"><div class="community-meta"><span>Member showcase</span><span>'+fmt(p.created_at)+'</span></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.body)+'</p></article>').join(""):'<div class="community-empty">No community spotlights yet. The team will feature stories and member showcases here.</div>'}
 async function loadEvents(){
  const box=$("event-list");
- const {data,error}=await db.from("community_events").select("id,host_id,title,description,event_type,starts_at,ends_at,location,event_url,capacity,status,is_published").eq("visibility","public").is("circle_id",null).gte("starts_at",new Date(Date.now()-86400000).toISOString()).order("starts_at").limit(40);
+ const {data,error}=await db.from("community_events").select("id,host_id,title,description,event_type,starts_at,ends_at,location,event_url,capacity,status,is_published").eq("visibility","public").is("circle_id",null).gte("starts_at",new Date(Date.now()-30*86400000).toISOString()).order("starts_at").limit(40);
  if(error){box.innerHTML='<div class="community-empty">The calendar is temporarily unavailable. '+esc(error.message)+'</div>';return}
  events=data||[];
  let myRsvps={},myWaitlist={},attendanceCounts={},myCheckins={},myFeedback={},myRegistrationDetails={};
@@ -260,7 +276,14 @@ async function loadEvents(){
   (feedback.data||[]).forEach(r=>myFeedback[r.event_id]=r);
   (registrationDetails.data||[]).forEach(r=>myRegistrationDetails[r.event_id]=r);
   (publicRows.data||[]).forEach(r=>{if(r.response!=="cancelled")attendanceCounts[r.event_id]=(attendanceCounts[r.event_id]||0)+(r.guest_count||1)});
+
+ let eventMemories=[],memoryReactions=[];
+ if(events.length){
+  const ids=events.map(e=>e.id);
+  const memories=await db.from("community_event_memories").select("id,event_id,user_id,body,photo_url,is_featured,status,created_at").in("event_id",ids).order("is_featured",{ascending:false}).order("created_at",{ascending:false});
+  if(!memories.error){eventMemories=memories.data||[];const memoryIds=eventMemories.filter(m=>m.status==="published").map(m=>m.id);if(memoryIds.length){const reactions=await db.from("community_event_memory_reactions").select("memory_id,user_id").in("memory_id",memoryIds);if(!reactions.error)memoryReactions=reactions.data||[];}}
  }
+}
  $("stat-events").textContent=events.filter(x=>x.is_published&&x.status==="published").length;
  const visible=events.filter(x=>x.is_published&&x.status==="published");
  const own=events.filter(x=>user&&x.host_id===user.id&&!x.is_published);
