@@ -156,12 +156,14 @@
 <script src="../../assets/js/supabase-client.js"></script>
 <script src="../../assets/js/tacoma-data.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <script>
 "use strict";
-const SUPABASE_URL="https://cevylpnoexugwgygvtgu.supabase.co";
-const SUPABASE_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
+const SUPABASE_URL="https://tmcdmxolvsawgfnqirmy.supabase.co";
+const SUPABASE_KEY="sb_publishable_kiLbysK9lxAvHvf1hFKI0g_1mF5R2CE";
 const BUCKET="tn-production-private";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 let currentUser=null,currentSession=null,currentProfile=null,assignments=[],episodesById={},uploads=[],activeUpload=null;
 $("year").textContent=new Date().getFullYear();
@@ -190,9 +192,7 @@ async function openWorkspace(session){
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
  const crewLink=await sb.from("tacoma_nights_crew").select("id").eq("user_id",currentUser.id).eq("is_published",true).maybeSingle();
- let assignmentQuery=sb.from("tn_production_assignments").select("id,episode_id,title,instructions,due_at,status,created_at").order("created_at",{ascending:false});
- assignmentQuery=crewLink.data?.id?assignmentQuery.or("assignee_id.eq."+currentUser.id+",assignee_crew_id.eq."+crewLink.data.id):assignmentQuery.eq("assignee_id",currentUser.id);
- const a=await assignmentQuery;
+ const a=await sb.from("tn_production_assignments").select("id,episode_id,title,instructions,due_at,status,created_at").eq("assignee_id",currentUser.id).order("created_at",{ascending:false});
  if(a.error){$("assignment-list").innerHTML='<div class="empty">Assignments could not be loaded: '+safe(friendlyError(a.error))+'</div>';return;}
  assignments=a.data||[];
  episodesById={};
@@ -227,27 +227,16 @@ function formatBytes(n){if(!n)return"File size unavailable";const u=["B","KB","M
 function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 async function loadAdminDesk(){
- const [crew,profiles,eps]=await Promise.all([
-  sb.from("tacoma_nights_crew").select("id,display_name,role_title,user_id,is_published,sort_order").eq("is_published",true).order("sort_order",{ascending:true}).order("display_name"),
-  sb.from("tn_production_profiles").select("id,display_name,email,role").order("display_name"),
-  sb.from("tn_production_episodes").select("id,episode_number,title,premiere_at,status").eq("created_by",currentUser.id).order("created_at",{ascending:false})
+ const [profiles,eps]=await Promise.all([
+  sb.from("tn_production_profiles").select("id,display_name,email,role").in("role",["crew","producer","admin"]).order("display_name"),
+  sb.from("tn_production_episodes").select("id,episode_number,title,premiere_at,status").order("created_at",{ascending:false})
  ]);
- if(crew.error){setStatus("admin-status","Could not load Tacoma Nights crew: "+friendlyError(crew.error),"error");return;}
- if(profiles.error){setStatus("admin-status","Could not load production accounts: "+friendlyError(profiles.error),"error");return;}
+ if(profiles.error){setStatus("admin-status","Could not load approved production accounts: "+friendlyError(profiles.error),"error");return;}
  if(eps.error){setStatus("admin-status","Could not load episodes: "+friendlyError(eps.error),"error");return;}
- const profileById=new Map((profiles.data||[]).map(p=>[p.id,p]));
- const crewRows=crew.data||[];
- // Only profiles linked to an existing production account are eligible for assignments.
- const linkedCrew=crewRows.filter(c=>c.user_id&&profileById.has(c.user_id));
- const linkedUserIds=new Set(linkedCrew.map(c=>c.user_id));
- const crewOptions=linkedCrew.map(c=>{
-  const label=(c.display_name||"Crew member")+" · "+(c.role_title||"Tacoma Nights crew")+" · ACCOUNT LINKED";
-  return '<option value="crew|'+safe(c.id)+'|'+safe(c.user_id)+'">'+safe(label)+'</option>';
- }).join("");
- const additional=(profiles.data||[]).filter(p=>!linkedUserIds.has(p.id)&&p.role!=="pending");
- const additionalOptions=additional.map(p=>'<option value="user|'+safe(p.id)+'">'+safe(p.display_name||p.email||"Production account")+' · '+safe((p.role||"").replaceAll("_"," "))+'</option>').join("");
- $("admin-assignee").innerHTML='<option value="">Choose a registered Tacoma Nights host</option><optgroup label="Registered Tacoma Nights Crew">'+crewOptions+'</optgroup>'+(additionalOptions?'<optgroup label="Other active production accounts">'+additionalOptions+'</optgroup>':"");
- setStatus("admin-status",linkedCrew.length+" registered crew profiles ready for assignments; "+(crewRows.length-linkedCrew.length)+" crew profiles are hidden until an account is created and linked.");
+ const eligible=profiles.data||[];
+ const options=eligible.map(p=>'<option value="user|'+safe(p.id)+'">'+safe(p.display_name||p.email||"Production account")+' · '+safe((p.role||"").replaceAll("_"," "))+'</option>').join("");
+ $("admin-assignee").innerHTML='<option value="">Choose an approved Tacoma Nights host</option>'+options;
+ setStatus("admin-status",eligible.length+" approved production accounts available. Pending accounts are excluded until approved by a site administrator.");
  $("admin-episode").innerHTML='<option value="">Choose an episode</option>'+(eps.data||[]).map(ep=>'<option value="'+safe(ep.id)+'">'+safe(ep.episode_number)+" · "+safe(ep.title)+" · "+safe(ep.status)+'</option>').join("");
 }
 $("admin-episode-form").addEventListener("submit",async e=>{
@@ -277,12 +266,10 @@ $("admin-assignment-form").addEventListener("submit",async e=>{
  const due=$("admin-due").value;
  const selected=$("admin-assignee").value;
  const parts=selected.split("|");
- const isCrew=parts[0]==="crew";
- const targetId=parts[1];
- const recipientUserId=isCrew?parts[2]:targetId;
- if(!targetId){btn.disabled=false;setStatus("admin-status","Choose a published Tacoma Nights crew profile.","error");return;}
+ const recipientUserId=parts[1];
+ if(!recipientUserId){btn.disabled=false;setStatus("admin-status","Choose an approved production account.","error");return;}
  const shareToken=crypto.randomUUID();
- const payload={episode_id:$("admin-episode").value,assignee_id:recipientUserId||null,assignee_crew_id:isCrew?targetId:null,assigned_by:currentUser.id,title:$("admin-title").value.trim(),instructions:$("admin-instructions").value.trim()||null,due_at:due?new Date(due).toISOString():null,status:"assigned",public_access_token:shareToken};
+ const payload={episode_id:$("admin-episode").value,assignee_id:recipientUserId,assigned_by:currentUser.id,title:$("admin-title").value.trim(),instructions:$("admin-instructions").value.trim()||null,due_at:due?new Date(due).toISOString():null,status:"assigned",public_access_token:shareToken};
  const r=await sb.from("tn_production_assignments").insert(payload).select("id").single();
  btn.disabled=false;
  if(r.error){setStatus("admin-status","Assignment could not be created: "+friendlyError(r.error),"error");return;}
@@ -359,7 +346,7 @@ $("upload-form").addEventListener("submit",async e=>{
   onProgress:(sent,total)=>{const pct=Math.round(sent/total*100);$("upload-progress").style.width=pct+"%";$("upload-progress-label").textContent=pct+"% · "+formatBytes(sent)+" of "+formatBytes(total);setStatus("upload-status","Uploading securely… "+pct+"%");},
   onSuccess:async()=>{
    activeUpload=null;setStatus("upload-status","File uploaded. Saving your submission…"); 
-   const row=await sb.from("tn_production_uploads").insert({episode_id:assignment.episode_id,uploader_id:currentUser.id,title:$("upload-title").value.trim(),notes:$("upload-notes").value.trim()||null,storage_path:path,original_filename:file.name,mime_type:file.type||null,file_size:file.size,status:"submitted"}).select("id").single();
+   const row=await sb.from("tn_production_uploads").insert({episode_id:assignment.episode_id,assignment_id:assignment.id,uploader_id:currentUser.id,title:$("upload-title").value.trim(),notes:$("upload-notes").value.trim()||null,storage_path:path,original_filename:file.name,mime_type:file.type||null,file_size:file.size,status:"submitted"}).select("id").single();
    if(row.error){await sb.storage.from(BUCKET).remove([path]);btn.disabled=false;setStatus("upload-status","The file arrived but its submission record could not be saved: "+friendlyError(row.error)+". Please retry.","error");return;}
    $("upload-form").reset();$("upload-progress").style.width="100%";$("upload-progress-label").textContent="Upload complete · "+formatBytes(file.size);btn.disabled=false;setStatus("upload-status","Your segment has been submitted to production. Thank you!","success");await loadWorkspace();switchTab("submissions");
   }
