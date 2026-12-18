@@ -12,7 +12,8 @@
 <section class="r43-panel r43-admin" id="r43-admin"><h2>Exchange review desk</h2><p class="r43-muted">Administrators approve offers for public listing and review private requests. Matches are coordination records, not automatic commitments.</p><div id="r43-review-offers"></div><div id="r43-review-requests"></div><h3>Record a collaboration match</h3><form id="r43-match-form"><div class="r43-two"><label class="r43-field">Resource offer<select name="offer_id" id="r43-match-offer" required></select></label><label class="r43-field">Resource request<select name="request_id" id="r43-match-request" required></select></label></div><label class="r43-field">Coordination note<textarea name="coordination_note" maxlength="1000"></textarea></label><button class="r43-btn primary" type="submit">Record proposed match</button></form><div id="r43-matches"></div></section>
 <section class="r43-note"><strong>How matching works:</strong> suggestions are based on category, service area, availability and quantity. Administrators confirm fit and obtain agreement from both parties before marking a resource as fulfilled. This exchange does not process payments or transfer funds.</section>
 </main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/supabase-client.js"></script><script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/tacoma-data.js" defer></script><script>
 (()=>{
 const SUPABASE_URL="https://cevylpnoexugwgygvtgu.supabase.co";
 const SUPABASE_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
