@@ -453,7 +453,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
           <button class="btn" style="margin-top:15px" onclick="showView('episodes')">Manage Episodes</button>
         </div>
       </div>
-      <div class="notice">Show information above is the initial programming configuration. Connect show records to your existing content system before enabling database editing.</div>
+      
     </section>
 
     <!-- SEGMENTS -->
@@ -471,7 +471,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
         <div><span class="eyebrow">CONTENT PRODUCTION</span><h1>Episode Studio</h1><p>Plan, organize, review, and release show episodes.</p></div>
         <button class="btn" onclick="openModal('episode-modal')">＋ New Episode</button>
       </div>
-      <div class="notice">Episode creation and editing will be connected to your existing episode/content schema after its actual fields are verified.</div>
+      <div class="notice">Episodes are stored in tn_production_episodes and linked to their show. Status changes are permission-checked by Supabase RLS.</div>
       <div class="card">
         <div class="toolbar">
           <input id="episode-search" placeholder="Search episodes..." style="max-width:300px">
@@ -497,7 +497,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
       </div>
       <div class="card" style="margin-top:17px">
         <h2>Scheduled Production</h2>
-        <div id="calendar-list" class="empty">Calendar records will appear when connected to the existing production calendar.</div>
+        <div id="calendar-list" class="empty">Loading calendar records…</div>
       </div>
     </section>
 
@@ -516,7 +516,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
       <div class="card">
         <h2>Contributor Directory</h2>
         <p>Use the existing membership and production profile systems. Keep their distinct roles and permissions intact.</p>
-        <div id="contributor-list" class="empty">Contributor records will appear when connected to the existing production profiles and memberships.</div>
+        <div id="contributor-list" class="empty">Loading production profiles…</div>
       </div>
     </section>
 
@@ -623,7 +623,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
 
       <div class="builder-publish">
         <div><strong>Publishing & Approval</strong><p>Draft edits do not change the public website.</p><p id="publish-explanation">Database publishing is not connected yet.</p></div>
-        <button class="btn gold" id="publish-homepage" disabled>Publish Homepage</button>
+        <div class="editor-actions"><button class="btn" id="save-homepage">Save Draft to Supabase</button><button class="btn gold" id="publish-homepage">Publish Module Visibility</button></div>
       </div>
     </section>
 
@@ -705,7 +705,8 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
         <div class="card"><h2>Live Broadcast Control</h2><p>Open the authorized broadcast console to manage live scheduling and publishing.</p><a class="btn" href="../../preview/live-control.html" target="_blank" rel="noopener">Open Live Control ↗</a></div>
         <div class="card"><h2>Public Website</h2><p>View the public Tacoma Nights website and managed homepage.</p><a class="btn" href="../../home.html">Open home.html →</a></div>
       </div>
-      <div class="notice">Existing tools are linked rather than replaced. Their underlying pages, storage, and permissions should remain intact.</div>
+      <div class="card" style="margin-top:16px"><div class="module-top"><div><h2>Production Database Activity</h2><p>Current episodes, assignments and uploaded deliverables from Supabase.</p></div><button class="btn secondary" id="tools-refresh">Refresh</button></div><div id="tools-data" class="empty">Loading production records…</div></div>
+      <div class="notice">Existing tools are linked rather than replaced. Their underlying pages, storage, and permissions remain intact.</div>
     </section>
 
     <!-- SETTINGS -->
@@ -1291,5 +1292,132 @@ byId("contact-refresh")?.addEventListener("click",loadContactInbox);byId("contac
 
 </script>
 <script src="../../assets/js/platform-shell.js" defer></script>
+
+<script>
+/* MISSION CONTROL — COMPLETE SUPABASE DATA ADAPTER */
+let mcShowsData=[],mcSegmentsData=[],mcEpisodesData=[],mcCalendarData=[],mcApprovalData=[],mcContributorData=[],mcUploadData=[],mcAssignmentData=[],mcHomepageRows=[];
+const mcCan=(page,action)=>isMainAdmin===true||mcPageAccess?.[page]?.["can_"+action]===true;
+const mcEsc2=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const mcMsg=(id,msg)=>{const el=byId(id);if(el)el.textContent=msg||"";};
+const mcDate=v=>v?new Date(v).toLocaleString():"—";
+const mcStatus=(v)=>String(v||"").replace(/_/g," ");
+async function mcLoadShows(){
+ const box=byId("show-list");if(box)box.innerHTML='<div class="empty">Loading shows…</div>';
+ const r=await sb.from("tn_shows").select("*").order("title");
+ if(r.error){if(box)box.innerHTML='<div class="empty">Show records unavailable: '+mcEsc2(r.error.message)+'</div>';return;}
+ mcShowsData=r.data||[];
+ if(box)box.innerHTML=mcShowsData.length?mcShowsData.map(s=>'<article class="card show-card"><span class="tag">'+mcEsc2(s.schedule_label||"PROGRAMMING")+'</span><h2>'+mcEsc2(s.title)+'</h2><p>'+mcEsc2(s.description)+'</p><div class="list-row"><span>Status</span><span class="pill '+(s.status==="active"?"green":"")+'">'+mcEsc2(s.status)+'</span></div><div class="partner-actions" style="margin-top:12px">'+(mcCan("shows","update")?'<button class="btn secondary" data-show-toggle="'+s.id+'">'+(s.status==="active"?"Pause":"Activate")+'</button>':'')+(mcCan("shows","delete")?'<button class="btn secondary" data-show-delete="'+s.id+'">Delete</button>':'')+'</div></article>').join(""):'<div class="empty">No shows have been created.</div>';
+ box?.querySelectorAll("[data-show-toggle]").forEach(b=>b.onclick=async()=>{const s=mcShowsData.find(x=>x.id===b.dataset.showToggle);if(!s)return;const q=await sb.from("tn_shows").update({status:s.status==="active"?"paused":"active",updated_at:new Date().toISOString()}).eq("id",s.id);if(q.error)alert(q.error.message);else mcLoadShows();});
+ box?.querySelectorAll("[data-show-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this show? Linked segments and episodes will remain but become unassigned."))return;const q=await sb.from("tn_shows").delete().eq("id",b.dataset.showDelete);if(q.error)alert(q.error.message);else mcLoadShows();});
+}
+async function mcLoadSegments(){
+ const r=await sb.from("tn_segments").select("*,tn_shows(title)").order("sort_order");
+ if(r.error){byId("segment-list").innerHTML='<div class="empty">Segment records unavailable: '+mcEsc2(r.error.message)+'</div>';return;}
+ mcSegmentsData=r.data||[];
+ const html=mcSegmentsData.map(s=>'<article class="card segment-card"><span class="segment-number">SEGMENT '+String(s.sort_order).padStart(2,"0")+'</span><h3>'+mcEsc2(s.name)+'</h3><p>'+mcEsc2(s.description)+'</p><span class="pill">'+mcEsc2(s.tn_shows?.title||"Shared programming")+'</span><div class="partner-actions" style="margin-top:12px">'+(mcCan("segments","update")?'<button class="btn secondary" data-segment-toggle="'+s.id+'">'+(s.is_active?"Pause":"Activate")+'</button>':'')+(mcCan("segments","delete")?'<button class="btn secondary" data-segment-delete="'+s.id+'">Delete</button>':'')+'</div></article>').join("")||'<div class="empty">No segments found.</div>';
+ byId("segment-list").innerHTML=html;byId("overview-segments").innerHTML=mcSegmentsData.filter(s=>s.is_active).map(s=>'<div class="card segment-card"><span class="segment-number">'+String(s.sort_order).padStart(2,"0")+'</span><h3>'+mcEsc2(s.name)+'</h3><p style="font-size:11px">'+mcEsc2(s.description)+'</p></div>').join("");
+ byId("segment-list").querySelectorAll("[data-segment-toggle]").forEach(b=>b.onclick=async()=>{const s=mcSegmentsData.find(x=>x.id===b.dataset.segmentToggle);const q=await sb.from("tn_segments").update({is_active:!s.is_active,updated_at:new Date().toISOString()}).eq("id",s.id);if(q.error)alert(q.error.message);else mcLoadSegments();});
+ byId("segment-list").querySelectorAll("[data-segment-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this segment?"))return;const q=await sb.from("tn_segments").delete().eq("id",b.dataset.segmentDelete);if(q.error)alert(q.error.message);else mcLoadSegments();});
+}
+async function mcLoadEpisodes(){
+ const r=await sb.from("tn_production_episodes").select("id,episode_number,title,topic,premiere_at,status,show_id,season_number,created_at,updated_at").order("created_at",{ascending:false});
+ const box=byId("episode-table");if(r.error){box.innerHTML='<tr><td colspan="5">Episode records unavailable: '+mcEsc2(r.error.message)+'</td></tr>';return;}
+ mcEpisodesData=r.data||[];byId("episode-count").textContent=mcEpisodesData.length;
+ const q=(byId("episode-search")?.value||"").toLowerCase(),filter=byId("episode-filter")?.value||"";
+ const rows=mcEpisodesData.filter(e=>(!q||[e.title,e.episode_number,e.topic].join(" ").toLowerCase().includes(q))&&(!filter||mcShowsData.find(s=>s.id===e.show_id)?.title===filter));
+ box.innerHTML=rows.length?rows.map(e=>'<tr><td><strong>'+mcEsc2(e.episode_number)+' · '+mcEsc2(e.title)+'</strong><br><small>'+mcEsc2(e.topic||"")+'</small></td><td>'+mcEsc2(mcShowsData.find(s=>s.id===e.show_id)?.title||"Unassigned")+'</td><td>'+(mcCan("episodes","update")?'<select data-episode-status="'+e.id+'">'+["idea","planning","pre_production","in_production","post_production","scheduled","published"].map(s=>'<option value="'+s+'" '+(e.status===s?"selected":"")+'>'+mcEsc2(mcStatus(s))+'</option>').join("")+'</select>':'<span class="pill">'+mcEsc2(mcStatus(e.status))+'</span>')+'</td><td>'+mcDate(e.updated_at||e.created_at)+'</td><td>'+(mcCan("episodes","delete")?'<button class="btn secondary" data-episode-delete="'+e.id+'">Delete</button>':'')+'</td></tr>').join(""):'<tr><td colspan="5">No episodes match this filter.</td></tr>';
+ box.querySelectorAll("[data-episode-status]").forEach(sel=>sel.onchange=async()=>{const u=await sb.from("tn_production_episodes").update({status:sel.value,updated_at:new Date().toISOString()}).eq("id",sel.dataset.episodeStatus);if(u.error)alert(u.error.message);else mcLoadEpisodes();});
+ box.querySelectorAll("[data-episode-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this episode? Existing uploads or assignments may prevent deletion."))return;const d=await sb.from("tn_production_episodes").delete().eq("id",b.dataset.episodeDelete);if(d.error)alert(d.error.message);else mcLoadEpisodes();});
+ byId("submission-count").textContent="—";
+}
+async function mcLoadCalendar(){
+ const r=await sb.from("tn_production_calendar").select("*,tn_shows(title)").order("starts_at");
+ const box=byId("calendar-list");if(r.error){box.className="empty";box.textContent="Calendar unavailable: "+r.error.message;return;}
+ mcCalendarData=r.data||[];box.className=mcCalendarData.length?"list":"empty";
+ box.innerHTML=mcCalendarData.length?mcCalendarData.map(x=>'<div class="partner-app-row"><div><strong>'+mcEsc2(x.title)+'</strong><p>'+mcDate(x.starts_at)+' · '+mcEsc2(x.event_type)+' · '+mcEsc2(x.tn_shows?.title||"All shows")+'</p><span class="pill">'+mcEsc2(x.status)+'</span></div><div class="partner-actions">'+(mcCan("calendar","update")?'<button class="btn secondary" data-calendar-done="'+x.id+'">Complete</button>':'')+(mcCan("calendar","delete")?'<button class="btn secondary" data-calendar-delete="'+x.id+'">Delete</button>':'')+'</div></div>').join(""):"No scheduled production items yet.";
+ box.querySelectorAll("[data-calendar-done]").forEach(b=>b.onclick=async()=>{const u=await sb.from("tn_production_calendar").update({status:"completed",updated_at:new Date().toISOString()}).eq("id",b.dataset.calendarDone);if(u.error)alert(u.error.message);else mcLoadCalendar();});
+ box.querySelectorAll("[data-calendar-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("Delete this calendar item?"))return;const d=await sb.from("tn_production_calendar").delete().eq("id",b.dataset.calendarDelete);if(d.error)alert(d.error.message);else mcLoadCalendar();});
+}
+async function mcLoadContributors(){
+ const [p,a]=await Promise.all([sb.from("tn_production_profiles").select("id,email,display_name,role,skills,segment_interests,created_at").order("display_name"),sb.from("tn_production_assignments").select("id,status,assignee_id")]);
+ const box=byId("contributor-list");if(p.error){box.textContent="Contributor directory unavailable: "+p.error.message;return;}
+ mcContributorData=p.data||[];mcAssignmentData=a.data||[];
+ byId("contributor-count").textContent=mcContributorData.length;byId("contributor-assignment-count").textContent=mcAssignmentData.filter(x=>!["complete","cancelled"].includes(x.status)).length;byId("contributor-pending-count").textContent=mcContributorData.filter(x=>x.role==="pending").length;byId("contributor-opportunity-count").textContent="—";
+ box.className=mcContributorData.length?"list":"empty";
+ box.innerHTML=mcContributorData.length?mcContributorData.map(p=>'<div class="partner-app-row"><div><strong>'+mcEsc2(p.display_name||p.email)+'</strong><p>'+mcEsc2(p.email)+' · '+mcEsc2(p.role)+' · '+mcAssignmentData.filter(a=>a.assignee_id===p.id).length+' assignments</p><small>'+mcEsc2((p.skills||[]).join(", ")||"Skills not listed")+'</small></div><span class="pill '+(p.role==="pending"?"gold":p.role==="suspended"?"red":"green")+'">'+mcEsc2(p.role)+'</span></div>').join(""):"No production profiles found.";
+}
+async function mcLoadApprovals(){
+ const r=await sb.from("tn_editorial_approvals").select("*").order("submitted_at",{ascending:false});
+ const box=byId("approval-list");if(r.error){box.textContent="Approval queue unavailable: "+r.error.message;return;}
+ mcApprovalData=r.data||[];byId("approval-pending-count").textContent=mcApprovalData.filter(x=>x.status==="pending").length;byId("approval-approved-count").textContent=mcApprovalData.filter(x=>x.status==="approved").length;byId("approval-revision-count").textContent=mcApprovalData.filter(x=>x.status==="revision").length;
+ box.className=mcApprovalData.length?"list":"empty";
+ box.innerHTML=mcApprovalData.length?mcApprovalData.map(x=>'<article class="card"><div class="module-top"><div><strong>'+mcEsc2(x.title)+'</strong><p>'+mcEsc2(x.content_type)+' · Submitted '+mcDate(x.submitted_at)+'</p><span class="pill">'+mcEsc2(x.status)+'</span></div><div class="partner-actions">'+(mcCan("approvals","update")?'<button class="btn gold" data-approval="approved" data-id="'+x.id+'">Approve</button><button class="btn secondary" data-approval="revision" data-id="'+x.id+'">Return</button><button class="btn secondary" data-approval="rejected" data-id="'+x.id+'">Reject</button>':'')+'</div></div><p>'+mcEsc2(x.summary||"No summary provided.")+'</p>'+(x.review_note?'<div class="notice">'+mcEsc2(x.review_note)+'</div>':'')+'</article>').join(""):"No editorial items are awaiting review.";
+ box.querySelectorAll("[data-approval]").forEach(b=>b.onclick=async()=>{const note=prompt("Add an optional reviewer note:")||null;const u=await sb.from("tn_editorial_approvals").update({status:b.dataset.approval,reviewer_id:mcUser.id,review_note:note,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",b.dataset.id);if(u.error)alert(u.error.message);else mcLoadApprovals();});
+}
+async function mcLoadTools(){
+ const [e,a,u]=await Promise.all([sb.from("tn_production_episodes").select("id",{count:"exact",head:true}),sb.from("tn_production_assignments").select("id,status,title,created_at").order("created_at",{ascending:false}).limit(8),sb.from("tn_production_uploads").select("id,title,original_filename,status,created_at").order("created_at",{ascending:false}).limit(8)]);
+ const box=byId("tools-data");if(a.error||u.error){box.textContent="Production records unavailable: "+(a.error?.message||u.error?.message);return;}
+ mcUploadData=u.data||[];box.className="list";box.innerHTML='<div class="list-row"><strong>Episodes</strong><span>'+String(e.count??"—")+'</span></div><h3>Recent Assignments</h3>'+((a.data||[]).map(x=>'<div class="list-row"><span>'+mcEsc2(x.title)+'</span><span class="pill">'+mcEsc2(x.status)+'</span></div>').join("")||'<div class="empty">No assignments.</div>')+'<h3>Recent Deliverables</h3>'+ (mcUploadData.map(x=>'<div class="list-row"><span>'+mcEsc2(x.title||x.original_filename)+'</span><span class="pill">'+mcEsc2(x.status)+'</span></div>').join("")||'<div class="empty">No uploads.</div>');
+}
+async function mcLoadHomepage(){
+ const r=await sb.from("tn_homepage_modules").select("*").order("sort_order");
+ if(r.error){mcMsg("module-save-status","Could not load modules: "+r.error.message);return;}
+ mcHomepageRows=r.data||[];homepageModules=mcHomepageRows.map(x=>({id:x.module_key,dbId:x.id,type:x.module_type,title:x.title,description:x.description,image:x.image_url||"",link:x.link_url||"",layout:x.layout,enabled:x.is_enabled}));
+ selectedModule=homepageModules[0]?.id||null;homepageDirty=false;byId("module-save-status").textContent="Loaded from Supabase · "+homepageModules.length+" modules";byId("publish-explanation").textContent="Draft modules are stored in the primary Tacoma Nights database.";
+ renderHomepageModules();if(selectedModule)loadModuleEditor();
+}
+async function mcSaveHomepage(publish){
+ const page="homepage";if(!mcCan(page,publish?"update":"update")&&!mcCan(page,"create")){alert("Your role does not have permission to save homepage modules.");return;}
+ const button=byId(publish?"publish-homepage":"save-homepage");button.disabled=true;
+ const keys=homepageModules.map((m,i)=>{let key=String(m.id||"").toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,"").slice(0,90);if(key.length<2)key="module-"+i;return {...m,key,sort_order:(i+1)*10};});
+ for(const m of keys){const payload={module_key:m.key,module_type:m.type,title:m.title,description:m.description,image_url:m.image||null,link_url:m.link||null,layout:m.layout||"wide",sort_order:m.sort_order,is_enabled:publish?!!m.enabled:false,updated_by:mcUser.id,updated_at:new Date().toISOString()};const q=await sb.from("tn_homepage_modules").upsert(payload,{onConflict:"module_key"});if(q.error){button.disabled=false;alert("Could not save module "+m.title+": "+q.error.message);return;}}
+ const keep=keys.map(x=>x.key);for(const old of mcHomepageRows){if(!keep.includes(old.module_key)){const d=await sb.from("tn_homepage_modules").delete().eq("id",old.id);if(d.error){button.disabled=false;alert("Could not remove old module: "+d.error.message);return;}}}
+ button.disabled=false;homepageDirty=false;byId("module-save-status").textContent=publish?"Module visibility saved to Supabase.":"Draft saved to Supabase.";byId("publish-explanation").textContent=publish?"Enabled/hidden module flags saved. Live public sections remain managed separately in Website Sections.":"Draft saved; it has not been published to the public homepage.";await mcLoadHomepage();
+}
+function mcOpenModal(id){
+ const modal=byId("general-modal"),body=byId("modal-body");let html="",title="";
+ if(id==="show-modal"){title="Add Show";html='<form id="mc-show-form"><label>Show key</label><input name="key" required pattern="[a-z0-9-]{2,80}" placeholder="new-show"><label>Show title</label><input name="title" required maxlength="120"><label>Description</label><textarea name="description" rows="3"></textarea><label>Schedule</label><input name="schedule"><label>Premiere date</label><input name="premiere" type="datetime-local"><button class="btn" type="submit">Create Show</button></form>';}
+ if(id==="segment-modal"){title="New Segment";html='<form id="mc-segment-form"><label>Segment key</label><input name="key" required pattern="[a-z0-9-]{2,80}"><label>Segment name</label><input name="name" required maxlength="120"><label>Description</label><textarea name="description" rows="3"></textarea><label>Show</label><select name="show"><option value="">Shared / all shows</option>'+mcShowsData.map(s=>'<option value="'+s.id+'">'+mcEsc2(s.title)+'</option>').join("")+'</select><label>Display order</label><input name="order" type="number" value="50"><button class="btn" type="submit">Create Segment</button></form>';}
+ if(id==="episode-modal"){title="New Episode";html='<form id="mc-episode-form"><label>Show</label><select name="show" required>'+mcShowsData.map(s=>'<option value="'+s.id+'">'+mcEsc2(s.title)+'</option>').join("")+'</select><label>Episode number</label><input name="number" required placeholder="S02E01"><label>Title</label><input name="title" required maxlength="180"><label>Topic / description</label><textarea name="topic" rows="3"></textarea><label>Season number</label><input name="season" type="number" min="1" value="2"><label>Premiere</label><input name="premiere" type="datetime-local"><button class="btn" type="submit">Create Episode</button></form>';}
+ if(id==="calendar-modal"){title="Add Calendar Item";html='<form id="mc-calendar-form"><label>Title</label><input name="title" required maxlength="180"><label>Description</label><textarea name="description" rows="2"></textarea><label>Type</label><select name="type"><option value="production">Production</option><option value="recording">Recording</option><option value="review">Review</option><option value="premiere">Premiere</option><option value="live">Live</option><option value="meeting">Meeting</option><option value="other">Other</option></select><label>Show</label><select name="show"><option value="">All shows</option>'+mcShowsData.map(s=>'<option value="'+s.id+'">'+mcEsc2(s.title)+'</option>').join("")+'</select><label>Start</label><input name="start" type="datetime-local" required><label>End</label><input name="end" type="datetime-local"><label>Location</label><input name="location"><button class="btn" type="submit">Save Calendar Item</button></form>';}
+ if(id==="contributor-modal"){title="Contributor Access";html='<div class="notice">Contributor accounts are created through the secure Remote Host Portal signup and approved production profile workflow. Mission Control does not create Auth users from browser-side code.</div><p>Current production profiles: <strong>'+mcContributorData.length+'</strong></p><a class="btn" href="../remote-host/">Open Remote Host Portal ↗</a>';}
+ if(!html)return;byId("modal-title").textContent=title;body.innerHTML=html;modal.classList.add("open");
+ const form=body.querySelector("form");if(!form)return;
+ form.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form).entries()),button=form.querySelector("button[type=submit]");button.disabled=true;let result;
+ if(id==="show-modal")result=await sb.from("tn_shows").insert({show_key:data.key,title:data.title,description:data.description||"",schedule_label:data.schedule||null,premiere_at:data.premiere?new Date(data.premiere).toISOString():null,created_by:mcUser.id});
+ if(id==="segment-modal")result=await sb.from("tn_segments").insert({segment_key:data.key,name:data.name,description:data.description||"",show_id:data.show||null,sort_order:Number(data.order)||50,created_by:mcUser.id});
+ if(id==="episode-modal")result=await sb.from("tn_production_episodes").insert({show_id:data.show,episode_number:data.number,title:data.title,topic:data.topic||null,season_number:data.season?Number(data.season):null,premiere_at:data.premiere?new Date(data.premiere).toISOString():null,status:"planning",created_by:mcUser.id});
+ if(id==="calendar-modal")result=await sb.from("tn_production_calendar").insert({title:data.title,description:data.description||null,event_type:data.type,show_id:data.show||null,starts_at:new Date(data.start).toISOString(),ends_at:data.end?new Date(data.end).toISOString():null,location:data.location||null,created_by:mcUser.id});
+ button.disabled=false;if(result.error){alert("Save failed: "+result.error.message);return;}closeModal();if(id==="show-modal"){await mcLoadShows();await mcLoadEpisodes();}if(id==="segment-modal")mcLoadSegments();if(id==="episode-modal")mcLoadEpisodes();if(id==="calendar-modal")mcLoadCalendar();
+ };
+}
+openModal=mcOpenModal;
+async function mcLoadAll(){
+ if(!mcUser)return;
+ const jobs=[];
+ if(mcCan("shows","view"))jobs.push(mcLoadShows());
+ if(mcCan("segments","view"))jobs.push(mcLoadSegments());
+ if(mcCan("episodes","view"))jobs.push(mcLoadEpisodes());
+ if(mcCan("calendar","view"))jobs.push(mcLoadCalendar());
+ if(mcCan("contributors","view"))jobs.push(mcLoadContributors());
+ if(mcCan("approvals","view"))jobs.push(mcLoadApprovals());
+ if(mcCan("tools","view"))jobs.push(mcLoadTools());
+ if(mcCan("homepage","view"))jobs.push(mcLoadHomepage());
+ if(mcCan("submissions","view"))jobs.push(loadCommunitySubmissions());
+ if(mcCan("community","view"))jobs.push(loadCommunityModeration());
+ if(mcCan("partners","view"))jobs.push(loadPartnerWorkspace());
+ await Promise.allSettled(jobs);
+}
+byId("save-homepage")?.addEventListener("click",()=>mcSaveHomepage(false));
+byId("publish-homepage")?.addEventListener("click",()=>mcSaveHomepage(true));
+byId("tools-refresh")?.addEventListener("click",mcLoadTools);
+byId("episode-search")?.addEventListener("input",mcLoadEpisodes);
+byId("episode-filter")?.addEventListener("change",mcLoadEpisodes);
+byId("shows-refresh")?.addEventListener("click",mcLoadShows);
+byId("signout")?.addEventListener("click",()=>{mcUser=null;});
+sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED"].includes(event))setTimeout(mcLoadAll,150);});
+if(mcUser)setTimeout(mcLoadAll,250);
+</script>
+
 </body>
 </html>
