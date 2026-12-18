@@ -9,7 +9,7 @@ async function load(){
  orgs=all.data||[];const ids=(members.data||[]).filter(m=>["owner","admin","coordinator"].includes(m.role)).map(m=>m.organization_id);owned=orgs.filter(o=>ids.includes(o.id));
  const opts=owned.map(o=>'<option value="'+o.id+'">'+esc(o.name)+'</option>').join("");
  ["orgStaffOrg","orgResourceOrg","orgReportOrg"].forEach(id=>$(id).innerHTML=opts);
- const pr=await db.from("community_projects").select("id,title,organization_id").in("organization_id",owned.map(o=>o.id)).order("created_at",{ascending:false}).limit(100);projects=pr.data||[];
+ const pr=owned.length?await db.from("community_projects").select("id,title,organization_id").in("organization_id",owned.map(o=>o.id)).order("created_at",{ascending:false}).limit(100):{data:[]};projects=pr.data||[];
  $("orgMilestoneProject").innerHTML=projects.map(p=>'<option value="'+p.id+'">'+esc(p.title)+'</option>').join("");
  await Promise.all([loadInvites(),loadNotices(),loadMilestones(),loadResources(),loadReports(),loadAudit()]);
 }
