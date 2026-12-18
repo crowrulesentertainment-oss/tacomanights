@@ -1549,11 +1549,9 @@ function mcApplyPageControlsV2(){
 const mcLoadAllRawV2=mcLoadAll;
 mcLoadAll=async function(){
  if(!mcUser)return;
- if(mcCan("shows","view")||mcCan("segments","view")||mcCan("episodes","view")||mcCan("calendar","view"))await mcLoadShows();
- await mcLoadAllRawV2();mcApplyPageControlsV2();
+ await mcLoadAllRawV2();
+ mcApplyPageControlsV2();
 };
-const mcEnterBaseV2=enterMissionControl;
-enterMissionControl=async function(session){await mcEnterBaseV2(session);if(mcUser)setTimeout(mcLoadAll,250);};
 byId("partner-search")?.addEventListener("input",loadPartnerWorkspace);
 byId("partner-status-filter")?.addEventListener("change",loadPartnerWorkspace);
 byId("community-mod-search")?.addEventListener("input",renderCommunityModeration);
