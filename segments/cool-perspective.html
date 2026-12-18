@@ -99,6 +99,27 @@
 @media(max-width:900px){.story-section,.railroad-section{grid-template-columns:1fr}.story-section,.topics-section{padding:65px 24px}.railroad-photo{min-height:330px}.topic-grid{grid-template-columns:repeat(2,1fr)}.host-feature{margin:0 24px 65px;grid-template-columns:100px 1fr;padding:28px}.host-monogram{width:90px;height:90px}.host-stamp{display:none}.segment-nav{margin:0 24px}}
 @media(max-width:600px){.vaughn-hero{min-height:690px}.vaughn-hero-content{width:calc(100% - 36px);padding:85px 0 100px}.vaughn-hero-shade{background:linear-gradient(90deg,rgba(5,6,9,.88),rgba(5,6,9,.46)),linear-gradient(0deg,#08090d 0%,transparent 55%)}.hero-location{margin-top:28px}.vaughn-facts{grid-template-columns:1fr;margin:0 18px}.vaughn-facts div{border-right:0;border-bottom:1px solid #ffffff1b;padding:18px 22px}.vaughn-facts div:last-child{border-bottom:0}.story-section{gap:30px}.town-photo img{height:260px}.railroad-copy{padding:40px 24px}.topic-grid{grid-template-columns:1fr}.topic-grid article{min-height:0}.host-feature{grid-template-columns:1fr;text-align:center;justify-items:center;padding:30px 22px}.hero-photo-caption{left:18px;right:auto;font-size:.55rem}.segment-nav{gap:18px}}
 
+/* Embedded clip + direct-to-host contact form */
+.cool-clip-card{display:grid;grid-template-columns:1.12fr .88fr;border:1px solid #c33a5255;background:linear-gradient(110deg,#1b151c,#111219);overflow:hidden;border-radius:4px;box-shadow:0 22px 55px #0007}
+.cool-clip-player{position:relative;aspect-ratio:16/9;background:#050609;align-self:center}
+.cool-clip-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cool-clip-card .cool-archive-copy{padding:clamp(25px,4vw,48px)}
+.cool-clip-card .cool-archive-foot a{color:#e8c27e;text-decoration:none;font-weight:900}
+.cool-contact{max-width:980px;margin:78px auto;padding:clamp(28px,5vw,58px) 24px;background:radial-gradient(ellipse at 95% 0%,#63203355,transparent 45%),linear-gradient(145deg,#15151d,#0e0f14);border:1px solid #ffffff20;border-top:3px solid #d8b675}
+.cool-contact h2{font-size:clamp(2.3rem,5vw,4rem);line-height:.98;margin:12px 0 18px}
+.cool-contact p{color:#c9c7cd;line-height:1.75}
+.cool-contact .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cool-contact .wide{grid-column:1/-1}
+.cool-contact label{display:block;color:#e8e6e2;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.cool-contact input,.cool-contact textarea{display:block;width:100%;margin-top:8px;padding:13px 14px;background:#090a0f;color:#fff;border:1px solid #ffffff33;border-radius:4px;font:inherit;letter-spacing:normal;text-transform:none}
+.cool-contact textarea{min-height:155px;resize:vertical}
+.cool-contact input:focus,.cool-contact textarea:focus{outline:2px solid #d8b675;outline-offset:2px}
+.cool-contact .contact-note{font-size:.85rem;color:#b9b5b1}
+.cool-contact .contact-status{min-height:24px;font-size:.9rem}
+.cool-contact .contact-status.success{color:#a9ddb6}.cool-contact .contact-status.error{color:#ff9b9b}
+@media(max-width:760px){.cool-clip-card{grid-template-columns:1fr}}
+@media(max-width:620px){.cool-contact .contact-grid{grid-template-columns:1fr}.cool-contact .wide{grid-column:auto}.cool-contact{margin:55px 18px}}
+
 /* The Cool Perspective — past segments archive */
 .cool-archive{padding:clamp(65px,8vw,105px) 24px;background:linear-gradient(145deg,#101117 0%,#171018 55%,#0c0d12 100%);border-block:1px solid #ffffff18}
 .cool-archive-inner{max-width:1180px;margin:0 auto}
@@ -171,21 +192,63 @@
    <div><p class="cool-archive-kicker">THE COOL PERSPECTIVE · ON DEMAND</p><h2 id="cool-archive-title">PAST SEGMENTS.<br>STORIES THAT STAY.</h2></div>
    <p>Watch JonCool123's standalone Cool Perspective clips. This archive is exclusively for his segment clips — not full Tacoma Nights episodes.</p>
   </div>
-  <div class="cool-archive-panel">
-   <div class="cool-archive-art" role="img" aria-label="Open highway approaching Vaughn, New Mexico"></div>
+  <div class="cool-clip-card">
+   <div class="cool-clip-player"><iframe src="https://www.youtube-nocookie.com/embed/XgsN-H-5nb0" title="The Cool Perspective — past segment clip" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
    <div class="cool-archive-copy">
-    <span class="archive-status">ARCHIVE COLLECTION</span>
-    <h3>THE VAUGHN VIEWPOINT, ANYTIME.</h3>
-    <p>Only clips from The Cool Perspective belong here. Full Tacoma Nights episodes remain in the main show episode library and will not be mixed into this collection.</p>
+    <span class="archive-status">PAST SEGMENT CLIP · 01</span>
+    <h3>THE COOL PERSPECTIVE</h3>
+    <p>Watch this individual Cool Perspective clip featuring JonCool123. More standalone clips can be added here as they are released.</p>
     <span class="archive-status">SEGMENT CLIPS ONLY · NO FULL SHOW EPISODES</span>
-    <div class="cool-archive-foot"><span>HOST · JONCOOL123</span><span>VAUGHN, NEW MEXICO</span></div>
+    <div class="cool-archive-foot"><span>HOST · JONCOOL123</span><a href="https://youtu.be/XgsN-H-5nb0" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a></div>
    </div>
   </div>
  </div>
 </section>
 
+<section class="cool-contact" id="contact-joncool123" aria-labelledby="cool-contact-title">
+ <p class="cool-archive-kicker">THE COOL PERSPECTIVE · CONTACT THE HOST</p>
+ <h2 id="cool-contact-title">SEND JONCOOL123 A MESSAGE.</h2>
+ <p>Have a question, a topic suggestion, or something you think belongs in a future Cool Perspective segment? Send a note to JonCool123 through the Tacoma Nights production team.</p>
+ <p class="contact-note">Please do not include private information such as your home address, phone number, passwords, or other sensitive details. Messages are reviewed by production before being shared with the host.</p>
+ <form id="cool-contact-form">
+  <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+  <div class="contact-grid">
+   <label>Your name<input name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your name"></label>
+   <label>Your email<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+   <label class="wide">Subject<input name="subject" required minlength="3" maxlength="130" placeholder="What is your message about?"></label>
+   <label class="wide">Message<textarea name="message" required minlength="10" maxlength="4000" placeholder="Write your message or topic idea for JonCool123…"></textarea></label>
+   <div class="wide"><button class="btn btn-red" id="cool-contact-submit" type="submit">SEND TO JONCOOL123 ↗</button><p class="contact-status" id="cool-contact-status" role="status" aria-live="polite"></p></div>
+  </div>
+ </form>
+</section>
 <section class="final-cta"><p class="eyebrow">GOT A TOPIC FOR JONCOOL123?</p><h2>LET'S HEAR YOUR TAKE.</h2><p>Suggest a topic, share something worth checking out or join the conversation with the Tacoma Nights community.</p><a class="btn btn-red" href="../community.html">SHARE AN IDEA ↗</a></section>
 <div class="segment-nav"><a class="text-link" href="../shows.html">← BACK TO THE SHOWS</a><a class="text-link" href="../segments.html">EXPLORE ALL SEGMENTS ↗</a></div>
 </main>
-<footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../community.html">Community</a><a href="../about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253</div></footer><script src="../assets/js/site-navigation.js"></script><script src="../assets/js/platform-shell.js" defer></script>
+<footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../community.html">Community</a><a href="../about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253</div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script>
+<script>
+(()=> {
+ const form=document.getElementById("cool-contact-form");
+ if(!form)return;
+ const status=document.getElementById("cool-contact-status"),button=document.getElementById("cool-contact-submit");
+ const say=(message,type="")=>{status.textContent=message;status.className="contact-status"+(type?" "+type:"");};
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();if(!form.reportValidity())return;
+  const data=new FormData(form);
+  if(String(data.get("website")||"").trim()){form.reset();say("Thank you. Your message has been received.","success");return;}
+  const db=window.TACOMA_SUPABASE;
+  if(!db){say("The form is temporarily unavailable. Please email crowrulesentertainment@gmail.com.","error");return;}
+  button.disabled=true;say("Sending your message…");
+  try{
+   const {error}=await db.from("contact_submissions").insert({
+    name:String(data.get("name")||"").trim(),email:String(data.get("email")||"").trim(),
+    topic:"cool_perspective",subject:"For JonCool123: "+String(data.get("subject")||"").trim(),
+    message:String(data.get("message")||"").trim(),status:"new"
+   });
+   if(error)throw error;
+   form.reset();say("Your message was sent to the Tacoma Nights Cool Perspective submissions inbox for JonCool123.","success");
+  }catch(error){console.error("Cool Perspective submission failed:",error);say("We couldn't submit your message. Please try again or email crowrulesentertainment@gmail.com.","error");}
+  finally{button.disabled=false;}
+ });
+})();
+</script><script src="../assets/js/site-navigation.js"></script><script src="../assets/js/platform-shell.js" defer></script>
 </body></html>
