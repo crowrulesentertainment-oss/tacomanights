@@ -82,7 +82,9 @@ create trigger community_golden_crow_seed_categories_trigger after insert on pub
 revoke all on function public.community_golden_crow_seed_categories() from public,anon,authenticated;
 
 create or replace view public.community_golden_crow_vote_totals as
-select nomination_id,count(*)::integer as vote_count from public.community_golden_crow_votes group by nomination_id;
+select v.nomination_id,count(*)::integer as vote_count from public.community_golden_crow_votes v
+join public.community_golden_crow_nominations n on n.id=v.nomination_id and n.status='approved'
+group by v.nomination_id;
 
 create or replace function public.community_golden_crow_create_season(
  p_year integer,p_title text,p_description text default '',
@@ -194,7 +196,7 @@ end $$;
 
 create or replace view public.community_golden_crow_public_results as
 select r.id,r.award_year,r.final_rank,r.vote_count,r.judge_average,r.final_score,r.announced_at,
- c.category_key,c.title category_title,n.nominee_user_id,coalesce(p.display_name,p.username,'Community Member') nominee_name
+ c.category_key,c.title category_title,coalesce(p.display_name,p.username,'Community Member') nominee_name
 from public.community_golden_crow_results r
 join public.community_golden_crow_categories c on c.id=r.category_id
 join public.community_golden_crow_nominations n on n.id=r.nomination_id
@@ -249,6 +251,8 @@ create policy golden_crow_votes_insert on public.community_golden_crow_votes for
 drop policy if exists golden_crow_results_public on public.community_golden_crow_results;
 create policy golden_crow_results_public on public.community_golden_crow_results for select to anon,authenticated using(is_published=true or public.is_moderator());
 
+revoke all on public.community_golden_crow_votes,public.community_golden_crow_judges,public.community_golden_crow_judging_scores,public.community_golden_crow_results from public,anon,authenticated;
+revoke all on public.community_golden_crow_seasons,public.community_golden_crow_categories,public.community_golden_crow_nominations from public,anon,authenticated;
 grant select on public.community_golden_crow_seasons,public.community_golden_crow_categories to anon,authenticated;
 grant select,insert,update,delete on public.community_golden_crow_nominations to authenticated;
 grant insert on public.community_golden_crow_votes to authenticated;
