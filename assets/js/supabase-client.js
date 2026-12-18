@@ -13,7 +13,8 @@
   }
   const existing = window.TACOMA_SUPABASE;
   if (existing) return;
-  const client = window.supabase.createClient(CONFIG.url, CONFIG.publishableKey, {
+  const originalCreateClient = window.supabase.createClient.bind(window.supabase);
+  const client = originalCreateClient(CONFIG.url, CONFIG.publishableKey, {
     auth: {
       persistSession: true,
       autoRefreshToken: true,
@@ -22,6 +23,14 @@
     },
     global: { headers: { "x-application-name": "tacoma-nights" } }
   });
+  // Legacy page modules are redirected to this one project/client so sessions do not split.
+  window.supabase.createClient = (requestedUrl, requestedKey, options) => {
+    try {
+      const host = new URL(requestedUrl).hostname;
+      if (host.endsWith(".supabase.co")) return client;
+    } catch (_) { /* preserve normal SDK error behavior for invalid URLs */ }
+    return originalCreateClient(requestedUrl, requestedKey, options);
+  };
   window.TACOMA_SUPABASE_CONFIG = CONFIG;
   window.TACOMA_SUPABASE = client;
   window.TACOMA_AUTH = Object.freeze({
