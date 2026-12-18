@@ -29,4 +29,4 @@ document.addEventListener("click",async e=>{const open=e.target.closest("[data-o
 async function init(){const {data}=await db.auth.getUser();user=data.user;if(!user){say("Sign in with an administrator account to access the Course Studio.");return}const {data:isAdmin,error}=await db.rpc("crowrules_is_admin");if(error||isAdmin!==true){say("Administrator access required. This workspace is restricted.");return}$("cs-app").classList.remove("cs-hidden");say("Administrator verified. Course changes are protected by Supabase RLS.");await refreshList()}
 db.auth.onAuthStateChange(()=>init());init();
 })();
-</script></body></html>
+</script><script src="assets/js/site-navigation.js"></script></body></html>
