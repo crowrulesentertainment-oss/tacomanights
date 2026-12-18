@@ -42,11 +42,14 @@
         db.from("member_groups").select("id,name,description,visibility,owner_id").eq("status","active").order("name").limit(100),
         db.from("group_members").select("group_id,status,role").eq("user_id",user.id)
       ]);
+      const moderatorResult=await db.rpc("is_moderator");
+      const isModerator=moderatorResult.data===true&&!moderatorResult.error;
       const challenges=challengesResult.data||[];
       const participation=new Map((participationResult.data||[]).map(x=>[x.challenge_id,x]));
       const memberships=new Map((membershipsResult.data||[]).filter(x=>x.status==="active").map(x=>[x.group_id,x]));
       const groups=(groupsResult.data||[]).filter(g=>g.owner_id===user.id||memberships.has(g.id));
       box.innerHTML =
+        (isModerator?'<article class="community-card featured"><div class="community-meta">MODERATOR · PUBLISH A COMMUNITY CHALLENGE</div><form id="v3-challenge-create" class="community-form"><label>Challenge title<input name="title" minlength="3" maxlength="120" required></label><label>Description<textarea name="description" maxlength="2000"></textarea></label><label>Measurement<select name="metric"><option value="group_posts">Group posts</option><option value="event_attendance">Event attendance</option><option value="poll_participation">Poll participation</option><option value="community_posts">Community posts</option><option value="manual">Moderator verified</option></select></label><label>Target<input name="target_count" type="number" min="1" max="10000" value="5" required></label><label>Points<input name="points" type="number" min="0" max="1000" value="10" required></label><label>Starts<input name="starts_at" type="datetime-local" required></label><label>Ends<input name="ends_at" type="datetime-local" required></label><button type="submit">Publish challenge</button><p id="v3-challenge-create-status" class="community-note" aria-live="polite"></p></form></article>':"")+
         '<article class="community-card featured"><div class="community-meta">YOUR TEAMS & GROUPS · '+groups.length+'</div>' +
         '<p class="community-note">Teams use the secure group workspace for membership, invitations and shared discussions.</p>' +
         (groups.length?groups.map(g=>'<div class="side-stat"><span><strong>'+esc(g.name)+'</strong><br><span class="community-note">'+esc(g.description||"Community collaboration group")+'</span></span><button data-team-open="'+esc(g.id)+'">Open team</button></div>').join(""):'<p class="community-note">Join or create a group in Groups & Clubs to start collaborating.</p>') +
@@ -57,6 +60,16 @@
             return '<div class="community-card"><div class="community-meta">'+esc(String(ch.metric||"").replace(/_/g," "))+' · '+Number(ch.points||0)+' POINTS</div><h3>'+esc(ch.title)+'</h3><p>'+esc(ch.description||"")+'</p><div class="side-stat"><span>'+Number(ch.target_count||1)+' target · '+starts.toLocaleDateString()+' – '+ends.toLocaleDateString()+'</span><strong>'+(joined?(joined.completed_at?"Completed":'Joined · '+Number(joined.progress||0)+' / '+Number(ch.target_count||1)):(open?"Open":"Not currently open"))+'</strong></div>'+(joined?'<p class="community-note">You are participating. Verified activity or moderator review updates progress.</p>':(open?'<button data-challenge-join="'+esc(ch.id)+'">Join challenge</button>':'<button disabled>Outside participation window</button>'))+'</div>';
           }).join(""):'<p class="community-note">No active challenges have been published yet.</p>')) +
         '</article><p id="v3-challenge-status" class="community-note" aria-live="polite"></p>';
+      box.querySelector("#v3-challenge-create")?.addEventListener("submit",async event=>{
+        event.preventDefault();
+        const form=event.currentTarget,data=new FormData(form),starts=new Date(String(data.get("starts_at"))),ends=new Date(String(data.get("ends_at")));
+        const status=document.getElementById("v3-challenge-create-status");
+        if(!Number.isFinite(starts.getTime())||!Number.isFinite(ends.getTime())||ends<=starts){status.textContent="Choose a valid end time after the start time.";return;}
+        status.textContent="Publishing…";
+        const result=await db.from("community_challenges").insert({title:String(data.get("title")).trim(),description:String(data.get("description")||"").trim(),metric:String(data.get("metric")),target_count:Number(data.get("target_count")),points:Number(data.get("points")),starts_at:starts.toISOString(),ends_at:ends.toISOString(),status:"active",created_by:user.id});
+        if(result.error){status.textContent=result.error.message;return;}
+        await loadChallenges();
+      });
       box.onclick=async event=>{
         const team=event.target.closest("[data-team-open]");
         const join=event.target.closest("[data-challenge-join]");
