@@ -261,7 +261,7 @@ function renderEventMemories(event,isHost){
  const cards=rows.map(m=>{
   const reactions=(window.__eventMemoryReactions||[]).filter(r=>r.memory_id===m.id),reacted=reactions.some(r=>r.user_id===user?.id),owner=m.user_id===user?.id;
   let actions="";
-  if(m.status==="published")actions+='<button type="button" data-memory-react="'+m.id+'">'+(reacted?'♥ CELEBRATED':'♡ CELEBRATE')+' · '+reactions.length+'</button>';
+  if(user&&m.status==="published")actions+='<button type="button" data-memory-react="'+m.id+'">'+(reacted?'♥ CELEBRATED':'♡ CELEBRATE')+'</button>';
   if(isHost)actions+='<button type="button" data-memory-feature="'+m.id+'" data-featured="'+m.is_featured+'">'+(m.is_featured?'UNFEATURE':'FEATURE')+'</button><button type="button" data-memory-hide="'+m.id+'" data-hidden="'+(m.status==="hidden")+'">'+(m.status==="hidden"?'RESTORE':'HIDE')+'</button>';
   if(owner)actions+='<button type="button" data-memory-delete="'+m.id+'">DELETE</button>';
   return '<article class="event-memory-card '+(m.is_featured?'featured':'')+'"><div class="community-meta"><span>'+(m.is_featured?'HOST HIGHLIGHT · ':'')+(owner?'YOU':'COMMUNITY MEMBER')+'</span><span>'+esc(fmt(m.created_at))+'</span>'+(m.status==="hidden"?' · HIDDEN':'')+'</div><p>'+esc(m.body)+'</p>'+(m.photo_url?'<p><a href="'+esc(m.photo_url)+'" target="_blank" rel="noopener noreferrer">VIEW SHARED PHOTO ↗</a></p>':'')+'<div class="event-memory-actions">'+actions+'</div></article>';
