@@ -1,0 +1,11 @@
+revoke all on public.tn_volunteer_milestone_awards from anon,authenticated;
+grant select on public.tn_volunteer_milestone_awards to anon,authenticated;
+revoke all on public.tn_volunteer_service_campaigns from anon;
+grant select on public.tn_volunteer_service_campaigns to anon;
+grant select,insert,update,delete on public.tn_volunteer_service_campaigns to authenticated;
+revoke all on public.tn_partner_volunteer_award_nominations from anon;
+grant select on public.tn_partner_volunteer_award_nominations to anon;
+grant select,insert,update on public.tn_partner_volunteer_award_nominations to authenticated;
+revoke all on public.tn_annual_community_service_reports from anon;
+grant select on public.tn_annual_community_service_reports to anon;
+grant select,insert,update on public.tn_annual_community_service_reports to authenticated;
