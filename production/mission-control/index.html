@@ -1562,8 +1562,7 @@ byId("partner-search")?.addEventListener("input",loadPartnerWorkspace);
 byId("partner-status-filter")?.addEventListener("change",loadPartnerWorkspace);
 byId("community-mod-search")?.addEventListener("input",renderCommunityModeration);
 byId("community-mod-filter")?.addEventListener("change",renderCommunityModeration);
-sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED"].includes(event))setTimeout(mcLoadAll,200);});
-if(mcUser)setTimeout(mcLoadAll,250);
+/* Session refreshes are idempotently handled by enterMissionControl(). */
 </script>
 
 
