@@ -604,8 +604,8 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
       </div>
 
       <div class="builder-publish">
-        <div><strong>Publishing & Approval</strong><p>Draft edits do not change the public website.</p><p id="publish-explanation">Database publishing is not connected yet.</p></div>
-        <div class="editor-actions"><button class="btn" id="save-homepage">Save Draft to Supabase</button><button class="btn gold" id="publish-homepage">Publish Module Visibility</button></div>
+        <div><strong>Publishing & Approval</strong><p>Draft edits do not change the public website.</p><p id="publish-explanation">Module settings save to Supabase. Public page sections are published through Website Sections.</p></div>
+        <div class="editor-actions"><button class="btn" id="save-homepage">Save Draft to Supabase</button><button class="btn gold" id="publish-homepage">Save Module Visibility</button></div>
       </div>
     </section>
 
@@ -975,9 +975,7 @@ byId("mobile-preview").addEventListener("click",()=>{
   byId("preview-stage").classList.add("mobile");
 });
 byId("refresh-preview").addEventListener("click",renderHomepagePreview);
-byId("publish-homepage").addEventListener("click",()=>{
-  alert("Publishing is disabled until the existing tn_homepage_modules schema, approval process, and RLS permissions are connected.");
-});
+/* Homepage save/publish actions are wired below to the RLS-protected module adapter. */
 renderModuleLibrary();
 renderHomepageModules();
 
@@ -1346,7 +1344,7 @@ async function mcLoadHomepage(){
  const r=await sb.from("tn_homepage_modules").select("*").order("sort_order");
  if(r.error){mcMsg("module-save-status","Could not load modules: "+r.error.message);return;}
  mcHomepageRows=r.data||[];homepageModules=mcHomepageRows.map(x=>({id:x.module_key,dbId:x.id,type:x.module_type,title:x.title,description:x.description,image:x.image_url||"",link:x.link_url||"",layout:x.layout,enabled:x.is_enabled}));
- selectedModule=homepageModules[0]?.id||null;homepageDirty=false;byId("module-save-status").textContent="Loaded from Supabase · "+homepageModules.length+" modules";byId("publish-explanation").textContent="Draft modules are stored in the primary Tacoma Nights database.";
+ selectedModule=homepageModules[0]?.id||null;homepageDirty=false;byId("module-save-status").textContent="Loaded from Supabase · "+homepageModules.length+" modules";byId("publish-explanation").textContent="Module settings are stored in Supabase. Public homepage sections are managed separately in Website Sections.";
  renderHomepageModules();if(selectedModule)loadModuleEditor();
 }
 async function mcSaveHomepage(publish){
@@ -1355,7 +1353,7 @@ async function mcSaveHomepage(publish){
  const keys=homepageModules.map((m,i)=>{let key=String(m.id||"").toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,"").slice(0,90);if(key.length<2)key="module-"+i;return {...m,key,sort_order:(i+1)*10};});
  for(const m of keys){const payload={module_key:m.key,module_type:m.type,title:m.title,description:m.description,image_url:m.image||null,link_url:m.link||null,layout:m.layout||"wide",sort_order:m.sort_order,is_enabled:publish?!!m.enabled:(mcHomepageRows.find(x=>x.module_key===m.key)?.is_enabled??false),updated_by:mcUser.id,updated_at:new Date().toISOString()};const q=await sb.from("tn_homepage_modules").upsert(payload,{onConflict:"module_key"});if(q.error){button.disabled=false;alert("Could not save module "+m.title+": "+q.error.message);return;}}
  const keep=keys.map(x=>x.key);for(const old of mcHomepageRows){if(!keep.includes(old.module_key)){const d=await sb.from("tn_homepage_modules").delete().eq("id",old.id);if(d.error){button.disabled=false;alert("Could not remove old module: "+d.error.message);return;}}}
- button.disabled=false;homepageDirty=false;byId("module-save-status").textContent=publish?"Module visibility saved to Supabase.":"Draft saved to Supabase.";byId("publish-explanation").textContent=publish?"Enabled/hidden module flags saved. Live public sections remain managed separately in Website Sections.":"Draft saved; it has not been published to the public homepage.";await mcLoadHomepage();
+ button.disabled=false;homepageDirty=false;byId("module-save-status").textContent=publish?"Module visibility saved to Supabase.":"Draft saved to Supabase.";byId("publish-explanation").textContent=publish?"Module visibility saved. To change the live homepage, publish the corresponding items in Website Sections.":"Draft saved; it has not been published to the public homepage.";await mcLoadHomepage();
 }
 function mcOpenModal(id){
  const modal=byId("general-modal"),body=byId("modal-body");let html="",title="";
