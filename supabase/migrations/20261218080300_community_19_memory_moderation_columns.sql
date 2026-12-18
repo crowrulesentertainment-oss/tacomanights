@@ -1,0 +1,1 @@
+revoke update on public.community_event_memories from authenticated; grant update (status,is_featured) on public.community_event_memories to authenticated;
