@@ -35,7 +35,7 @@ db.from("tn_gov_attestations_37").select("*").eq("user_id",user.id).order("ackno
 db.from("tn_gov_conflicts_37").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),
 db.from("tn_vl_council_sessions_36").select("id,title").order("session_date",{ascending:false}),db.from("tn_gov_votes_37").select("motion_id").eq("voter_user_id",user.id),db.from("tn_gov_audit_37").select("*").order("created_at",{ascending:false}).limit(40)
 ]);
-const errors=[e,c,b,t,m,mt,p,pv,d,a,co,sessions].filter(x=>x.error);if(errors.length){say("Some governance records could not load: "+errors[0].error.message);return}
+const errors=[e,c,b,t,m,mt,p,pv,d,a,co,sessions,mv,auditRes].filter(x=>x.error);if(errors.length){say("Some governance records could not load: "+errors[0].error.message);return}
 const elections=e.data||[],candidates=c.data||[],ballots=b.data||[],tallies=t.data||[],motions=m.data||[],motionTallies=mt.data||[],policies=p.data||[],versions=pv.data||[],docs=d.data||[],att=a.data||[],conf=co.data||[],myMotionVotes=mv.data||[],auditRows=auditRes.data||[];
 $("g37-stats").innerHTML=[["OPEN ELECTIONS",elections.filter(x=>x.election_status!=="closed").length],["OPEN COUNCIL MOTIONS",motions.filter(x=>x.motion_status==="open").length],["PUBLISHED POLICIES",policies.filter(x=>x.policy_status==="published").length],["GOVERNANCE DOCUMENTS",docs.length],["MY ATTESTATIONS",att.length]].map(x=>'<article class="g37-card"><span class="g37-muted">'+x[0]+'</span><div class="g37-stat">'+x[1]+'</div></article>').join("");
 const myNominations=candidates.filter(x=>x.candidate_user_id===user.id);
