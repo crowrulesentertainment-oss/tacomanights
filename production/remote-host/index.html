@@ -16,15 +16,7 @@
 @media(max-width:760px){.upload-layout{grid-template-columns:1fr}.help-grid{grid-template-columns:1fr}.dashboard-head{display:block}.dashboard-head .btn{margin-top:12px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:2rem}.nav-right a{display:none}.hero{min-height:340px}}
 @media(max-width:480px){.wrap{width:calc(100% - 26px)}.hero-inner{padding:48px 0}.hero h1{font-size:3.8rem}.panel{padding:18px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.assignment-top,.upload-top{display:block}}
 </style>
-<style>
-/* Triton contact desk */
-.triton-contact{max-width:860px;margin:34px auto 0;padding:clamp(20px,3vw,30px);background:linear-gradient(145deg,#15151d,#101117);border:1px solid #ffffff20;border-radius:13px;box-shadow:0 18px 55px #0005}
-.triton-contact .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.triton-contact .contact-grid .wide{grid-column:1/-1}
-.triton-contact textarea{min-height:145px;resize:vertical}
-.triton-contact .contact-intro{max-width:680px}
-@media(max-width:600px){.triton-contact .contact-grid{grid-template-columns:1fr}.triton-contact .contact-grid .wide{grid-column:auto}}
-</style>
+
 <link rel="stylesheet" href="../../assets/css/platform.css">
 <style>
 .media-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
@@ -97,6 +89,7 @@
   <button class="tab hidden" id="admin-download-tab" data-tab="admin-downloads" role="tab" aria-selected="false">ADMIN DOWNLOADS</button>
   <button class="tab" data-tab="upload" role="tab" aria-selected="false">UPLOAD A SEGMENT</button>
   <button class="tab" data-tab="submissions" role="tab" aria-selected="false">MY SUBMISSIONS</button>
+  <button class="tab hidden" id="teenager-submissions-tab" data-tab="teenager-submissions" role="tab" aria-selected="false">TEENAGER PERSPECTIVE</button>
   <button class="tab" data-tab="guide" role="tab" aria-selected="false">RECORDING GUIDE</button>
  </div>
  <section id="panel-admin" class="section-panel">
@@ -159,6 +152,13 @@
    <aside class="panel"><div class="eyebrow">UPLOAD CHECKLIST</div><h3>BEFORE YOU SEND</h3><div class="help-card"><b>01 · FILE</b><p>Send the original recording at the best quality available. Video, audio, images and production documents are supported.</p></div><div class="help-card" style="margin-top:10px"><b>02 · LABEL</b><p>Use a clear title and select the correct assignment so the producer can route your segment.</p></div><div class="help-card" style="margin-top:10px"><b>03 · NOTES</b><p>Tell us about alternate takes, edits needed, pronunciation, or anything important about the recording.</p></div><div class="notice">Uploads are stored in a private production bucket. Only you and authorized production reviewers can access them.</div></aside>
   </div>
  </section>
+
+ <section id="panel-teenager-submissions" class="section-panel">
+  <div class="eyebrow">SEGMENT INBOX · TRITON PETERSON</div><h3>TEENAGER PERSPECTIVE SUBMISSIONS</h3>
+  <p>Messages and topic suggestions submitted through the public Teenager Perspective page. This inbox is limited to production administrators and approved crew assigned to this segment.</p>
+  <div class="toolbar"><span class="file-note" id="teenager-submissions-count">Loading segment messages…</span><button class="btn secondary" id="teenager-submissions-refresh" type="button">↻ REFRESH</button></div>
+  <div id="teenager-submissions-list" class="cards"><div class="empty">Loading Teenager Perspective submissions…</div></div>
+ </section>
  <section id="panel-submissions" class="section-panel">
   <div class="eyebrow">YOUR DELIVERY HISTORY</div><h3>SUBMISSIONS & PRODUCER FEEDBACK</h3><div id="submission-list" class="cards"><div class="empty">Loading your submissions…</div></div>
  </section>
@@ -189,21 +189,7 @@
  </section>
 </section>
 
-<section class="triton-contact" id="contact-triton" aria-labelledby="contact-triton-title">
- <div class="eyebrow">TEENAGER PERSPECTIVE · CONNECT</div>
- <h2 id="contact-triton-title">MESSAGE TRITON.</h2>
- <p class="contact-intro">Have a question about Teenager Perspective, an idea for a future segment, or feedback for Triton Peterson? Send a message here. Please keep personal details private; the production team will review and route your message to Triton.</p>
- <form id="triton-contact-form">
-  <div class="contact-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <div class="contact-grid">
-   <label class="field">Your name<input id="triton-contact-name" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your name"></label>
-   <label class="field">Your email<input id="triton-contact-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
-   <label class="field wide">Subject<input id="triton-contact-subject" name="subject" required minlength="3" maxlength="160" placeholder="What would you like to discuss?"></label>
-   <label class="field wide">Your message<textarea id="triton-contact-message" name="message" required minlength="10" maxlength="4000" placeholder="Write your message to Triton…"></textarea></label>
-   <div class="wide"><button class="btn" id="triton-contact-submit" type="submit">SEND MESSAGE TO TRITON ↗</button><p class="status" id="triton-contact-status" role="status" aria-live="polite">Messages are submitted securely to the Tacoma Nights contact inbox for production review.</p></div>
-  </div>
- </form>
-</section>
+
 
 </main>
 <footer class="footer"><div class="wrap"><span>© <span id="year"></span> CrowRules Entertainment · Tacoma Nights</span><span>ONE CITY. ONE COMMUNITY. MANY VOICES.</span></div></footer>
@@ -255,7 +241,7 @@ async function openWorkspace(session){
  $("welcome").textContent="WELCOME, "+(currentProfile.display_name||currentUser.email||"CREW MEMBER").toUpperCase()+".";
  $("profile-line").textContent=(currentProfile.role||"Crew").replaceAll("_"," ")+" · Your assignments, segment uploads, and producer feedback.";
  await loadWorkspace();
- if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");await loadAdminDesk();}
+ if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
 }
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
@@ -432,7 +418,19 @@ $("upload-file").addEventListener("change",previewSelectedSegment);
 $("segment-preview-clear").addEventListener("click",()=>{$("upload-file").value="";clearSegmentPreview();});
 window.addEventListener("pagehide",()=>segmentPreviewUrls.forEach(url=>URL.revokeObjectURL(url)));
 function formatBytes(n){if(!n)return"File size unavailable";const u=["B","KB","MB","GB","TB"];let i=0,v=Number(n);while(v>=1024&&i<u.length-1){v/=1024;i++;}return v.toFixed(i?1:0)+" "+u[i];}
-function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();}
+
+async function loadTeenagerSubmissions(){
+ const box=$("teenager-submissions-list");
+ box.innerHTML='<div class="empty">Loading Teenager Perspective messages…</div>';
+ const result=await sb.from("contact_submissions").select("id,name,email,subject,message,status,created_at").eq("topic","teenager_perspective").order("created_at",{ascending:false}).limit(100);
+ if(result.error){box.innerHTML='<div class="empty">Submissions could not be loaded: '+safe(friendlyError(result.error))+'</div>';$("teenager-submissions-count").textContent="Inbox unavailable";return;}
+ const rows=result.data||[];$("teenager-submissions-count").textContent=rows.length+" message(s) · newest first";
+ if(!rows.length){box.innerHTML='<div class="empty"><strong>NO TEENAGER PERSPECTIVE SUBMISSIONS YET</strong>Messages sent through the public segment page will appear here.</div>';return;}
+ box.innerHTML=rows.map(row=>'<article class="assignment"><div class="assignment-top"><div><span class="eyebrow">RECEIVED · '+safe(new Date(row.created_at).toLocaleString())+'</span><h3>'+safe(row.subject)+'</h3><p>'+safe(row.name)+' · <a href="mailto:'+encodeURIComponent(row.email)+'">'+safe(row.email)+'</a></p></div><span class="tag">'+safe(row.status||"new").toUpperCase()+'</span></div><p style="white-space:pre-wrap">'+safe(row.message)+'</p></article>').join("");
+}
+$("teenager-submissions-refresh").addEventListener("click",loadTeenagerSubmissions);
+
+function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();if(name==="teenager-submissions")loadTeenagerSubmissions();}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 async function loadAdminDesk(){
  const [profiles,eps]=await Promise.all([
