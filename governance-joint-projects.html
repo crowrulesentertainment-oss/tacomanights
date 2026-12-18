@@ -13,7 +13,8 @@
 <form id="outcomeform" class="project"><h3>Outcome metric</h3><label class="field">Metric<input name="metric_name" required></label><div class="grid"><label class="field">Target<input type="number" min="0" step="any" name="target_value" required></label><label class="field">Actual<input type="number" min="0" step="any" name="actual_value"></label></div><label class="field">Unit<input name="unit_label" required></label><label class="field">Reporting period<input name="reporting_period"></label><label class="field">Evidence<textarea name="evidence_note"></textarea></label><label class="field">Visibility<select name="visibility"><option value="internal">Internal</option><option value="public">Public</option></select></label><button class="btn">Record outcome</button></form></div><div id="reports"></div></section>
 <p class="muted">Only published active/completed projects appear publicly. Internal coordination and outcome details remain private. This is a collaboration and reporting tool, not a contract or payment system.</p></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/supabase-client.js"></script><script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/tacoma-data.js" defer></script><script>
 (function(){
 var db,user,isAdmin=false,projects=[], $=function(x){return document.getElementById(x)};
 function say(s){$("status").textContent=s}
