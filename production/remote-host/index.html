@@ -16,6 +16,15 @@
 @media(max-width:760px){.upload-layout{grid-template-columns:1fr}.help-grid{grid-template-columns:1fr}.dashboard-head{display:block}.dashboard-head .btn{margin-top:12px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:2rem}.nav-right a{display:none}.hero{min-height:340px}}
 @media(max-width:480px){.wrap{width:calc(100% - 26px)}.hero-inner{padding:48px 0}.hero h1{font-size:3.8rem}.panel{padding:18px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.assignment-top,.upload-top{display:block}}
 </style>
+<style>
+/* Triton contact desk */
+.triton-contact{max-width:860px;margin:34px auto 0;padding:clamp(20px,3vw,30px);background:linear-gradient(145deg,#15151d,#101117);border:1px solid #ffffff20;border-radius:13px;box-shadow:0 18px 55px #0005}
+.triton-contact .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.triton-contact .contact-grid .wide{grid-column:1/-1}
+.triton-contact textarea{min-height:145px;resize:vertical}
+.triton-contact .contact-intro{max-width:680px}
+@media(max-width:600px){.triton-contact .contact-grid{grid-template-columns:1fr}.triton-contact .contact-grid .wide{grid-column:auto}}
+</style>
 <link rel="stylesheet" href="../../assets/css/platform.css">
 <style>
 .media-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
@@ -179,6 +188,23 @@
   <div class="notice">Assignment instructions always take priority over this general guide. If your brief asks for vertical video, a specific length, or a particular format, follow that brief.</div>
  </section>
 </section>
+
+<section class="triton-contact" id="contact-triton" aria-labelledby="contact-triton-title">
+ <div class="eyebrow">TEENAGER PERSPECTIVE · CONNECT</div>
+ <h2 id="contact-triton-title">MESSAGE TRITON.</h2>
+ <p class="contact-intro">Have a question about Teenager Perspective, an idea for a future segment, or feedback for Triton Peterson? Send a message here. Please keep personal details private; the production team will review and route your message to Triton.</p>
+ <form id="triton-contact-form">
+  <div class="contact-trap" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="contact-grid">
+   <label class="field">Your name<input id="triton-contact-name" name="name" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your name"></label>
+   <label class="field">Your email<input id="triton-contact-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+   <label class="field wide">Subject<input id="triton-contact-subject" name="subject" required minlength="3" maxlength="160" placeholder="What would you like to discuss?"></label>
+   <label class="field wide">Your message<textarea id="triton-contact-message" name="message" required minlength="10" maxlength="4000" placeholder="Write your message to Triton…"></textarea></label>
+   <div class="wide"><button class="btn" id="triton-contact-submit" type="submit">SEND MESSAGE TO TRITON ↗</button><p class="status" id="triton-contact-status" role="status" aria-live="polite">Messages are submitted securely to the Tacoma Nights contact inbox for production review.</p></div>
+  </div>
+ </form>
+</section>
+
 </main>
 <footer class="footer"><div class="wrap"><span>© <span id="year"></span> CrowRules Entertainment · Tacoma Nights</span><span>ONE CITY. ONE COMMUNITY. MANY VOICES.</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -198,6 +224,17 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefre
 const $=id=>document.getElementById(id);
 let currentUser=null,currentSession=null,currentProfile=null,assignments=[],episodesById={},uploads=[],adminUploads=[],activeUpload=null;
 $("year").textContent=new Date().getFullYear();
+
+$("triton-contact-form").addEventListener("submit",async e=>{
+ e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;
+ const values=new FormData(form);if(String(values.get("website")||"").trim()){form.reset();setStatus("triton-contact-status","Thanks. Your message has been received.","success");return;}
+ const button=$("triton-contact-submit");button.disabled=true;setStatus("triton-contact-status","Sending your message…");
+ const payload={name:String(values.get("name")||"").trim(),email:String(values.get("email")||"").trim(),topic:"teenager_perspective",subject:"For Triton Peterson: "+String(values.get("subject")||"").trim(),message:String(values.get("message")||"").trim()};
+ try{const result=await sb.from("contact_submissions").insert(payload);if(result.error)throw result.error;form.reset();setStatus("triton-contact-status","Your message has been submitted to the Tacoma Nights production inbox for Triton. Thank you for reaching out.","success");}
+ catch(error){console.error("Triton contact submission failed:",error);setStatus("triton-contact-status","We couldn't submit your message just now. Please try again or email crowrulesentertainment@gmail.com.","error");}
+ finally{button.disabled=false;}
+});
+
 function setStatus(id,message,type=""){const el=$(id);el.textContent=message||"";el.className="status"+(type?" "+type:"");}
 function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
 function safe(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
