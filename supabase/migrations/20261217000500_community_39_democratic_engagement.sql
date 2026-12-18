@@ -90,3 +90,5 @@ grant select,insert on public.tn_gov_consultation_responses_39,public.tn_gov_bud
 grant insert (respondent_user_id,consultation_id,answers) on public.tn_gov_consultation_responses_39 to authenticated;
 grant insert (voter_user_id,budget_id,proposal_id,allocated_amount) on public.tn_gov_budget_allocations_39 to authenticated;
 grant insert (proposer_user_id,title,category,problem_statement,proposed_action,expected_impact,estimated_cost) on public.tn_gov_proposals_39 to authenticated;
+
+grant insert,update,delete on public.tn_gov_consultations_39,public.tn_gov_proposals_39,public.tn_gov_budgets_39,public.tn_gov_budget_outcomes_39 to authenticated;
