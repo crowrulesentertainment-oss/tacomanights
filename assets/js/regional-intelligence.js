@@ -5,7 +5,7 @@ const note=(id,s)=>{if($(id))$(id).textContent=s;},opt=a=>a.map(x=>'<option valu
 const item=(title,body)=>'<article class="item"><b>'+esc(title)+'</b><p>'+body+'</p></article>';
 async function init(){
  const {data:{session}}=await db.auth.getSession();user=session?.user;
- if(!user){$("loginNotice").hidden=false;return;} $("workspace").hidden=false;
+ if(!user){$("loginNotice").hidden=false;await loadDashboard();return;} $("workspace").hidden=false;
  const [m,o,p]=await Promise.all([db.from("organization_members").select("organization_id,role,status").eq("user_id",user.id).eq("status","active"),db.from("community_organizations").select("id,name,verification_status,service_area").eq("verification_status","verified").order("name"),db.from("member_profiles").select("role").eq("user_id",user.id).maybeSingle()]);
  orgs=o.data||[];managed=orgs.filter(x=>(m.data||[]).some(y=>y.organization_id===x.id&&["owner","admin","coordinator"].includes(y.role)));admin=p.data?.role==="admin";
  const ids=managed.map(x=>x.id),pr=ids.length?await db.from("community_projects").select("id,title,organization_id").in("organization_id",ids).order("created_at",{ascending:false}).limit(100):{data:[]};projects=pr.data||[];
