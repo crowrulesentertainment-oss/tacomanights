@@ -1,0 +1,2 @@
+drop policy if exists "Members read own event check-in" on public.community_event_checkins;
+create policy "Members read own event check-in" on public.community_event_checkins for select to authenticated using(user_id=(select auth.uid()));
