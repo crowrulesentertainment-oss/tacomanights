@@ -53,7 +53,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../../assets/js/supabase-client.js"></script>
 <script>
 "use strict";
-const sb=window.TACOMA_SUPABASE,$=id=>document.getElementById(id);
+const sb=window.TACOMA_SUPABASE,$=id=>document.getElementById(id);\nconst MEDIA_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";\nconst MEDIA_FUNCTION="https://cevylpnoexugwgygvtgu.supabase.co/functions/v1/tacoma-nights-remote-media";
 let user=null,profile=null,access={},isAdmin=false,episodes=[],assignments=[],uploads=[],team=[];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>v?new Date(v).toLocaleString("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}):"Date not set";
@@ -95,6 +95,7 @@ async function loadAll(){
  if(can("contributors","view")||isAdmin){const tr=await sb.from("tn_production_profiles").select("id,email,display_name,role").order("display_name");team=tr.data||[];}else team=[profile];
  render();
 }
+async function mediaRequest(action,payload={}){const {data,error}=await sb.auth.getSession();if(error||!data.session)throw new Error("Your session expired. Sign in again.");const response=await fetch(MEDIA_FUNCTION,{method:"POST",headers:{"Content-Type":"application/json","apikey":MEDIA_KEY,"Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({action,...payload})});const result=await response.json().catch(()=>({error:"Media service returned an unreadable response."}));if(!response.ok)throw new Error(result.error||"Media service request failed.");return result;}
 function render(){
  $("stat-episodes").textContent=episodes.length;
  $("stat-assignments").textContent=assignments.filter(a=>!["complete","cancelled"].includes(a.status)).length;
@@ -107,7 +108,7 @@ function render(){
  $("assignment-episode").innerHTML=episodes.map(e=>'<option value="'+e.id+'">'+esc(e.episode_number)+' · '+esc(e.title)+'</option>').join("")||'<option value="">Create an episode first</option>';
  $("assignment-member").innerHTML=team.map(p=>'<option value="'+p.id+'">'+esc(p.display_name||p.email)+' · '+esc(p.role)+'</option>').join("")||'<option value="">No team profiles visible</option>';
  $("asset-list").innerHTML=uploads.map(u=>'<article class="item"><div><h3>'+esc(u.title||u.original_filename)+'</h3><p>'+esc(u.original_filename)+' · '+(u.file_size/1048576).toFixed(1)+' MB<br>Submitted '+date(u.created_at)+'<br>'+esc(u.producer_note||u.notes||"No review note")+'</p><div class="meta">'+statusTag(u.status)+'</div></div><button class="btn secondary" data-download="'+esc(u.storage_path)+'">Secure link</button></article>').join("")||'<div class="empty">No deliverables are available in the current view. Crew uploads appear here after submission.</div>';
- $("asset-list").querySelectorAll("[data-download]").forEach(b=>b.onclick=async()=>{const r=await sb.storage.from("tn-production-private").createSignedUrl(b.dataset.download,300);if(r.error){alert("Could not create a secure file link: "+r.error.message);return;}window.open(r.data.signedUrl,"_blank","noopener");});
+ $("asset-list").querySelectorAll("[data-download]").forEach(b=>b.onclick=async()=>{try{const r=await mediaRequest("create-download",{upload_id:b.dataset.download});window.open(r.signedUrl,"_blank","noopener");}catch(error){alert("Could not create a secure file link: "+error.message);}});
  $("episode-form").classList.toggle("hidden",!can("episodes","create"));
  $("assignment-form").classList.toggle("hidden",!can("tools","create"));
 }
