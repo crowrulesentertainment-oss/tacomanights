@@ -4,7 +4,8 @@
 .control-hero{padding:64px max(24px,calc((100vw - 1240px)/2)) 44px;background:radial-gradient(ellipse at 12% 0%,#471827 0,transparent 45%),#090a10;border-bottom:1px solid #ffffff18}.control-hero h1{font:clamp(46px,7vw,82px)/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:12px 0}.control-hero h1 span{color:#df91a0}.control-hero p{color:#aeb5bf;max-width:720px;line-height:1.7}
 .control-wrap{width:min(calc(100% - 40px),1240px);margin:40px auto 80px}.control-panel{background:linear-gradient(145deg,#171a22,#0c0e14);border:1px solid #ffffff1c;padding:clamp(20px,3vw,34px);margin:20px 0}.control-panel h2{font:32px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 8px}.muted{color:#aeb5bf;font-size:13px;line-height:1.7}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;letter-spacing:.1em;color:#c8cbd1;text-transform:uppercase}.field input,.field select,.field textarea{width:100%;min-width:0;padding:12px 13px;color:#f4f1f2;background:#080a10;border:1px solid #ffffff2b;border-radius:4px;font:inherit}.field textarea{min-height:88px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.btn.danger{background:#501725;border-color:#9d344b}.message{padding:13px 15px;margin:14px 0;background:#ffffff0b;border-left:3px solid #b92542;color:#d7d9df;font-size:13px;line-height:1.6}.message.error{border-color:#e05b67}.message.success{border-color:#6dba91}.hidden{display:none!important}.schedule-list{display:grid;gap:10px;margin-top:20px}.schedule-item{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px;background:#080a10;border:1px solid #ffffff18}.schedule-item strong{display:block}.schedule-item small{display:block;color:#aeb5bf;margin-top:5px;line-height:1.5}.schedule-item .actions{margin:0}.status-tag{font-size:10px;letter-spacing:.12em;color:#e7a0ad;border:1px solid #b9254266;padding:6px 8px;white-space:nowrap}.live-banner{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px;background:#240f17;border:1px solid #a8324d;margin-top:15px}.live-banner strong{font:24px 'Barlow Condensed';text-transform:uppercase}.login-box{max-width:520px;margin:28px auto}.small-link{color:#e8a0ad;text-decoration:underline}
 @media(max-width:720px){.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.schedule-item{align-items:flex-start;flex-direction:column}.live-banner{align-items:flex-start;flex-direction:column}.control-wrap{width:calc(100% - 28px)}}
-</style></head>
+</style><link rel="stylesheet" href="assets/css/platform.css">
+</head>
 <body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button><nav class="nav-links" id="primary-nav"><a href="index.html">HOME</a><a href="shows.html">SHOWS</a><a href="episodes.html">EPISODES</a><a href="live.html">LIVE</a><a href="schedule.html">SCHEDULE</a><a href="segments.html">SEGMENTS</a><a href="community.html">COMMUNITY</a><a href="partners.html">PARTNERS</a><a href="about.html">ABOUT</a><a class="nav-cta" href="live.html">BACK TO LIVE ↗</a></nav></header>
 <main id="main"><section class="control-hero"><p class="eyebrow">AUTHORIZED ACCESS · CROWRULES ENTERTAINMENT</p><h1>BROADCAST <span>CONTROL.</span></h1><p>Schedule Tacoma Nights and Back Deck Live broadcasts, publish the active YouTube stream, and manage the public countdown. Changes sync to the Live Broadcast Center.</p></section>
@@ -19,6 +20,7 @@
 </section></div></main>
 <footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. Many stories. A community connected.</p></div><div class="footer-links"><a href="live.html">Live Broadcast Center</a><a href="shows.html">Shows</a><a href="schedule.html">Schedule</a><a href="community.html">Community</a></div><div class="footer-bottom">© <span data-year></span> CROWRULES ENTERTAINMENT · AUTHORIZED PRODUCTION ACCESS</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
 <script>
 (() => {
  const sb=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-");
@@ -99,4 +101,5 @@
  sb.auth.getSession().then(({data})=>checkAdmin(data.session));
  sb.auth.onAuthStateChange((_event,session)=>{if(!session)signedOut()});
 })();
-</script><script src="assets/js/site-navigation.js"></script></body></html>
+</script><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+</body></html>
