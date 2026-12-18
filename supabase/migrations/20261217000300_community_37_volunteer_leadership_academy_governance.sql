@@ -123,7 +123,7 @@ begin
  on conflict(motion_id,vote_choice) do update set vote_count=public.tn_gov_motion_tallies_37.vote_count+1,updated_at=now();
  return new;
 end; $$;
-create or replace function public.tn_gov37_enforce_quorum() returns trigger language plpgsql security definer set search_path=public,pg_temp as $
+create or replace function public.tn_gov37_enforce_quorum() returns trigger language plpgsql security definer set search_path=public,pg_temp as $gov$
 declare votes bigint;
 begin
  if new.motion_status in ('adopted','rejected') and old.motion_status is distinct from new.motion_status then
@@ -131,7 +131,7 @@ begin
   if votes<new.quorum_required then raise exception 'Council quorum not met: % of % votes received',votes,new.quorum_required; end if;
  end if;
  return new;
-end; $;
+end; $gov$;
 create or replace function public.tn_gov37_write_audit() returns trigger language plpgsql security definer set search_path=public,pg_temp as $$
 declare row_data jsonb;
 begin
