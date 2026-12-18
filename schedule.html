@@ -38,18 +38,13 @@
     const weekday = Number(card.dataset.weekday);
     const hour = Number(card.dataset.hour);
     const minute = Number(card.dataset.minute);
-    const today = partsAt(now);
-    const base = new Date(Date.UTC(today.year, today.month - 1, today.day));
-    for (let offset = 0; offset <= 14; offset++) {
-      const date = new Date(base.getTime() + offset * 86400000);
-      const dayOfWeek = date.getUTCDay();
-      if (dayOfWeek !== weekday) continue;
-      const y = date.getUTCFullYear(), m = date.getUTCMonth() + 1, d = date.getUTCDate();
-      const candidate = pacificInstant(y, m, d, hour, minute);
-      const first = pacificInstant(start[0], start[1], start[2], hour, minute);
-      if (candidate >= first && candidate > now.getTime()) return {time:candidate, first:candidate === first};
-    }
-    return null;
+    const first = pacificInstant(start[0], start[1], start[2], hour, minute);
+    const interval = 7 * 86400000;
+    if (now.getTime() < first) return {time:first, first:true};
+    const weeksSinceFirst = Math.floor((now.getTime() - first) / interval);
+    let candidate = first + (weeksSinceFirst + 1) * interval;
+    while (candidate <= now.getTime()) candidate += interval;
+    return {time:candidate, first:false};
   };
   const update = () => {
     const now = new Date();
