@@ -25,12 +25,14 @@
         if (id === "controls") loadControls();
         if (id === "groups") loadGroups();
         if (id === "challenges") loadChallenges();
+        if (id === "golden-crow") loadGoldenCrow();
       });
     };
     tab("honors", "Honors & leaderboard");
     tab("controls", "Member controls");
     tab("groups", "Groups & clubs");
     tab("challenges", "Teams & challenges");
+    tab("golden-crow", "Golden Crow Awards");
     async function loadChallenges() {
       const box = document.getElementById("v3-challenges-content");
       if (!box) return;
@@ -82,6 +84,63 @@
           await loadChallenges();
         }
       };
+    }
+
+    async function loadGoldenCrow() {
+      const box=document.getElementById("v3-golden-crow-content");
+      if(!box)return;
+      const modCheck=user?await db.rpc("is_moderator"):{data:false};
+      const moderator=modCheck.data===true&&!modCheck.error;
+      const seasonsRes=await db.from("community_golden_crow_seasons").select("award_year,title,description,phase,nominations_open_at,nominations_close_at,voting_open_at,voting_close_at").order("award_year",{ascending:false});
+      if(seasonsRes.error){box.textContent="Awards unavailable: "+seasonsRes.error.message;return;}
+      const seasons=seasonsRes.data||[];
+      if(!seasons.length){
+        box.innerHTML='<article class="community-card featured"><h3>The Golden Crow Awards</h3><p>Recognizing leadership, thoughtful conversations, helpful neighbors, local impact, and rising voices across Tacoma and the South Sound.</p><p class="community-note">No award season has been published yet.</p></article>'+(moderator?'<article class="community-card"><h3>Moderator · Create season</h3><form id="gc-create" class="community-form"><label>Award year<input name="year" type="number" min="2026" max="2100" value="2027" required></label><label>Season title<input name="title" value="Golden Crow Awards 2027" maxlength="120" required></label><label>Description<textarea name="description" maxlength="2000"></textarea></label><label>Nominations open<input name="nom_open" type="datetime-local"></label><label>Nominations close<input name="nom_close" type="datetime-local"></label><label>Voting opens<input name="vote_open" type="datetime-local"></label><label>Voting closes<input name="vote_close" type="datetime-local"></label><button>Create draft season</button><p id="gc-status" class="community-note"></p></form></article>':'');
+        box.querySelector("#gc-create")?.addEventListener("submit",async e=>{e.preventDefault();const d=new FormData(e.currentTarget),iso=k=>d.get(k)?new Date(String(d.get(k))).toISOString():null;const r=await db.rpc("community_golden_crow_create_season",{p_year:Number(d.get("year")),p_title:String(d.get("title")),p_description:String(d.get("description")||""),p_nominations_open:iso("nom_open"),p_nominations_close:iso("nom_close"),p_voting_open:iso("vote_open"),p_voting_close:iso("vote_close")});document.getElementById("gc-status").textContent=r.error?r.error.message:"Draft season created with five award categories.";if(!r.error)loadGoldenCrow();});
+        return;
+      }
+      let year=seasons[0].award_year;
+      box.innerHTML='<article class="community-card featured"><div class="community-meta">TACOMA NIGHTS · COMMUNITY HONORS</div><h3>The Golden Crow Awards</h3><p>Celebrating the people who make our community soar.</p><label>Season<select id="gc-season">'+seasons.map(s=>'<option value="'+s.award_year+'">'+esc(s.title)+' · '+esc(s.phase)+'</option>').join("")+'</select></label><div id="gc-season-panel"></div></article>';
+      const panel=box.querySelector("#gc-season-panel");
+      async function render(){
+        year=Number(box.querySelector("#gc-season").value);
+        const season=seasons.find(s=>s.award_year===year);
+        const [catR,nomR,resR,judgeR]=await Promise.all([
+          db.from("community_golden_crow_categories").select("id,category_key,title,description").eq("award_year",year).order("title"),
+          db.from("community_golden_crow_nominations").select("id,award_category,nominee_user_id,nominator_user_id,statement,status,created_at").eq("award_year",year).order("created_at",{ascending:false}),
+          db.from("community_golden_crow_public_results").select("final_rank,vote_count,category_title,nominee_name").eq("award_year",year).order("category_title").order("final_rank"),
+          user?db.from("community_golden_crow_judges").select("user_id").eq("award_year",year).eq("user_id",user.id).maybeSingle():Promise.resolve({data:null})
+        ]);
+        if(catR.error||nomR.error){panel.textContent=(catR.error||nomR.error).message;return;}
+        const cats=catR.data||[],noms=nomR.data||[],approved=noms.filter(n=>n.status==="approved"),pending=noms.filter(n=>n.status==="pending"),results=resR.data||[];
+        const ids=[...new Set(noms.map(n=>n.nominee_user_id))];let labels={};
+        if(ids.length){const p=await db.from("member_profiles").select("user_id,display_name,username").in("user_id",ids);labels=Object.fromEntries((p.data||[]).map(x=>[x.user_id,x.display_name||x.username||"Member"]));}
+        const totals=await db.from("community_golden_crow_vote_totals").select("nomination_id,vote_count");
+        const votes=new Map((totals.data||[]).map(x=>[x.nomination_id,x.vote_count]));
+        const judge=!!judgeR.data||moderator;
+        let h='<div class="side-stat"><span><strong>'+esc(season.phase)+'</strong><br>Season phase</span><span><strong>'+approved.length+'</strong><br>Approved</span><span><strong>'+pending.length+'</strong><br>Pending</span></div><p class="community-note">'+esc(season.description||"Community recognition across Tacoma and the South Sound.")+'</p>';
+        h+='<article class="community-card"><div class="community-meta">AWARD CATEGORIES</div>'+cats.map(x=>'<div class="side-stat"><strong>'+esc(x.title)+'</strong><span>'+approved.filter(n=>n.award_category===x.category_key).length+' nominees</span></div>').join("")+'</article>';
+        if(season.phase==="nominations"&&user)h+='<article class="community-card"><h3>Nominate a member</h3><form id="gc-nominate" class="community-form"><label>Find public member<input name="q" required minlength="2" maxlength="60"></label><button type="button" id="gc-find">Search</button><div id="gc-members"></div><input type="hidden" name="nominee"><label>Category<select name="category">'+cats.map(x=>'<option value="'+esc(x.category_key)+'">'+esc(x.title)+'</option>').join("")+'</select></label><label>Why do they deserve recognition?<textarea name="statement" required minlength="30" maxlength="1200"></textarea></label><button>Submit nomination</button><p id="gc-nom-status" class="community-note"></p></form></article>';
+        if(approved.length)h+='<article class="community-card"><div class="community-meta">APPROVED NOMINEES</div>'+approved.map(n=>'<div class="community-card"><h3>'+esc(labels[n.nominee_user_id]||"Community Member")+'</h3><p>'+esc(cats.find(x=>x.category_key===n.award_category)?.title||n.award_category)+'</p><p>'+esc(n.statement)+'</p><p class="community-note">'+Number(votes.get(n.id)||0)+' votes</p>'+(user&&season.phase==="voting"&&n.nominee_user_id!==user.id?'<button data-gc-vote="'+esc(n.id)+'">Vote</button>':"")+(user&&judge&&["judging","voting"].includes(season.phase)?'<form class="community-form" data-gc-score="'+esc(n.id)+'"><label>Score 1–10<input name="score" type="number" min="1" max="10" required></label><label>Rationale<textarea name="rationale" minlength="20" maxlength="1000" required></textarea></label><button>Save judging score</button></form>':"")+'</div>').join("")+'</article>';
+        if(user){const mine=noms.filter(n=>n.nominator_user_id===user.id);if(mine.length)h+='<article class="community-card"><div class="community-meta">MY NOMINATIONS</div>'+mine.map(n=>'<div class="side-stat"><span>'+esc(labels[n.nominee_user_id]||"Member")+'</span><strong>'+esc(n.status)+'</strong></div>').join("")+'</article>';}
+        if(results.length)h+='<article class="community-card featured"><div class="community-meta">OFFICIAL GOLDEN CROW RESULTS</div>'+results.map(r=>'<div class="side-stat"><span><strong>#'+r.final_rank+' · '+esc(r.nominee_name)+'</strong><br>'+esc(r.category_title)+'</span><strong>'+Number(r.vote_count)+' votes</strong></div>').join("")+'</article>';
+        if(moderator){
+          h+='<article class="community-card"><div class="community-meta">MODERATOR · SEASON MANAGEMENT</div><p>Advance the season one phase at a time. Finalization archives the season.</p><div class="community-note">Current phase: '+esc(season.phase)+'</div><div class="row"><button data-gc-phase="nominations">Open nominations</button><button data-gc-phase="judging">Begin judging</button><button data-gc-phase="voting">Open voting</button><button data-gc-phase="closed">Close voting</button><button data-gc-finalize>Finalize & archive</button></div><p id="gc-admin-status" class="community-note"></p></article>';
+          if(pending.length)h+='<article class="community-card"><div class="community-meta">PENDING NOMINATIONS</div>'+pending.map(n=>'<div class="community-card"><h3>'+esc(labels[n.nominee_user_id]||"Member")+' · '+esc(n.award_category)+'</h3><p>'+esc(n.statement)+'</p><button data-gc-review="approved" data-gc-id="'+esc(n.id)+'">Approve</button> <button data-gc-review="rejected" data-gc-id="'+esc(n.id)+'">Reject</button></div>').join("")+'</article>';
+          h+='<article class="community-card"><h3>Assign a judge</h3><form id="gc-judge-search" class="community-form"><label>Member name or username<input name="q" minlength="2" required></label><button>Search</button></form><div id="gc-judge-results"></div></article>';
+        }
+        panel.innerHTML=h;
+        panel.querySelector("#gc-find")?.addEventListener("click",async()=>{const d=new FormData(panel.querySelector("#gc-nominate")),q=String(d.get("q")).trim().replace(/[,%()]/g,"");const out=panel.querySelector("#gc-members");const r=await db.from("member_profiles").select("user_id,display_name,username").eq("is_private",false).eq("profile_visibility","public").neq("user_id",user.id).or("display_name.ilike.%"+q+"%,username.ilike.%"+q+"%").limit(15);out.innerHTML=(r.data||[]).map(p=>'<button type="button" data-gc-member="'+esc(p.user_id)+'">'+esc(p.display_name||p.username||"Member")+'</button>').join("")||'<p class="community-note">No public profiles found.</p>';out.querySelectorAll("[data-gc-member]").forEach(b=>b.onclick=()=>{panel.querySelector('[name="nominee"]').value=b.dataset.gcMember;out.textContent="Selected: "+b.textContent;});});
+        panel.querySelector("#gc-nominate")?.addEventListener("submit",async e=>{e.preventDefault();const d=new FormData(e.currentTarget),nominee=String(d.get("nominee")||"");const out=panel.querySelector("#gc-nom-status");if(!nominee){out.textContent="Search and select a public member first.";return;}const r=await db.from("community_golden_crow_nominations").insert({award_year:year,award_category:String(d.get("category")),nominee_user_id:nominee,nominator_user_id:user.id,statement:String(d.get("statement")).trim(),status:"pending"});out.textContent=r.error?r.error.message:"Nomination submitted for review.";if(!r.error)await render();});
+        panel.querySelectorAll("[data-gc-vote]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await db.from("community_golden_crow_votes").insert({nomination_id:b.dataset.gcVote,voter_user_id:user.id});if(r.error){b.disabled=false;b.textContent=r.error.code==="23505"?"Already voted":"Vote failed";b.title=r.error.message;return;}await render();});
+        panel.querySelectorAll("[data-gc-score]").forEach(form=>form.onsubmit=async e=>{e.preventDefault();const d=new FormData(form),r=await db.rpc("community_golden_crow_submit_judging_score",{p_nomination_id:form.dataset.gcScore,p_score:Number(d.get("score")),p_rationale:String(d.get("rationale")).trim()});const p=document.createElement("p");p.className="community-note";p.textContent=r.error?r.error.message:"Judging score saved.";form.append(p);});
+        panel.querySelectorAll("[data-gc-review]").forEach(b=>b.onclick=async()=>{b.disabled=true;const r=await db.rpc("community_golden_crow_review_nomination",{p_nomination_id:b.dataset.gcId,p_status:b.dataset.gcReview,p_note:null});if(r.error){b.disabled=false;b.title=r.error.message;return;}await render();});
+        panel.querySelectorAll("[data-gc-phase]").forEach(b=>b.onclick=async()=>{const r=await db.rpc("community_golden_crow_set_phase",{p_year:year,p_phase:b.dataset.gcPhase});const p=panel.querySelector("#gc-admin-status");if(r.error){p.textContent=r.error.message;return;}await render();});
+        panel.querySelector("[data-gc-finalize]")?.addEventListener("click",async()=>{const r=await db.rpc("community_golden_crow_finalize_season",{p_year:year});const p=panel.querySelector("#gc-admin-status");if(r.error){p.textContent=r.error.message;return;}p.textContent="Archived. "+Number(r.data||0)+" results created.";await render();});
+        panel.querySelector("#gc-judge-search")?.addEventListener("submit",async e=>{e.preventDefault();const q=String(new FormData(e.currentTarget).get("q")).trim().replace(/[,%()]/g,"");const out=panel.querySelector("#gc-judge-results");const r=await db.from("member_profiles").select("user_id,display_name,username").eq("is_private",false).neq("user_id",user.id).or("display_name.ilike.%"+q+"%,username.ilike.%"+q+"%").limit(15);out.innerHTML=(r.data||[]).map(p=>'<div class="side-stat"><span>'+esc(p.display_name||"Member")+'</span><button data-gc-assign="'+esc(p.user_id)+'">Assign</button></div>').join("")||'<p class="community-note">No visible profiles found.</p>';out.querySelectorAll("[data-gc-assign]").forEach(b=>b.onclick=async()=>{const a=await db.rpc("community_golden_crow_assign_judge",{p_year:year,p_user_id:b.dataset.gcAssign});b.textContent=a.error?"Failed":"Assigned";b.disabled=!a.error;if(a.error)b.title=a.error.message;});});
+      }
+      box.querySelector("#gc-season").addEventListener("change",render);
+      await render();
     }
 
     async function loadGroups() {
