@@ -71,3 +71,14 @@ Pull request: #83 (draft; do not merge or deploy as part of this checklist).
 ## Sign-off
 
 Record the date, tester role (not credentials), browser, test data IDs, pass/fail result, and sanitized error text for each executed test. Never put passwords, access tokens, service-role keys, or personal volunteer data in this document.
+
+## Mentor profile change workflow
+
+- [ ] New mentor applicant submits a profile change request; it remains pending and is not publicly listed.
+- [ ] Approved mentor submits a profile edit; the active public profile remains unchanged while the request is pending.
+- [ ] A member cannot read or modify another member's profile change request.
+- [ ] A member cannot approve or decline their own request.
+- [ ] Moderator approves a pending request; profile changes are applied and the mentor is active in the directory.
+- [ ] Moderator declines a pending request; existing active profile remains unchanged.
+- [ ] A member cannot submit a second pending request while one is already awaiting review.
+- [ ] A member can submit a new request after the prior request is approved or declined.
