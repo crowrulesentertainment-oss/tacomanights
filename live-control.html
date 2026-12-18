@@ -24,7 +24,8 @@
 <script src="assets/js/tacoma-data.js" defer></script>
 <script>
 (() => {
- const sb=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-");
+ const sb=window.TACOMA_SUPABASE;
+ if(!sb){console.error("Tacoma Nights Supabase client is unavailable.");return;}
  const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  let currentUser=null, scheduleRows=[];
  const msg=(id,text,type="")=>{const el=$(id);el.textContent=text;el.className="message"+(type?" "+type:"");};
@@ -37,7 +38,7 @@
  function signedOut(){currentUser=null;show("login-panel");hide("admin-app")}
  async function checkAdmin(session){
   if(!session?.user){signedOut();return}
-  const {data,error}=await sb.from("back_deck_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
+  const {data,error}=await sb.from("tn_site_admins").select("user_id").eq("user_id",session.user.id).maybeSingle();
   if(error){signedOut();msg("login-message","Unable to verify administrator access: "+error.message,"error");return}
   if(!data){signedOut();msg("login-message","This account is signed in but is not listed as a Back Deck Live administrator. Access denied.","error");await sb.auth.signOut();return}
   setApp(session.user);
