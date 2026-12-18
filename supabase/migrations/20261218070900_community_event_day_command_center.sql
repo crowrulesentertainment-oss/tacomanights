@@ -22,9 +22,6 @@ create policy "Hosts remove event staff" on public.community_event_checkin_staff
 create policy "Assigned staff read assigned events" on public.community_events for select to authenticated using (
  exists(select 1 from public.community_event_checkin_staff s where s.event_id=community_events.id and s.user_id=(select auth.uid()))
 );
-create policy "Assigned staff create check-ins" on public.community_event_checkins for insert to authenticated with check (
- checked_in_by=(select auth.uid()) and exists(select 1 from public.community_event_checkin_staff s where s.event_id=community_event_checkins.event_id and s.user_id=(select auth.uid()))
-);
 create or replace function public.scan_community_event_ticket(p_event_id uuid,p_token text)
 returns jsonb language plpgsql security definer set search_path=''
 as $function$
