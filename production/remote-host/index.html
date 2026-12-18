@@ -134,12 +134,12 @@
    <form id="upload-form" class="panel">
     <label class="field">Assignment<select id="upload-assignment" required><option value="">Choose one of your assignments</option></select></label>
     <label class="field">Submission title<input id="upload-title" required maxlength="180" placeholder="e.g. The Cool Perspective — Episode 02"></label>
-    <label class="field">Recording file<input id="upload-file" type="file" required accept="video/*,audio/*,image/*,.pdf,.doc,.docx,.txt"></label>
+    <label class="field">Recording files<input id="upload-file" type="file" required multiple accept="video/*,audio/*,image/*,.pdf,.doc,.docx,.txt"></label><p class="file-note">Select multiple clips, camera angles, audio tracks, or supporting files. Files are uploaded one at a time under the same segment submission.</p>
     <label class="field">Notes for the producer<textarea id="upload-notes" rows="4" maxlength="3000" placeholder="Add context, timestamps, alternate takes, or anything the editor should know."></textarea></label>
     <section class="panel" id="segment-preview" aria-live="polite" style="padding:16px;background:#0d0e14">
      <div class="eyebrow">PRE-SUBMISSION REVIEW</div><h3>SEGMENT UPLOAD PREVIEW</h3>
-     <p class="file-note">Select a recording to preview it here before sending it to production. Previewing does not upload or share your file.</p>
-     <div class="preview-stage" id="segment-preview-stage"><div class="preview-placeholder">Your selected segment preview will appear here.</div></div>
+     <p class="file-note">Select one or more recordings to preview them here before sending them to production. Previewing does not upload or share your file.</p>
+     <div class="preview-stage" id="segment-preview-stage"><div class="preview-placeholder">Your selected segment previews will appear here.</div></div>
      <div class="preview-meta" id="segment-preview-meta"><span>No file selected.</span></div>
      <div class="preview-actions"><button class="btn ghost" type="button" id="segment-preview-clear" disabled>CLEAR PREVIEW</button></div>
     </section>
@@ -324,7 +324,7 @@ function renderAdminDownloads(){
  const box=$("admin-download-list"),term=($("admin-download-search").value||"").trim().toLowerCase();
  const rows=adminUploads.filter(x=>[x.title,x.original_filename,x.uploader_name,x.uploader_email,x.episode_number].some(v=>String(v||"").toLowerCase().includes(term)));
  if(!rows.length){box.innerHTML='<div class="empty"><strong>NO MATCHING SUBMISSIONS</strong>Try another search or refresh the media index.</div>';return;}
- box.innerHTML=rows.map(x=>'<article class="upload-card"><div class="upload-top"><div><span class="eyebrow">CREW SUBMISSION · '+safe(new Date(x.created_at).toLocaleString())+'</span><h3>'+safe(x.title||"Untitled submission")+'</h3><p>'+safe(x.original_filename||"Production file")+' · '+safe(formatBytes(x.file_size))+'</p><p><b>Crew:</b> '+safe(x.uploader_name||x.uploader_email||x.uploader_id||"Unknown member")+'</p><p><b>Episode:</b> '+safe(x.episode_number||"Not linked")+' · <b>Assignment:</b> '+safe(x.assignment_title||"Not linked")+'</p></div>'+statusTag(x.status)+'</div>'+(x.notes?'<p><b>Host notes:</b> '+safe(x.notes)+'</p>':"")+(x.producer_note?'<div class="notice"><b>PRODUCER FEEDBACK</b><br>'+safe(x.producer_note).replace(/\n/g,"<br>")+'</div>':"")+'<div class="media-actions"><button class="btn secondary" data-admin-preview="'+safe(x.id)+'">PREVIEW FILE</button><button class="btn" data-admin-download="'+safe(x.id)+'">DOWNLOAD FILE ↗</button></div><div class="submission-preview" id="admin-preview-'+safe(x.id)+'" hidden></div><p class="file-note" id="admin-download-note-'+safe(x.id)+'"></p></article>').join("");
+ box.innerHTML=rows.map(x=>'<article class="upload-card"><div class="upload-top"><div><span class="eyebrow">CREW SUBMISSION · '+safe(new Date(x.created_at).toLocaleString())+'</span><h3>'+safe(x.title||"Untitled submission")+'</h3><p>'+safe(x.original_filename||"Production file")+' · '+safe(formatBytes(x.file_size))+'</p><p><b>Crew:</b> '+safe(x.uploader_name||x.uploader_email||x.uploader_id||"Unknown member")+'</p><p><b>Episode:</b> '+safe(x.episode_number||"Not linked")+' · <b>Assignment:</b> '+safe(x.assignment_title||"Not linked")+'</p></div>'+statusTag(x.status)+'</div>'+(x.notes?'<p><b>Host notes:</b> '+safe(x.notes)+'</p>':"")+(x.producer_note?'<div class="notice"><b>PRODUCER FEEDBACK</b><br>'+safe(x.producer_note).replace(/\n/g,"<br>")+'</div>':"")+'<div class="media-actions"><button class="btn secondary" data-admin-preview="'+safe(x.id)+'">PREVIEW FILE</button><button class="btn" data-admin-download="'+safe(x.id)+'">DOWNLOAD FILE ↗</button><button class="btn secondary" data-admin-delete="+safe(x.id)+" style="border-color:#8a3d4b;color:#ff9ba8">DELETE FILE</button></div><div class="submission-preview" id="admin-preview-'+safe(x.id)+'" hidden></div><p class="file-note" id="admin-download-note-'+safe(x.id)+'"></p></article>').join("");
  box.querySelectorAll("[data-admin-preview]").forEach(b=>b.addEventListener("click",async()=>{
   const x=adminUploads.find(v=>v.id===b.dataset.adminPreview);if(!x)return;
   const stage=$("admin-preview-"+x.id);b.disabled=true;b.textContent="PREPARING PREVIEW…";
@@ -347,6 +347,16 @@ function renderAdminDownloads(){
   finally{b.disabled=false;b.textContent="DOWNLOAD FILE ↗";}
  }));
 }
+$("admin-download-list").addEventListener("click",async event=>{
+ const button=event.target.closest("[data-admin-delete]");if(!button)return;
+ if(currentProfile?.role!=="admin"){setStatus("admin-download-status","Administrator access is required.","error");return;}
+ const item=adminUploads.find(x=>x.id===button.dataset.adminDelete);if(!item)return;
+ const label=item.original_filename||item.title||"this file";
+ if(!confirm("Permanently delete "+label+" and its submission record? This cannot be undone."))return;
+ button.disabled=true;button.textContent="DELETING…";
+ try{await mediaRequest("delete-submission",{upload_id:item.id});adminUploads=adminUploads.filter(x=>x.id!==item.id);renderAdminDownloads();setStatus("admin-download-status","Deleted "+label+" from the media vault.","success");}
+ catch(error){button.disabled=false;button.textContent="DELETE FILE";setStatus("admin-download-status","Could not delete "+label+": "+friendlyError(error),"error");}
+});
 $("admin-download-refresh").addEventListener("click",loadAdminDownloads);
 $("admin-download-search").addEventListener("input",renderAdminDownloads);
 $("admin-configure-storage").addEventListener("click",async()=>{
@@ -357,35 +367,33 @@ $("admin-configure-storage").addEventListener("click",async()=>{
  finally{b.disabled=false;}
 });
 
-let segmentPreviewUrl=null;
+let segmentPreviewUrls=[];
 function clearSegmentPreview(){
- if(segmentPreviewUrl){URL.revokeObjectURL(segmentPreviewUrl);segmentPreviewUrl=null;}
- $("segment-preview-stage").innerHTML='<div class="preview-placeholder">Your selected segment preview will appear here.</div>';
- $("segment-preview-meta").innerHTML="<span>No file selected.</span>";
+ segmentPreviewUrls.forEach(url=>URL.revokeObjectURL(url));segmentPreviewUrls=[];
+ $("segment-preview-stage").innerHTML='<div class="preview-placeholder">Your selected segment previews will appear here.</div>';
+ $("segment-preview-meta").innerHTML="<span>No files selected.</span>";
  $("segment-preview-clear").disabled=true;
 }
 function previewSelectedSegment(){
- const file=$("upload-file").files?.[0];
- clearSegmentPreview();
- if(!file)return;
- const stage=$("segment-preview-stage"),meta=$("segment-preview-meta");
- const type=file.type||"";
- segmentPreviewUrl=URL.createObjectURL(file);
- if(type.startsWith("video/")){
-  const media=document.createElement("video");media.controls=true;media.playsInline=true;media.preload="metadata";media.src=segmentPreviewUrl;media.setAttribute("aria-label","Selected segment video preview");stage.replaceChildren(media);
- }else if(type.startsWith("audio/")){
-  const media=document.createElement("audio");media.controls=true;media.preload="metadata";media.src=segmentPreviewUrl;media.setAttribute("aria-label","Selected segment audio preview");stage.replaceChildren(media);
- }else if(type.startsWith("image/")){
-  const media=document.createElement("img");media.src=segmentPreviewUrl;media.alt="Selected segment image preview";stage.replaceChildren(media);
- }else{
-  stage.innerHTML='<div class="preview-placeholder"><strong>FILE SELECTED</strong><br>This file type does not have an inline preview. Confirm the file details below before uploading.</div>';
- }
- meta.innerHTML="<span><b>File:</b> "+safe(file.name)+"</span><span><b>Type:</b> "+safe(type||"Unknown / browser-detected")+"</span><span><b>Size:</b> "+safe(formatBytes(file.size))+"</span><span><b>Last modified:</b> "+safe(new Date(file.lastModified).toLocaleString())+"</span>";
+ clearSegmentPreview();const files=Array.from($("upload-file").files||[]);if(!files.length)return;
+ const stage=$("segment-preview-stage"),meta=$("segment-preview-meta"),cards=[];
+ files.forEach((file,index)=>{
+  const type=file.type||"",url=URL.createObjectURL(file);segmentPreviewUrls.push(url);
+  const card=document.createElement("div");card.style.cssText="padding:12px;border-bottom:1px solid #ffffff18";
+  const label=document.createElement("p");label.className="file-note";label.textContent=(index+1)+". "+file.name+" · "+formatBytes(file.size);card.appendChild(label);
+  if(type.startsWith("video/")){const el=document.createElement("video");el.controls=true;el.playsInline=true;el.preload="metadata";el.src=url;card.appendChild(el);}
+  else if(type.startsWith("audio/")){const el=document.createElement("audio");el.controls=true;el.preload="metadata";el.src=url;card.appendChild(el);}
+  else if(type.startsWith("image/")){const el=document.createElement("img");el.src=url;el.alt="Selected segment image preview";card.appendChild(el);}
+  else{const note=document.createElement("div");note.className="preview-placeholder";note.textContent="Preview unavailable for this file type.";card.appendChild(note);}
+  cards.push(card);
+ });
+ stage.replaceChildren(...cards);
+ meta.innerHTML=files.map((file,index)=>"<span><b>"+(index+1)+". "+safe(file.name)+"</b> · "+safe(file.type||"Unknown type")+" · "+safe(formatBytes(file.size))+"</span>").join("");
  $("segment-preview-clear").disabled=false;
 }
 $("upload-file").addEventListener("change",previewSelectedSegment);
 $("segment-preview-clear").addEventListener("click",()=>{$("upload-file").value="";clearSegmentPreview();});
-window.addEventListener("pagehide",()=>{if(segmentPreviewUrl)URL.revokeObjectURL(segmentPreviewUrl);});
+window.addEventListener("pagehide",()=>segmentPreviewUrls.forEach(url=>URL.revokeObjectURL(url)));
 function formatBytes(n){if(!n)return"File size unavailable";const u=["B","KB","MB","GB","TB"];let i=0,v=Number(n);while(v>=1024&&i<u.length-1){v/=1024;i++;}return v.toFixed(i?1:0)+" "+u[i];}
 function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
@@ -485,21 +493,33 @@ $("guest-signup-form").addEventListener("submit",async e=>{
 loadGuestAssignment().then(hasGuestAssignment=>{if(!hasGuestAssignment)return sb.auth.getSession().then(r=>openWorkspace(r.data.session));}).catch(error=>{setStatus("login-status","The portal could not initialize: "+friendlyError(error),"error");});
 $("upload-form").addEventListener("submit",async e=>{
  e.preventDefault();
- const assignment=assignments.find(x=>x.id===$("upload-assignment").value),file=$("upload-file").files[0];
- if(!assignment||!file){setStatus("upload-status","Choose an assignment and a recording file.","error");return;}
- if(file.size>50*1024*1024*1024){setStatus("upload-status","Files must be 50 GB or smaller.","error");return;}
- const btn=$("upload-btn");btn.disabled=true;setStatus("upload-status","Verifying assignment and preparing a secure CrowRules upload…");$("upload-progress").style.width="0%";$("upload-progress-label").textContent="Preparing secure upload…";
- let path=null;
- try{
-  const prepared=await mediaRequest("create-upload",{assignment_id:assignment.id,filename:file.name,mime_type:file.type||"application/octet-stream",file_size:file.size});path=prepared.path;
-  setStatus("upload-status","Uploading to CrowRules Entertainment Supabase Storage…");
-  await uploadResumable(file,prepared,(percent)=>{$("upload-progress").style.width=percent+"%";$("upload-progress-label").textContent="Resumable upload · "+percent+"% · "+formatBytes(file.size);});
-  setStatus("upload-status","File uploaded. Saving your Tacoma Nights submission record…");
-  const row=await sb.from("tn_production_uploads").insert({episode_id:assignment.episode_id,assignment_id:assignment.id,uploader_id:currentUser.id,title:$("upload-title").value.trim(),notes:$("upload-notes").value.trim()||null,storage_path:path,original_filename:file.name,mime_type:file.type||null,file_size:file.size,status:"submitted"}).select("id").single();
-  if(row.error)throw new Error("The file uploaded, but its submission record could not be saved: "+friendlyError(row.error));
-  path=null;$("upload-form").reset();clearSegmentPreview();$("upload-progress").style.width="100%";$("upload-progress-label").textContent="Upload complete · "+formatBytes(file.size);setStatus("upload-status","Your segment has been submitted and stored in CrowRules Entertainment Supabase.","success");await loadWorkspace();switchTab("submissions");
- }catch(error){if(path){try{await mediaRequest("delete-upload",{path});}catch(_){}}setStatus("upload-status","Upload failed: "+friendlyError(error),"error");}
- finally{btn.disabled=false;}
+ const assignment=assignments.find(x=>x.id===$("upload-assignment").value),files=Array.from($("upload-file").files||[]);
+ if(!assignment||!files.length){setStatus("upload-status","Choose an assignment and at least one recording file.","error");return;}
+ const oversized=files.find(file=>file.size>50*1024*1024*1024);
+ if(oversized){setStatus("upload-status",oversized.name+" exceeds the 50 GB per-file limit.","error");return;}
+ const btn=$("upload-btn");btn.disabled=true;const title=$("upload-title").value.trim(),notes=$("upload-notes").value.trim()||null;
+ const succeeded=[],failed=[],totalBytes=files.reduce((sum,file)=>sum+file.size,0);let completedBytes=0;
+ $("upload-progress").style.width="0%";$("upload-progress-label").textContent="Preparing "+files.length+" file(s)…";
+ for(let index=0;index<files.length;index++){
+  const file=files[index];let path=null;
+  try{
+   setStatus("upload-status","Preparing file "+(index+1)+" of "+files.length+": "+file.name);
+   const prepared=await mediaRequest("create-upload",{assignment_id:assignment.id,filename:file.name,mime_type:file.type||"application/octet-stream",file_size:file.size});path=prepared.path;
+   await uploadResumable(file,prepared,percent=>{
+    const overall=totalBytes?Math.round((completedBytes+file.size*percent/100)/totalBytes*100):0;
+    $("upload-progress").style.width=overall+"%";$("upload-progress-label").textContent="File "+(index+1)+" of "+files.length+" · "+overall+"% overall · "+file.name;
+   });
+   const row=await sb.from("tn_production_uploads").insert({episode_id:assignment.episode_id,assignment_id:assignment.id,uploader_id:currentUser.id,title:files.length>1?title+" — "+file.name:title,notes,storage_path:path,original_filename:file.name,mime_type:file.type||null,file_size:file.size,status:"submitted"}).select("id").single();
+   if(row.error)throw new Error("Submission record could not be saved: "+friendlyError(row.error));
+   path=null;succeeded.push(file.name);
+  }catch(error){if(path){try{await mediaRequest("delete-upload",{path});}catch(cleanupError){console.warn("Temporary upload cleanup failed",cleanupError);}}failed.push(file.name+": "+friendlyError(error));}
+  completedBytes+=file.size;$("upload-progress").style.width=(totalBytes?Math.round(completedBytes/totalBytes*100):100)+"%";
+ }
+ btn.disabled=false;
+ if(succeeded.length){$("upload-form").reset();clearSegmentPreview();await loadWorkspace();switchTab("submissions");}
+ $("upload-progress-label").textContent=succeeded.length+" of "+files.length+" file(s) submitted.";
+ if(failed.length)setStatus("upload-status",succeeded.length+" file(s) submitted. "+failed.length+" failed: "+failed.join(" | "),"error");
+ else setStatus("upload-status","All "+succeeded.length+" file(s) were submitted successfully for this segment.","success");
 });
 
 </script>
