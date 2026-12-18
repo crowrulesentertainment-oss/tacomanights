@@ -1418,7 +1418,7 @@ function mcOpenModal(id){
  button.disabled=false;if(result.error){alert("Save failed: "+result.error.message);return;}closeModal();if(id==="show-modal"){await mcLoadShows();await mcLoadEpisodes();}if(id==="segment-modal")mcLoadSegments();if(id==="episode-modal")mcLoadEpisodes();if(id==="calendar-modal")mcLoadCalendar();
  };
 }
-openModal=mcMissionControlOpenModal;
+window.openModal=mcMissionControlOpenModal;
 async function mcLoadAll(){
  if(!mcUser)return;
  const jobs=[];
