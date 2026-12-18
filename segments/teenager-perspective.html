@@ -85,6 +85,61 @@
 @media(max-width:650px){.youth-hero{min-height:700px}.youth-hero-content{width:calc(100% - 36px);padding:85px 0 100px}.youth-hero-shade{background:linear-gradient(90deg,rgba(5,7,12,.9),rgba(5,7,12,.48)),linear-gradient(0deg,#08090d 0%,transparent 58%)}.youth-facts{grid-template-columns:1fr;margin:0 18px}.youth-facts>div{border-right:0;border-bottom:1px solid #ffffff18;padding:17px 20px}.youth-facts>div:last-child{border-bottom:0}.youth-topic-grid{grid-template-columns:1fr}.youth-topic-grid article{min-height:0}.youth-archive-head{display:block}.youth-archive-head>p{margin-top:18px}.youth-archive-panel{grid-template-columns:1fr}.youth-archive-art{min-height:210px}.youth-host{grid-template-columns:1fr;text-align:center;justify-items:center;padding:30px 22px}.youth-credit{left:15px;right:15px;font-size:.54rem}.youth-nav{gap:16px}}
 </style>
 <style>
+/* Youth-forward visual refresh: editorial energy layered over real Lakewood imagery. */
+:root{--youth-pop:#70d9e8;--youth-hot:#ff526d;--youth-gold:#f0c879}
+.youth-hero{min-height:min(860px,calc(100svh - 76px));isolation:isolate}
+.youth-hero-photo{background-position:center 48%;filter:saturate(1.12) contrast(1.05)}
+.youth-hero:before{content:"253";position:absolute;z-index:1;right:-.035em;bottom:-.23em;font-size:clamp(13rem,34vw,34rem);font-weight:1000;line-height:.8;letter-spacing:-.1em;color:#ffffff0b;pointer-events:none}
+.youth-hero-shade{background:linear-gradient(90deg,rgba(5,7,12,.92),rgba(5,7,12,.58) 52%,rgba(5,7,12,.08)),linear-gradient(0deg,#08090d 0%,transparent 62%)}
+.youth-kicker{color:var(--youth-pop);letter-spacing:.22em}
+.youth-hero .youth-kicker:before{content:"";display:inline-block;width:27px;height:3px;background:var(--youth-hot);vertical-align:middle;margin:0 10px 3px 0}
+.youth-hero h1{font-size:clamp(3.65rem,10.2vw,9rem);text-shadow:0 8px 40px #0009}
+.youth-hero h1 em{color:var(--youth-hot)}
+.youth-deck{max-width:620px;font-weight:550}
+.youth-location{color:var(--youth-pop)}
+.youth-location span{color:var(--youth-hot)}
+.youth-monogram{border:2px solid var(--youth-pop);color:var(--youth-pop);box-shadow:0 0 0 6px #70d9e815}
+.youth-hostline{margin:26px 0}
+.youth-hostline small{color:var(--youth-pop)}
+.youth-hero .btn-red,.teen-contact .btn-red{background:var(--youth-hot);border-color:var(--youth-hot);color:#090a10;font-weight:950}
+.youth-hero .btn-outline{border-color:#70d9e899;color:#f4f7f8}
+.youth-facts{max-width:1180px;border-radius:0 0 16px 16px;overflow:hidden;box-shadow:0 18px 45px #0005}
+.youth-facts>div{background:linear-gradient(145deg,#171a24,#101117)}
+.youth-facts small{color:var(--youth-pop)}
+.youth-story{padding-top:110px;padding-bottom:110px}
+.youth-story h2,.youth-topics h2,.youth-host h2,.youth-archive h2,.youth-cta h2{letter-spacing:-.055em}
+.youth-story-image{border-radius:18px;overflow:hidden;box-shadow:14px 14px 0 #70d9e81c,0 25px 60px #0008}
+.youth-topics{background:radial-gradient(ellipse at 85% 0%,#25424a55,transparent 38%),linear-gradient(135deg,#11131a,#171018)}
+.youth-topic-grid article{border-radius:13px;position:relative;overflow:hidden;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.youth-topic-grid article:after{content:"";position:absolute;left:0;top:0;width:4px;height:100%;background:var(--youth-hot);opacity:.85}
+.youth-topic-grid article:nth-child(even):after{background:var(--youth-pop)}
+.youth-topic-grid article:hover{transform:translateY(-5px);border-color:#70d9e866;background:#151b23}
+.youth-topic-grid article>span,.youth-pathway .number{color:var(--youth-pop)}
+.youth-pathways{background:radial-gradient(circle at 90% 12%,#24414a55,transparent 35%),radial-gradient(circle at 8% 90%,#64203944,transparent 35%),#0b0d13}
+.youth-pathway{border-radius:13px;position:relative;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+.youth-pathway:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--youth-hot),var(--youth-pop))}
+.youth-pathway:hover{transform:translateY(-4px);border-color:#70d9e877}
+.youth-safety{border-radius:16px;background:linear-gradient(120deg,#19151d,#111720);border-color:#70d9e855}
+.youth-safety .youth-kicker{color:var(--youth-pop)}
+.youth-safety li::marker{color:var(--youth-hot)}
+.youth-host{border-radius:18px;background:radial-gradient(circle at 90% 10%,#24414a66,transparent 40%),linear-gradient(120deg,#17151b,#10131b);border-color:#70d9e855}
+.youth-host-badge{border:2px solid var(--youth-pop);color:var(--youth-pop);box-shadow:0 0 0 9px #70d9e812}
+.youth-archive{background:radial-gradient(ellipse at 10% 0%,#64203933,transparent 35%),#0d0e14}
+.youth-clip-card{border-radius:16px;box-shadow:0 22px 55px #0007}
+.youth-archive-label{color:var(--youth-pop);border-color:#70d9e877}
+.youth-clip-details .youth-archive-foot a{color:var(--youth-pop)}
+.teen-contact{border-radius:18px;background:radial-gradient(ellipse at 95% 0%,#24414a55,transparent 45%),linear-gradient(145deg,#15151d,#0e0f14);border-top:3px solid var(--youth-pop);box-shadow:0 20px 55px #0006}
+.teen-contact .youth-kicker{color:var(--youth-pop)}
+.teen-contact h2{font-size:clamp(2.3rem,5vw,4rem);letter-spacing:-.055em;line-height:.98}
+.teen-contact input,.teen-contact textarea{border-radius:9px}
+.teen-contact input:focus,.teen-contact textarea:focus{outline-color:var(--youth-pop)}
+.youth-cta{background:radial-gradient(ellipse at 50% 0%,#24414a55,transparent 55%),linear-gradient(180deg,#101117,#171018)}
+.youth-cta .youth-kicker{color:var(--youth-pop)}
+.youth-nav{border-top-color:#70d9e833}
+@media(prefers-reduced-motion:reduce){.youth-topic-grid article,.youth-pathway{transition:none}.youth-topic-grid article:hover,.youth-pathway:hover{transform:none}}
+@media(max-width:650px){.youth-hero:before{font-size:15rem;right:-.06em;bottom:-.1em}.youth-facts{border-radius:12px}.youth-story{padding-top:70px;padding-bottom:70px}}
+</style>
+<style>
 .teen-contact{max-width:980px;margin:0 auto;padding:clamp(28px,5vw,58px) 22px;background:linear-gradient(145deg,#15151d,#0e0f14);border:1px solid rgba(255,255,255,.12);border-top:3px solid #a51f35}
 .teen-contact .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .teen-contact .wide{grid-column:1/-1}
