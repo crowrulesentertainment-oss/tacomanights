@@ -427,7 +427,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
     <section class="view" id="view-shows">
       <div class="page-head">
         <div><span class="eyebrow">PROGRAMMING MANAGEMENT</span><h1>Show Management</h1><p>Manage the two flagship shows and their programming identity.</p></div>
-        <button class="btn" onclick="openModal('show-modal')">＋ Add Show</button>
+        <div class="toolbar"><button class="btn secondary" id="shows-refresh" type="button">↻ Refresh</button><button class="btn" onclick="openModal('show-modal')">＋ Add Show</button></div>
       </div>
       <div id="show-list" class="grid two-col"><div class="empty">Loading show records from Supabase…</div></div>
       <div class="notice">Show records are stored in the primary Tacoma Nights database. Changes are controlled by your Show Management page permissions.</div>
