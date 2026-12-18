@@ -1588,7 +1588,7 @@ const mcLoadContributorsOriginal=mcLoadContributors;
 mcLoadContributors=async function(){await mcLoadContributorsOriginal();await Promise.allSettled([mcLoadRemoteHostApplications(),mcLoadRemoteHostMembers()]);};
 let mcRemoteApps=[],mcRemoteMembers=[];
 async function mcLoadRemoteHostApplications(){
- const box=byId("rh-app-list");if(!box)return;
+ const box=byId("rh-app-list");if(!box)return;if(!mcCan("submissions","view")){box.className="empty";box.textContent="Your role does not include Remote Host application review.";return;}
  const r=await sb.from("tn_submissions").select("id,submission_type,submitter_name,submitter_email,title,message,metadata,status,created_at").eq("submission_type","remote_host_application").order("created_at",{ascending:false}).limit(300);
  if(r.error){box.className="empty";box.textContent="Applications unavailable: "+r.error.message;return;}
  mcRemoteApps=r.data||[];
