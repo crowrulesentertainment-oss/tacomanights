@@ -279,7 +279,7 @@ $("mark-all-notifications").addEventListener("click",async()=>{if(!user)return;c
 
 let gcaSeasons=[],gcaCategories=[],gcaNominations=[],gcaIsAdmin=false,gcaJudge=false,gcaCurrentYear=null;
 function gcaProfileName(p){return p?.display_name||p?.username||"Community member"}
-async function gcaProfiles(ids){const unique=[...new Set(ids.filter(Boolean))];if(!unique.length)return{};const {data}=await db.from("community_profiles").select("user_id,id,display_name,username,avatar_url").in("user_id",unique);const map={};(data||[]).forEach(p=>{map[p.user_id||p.id]=p});return map}
+async function gcaProfiles(ids){const unique=[...new Set(ids.filter(Boolean))];if(!unique.length)return{};const {data}=await db.from("community_profiles").select("user_id,id,display_name,username,avatar_url").in("id",unique);const map={};(data||[]).forEach(p=>{map[p.id]=p});return map}
 async function loadAwards(){
  const adminCheck=user?await db.rpc("crowrules_is_admin"):{data:false};gcaIsAdmin=adminCheck.data===true;
  $("gca-admin").classList.toggle("community-hidden",!gcaIsAdmin);
