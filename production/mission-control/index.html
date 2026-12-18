@@ -429,31 +429,8 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
         <div><span class="eyebrow">PROGRAMMING MANAGEMENT</span><h1>Show Management</h1><p>Manage the two flagship shows and their programming identity.</p></div>
         <button class="btn" onclick="openModal('show-modal')">＋ Add Show</button>
       </div>
-      <div class="grid two-col">
-        <div class="card">
-          <span class="pill red">FLAGSHIP SHOW 01</span>
-          <h2 style="margin-top:15px">Tacoma Nights</h2>
-          <p>Friday · 7:00 PM Pacific</p>
-          <div class="list">
-            <div class="list-row"><span>Season</span><strong>Season 2 · 2027</strong></div>
-            <div class="list-row"><span>Premiere</span><strong>January 15, 2027</strong></div>
-            <div class="list-row"><span>Primary region</span><strong>Tacoma / Pierce County</strong></div>
-          </div>
-          <button class="btn" style="margin-top:15px" onclick="showView('episodes')">Manage Episodes</button>
-        </div>
-        <div class="card">
-          <span class="pill gold">FLAGSHIP SHOW 02</span>
-          <h2 style="margin-top:15px">Back Deck Live</h2>
-          <p>Saturday · 3:00 PM Pacific</p>
-          <div class="list">
-            <div class="list-row"><span>Format</span><strong>Live conversation</strong></div>
-            <div class="list-row"><span>Programming</span><strong>Weekly</strong></div>
-            <div class="list-row"><span>Primary region</span><strong>South Sound / PNW</strong></div>
-          </div>
-          <button class="btn" style="margin-top:15px" onclick="showView('episodes')">Manage Episodes</button>
-        </div>
-      </div>
-      
+      <div id="show-list" class="grid two-col"><div class="empty">Loading show records from Supabase…</div></div>
+      <div class="notice">Show records are stored in the primary Tacoma Nights database. Changes are controlled by your Show Management page permissions.</div>
     </section>
 
     <!-- SEGMENTS -->
@@ -479,7 +456,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
         </div>
         <div class="table-wrap">
           <table><thead><tr><th>EPISODE</th><th>SHOW</th><th>STATUS</th><th>UPDATED</th><th>ACTIONS</th></tr></thead>
-          <tbody id="episode-table"><tr><td colspan="4">Episode records will appear when connected to the existing database.</td></tr></tbody></table>
+          <tbody id="episode-table"><tr><td colspan="5">Loading episode records…</td></tr></tbody></table>
         </div>
       </div>
     </section>
@@ -508,7 +485,12 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
         <button class="btn" onclick="openModal('contributor-modal')">＋ Invite Contributor</button>
       </div>
       <div class="grid stats">
-        <div class="card"><div class="stat-label">TEAM MEMBERS</div><div class="stat-number">—</div></div>
+        <div class="card"><div class="stat-label">TEAM MEMBERS</div><div class="stat-number" id="contributor-count">—</div></div>
+        <div class="card"><div class="stat-label">ACTIVE ASSIGNMENTS</div><div class="stat-number" id="contributor-assignment-count">—</div></div>
+        <div class="card"><div class="stat-label">PENDING INVITATIONS</div><div class="stat-number" id="contributor-pending-count">—</div></div>
+        <div class="card"><div class="stat-label">OPEN OPPORTUNITIES</div><div class="stat-number" id="contributor-opportunity-count">—</div></div>
+      </div>
+      <div class="card"><div class="stat-label">TEAM MEMBERS</div><div class="stat-number">—</div></div>
         <div class="card"><div class="stat-label">ACTIVE ASSIGNMENTS</div><div class="stat-number">—</div></div>
         <div class="card"><div class="stat-label">PENDING INVITATIONS</div><div class="stat-number">—</div></div>
         <div class="card"><div class="stat-label">OPEN OPPORTUNITIES</div><div class="stat-number">—</div></div>
@@ -680,16 +662,17 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
     <section class="view" id="view-approvals">
       <div class="page-head">
         <div><span class="eyebrow">EDITORIAL CONTROL</span><h1>Editorial & Approvals</h1><p>Review content and homepage changes before release.</p></div>
+        <button class="btn" id="approval-create" onclick="openModal('approval-modal')">＋ Submit for Review</button>
       </div>
       <div class="grid three-col">
-        <div class="card"><div class="stat-label">AWAITING REVIEW</div><div class="stat-number">—</div></div>
-        <div class="card"><div class="stat-label">APPROVED</div><div class="stat-number">—</div></div>
-        <div class="card"><div class="stat-label">RETURNED FOR EDITS</div><div class="stat-number">—</div></div>
+        <div class="card"><div class="stat-label">AWAITING REVIEW</div><div class="stat-number" id="approval-pending-count">—</div></div>
+        <div class="card"><div class="stat-label">APPROVED</div><div class="stat-number" id="approval-approved-count">—</div></div>
+        <div class="card"><div class="stat-label">RETURNED FOR EDITS</div><div class="stat-number" id="approval-revision-count">—</div></div>
       </div>
       <div class="card" style="margin-top:17px">
         <h2>Approval Queue</h2>
-        <p>Use the existing producer approvals and release-control workflow.</p>
-        <div id="approval-list" class="empty">Approval queue will appear when connected to the existing release-control records.</div>
+        <p>Review requests are stored in the editorial approval queue. Reviewer actions are protected by the approvals page permission.</p>
+        <div id="approval-list" class="empty">Loading approval queue…</div>
       </div>
     </section>
 
