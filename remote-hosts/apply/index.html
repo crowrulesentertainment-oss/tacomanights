@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="Apply to become a Tacoma Nights remote host. Tell our production team about your interests, experience, availability, and segment ideas.">
+<meta property="og:title" content="Remote Host Application | Tacoma Nights">
+<meta property="og:description" content="Share your voice and apply to join the Tacoma Nights remote host network.">
+<title>Remote Host Application | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090d;--panel:#12131a;--panel2:#1a1b23;--red:#bd263b;--red2:#e34a60;--gold:#d7b66c;--white:#f7f5f2;--muted:#a5a5ae;--line:#ffffff20}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.65 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(980px,calc(100% - 36px));margin:auto}h1,h2,h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;line-height:.95;margin:0}h1{font-size:clamp(3.6rem,9vw,6.7rem)}h1 span{color:var(--red2)}h2{font-size:2.4rem}.topline{height:4px;background:linear-gradient(90deg,var(--red),var(--gold),#c5ccd5)}header{border-bottom:1px solid var(--line);background:#08090df2}.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:1.25rem;font-weight:900;letter-spacing:.05em}.brand small{display:block;color:var(--gold);font-size:.52rem;letter-spacing:.18em}.nav a:last-child{color:var(--gold);font-size:.72rem;font-weight:800;text-transform:uppercase}.intro{padding:68px 0 30px}.eyebrow{color:var(--gold);font-size:.7rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.intro p{max-width:740px;color:#c4c6cc}.form-shell{padding:30px;background:linear-gradient(145deg,#191a22,#101117);border:1px solid var(--line);margin:25px 0 70px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:.75rem;font-weight:800;color:#e3e3e7;letter-spacing:.04em}input,select,textarea{width:100%;background:#090a0f;border:1px solid #ffffff2a;border-radius:2px;color:white;padding:13px 14px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px #d7b66c20}textarea{resize:vertical;min-height:115px}input::placeholder,textarea::placeholder{color:#777b84}.hint{color:var(--muted);font-size:.78rem;margin:0}.check{display:flex;align-items:flex-start;gap:10px;font-size:.82rem;color:#d0d1d5}.check input{width:auto;margin-top:5px;accent-color:var(--red)}.check label{font-weight:500;letter-spacing:0}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.btn{min-height:50px;padding:13px 22px;border:1px solid var(--red);background:var(--red);color:white;font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.status{min-height:24px;color:var(--gold);font-size:.9rem}.notice{border-left:3px solid var(--gold);background:#d7b66c12;padding:16px 18px;color:#d6d1c5;font-size:.85rem;margin:20px 0}.honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}.footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}.footer a{color:var(--gold)}@media(max-width:680px){.form-shell{padding:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.nav{padding:14px 0}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="wrap nav"><a class="brand" href="../../home.html">TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></a><a href="../">← Remote host introduction</a></div></header>
+<main class="wrap">
+<section class="intro"><p class="eyebrow">Tacoma Nights · Remote Host Network</p><h1>REMOTE HOST<br><span>APPLICATION.</span></h1><p>We appreciate your interest in joining Tacoma Nights. Tell us a little about yourself, what you would like to host, and how you would like to contribute. Our production team will review your application and contact you if there is a potential fit.</p><div class="notice"><strong>Before you apply:</strong> These opportunities are currently volunteer-first and unpaid. Future paid roles may be considered as the company grows, but are not guaranteed. Submission is an application for consideration, not an offer of employment or a guarantee of acceptance.</div></section>
+<section class="form-shell"><form id="remote-host-application" novalidate>
+<div class="form-grid">
+<div class="field"><label for="app-name">Full name *</label><input id="app-name" name="name" required maxlength="120" autocomplete="name" placeholder="Your full name"></div>
+<div class="field"><label for="app-email">Email address *</label><input id="app-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="app-phone">Phone (optional)</label><input id="app-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="Best number to reach you"></div>
+<div class="field"><label for="app-location">City / region *</label><input id="app-location" name="location" required maxlength="120" placeholder="City, State / Country"></div>
+<div class="field"><label for="app-timezone">Time zone *</label><select id="app-timezone" name="timezone" required><option value="">Choose your time zone</option><option>Pacific</option><option>Mountain</option><option>Central</option><option>Eastern</option><option>Alaska</option><option>Hawaii-Aleutian</option><option>Other / not sure</option></select></div>
+<div class="field"><label for="app-interest">What would you like to host? *</label><select id="app-interest" name="interest" required><option value="">Choose an area</option><option>Tacoma Nights</option><option>Back Deck Live</option><option>The People's Perspective</option><option>Community interviews and features</option><option>A new segment idea</option><option>Open to different formats</option></select></div>
+<div class="field full"><label for="app-format">Preferred hosting format *</label><select id="app-format" name="format" required><option value="">Choose a format</option><option>Solo host / presenter</option><option>Co-host</option><option>Interviews / guest conversations</option><option>Street or community interviews</option><option>Recorded commentary / features</option><option>Flexible / still exploring</option></select></div>
+<div class="field full"><label for="app-idea">What stories, subjects, or conversations would you like to bring to Tacoma Nights? *</label><textarea id="app-idea" name="idea" required maxlength="3000" placeholder="Tell us about your ideas, perspective, and the kinds of stories you want to explore."></textarea></div>
+<div class="field"><label for="app-experience">Hosting or media experience</label><textarea id="app-experience" name="experience" maxlength="1800" placeholder="Experience is welcome, but beginners are encouraged to apply."></textarea></div>
+<div class="field"><label for="app-skills">Skills or interests</label><textarea id="app-skills" name="skills" maxlength="1200" placeholder="Interviewing, storytelling, research, presenting, editing, community outreach, etc."></textarea></div>
+<div class="field"><label for="app-equipment">What equipment can you use?</label><select id="app-equipment" name="equipment"><option value="">Choose one</option><option>Smartphone</option><option>Computer / webcam</option><option>Camera and microphone</option><option>Multiple options</option><option>Not sure yet</option></select></div>
+<div class="field"><label for="app-availability">Typical availability</label><input id="app-availability" name="availability" maxlength="180" placeholder="e.g. weekday evenings, weekends"></div>
+<div class="field full"><label for="app-links">Work samples or social links (optional)</label><input id="app-links" name="links" type="text" maxlength="800" placeholder="YouTube, portfolio, social profile, or sample links"></div>
+<div class="field full"><label for="app-extra">Anything else you would like us to know?</label><textarea id="app-extra" name="extra" maxlength="1600" placeholder="Anything that would help us understand your interest."></textarea></div>
+<div class="honeypot" aria-hidden="true"><label for="app-website">Leave this field empty</label><input id="app-website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="field full"><div class="check"><input id="app-volunteer" type="checkbox" required><label for="app-volunteer">I understand that remote host opportunities are currently volunteer-first and unpaid, and that future paid roles are not guaranteed. *</label></div></div>
+<div class="field full"><div class="check"><input id="app-contact" type="checkbox" required><label for="app-contact">I confirm the information above is accurate and give Tacoma Nights permission to contact me about this application. *</label></div></div>
+<div class="field full"><div class="actions"><button class="btn" id="app-submit" type="submit">Submit remote host application ↗</button><a class="btn" style="background:transparent;border-color:#ffffff40" href="../">Back to introduction</a></div><p class="status" id="app-status" role="status" aria-live="polite"></p><p class="hint">Your application is submitted privately to the Tacoma Nights production review queue. Public visitors cannot read submitted applications.</p></div>
+</div></form></section>
+</main>
+<footer class="footer"><div class="wrap">© <span id="year"></span> CrowRules Entertainment · <a href="../../home.html">Tacoma Nights home</a> · <a href="../">Remote host information</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../../assets/js/supabase-client.js"></script>
+<script>
+(()=>{"use strict";
+const form=document.getElementById("remote-host-application"),button=document.getElementById("app-submit"),status=document.getElementById("app-status");
+document.getElementById("year").textContent=new Date().getFullYear();
+const val=id=>document.getElementById(id).value.trim();
+form.addEventListener("submit",async event=>{
+ event.preventDefault();status.textContent="";
+ if(val("app-website")){status.textContent="Thank you. Your application has been received.";form.reset();return;}
+ if(!form.reportValidity())return;
+ if(!window.TACOMA_SUPABASE){status.textContent="The application service is temporarily unavailable. Please try again later.";return;}
+ button.disabled=true;button.textContent="Submitting securely…";status.textContent="Sending your application to the production team…";
+ const name=val("app-name"),email=val("app-email");
+ const details={
+  phone:val("app-phone"),location:val("app-location"),timezone:val("app-timezone"),
+  hosting_interest:val("app-interest"),preferred_format:val("app-format"),
+  story_ideas:val("app-idea"),experience:val("app-experience"),skills:val("app-skills"),
+  equipment:val("app-equipment"),availability:val("app-availability"),
+  links:val("app-links"),additional_information:val("app-extra"),
+  compensation_acknowledged:document.getElementById("app-volunteer").checked,
+  contact_consent:document.getElementById("app-contact").checked,
+  source:"Tacoma Nights Remote Host Application"
+ };
+ const summary=[
+  "Remote Host Application",
+  "Location: "+details.location,
+  "Time zone: "+details.timezone,
+  "Hosting interest: "+details.hosting_interest,
+  "Preferred format: "+details.preferred_format,
+  "Story ideas: "+details.story_ideas,
+  "Experience: "+(details.experience||"Not provided"),
+  "Skills: "+(details.skills||"Not provided"),
+  "Equipment: "+(details.equipment||"Not provided"),
+  "Availability: "+(details.availability||"Not provided"),
+  "Links: "+(details.links||"Not provided"),
+  "Additional information: "+(details.additional_information||"Not provided"),
+  "Volunteer-first acknowledgement: Yes",
+  "Contact consent: Yes"
+ ].join("\n\n");
+ try{
+  const {error}=await window.TACOMA_SUPABASE.from("tn_submissions").insert({
+   submission_type:"remote_host_application",
+   submitter_name:name,submitter_email:email,
+   title:"Remote Host Application — "+name,
+   message:summary,metadata:details,status:"pending"
+  });
+  if(error)throw error;
+  form.reset();status.textContent="Application submitted. Thank you for your interest! The Tacoma Nights production team will review it and contact you if there is a potential fit.";
+ }catch(error){status.textContent="We could not submit your application right now. "+(error?.message||"Please try again later.");}
+ finally{button.disabled=false;button.textContent="Submit remote host application ↗";}
+});
+})();
+</script>
+</body></html>
