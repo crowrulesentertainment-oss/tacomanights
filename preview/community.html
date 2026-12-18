@@ -243,20 +243,22 @@ async function loadEvents(){
  const {data,error}=await db.from("community_events").select("id,host_id,title,description,event_type,starts_at,ends_at,location,event_url,capacity,status,is_published").eq("visibility","public").is("circle_id",null).gte("starts_at",new Date(Date.now()-86400000).toISOString()).order("starts_at").limit(40);
  if(error){box.innerHTML='<div class="community-empty">The calendar is temporarily unavailable. '+esc(error.message)+'</div>';return}
  events=data||[];
- let myRsvps={},myWaitlist={},attendanceCounts={},myCheckins={},myFeedback={};
+ let myRsvps={},myWaitlist={},attendanceCounts={},myCheckins={},myFeedback={},myRegistrationDetails={};
  if(user&&events.length){
   const ids=events.map(e=>e.id);
-  const [mine,publicRows,waiting,checkins,feedback]=await Promise.all([
+  const [mine,publicRows,waiting,checkins,feedback,registrationDetails]=await Promise.all([
    db.from("community_event_rsvps").select("event_id,response,reminders_enabled,show_attendance,guest_count").eq("user_id",user.id).in("event_id",ids),
    db.from("community_event_rsvps").select("event_id,response").eq("show_attendance",true).in("event_id",ids),
    db.from("community_event_waitlist").select("event_id,status").eq("user_id",user.id).in("event_id",ids),
    db.from("community_event_checkins").select("event_id").eq("user_id",user.id).in("event_id",ids),
-   db.from("community_event_feedback").select("event_id,rating,feedback").eq("user_id",user.id).in("event_id",ids)
+   db.from("community_event_feedback").select("event_id,rating,feedback").eq("user_id",user.id).in("event_id",ids),
+   db.from("community_event_registration_details").select("event_id,registration_note").eq("user_id",user.id).in("event_id",ids)
   ]);
   (mine.data||[]).forEach(r=>myRsvps[r.event_id]=r);
   (waiting.data||[]).forEach(r=>myWaitlist[r.event_id]=r);
   (checkins.data||[]).forEach(r=>myCheckins[r.event_id]=true);
   (feedback.data||[]).forEach(r=>myFeedback[r.event_id]=r);
+  (registrationDetails.data||[]).forEach(r=>myRegistrationDetails[r.event_id]=r);
   (publicRows.data||[]).forEach(r=>{if(r.response!=="cancelled")attendanceCounts[r.event_id]=(attendanceCounts[r.event_id]||0)+1});
  }
  $("stat-events").textContent=events.filter(x=>x.is_published&&x.status==="published").length;
@@ -271,7 +273,7 @@ async function loadEvents(){
    '<button type="button" data-rsvp="'+x.id+'" data-response="interested" class="'+(mine?.response==="interested"?'primary':'')+'" '+(mine?.response==="interested"?'disabled':'')+'>INTERESTED</button>'+
    '<button type="button" data-rsvp="'+x.id+'" data-response="cancelled" class="'+(mine?.response==="cancelled"?'primary':'')+'" '+(mine?.response==="cancelled"?'disabled':'')+'>CAN\'T MAKE IT</button></div>'+
    (x.capacity&&mine?.response!=="going"?(wait?'<div class="community-note">Waitlist status: '+esc(wait.status)+'.</div><button type="button" data-leave-waitlist="'+x.id+'">LEAVE WAITLIST</button>':'<button type="button" data-join-waitlist="'+x.id+'">JOIN WAITLIST IF FULL</button>'):'')+
-   (mine?.response==="going"&&!isHost?'<div class="event-registration-extra"><label>Guests including you <input type="number" min="1" max="6" value="'+(mine.guest_count||1)+'" data-guest-count="'+x.id+'"></label><label>Private note for event host <textarea maxlength="500" data-registration-note="'+x.id+'" placeholder="Optional note for the organizer"></textarea></label><button type="button" data-save-registration="'+x.id+'">SAVE REGISTRATION</button></div><div class="event-ticket-box"><div class="community-meta"><span>YOUR ENTRY PASS</span><span>QR TICKET</span></div><p class="community-note">Generate or refresh your private QR ticket. Keep it to yourself and show it to the event organizer at check-in.</p><button type="button" class="community-button" data-ticket-event="'+x.id+'">VIEW MY QR TICKET</button><div class="ticket-display" data-ticket-display="'+x.id+'"></div></div>':'')+
+   (mine?.response==="going"&&!isHost?'<div class="event-registration-extra"><label>Guests including you <input type="number" min="1" max="6" value="'+(mine.guest_count||1)+'" data-guest-count="'+x.id+'"></label><label>Private note for event host <textarea maxlength="500" data-registration-note="'+x.id+'" placeholder="Optional note for the organizer">'+esc(myRegistrationDetails[x.id]?.registration_note||"")+'</textarea></label><button type="button" data-save-registration="'+x.id+'">SAVE REGISTRATION</button></div><div class="event-ticket-box"><div class="community-meta"><span>YOUR ENTRY PASS</span><span>QR TICKET</span></div><p class="community-note">Generate or refresh your private QR ticket. Keep it to yourself and show it to the event organizer at check-in.</p><button type="button" class="community-button" data-ticket-event="'+x.id+'">VIEW MY QR TICKET</button><div class="ticket-display" data-ticket-display="'+x.id+'"></div></div>':'')+
    '<div class="event-preferences"><label><input type="checkbox" data-event-reminder="'+x.id+'" '+(mine?.reminders_enabled===false?'':'checked')+'> Enable 24-hour reminder preference</label>'+
    '<label><input type="checkbox" data-event-visibility="'+x.id+'" '+(mine?.show_attendance===true?'checked':'')+'> Show my attendance publicly</label></div></div>':
    (isHost?'<div class="community-actions">'+(!x.is_published?'<button class="primary" data-publish-event="'+x.id+'">PUBLISH EVENT</button>':'<button data-cancel-event="'+x.id+'">CANCEL EVENT</button>')+'</div>':'');
@@ -507,7 +509,7 @@ $("qr-start-camera").addEventListener("click",async()=>{
 });
 $("qr-stop-camera").addEventListener("click",stopEventQrScanner);
 $("qr-manual-check").addEventListener("click",()=>processEventQrToken($("qr-manual-token").value));
-$("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster();loadEventStaff();loadEventOps()});
+$("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster();loadEventStaff();loadEventOps();loadEventExperienceAdmin()});
 
 async function loadEventOps(){
  const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event||!user)return;
