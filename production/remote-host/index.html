@@ -191,7 +191,6 @@ async function openWorkspace(session){
 }
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
- const crewLink=await sb.from("tacoma_nights_crew").select("id").eq("user_id",currentUser.id).eq("is_published",true).maybeSingle();
  const a=await sb.from("tn_production_assignments").select("id,episode_id,title,instructions,due_at,status,created_at").eq("assignee_id",currentUser.id).order("created_at",{ascending:false});
  if(a.error){$("assignment-list").innerHTML='<div class="empty">Assignments could not be loaded: '+safe(friendlyError(a.error))+'</div>';return;}
  assignments=a.data||[];
