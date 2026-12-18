@@ -33,6 +33,7 @@ create table public.tn_gov_motions_37 (
  motion_text text not null default '', session_id uuid references public.tn_vl_council_sessions_36(id) on delete set null,
  voting_opens_at timestamptz not null default now(), voting_closes_at timestamptz,
  motion_status text not null default 'draft' check(motion_status in ('draft','open','closed','adopted','rejected','withdrawn')),
+ quorum_required integer not null default 1 check(quorum_required between 1 and 500),
  created_by uuid not null references auth.users(id), created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
  check(voting_closes_at is null or voting_closes_at>=voting_opens_at)
 );
@@ -112,6 +113,15 @@ begin
  on conflict(motion_id,vote_choice) do update set vote_count=public.tn_gov_motion_tallies_37.vote_count+1,updated_at=now();
  return new;
 end; $$;
+create or replace function public.tn_gov37_enforce_quorum() returns trigger language plpgsql security definer set search_path=public,pg_temp as $
+declare votes bigint;
+begin
+ if new.motion_status in ('adopted','rejected') and old.motion_status is distinct from new.motion_status then
+  select coalesce(sum(vote_count),0) into votes from public.tn_gov_motion_tallies_37 where motion_id=new.id;
+  if votes<new.quorum_required then raise exception 'Council quorum not met: % of % votes received',votes,new.quorum_required; end if;
+ end if;
+ return new;
+end; $;
 create or replace function public.tn_gov37_write_audit() returns trigger language plpgsql security definer set search_path=public,pg_temp as $$
 declare row_data jsonb;
 begin
@@ -124,8 +134,10 @@ end; $$;
 revoke all on function public.tn_gov37_count_ballot() from public,anon,authenticated;
 revoke all on function public.tn_gov37_count_motion_vote() from public,anon,authenticated;
 revoke all on function public.tn_gov37_write_audit() from public,anon,authenticated;
+revoke all on function public.tn_gov37_enforce_quorum() from public,anon,authenticated;
 create trigger tn_gov37_ballot_tally after insert on public.tn_gov_ballots_37 for each row execute function public.tn_gov37_count_ballot();
 create trigger tn_gov37_motion_tally after insert on public.tn_gov_votes_37 for each row execute function public.tn_gov37_count_motion_vote();
+create trigger tn_gov37_motion_quorum before update of motion_status on public.tn_gov_motions_37 for each row execute function public.tn_gov37_enforce_quorum();
 create trigger tn_gov37_audit_elections after insert or update or delete on public.tn_gov_elections_37 for each row execute function public.tn_gov37_write_audit();
 create trigger tn_gov37_audit_candidates after insert or update or delete on public.tn_gov_candidates_37 for each row execute function public.tn_gov37_write_audit();
 create trigger tn_gov37_audit_motions after insert or update or delete on public.tn_gov_motions_37 for each row execute function public.tn_gov37_write_audit();
@@ -164,7 +176,13 @@ create policy "Admins manage policy versions" on public.tn_gov_policy_versions_3
 create policy "Documents visibility follows audience" on public.tn_gov_documents_37 for select to authenticated using(document_status='active' and (visibility in ('public','members') or (visibility='council' and exists(select 1 from public.tn_vl_appointments_36 a where a.volunteer_user_id=(select auth.uid()) and a.status='active' and a.leadership_level in ('council_member','director'))) or (visibility='admin' and (select crowrules_is_admin()))));
 create policy "Admins manage governance documents" on public.tn_gov_documents_37 for all to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
 create policy "Members view own attestations and admins view all" on public.tn_gov_attestations_37 for select to authenticated using(user_id=(select auth.uid()) or (select crowrules_is_admin()));
-create policy "Members acknowledge policies and conduct" on public.tn_gov_attestations_37 for insert to authenticated with check(user_id=(select auth.uid()));
+create policy "Members acknowledge published policies and conduct" on public.tn_gov_attestations_37 for insert to authenticated with check(
+ user_id=(select auth.uid()) and (
+  (attestation_type='code_of_conduct' and policy_version_id is null)
+  or (attestation_type='governance_training' and policy_version_id is null)
+  or (attestation_type='policy' and exists(select 1 from public.tn_gov_policy_versions_37 v join public.tn_gov_policies_37 p on p.id=v.policy_id where v.id=policy_version_id and v.approval_status='approved' and p.policy_status='published'))
+ )
+);
 create policy "Members manage own conflict declarations" on public.tn_gov_conflicts_37 for select to authenticated using(user_id=(select auth.uid()) or (select crowrules_is_admin()));
 create policy "Members submit conflict declarations" on public.tn_gov_conflicts_37 for insert to authenticated with check(user_id=(select auth.uid()));
 create policy "Admins review conflict declarations" on public.tn_gov_conflicts_37 for update to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
