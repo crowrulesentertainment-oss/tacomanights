@@ -19,7 +19,7 @@
  <div class="brand"><div class="raven">♟</div><b>TACOMA NIGHTS</b><small>MISSION CONTROL</small></div>
  <div class="nav-label">COMMAND CENTER</div>
  <button class="nav active" data-view="overview"><span>⌂</span>Overview</button>
- <button class="nav hidden" id="admin-nav" data-view="admin"><span>♛</span>Main Administrator</button>
+ <button class="nav hidden" id="admin-nav" data-view="admin"><span>♛</span>Main Administrator</button><button class="nav hidden" id="access-nav" data-view="access"><span>♙</span>Role & Page Access</button>
  <div class="nav-label">PROGRAMMING</div>
  <button class="nav" data-view="shows"><span>▣</span>Show Management</button><button class="nav" data-view="segments"><span>◈</span>Segment Studio</button><button class="nav" data-view="episodes"><span>▶</span>Episode Studio</button><button class="nav" data-view="calendar"><span>▦</span>Programming Calendar</button>
  <div class="nav-label">PEOPLE & COMMUNITY</div>
@@ -34,7 +34,7 @@
 <div class="content">
 <section class="view active" id="view-overview"><div class="head"><div><span class="eyebrow">COMMAND CENTER</span><h1>Production Overview</h1><p>One operational workspace for Tacoma Nights and Back Deck Live.</p></div></div><div class="grid stats" id="overview-stats"></div><div class="grid two"><div class="card"><h2>Upcoming Production</h2><div id="overview-upcoming" class="list"><div class="empty">Loading…</div></div></div><div class="card"><h2>Needs Attention</h2><div id="overview-attention" class="list"><div class="empty">Loading…</div></div></div></div><div class="notice">Your account permissions are checked by Supabase on sign-in. All production data remains protected by existing Row Level Security policies.</div></section>
 <section class="view" id="view-admin"><div class="head"><div><span class="eyebrow">OWNER WORKSPACE</span><h1>Main Administrator</h1><p>Administrator status, system counts and operational links.</p></div></div><div id="admin-content" class="grid two"></div></section>
-<section class="view" id="view-shows"><div class="head"><div><span class="eyebrow">PROGRAMMING</span><h1>Show Management</h1><p>Manage show identity, schedule and active status.</p></div><button class="btn" data-create="shows">+ New show</button></div><div id="shows-list" class="grid two"></div></section>
+<section class="view" id="view-access"><div class="head"><div><span class="eyebrow">ADMINISTRATION</span><h1>Role & Page Access</h1><p>Create staff roles, assign permissions and grant roles to approved production accounts.</p></div></div><div class="grid two"><div class="card"><h2>Create staff role</h2><form id="role-create-form"><label>Role name</label><input id="role-name" required maxlength="80"><label>Role key</label><input id="role-key" required pattern="[a-z][a-z0-9_]{1,39}" maxlength="40" placeholder="production_editor"><label>Description</label><textarea id="role-description"></textarea><button class="btn" type="submit">Create role</button><div id="role-create-status" class="statusline"></div></form></div><div class="card"><h2>Assign role to user</h2><form id="role-assign-form"><label>Approved user UUID</label><input id="role-user-id" required placeholder="Supabase Auth user UUID"><label>Role</label><select id="role-select" required></select><button class="btn" type="submit">Assign role</button><div id="role-assign-status" class="statusline"></div></form><p class="footnote">This assigns an existing Mission Control role. It does not create or activate a Supabase Auth account.</p></div></div><div id="role-permissions-list" class="list" style="margin-top:14px"></div></section><section class="view" id="view-shows"><div class="head"><div><span class="eyebrow">PROGRAMMING</span><h1>Show Management</h1><p>Manage show identity, schedule and active status.</p></div><button class="btn" data-create="shows">+ New show</button></div><div id="shows-list" class="grid two"></div></section>
 <section class="view" id="view-segments"><div class="head"><div><span class="eyebrow">PROGRAMMING</span><h1>Segment Studio</h1><p>Manage the recurring segments connected to each show.</p></div><button class="btn" data-create="segments">+ New segment</button></div><div id="segments-list" class="grid two"></div></section>
 <section class="view" id="view-episodes"><div class="head"><div><span class="eyebrow">PRODUCTION</span><h1>Episode Studio</h1><p>Plan episodes, track production stage and premiere dates.</p></div><button class="btn" data-create="episodes">+ New episode</button></div><div class="toolbar"><input id="episode-search" placeholder="Search episodes"><select id="episode-status"><option value="">All statuses</option><option>idea</option><option>planning</option><option>pre_production</option><option>in_production</option><option>post_production</option><option>scheduled</option><option>published</option></select></div><div id="episodes-list" class="list"></div></section>
 <section class="view" id="view-calendar"><div class="head"><div><span class="eyebrow">SCHEDULING</span><h1>Programming Calendar</h1><p>Recording sessions, reviews, premieres, live broadcasts and meetings.</p></div><button class="btn" data-create="calendar">+ Add event</button></div><div id="calendar-list" class="list"></div></section>
@@ -58,7 +58,7 @@ const $=id=>document.getElementById(id), sb=window.TACOMA_SUPABASE;
 if(!sb){$("auth-status").textContent="Supabase client did not load. Refresh and try again.";return;}
 let user=null,isAdmin=false,access={},cache={},activeEditor=null,shows=[],members=[];
 const pages=["overview","shows","segments","episodes","calendar","contributors","submissions","community","partners","sections","ticker","contact","approvals","tools","settings"];
-const titles={overview:"Overview",admin:"Main Administrator",shows:"Show Management",segments:"Segment Studio",episodes:"Episode Studio",calendar:"Programming Calendar",contributors:"Contributors & Remote Hosts",submissions:"Community Submissions",community:"Community Moderation",partners:"Community Partners",sections:"Website Sections",ticker:"Home Ticker Manager",contact:"Contact Inbox",approvals:"Editorial & Approvals",tools:"Existing Production Tools",settings:"Settings & Access"};
+const titles={overview:"Overview",admin:"Main Administrator",shows:"Show Management",segments:"Segment Studio",episodes:"Episode Studio",calendar:"Programming Calendar",contributors:"Contributors & Remote Hosts",submissions:"Community Submissions",community:"Community Moderation",partners:"Community Partners",sections:"Website Sections",ticker:"Home Ticker Manager",contact:"Contact Inbox",approvals:"Editorial & Approvals",tools:"Existing Production Tools",settings:"Settings & Access",access:"Role & Page Access"};
 const configs={
  shows:{table:"tn_shows",page:"shows",title:"Show",fields:[["show_key","Key","text",true],["title","Title","text",true],["description","Description","textarea"],["schedule_label","Schedule label","text"],["premiere_at","Premiere date","datetime-local"],["status","Status","select",true,["active","paused","archived"]]],order:"title"},
  segments:{table:"tn_segments",page:"segments",title:"Segment",fields:[["segment_key","Key","text",true],["name","Name","text",true],["show_id","Show","select",false,"shows"],["description","Description","textarea"],["sort_order","Display order","number"],["is_active","Active","checkbox"]],order:"sort_order"},
@@ -90,7 +90,7 @@ async function authenticate(session){
   const rows=Array.isArray(mine.data?.pages)?mine.data.pages:[];
   access=Object.fromEntries(rows.map(x=>[x.page_key,x]));
   if(!isAdmin&&!rows.some(x=>x.can_view)){await sb.auth.signOut();throw new Error("No Mission Control pages have been assigned to this account.");}
-  $("auth-gate").style.display="none";$("shell").hidden=false;$("admin-nav").classList.toggle("hidden",!isAdmin);
+  $("auth-gate").style.display="none";$("shell").hidden=false;$("admin-nav").classList.toggle("hidden",!isAdmin);$("access-nav").classList.toggle("hidden",!isAdmin);
   document.querySelectorAll(".nav[data-view]").forEach(b=>{if(b.dataset.view!=="admin")b.classList.toggle("hidden",!isAdmin&&!can(b.dataset.view,"view"));});
   $("user-label").textContent=user.email||"Production account";$("system-status").textContent=isAdmin?"Main Administrator":"Staff session active";
   $("session-info").innerHTML="<p><b>"+esc(user.email)+"</b></p><p>User ID: "+esc(user.id)+"</p><p>Access: "+(isAdmin?"Main Administrator":"Role-based staff")+"</p>";
@@ -108,7 +108,7 @@ function cardStats(items){return '<div class="card"><div class="statlabel">'+esc
 async function safeLoad(id,fn){try{await fn();}catch(e){$(id).innerHTML=empty("Unable to load records: "+e.message);}}
 async function loadView(name){
  if(!user)return;
- const loaders={overview:loadOverview,admin:loadAdmin,shows:loadShows,segments:loadSegments,episodes:loadEpisodes,calendar:loadCalendar,contributors:loadContributors,submissions:loadSubmissions,community:loadModeration,partners:loadPartners,sections:loadSections,ticker:loadTicker,contact:loadContact,approvals:loadApprovals,settings:async()=>{},tools:async()=>{}};
+ const loaders={overview:loadOverview,admin:loadAdmin,access:loadAccess,shows:loadShows,segments:loadSegments,episodes:loadEpisodes,calendar:loadCalendar,contributors:loadContributors,submissions:loadSubmissions,community:loadModeration,partners:loadPartners,sections:loadSections,ticker:loadTicker,contact:loadContact,approvals:loadApprovals,settings:async()=>{},tools:async()=>{}};
  if(loaders[name])await loaders[name]();
 }
 async function loadOverview(){
@@ -118,6 +118,39 @@ async function loadOverview(){
  $("overview-upcoming").innerHTML=c.filter(x=>new Date(x.starts_at)>=new Date()&&x.status!=="cancelled").slice(0,6).map(x=>row(x.title,date(x.starts_at),x.status)).join("")||empty("No upcoming production events.");
  $("overview-attention").innerHTML=[...a.filter(x=>["pending","in_review"].includes(x.status)).slice(0,4).map(x=>row(x.title,x.submitter_name+" · "+x.submission_type,x.status)),...p.filter(x=>["received","reviewing","needs_info"].includes(x.status)).slice(0,4).map(x=>row(x.organization_name,x.contact_name,x.status))].join("")||empty("Nothing is waiting for review.");
 }
+
+async function loadAccess(){
+ if(!isAdmin){$("role-permissions-list").innerHTML=empty("Main Administrator access is required.");return;}
+ const [roles,grants]=await Promise.all([query("tn_mc_roles","name"),query("tn_mc_role_pages","page_key",1000)]);
+ cache.roles=roles;cache.rolePages=grants;
+ $("role-select").innerHTML=roles.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>').join("");
+ const labels=["overview","shows","segments","episodes","calendar","contributors","submissions","community","partners","homepage","sections","ticker","contact","approvals","tools","settings"];
+ $("role-permissions-list").innerHTML=roles.map(role=>{
+  const matrix=grants.filter(g=>g.role_id===role.id);
+  return '<article class="card"><div class="head"><div><h2>'+esc(role.name)+'</h2><p>'+esc(role.description||role.role_key)+(role.is_system?' · System role':' · Custom role')+'</p></div><span class="pill">'+esc(role.role_key)+'</span></div><div class="tablewrap"><table><thead><tr><th>Page</th><th>View</th><th>Create</th><th>Update</th><th>Delete</th></tr></thead><tbody>'+labels.map(page=>{const g=matrix.find(x=>x.page_key===page)||{};return '<tr><td>'+esc(titles[page]||page)+'</td>'+["view","create","update","delete"].map(action=>'<td><input type="checkbox" data-role="'+role.id+'" data-page="'+page+'" data-perm="'+action+'" '+(g["can_"+action]?'checked':'')+' style="width:auto"></td>').join("")+'</tr>';}).join("")+'</tbody></table></div><button class="btn gold" style="margin-top:12px" data-role-save="'+role.id+'">Save permissions</button></article>';
+ }).join("")||empty("No roles are configured.");
+}
+$("role-create-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(!isAdmin)return;
+ const key=$("role-key").value.trim().toLowerCase();
+ const r=await sb.from("tn_mc_roles").insert({role_key:key,name:$("role-name").value.trim(),description:$("role-description").value.trim()||null,created_by:user.id}).select("id").maybeSingle();
+ msg("role-create-status",r.error?.message||(r.data?"Role created.":"No role was created."));
+ if(!r.error&&r.data){e.target.reset();await loadAccess();}
+});
+$("role-assign-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(!isAdmin)return;
+ const r=await sb.from("tn_mc_user_roles").upsert({user_id:$("role-user-id").value.trim(),role_id:$("role-select").value,assigned_by:user.id},{onConflict:"user_id,role_id"}).select("user_id").maybeSingle();
+ msg("role-assign-status",r.error?.message||(r.data?"Role assigned.":"No role assignment was saved."));
+});
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-role-save]");if(!b||!isAdmin)return;
+ const roleId=b.dataset.roleSave,els=[...document.querySelectorAll('[data-role="'+roleId+'"][data-page]')],records={};
+ els.forEach(el=>{const page=el.dataset.page;records[page]??={role_id:roleId,page_key:page,can_view:false,can_create:false,can_update:false,can_delete:false};records[page]["can_"+el.dataset.perm]=el.checked;});
+ b.disabled=true;
+ const r=await sb.from("tn_mc_role_pages").upsert(Object.values(records),{onConflict:"role_id,page_key"}).select("role_id");
+ b.disabled=false;if(r.error){alert("Permission save failed: "+r.error.message);return;}await loadAccess();
+});
+
 async function loadAdmin(){const [s,e,p]=await Promise.all([query("tn_shows","title"),query("tn_production_episodes","created_at"),query("tn_production_profiles","created_at")]);$("admin-content").innerHTML=[["Shows",s.length],["Episodes",e.length],["Remote Host profiles",p.length]].map(cardStats).join("")+'<div class="card"><h2>Administrator access</h2><p>This session passed the server-side <code>tn_is_admin</code> check.</p><p>Role changes remain governed by database permissions and RLS.</p></div>';}
 async function loadShows(){shows=await query("tn_shows","title");$("shows-list").innerHTML=shows.map(x=>row(x.title,x.schedule_label||x.description,x.status,editButton("shows",x.id))).join("")||empty("No shows found.");}
 async function loadSegments(){const [items,s]=await Promise.all([query("tn_segments","sort_order"),query("tn_shows","title")]);shows=s;$("segments-list").innerHTML=items.map(x=>row(x.name,(s.find(z=>z.id===x.show_id)?.title||"No show linked")+" · "+x.segment_key,x.is_active?"active":"paused",editButton("segments",x.id))).join("")||empty("No segments found.");}
