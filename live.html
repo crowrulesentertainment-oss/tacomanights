@@ -75,7 +75,7 @@
  if(!sb){console.error("Tacoma Nights Supabase client is unavailable.");return;}
  const $=id=>document.getElementById(id);
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const REPLAY_ID="7SGAQpnB8Yo";
+ const REPLAY_ID="X3sm4WGnqXE";
  let countdownTarget=null;
  function yt(v){if(!v)return"";const s=String(v).trim();if(/^[A-Za-z0-9_-]{11}$/.test(s))return s;try{const u=new URL(s);if(u.hostname.includes("youtu.be"))return u.pathname.split("/").filter(Boolean)[0]||"";if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()||""}catch{}return""}
  function drawCountdown(){
