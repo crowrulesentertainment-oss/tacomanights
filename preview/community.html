@@ -420,7 +420,7 @@ async function loadOrganizerRoster(){
  $("event-organizer-status").textContent="Loading the private attendee roster…";
  const historyList=$("event-checkin-history-list"),historyExport=$("event-export-checkin-history");
  const [rsvps,checkins,waitlist,activity]=await Promise.all([
-  db.from("community_event_rsvps").select("event_id,user_id,response,created_at").eq("event_id",eventId).order("created_at",{ascending:true}),
+  db.from("community_event_rsvps").select("event_id,user_id,response,guest_count,created_at").eq("event_id",eventId).order("created_at",{ascending:true}),
   db.from("community_event_checkins").select("event_id,user_id,checked_in_by,checked_in_at").eq("event_id",eventId),
   db.from("community_event_waitlist").select("event_id,user_id,joined_at,status,offered_at").eq("event_id",eventId).order("joined_at",{ascending:true}),
   db.from("community_event_checkin_activity").select("id,event_id,attendee_user_id,actor_user_id,action,occurred_at").eq("event_id",eventId).order("occurred_at",{ascending:false}).limit(100)
@@ -458,7 +458,7 @@ async function loadOrganizerRoster(){
   const handle=profile?.username?"@"+profile.username:"Attendance details visible to event host only";
   const responseLabel=r.response==="going"?"Going":r.response==="interested"?"Interested":"Can't make it";
   const checkedAt=checkedIn?"Checked in "+fmt(organizerCheckins[r.user_id].checked_in_at):"Not checked in";
-  return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(name)+'</strong><small>'+esc(handle)+' · '+esc(responseLabel)+' · '+esc(checkedAt)+'</small></div>'+
+  return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(name)+'</strong><small>'+esc(handle)+' · '+esc(responseLabel)+' · '+esc(checkedAt)+' · '+(r.guest_count||1)+' registered '+((r.guest_count||1)===1?'person':'people')+'</small></div>'+
    (r.response==="going"?'<button type="button" class="organizer-checkin '+(checkedIn?'is-checked':'')+'" data-checkin-user="'+r.user_id+'" '+(checkedIn?'aria-pressed="true"':'aria-pressed="false"')+'>'+(checkedIn?'✓ CHECKED IN · UNDO':'CHECK IN')+'</button>':'<span class="community-note">Check-in is available for Going RSVPs.</span>')+'</article>';
  }).join("")+
  (organizerWaitlist.length?'<div class="community-card"><h3>WAITLIST QUEUE</h3>'+organizerWaitlist.map(w=>'<div class="organizer-attendee" style="padding:10px 0;border-bottom:1px solid #ffffff18"><div class="organizer-attendee-main"><strong>'+esc(organizerProfileNames[w.user_id]||"Private member")+'</strong><small>'+esc(w.status)+' · Joined '+fmt(w.joined_at)+'</small></div>'+(w.status==="waiting"&&w.user_id===firstWaitingUser?'<button type="button" class="organizer-checkin" data-offer-waitlist="'+w.user_id+'">OFFER SPOT</button>':'<span class="community-note">'+(w.status==="waiting"?"Waiting in queue":esc(w.status))+'</span>')+'</div>').join("")+'</div>':'');
