@@ -90,6 +90,7 @@
   <button class="tab" data-tab="upload" role="tab" aria-selected="false">UPLOAD A SEGMENT</button>
   <button class="tab" data-tab="submissions" role="tab" aria-selected="false">MY SUBMISSIONS</button>
   <button class="tab hidden" id="teenager-submissions-tab" data-tab="teenager-submissions" role="tab" aria-selected="false">TEENAGER PERSPECTIVE</button>
+  <button class="tab hidden" id="cool-submissions-tab" data-tab="cool-submissions" role="tab" aria-selected="false">COOL PERSPECTIVE</button>
   <button class="tab" data-tab="guide" role="tab" aria-selected="false">RECORDING GUIDE</button>
  </div>
  <section id="panel-admin" class="section-panel">
@@ -158,6 +159,12 @@
   <p>Messages and topic suggestions submitted through the public Teenager Perspective page. This inbox is limited to production administrators and approved crew assigned to this segment.</p>
   <div class="toolbar"><span class="file-note" id="teenager-submissions-count">Loading segment messages…</span><button class="btn secondary" id="teenager-submissions-refresh" type="button">↻ REFRESH</button></div>
   <div id="teenager-submissions-list" class="cards"><div class="empty">Loading Teenager Perspective submissions…</div></div>
+ </section>
+ <section id="panel-cool-submissions" class="section-panel">
+  <div class="eyebrow">SEGMENT INBOX · JONCOOL123</div><h3>COOL PERSPECTIVE SUBMISSIONS</h3>
+  <p>Messages and topic suggestions submitted through the public Cool Perspective page. This inbox is limited to production administrators and approved crew assigned to this segment.</p>
+  <div class="toolbar"><span class="file-note" id="cool-submissions-count">Loading segment messages…</span><button class="btn secondary" id="cool-submissions-refresh" type="button">↻ REFRESH</button></div>
+  <div id="cool-submissions-list" class="cards"><div class="empty">Loading Cool Perspective submissions…</div></div>
  </section>
  <section id="panel-submissions" class="section-panel">
   <div class="eyebrow">YOUR DELIVERY HISTORY</div><h3>SUBMISSIONS & PRODUCER FEEDBACK</h3><div id="submission-list" class="cards"><div class="empty">Loading your submissions…</div></div>
@@ -231,7 +238,7 @@ async function openWorkspace(session){
  $("welcome").textContent="WELCOME, "+(currentProfile.display_name||currentUser.email||"CREW MEMBER").toUpperCase()+".";
  $("profile-line").textContent=(currentProfile.role||"Crew").replaceAll("_"," ")+" · Your assignments, segment uploads, and producer feedback.";
  await loadWorkspace();
- if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
+ if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("cool_perspective"))show("cool-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
 }
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
@@ -420,7 +427,18 @@ async function loadTeenagerSubmissions(){
 }
 $("teenager-submissions-refresh").addEventListener("click",loadTeenagerSubmissions);
 
-function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();if(name==="teenager-submissions")loadTeenagerSubmissions();}
+async function loadCoolSubmissions(){
+ const box=$("cool-submissions-list");
+ box.innerHTML='<div class="empty">Loading Cool Perspective messages…</div>';
+ const result=await sb.from("contact_submissions").select("id,name,email,subject,message,status,created_at").eq("topic","cool_perspective").order("created_at",{ascending:false}).limit(100);
+ if(result.error){box.innerHTML='<div class="empty">Submissions could not be loaded: '+safe(friendlyError(result.error))+'</div>';$("cool-submissions-count").textContent="Inbox unavailable";return;}
+ const rows=result.data||[];$("cool-submissions-count").textContent=rows.length+" message(s) · newest first";
+ if(!rows.length){box.innerHTML='<div class="empty"><strong>NO COOL PERSPECTIVE SUBMISSIONS YET</strong>Messages sent through the public segment page will appear here.</div>';return;}
+ box.innerHTML=rows.map(row=>'<article class="assignment"><div class="assignment-top"><div><span class="eyebrow">RECEIVED · '+safe(new Date(row.created_at).toLocaleString())+'</span><h3>'+safe(row.subject)+'</h3><p>'+safe(row.name)+' · <a href="mailto:'+encodeURIComponent(row.email)+'">'+safe(row.email)+'</a></p></div><span class="tag">'+safe(row.status||"new").toUpperCase()+'</span></div><p style="white-space:pre-wrap">'+safe(row.message)+'</p></article>').join("");
+}
+$("cool-submissions-refresh").addEventListener("click",loadCoolSubmissions);
+
+function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();if(name==="teenager-submissions")loadTeenagerSubmissions();if(name==="cool-submissions")loadCoolSubmissions();}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 async function loadAdminDesk(){
  const [profiles,eps]=await Promise.all([
