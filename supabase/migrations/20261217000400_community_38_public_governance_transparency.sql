@@ -110,6 +110,8 @@ drop policy if exists "Admins review oversight" on public.tn_gov_oversight_38;
 create policy "Admins review oversight" on public.tn_gov_oversight_38 for update to authenticated using((select crowrules_is_admin())) with check((select crowrules_is_admin()));
 revoke update on public.tn_gov_oversight_38 from authenticated;
 grant update(oversight_status,public_response,is_public,response_published_at,reviewed_by,reviewed_at) on public.tn_gov_oversight_38 to authenticated;
+revoke insert on public.tn_gov_oversight_38 from authenticated;
+grant insert(submitter_user_id,category,subject,details) on public.tn_gov_oversight_38 to authenticated;
 
 drop policy if exists "Public published updates" on public.tn_gov_public_updates_38;
 create policy "Public published updates" on public.tn_gov_public_updates_38 for select to anon using(update_status='published');
