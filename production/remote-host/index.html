@@ -211,16 +211,6 @@ const $=id=>document.getElementById(id);
 let currentUser=null,currentSession=null,currentProfile=null,assignments=[],episodesById={},uploads=[],adminUploads=[],activeUpload=null;
 $("year").textContent=new Date().getFullYear();
 
-$("triton-contact-form").addEventListener("submit",async e=>{
- e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;
- const values=new FormData(form);if(String(values.get("website")||"").trim()){form.reset();setStatus("triton-contact-status","Thanks. Your message has been received.","success");return;}
- const button=$("triton-contact-submit");button.disabled=true;setStatus("triton-contact-status","Sending your message…");
- const payload={name:String(values.get("name")||"").trim(),email:String(values.get("email")||"").trim(),topic:"teenager_perspective",subject:"For Triton Peterson: "+String(values.get("subject")||"").trim(),message:String(values.get("message")||"").trim()};
- try{const result=await sb.from("contact_submissions").insert(payload);if(result.error)throw result.error;form.reset();setStatus("triton-contact-status","Your message has been submitted to the Tacoma Nights production inbox for Triton. Thank you for reaching out.","success");}
- catch(error){console.error("Triton contact submission failed:",error);setStatus("triton-contact-status","We couldn't submit your message just now. Please try again or email crowrulesentertainment@gmail.com.","error");}
- finally{button.disabled=false;}
-});
-
 function setStatus(id,message,type=""){const el=$(id);el.textContent=message||"";el.className="status"+(type?" "+type:"");}
 function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
 function safe(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
