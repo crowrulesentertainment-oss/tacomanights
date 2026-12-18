@@ -183,9 +183,78 @@
     async function loadControls() {
       const box = document.getElementById("v3-controls-content");
       if (!box) return;
-      box.innerHTML = user
-        ? '<p class="community-note">Member privacy controls are being connected to the new membership database. Your existing account and profile remain available; mute and block controls are temporarily paused during this transition.</p>'
-        : '<p class="community-note">Sign in to view member privacy settings.</p>';
+      if (!user) {
+        box.innerHTML = '<p class="community-note">Sign in to manage profile privacy and connection requests.</p>';
+        return;
+      }
+      box.innerHTML = '<p class="community-note">Loading member privacy and connections…</p>';
+      const [profileResult,incomingResult,outgoingResult] = await Promise.all([
+        db.from("member_profiles").select("user_id,display_name,username,is_private,profile_visibility").eq("user_id",user.id).maybeSingle(),
+        db.from("member_follows").select("follower_id,created_at").eq("followed_id",user.id).eq("status","pending").order("created_at",{ascending:false}).limit(50),
+        db.from("member_follows").select("followed_id,status,created_at").eq("follower_id",user.id).order("created_at",{ascending:false}).limit(100)
+      ]);
+      const profile = profileResult.data || {};
+      const incoming = incomingResult.data || [];
+      const outgoing = outgoingResult.data || [];
+      const profileIds = [...new Set([...incoming.map(x=>x.follower_id),...outgoing.map(x=>x.followed_id)])];
+      let profileNames = {};
+      if (profileIds.length) {
+        const names = await db.from("member_profiles").select("user_id,display_name,username").in("user_id",profileIds);
+        profileNames = Object.fromEntries((names.data || []).map(x=>[x.user_id,x]));
+      }
+      box.innerHTML =
+        '<article class="community-card featured"><div class="community-meta">PROFILE PRIVACY</div>' +
+        '<form id="v3-privacy-form" class="community-form">' +
+        '<label>Profile visibility<select name="profile_visibility"><option value="public" '+(profile.profile_visibility==="public"?"selected":"")+'>Public</option><option value="members" '+(profile.profile_visibility==="members"||!profile.profile_visibility?"selected":"")+'>Signed-in members</option><option value="private" '+(profile.profile_visibility==="private"?"selected":"")+'>Private</option></select></label>' +
+        '<label><span><input type="checkbox" name="is_private" style="width:auto" '+(profile.is_private?"checked":"")+'> Hide my profile from member discovery</span></label>' +
+        '<button type="submit">Save privacy settings</button><p id="v3-privacy-status" class="community-note" aria-live="polite"></p></form>' +
+        '<p class="community-note">Private profiles are excluded from member discovery. Profile privacy is enforced by the database access policies.</p></article>' +
+        '<article class="community-card"><div class="community-meta">FOLLOW REQUESTS · '+incoming.length+' PENDING</div>' +
+        (incomingResult.error?'<p class="community-note">Requests unavailable: '+esc(incomingResult.error.message)+'</p>':
+          (incoming.length?incoming.map(x=>'<div class="side-stat"><span><strong>'+esc(profileNames[x.follower_id]?.display_name||profileNames[x.follower_id]?.username||"Member")+'</strong><br><span class="community-note">Requested '+new Date(x.created_at).toLocaleDateString()+'</span></span><span><button data-follow-response="accepted" data-follow-user="'+esc(x.follower_id)+'">Accept</button> <button data-follow-response="blocked" data-follow-user="'+esc(x.follower_id)+'">Block</button></span></div>').join(""):'<p class="community-note">No pending follow requests.</p>')) +
+        '</article>' +
+        '<article class="community-card"><div class="community-meta">FIND MEMBERS</div>' +
+        '<form id="v3-member-search" class="community-form"><label>Search by display name or username<input name="query" maxlength="60" required placeholder="Search members"></label><button type="submit">Search members</button></form><div id="v3-member-search-results"></div></article>' +
+        '<article class="community-card"><div class="community-meta">MY CONNECTIONS · '+outgoing.length+'</div>' +
+        (outgoingResult.error?'<p class="community-note">Connections unavailable: '+esc(outgoingResult.error.message)+'</p>':
+          (outgoing.length?outgoing.map(x=>'<div class="side-stat"><span><strong>'+esc(profileNames[x.followed_id]?.display_name||profileNames[x.followed_id]?.username||"Member")+'</strong><br><span class="community-note">'+esc(x.status)+'</span></span><button data-follow-remove="'+esc(x.followed_id)+'">Remove</button></div>').join(""):'<p class="community-note">You have not followed any members yet.</p>')) +
+        '</article>';
+
+      box.querySelector("#v3-privacy-form")?.addEventListener("submit",async event=>{
+        event.preventDefault();
+        const form=event.currentTarget,data=new FormData(form),visibility=String(data.get("profile_visibility")||"members"),isPrivate=data.get("is_private")==="on"||visibility==="private";
+        const result=await db.from("member_profiles").upsert({user_id:user.id,profile_visibility:visibility,is_private:isPrivate},{onConflict:"user_id"});
+        document.getElementById("v3-privacy-status").textContent=result.error?result.error.message:"Privacy settings saved.";
+      });
+      box.querySelector("#v3-member-search")?.addEventListener("submit",async event=>{
+        event.preventDefault();
+        const query=String(new FormData(event.currentTarget).get("query")||"").trim().replace(/[,%()]/g,"");
+        const results=document.getElementById("v3-member-search-results");
+        if(query.length<2){results.textContent="Enter at least two characters.";return;}
+        results.innerHTML='<p class="community-note">Searching…</p>';
+        const found=await db.from("member_profiles").select("user_id,display_name,username,bio").eq("is_private",false).neq("user_id",user.id).or("display_name.ilike.%"+query+"%,username.ilike.%"+query+"%").limit(15);
+        if(found.error){results.textContent="Search unavailable: "+found.error.message;return;}
+        const existing=new Set(outgoing.map(x=>x.followed_id));
+        results.innerHTML=(found.data||[]).map(x=>'<div class="side-stat"><span><strong>'+esc(x.display_name||"Member")+'</strong><br><span class="community-note">'+esc(x.username?"@"+x.username:"")+'</span></span>'+(existing.has(x.user_id)?'<span class="community-note">Following / requested</span>':'<button data-follow-add="'+esc(x.user_id)+'">Follow</button>')+'</div>').join("")||'<p class="community-note">No public member profiles matched that search.</p>';
+      });
+      box.onclick=async event=>{
+        const response=event.target.closest("[data-follow-response]");
+        const remove=event.target.closest("[data-follow-remove]");
+        const add=event.target.closest("[data-follow-add]");
+        if(response){
+          const result=await db.from("member_follows").update({status:response.dataset.followResponse,updated_at:new Date().toISOString()}).eq("follower_id",response.dataset.followUser).eq("followed_id",user.id).eq("status","pending");
+          if(result.error){response.textContent="Retry";response.title=result.error.message;return;}
+          await loadControls();
+        }else if(remove){
+          const result=await db.from("member_follows").delete().eq("follower_id",user.id).eq("followed_id",remove.dataset.followRemove);
+          if(result.error){remove.title=result.error.message;return;}
+          await loadControls();
+        }else if(add){
+          const result=await db.from("member_follows").insert({follower_id:user.id,followed_id:add.dataset.followAdd,status:"pending"});
+          if(result.error){add.textContent=result.error.code==="23505"?"Requested":"Retry";add.title=result.error.message;return;}
+          add.textContent="Requested";add.disabled=true;
+        }
+      };
     }
     const refresh = async () => {
       const {data, error} = await db.auth.getUser();
