@@ -146,7 +146,8 @@
 .gca-muted{color:var(--muted);font-size:.72rem;line-height:1.55}
 .gca-section{margin-top:22px}
 .gca-divider{border:0;border-top:1px solid #ffffff20;margin:18px 0}
-</style></head>
+</style><link rel="stylesheet" href="assets/css/platform.css">
+</head>
 <body>
 <div class="topline" id="topline"></div>
 <header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html" aria-current="page">Community</a><a href="partners.html">Partners</a><a href="volunteer-center.html">Volunteer Center</a><a href="volunteer-governance.html">Governance</a><a href="governance-transparency.html">Public Accountability</a><a href="governance-delivery.html">Decision Delivery</a><a href="governance-impact-intelligence.html">Impact Intelligence</a><a href="governance-predictive-planning.html">Predictive Planning</a><a href="governance-resource-exchange.html">Resource Exchange</a><a href="governance-joint-projects.html">Joint Projects</a><a href="governance-partner-portal.html">Partner Portal</a><a href="governance-participation.html">Community Democracy</a><a href="service-marketplace.html">Service Marketplace</a><a href="about.html">About</a></nav></div></header>
@@ -288,7 +289,9 @@
 <p class="community-note community-footer-note">Community features are in active development. Member profiles are private by default. Only profiles marked public appear in the directory. Discussion and event participation require an account. Please use public event details and verify arrangements with the organizer.</p>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div><div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div><div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community Hub</a><a href="partners.html">Partners</a><a href="about.html">About</a></div><div><h4>Connect</h4><a href="mailto:crowrulesentertainment@gmail.com">Contact</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · THE COMMUNITY NETWORK</span></div></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/v3.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/tacoma-data.js" defer></script><script src="assets/js/v3.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
@@ -867,4 +870,5 @@ $("signout-button").addEventListener("click",async()=>{if(realtimeChannel){db.re
 db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
 refreshAuth();const requestedTab=new URLSearchParams(window.location.search).get("tab");tab(["feed","members","polls","spotlights","events","profile","messages","notifications","moderation","awards","impact","volunteer-shifts"].includes(requestedTab)?requestedTab:"feed");
 })();
-</script><script src="assets/js/community-v5.js" defer></script><script src="assets/js/community-v6.js" defer></script><script src="assets/js/community-v7.js" defer></script><script src="assets/js/community-v2.js" defer></script><script src="assets/js/community-v3.js" defer></script><script src="assets/js/site-navigation.js"></script></body></html>
+</script><script src="assets/js/community-v3.js" defer></script><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+</body></html>

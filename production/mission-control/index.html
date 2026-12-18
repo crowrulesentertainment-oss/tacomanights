@@ -275,6 +275,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
 
 .admin-section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.admin-footnote{font-size:11px;margin-top:12px}.admin-link-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.admin-link-grid a{display:block;padding:13px;background:var(--panel2);border:1px solid var(--line);border-radius:8px}.admin-link-grid a:hover{border-color:var(--gold);background:#28232a}.admin-link-grid strong,.admin-link-grid small{display:block}.admin-link-grid strong{font-size:12px}.admin-link-grid small{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4}.admin-scope-card{margin-top:16px}.admin-scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.admin-scope-grid>div{padding:13px;background:var(--panel2);border:1px solid var(--line);border-radius:8px}.admin-scope-grid strong,.admin-scope-grid span{display:block}.admin-scope-grid strong{font-size:12px;color:var(--gold)}.admin-scope-grid span{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}.admin-member-controls{display:flex;align-items:center;gap:6px;min-width:260px}.admin-member-controls select{min-width:95px;padding:7px;font-size:11px}.admin-member-controls .btn{padding:7px 9px}.admin-protected{color:var(--gold);font-size:10px;white-space:nowrap}@media(max-width:900px){.admin-scope-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.admin-link-grid,.admin-scope-grid{grid-template-columns:1fr}.admin-member-controls{min-width:0;flex-wrap:wrap}}
 </style>
+<link rel="stylesheet" href="../../assets/css/platform.css">
 </head>
 
 <body class="mc-locked">
@@ -721,6 +722,8 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../assets/js/supabase-client.js"></script>
+<script src="../../assets/js/tacoma-data.js" defer></script>
 <script>
 const sb=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-");
 let mcUser=null,isMainAdmin=false,adminMemberships=[],partnerApplications=[],approvedPartners=[],communitySubmissions=[],communityModItems=[],communityModReplies=[];
@@ -1158,5 +1161,6 @@ byId("admin-refresh")?.addEventListener("click",loadMainAdmin);
 byId("episode-count").textContent="—";
 byId("submission-count").textContent="—";
 </script>
+<script src="../../assets/js/platform-shell.js" defer></script>
 </body>
 </html>

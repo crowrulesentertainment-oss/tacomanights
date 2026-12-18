@@ -15,6 +15,7 @@
 @media(max-width:760px){.upload-layout{grid-template-columns:1fr}.help-grid{grid-template-columns:1fr}.dashboard-head{display:block}.dashboard-head .btn{margin-top:12px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:2rem}.nav-right a{display:none}.hero{min-height:340px}}
 @media(max-width:480px){.wrap{width:calc(100% - 26px)}.hero-inner{padding:48px 0}.hero h1{font-size:3.8rem}.panel{padding:18px}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.assignment-top,.upload-top{display:block}}
 </style>
+<link rel="stylesheet" href="../../assets/css/platform.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="../../preview/index.html">TACOMA <b>NIGHTS</b><small>REMOTE PRODUCTION PORTAL</small></a><div class="nav-right"><a href="../../preview/index.html">PUBLIC SITE ↗</a><a href="../mission-control/">MISSION CONTROL</a><button id="signout" class="hidden">SIGN OUT ↗</button></div></div></header>
@@ -152,6 +153,8 @@
 </main>
 <footer class="footer"><div class="wrap"><span>© <span id="year"></span> CrowRules Entertainment · Tacoma Nights</span><span>ONE CITY. ONE COMMUNITY. MANY VOICES.</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../assets/js/supabase-client.js"></script>
+<script src="../../assets/js/tacoma-data.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <script>
 "use strict";
@@ -365,5 +368,6 @@ $("upload-form").addEventListener("submit",async e=>{
 });
 window.addEventListener("beforeunload",e=>{if(activeUpload){e.preventDefault();e.returnValue="A segment is still uploading.";return e.returnValue;}});
 </script>
+<script src="../../assets/js/platform-shell.js" defer></script>
 </body>
 </html>

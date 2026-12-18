@@ -1,5 +1,6 @@
 (()=>{"use strict";
-const db=window.supabase.createClient("https://tmcdmxolvsawgfnqirmy","sb_publishable_kiLbysK9lxAvHvf1hFKI0g_1mF5R2CE"),$=id=>document.getElementById(id);
+const db=window.TACOMA_SUPABASE;if(!db)throw new Error("Shared Tacoma Nights database client is unavailable.");
+const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let user=null,isAdmin=false,managed=[],orgs=[],proposals=[];
 const msg=(id,t)=>$(id).textContent=t,fmt=d=>d?new Date(d+"T00:00:00").toLocaleDateString():"—";

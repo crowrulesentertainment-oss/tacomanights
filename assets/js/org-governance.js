@@ -1,6 +1,6 @@
 (()=>{"use strict";
-const URL="https://tmcdmxolvsawgfnqirmy.supabase.co",KEY="sb_publishable_kiLbysK9lxAvHvf1hFKI0g_1mF5R2CE";
-const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const db=window.TACOMA_SUPABASE;if(!db)throw new Error("Shared Tacoma Nights database client is unavailable.");
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let user,owned=[],orgs=[],projects=[];
 const note=(id,msg)=>{const el=$(id);if(el)el.textContent=msg;};
 async function load(){

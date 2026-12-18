@@ -1,16 +1,150 @@
 (()=>{"use strict";
-const db=window.supabase.createClient("https://tmcdmxolvsawgfnqirmy","sb_publishable_kiLbysK9lxAvHvf1hFKI0g_1mF5R2CE"),$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let user,managed=[],orgs=[],proposals=[],priorities=[];
-const msg=(id,s)=>$(id).textContent=s,opts=a=>a.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join(""),card=(t,d)=>'<article class="item"><b>'+esc(t)+'</b><p>'+d+'</p></article>';
-async function init(){const {data:{session}}=await db.auth.getSession();user=session?.user;if(!user){$("login").hidden=false;return;}const [m,o]=await Promise.all([db.from("organization_members").select("organization_id,role").eq("user_id",user.id).eq("status","active"),db.from("community_organizations").select("id,name").eq("verification_status","verified").order("name")]);orgs=o.data||[];managed=orgs.filter(x=>(m.data||[]).some(y=>y.organization_id===x.id&&["owner","admin","coordinator"].includes(y.role)));$("app").hidden=false;["leadOrg","priorityOrg","roadmapOrg","fundLead"].forEach(id=>$(id).innerHTML=opts(managed));$("partnerOrg").innerHTML=opts(orgs);await Promise.all([loadMatches(),loadProposals(),loadFundingTeams(),loadPriorities(),loadRoadmap()]);}
-async function loadMatches(){const {data,error}=await db.from("regional_smart_partner_matches").select("*").order("match_score",{ascending:false}).limit(100);$("matches").innerHTML=error?'<p class="muted">Matching recommendations are unavailable: '+esc(error.message)+'</p>':(data||[]).map(x=>card(x.need_title,'<b>'+esc(x.match_score)+'% fit</b> · '+esc(x.match_reason)+'<br>Need: '+esc(x.need_organization_name)+' · '+esc(x.service_area)+'<br>Capacity: '+esc(x.capacity_organization_name)+' · '+esc(x.capacity_type)+' · '+esc(x.quantity??"Flexible")+' '+esc(x.unit)+'<br><small>'+esc(x.capacity_description)+'</small>')).join("")||'<p class="muted">No current cross-organization matches. Verified needs and available capacity from different organizations are required.</p>';}
-async function loadProposals(){const {data,error}=await db.from("regional_project_proposals").select("id,title,summary,service_area,status,strategic_priority,requested_funding,lead_organization_id,regional_proposal_partners(organization_id,status,role)").order("created_at",{ascending:false}).limit(100);proposals=data||[];$("teamProposal").innerHTML='<option value="">No proposal linked</option>'+proposals.map(p=>'<option value="'+p.id+'">'+esc(p.title)+'</option>').join("");$("proposals").innerHTML=error?'<p class="muted">Proposal workspace unavailable.</p>':proposals.map(p=>card(p.title,esc(p.service_area)+' · '+esc(p.status)+' · Lead: '+esc(orgs.find(o=>o.id===p.lead_organization_id)?.name||"Partner")+'<br>'+esc(p.summary)+'<br><small>'+p.regional_proposal_partners.length+' partner invitations · '+(p.requested_funding==null?"Funding TBD":"$"+Number(p.requested_funding).toLocaleString())+'</small>')).join("")||'<p class="muted">No shared proposals yet.</p>';}
-async function loadFundingTeams(){const {data,error}=await db.from("regional_funding_teams").select("id,title,status,lead_organization_id,funding_opportunity_id,regional_funding_team_members(organization_id,status,contribution)").order("created_at",{ascending:false}).limit(80);$("teams").innerHTML=error?'<p class="muted">Funding teams unavailable.</p>':(data||[]).map(t=>card(t.title,esc(t.status)+' · '+esc(orgs.find(o=>o.id===t.lead_organization_id)?.name||"Lead organization")+'<br>'+t.regional_funding_team_members.length+' partner organizations')).join("")||'<p class="muted">No funding teams formed yet.</p>';}
-async function loadPriorities(){const {data,error}=await db.from("regional_strategic_priorities").select("id,title,description,service_area,priority_level,target_outcome,status,visibility").order("created_at",{ascending:false}).limit(100);priorities=data||[];$("prioritySelect").innerHTML=priorities.map(x=>'<option value="'+x.id+'">'+esc(x.title)+'</option>').join("");$("priorities").innerHTML=error?'<p class="muted">Priorities unavailable.</p>':priorities.map(p=>card(p.title,esc(p.service_area)+' · '+esc(p.priority_level)+' · '+esc(p.status)+'<br>'+esc(p.description)+'<br><small>Target: '+esc(p.target_outcome)+'</small>')).join("")||'<p class="muted">No strategic priorities have been proposed.</p>';}
-async function loadRoadmap(){const {data,error}=await db.from("regional_public_roadmap").select("*").order("phase").limit(100);$("roadmap").innerHTML=error?'<p class="muted">Roadmap unavailable.</p>':(data||[]).map(r=>card(r.title,esc(r.phase)+' · '+esc(r.service_area)+' · '+esc(r.status)+'<br>'+esc(r.description)+'<br><small>'+esc(r.target_quarter||"Timeline TBD")+' · '+esc(r.lead_organization||"Regional initiative")+'</small>')).join("")||'<p class="muted">No public roadmap initiatives published yet.</p>';}
-$("proposalForm").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.from("regional_project_proposals").insert({title:$("proposalTitle").value.trim(),summary:$("proposalSummary").value.trim(),problem_statement:$("proposalProblem").value.trim(),proposed_solution:$("proposalSolution").value.trim(),service_area:$("proposalArea").value,strategic_priority:$("proposalPriority").value,lead_organization_id:$("leadOrg").value,created_by:user.id,requested_funding:$("proposalFunding").value?Number($("proposalFunding").value):null,target_start:$("proposalStart").value||null,target_end:$("proposalEnd").value||null,status:"seeking_partners"}).select("id").single();if(error){msg("proposalMsg",error.message);return;}const partner=$("partnerOrg").value;if(partner&&partner!==$("leadOrg").value){const x=await db.from("regional_proposal_partners").insert({proposal_id:data.id,organization_id:partner,role:"collaborating partner",commitment_description:$("partnerAsk").value.trim()});if(x.error){msg("proposalMsg","Proposal saved; partner invite failed: "+x.error.message);return;}}msg("proposalMsg","Proposal published and partner invitation recorded.");e.target.reset();await loadProposals();};
-$("teamForm").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.from("regional_funding_teams").insert({title:$("teamTitle").value.trim(),funding_opportunity_id:$("fundingId").value,lead_organization_id:$("fundLead").value,proposal_id:$("teamProposal").value||null,coordination_notes:$("teamNotes").value.trim(),created_by:user.id}).select("id").single();if(error){msg("teamMsg",error.message);return;}const org=$("teamPartner").value;if(org&&org!==$("fundLead").value){const r=await db.from("regional_funding_team_members").insert({team_id:data.id,organization_id:org,contribution:$("teamContribution").value.trim()});if(r.error){msg("teamMsg","Team created; partner invite failed: "+r.error.message);return;}}msg("teamMsg","Funding team created; partner invitation recorded.");e.target.reset();await loadFundingTeams();};
-$("priorityForm").onsubmit=async e=>{e.preventDefault();const {error}=await db.from("regional_strategic_priorities").insert({title:$("priorityTitle").value.trim(),description:$("priorityDesc").value.trim(),service_area:$("priorityArea").value,priority_level:$("priorityLevel").value,evidence_summary:$("priorityEvidence").value.trim(),target_outcome:$("priorityOutcome").value.trim(),owner_organization_id:$("priorityOrg").value||null,visibility:$("priorityVisibility").value,created_by:user.id});msg("priorityMsg",error?.message||"Strategic priority created.");if(!error){e.target.reset();await loadPriorities();}};
-$("roadmapForm").onsubmit=async e=>{e.preventDefault();const {error}=await db.from("regional_roadmap_items").insert({priority_id:$("prioritySelect").value||null,title:$("roadmapTitle").value.trim(),description:$("roadmapDesc").value.trim(),service_area:$("roadmapArea").value,phase:$("roadmapPhase").value,target_quarter:$("roadmapQuarter").value.trim()||null,lead_organization_id:$("roadmapOrg").value||null,public_visible:$("roadmapPublic").checked,created_by:user.id});msg("roadmapMsg",error?.message||"Roadmap initiative saved.");if(!error){e.target.reset();await loadRoadmap();}};
-init().catch(e=>{console.error(e);$("login").hidden=false;msg("loginMsg","Workspace could not initialize. Reload and try again.");});
+const db=window.TACOMA_SUPABASE;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let user=null,managed=[],orgs=[],proposals=[],priorities=[];
+const say=(id,s)=>{if($(id))$(id).textContent=s;};
+const options=(items,empty)=>((empty||"")+(items||[]).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name||x.title)+'</option>').join(""));
+const card=(title,body,meta)=>'<article class="item"><b>'+esc(title)+'</b><p>'+body+'</p>'+(meta?'<small>'+meta+'</small>':"")+'</article>';
+const run=async(promise)=>{const r=await promise;if(r.error)throw r.error;return r.data;};
+async function init(){
+ if(!db)throw new Error("The shared Tacoma Nights database client is unavailable. Reload the page.");
+ const {data,error}=await db.auth.getUser();if(error)throw error;user=data.user;
+ if(!user){$("login").hidden=false;return;}
+ const [members,organizations]=await Promise.all([
+  run(db.from("organization_members").select("organization_id,role,status").eq("user_id",user.id).eq("status","active")),
+  run(db.from("community_organizations").select("id,name,verification_status").eq("verification_status","verified").order("name"))
+ ]);
+ orgs=organizations||[];
+ managed=orgs.filter(o=>(members||[]).some(m=>m.organization_id===o.id&&["owner","admin","coordinator"].includes(m.role)));
+ $("app").hidden=false;
+ ["leadOrg","priorityOrg","roadmapOrg","fundLead"].forEach(id=>$(id).innerHTML=options(managed,'<option value="">Select a managed organization</option>'));
+ $("partnerOrg").innerHTML=options(orgs,'<option value="">No partner invitation</option>');
+ $("teamPartner").innerHTML=options(orgs,'<option value="">No partner invitation</option>');
+ await Promise.all([loadMatches(),loadProposals(),loadFundingTeams(),loadPriorities(),loadRoadmap()]);
+ bindForms();
+}
+async function loadMatches(){
+ const {data,error}=await db.from("regional_smart_partner_matches")
+  .select("need_id,need_title,category,service_area,urgency,need_organization_name,capacity_offer_id,capacity_organization_name,capacity_type,quantity,unit,capacity_description,match_score,match_reason")
+  .order("match_score",{ascending:false}).limit(100);
+ if(error){$("matches").innerHTML='<p class="muted">Partner match recommendations are unavailable: '+esc(error.message)+'</p>';return;}
+ $("matches").innerHTML=(data||[]).map(x=>card(x.need_title,
+  '<b>'+Number(x.match_score||0)+'% match</b> · '+esc(x.match_reason||"No match rationale recorded")+
+  '<br>Need: '+esc(x.need_organization_name||"Partner")+' · '+esc(x.category||"Need")+' · '+esc(x.service_area||"")+' · '+esc(x.urgency||"")+
+  '<br>Capacity: '+esc(x.capacity_organization_name||"Partner")+' · '+esc(x.capacity_type||"")+' · '+esc(x.quantity??"Flexible")+' '+esc(x.unit||"")+
+  '<br>'+esc(x.capacity_description||"")
+ )).join("")||'<p class="muted">No cross-organization matches are available yet. Verified needs and active capacity offers are required.</p>';
+}
+async function loadProposals(){
+ const {data,error}=await db.from("regional_project_proposals")
+  .select("id,title,summary,service_area,status,strategic_priority,requested_funding,lead_organization_id,regional_proposal_partners(id,organization_id,status,role,commitment_description)")
+  .order("created_at",{ascending:false}).limit(100);
+ if(error){$("proposals").innerHTML='<p class="muted">Proposal workspace unavailable: '+esc(error.message)+'</p>';return;}
+ proposals=data||[];
+ $("teamProposal").innerHTML=options(proposals,'<option value="">No proposal linked</option>');
+ $("proposals").innerHTML=proposals.map(p=>card(p.title,
+  esc(p.service_area||"Service area not set")+' · '+esc(p.status)+' · Lead: '+esc(orgs.find(o=>o.id===p.lead_organization_id)?.name||"Partner")+
+  '<br>'+esc(p.summary||"")+'<br><small>'+((p.regional_proposal_partners||[]).length)+' partner invitations · '+(p.requested_funding==null?"Funding TBD":"$"+Number(p.requested_funding).toLocaleString())+'</small>'+
+  ((p.regional_proposal_partners||[]).length?'<br><small>'+p.regional_proposal_partners.map(x=>esc(orgs.find(o=>o.id===x.organization_id)?.name||"Partner")+" — "+esc(x.status)).join(" · ")+'</small>':"")
+ )).join("")||'<p class="muted">No shared proposals yet.</p>';
+}
+async function loadFundingTeams(){
+ const {data,error}=await db.from("regional_funding_teams")
+  .select("id,title,status,lead_organization_id,funding_opportunity_id,proposal_id,regional_funding_team_members(organization_id,status,contribution)")
+  .order("created_at",{ascending:false}).limit(80);
+ $("teams").innerHTML=error?'<p class="muted">Funding teams unavailable: '+esc(error.message)+'</p>':(data||[]).map(t=>card(t.title,
+  esc(t.status)+' · '+esc(orgs.find(o=>o.id===t.lead_organization_id)?.name||"Lead organization")+
+  '<br>'+(t.regional_funding_team_members||[]).length+' partner organizations'+
+  ((t.regional_funding_team_members||[]).length?'<br><small>'+t.regional_funding_team_members.map(m=>esc(orgs.find(o=>o.id===m.organization_id)?.name||"Partner")+" — "+esc(m.status)+" ("+esc(m.contribution||"Contribution not stated")+")").join(" · ")+'</small>':""),
+  "Funding opportunity reference: "+esc(t.funding_opportunity_id)
+ )).join("")||'<p class="muted">No funding teams formed yet.</p>';
+}
+async function loadPriorities(){
+ const {data,error}=await db.from("regional_strategic_priorities")
+  .select("id,title,description,service_area,priority_level,target_outcome,status,visibility,owner_organization_id")
+  .order("created_at",{ascending:false}).limit(100);
+ if(error){$("priorities").innerHTML='<p class="muted">Strategic priorities unavailable: '+esc(error.message)+'</p>';return;}
+ priorities=data||[];
+ $("prioritySelect").innerHTML=options(priorities,'<option value="">No linked priority</option>');
+ $("priorities").innerHTML=priorities.map(p=>card(p.title,
+  esc(p.service_area||"Regional")+' · '+esc(p.priority_level)+' · '+esc(p.status)+' · '+esc(p.visibility)+
+  '<br>'+esc(p.description||"")+'<br><small>Target: '+esc(p.target_outcome||"Not specified")+' · Owner: '+esc(orgs.find(o=>o.id===p.owner_organization_id)?.name||"Regional / shared")+'</small>'
+ )).join("")||'<p class="muted">No strategic priorities have been proposed.</p>';
+}
+async function loadRoadmap(){
+ const {data,error}=await db.from("regional_public_roadmap")
+  .select("id,title,description,service_area,phase,target_quarter,status,priority_title,lead_organization")
+  .order("phase",{ascending:true}).limit(100);
+ $("roadmap").innerHTML=error?'<p class="muted">Roadmap unavailable: '+esc(error.message)+'</p>':(data||[]).map(r=>card(r.title,
+  esc(r.phase)+' · '+esc(r.service_area||"Regional")+' · '+esc(r.status)+'<br>'+esc(r.description||"")+
+  '<br><small>'+esc(r.target_quarter||"Timeline TBD")+' · '+esc(r.lead_organization||"Regional initiative")+
+  (r.priority_title?' · Priority: '+esc(r.priority_title):"")+'</small>'
+ )).join("")||'<p class="muted">No public roadmap initiatives have been published yet.</p>';
+}
+function bindForms(){
+ $("proposalForm").onsubmit=async e=>{
+  e.preventDefault();say("proposalMsg","Saving proposal…");
+  try{
+   const p=await run(db.from("regional_project_proposals").insert({
+    title:$("proposalTitle").value.trim(),summary:$("proposalSummary").value.trim(),
+    problem_statement:$("proposalProblem").value.trim(),proposed_solution:$("proposalSolution").value.trim(),
+    service_area:$("proposalArea").value,strategic_priority:$("proposalPriority").value.trim()||"community-led",
+    lead_organization_id:$("leadOrg").value,created_by:user.id,
+    requested_funding:$("proposalFunding").value?Number($("proposalFunding").value):null,
+    target_start:$("proposalStart").value||null,target_end:$("proposalEnd").value||null,
+    status:"seeking_partners"
+   }).select("id").single());
+   const partner=$("partnerOrg").value;
+   if(partner&&partner!==$("leadOrg").value){
+    const r=await db.from("regional_proposal_partners").insert({proposal_id:p.id,organization_id:partner,role:"partner",commitment_description:$("partnerAsk").value.trim(),status:"invited"});
+    if(r.error){say("proposalMsg","Proposal saved, but the partner invitation failed: "+r.error.message);await loadProposals();return;}
+   }
+   say("proposalMsg","Proposal saved. Any partner invitation is pending acceptance.");
+   e.target.reset();await loadProposals();
+  }catch(err){say("proposalMsg",err.message||"Could not save proposal.");}
+ };
+ $("teamForm").onsubmit=async e=>{
+  e.preventDefault();say("teamMsg","Creating funding team…");
+  try{
+   const team=await run(db.from("regional_funding_teams").insert({
+    title:$("teamTitle").value.trim(),funding_opportunity_id:$("fundingId").value.trim(),
+    lead_organization_id:$("fundLead").value,proposal_id:$("teamProposal").value||null,
+    coordination_notes:$("teamNotes").value.trim(),created_by:user.id,status:"forming"
+   }).select("id").single());
+   const partner=$("teamPartner").value;
+   if(partner&&partner!==$("fundLead").value){
+    const r=await db.from("regional_funding_team_members").insert({team_id:team.id,organization_id:partner,contribution:$("teamContribution").value.trim(),status:"invited"});
+    if(r.error){say("teamMsg","Team created, but partner invitation failed: "+r.error.message);await loadFundingTeams();return;}
+   }
+   say("teamMsg","Funding team created. Partner participation remains pending acceptance.");
+   e.target.reset();await loadFundingTeams();
+  }catch(err){say("teamMsg",err.message||"Could not create funding team.");}
+ };
+ $("priorityForm").onsubmit=async e=>{
+  e.preventDefault();say("priorityMsg","Saving strategic priority…");
+  const {error}=await db.from("regional_strategic_priorities").insert({
+   title:$("priorityTitle").value.trim(),description:$("priorityDesc").value.trim(),
+   service_area:$("priorityArea").value,priority_level:$("priorityLevel").value,
+   evidence_summary:$("priorityEvidence").value.trim(),target_outcome:$("priorityOutcome").value.trim(),
+   owner_organization_id:$("priorityOrg").value||null,visibility:$("priorityVisibility").value,
+   created_by:user.id,status:"proposed"
+  });
+  say("priorityMsg",error?error.message:"Strategic priority created.");
+  if(!error){e.target.reset();await loadPriorities();}
+ };
+ $("roadmapForm").onsubmit=async e=>{
+  e.preventDefault();say("roadmapMsg","Saving roadmap initiative…");
+  const {error}=await db.from("regional_roadmap_items").insert({
+   priority_id:$("prioritySelect").value||null,title:$("roadmapTitle").value.trim(),
+   description:$("roadmapDesc").value.trim(),service_area:$("roadmapArea").value,
+   phase:$("roadmapPhase").value,target_quarter:$("roadmapQuarter").value.trim()||null,
+   lead_organization_id:$("roadmapOrg").value||null,public_visible:$("roadmapPublic").checked,
+   created_by:user.id,status:"proposed"
+  });
+  say("roadmapMsg",error?error.message:"Roadmap initiative saved.");
+  if(!error){e.target.reset();await loadRoadmap();}
+ };
+}
+init().catch(err=>{console.error(err);$("login").hidden=false;say("loginMsg","Workspace could not initialize: "+(err.message||"Please reload and try again."));});
 })();
