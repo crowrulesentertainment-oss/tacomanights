@@ -13,7 +13,7 @@
 </main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 (()=>{
 const SUPABASE_URL="https://cevylpnoexugwgygvtgu.supabase.co";
-const SUPABASE_KEY=window.CROWRULES_SUPABASE_ANON_KEY||"";
+const SUPABASE_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
 const status=document.getElementById("r43-status"),$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let db,user,isAdmin=false,offers=[],requests=[],partners=[];
 const say=(s,bad=false)=>{status.textContent=s;status.style.borderColor=bad?"#df526a":"#ffffff25"};
@@ -22,7 +22,7 @@ const cats={equipment:"Equipment",venue:"Venue / space",professional_service:"Pr
 const cardOffer=o=>`<article class="r43-card"><div class="r43-meta">${esc(cats[o.resource_type]||o.resource_type)} · ${esc(o.area_name)}</div><h3>${esc(o.title)}</h3><p>${esc(o.description)}</p><p><strong>${esc(o.quantity)} ${esc(o.unit_label)}</strong> available · ${esc(o.availability_window||"Availability by arrangement")}</p><div class="r43-meta">${esc(o.partner_name||"Community partner")}</div></article>`;
 async function load(){
  const [p,o,r]=await Promise.all([
- db.from("tn_partner_organizations").select("id,name").eq("is_published",true).eq("status","approved").order("name"),
+ db.from("tn_partner_organizations").select("id,name").eq("is_published",true).order("name"),
  db.from("tn_gov_resource_offers_43").select("id,partner_id,title,resource_type,description,quantity,unit_label,area_name,availability_window,status,tn_partner_organizations(name)").eq("status","published").order("created_at",{ascending:false}),
  user&&isAdmin?db.from("tn_gov_resource_requests_43").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]})
  ]);
@@ -48,7 +48,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-offe
 $("r43-offer-form").addEventListener("submit",async e=>{e.preventDefault();if(!user){say("Sign in to submit a resource offer.",true);return}const f=e.currentTarget;const {error}=await db.from("tn_gov_resource_offers_43").insert({partner_id:field(f,"partner_id"),submitted_by:user.id,title:field(f,"title"),resource_type:field(f,"resource_type"),quantity:Number(field(f,"quantity")),unit_label:field(f,"unit_label"),area_name:field(f,"area_name"),availability_window:field(f,"availability_window"),description:field(f,"description"),status:"pending"});if(error)say("Offer submission failed: "+error.message,true);else{f.reset();say("Offer submitted for administrator review.");await load()}});
 $("r43-request-form").addEventListener("submit",async e=>{e.preventDefault();if(!user){say("Sign in to submit a project request.",true);return}const f=e.currentTarget;const {error}=await db.from("tn_gov_resource_requests_43").insert({submitted_by:user.id,project_title:field(f,"project_title"),resource_type:field(f,"resource_type"),quantity:Number(field(f,"quantity")),unit_label:field(f,"unit_label"),area_name:field(f,"area_name"),needed_by:field(f,"needed_by")||null,description:field(f,"description"),status:"pending"});if(error)say("Request submission failed: "+error.message,true);else{f.reset();say("Private request submitted for review.")}});
 $("r43-match-form").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;const f=e.currentTarget;const {error}=await db.from("tn_gov_resource_matches_43").insert({offer_id:field(f,"offer_id"),request_id:field(f,"request_id"),coordination_note:field(f,"coordination_note"),status:"proposed",created_by:user.id});if(error)say("Match record failed: "+error.message,true);else{f.reset();say("Proposed match recorded for follow-up.");await load()}});
-async function start(){if(!window.supabase){say("Community data client did not load. Please refresh.",true);return}if(!SUPABASE_KEY){say("The site publishable key was not available to this page. Please contact the site administrator.",true);return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const {data}=await db.auth.getUser();user=data.user||null;const admin=await db.rpc("crowrules_is_admin");isAdmin=!!admin.data;say(user?"Signed in. Submit an offer or project request below.":"Browse published offers. Sign in to submit an offer or request.");try{await load()}catch(err){say("Could not load the exchange: "+err.message,true)}}
+async function start(){if(!window.supabase){say("Community data client did not load. Please refresh.",true);return}if(!SUPABASE_KEY){say("The site publishable key was not available to this page. Please contact the site administrator.",true);return}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const {data}=await db.auth.getUser();user=data.user||null;const admin=await db.rpc("crowrules_is_admin");isAdmin=!!admin.data;say(user?"Signed in. Submit an offer or project request below.":"Browse published offers. <a href="community.html#community-app" style="color:#e2c77d">Sign in through the Community</a> to submit an offer or request.");try{await load()}catch(err){say("Could not load the exchange: "+err.message,true)}}
 start();
 })();
 </script></body></html>
