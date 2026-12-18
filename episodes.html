@@ -256,7 +256,7 @@ body{background:#08090d}
     img.alt = '';
     img.src = 'https://i.ytimg.com/vi/' + episode.id + '/hqdefault.jpg';
     const number = document.createElement('b');
-    const episodeNumber = episode.title.match(/#(\\d{3})/);\n    number.textContent = episode.special ? 'HALLOWEEN SPECIAL' : 'EPISODE ' + (episodeNumber ? episodeNumber[1] : String(index + 1).padStart(3, '0'));
+    const episodeNumber = episode.title.match(/#(\d{3})/);\n    number.textContent = episode.special ? 'HALLOWEEN SPECIAL' : 'EPISODE ' + (episodeNumber ? episodeNumber[1] : String(index + 1).padStart(3, '0'));
     thumb.append(img, number);
     const copy = document.createElement('span');
     copy.className = 'backdeck-video-copy';
