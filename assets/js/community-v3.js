@@ -24,11 +24,53 @@
         if (id === "honors") loadHonors();
         if (id === "controls") loadControls();
         if (id === "groups") loadGroups();
+        if (id === "challenges") loadChallenges();
       });
     };
     tab("honors", "Honors & leaderboard");
     tab("controls", "Member controls");
     tab("groups", "Groups & clubs");
+    tab("challenges", "Teams & challenges");
+    async function loadChallenges() {
+      const box = document.getElementById("v3-challenges-content");
+      if (!box) return;
+      if (!user) { box.innerHTML = '<p class="community-note">Sign in to join challenges and collaborate with teams.</p>'; return; }
+      box.innerHTML = '<p class="community-note">Loading active challenges and your teams…</p>';
+      const [challengesResult, participationResult, groupsResult, membershipsResult] = await Promise.all([
+        db.from("community_challenges").select("id,title,description,metric,target_count,points,starts_at,ends_at,status").eq("status","active").order("starts_at",{ascending:true}).limit(100),
+        db.from("challenge_participation").select("challenge_id,progress,completed_at,points_awarded,updated_at").eq("user_id",user.id),
+        db.from("member_groups").select("id,name,description,visibility,owner_id").eq("status","active").order("name").limit(100),
+        db.from("group_members").select("group_id,status,role").eq("user_id",user.id)
+      ]);
+      const challenges=challengesResult.data||[];
+      const participation=new Map((participationResult.data||[]).map(x=>[x.challenge_id,x]));
+      const memberships=new Map((membershipsResult.data||[]).filter(x=>x.status==="active").map(x=>[x.group_id,x]));
+      const groups=(groupsResult.data||[]).filter(g=>g.owner_id===user.id||memberships.has(g.id));
+      box.innerHTML =
+        '<article class="community-card featured"><div class="community-meta">YOUR TEAMS & GROUPS · '+groups.length+'</div>' +
+        '<p class="community-note">Teams use the secure group workspace for membership, invitations and shared discussions.</p>' +
+        (groups.length?groups.map(g=>'<div class="side-stat"><span><strong>'+esc(g.name)+'</strong><br><span class="community-note">'+esc(g.description||"Community collaboration group")+'</span></span><button data-team-open="'+esc(g.id)+'">Open team</button></div>').join(""):'<p class="community-note">Join or create a group in Groups & Clubs to start collaborating.</p>') +
+        '</article><article class="community-card"><div class="community-meta">ACTIVE COMMUNITY CHALLENGES · '+challenges.length+'</div>' +
+        (challengesResult.error?'<p class="community-note">Challenges unavailable: '+esc(challengesResult.error.message)+'</p>':
+          (challenges.length?challenges.map(ch=>{
+            const joined=participation.get(ch.id),starts=new Date(ch.starts_at),ends=new Date(ch.ends_at),open=Date.now()>=starts.getTime()&&Date.now()<=ends.getTime();
+            return '<div class="community-card"><div class="community-meta">'+esc(String(ch.metric||"").replace(/_/g," "))+' · '+Number(ch.points||0)+' POINTS</div><h3>'+esc(ch.title)+'</h3><p>'+esc(ch.description||"")+'</p><div class="side-stat"><span>'+Number(ch.target_count||1)+' target · '+starts.toLocaleDateString()+' – '+ends.toLocaleDateString()+'</span><strong>'+(joined?(joined.completed_at?"Completed":'Joined · '+Number(joined.progress||0)+' / '+Number(ch.target_count||1)):(open?"Open":"Not currently open"))+'</strong></div>'+(joined?'<p class="community-note">You are participating. Verified activity or moderator review updates progress.</p>':(open?'<button data-challenge-join="'+esc(ch.id)+'">Join challenge</button>':'<button disabled>Outside participation window</button>'))+'</div>';
+          }).join(""):'<p class="community-note">No active challenges have been published yet.</p>')) +
+        '</article><p id="v3-challenge-status" class="community-note" aria-live="polite"></p>';
+      box.onclick=async event=>{
+        const team=event.target.closest("[data-team-open]");
+        const join=event.target.closest("[data-challenge-join]");
+        if(team){document.getElementById("v3-groups-tab")?.click();await openGroup(team.dataset.teamOpen);}
+        if(join){
+          join.disabled=true;
+          const result=await db.from("challenge_participation").insert({challenge_id:join.dataset.challengeJoin,user_id:user.id,progress:0,points_awarded:0});
+          if(result.error){join.disabled=false;document.getElementById("v3-challenge-status").textContent=result.error.code==="23505"?"You have already joined this challenge.":result.error.message;return;}
+          document.getElementById("v3-challenge-status").textContent="You joined the challenge. Verified activity or moderator review will update progress.";
+          await loadChallenges();
+        }
+      };
+    }
+
     async function loadGroups() {
       const box = document.getElementById("v3-groups-content");
       if (!box) return;
@@ -146,9 +188,11 @@
       const box = document.getElementById("v3-honors-content");
       if (!box) return;
       box.innerHTML = '<p class="community-note">Loading community honors…</p>';
-      const [leaders, awards] = await Promise.all([
+      const [leaders, awards, badgesResult, badgeAwardsResult] = await Promise.all([
         db.from("member_leaderboard").select("user_id,display_name,total_points,achievements_earned,challenges_completed").order("total_points", {ascending:false}).limit(20),
-        user ? db.from("member_achievement_awards").select("achievement_id,awarded_at").eq("user_id", user.id).order("awarded_at", {ascending:false}).limit(50) : Promise.resolve({data:[]})
+        user ? db.from("member_achievement_awards").select("achievement_id,awarded_at").eq("user_id", user.id).order("awarded_at", {ascending:false}).limit(50) : Promise.resolve({data:[]}),
+        db.from("member_badges").select("id,name,description,icon,slug").order("name").limit(100),
+        user ? db.from("member_badge_awards").select("badge_id,awarded_at,note").eq("user_id",user.id).order("awarded_at",{ascending:false}).limit(100) : Promise.resolve({data:[]})
       ]);
       if (leaders.error) { box.textContent = "The leaderboard is temporarily unavailable: " + leaders.error.message; return; }
       const awardRows = awards.data || [];
@@ -178,6 +222,14 @@
                 '</strong><br><span class="community-note">' + esc(item.description || "") + '</span></span><span>' +
                 esc(item.icon || "★") + '</span></div>';
             }).join("") : '<p class="community-note">Your achievement shelf is ready. Keep participating to earn community recognition.</p>'))) +
+        '</article>' +
+        '<article class="community-card"><div class="community-meta">BADGE LIBRARY & RECOGNITION</div>' +
+        (badgesResult.error?'<p class="community-note">Badge catalogue unavailable: '+esc(badgesResult.error.message)+'</p>':
+          ((badgesResult.data||[]).length?(badgesResult.data||[]).map(b=>{
+            const earned=(badgeAwardsResult.data||[]).find(a=>a.badge_id===b.id);
+            return '<div class="side-stat"><span><strong>'+esc(b.icon||"✦")+' '+esc(b.name)+'</strong><br><span class="community-note">'+esc(b.description||"")+'</span></span><strong>'+(earned?"Earned":"Available")+'</strong></div>';
+          }).join(""):'<p class="community-note">The badge library is being prepared.</p>'))+
+        (badgeAwardsResult.error?'<p class="community-note">Your badge awards could not be loaded: '+esc(badgeAwardsResult.error.message)+'</p>':"")+
         '</article>';
     }
     async function loadControls() {
@@ -265,6 +317,7 @@
       if (document.querySelector('[data-panel="honors"]:not(.community-hidden)')) loadHonors();
       if (document.querySelector('[data-panel="controls"]:not(.community-hidden)')) loadControls();
       if (document.querySelector('[data-panel="groups"]:not(.community-hidden)')) loadGroups();
+      if (document.querySelector('[data-panel="challenges"]:not(.community-hidden)')) loadChallenges();
     }));
     refresh();
   };
