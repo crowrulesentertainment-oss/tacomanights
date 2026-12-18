@@ -1,5 +1,6 @@
 (()=>{"use strict";
-const db=window.supabase.createClient("https://tmcdmxolvsawgfnqirmy","sb_publishable_kiLbysK9lxAvHvf1hFKI0g_1mF5R2CE"),$=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const db=window.TACOMA_SUPABASE;if(!db)throw new Error("Shared Tacoma Nights database client is unavailable.");
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let user,orgs=[],managed=[],projects=[],admin=false;
 const note=(id,s)=>{if($(id))$(id).textContent=s;},opt=a=>a.map(x=>'<option value="'+x.id+'">'+esc(x.name||x.title)+'</option>').join("");
 const item=(title,body)=>'<article class="item"><b>'+esc(title)+'</b><p>'+body+'</p></article>';
