@@ -8,13 +8,14 @@ const shell=(title,sub,content)=>{root.innerHTML='<div class="vp-wrap"><header c
 const authPanel=()=>'<section class="vp-card"><h2>Sign in to participate</h2><form id="vp-login" class="vp-form"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><div class="vp-row"><button class="vp-button primary">Sign in</button><button class="vp-button" type="button" id="vp-signup">Create account</button></div></form></section>';
 const bindAuth=()=>{$("#vp-login")?.addEventListener("submit",async e=>{e.preventDefault();const d=new FormData(e.currentTarget),r=await db.auth.signInWithPassword({email:String(d.get("email")).trim(),password:String(d.get("password"))});status(r.error?r.error.message:"Signed in.");if(!r.error)await boot();});$("#vp-signup")?.addEventListener("click",async()=>{const f=$("#vp-login");if(!f.reportValidity())return;const d=new FormData(f),r=await db.auth.signUp({email:String(d.get("email")).trim(),password:String(d.get("password"))});status(r.error?r.error.message:(r.data.session?"Account created and signed in.":"Account created. Check email if confirmation is enabled."));if(r.data.session)await boot();});};
 async function volunteer(){
- const [o,s,l,p]=await Promise.all([
+ const [o,s,l,p,v]=await Promise.all([
   db.from("volunteer_opportunities").select("id,title,description,organization,location,starts_at,ends_at,skills,slots,status,organization_id").eq("status","open").order("starts_at",{ascending:true}).limit(60),
   user?db.from("volunteer_signups").select("id,opportunity_id,status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}):Promise.resolve({data:[]}),
   user?db.from("volunteer_service_logs").select("id,hours,service_date,description,status,opportunity_id").eq("user_id",user.id).order("service_date",{ascending:false}).limit(50):Promise.resolve({data:[]}),
-  db.from("community_projects").select("id,title,description,location,status,organization_id,starts_at,ends_at").in("status",["active","planning"]).order("created_at",{ascending:false}).limit(30)
+  db.from("community_projects").select("id,title,description,location,status,organization_id,starts_at,ends_at").in("status",["active","planning"]).order("created_at",{ascending:false}).limit(30),
+  db.from("community_organizations").select("id").eq("verification_status","verified")
  ]);
- if(o.error){status(o.error.message);return;}opportunities=o.data||[];
+ if(o.error){status(o.error.message);return;}const verifiedIds=new Set((v.data||[]).map(x=>x.id));opportunities=(o.data||[]).filter(x=>x.organization_id&&verifiedIds.has(x.organization_id));
  const signups=s.data||[],logs=l.data||[],projects=p.data||[];
  const myIds=new Set(signups.map(x=>x.opportunity_id));
  shell("Volunteer Center","Find local service opportunities, join a project, record your hours and follow your contribution history.",(user?"":authPanel())+
