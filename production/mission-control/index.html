@@ -1154,48 +1154,6 @@ byId("partner-search").addEventListener("input",renderPartnerApplications);
 byId("submission-filter")?.addEventListener("change",renderCommunitySubmissions);byId("submission-search")?.addEventListener("input",renderCommunitySubmissions);
 byId("partner-status-filter").addEventListener("change",renderPartnerApplications);
 
-/* MAIN ADMINISTRATOR CONTROL DESK */
-const adminRoles=["member","contributor","host","producer","editor","moderator","administrator"];
-function renderAdminMemberships(){
- const box=byId("admin-members-list");if(!box)return;
- if(!adminMemberships.length){box.innerHTML='<tr><td colspan="4">No membership records found.</td></tr>';return;}
- box.innerHTML=adminMemberships.map(m=>{
-  const self=m.user_id===mcUser?.id,roleOptions=adminRoles.map(r=>'<option value="'+r+'" '+(m.role===r?'selected':'')+'>'+r.replace(/_/g," ")+'</option>').join("");
-  return '<tr><td><strong>'+escapeHTML(m.display_name||"Unnamed member")+'</strong><br><small>'+escapeHTML(m.user_id)+'</small></td><td><div class="admin-member-controls"><select aria-label="Role for '+escapeHTML(m.display_name||m.user_id)+'" data-admin-role="'+escapeHTML(m.user_id)+'" '+(self?'disabled':'')+'>'+roleOptions+'</select></div></td><td><select aria-label="Status for '+escapeHTML(m.display_name||m.user_id)+'" data-admin-status="'+escapeHTML(m.user_id)+'" '+(self?'disabled':'')+'><option value="active" '+(m.status==="active"?'selected':'')+'>Active</option><option value="suspended" '+(m.status==="suspended"?'selected':'')+'>Suspended</option></select></td><td>'+(self?'<span class="admin-protected">Protected account</span>':'<button class="btn secondary" data-admin-save="'+escapeHTML(m.user_id)+'">Save</button>')+'</td></tr>';
- }).join("");
- box.querySelectorAll("[data-admin-save]").forEach(btn=>btn.addEventListener("click",()=>saveAdminMembership(btn.dataset.adminSave,btn)));
-}
-async function saveAdminMembership(userId,button){
- if(!isMainAdmin||!userId||userId===mcUser?.id)return;
- const role=byId("admin-members-list").querySelector('[data-admin-role="'+CSS.escape(userId)+'"]')?.value;
- const status=byId("admin-members-list").querySelector('[data-admin-status="'+CSS.escape(userId)+'"]')?.value;
- if(!adminRoles.includes(role)||!["active","suspended"].includes(status)){alert("Choose a valid role and status.");return;}
- button.disabled=true;button.textContent="Saving…";
- const result=await sb.from("tn_memberships").update({role,status,updated_at:new Date().toISOString()}).eq("user_id",userId).select("user_id").maybeSingle();
- button.disabled=false;button.textContent="Save";
- if(result.error){alert("Membership update failed: "+result.error.message);return;}
- if(!result.data){alert("No membership changed. Refresh and verify administrator access.");return;}
- await loadMainAdmin();
-}
-async function loadMainAdmin(){
- if(!isMainAdmin||!mcUser)return;
- const box=byId("admin-members-list");if(box)box.innerHTML='<tr><td colspan="4">Loading secure membership directory…</td></tr>';
- const [members,staff,applications,partners]=await Promise.all([
-  sb.from("tn_memberships").select("user_id,display_name,role,status,updated_at").order("display_name",{ascending:true}),
-  sb.from("tn_memberships").select("user_id",{count:"exact",head:true}).in("role",["producer","editor","moderator","administrator"]).eq("status","active"),
-  sb.from("tn_community_partner_applications").select("id",{count:"exact",head:true}),
-  sb.from("tn_community_partners").select("id",{count:"exact",head:true})
- ]);
- if(members.error){if(box)box.innerHTML='<tr><td colspan="4">Membership directory unavailable: '+escapeHTML(members.error.message)+'</td></tr>';return;}
- adminMemberships=members.data||[];renderAdminMemberships();
- byId("admin-member-count").textContent=adminMemberships.length;
- byId("admin-staff-count").textContent=staff.count??"—";
- byId("admin-application-count").textContent=applications.count??"—";
- byId("admin-partner-count").textContent=partners.count??"—";
-}
-byId("admin-refresh")?.addEventListener("click",()=>{loadAdminOverview();loadAccessControl();});
-
-
 /* ROLE ASSIGNMENTS AND PAGE PERMISSIONS */
 const mcPages=[["overview","Overview"],["shows","Show Management"],["segments","Segment Studio"],["episodes","Episode Studio"],["calendar","Programming Calendar"],["contributors","Contributors"],["submissions","Community Submissions"],["community","Community Moderation"],["partners","Community Partners"],["homepage","Homepage Builder"],["sections","Website Sections"],["ticker","Home Ticker Manager"],["contact","Contact Inbox"],["approvals","Editorial & Approvals"],["tools","Existing Production Tools"],["settings","Settings & Access"]];
 const mcModes={none:{can_view:false,can_create:false,can_update:false,can_delete:false},view:{can_view:true,can_create:false,can_update:false,can_delete:false},create:{can_view:true,can_create:true,can_update:false,can_delete:false},edit:{can_view:true,can_create:false,can_update:true,can_delete:false},manage:{can_view:true,can_create:true,can_update:true,can_delete:true}};
