@@ -168,14 +168,15 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../../assets/js/supabase-client.js"></script>
 <script src="../../assets/js/tacoma-data.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <script>
 "use strict";
 const SUPABASE_URL="https://tmcdmxolvsawgfnqirmy.supabase.co";
 const SUPABASE_KEY="sb_publishable_kiLbysK9lxAvHvf1hFKI0g_1mF5R2CE";
-const BUCKET="tn-production-private";
+const MEDIA_URL="https://cevylpnoexugwgygvtgu.supabase.co";
+const MEDIA_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
+const MEDIA_FUNCTION=MEDIA_URL+"/functions/v1/tacoma-nights-remote-media";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 let currentUser=null,currentSession=null,currentProfile=null,assignments=[],episodesById={},uploads=[],activeUpload=null;
@@ -229,11 +230,39 @@ function populateAssignmentSelect(){
  const eligible=assignments.filter(x=>!["complete","cancelled"].includes(x.status));
  $("upload-assignment").innerHTML='<option value="">Choose one of your assignments</option>'+eligible.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.title)+' · '+safe(episodesById[x.episode_id]?.title||"Episode")+'</option>').join("");
 }
+async function mediaRequest(action,payload={}){
+ const {data,error}=await sb.auth.getSession();
+ if(error||!data.session)throw new Error("Your Tacoma Nights session expired. Sign in again.");
+ const response=await fetch(MEDIA_FUNCTION,{method:"POST",headers:{"Content-Type":"application/json","apikey":MEDIA_KEY,"Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({action,...payload})});
+ const result=await response.json().catch(()=>({error:"The media service returned an unreadable response."}));
+ if(!response.ok)throw new Error(result.error||"The media service request failed.");
+ return result;
+}
 async function renderUploads(){
  const box=$("submission-list");
  if(!uploads.length){box.innerHTML='<div class="empty"><strong>NOTHING SUBMITTED YET</strong>Your segment uploads and producer feedback will appear here.</div>';return;}
- box.innerHTML=uploads.map(x=>'<article class="upload-card"><div class="upload-top"><div><span class="eyebrow">SUBMITTED · '+safe(new Date(x.created_at).toLocaleDateString())+'</span><h3>'+safe(x.title)+'</h3><p>'+safe(x.original_filename||"Production file")+' · '+safe(formatBytes(x.file_size))+'</p></div>'+statusTag(x.status)+'</div>'+(x.notes?'<p><b>Your notes:</b> '+safe(x.notes)+'</p>':"")+(x.producer_note?'<div class="notice"><b>PRODUCER FEEDBACK</b><br>'+safe(x.producer_note).replace(/\n/g,"<br>")+'</div>':(x.status==="submitted"?'<p class="file-note">Your file is waiting for production review.</p>':""))+'<button class="btn secondary" data-download="'+safe(x.id)+'">GET SECURE DOWNLOAD LINK ↗</button><p class="file-note" id="download-'+safe(x.id)+'"></p></article>').join("");
- box.querySelectorAll("[data-download]").forEach(b=>b.addEventListener("click",async()=>{const x=uploads.find(v=>v.id===b.dataset.download);if(!x)return;b.disabled=true;b.textContent="PREPARING LINK…";const r=await sb.storage.from(BUCKET).createSignedUrl(x.storage_path,900);b.disabled=false;b.textContent="GET SECURE DOWNLOAD LINK ↗";const note=$("download-"+x.id);if(r.error){note.textContent="Could not create a download link: "+friendlyError(r.error);return;}const a=document.createElement("a");a.href=r.data.signedUrl;a.target="_blank";a.rel="noopener";a.textContent="Open secure file (link expires in 15 minutes)";a.className="upload-link";note.replaceChildren(a);}));
+ box.innerHTML=uploads.map(x=>'<article class="upload-card"><div class="upload-top"><div><span class="eyebrow">SUBMITTED · '+safe(new Date(x.created_at).toLocaleDateString())+'</span><h3>'+safe(x.title)+'</h3><p>'+safe(x.original_filename||"Production file")+' · '+safe(formatBytes(x.file_size))+'</p></div>'+statusTag(x.status)+'</div>'+(x.notes?'<p><b>Your notes:</b> '+safe(x.notes)+'</p>':"")+(x.producer_note?'<div class="notice"><b>PRODUCER FEEDBACK</b><br>'+safe(x.producer_note).replace(/\n/g,"<br>")+'</div>':(x.status==="submitted"?'<p class="file-note">Your file is waiting for production review.</p>':""))+'<div class="media-actions"><button class="btn secondary" data-preview="'+safe(x.id)+'">PREVIEW SUBMISSION</button><button class="btn secondary" data-download="'+safe(x.id)+'">DOWNLOAD FILE ↗</button></div><div class="submission-preview" id="preview-'+safe(x.id)+'" hidden></div><p class="file-note" id="download-'+safe(x.id)+'"></p></article>').join("");
+ box.querySelectorAll("[data-preview]").forEach(b=>b.addEventListener("click",async()=>{
+  const x=uploads.find(v=>v.id===b.dataset.preview);if(!x)return;
+  const stage=$("preview-"+x.id);b.disabled=true;b.textContent="PREPARING PREVIEW…";
+  try{
+   const r=await mediaRequest("create-download",{upload_id:x.id});
+   const type=(x.mime_type||"").toLowerCase();stage.hidden=false;stage.replaceChildren();
+   if(type.startsWith("video/")){const el=document.createElement("video");el.controls=true;el.playsInline=true;el.preload="metadata";el.src=r.signedUrl;stage.appendChild(el);}
+   else if(type.startsWith("audio/")){const el=document.createElement("audio");el.controls=true;el.preload="metadata";el.src=r.signedUrl;stage.appendChild(el);}
+   else if(type.startsWith("image/")){const el=document.createElement("img");el.src=r.signedUrl;el.alt="Submitted production image";stage.appendChild(el);}
+   else{const a=document.createElement("a");a.href=r.signedUrl;a.target="_blank";a.rel="noopener";a.textContent="Open submitted file";stage.appendChild(a);}
+   const close=document.createElement("button");close.className="btn secondary";close.textContent="CLOSE PREVIEW";close.addEventListener("click",()=>{stage.hidden=true;stage.replaceChildren();});stage.appendChild(close);
+  }catch(error){stage.hidden=false;stage.textContent="Preview unavailable: "+friendlyError(error);}
+  finally{b.disabled=false;b.textContent="PREVIEW SUBMISSION";}
+ }));
+ box.querySelectorAll("[data-download]").forEach(b=>b.addEventListener("click",async()=>{
+  const x=uploads.find(v=>v.id===b.dataset.download);if(!x)return;b.disabled=true;b.textContent="PREPARING DOWNLOAD…";
+  const note=$("download-"+x.id);
+  try{const r=await mediaRequest("create-download",{upload_id:x.id});const a=document.createElement("a");a.href=r.signedUrl;a.target="_blank";a.rel="noopener";a.download=x.original_filename||"tacoma-nights-submission";a.textContent="Open secure download (link expires in 15 minutes)";a.className="upload-link";note.replaceChildren(a);}
+  catch(error){note.textContent="Could not create a download link: "+friendlyError(error);}
+  finally{b.disabled=false;b.textContent="DOWNLOAD FILE ↗";}
+ }));
 }
 let segmentPreviewUrl=null;
 function clearSegmentPreview(){
@@ -380,34 +409,25 @@ $("guest-signup-form").addEventListener("submit",async e=>{
 loadGuestAssignment().then(hasGuestAssignment=>{if(!hasGuestAssignment)return sb.auth.getSession().then(r=>openWorkspace(r.data.session));}).catch(error=>{setStatus("login-status","The portal could not initialize: "+friendlyError(error),"error");});
 $("upload-form").addEventListener("submit",async e=>{
  e.preventDefault();
- const assignment=assignments.find(x=>x.id===$("upload-assignment").value);
- const file=$("upload-file").files[0];
+ const assignment=assignments.find(x=>x.id===$("upload-assignment").value),file=$("upload-file").files[0];
  if(!assignment||!file){setStatus("upload-status","Choose an assignment and a recording file.","error");return;}
- if(file.size>50*1024*1024*1024){setStatus("upload-status","This file exceeds the production bucket's 50 GB limit.","error");return;}
- if(!window.tus?.Upload){setStatus("upload-status","The resumable upload library did not load. Refresh the page and try again.","error");return;}
- const btn=$("upload-btn");btn.disabled=true;setStatus("upload-status","Preparing secure upload…");$("upload-progress").style.width="0%";
- const cleanName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"").slice(-140)||"segment-file";
- const path=currentUser.id+"/"+assignment.episode_id+"/"+crypto.randomUUID()+"-"+cleanName;
- const {data:sessionData,error:sessionError}=await sb.auth.getSession();
- if(sessionError||!sessionData.session){btn.disabled=false;setStatus("upload-status","Your session expired. Sign in again.","error");return;}
- const upload=new tus.Upload(file,{
-  endpoint:SUPABASE_URL+"/storage/v1/upload/resumable",
-  retryDelays:[0,3000,5000,10000,20000],
-  chunkSize:6*1024*1024,
-  headers:{authorization:"Bearer "+sessionData.session.access_token,apikey:SUPABASE_KEY},
-  metadata:{bucketName:BUCKET,objectName:path,contentType:file.type||"application/octet-stream",cacheControl:"3600"},
-  onError:async error=>{activeUpload=null;btn.disabled=false;setStatus("upload-status","Upload failed: "+friendlyError(error),"error");$("upload-progress-label").textContent="Upload interrupted. You can retry.";},
-  onProgress:(sent,total)=>{const pct=Math.round(sent/total*100);$("upload-progress").style.width=pct+"%";$("upload-progress-label").textContent=pct+"% · "+formatBytes(sent)+" of "+formatBytes(total);setStatus("upload-status","Uploading securely… "+pct+"%");},
-  onSuccess:async()=>{
-   activeUpload=null;setStatus("upload-status","File uploaded. Saving your submission…"); 
-   const row=await sb.from("tn_production_uploads").insert({episode_id:assignment.episode_id,assignment_id:assignment.id,uploader_id:currentUser.id,title:$("upload-title").value.trim(),notes:$("upload-notes").value.trim()||null,storage_path:path,original_filename:file.name,mime_type:file.type||null,file_size:file.size,status:"submitted"}).select("id").single();
-   if(row.error){await sb.storage.from(BUCKET).remove([path]);btn.disabled=false;setStatus("upload-status","The file arrived but its submission record could not be saved: "+friendlyError(row.error)+". Please retry.","error");return;}
-   $("upload-form").reset();clearSegmentPreview();$("upload-progress").style.width="100%";$("upload-progress-label").textContent="Upload complete · "+formatBytes(file.size);btn.disabled=false;setStatus("upload-status","Your segment has been submitted to production. Thank you!","success");await loadWorkspace();switchTab("submissions");
-  }
- });
- activeUpload=upload;upload.start();
+ if(file.size>5*1024*1024*1024){setStatus("upload-status","This secure upload route currently supports files up to 5 GB. Contact production for larger originals.","error");return;}
+ const btn=$("upload-btn");btn.disabled=true;setStatus("upload-status","Verifying assignment and preparing a secure CrowRules upload…");$("upload-progress").style.width="0%";$("upload-progress-label").textContent="Preparing secure upload…";
+ let path=null;
+ try{
+  const prepared=await mediaRequest("create-upload",{assignment_id:assignment.id,filename:file.name,mime_type:file.type||"application/octet-stream",file_size:file.size});path=prepared.path;
+  setStatus("upload-status","Uploading to CrowRules Entertainment Supabase Storage…");
+  const target=prepared.signedUrl.startsWith("http")?prepared.signedUrl:MEDIA_URL+prepared.signedUrl;
+  const sent=await fetch(target,{method:"POST",headers:{"Content-Type":file.type||"application/octet-stream","x-upsert":"false"},body:file});
+  if(!sent.ok)throw new Error((await sent.text().catch(()=>""))||"The secure file upload failed ("+sent.status+").");
+  setStatus("upload-status","File uploaded. Saving your Tacoma Nights submission record…");
+  const row=await sb.from("tn_production_uploads").insert({episode_id:assignment.episode_id,assignment_id:assignment.id,uploader_id:currentUser.id,title:$("upload-title").value.trim(),notes:$("upload-notes").value.trim()||null,storage_path:path,original_filename:file.name,mime_type:file.type||null,file_size:file.size,status:"submitted"}).select("id").single();
+  if(row.error)throw new Error("The file uploaded, but its submission record could not be saved: "+friendlyError(row.error));
+  path=null;$("upload-form").reset();clearSegmentPreview();$("upload-progress").style.width="100%";$("upload-progress-label").textContent="Upload complete · "+formatBytes(file.size);setStatus("upload-status","Your segment has been submitted and stored in CrowRules Entertainment Supabase.","success");await loadWorkspace();switchTab("submissions");
+ }catch(error){if(path){try{await mediaRequest("delete-upload",{path});}catch(_){}}setStatus("upload-status","Upload failed: "+friendlyError(error),"error");}
+ finally{btn.disabled=false;}
 });
-window.addEventListener("beforeunload",e=>{if(activeUpload){e.preventDefault();e.returnValue="A segment is still uploading.";return e.returnValue;}});
+
 </script>
 <script src="../../assets/js/platform-shell.js" defer></script>
 </body>
