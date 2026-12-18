@@ -478,7 +478,7 @@ body.mc-locked .app{display:none}.auth-gate{position:fixed;inset:0;z-index:200;b
           <select id="episode-filter" style="max-width:190px"><option value="">All shows</option><option>Tacoma Nights</option><option>Back Deck Live</option></select>
         </div>
         <div class="table-wrap">
-          <table><thead><tr><th>EPISODE</th><th>SHOW</th><th>STATUS</th><th>UPDATED</th></tr></thead>
+          <table><thead><tr><th>EPISODE</th><th>SHOW</th><th>STATUS</th><th>UPDATED</th><th>ACTIONS</th></tr></thead>
           <tbody id="episode-table"><tr><td colspan="4">Episode records will appear when connected to the existing database.</td></tr></tbody></table>
         </div>
       </div>
@@ -1370,7 +1370,7 @@ async function mcSaveHomepage(publish){
  const page="homepage";if(!mcCan(page,publish?"update":"update")&&!mcCan(page,"create")){alert("Your role does not have permission to save homepage modules.");return;}
  const button=byId(publish?"publish-homepage":"save-homepage");button.disabled=true;
  const keys=homepageModules.map((m,i)=>{let key=String(m.id||"").toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,"").slice(0,90);if(key.length<2)key="module-"+i;return {...m,key,sort_order:(i+1)*10};});
- for(const m of keys){const payload={module_key:m.key,module_type:m.type,title:m.title,description:m.description,image_url:m.image||null,link_url:m.link||null,layout:m.layout||"wide",sort_order:m.sort_order,is_enabled:publish?!!m.enabled:false,updated_by:mcUser.id,updated_at:new Date().toISOString()};const q=await sb.from("tn_homepage_modules").upsert(payload,{onConflict:"module_key"});if(q.error){button.disabled=false;alert("Could not save module "+m.title+": "+q.error.message);return;}}
+ for(const m of keys){const payload={module_key:m.key,module_type:m.type,title:m.title,description:m.description,image_url:m.image||null,link_url:m.link||null,layout:m.layout||"wide",sort_order:m.sort_order,is_enabled:publish?!!m.enabled:(mcHomepageRows.find(x=>x.module_key===m.key)?.is_enabled??false),updated_by:mcUser.id,updated_at:new Date().toISOString()};const q=await sb.from("tn_homepage_modules").upsert(payload,{onConflict:"module_key"});if(q.error){button.disabled=false;alert("Could not save module "+m.title+": "+q.error.message);return;}}
  const keep=keys.map(x=>x.key);for(const old of mcHomepageRows){if(!keep.includes(old.module_key)){const d=await sb.from("tn_homepage_modules").delete().eq("id",old.id);if(d.error){button.disabled=false;alert("Could not remove old module: "+d.error.message);return;}}}
  button.disabled=false;homepageDirty=false;byId("module-save-status").textContent=publish?"Module visibility saved to Supabase.":"Draft saved to Supabase.";byId("publish-explanation").textContent=publish?"Enabled/hidden module flags saved. Live public sections remain managed separately in Website Sections.":"Draft saved; it has not been published to the public homepage.";await mcLoadHomepage();
 }
