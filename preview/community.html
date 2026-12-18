@@ -94,6 +94,8 @@
 .organizer-checkin.is-checked{background:#17261e;border-color:#5a9b70;color:#b8e3c4}
 @media(max-width:620px){#event-organizer-dashboard{padding:15px}.organizer-attendee{align-items:flex-start}.organizer-checkin{width:100%}}
 
+/* Community 15.0 event-day command center */
+#event-day-progress{height:12px;background:#242833;border:1px solid #ffffff24;overflow:hidden;margin:10px 0 18px}#event-day-progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#a91e39,#e1b85b);transition:width .25s ease}.event-day-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:12px;margin:16px 0}.event-day-tools input,.event-day-tools select{width:100%;padding:12px;background:#07090e;color:#fff;border:1px solid #ffffff30;min-width:0}#event-staff-list{display:grid;gap:8px;margin-top:12px}.event-staff-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;background:#090b10;border:1px solid #ffffff20}@media(max-width:620px){.event-day-tools{grid-template-columns:1fr}.event-staff-row{align-items:flex-start;flex-direction:column}}
 /* Community 13.0 QR tickets and door scanner */
 .event-ticket-box{margin-top:12px;padding:14px;background:#090b10;border:1px solid #ffffff26;border-left:3px solid var(--gold)}
 .event-ticket-box .ticket-qr{display:flex;justify-content:center;align-items:center;min-height:220px;margin:12px auto;background:#fff;padding:10px;width:max-content;max-width:100%}
@@ -137,6 +139,7 @@
    <select id="event-organizer-select" style="width:100%;padding:12px;background:#07090e;color:#fff;border:1px solid #ffffff30"></select>
   </label>
   <div id="event-organizer-stats" class="profile-grid" style="margin:16px 0"></div>
+  <section id="event-day-command" class="community-card" style="margin:16px 0"><p class="eyebrow">Live event operations</p><h3>EVENT-DAY COMMAND CENTER.</h3><div id="event-day-progress-label" class="community-note">Attendance progress appears when an event is selected.</div><div id="event-day-progress" role="progressbar" aria-label="Event attendance progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><div class="event-day-tools"><label class="community-form">Find an attendee<input id="event-attendee-search" type="search" placeholder="Search public name or username"></label><label class="community-form">Roster filter<select id="event-attendee-filter"><option value="all">Everyone</option><option value="going">Going</option><option value="checked">Checked in</option><option value="pending">Not checked in</option></select></label></div><div id="event-staff-management" class="community-card community-hidden"><p class="eyebrow">Host controls</p><h3>ASSIGN CHECK-IN STAFF.</h3><p class="community-note">Enter a member Supabase user ID. Staff can scan tickets for this event only; they cannot access the private roster or event settings.</p><form id="event-staff-form" class="community-form"><label>Member user ID<input name="user_id" required maxlength="36" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label><button type="submit">ASSIGN STAFF MEMBER</button><div id="event-staff-status" class="community-status" role="status"></div></form><div id="event-staff-list"></div></div><div id="event-staff-mode" class="community-status community-hidden">Staff access active. Use the scanner below; attendee details remain private to the host.</div><div class="community-actions"><button type="button" class="community-button" id="event-export-completion" disabled>EXPORT EVENT COMPLETION REPORT</button></div></section>
   <section id="event-qr-scanner" aria-labelledby="event-qr-title">
    <p class="eyebrow">Fast door entry</p><h3 id="event-qr-title">SCAN EVENT TICKETS.</h3>
    <p class="community-note">Start the camera and scan a member's QR pass, or paste the ticket code below. Camera access is requested only when you start scanning.</p>
@@ -301,21 +304,25 @@ let organizerEvents=[],organizerRoster=[],organizerCheckins={},organizerProfileN
 async function loadOrganizerDashboard(){
  const panel=$("event-organizer-dashboard"),controls=$("event-organizer-controls"),message=$("event-organizer-status"),select=$("event-organizer-select");
  if(!user){panel.classList.add("community-hidden");return}
- const {data,error}=await db.from("community_events").select("id,title,starts_at,status,is_published,capacity").eq("host_id",user.id).order("starts_at",{ascending:false}).limit(100);
- if(error){panel.classList.remove("community-hidden");status("event-organizer-status","Organizer tools unavailable: "+error.message,"error");return}
- organizerEvents=data||[];
+ const [hosted,assigned]=await Promise.all([db.from("community_events").select("id,title,starts_at,status,is_published,capacity,host_id").eq("host_id",user.id).order("starts_at",{ascending:false}).limit(100),db.from("community_event_checkin_staff").select("event_id").eq("user_id",user.id)]);
+ if(hosted.error||assigned.error){panel.classList.remove("community-hidden");status("event-organizer-status","Organizer tools unavailable: "+(hosted.error?.message||assigned.error?.message),"error");return}
+ const assignedIds=(assigned.data||[]).map(x=>x.event_id);let assignedEvents=[];if(assignedIds.length){const result=await db.from("community_events").select("id,title,starts_at,status,is_published,capacity,host_id").in("id",assignedIds);if(result.error){status("event-organizer-status",result.error.message,"error");return}assignedEvents=result.data||[]}
+ organizerEvents=[...(hosted.data||[]),...assignedEvents.filter(e=>!(hosted.data||[]).some(h=>h.id===e.id))];
  if(!organizerEvents.length){panel.classList.add("community-hidden");return}
  panel.classList.remove("community-hidden");controls.classList.remove("community-hidden");
  const previous=select.value;
  select.innerHTML=organizerEvents.map(e=>'<option value="'+e.id+'">'+esc(e.title)+' · '+fmt(e.starts_at)+' · '+esc(e.status)+'</option>').join("");
  if(organizerEvents.some(e=>e.id===previous))select.value=previous;
  await loadOrganizerRoster();
+ if(organizerEvents.find(e=>e.id===select.value)?.host_id===user.id)await loadEventStaff();
 }
 async function loadOrganizerRoster(){
  const eventId=$("event-organizer-select").value;
  const roster=$("event-organizer-roster"),stats=$("event-organizer-stats"),exportButton=$("event-export-csv");
- const event=organizerEvents.find(e=>e.id===eventId);
+ const event=organizerEvents.find(e=>e.id===eventId),isHost=!!event&&event.host_id===user?.id;
+ $("event-staff-management").classList.toggle("community-hidden",!isHost);$("event-staff-mode").classList.toggle("community-hidden",isHost);$("event-attendee-search").disabled=!isHost;$("event-attendee-filter").disabled=!isHost;
  if(!event){roster.innerHTML='<div class="community-empty">Choose an event to view attendees.</div>';exportButton.disabled=true;return}
+ if(!isHost){const {data,error}=await db.rpc("community_event_day_summary",{p_event_id:eventId});if(error){status("event-organizer-status",error.message,"error");return}const x=data||{},going=Number(x.going||0),checked=Number(x.checked_in||0),pct=going?Math.min(100,Math.round(checked/going*100)):0;stats.innerHTML=[["Going",going],["Checked in",checked],["Remaining",Math.max(0,going-checked)],["Waitlist",Number(x.waitlist||0)]].map(([l,v])=>'<div class="organizer-stat"><strong>'+v+'</strong><span>'+l+'</span></div>').join("");$("event-day-progress-label").textContent=checked+" of "+going+" Going attendees checked in · "+pct+"% complete";$("event-day-progress").setAttribute("aria-valuenow",String(pct));$("event-day-progress").firstElementChild.style.width=pct+"%";roster.innerHTML='<div class="community-empty">Staff mode: scan or manually verify tickets below. Private attendee details are available only to the event host.</div>';exportButton.disabled=true;$("event-export-checkin-history").disabled=true;$("event-export-completion").disabled=true;status("event-organizer-status","Assigned check-in staff · "+event.title,"success");return}
  $("event-organizer-status").textContent="Loading the private attendee roster…";
  const historyList=$("event-checkin-history-list"),historyExport=$("event-export-checkin-history");
  const [rsvps,checkins,waitlist,activity]=await Promise.all([
@@ -341,14 +348,17 @@ async function loadOrganizerRoster(){
   return '<article class="community-card organizer-attendee"><div class="organizer-attendee-main"><strong>'+esc(attendee)+'</strong><small>'+action+' · '+esc(fmt(a.occurred_at))+'</small></div><span class="community-note">'+(a.action==="checked_in"?"Entry recorded":"Entry reversal recorded")+'</span></article>';
  }).join(""):'<div class="community-empty">No check-in activity has been recorded for this event yet. New check-ins and reversals will appear here.</div>';
  const count=(response)=>organizerRoster.filter(r=>r.response===response).length;
- const checked=Object.keys(organizerCheckins).length;
+ const checked=Object.keys(organizerCheckins).length,going=count("going"),progress=going?Math.min(100,Math.round(checked/going*100)):0;
+ $("event-day-progress-label").textContent=checked+" of "+going+" Going attendees checked in · "+progress+"% complete";$("event-day-progress").setAttribute("aria-valuenow",String(progress));$("event-day-progress").firstElementChild.style.width=progress+"%";$("event-export-completion").disabled=false;
  stats.innerHTML=[
   ["Going",count("going")],["Interested",count("interested")],["Can't make it",count("cancelled")],["Checked in",checked],["Waitlist",organizerWaitlist.filter(w=>w.status==="waiting").length]
  ].map(([label,value])=>'<div class="organizer-stat"><strong>'+value+'</strong><span>'+label+'</span></div>').join("");
  exportButton.disabled=organizerRoster.length===0;
  if(!organizerRoster.length&&!organizerWaitlist.length){roster.innerHTML='<div class="community-empty">No RSVPs or waitlist entries yet.</div>';status("event-organizer-status","You are managing: "+event.title,"success");return}
  const firstWaitingUser=organizerWaitlist.find(w=>w.status==="waiting")?.user_id;
- roster.innerHTML=organizerRoster.map(r=>{
+ const search=($("event-attendee-search").value||"").trim().toLowerCase(),filter=$("event-attendee-filter").value;
+ const filteredRoster=organizerRoster.filter(r=>{const p=profileById[r.user_id],checkedIn=!!organizerCheckins[r.user_id],name=(p?.display_name||"Private member").toLowerCase(),handle=(p?.username||"").toLowerCase();return(!search||name.includes(search)||handle.includes(search))&&(filter==="all"||(filter==="going"&&r.response==="going")||(filter==="checked"&&checkedIn)||(filter==="pending"&&r.response==="going"&&!checkedIn))});
+ roster.innerHTML=filteredRoster.map(r=>{
   const profile=profileById[r.user_id],checkedIn=!!organizerCheckins[r.user_id];
   const name=profile?.display_name||"Private member";
   const handle=profile?.username?"@"+profile.username:"Attendance details visible to event host only";
@@ -406,7 +416,13 @@ $("qr-start-camera").addEventListener("click",async()=>{
 });
 $("qr-stop-camera").addEventListener("click",stopEventQrScanner);
 $("qr-manual-check").addEventListener("click",()=>processEventQrToken($("qr-manual-token").value));
-$("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster()});
+$("event-organizer-select").addEventListener("change",async()=>{await stopEventQrScanner();$("qr-scan-result").textContent="Ready to scan.";loadOrganizerRoster();loadEventStaff()});
+// Refresh the event-day command view while an organizer or assigned staff member has it open.
+setInterval(()=>{if(user&&!$("event-organizer-dashboard").classList.contains("community-hidden"))loadOrganizerRoster()},15000);
+$("event-attendee-search").addEventListener("input",()=>{if(organizerEvents.find(e=>e.id===$("event-organizer-select").value)?.host_id===user?.id)loadOrganizerRoster()});$("event-attendee-filter").addEventListener("change",()=>{if(organizerEvents.find(e=>e.id===$("event-organizer-select").value)?.host_id===user?.id)loadOrganizerRoster()});
+async function loadEventStaff(){const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event||event.host_id!==user?.id)return;const {data,error}=await db.from("community_event_checkin_staff").select("user_id,assigned_at").eq("event_id",event.id).order("assigned_at",{ascending:true});if(error){status("event-staff-status",error.message,"error");return}$("event-staff-list").innerHTML=(data||[]).length?(data||[]).map(x=>'<div class="event-staff-row"><code>'+esc(x.user_id)+'</code><button type="button" data-remove-staff="'+x.user_id+'">REMOVE</button></div>').join(""):'<p class="community-note">No check-in staff assigned.</p>';$("event-staff-list").querySelectorAll("[data-remove-staff]").forEach(btn=>btn.addEventListener("click",async()=>{btn.disabled=true;const {error}=await db.from("community_event_checkin_staff").delete().eq("event_id",event.id).eq("user_id",btn.dataset.removeStaff);if(error){btn.disabled=false;status("event-staff-status",error.message,"error");return}loadEventStaff()}))}
+$("event-staff-form").addEventListener("submit",async e=>{e.preventDefault();const event=organizerEvents.find(x=>x.id===$("event-organizer-select").value),id=e.currentTarget.elements.user_id.value.trim();if(!event||event.host_id!==user?.id)return;if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)){status("event-staff-status","Enter a valid user ID.","error");return}const {error}=await db.from("community_event_checkin_staff").insert({event_id:event.id,user_id:id,assigned_by:user.id});if(error){status("event-staff-status",error.message,"error");return}e.currentTarget.reset();status("event-staff-status","Staff member assigned to this event.","success");loadEventStaff()});
+$("event-export-completion").addEventListener("click",()=>{const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event||event.host_id!==user?.id)return;const rows=[["Event","Attendee","RSVP","Check-in status","Checked in at"],...organizerRoster.map(r=>{const c=organizerCheckins[r.user_id];return[event.title,organizerProfileNames[r.user_id]||"Private member",r.response,c?"Checked in":"Not checked in",c?.checked_in_at||""]})];const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n"),blob=new Blob(["﻿",csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="tacoma-nights-event-completion-"+event.starts_at.slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)});
 $("event-export-checkin-history").addEventListener("click",()=>{
  const event=organizerEvents.find(e=>e.id===$("event-organizer-select").value);if(!event)return;
  const rows=[["Event","Attendee","Action","Occurred At"]];
