@@ -1419,5 +1419,82 @@ sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED"].i
 if(mcUser)setTimeout(mcLoadAll,250);
 </script>
 
+
+<script>
+/* Existing community and organization systems are the source of truth. */
+loadCommunityModeration=async function(){
+ if(!mcUser)return;const box=byId("community-mod-list");if(box)box.textContent="Loading member posts and comments…";
+ const [posts,comments]=await Promise.all([
+  sb.from("community_posts").select("id,author_id,body,post_type,status,created_at,updated_at").order("created_at",{ascending:false}).limit(300),
+  sb.from("community_comments").select("id,post_id,author_id,body,status,created_at").order("created_at",{ascending:false}).limit(200)
+ ]);
+ if(posts.error){if(box){box.className="empty";box.textContent="Community moderation unavailable: "+posts.error.message;}return;}
+ communityModItems=posts.data||[];communityModReplies=comments.data||[];
+ byId("community-mod-pending").textContent=communityModItems.filter(x=>x.status!=="published").length;
+ byId("community-mod-published").textContent=communityModItems.filter(x=>x.status==="published").length;
+ byId("community-mod-hidden").textContent=communityModItems.filter(x=>["hidden","removed"].includes(x.status)).length;
+ byId("community-mod-replies").textContent=communityModReplies.filter(x=>x.status!=="published").length;
+ renderCommunityModeration();renderCommunityReplyModeration();
+};
+renderCommunityModeration=function(){
+ const q=(byId("community-mod-search")?.value||"").toLowerCase(),st=byId("community-mod-filter")?.value||"";
+ const rows=communityModItems.filter(x=>(!st||x.status===st)&&(!q||[x.body,x.post_type,x.author_id].join(" ").toLowerCase().includes(q))),box=byId("community-mod-list");if(!box)return;
+ if(!rows.length){box.className="empty";box.textContent="No member posts match this filter.";return;}
+ box.className="list";box.innerHTML=rows.map(x=>'<div class="partner-app-row"><div><strong>'+mcEsc2(x.post_type)+' post</strong><p>'+mcEsc2(x.body.slice(0,220))+'</p><small>Member '+mcEsc2(x.author_id.slice(0,8))+' · '+mcDate(x.created_at)+'</small><br><span class="partner-status">'+mcEsc2(x.status)+'</span></div><div class="partner-actions">'+(mcCan("community","update")?'<button class="btn gold" data-post-status="published" data-id="'+x.id+'">Restore</button><button class="btn secondary" data-post-status="hidden" data-id="'+x.id+'">Hide</button><button class="btn secondary" data-post-status="removed" data-id="'+x.id+'">Remove</button>':'')+'</div></div>').join("");
+ box.querySelectorAll("[data-post-status]").forEach(b=>b.onclick=async()=>{const u=await sb.from("community_posts").update({status:b.dataset.postStatus,updated_at:new Date().toISOString()}).eq("id",b.dataset.id);if(u.error){alert(u.error.message);return;}await loadCommunityModeration();});
+};
+renderCommunityReplyModeration=function(){
+ const box=byId("community-reply-mod-list");if(!box)return;
+ if(!communityModReplies.length){box.className="empty";box.textContent="No member comments found.";return;}
+ box.className="list";box.innerHTML=communityModReplies.map(x=>'<div class="partner-app-row"><div><strong>'+mcEsc2(x.body.slice(0,180))+'</strong><p>Comment · '+mcDate(x.created_at)+' · '+mcEsc2(x.status)+'</p><small>Post '+mcEsc2(x.post_id.slice(0,8))+'</small></div><div class="partner-actions">'+(mcCan("community","update")?'<button class="btn gold" data-comment-status="published" data-id="'+x.id+'">Restore</button><button class="btn secondary" data-comment-status="hidden" data-id="'+x.id+'">Hide</button><button class="btn secondary" data-comment-status="removed" data-id="'+x.id+'">Remove</button>':'')+'</div></div>').join("");
+ box.querySelectorAll("[data-comment-status]").forEach(b=>b.onclick=async()=>{const u=await sb.from("community_comments").update({status:b.dataset.commentStatus}).eq("id",b.dataset.id);if(u.error){alert(u.error.message);return;}await loadCommunityModeration();});
+};
+loadPartnerWorkspace=async function(){
+ const [orgs,requests,activity]=await Promise.all([
+  sb.from("community_organizations").select("id,name,organization_type,description,website_url,service_area,verification_status,verification_notes,created_at").order("created_at",{ascending:false}).limit(300),
+  sb.from("organization_verification_requests").select("id,organization_id,submitted_by,evidence_url,notes,status,reviewed_by,reviewed_at,created_at").order("created_at",{ascending:false}).limit(300),
+  sb.from("organization_audit_log").select("id,organization_id,action,details,created_at").order("created_at",{ascending:false}).limit(20)
+ ]);
+ const box=byId("partner-application-list");if(orgs.error||requests.error){box.className="empty";box.textContent="Community partner records unavailable: "+(orgs.error?.message||requests.error?.message);return;}
+ const organizations=orgs.data||[],verifications=requests.data||[],q=(byId("partner-search")?.value||"").toLowerCase(),status=byId("partner-status-filter")?.value||"";
+ byId("partner-stat-new").textContent=verifications.filter(x=>x.status==="pending").length;byId("partner-stat-review").textContent="—";byId("partner-stat-approved").textContent=organizations.filter(x=>x.verification_status==="verified").length;byId("partner-stat-public").textContent=organizations.filter(x=>x.verification_status==="verified").length;
+ const rows=organizations.filter(o=>(!q||[o.name,o.organization_type,o.service_area,o.description].join(" ").toLowerCase().includes(q))&&(!status||o.verification_status===status));
+ box.className=rows.length?"list":"empty";
+ box.innerHTML=rows.length?rows.map(o=>{const req=verifications.find(x=>x.organization_id===o.id&&x.status==="pending");return '<div class="partner-app-row"><div><strong>'+mcEsc2(o.name)+'</strong><p>'+mcEsc2(o.organization_type)+' · '+mcEsc2(o.service_area||"Service area not listed")+'</p><span class="partner-status '+(o.verification_status==="verified"?"approved":o.verification_status==="pending"?"received":"declined")+'">'+mcEsc2(o.verification_status)+'</span>'+(req?'<p>Verification request · '+mcDate(req.created_at)+'</p>':'')+'</div><div class="partner-actions">'+(mcCan("partners","update")?'<button class="btn gold" data-org-verify="verified" data-id="'+o.id+'" data-request="'+(req?.id||"")+'">Verify</button><button class="btn secondary" data-org-verify="rejected" data-id="'+o.id+'" data-request="'+(req?.id||"")+'">Reject</button>':'')+'</div></div>';}).join(""):"No organizations match this filter.";
+ box.querySelectorAll("[data-org-verify]").forEach(b=>b.onclick=async()=>{const next=b.dataset.orgVerify,note=prompt("Optional verification note:")||"";b.disabled=true;const org=await sb.from("community_organizations").update({verification_status:next,verification_notes:note,verified_by:mcUser.id,verified_at:next==="verified"?new Date().toISOString():null,updated_at:new Date().toISOString()}).eq("id",b.dataset.id);if(org.error){b.disabled=false;alert(org.error.message);return;}if(b.dataset.request){const vr=await sb.from("organization_verification_requests").update({status:next==="verified"?"approved":"rejected",reviewed_by:mcUser.id,reviewed_at:new Date().toISOString(),notes:note}).eq("id",b.dataset.request);if(vr.error){b.disabled=false;alert("Organization updated; request update failed: "+vr.error.message);return;}}await sb.from("organization_audit_log").insert({organization_id:b.dataset.id,actor_id:mcUser.id,action:"verification_"+next,entity_type:"organization",details:{note}});await loadPartnerWorkspace();});
+ const approved=organizations.filter(x=>x.verification_status==="verified"),ap=byId("approved-partner-list");ap.className=approved.length?"list":"empty";ap.innerHTML=approved.length?approved.map(o=>'<div class="list-row"><span><strong>'+mcEsc2(o.name)+'</strong><br><small>'+mcEsc2(o.organization_type)+' · '+mcEsc2(o.service_area)+'</small></span><span class="pill green">Verified</span></div>').join(""):"No verified organizations yet.";
+ const ab=byId("partner-activity-list"),events=activity.data||[];ab.className=events.length?"list":"empty";ab.innerHTML=events.length?events.map(x=>'<div class="list-row"><span>'+mcEsc2(x.action.replace(/_/g," "))+'</span><small>'+mcDate(x.created_at)+'</small></div>').join(""):"No organization audit activity recorded.";
+};
+loadCommunitySubmissions=async function(){
+ if(!mcUser)return;const box=byId("submission-list");if(box)box.textContent="Loading public submissions…";
+ const r=await sb.from("tn_submissions").select("id,submission_type,submitter_name,submitter_email,title,message,metadata,status,reviewed_by,reviewed_at,created_at").order("created_at",{ascending:false}).limit(300);
+ if(r.error){if(box){box.className="empty";box.textContent="Could not load submissions: "+r.error.message;}return;}
+ communitySubmissions=r.data||[];byId("submission-stat-pending").textContent=communitySubmissions.filter(x=>x.status==="pending").length;byId("submission-stat-review").textContent=communitySubmissions.filter(x=>x.status==="in_review").length;byId("submission-stat-approved").textContent=communitySubmissions.filter(x=>["approved","published"].includes(x.status)).length;byId("submission-stat-total").textContent=communitySubmissions.length;byId("submission-count").textContent=communitySubmissions.filter(x=>x.status==="pending").length;renderCommunitySubmissions();
+};
+function mcApplyPageControlsV2(){
+ [["shows","view-shows"],["segments","view-segments"],["episodes","view-episodes"],["calendar","view-calendar"],["contributors","view-contributors"]].forEach(([p,id])=>{const b=byId(id)?.querySelector(".page-head button.btn");if(b)b.disabled=!mcCan(p,"create");});
+ const ss=byId("section-form")?.querySelector('button[type="submit"]');if(ss)ss.disabled=!(mcCan("sections","create")||mcCan("sections","update"));
+ const ts=byId("ticker-form")?.querySelector('button[type="submit"]');if(ts)ts.disabled=!(mcCan("ticker","create")||mcCan("ticker","update"));
+ if(byId("save-homepage"))byId("save-homepage").disabled=!(mcCan("homepage","create")||mcCan("homepage","update"));
+ if(byId("publish-homepage"))byId("publish-homepage").disabled=!mcCan("homepage","update");
+ if(byId("mc-auth-connection"))byId("mc-auth-connection").textContent="Authenticated session active";
+ if(byId("mc-db-connection"))byId("mc-db-connection").textContent="Primary project · tmcdmxolvsawgfnqirmy";
+}
+const mcLoadAllRawV2=mcLoadAll;
+mcLoadAll=async function(){
+ if(!mcUser)return;
+ if(mcCan("shows","view")||mcCan("segments","view")||mcCan("episodes","view")||mcCan("calendar","view"))await mcLoadShows();
+ await mcLoadAllRawV2();mcApplyPageControlsV2();
+};
+const mcEnterBaseV2=enterMissionControl;
+enterMissionControl=async function(session){await mcEnterBaseV2(session);if(mcUser)setTimeout(mcLoadAll,250);};
+byId("partner-search")?.addEventListener("input",loadPartnerWorkspace);
+byId("partner-status-filter")?.addEventListener("change",loadPartnerWorkspace);
+byId("community-mod-search")?.addEventListener("input",renderCommunityModeration);
+byId("community-mod-filter")?.addEventListener("change",renderCommunityModeration);
+sb.auth.onAuthStateChange((event,session)=>{if(["SIGNED_IN","TOKEN_REFRESHED"].includes(event))setTimeout(mcLoadAll,200);});
+if(mcUser)setTimeout(mcLoadAll,250);
+</script>
+
 </body>
 </html>
