@@ -219,6 +219,8 @@
    <div class="eyebrow">PRODUCER / ADMIN DESK</div><h3>ADD AN EPISODE NOTE</h3>
    <form id="production-note-form">
     <label class="field">Episode<select id="production-note-episode" required><option value="">Choose an episode</option></select></label>
+    <div class="notice">Use the premiere template to load the editorial brief, recording plan, rundown, visual direction, delivery requirements, and production timeline for 2027-1. Review or edit it before saving; nothing is published until you select SAVE PRODUCTION NOTE.</div>
+    <button class="btn secondary" id="load-premiere-note-template" type="button">LOAD 2027-1 PREMIERE PRODUCTION TEMPLATE ↗</button>
     <label class="field">Note title<input id="production-note-title" maxlength="180" required placeholder="e.g. Interview direction and key questions"></label>
     <label class="field">Note category<select id="production-note-type"><option value="general">General production</option><option value="editorial">Editorial direction</option><option value="recording">Recording details</option><option value="schedule">Schedule update</option><option value="technical">Technical notes</option><option value="crew">Crew coordination</option></select></label>
     <label class="field">Production note<textarea id="production-note-body" rows="6" maxlength="10000" required placeholder="Add episode-specific details, decisions, reminders, links, or follow-up items…"></textarea></label>
@@ -586,6 +588,87 @@ async function loadProductionNotes(){
 $("production-notes-refresh").addEventListener("click",loadProductionNotes);
 $("production-notes-filter").addEventListener("change",loadProductionNotes);
 
+$("load-premiere-note-template").addEventListener("click",()=>{
+ const episode=productionNoteEpisodes.find(ep=>String(ep.episode_number||"").trim()==="2027-1");
+ if(!episode){setStatus("production-note-status","Episode 2027-1 is not available in the production episode list yet. Refresh notes after the episode has been added.","error");return;}
+ $("production-note-episode").value=episode.id;
+ $("production-note-title").value="Season 2 Premiere — Complete Episode Production Brief";
+ $("production-note-type").value="general";
+ $("production-note-pinned").checked=true;
+ $("production-note-body").value=[
+ "EPISODE: "+productionNoteEpisodeLabel(episode),
+ "TITLE: A New Year, A New Chapter: What's Next for Us?",
+ "PREMIERE: Friday, January 15, 2027 · 7:00 PM Pacific",
+ "PRODUCTION: CrowRules Entertainment · Tacoma Nights · Season 2 premiere",
+ "",
+ "PURPOSE",
+ "Launch the 2027 season with an optimistic, honest, community-centred conversation about fresh starts, personal goals, local priorities, and the future. Balance encouragement with real-life challenges. Include Tacoma/Pierce County voices while making room for national perspectives.",
+ "",
+ "FORMAT AND TARGET RUNTIME",
+ "Hosted discussion / community conversation. Target 60–65 minutes. Conversational, authentic, cinematic, and welcoming. Audience includes general viewers, families, teens, and community members.",
+ "",
+ "EDITORIAL DIRECTION",
+ "1. Turning the Page — reflect on 2026, lessons learned, and what we are ready to leave behind.",
+ "2. Goals & Ambitions — personal goals, opportunities, barriers, and practical ways to move forward.",
+ "3. Our Communities — what should change in Tacoma, Pierce County, and communities across the country?",
+ "4. The Next Generation — what young people want adults to understand about their future.",
+ "5. What's Coming Next? — technology, entertainment, sports, business, culture, and changes affecting everyday life.",
+ "6. Audience Conversation — viewer questions, comments, and community submissions.",
+ "",
+ "RECURRING FEATURES TO CAPTURE",
+ "• The 2027 Reset: one thing a person wants to change this year.",
+ "• The 253 in 2027: local priorities and community perspectives.",
+ "• The Next Generation Speaks: a question for younger viewers.",
+ "• The Unfiltered Question: an open-ended prompt that encourages honest answers.",
+ "• One Promise to Yourself: one personal commitment for 2027.",
+ "",
+ "RUN OF SHOW",
+ "00:00–05:00 — Season 2 welcome and episode introduction.",
+ "05:00–15:00 — Turning the Page.",
+ "15:00–25:00 — Goals & Ambitions.",
+ "25:00–35:00 — Our Communities.",
+ "35:00–45:00 — The Next Generation.",
+ "45:00–55:00 — What's Coming Next?",
+ "55:00–60:00 — Audience Conversation.",
+ "60:00–65:00 — Closing and final question.",
+ "",
+ "VISUAL DIRECTION",
+ "Use cinematic Tacoma and Pacific Northwest imagery: waterfront, skyline, Mount Rainier, neighbourhoods, local businesses, parks, schools, community spaces, and city lights. Main discussion should use clean interview framing, natural expressions, stable shots, and flattering, consistent lighting. Future-focused visuals may include youth, education, technology, creativity, and opportunity.",
+ "Brand palette: black, crimson, white, and silver. Use bold title typography, clear lower-thirds, restrained transitions, and Tacoma Nights branding. Avoid distracting effects and unlicensed stock footage.",
+ "",
+ "CAMERA, AUDIO, AND EDITING",
+ "Record 1080p minimum; 4K preferred. Use stable camera placement and consistent exposure. Capture wide and close-up angles when available. Use an external microphone where possible, monitor levels, reduce background noise, and record room tone. Edit unnecessary pauses, balance dialogue, add captions, and use only original or properly licensed music and footage.",
+ "",
+ "SUPPORTING CONTENT",
+ "• 30–60 second Season 2 premiere trailer.",
+ "• Vertical community-response clips answering: What's one thing you want to accomplish in 2027?",
+ "• Short highlights from the main discussion and recurring features.",
+ "• Shareable quotes, audience questions, and episode highlights.",
+ "",
+ "PRODUCTION MILESTONES",
+ "Dec 19–23, 2026 — finalize concept and questions.",
+ "Dec 24–28 — confirm participants and production requirements.",
+ "Dec 29–Jan 3 — prepare graphics, scripts, and promotional material.",
+ "Jan 4–7 — record main episode and supporting segments.",
+ "Jan 8–10 — edit, review, and finalize.",
+ "Jan 11–14 — schedule premiere and release promotional clips.",
+ "Jan 15 — premiere at 7:00 PM Pacific.",
+ "",
+ "FINAL QUALITY CHECK",
+ "Confirm participant availability; scripts and questions; camera, lighting, and microphone checks; local footage; lower-thirds and graphics; music/footage rights; captions; thumbnail; YouTube title and description; premiere scheduling; and final playback.",
+ "",
+ "EDITORIAL MESSAGE",
+ "A new year is not just a change of calendar. It is an opportunity to decide where we are going, what matters, and what kind of future we want to build together.",
+ "",
+ "CLOSING TAGLINE",
+ "Your City. Your Stories. Your World. A New Chapter Begins.",
+ "",
+ "PRODUCTION NOTE",
+ "Treat this as the master episode brief. Add follow-up notes for specific schedule changes, crew assignments, recording details, or technical updates rather than overwriting this reference."
+ ].join("\\n");
+ setStatus("production-note-status","Premiere production template loaded for episode 2027-1. Review the note and save it when ready.","success");
+ $("production-note-title").scrollIntoView({behavior:"smooth",block:"center"});
+});
 $("production-note-form").addEventListener("submit",async event=>{
  event.preventDefault();
  if(!["admin","producer"].includes(currentProfile?.role)){setStatus("production-note-status","Only production administrators and producers can publish episode notes.","error");return;}
