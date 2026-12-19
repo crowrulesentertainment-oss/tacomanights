@@ -67,7 +67,7 @@
   $("member-display-name").textContent=p.display_name||"Community Member";
   $("member-handle").textContent=(p.username?"@"+p.username+" · ":"")+"Tacoma Nights member";
   $("member-bio").textContent=p.bio||"This member has not added a bio yet.";
-  const {data:profileMedia}=await db.from("member_profiles").select("banner_url,avatar_url").eq("user_id",p.id).maybeSingle();
+  const {data:profileMedia}=await db.from("member_profiles").select("banner_url,avatar_url,created_at").eq("user_id",p.id).maybeSingle();
   const cover=safeUrl(profileMedia?.banner_url);if(cover){const img=document.createElement("img");img.className="profile-cover-image";img.src=cover;img.alt="";$("member-cover").append(img)}
   const avatar=safeUrl(profileMedia?.avatar_url||p.avatar_url);$("member-avatar").innerHTML=avatar?'<img src="'+esc(avatar)+'" alt="'+esc(p.display_name)+' profile photo">':esc((p.display_name||"M").slice(0,1).toUpperCase());
   const shareBtn=document.createElement("button");shareBtn.type="button";shareBtn.className="share-profile";shareBtn.textContent="↗ SHARE PROFILE";
@@ -146,7 +146,7 @@
   if(p.location)facts.push(["LOCATION",p.location]);
   if(Array.isArray(p.interests)&&p.interests.length)facts.push(["INTERESTS",p.interests.join(" · ")]);
   if(p.website&&safeUrl(p.website))facts.push(["WEBSITE",'<a href="'+esc(safeUrl(p.website))+'" target="_blank" rel="noopener noreferrer">Visit website ↗</a>']);
-  facts.push(["MEMBER SINCE",date(p.created_at)]);
+  const memberSince=date(profileMedia?.created_at);if(memberSince)facts.push(["MEMBER SINCE",memberSince]);
   $("member-facts").innerHTML=facts.map(x=>'<div class="member-fact"><small>'+esc(x[0])+'</small><span>'+(/<a /.test(x[1])?x[1]:esc(x[1]))+'</span></div>').join("");
   async function loadFollowCounts(){
    const {data:counts,error:countError}=await db.rpc("get_member_follow_counts",{profile_user_id:p.id});
