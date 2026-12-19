@@ -245,6 +245,60 @@
   #heroRotator>.slide-home .actions{gap:9px;margin-top:17px!important}
 }
 
+
+
+/* HERO LOAD RECOVERY — stable Tacoma image fallback and deterministic first slide */
+#heroRotator>.slide-home{
+  background:#08090d!important;
+  opacity:1;
+  visibility:visible;
+}
+#heroRotator>.slide-home:before{
+  background-color:#101722!important;
+  background-image:url("https://images.pexels.com/photos/28488756/pexels-photo-28488756.jpeg?auto=compress&cs=tinysrgb&w=2400")!important;
+  background-position:center 52%!important;
+  background-size:cover!important;
+  animation:none!important;
+  transform:scale(1.025)!important;
+  filter:saturate(.76) contrast(1.12)!important;
+}
+#heroRotator>.slide-home:after{
+  background:linear-gradient(90deg,#040509f5 0%,#07090de8 40%,#08090d75 78%,#08090d35 100%),linear-gradient(0deg,#08090d 0%,transparent 36%,#08090d35 100%)!important;
+}
+#heroRotator>.slide-home .hero-copy{
+  position:relative;
+  z-index:6;
+  width:min(1280px,calc(100% - 48px));
+  margin-inline:auto;
+}
+#heroRotator>.slide-home .hero-copy-inner{
+  width:100%;
+  max-width:900px;
+  padding:0!important;
+  margin:0;
+}
+#heroRotator>.slide-home .hero-copy-inner:before,
+#heroRotator>.slide-home .hero-copy-inner:after{content:none!important;display:none!important}
+#heroRotator>.slide-home .hero-copy-inner,
+#heroRotator>.slide-home .hero-copy-inner>*{visibility:visible}
+#heroRotator>.slide-home .eyebrow{max-width:100%;width:max-content}
+#heroRotator>.slide-home h1{
+  max-width:900px;
+  font-size:clamp(3.8rem,7.8vw,7.8rem)!important;
+  line-height:.82!important;
+  margin:18px 0!important;
+}
+#heroRotator>.slide-home .hero-foot{z-index:7}
+@media(max-width:780px){
+  #heroRotator>.slide-home .hero-copy{width:calc(100% - 36px)}
+  #heroRotator>.slide-home h1{font-size:clamp(3.7rem,9vw,6.2rem)!important}
+}
+@media(max-width:560px){
+  #heroRotator>.slide-home .hero-copy{width:calc(100% - 30px)}
+  #heroRotator>.slide-home h1{font-size:clamp(3.15rem,13vw,4.65rem)!important;line-height:.86!important}
+  #heroRotator>.slide-home .hero-copy p:not(.eyebrow){font-size:.91rem;line-height:1.6}
+}
+
 </style>
 </head>
 <body>
