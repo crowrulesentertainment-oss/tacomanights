@@ -134,4 +134,40 @@ window.addEventListener('resize',()=>{
     const button=document.querySelector('#menuToggle,#menu-toggle,#tnGlobalMenuToggle');button?.setAttribute('aria-expanded','false');button?.setAttribute('aria-label','Open navigation menu');
   }
 },{passive:true});
+
+/* HOME + SHARED SHELL REFINEMENTS */
+const menuButton=document.querySelector('#menuToggle,#menu-toggle,#tnGlobalMenuToggle');
+if(menuButton){
+  menuButton.setAttribute('aria-controls',n.id||'primaryNav');
+  menuButton.setAttribute('aria-label','Open navigation menu');
+}
+if(!document.querySelector('#tn-nav-status')){
+  const status=document.createElement('span');
+  status.id='tn-nav-status';status.className='tn-visually-hidden';status.setAttribute('aria-live','polite');
+  memberNav.append(status);
+}
+const statusNode=document.querySelector('#tn-nav-status');
+const authObserver=new MutationObserver(()=>{
+  if(!statusNode)return;
+  const state=memberNav.dataset.authState;
+  statusNode.textContent=state==='signed-in'?'You are signed in. Member hub and sign out are available.':state==='checking'?'Checking your Tacoma Nights sign-in status.':state==='unavailable'?'Sign-in status could not be checked.':'You are signed out.';
+});
+authObserver.observe(memberNav,{attributes:true,attributeFilter:['data-auth-state']});
+const navEnhancementStyle=document.createElement('style');
+navEnhancementStyle.textContent=`
+.tn-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.site-header .menu-toggle[aria-expanded="true"]{background:#a51f3930;border-color:#e04d68;color:#fff}
+.site-header .tn-nav-group>summary{user-select:none}
+.site-header .tn-nav-drop a{min-height:40px}
+.site-header .tn-member-nav [hidden]{display:none!important}
+.site-header .tn-member-nav button:disabled{opacity:.55;cursor:wait}
+@media(max-width:1280px){
+ .site-header .nav-links.open{visibility:visible;opacity:1}
+ .site-header .nav-links:not(.open){visibility:hidden;pointer-events:none}
+ .site-header .nav-links.open .tn-member-nav{padding-bottom:12px}
+}
+@media(min-width:1281px){.site-header .nav-links{visibility:visible!important;opacity:1!important}}
+`;
+document.head.append(navEnhancementStyle);
+
 })()
