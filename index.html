@@ -70,5 +70,6 @@ footer strong{color:var(--gold)}
 <script>
 (()=>{const target=new Date('2027-01-01T00:00:00-08:00').getTime();const ids=['days','hours','minutes','seconds'];const pad=n=>String(n).padStart(2,'0');function tick(){let left=Math.max(0,target-Date.now());const total=Math.floor(left/1000);const values=[Math.floor(total/86400),Math.floor(total%86400/3600),Math.floor(total%3600/60),total%60];ids.forEach((id,i)=>{document.getElementById(id).textContent=pad(values[i])});if(left===0){document.getElementById('arrived').style.display='block';document.querySelector('.timezone').textContent='The new year has arrived · Pacific Time';}}tick();setInterval(tick,1000);document.getElementById('year').textContent=new Date().getFullYear();})();
 </script>
+<script src="assets/js/site-navigation.js?v=20261219-3" defer></script>
 </body>
 </html>
