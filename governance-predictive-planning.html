@@ -27,5 +27,6 @@ $("p42-scenario-form").addEventListener("submit",async e=>{e.preventDefault();co
 $("p42-resource-form").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,{error}=await db.from("tn_gov_planning_resources_42").insert({initiative_id:val(f,"initiative_id"),resource_name:val(f,"resource_name"),resource_type:val(f,"resource_type"),quantity:Number(val(f,"quantity")),unit_label:val(f,"unit_label"),estimated_unit_cost:Number(val(f,"estimated_unit_cost")||0),availability_notes:val(f,"availability_notes"),source_methodology:val(f,"source_methodology"),created_by:user.id});say(error?"Resource save failed: "+error.message:"Resource estimate saved.");if(!error){f.reset();await load()}});
 db.auth.onAuthStateChange(()=>setTimeout(load,0));load();
 })();
-</script><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+</script><script src="assets/js/platform-shell.js" defer></script>
+<script src="assets/js/site-navigation.js?v=20261219-4" defer></script>
 </body></html>
