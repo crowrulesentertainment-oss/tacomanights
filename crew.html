@@ -54,6 +54,7 @@
 .crew-link:hover{color:#ffcf79}
 .crew-status{padding:20px;border:1px dashed #ffffff35;color:#bdc8d1;line-height:1.7;text-align:center;background:#101b27}
 .crew-status.error{border-color:#e36d7c;color:#ffd1d6}
+.crew-source{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:-10px 0 20px;padding:11px 14px;border:1px solid #ffffff20;background:linear-gradient(90deg,#12352e,#10212c);color:#c6d9d4;font-size:.62rem;letter-spacing:.1em}.crew-source strong{color:#8de0bb}.crew-source>span:last-child{margin-left:auto;color:#a8b8c2;letter-spacing:.02em}.crew-live-dot{width:8px;height:8px;border-radius:50%;background:#62d69a;box-shadow:0 0 12px #62d69a;animation:crewPulse 1.8s infinite}@keyframes crewPulse{50%{opacity:.45;box-shadow:0 0 3px #62d69a}}.crew-refresh{padding:10px 13px;border:1px solid #68b99b80;background:#17372f;color:#a8f0d0;font:800 .62rem "DM Sans";letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.crew-refresh:hover{background:#245341}.crew-card .crew-role[data-role=admin]{color:#ff9eae}.crew-card .crew-role[data-role=producer]{color:#8ed9ff}.crew-card .crew-role[data-role=crew]{color:#9ce2bd}.crew-tags span{border-color:#5b879255;background:#1a3542;color:#b8dce8}
 .crew-footnote{margin-top:28px;color:#8f9eaa;font-size:.73rem;line-height:1.7}
 .crew-join{margin-top:56px;padding:clamp(25px,5vw,48px);background:linear-gradient(115deg,#3a1c31,#142d3c 65%,#163b3c);border:1px solid #ffffff28}
 .crew-join h2{font:900 clamp(2.5rem,6vw,4.8rem)/.88 "Barlow Condensed";text-transform:uppercase;margin:0 0 14px}
@@ -68,13 +69,13 @@
 <div class="topline" id="topline"></div>
 <header class="site-header"><div class="wrap nav"><a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="home.html">Home</a><a href="shows.html">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="crew.html" aria-current="page">Crew</a><a href="partners.html">Partners</a><a href="about.html">About</a></nav></div></header>
 <main id="main-content">
-<section class="crew-hero"><div class="wrap"><p class="crew-eyebrow">Tacoma · Pierce County · South Sound · The 253</p><h1>THE PEOPLE<br>BEHIND <span>THE STORIES.</span></h1><p>Meet the crew members and administrators helping Tacoma Nights bring local voices, fresh perspectives and community stories to the screen. This directory updates from our public Supabase member profiles.</p></div></section>
+<section class="crew-hero"><div class="wrap"><p class="crew-eyebrow">Tacoma · Pierce County · South Sound · The 253</p><h1>THE PEOPLE<br>BEHIND <span>THE STORIES.</span></h1><p>Meet the approved crew, producers and administrators behind Tacoma Nights. This live directory is powered by the same production roster managed inside Mission Control.</p></div></section>
 <div class="crew-shell">
 <section class="crew-intro"><div><p class="crew-eyebrow">One community. Many voices.</p><h2>MEET THE CREW.</h2><p>Our team includes the hosts, producers, volunteers, storytellers and administrators who help keep the 253 connected.</p></div><div class="crew-counts"><div class="crew-count"><strong id="crewCount">—</strong><span>Crew members</span></div><div class="crew-count"><strong id="adminCount">—</strong><span>Administrators</span></div></div></section>
-<div class="crew-toolbar"><div class="crew-filters" role="group" aria-label="Filter directory"><button type="button" data-filter="all" aria-pressed="true">Everyone</button><button type="button" data-filter="crew" aria-pressed="false">Crew</button><button type="button" data-filter="admins" aria-pressed="false">Admins</button></div><input class="crew-search" id="crewSearch" type="search" placeholder="Search names, roles or locations…" aria-label="Search crew directory"></div>
-<section class="crew-section" id="crewSection"><div class="crew-section-head"><h3>CREW MEMBERS</h3><span></span></div><div class="crew-grid" id="crewGrid"><div class="crew-status">Loading public crew profiles…</div></div></section>
+<div class="crew-toolbar"><div class="crew-filters" role="group" aria-label="Filter directory"><button type="button" data-filter="all" aria-pressed="true">Everyone</button><button type="button" data-filter="crew" aria-pressed="false">Crew & Producers</button><button type="button" data-filter="admins" aria-pressed="false">Admins</button></div><input class="crew-search" id="crewSearch" type="search" placeholder="Search names, roles, skills or segments…" aria-label="Search crew directory"><button type="button" class="crew-refresh" id="crewRefresh">↻ Refresh roster</button></div><div class="crew-source"><span class="crew-live-dot"></span><strong>LIVE MISSION CONTROL ROSTER</strong><span id="rosterUpdated">Connecting…</span></div>
+<section class="crew-section" id="crewSection"><div class="crew-section-head"><h3>CREW & PRODUCERS</h3><span></span></div><div class="crew-grid" id="crewGrid"><div class="crew-status">Loading public crew profiles…</div></div></section>
 <section class="crew-section" id="adminSection"><div class="crew-section-head"><h3>ADMINISTRATION</h3><span></span></div><div class="crew-grid" id="adminGrid"><div class="crew-status">Loading administrators…</div></div></section>
-<p class="crew-footnote">Directory listings include only active profiles marked public and not private. Members control their profile details and visibility through their account settings.</p>
+<p class="crew-footnote">Directory listings are sourced from approved Mission Control production profiles. Only display name, role, skills and segment interests are exposed publicly; private email addresses and account identifiers are never displayed.</p>
 <section class="crew-join"><p class="crew-eyebrow">Your story can be part of ours</p><h2>THERE'S ROOM<br>ON THE TEAM.</h2><p>Interested in hosting, producing, volunteering, reporting or helping build community programming? Tell us what you would like to contribute.</p><a href="volunteer-center.html">Explore ways to get involved ↗</a></section>
 </div>
 </main>
@@ -84,50 +85,61 @@
 <script src="assets/js/site-navigation.js"></script>
 <script>
 (()=>{'use strict';
-const crewTypes=new Set(['producer','volunteer','host','performer','journalist','educator']);
 const crewGrid=document.getElementById('crewGrid'),adminGrid=document.getElementById('adminGrid'),search=document.getElementById('crewSearch');
 const crewCount=document.getElementById('crewCount'),adminCount=document.getElementById('adminCount');
+const updated=document.getElementById('rosterUpdated'),refresh=document.getElementById('crewRefresh');
 const state={profiles:[],filter:'all',term:''};
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const safeUrl=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch(_){return ''}};
 const initials=name=>String(name||'TN').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
-const isAdmin=p=>p.role==='admin'||['admin','owner'].includes(p.community_type);
-const isCrew=p=>crewTypes.has(p.community_type);
+const isAdmin=p=>p.role==='admin';
+const isCrew=p=>['crew','producer'].includes(p.role);
+const niceRole=role=>({crew:'Crew Member',producer:'Producer',admin:'Administrator'}[role]||role);
 function card(p){
- const name=p.display_name||p.username||'Tacoma Nights Team Member';
- const role=isAdmin(p)?(p.community_type==='owner'?'Network Owner':'Administrator'):(p.community_type||'Crew').replaceAll('_',' ');
- const avatar=safeUrl(p.avatar_url),website=safeUrl(p.website_url);
- const tags=Array.isArray(p.interests)?p.interests.slice(0,4):[];
- return '<article class="crew-card"><div class="crew-card-top">'+(avatar?'<img class="crew-avatar" src="'+esc(avatar)+'" alt="" loading="lazy">':'<div class="crew-avatar" aria-hidden="true">'+esc(initials(name))+'</div>')+'<div><h4>'+esc(name)+'</h4><span class="crew-role">'+(isAdmin(p)?'✦ ':'● ')+esc(role)+'</span></div></div><p class="crew-bio">'+esc(p.bio||'Proud to be part of the Tacoma Nights community and the stories of the 253.')+'</p>'+(p.location?'<div class="crew-location">⌖ '+esc(p.location)+'</div>':'')+(tags.length?'<div class="crew-tags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')+(website?'<a class="crew-link" href="'+esc(website)+'" target="_blank" rel="noopener noreferrer">Website ↗</a>':'')+'</article>';
+ const name=p.display_name||'Tacoma Nights Team Member';
+ const tags=[...(Array.isArray(p.skills)?p.skills:[]),...(Array.isArray(p.segment_interests)?p.segment_interests:[])].filter(Boolean).slice(0,6);
+ return '<article class="crew-card"><div class="crew-card-top"><div class="crew-avatar" aria-hidden="true">'+esc(initials(name))+'</div><div><h4>'+esc(name)+'</h4><span class="crew-role" data-role="'+esc(p.role)+'">'+(isAdmin(p)?'✦ ':'● ')+esc(niceRole(p.role))+'</span></div></div><p class="crew-bio">'+(tags.length?'Production skills and segment interests from the Mission Control roster.':'Part of the Tacoma Nights production team, helping bring stories from the 253 to life.')+'</p>'+(tags.length?'<div class="crew-tags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')+'</article>';
 }
 function matches(p){
- const admin=isAdmin(p),crew=isCrew(p);
- if(state.filter==='crew'&&(!crew||admin))return false;
- if(state.filter==='admins'&&!admin)return false;
- if(!admin&&!crew)return false;
- const hay=[p.display_name,p.username,p.community_type,p.role,p.location,p.bio,...(p.interests||[])].join(' ').toLowerCase();
+ if(state.filter==='crew'&&!isCrew(p))return false;
+ if(state.filter==='admins'&&!isAdmin(p))return false;
+ const hay=[p.display_name,p.role,niceRole(p.role),...(p.skills||[]),...(p.segment_interests||[])].join(' ').toLowerCase();
  return !state.term||hay.includes(state.term);
 }
 function render(){
- const visible=state.profiles.filter(matches),crews=visible.filter(p=>isCrew(p)&&!isAdmin(p)),admins=visible.filter(isAdmin);
- crewCount.textContent=state.profiles.filter(p=>isCrew(p)&&!isAdmin(p)).length;
+ const visible=state.profiles.filter(matches),crews=visible.filter(isCrew),admins=visible.filter(isAdmin);
+ crewCount.textContent=state.profiles.filter(isCrew).length;
  adminCount.textContent=state.profiles.filter(isAdmin).length;
- crewGrid.innerHTML=crews.length?crews.map(card).join(''):'<div class="crew-status">No public crew profiles are listed yet. As crew members complete their public profiles, they will appear here automatically.</div>';
- adminGrid.innerHTML=admins.length?admins.map(card).join(''):'<div class="crew-status">No public administrator profiles are currently listed.</div>';
+ crewGrid.innerHTML=crews.length?crews.map(card).join(''):'<div class="crew-status">No approved crew or producer profiles match this view.</div>';
+ adminGrid.innerHTML=admins.length?admins.map(card).join(''):'<div class="crew-status">No administrator profiles are currently listed in the Mission Control production roster.</div>';
  document.getElementById('crewSection').classList.toggle('crew-hidden',state.filter==='admins');
  document.getElementById('adminSection').classList.toggle('crew-hidden',state.filter==='crew');
- if(state.term){crewGrid.querySelectorAll('.crew-card').forEach(el=>el.classList.toggle('crew-hidden',!el.textContent.toLowerCase().includes(state.term)));adminGrid.querySelectorAll('.crew-card').forEach(el=>el.classList.toggle('crew-hidden',!el.textContent.toLowerCase().includes(state.term)))}
 }
 async function load(){
- if(!window.TACOMA_SUPABASE){crewGrid.innerHTML='<div class="crew-status error">The directory connection could not start. Please refresh the page in a moment.</div>';adminGrid.innerHTML='';return}
- crewGrid.innerHTML='<div class="crew-status">Connecting to the Tacoma Nights directory…</div>';
- const {data,error}=await window.TACOMA_SUPABASE.from('member_profiles').select('display_name,username,role,avatar_url,bio,location,community_type,profile_visibility,is_private,membership_status,interests,website_url').eq('membership_status','active').eq('is_private',false).eq('profile_visibility','public').order('display_name',{ascending:true});
- if(error){console.error('Crew directory query failed:',error);crewGrid.innerHTML='<div class="crew-status error">We could not load the public crew directory. Please try again later.</div>';adminGrid.innerHTML='';return}
- state.profiles=(data||[]).filter(p=>isAdmin(p)||isCrew(p));
- render();
+ if(!window.TACOMA_SUPABASE_CONFIG){crewGrid.innerHTML='<div class="crew-status error">The Tacoma Nights Supabase connection could not start. Please refresh the page.</div>';adminGrid.innerHTML='';return}
+ refresh.disabled=true;refresh.textContent='↻ Loading…';
+ crewGrid.innerHTML='<div class="crew-status">Loading approved Mission Control crew profiles…</div>';
+ try{
+  const cfg=window.TACOMA_SUPABASE_CONFIG;
+  const endpoint=new URL('/rest/v1/tn_production_profiles',cfg.url);
+  endpoint.searchParams.set('select','display_name,role,segment_interests,skills,created_at');
+  endpoint.searchParams.set('role','in.(crew,producer,admin)');
+  endpoint.searchParams.set('order','display_name.asc');
+  const response=await fetch(endpoint.href,{headers:{apikey:cfg.publishableKey,Accept:'application/json'}});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.message||data.error||'Supabase returned '+response.status);
+  state.profiles=Array.isArray(data)?data:[];
+  render();
+  updated.textContent='Updated '+new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date())+' · '+state.profiles.length+' approved profiles';
+ }catch(error){
+  console.error('Mission Control crew roster failed:',error);
+  crewGrid.innerHTML='<div class="crew-status error">The Mission Control roster could not be loaded. '+esc(error.message)+' Please try again shortly.</div>';
+  adminGrid.innerHTML='';
+  updated.textContent='Roster connection unavailable';
+ }finally{refresh.disabled=false;refresh.textContent='↻ Refresh roster'}
 }
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.filter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
 search.addEventListener('input',()=>{state.term=search.value.trim().toLowerCase();render()});
+refresh.addEventListener('click',load);
 const year=document.querySelector('[data-year]');if(year)year.textContent=new Date().getFullYear();
 load();
 })();
