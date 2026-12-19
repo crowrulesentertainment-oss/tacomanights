@@ -10,6 +10,7 @@
 <meta property="og:description" content="The people behind the stories, conversations and community of Tacoma Nights.">
 <meta property="og:url" content="https://crowrulesentertainment-oss.github.io/tacomanights/crew.html">
 <title>Meet the Crew | Tacoma Nights · The 253</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230a1720%27/%3E%3Ctext x=%2732%27 y=%2747%27 text-anchor=%27middle%27 font-size=%2744%27 fill=%27%23f3c66f%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -128,86 +129,141 @@
 <script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/site-navigation.js"></script>
 <script>
-(()=>{'use strict';
-const crewGrid=document.getElementById('crewGrid'),adminGrid=document.getElementById('adminGrid'),search=document.getElementById('crewSearch');
-const crewCount=document.getElementById('crewCount'),adminCount=document.getElementById('adminCount'),totalCount=document.getElementById('totalCount');
-const sort=document.getElementById('crewSort'),results=document.getElementById('crewResults');
-const updated=document.getElementById('rosterUpdated'),refresh=document.getElementById('crewRefresh');
-const state={profiles:[],filter:'all',term:'',sort:'name'};
-const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const initials=name=>String(name||'TN').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
-const isAdmin=p=>p.role==='admin';
-const isCrew=p=>['crew','producer'].includes(p.role);
-const niceRole=role=>({crew:'Crew Member',producer:'Producer',admin:'Administrator'}[role]||role);
-function card(p){
- const name=p.display_name||'Tacoma Nights Team Member';
- const skills=(Array.isArray(p.skills)?p.skills:[]).filter(Boolean);
- const interests=(Array.isArray(p.segment_interests)?p.segment_interests:[]).filter(Boolean);
- const tags=[...skills,...interests].slice(0,5);
- const index=state.profiles.indexOf(p);
- const joined=p.created_at?new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'}).format(new Date(p.created_at)):'Team member';
- return '<article class="crew-card"><div class="crew-cover" aria-hidden="true"></div><div class="crew-profile-main"><div class="crew-card-top"><div class="crew-avatar" aria-hidden="true">'+esc(initials(name))+'</div><div><h4>'+esc(name)+'</h4><span class="crew-role" data-role="'+esc(p.role)+'">'+(isAdmin(p)?'✦ ':'● ')+esc(niceRole(p.role))+'</span></div></div><p class="crew-bio">'+(skills.length?'Bringing '+esc(skills.slice(0,2).join(' and '))+' to Tacoma Nights.':'Part of the Tacoma Nights team, helping bring stories from the 253 to life.')+'</p><div class="crew-profile-meta"><span><b>◈</b> '+esc(skills.length)+' skills</span><span><b>◎</b> '+esc(interests.length)+' interests</span><span><b>↗</b> '+esc(joined)+'</span></div>'+(tags.length?'<div class="crew-tags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')+'<div class="crew-profile-actions"><button type="button" class="crew-view-profile" data-profile-index="'+index+'">View profile ↗</button></div></div></article>';
-}
-function matches(p){
- if(state.filter==='crew'&&!isCrew(p))return false;
- if(state.filter==='admins'&&!isAdmin(p))return false;
- const hay=[p.display_name,p.role,niceRole(p.role),...(p.skills||[]),...(p.segment_interests||[])].join(' ').toLowerCase();
- return !state.term||hay.includes(state.term);
-}
-function render(){
- const visible=state.profiles.filter(matches);
- const sorters={name:(a,b)=>(a.display_name||'').localeCompare(b.display_name||''),role:(a,b)=>niceRole(a.role).localeCompare(niceRole(b.role))||(a.display_name||'').localeCompare(b.display_name||''),newest:(a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)};
- visible.sort(sorters[state.sort]||sorters.name);
- const crews=visible.filter(isCrew),admins=visible.filter(isAdmin);
- totalCount.textContent=state.profiles.length;
- crewCount.textContent=state.profiles.filter(isCrew).length;
- adminCount.textContent=state.profiles.filter(isAdmin).length;
- document.getElementById('crewSectionCount').textContent=crews.length+' SHOWN';
- document.getElementById('adminSectionCount').textContent=admins.length+' SHOWN';
- results.textContent='Showing '+visible.length+' of '+state.profiles.length+' profiles';
- crewGrid.innerHTML=crews.length?crews.map(card).join(''):'<div class="crew-status">No approved crew or producer profiles match this view.</div>';
- adminGrid.innerHTML=admins.length?admins.map(card).join(''):'<div class="crew-status">No administrator profiles are currently listed in the Mission Control production roster.</div>';
- document.getElementById('crewSection').classList.toggle('crew-hidden',state.filter==='admins');
- document.getElementById('adminSection').classList.toggle('crew-hidden',state.filter==='crew');
-}
-async function load(){
- if(!window.TACOMA_SUPABASE_CONFIG){crewGrid.innerHTML='<div class="crew-status error">The Tacoma Nights Supabase connection could not start. Please refresh the page.</div>';adminGrid.innerHTML='';return}
- refresh.disabled=true;refresh.textContent='↻ Loading…';
- crewGrid.innerHTML='<div class="crew-status">Loading approved Mission Control crew profiles…</div>';
- try{
-  const cfg=window.TACOMA_SUPABASE_CONFIG;
-  const endpoint=new URL('/rest/v1/tn_production_profiles',cfg.url);
-  endpoint.searchParams.set('select','display_name,role,segment_interests,skills,created_at');
-  endpoint.searchParams.set('role','in.(crew,producer,admin)');
-  endpoint.searchParams.set('order','display_name.asc');
-  const response=await fetch(endpoint.href,{headers:{apikey:cfg.publishableKey,Accept:'application/json'}});
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.message||data.error||'Supabase returned '+response.status);
-  state.profiles=Array.isArray(data)?data:[];
-  render();
-  updated.textContent='Updated '+new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}).format(new Date())+' · '+state.profiles.length+' approved profiles';
- }catch(error){
-  console.error('Mission Control crew roster failed:',error);
-  crewGrid.innerHTML='<div class="crew-status error">The Mission Control roster could not be loaded. '+esc(error.message)+' Please try again shortly.</div>';
-  adminGrid.innerHTML='';
-  updated.textContent='Roster connection unavailable';
- }finally{refresh.disabled=false;refresh.textContent='↻ Refresh roster'}
-}
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const crewGrid = $('crewGrid');
+  const adminGrid = $('adminGrid');
+  const search = $('crewSearch');
+  const sort = $('crewSort');
+  const refresh = $('crewRefresh');
+  const dialog = $('crewProfileDialog');
+  const state = { profiles: [], filter: 'all', term: '', sort: 'name' };
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+  const initials = (name) => String(name || 'TN').trim().split(/\\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase();
+  const isAdmin = (profile) => profile.role === 'admin';
+  const isCrew = (profile) => ['crew', 'producer'].includes(profile.role);
+  const roleName = (role) => ({ crew: 'Crew Member', producer: 'Producer', admin: 'Administrator' }[role] || role || 'Team Member');
 
-const dialog=document.getElementById('crewProfileDialog');
-const closeDialog=()=>{dialog.classList.remove('is-open');dialog.setAttribute('aria-hidden','true');document.body.style.overflow='';};
-function openProfile(index){const p=state.profiles[index];if(!p)return;const name=p.display_name||'Tacoma Nights Team Member';const skills=(Array.isArray(p.skills)?p.skills:[]).filter(Boolean);const interests=(Array.isArray(p.segment_interests)?p.segment_interests:[]).filter(Boolean);document.getElementById('crewDialogAvatar').textContent=initials(name);document.getElementById('crewDialogName').textContent=name;document.getElementById('crewDialogRole').textContent=niceRole(p.role);document.getElementById('crewDialogIntro').textContent=skills.length?'A member of the Tacoma Nights production team, contributing '+skills.join(', ')+'.':'A member of the Tacoma Nights team, helping bring stories from Tacoma and the 253 to life.';document.getElementById('crewDialogSkills').innerHTML=skills.length?skills.map(x=>'<span>'+esc(x)+'</span>').join(''):'<span>Not listed yet</span>';document.getElementById('crewDialogInterests').innerHTML=interests.length?interests.map(x=>'<span>'+esc(x)+'</span>').join(''):'<span>Not listed yet</span>';document.getElementById('crewDialogJoined').textContent=p.created_at?new Intl.DateTimeFormat('en-US',{dateStyle:'long'}).format(new Date(p.created_at)):'Not available';dialog.classList.add('is-open');dialog.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('crewDialogClose').focus();}
-document.addEventListener('click',e=>{const btn=e.target.closest('[data-profile-index]');if(btn)openProfile(Number(btn.dataset.profileIndex));});
-document.getElementById('crewDialogClose').addEventListener('click',closeDialog);
-dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.classList.contains('is-open'))closeDialog();});
+  function matches(profile) {
+    if (state.filter === 'crew' && !isCrew(profile)) return false;
+    if (state.filter === 'admins' && !isAdmin(profile)) return false;
+    const searchable = [profile.display_name, profile.role, roleName(profile.role), ...(profile.skills || []), ...(profile.segment_interests || [])].join(' ').toLowerCase();
+    return !state.term || searchable.includes(state.term);
+  }
 
-document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.filter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
-search.addEventListener('input',()=>{state.term=search.value.trim().toLowerCase();render()});
-sort.addEventListener('change',()=>{state.sort=sort.value;render()});
-refresh.addEventListener('click',load);
-const year=document.querySelector('[data-year]');if(year)year.textContent=new Date().getFullYear();
-load();
+  function card(profile) {
+    const name = profile.display_name || 'Tacoma Nights Team Member';
+    const skills = Array.isArray(profile.skills) ? profile.skills.filter(Boolean) : [];
+    const interests = Array.isArray(profile.segment_interests) ? profile.segment_interests.filter(Boolean) : [];
+    const tags = [...skills, ...interests].slice(0, 5);
+    const index = state.profiles.indexOf(profile);
+    const joined = profile.created_at ? new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date(profile.created_at)) : 'Team member';
+    return '<article class="crew-card"><div class="crew-cover" aria-hidden="true"></div><div class="crew-profile-main"><div class="crew-card-top"><div class="crew-avatar" aria-hidden="true">' + esc(initials(name)) + '</div><div><h4>' + esc(name) + '</h4><span class="crew-role" data-role="' + esc(profile.role) + '">' + esc(roleName(profile.role)) + '</span></div></div><p class="crew-bio">' + (skills.length ? 'Bringing ' + esc(skills.slice(0, 2).join(' and ')) + ' to Tacoma Nights.' : 'Part of the Tacoma Nights team, helping bring stories from the 253 to life.') + '</p><div class="crew-profile-meta"><span><b>◈</b> ' + skills.length + ' skills</span><span><b>◎</b> ' + interests.length + ' interests</span><span><b>↗</b> ' + esc(joined) + '</span></div>' + (tags.length ? '<div class="crew-tags">' + tags.map((tag) => '<span>' + esc(tag) + '</span>').join('') + '</div>' : '') + '<div class="crew-profile-actions"><button type="button" class="crew-view-profile" data-profile-index="' + index + '">View profile ↗</button></div></div></article>';
+  }
+
+  function render() {
+    const visible = state.profiles.filter(matches);
+    const comparators = {
+      name: (a, b) => (a.display_name || '').localeCompare(b.display_name || ''),
+      role: (a, b) => roleName(a.role).localeCompare(roleName(b.role)) || (a.display_name || '').localeCompare(b.display_name || ''),
+      newest: (a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)
+    };
+    visible.sort(comparators[state.sort] || comparators.name);
+    const crew = visible.filter(isCrew);
+    const admins = visible.filter(isAdmin);
+    $('totalCount').textContent = state.profiles.length;
+    $('crewCount').textContent = state.profiles.filter(isCrew).length;
+    $('adminCount').textContent = state.profiles.filter(isAdmin).length;
+    $('crewSectionCount').textContent = crew.length + ' SHOWN';
+    $('adminSectionCount').textContent = admins.length + ' SHOWN';
+    $('crewResults').textContent = 'Showing ' + visible.length + ' of ' + state.profiles.length + ' profiles';
+    crewGrid.innerHTML = crew.length ? crew.map(card).join('') : '<div class="crew-status">No approved crew or producer profiles match this view.</div>';
+    adminGrid.innerHTML = admins.length ? admins.map(card).join('') : '<div class="crew-status">No administrator profiles are currently listed.</div>';
+    $('crewSection').classList.toggle('crew-hidden', state.filter === 'admins');
+    $('adminSection').classList.toggle('crew-hidden', state.filter === 'crew');
+  }
+
+  async function load() {
+    const config = window.TACOMA_SUPABASE_CONFIG;
+    if (!config) {
+      crewGrid.innerHTML = '<div class="crew-status error">The Tacoma Nights Supabase connection could not start. Please refresh.</div>';
+      adminGrid.innerHTML = '';
+      $('rosterUpdated').textContent = 'Connection unavailable';
+      return;
+    }
+    refresh.disabled = true;
+    refresh.textContent = '↻ Loading…';
+    crewGrid.innerHTML = '<div class="crew-status">Loading approved Mission Control crew profiles…</div>';
+    try {
+      const endpoint = new URL('/rest/v1/tn_production_profiles', config.url);
+      endpoint.searchParams.set('select', 'display_name,role,segment_interests,skills,created_at');
+      endpoint.searchParams.set('role', 'in.(crew,producer,admin)');
+      endpoint.searchParams.set('order', 'display_name.asc');
+      const response = await fetch(endpoint.href, { headers: { apikey: config.publishableKey, Accept: 'application/json' } });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || data.error || 'Supabase returned ' + response.status);
+      state.profiles = Array.isArray(data) ? data : [];
+      render();
+      $('rosterUpdated').textContent = 'Updated ' + new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' }).format(new Date()) + ' · ' + state.profiles.length + ' approved profiles';
+    } catch (error) {
+      console.error('Mission Control crew roster failed:', error);
+      crewGrid.innerHTML = '<div class="crew-status error">The Mission Control roster could not be loaded. ' + esc(error.message) + '</div>';
+      adminGrid.innerHTML = '';
+      $('rosterUpdated').textContent = 'Roster connection unavailable';
+    } finally {
+      refresh.disabled = false;
+      refresh.textContent = '↻ Refresh roster';
+    }
+  }
+
+  function openProfile(index) {
+    const profile = state.profiles[index];
+    if (!profile) return;
+    const name = profile.display_name || 'Tacoma Nights Team Member';
+    const skills = Array.isArray(profile.skills) ? profile.skills.filter(Boolean) : [];
+    const interests = Array.isArray(profile.segment_interests) ? profile.segment_interests.filter(Boolean) : [];
+    $('crewDialogAvatar').textContent = initials(name);
+    $('crewDialogName').textContent = name;
+    $('crewDialogRole').textContent = roleName(profile.role);
+    $('crewDialogIntro').textContent = skills.length ? 'A member of the Tacoma Nights production team, contributing ' + skills.join(', ') + '.' : 'A member of the Tacoma Nights team, helping bring stories from Tacoma and the 253 to life.';
+    $('crewDialogSkills').innerHTML = skills.length ? skills.map((item) => '<span>' + esc(item) + '</span>').join('') : '<span>Not listed yet</span>';
+    $('crewDialogInterests').innerHTML = interests.length ? interests.map((item) => '<span>' + esc(item) + '</span>').join('') : '<span>Not listed yet</span>';
+    $('crewDialogJoined').textContent = profile.created_at ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long' }).format(new Date(profile.created_at)) : 'Not available';
+    dialog.classList.add('is-open');
+    dialog.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    $('crewDialogClose').focus();
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-profile-index]');
+    if (button) openProfile(Number(button.dataset.profileIndex));
+  });
+  $('crewDialogClose').addEventListener('click', () => {
+    dialog.classList.remove('is-open');
+    dialog.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  });
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) $('crewDialogClose').click();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && dialog.classList.contains('is-open')) $('crewDialogClose').click();
+  });
+  document.querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => {
+    state.filter = button.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    render();
+  }));
+  search.addEventListener('input', () => { state.term = search.value.trim().toLowerCase(); render(); });
+  sort.addEventListener('change', () => { state.sort = sort.value; render(); });
+  refresh.addEventListener('click', load);
+  const year = document.querySelector('[data-year]');
+  if (year) year.textContent = new Date().getFullYear();
+  load();
 })();
 </script>
 </body>
