@@ -50,7 +50,7 @@
 <script>
 (()=>{"use strict";
 const $=id=>document.getElementById(id), sb=window.TACOMA_SUPABASE;
-if(!sb){$("auth-status").textContent="Supabase client did not load. Refresh and try again.";return;}
+if(!sb){const status=$("auth-status");if(status)status.textContent="Supabase client did not load. Refresh and try again.";return;}
 let user=null,isAdmin=false,access={},cache={},activeEditor=null,shows=[],members=[];
 const pages=["overview","shows","segments","episodes","calendar","contributors","submissions","community","partners","sections","newsroom","ticker","contact","approvals","tools","settings"];
 const titles={overview:"Overview",admin:"Main Administrator",shows:"Show Management",segments:"Segment Studio",episodes:"Episode Studio",calendar:"Programming Calendar",contributors:"Contributors & Remote Hosts",submissions:"Community Submissions",community:"Community Moderation",partners:"Community Partners",sections:"Website Sections",newsroom:"Newsroom Manager",ticker:"Home Ticker Manager",contact:"Contact Inbox",approvals:"Editorial & Approvals",tools:"Existing Production Tools",settings:"Settings & Access",navigation:"Navigation Menu Manager",access:"Role & Page Access"};
@@ -67,10 +67,10 @@ const configs={
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>v?new Date(v).toLocaleString():"—";
 const status=v=>String(v||"").replace(/_/g," ");
-const msg=(id,s)=>{if($(id))$(id).textContent=s||""};
+const msg=(id,s)=>{const el=$(id);if(el)el.textContent=s||""};\nconst setText=(id,value)=>{const el=$(id);if(el)el.textContent=value??""};
 const can=(page,action)=>isAdmin||access[page]?.["can_"+action]===true;
 const showStatus=(v)=>'<span class="pill '+(["published","approved","active","verified","complete"].includes(v)?"green":["pending","received","reviewing","in_review","revision"].includes(v)?"gold":["rejected","declined","suspended","removed","hidden"].includes(v)?"red":"")+'">'+esc(status(v))+'</span>';
-function navTo(name){if(name!=="admin"&&name!=="navigation"&&!isAdmin&&!can(name,"view")){alert("Your account does not have permission to open this page.");return;}document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".nav[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===name));$("view-"+name)?.classList.add("active");$("page-title").textContent=titles[name]||name;$("sidebar").classList.remove("open");loadView(name);}
+function navTo(name){if(name!=="admin"&&name!=="navigation"&&!isAdmin&&!can(name,"view")){alert("Your account does not have permission to open this page.");return;}document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".nav[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===name));$("view-"+name)?.classList.add("active");setText("page-title",titles[name]||name);$("sidebar").classList.remove("open");loadView(name);}
 document.querySelectorAll(".nav[data-view]").forEach(b=>b.addEventListener("click",()=>navTo(b.dataset.view)));document.getElementById("managed-nav").addEventListener("click",e=>{const b=e.target.closest(".nav[data-view]");if(b)navTo(b.dataset.view);});
 $("menu").onclick=()=>$("sidebar").classList.toggle("open");$("refresh").onclick=()=>loadView(document.querySelector(".view.active")?.id.replace("view-","")||"overview");
 $("modal-close").onclick=$("modal-cancel").onclick=closeModal;
@@ -89,7 +89,7 @@ async function authenticate(session){
   $("auth-gate").style.display="none";$("shell").hidden=false;$("admin-nav").classList.toggle("hidden",!isAdmin);$("access-nav").classList.toggle("hidden",!isAdmin);$("navigation-nav").classList.toggle("hidden",!isAdmin);
   document.querySelectorAll(".nav[data-view]").forEach(b=>{if(b.dataset.view!=="admin")b.classList.toggle("hidden",!isAdmin&&!can(b.dataset.view,"view"));});
   document.querySelector('[data-create="newsroom"]')?.classList.toggle("hidden",!can("newsroom","create"));
-  $("user-label").textContent=user.email||"Production account";$("system-status").textContent=isAdmin?"Main Administrator":"Staff session active";
+  setText("user-label",user.email||"Production account");setText("system-status",isAdmin?"Main Administrator":"Staff session active");
   $("session-info").innerHTML="<p><b>"+esc(user.email)+"</b></p><p>User ID: "+esc(user.id)+"</p><p>Access: "+(isAdmin?"Main Administrator":"Role-based staff")+"</p>";
   $("permissions-list").innerHTML=rows.map(x=>'<div class="item"><span>'+esc(titles[x.page_key]||x.page_key)+'</span><span class="pill">'+["view","create","update","delete"].filter(a=>x["can_"+a]).join(" · ")+'</span></div>').join("")||'<div class="empty">Main Administrator access bypasses individual page permissions.</div>';
   await loadNavigationConfig();
@@ -137,7 +137,7 @@ async function loadNavigationManager(){
  await loadNavigationConfig();
  const host=$("navigation-manager-list");
  host.innerHTML=navigationItems.map(x=>'<article class="card" data-nav-row="'+esc(x.page_key)+'"><div class="formgrid"><div><label>Menu label</label><input data-nav-field="label" maxlength="80" value="'+esc(x.label)+'"></div><div><label>Menu section</label><select data-nav-field="group_name">'+navGroups.map(g=>'<option value="'+esc(g)+'" '+(x.group_name===g?'selected':'')+'>'+esc(g)+'</option>').join("")+'</select></div><div><label>Icon / symbol</label><input data-nav-field="icon" maxlength="8" value="'+esc(x.icon||"")+'"></div><div><label>Display order</label><input data-nav-field="sort_order" type="number" min="1" max="9999" value="'+Number(x.sort_order)+'"></div><div class="full"><label><input data-nav-field="is_enabled" type="checkbox" style="width:auto" '+(x.is_enabled?'checked':'')+'> Show this item in the sidebar</label><small style="color:var(--muted)">Page: '+esc(x.page_key)+' · User permissions still apply</small></div></div><div class="actions" style="margin-top:12px"><button class="btn" data-save-nav="'+esc(x.page_key)+'">Save item</button></div></article>').join("")||empty("No menu items configured.");
- $("navigation-manager-status").textContent="Changes are saved to the shared production database.";
+ setText("navigation-manager-status","Changes are saved to the shared production database.");
 }
 async function saveNavigationItem(key,card){
  const patch={label:card.querySelector('[data-nav-field="label"]').value.trim(),group_name:card.querySelector('[data-nav-field="group_name"]').value,icon:card.querySelector('[data-nav-field="icon"]').value.trim(),sort_order:Number(card.querySelector('[data-nav-field="sort_order"]').value),is_enabled:card.querySelector('[data-nav-field="is_enabled"]').checked,updated_at:new Date().toISOString()};
@@ -200,7 +200,7 @@ function openEditor(kind,id=null){
  if(id&&!record){loadView(kind);return;}
  if(!can(cfg.page,id?"update":"create")){alert("Your role cannot "+(id?"edit":"create")+" this record.");return;}
  activeEditor={kind,id,record};
- $("modal-title").textContent=(id?"Edit ":"Create ")+cfg.title;
+ setText("modal-title",(id?"Edit ":"Create ")+cfg.title);
  $("modal-fields").innerHTML=cfg.fields.map(([key,label,type,required,opts])=>{
  let value=record?.[key]??(type==="checkbox"?false:"");if(type==="datetime-local"&&value){const d=new Date(value);value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
  let control="";
