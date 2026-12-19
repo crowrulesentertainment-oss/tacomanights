@@ -154,8 +154,7 @@
   };
   $("timeline-search").addEventListener("input",renderTimeline);
   $("timeline-filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$("timeline-filters").querySelectorAll("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderTimeline()});
-  renderTimeline();  $("timeline-composer").addEventListener("submit",()=>{});
-  async function loadAlbums(){
+  renderTimeline();  async function loadAlbums(){
    const {data:albums,error:albumErr}=await db.from("member_photo_albums").select("id,title,description,created_at").eq("owner_id",p.id).order("created_at",{ascending:false});
    if(albumErr){$("member-albums").innerHTML='<div class="member-empty">Photo albums are temporarily unavailable.</div>';return}
    $("album-count").textContent=(albums||[]).length+" ALBUMS";
