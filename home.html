@@ -139,6 +139,41 @@ section.content{scroll-margin-top:100px}
  .hero-rotator>.hero:not(.hero-alert-slide):before{scroll-behavior:auto}
 }
 
+
+/* Three-slide homepage carousel */
+.hero-rotator{position:relative}
+.hero-rotator>.hero-slide{position:relative;display:none;min-height:clamp(620px,calc(100svh - 82px),760px);width:100%;overflow:hidden}
+.hero-rotator>.hero-slide.is-active{display:flex;animation:hero-slide-in .5s ease both}
+.hero-rotator>.hero:not(.hero-alert-slide){align-items:center}
+.hero-rotator>.hero-alert-slide{align-items:center;justify-content:center;padding:65px 0 100px}
+.hero-rotator>.hero-alert-slide .breaking-news-card{width:min(100%,1060px);margin:auto}
+.hero-rotator>.hero-alert-slide .breaking-news-card>div:first-child{border-right:1px solid #ffffff25;padding-right:22px}
+.hero-remote-slide{align-items:center;background:linear-gradient(110deg,#08090df5,#10131bdc 55%,#08090d88)}
+.hero-remote-bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05060bf2 0%,#08090dc9 48%,#08090d55 100%),linear-gradient(0deg,#07080c 0%,transparent 50%),url("https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=2200") center/cover;filter:saturate(.72) contrast(1.08)}
+.hero-remote-slide h1{font-size:clamp(4.8rem,10vw,9rem);line-height:.82;letter-spacing:-.04em}
+.hero-remote-slide h1 span{color:var(--red2)}
+.hero-remote-slide .hero-copy{position:relative;z-index:2}
+.hero-remote-slide .hero-foot{bottom:82px;padding-top:16px;border-top:1px solid #ffffff30}
+.hero-rotator .hero-slide-controls{bottom:20px}
+.hero-rotator .hero-progress{bottom:0}
+.hero-rotator.is-rotating .hero-progress span{animation:hero-progress 7s linear forwards}
+.hero-rotator.is-paused .hero-progress span{animation-play-state:paused}
+.hero-dot:focus-visible,.hero-arrow:focus-visible,.hero-pause:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:780px){
+ .hero-rotator>.hero-slide{min-height:680px}
+ .hero-rotator>.hero-alert-slide{padding:35px 0 95px}
+ .hero-rotator>.hero-alert-slide .breaking-news-card{grid-template-columns:1fr;gap:10px;padding:23px}
+ .hero-rotator>.hero-alert-slide .breaking-news-card>div:first-child{border-right:0;border-bottom:1px solid #ffffff25;padding:0 0 12px}
+ .hero-remote-slide .hero-copy{width:calc(100% - 40px);margin:0 auto}
+ .hero-remote-slide .hero-foot{bottom:82px}
+}
+@media(max-width:560px){
+ .hero-rotator>.hero-slide{min-height:650px}
+ .hero-remote-slide h1{font-size:clamp(4rem,17vw,5.8rem)}
+ .hero-rotator>.hero-alert-slide .breaking-news-card{margin:0 15px}
+ .hero-rotator .hero-slide-controls{bottom:18px}
+}
+
 </style>
 <link rel="stylesheet" href="assets/css/platform.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -155,14 +190,47 @@ section.content{scroll-margin-top:100px}
 <a href="#shows">Shows</a><a href="#schedule">Schedule</a><a href="#segments">Segments</a><a href="newsroom.html">Newsroom</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="service-marketplace.html">Service Marketplace</a><a href="about.html">About</a><a href="production/remote-host/">Remote hosts</a><a href="membership.html">Member login</a><a class="nav-cta" href="production/remote-host/">Become a host ↗</a>
 </nav></div></header>
 <div class="hero-rotator" id="heroRotator" aria-label="Tacoma Nights featured banner">
-<section class="hero" id="hero" data-home-section="hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-copy">
+<section class="hero hero-slide is-active" id="hero" data-home-section="hero" data-slide="1" aria-label="Slide 1 of 3"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-copy">
 <p class="eyebrow">CrowRules Entertainment presents · The 253 · Tacoma, Washington</p>
 <h1 data-section-title>YOUR CITY.<br><span>YOUR STORIES.</span><br>YOUR WORLD.</h1>
 <p>A community television network rooted in Tacoma and the 253. Real people, local stories, different perspectives, and conversations that bring us together.</p>
 <div class="actions"><a class="btn" href="#shows">Explore the shows <span aria-hidden="true">↗</span></a><a class="btn ghost" href="community.html">Share your story <span aria-hidden="true">↗</span></a></div>
 </div><div class="wrap hero-foot"><span><strong>253 AT HEART.</strong> Open to the world.</span><span>Tacoma · Pierce County · South Sound</span></div><a class="hero-scroll-cue" href="#shows" aria-label="Scroll to explore the shows"><span></span> EXPLORE BELOW</a></section>
 
+<section class="hero-slide hero-alert-slide" data-slide="2" aria-label="Slide 2 of 3: Public safety alert">
+  <div class="wrap"><article class="breaking-news-card">
+    <div><span class="breaking-news-label">Breaking news · Public safety</span><p class="breaking-news-meta">Tacoma, Washington · December 18, 2026</p></div>
+    <div><p class="eyebrow">Washington State Patrol alert</p><h2>ENDANGERED MISSING PERSON ALERT</h2>
+      <p>Authorities are seeking information about Courtney Cavallo, 27, last seen in Tacoma on December 15. The Washington State Patrol has issued an alert.</p>
+      <p><strong>If you have information, call 911.</strong> Reference case number <strong>26-01981</strong>. Follow official alerts and share verified information.</p>
+      <div class="breaking-news-actions"><a href="https://wsp.wa.gov/crime/alerts-missing-persons" target="_blank" rel="noopener noreferrer">Washington State Patrol alerts ↗</a><a class="secondary" href="newsroom.html">Tacoma Nights newsroom ↗</a></div>
+    </div>
+  </article></div>
+</section>
 
+<section class="hero-slide hero-remote-slide" data-slide="3" aria-label="Slide 3 of 3: Become a remote host">
+  <div class="hero-remote-bg" aria-hidden="true"></div>
+  <div class="wrap hero-copy">
+    <p class="eyebrow">Your voice belongs on the screen · Tacoma Nights</p>
+    <h1>YOUR VOICE.<br><span>YOUR CAMERA.</span><br>YOUR SHOW.</h1>
+    <p>Bring your perspective to the conversation. Join Tacoma Nights as a remote host and help create stories, interviews and conversations from wherever you are.</p>
+    <div class="actions"><a class="btn" href="production/remote-host/">Become a remote host <span aria-hidden="true">↗</span></a><a class="btn ghost" href="production/remote-host/">Explore remote hosting <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="wrap hero-foot"><span><strong>BE PART OF THE STORY.</strong> Make your perspective heard.</span><span>Remote hosting · Open to new voices</span></div>
+</section>
+
+<div class="hero-slide-controls" role="group" aria-label="Hero banner controls">
+  <button class="hero-arrow" type="button" data-hero-prev aria-label="Previous banner">‹</button>
+  <div class="hero-dots" aria-label="Choose a banner">
+    <button class="hero-dot is-active" type="button" data-hero-go="0" aria-label="Show slide 1" aria-current="true"></button>
+    <button class="hero-dot" type="button" data-hero-go="1" aria-label="Show slide 2"></button>
+    <button class="hero-dot" type="button" data-hero-go="2" aria-label="Show slide 3"></button>
+  </div>
+  <span class="hero-slide-count" aria-live="polite"><span data-hero-current>01</span><i>/</i>03</span>
+  <button class="hero-arrow" type="button" data-hero-next aria-label="Next banner">›</button>
+  <button class="hero-pause" type="button" data-hero-pause aria-label="Pause automatic banner rotation">Ⅱ</button>
+</div>
+<div class="hero-progress" aria-hidden="true"><span></span></div>
 </div>
 
 <main>
@@ -214,6 +282,46 @@ section.content{scroll-margin-top:100px}
 (()=>{const menu=document.getElementById('menuToggle'),nav=document.getElementById('primaryNav');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}})}const line=document.getElementById('topline');const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(line)line.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',progress,{passive:true});progress();document.getElementById('year').textContent=new Date().getFullYear();const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'))})();
 </script>
 
+
+
+<script>
+(()=> {
+ const rotator=document.getElementById('heroRotator');
+ if(!rotator)return;
+ const slides=[...rotator.querySelectorAll('[data-slide]')];
+ const dots=[...rotator.querySelectorAll('[data-hero-go]')];
+ const current=rotator.querySelector('[data-hero-current]');
+ const pause=rotator.querySelector('[data-hero-pause]');
+ const progress=rotator.querySelector('.hero-progress span');
+ let index=0, paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches, timer=null;
+ const show=(next)=>{
+   index=(next+slides.length)%slides.length;
+   slides.forEach((slide,i)=>{const active=i===index;slide.classList.toggle('is-active',active);slide.setAttribute('aria-hidden',String(!active));});
+   dots.forEach((dot,i)=>{const active=i===index;dot.classList.toggle('is-active',active);if(active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
+   if(current)current.textContent=String(index+1).padStart(2,'0');
+   rotator.classList.remove('is-rotating');void rotator.offsetWidth;
+   if(!paused){rotator.classList.add('is-rotating');}
+ };
+ const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+ const start=()=>{stop();if(!paused){show(index);timer=setInterval(()=>show(index+1),7000);}};
+ dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.heroGo));start();}));
+ rotator.querySelector('[data-hero-prev]')?.addEventListener('click',()=>{show(index-1);start();});
+ rotator.querySelector('[data-hero-next]')?.addEventListener('click',()=>{show(index+1);start();});
+ pause?.addEventListener('click',()=>{
+   paused=!paused;
+   pause.textContent=paused?'▶':'Ⅱ';
+   pause.setAttribute('aria-label',paused?'Resume automatic banner rotation':'Pause automatic banner rotation');
+   rotator.classList.toggle('is-paused',paused);
+   if(paused){stop();rotator.classList.remove('is-rotating');}
+   else start();
+ });
+ rotator.addEventListener('mouseenter',()=>{if(!paused)stop();});
+ rotator.addEventListener('mouseleave',()=>{if(!paused)start();});
+ rotator.addEventListener('focusin',stop);
+ rotator.addEventListener('focusout',()=>{if(!paused)start();});
+ show(0);start();
+})();
+</script>
 
 <script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
 </body></html>
