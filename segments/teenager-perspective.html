@@ -83,6 +83,49 @@
 .youth-nav{max-width:1180px;margin:0 auto;padding:25px 0 50px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid #ffffff20}
 @media(max-width:900px){.youth-story{padding:65px 24px;grid-template-columns:1fr;gap:30px}.youth-story-image{min-height:320px;order:-1}.youth-topic-grid{grid-template-columns:repeat(2,1fr)}.youth-host{margin:65px 24px;grid-template-columns:100px 1fr;padding:28px}.youth-host-badge{width:92px;height:92px}.youth-nav{margin:0 24px}}
 @media(max-width:650px){.youth-hero{min-height:700px}.youth-hero-content{width:calc(100% - 36px);padding:85px 0 100px}.youth-hero-shade{background:linear-gradient(90deg,rgba(5,7,12,.9),rgba(5,7,12,.48)),linear-gradient(0deg,#08090d 0%,transparent 58%)}.youth-facts{grid-template-columns:1fr;margin:0 18px}.youth-facts>div{border-right:0;border-bottom:1px solid #ffffff18;padding:17px 20px}.youth-facts>div:last-child{border-bottom:0}.youth-topic-grid{grid-template-columns:1fr}.youth-topic-grid article{min-height:0}.youth-archive-head{display:block}.youth-archive-head>p{margin-top:18px}.youth-archive-panel{grid-template-columns:1fr}.youth-archive-art{min-height:210px}.youth-host{grid-template-columns:1fr;text-align:center;justify-items:center;padding:30px 22px}.youth-credit{left:15px;right:15px;font-size:.54rem}.youth-nav{gap:16px}}
+
+/* Youth media destination expansion */
+.youth-destination,.youth-collections,.youth-contributor{padding:100px 24px;background:#0b0d13;color:#f7f3ef}
+.youth-destination-inner,.youth-collections-inner,.youth-contributor-inner{max-width:1180px;margin:auto}
+.youth-destination h2,.youth-collections h2,.youth-contributor h2{font-size:clamp(2.7rem,6vw,5.8rem);line-height:.92;letter-spacing:-.055em;margin:18px 0}
+.youth-destination h2 em,.youth-contributor h2 em{font-style:normal;color:#d24b62}
+.youth-destination-deck{max-width:700px;color:#c9c5cb;font-size:1.15rem;line-height:1.7;margin-bottom:38px}
+.youth-feature-grid,.youth-collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.youth-feature-grid article,.youth-collection-grid a{padding:25px;background:linear-gradient(145deg,#171a23,#101219);border:1px solid #30323d;border-radius:15px;min-height:220px;color:#f7f3ef;text-decoration:none}
+.youth-feature-grid article>span{font-size:.68rem;letter-spacing:.13em;color:#e8c27e;font-weight:900}
+.youth-feature-grid h3{font-size:1.25rem;margin:18px 0 9px}
+.youth-feature-grid p,.youth-collection-grid span{color:#c5c2c8;line-height:1.6}
+.youth-feature-grid a,.youth-collection-grid i{display:inline-block;margin-top:12px;color:#f0bd78;font-style:normal;font-weight:800;text-decoration:none}
+.youth-collections{background:#11141c}
+.youth-collections-head{display:flex;justify-content:space-between;gap:32px;align-items:end}
+.youth-collections-head>p{max-width:430px;color:#c5c2c8;line-height:1.6}
+.youth-collection-grid a{display:flex;flex-direction:column;gap:12px;min-height:190px;transition:transform .2s,border-color .2s}
+.youth-collection-grid a:hover{transform:translateY(-3px);border-color:#d24b62}
+.youth-collection-grid b{font-size:1.05rem}
+.youth-collection-grid i{margin-top:auto}
+.youth-contributor{background:radial-gradient(ellipse at 80% 20%,#29202b,#0a0c12 60%)}
+.youth-contributor-inner{display:grid;grid-template-columns:1fr .85fr;gap:55px;align-items:start}
+.youth-contributor-inner>div>p:not(.youth-kicker){max-width:600px;color:#d0cbd2;line-height:1.7}
+.youth-contributor-roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.youth-contributor-roles div{border-left:3px solid #d24b62;padding:12px 15px;background:#171923}
+.youth-contributor-roles b,.youth-contributor-roles span{display:block}
+.youth-contributor-roles b{font-size:.82rem;letter-spacing:.07em}
+.youth-contributor-roles span{font-size:.9rem;color:#c5c2c8;margin-top:6px;line-height:1.5}
+.youth-ready-card{padding:28px;background:#171923;border:1px solid #39333f;border-radius:18px}
+.youth-ready-card h3{font-size:1.65rem;margin:12px 0}
+.youth-ready-card>p:not(.youth-kicker){color:#c5c2c8;line-height:1.55}
+.youth-checklist{display:grid;gap:13px;margin:22px 0}
+.youth-checklist label{display:flex;gap:10px;align-items:flex-start;color:#e7e2e7;line-height:1.45;font-size:.93rem}
+.youth-checklist input{accent-color:#d24b62;margin-top:4px;flex:0 0 auto}
+.youth-check-progress{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.8rem;color:#e8c27e;font-weight:800}
+.youth-check-track{height:6px;background:#34333d;border-radius:9px;overflow:hidden;flex:1}
+.youth-check-track i{display:block;height:100%;width:0;background:#d24b62;transition:width .2s}
+#youth-check-reset{background:transparent;color:#eee;border:1px solid #55515d;border-radius:30px;padding:8px 14px;margin-top:16px;cursor:pointer}
+.youth-contributor-cta{display:block;margin-top:20px;padding:14px 16px;text-align:center;background:#b52e49;color:white;border-radius:7px;font-weight:900;text-decoration:none;letter-spacing:.04em}
+@media(max-width:800px){.youth-feature-grid,.youth-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.youth-contributor-inner{grid-template-columns:1fr}.youth-collections-head{display:block}}
+@media(max-width:540px){.youth-feature-grid,.youth-collection-grid,.youth-contributor-roles{grid-template-columns:1fr}.youth-destination,.youth-collections,.youth-contributor{padding:72px 18px}}
+@media(prefers-reduced-motion:reduce){.youth-collection-grid a{transition:none}}
+
 </style>
 <style>
 /* Youth-forward visual refresh: editorial energy layered over real Lakewood imagery. */
@@ -252,6 +295,55 @@
 <section class="youth-how" aria-labelledby="youth-how-title"><p class="youth-kicker">YOUR IDEA CAN BECOME A CONVERSATION</p><h2 id="youth-how-title">HOW TO TAKE PART.</h2><div class="youth-how-grid"><article class="youth-how-card"><span>01 / SHARE</span><h3>Send an idea</h3><p>Submit a question, topic suggestion, youth spotlight nomination or a thought you would like the team to consider.</p></article><article class="youth-how-card"><span>02 / REVIEW</span><h3>Production checks it</h3><p>The Tacoma Nights team reviews messages for relevance, safety and privacy. Sending an idea does not guarantee publication.</p></article><article class="youth-how-card"><span>03 / CREATE</span><h3>Build the conversation</h3><p>Selected ideas may inspire a future question, interview, roundtable or segment. The team will decide what is suitable to produce.</p></article></div></section>
 <section class="youth-faq" aria-labelledby="youth-faq-title"><div class="youth-faq-inner"><p class="youth-kicker">GOOD TO KNOW</p><h2 id="youth-faq-title">A FEW QUICK ANSWERS.</h2><details><summary>Do I have to be from Lakewood?</summary><p>No. Lakewood and the 253 are the segment’s home base, and ideas from young people across the wider South Sound are welcome.</p></details><details><summary>Will my message automatically appear on the website or in a show?</summary><p>No. Messages go to the production inbox for review. Nothing is published automatically, and the team may contact you if it needs clarification.</p></details><details><summary>Can I share someone else’s story or photo?</summary><p>Only share material you have permission to use. Do not submit another person’s private information, image or recording without their permission.</p></details><details><summary>What should I leave out?</summary><p>Do not include home addresses, school schedules, phone numbers, passwords, private account details or other information that could identify or locate you.</p></details></div></section>
 <section class="youth-host"><div class="youth-host-badge">TP</div><div><p class="youth-kicker">MEET THE SEGMENT HOST</p><h2>TRITON PETERSON</h2><p>Lakewood, Washington · The 253</p><p>Triton brings a young voice to Tacoma Nights, sharing perspectives shaped by life in the South Sound and the experiences of his generation.</p></div></section>
+
+<section class="youth-destination" id="youth-destination" aria-labelledby="youth-destination-title">
+ <div class="youth-destination-inner">
+  <p class="youth-kicker">MORE THAN A SEGMENT · A YOUTH MEDIA DESTINATION</p>
+  <h2 id="youth-destination-title">YOUR GENERATION.<br><em>YOUR POINT OF VIEW.</em></h2>
+  <p class="youth-destination-deck">A growing home for conversations, local discoveries, creative ideas and young contributors across Lakewood, Tacoma and the South Sound.</p>
+  <div class="youth-feature-grid">
+   <article><span>01 / RECURRING FEATURE</span><h3>THE TEEN ROUNDTABLE</h3><p>Different experiences. Honest disagreement. A moderated conversation where young people can hear one another.</p><a href="#idea-studio">Pitch a roundtable idea ↗</a></article>
+   <article><span>02 / RECURRING FEATURE</span><h3>ASK TRITON</h3><p>Questions from the community become thoughtful conversations about school, friendships, culture and growing up.</p><a href="#youth-lab-title">Find a conversation starter ↗</a></article>
+   <article><span>03 / LOCAL SPOTLIGHT</span><h3>253 YOUTH SPOTLIGHT</h3><p>Celebrate young creators, teams, projects, volunteers and positive work happening around the 253.</p><a href="#teenager-contact-form">Nominate someone ↗</a></article>
+   <article><span>04 / IDEAS & NEXT STEPS</span><h3>FUTURE FORWARD</h3><p>Explore skills, opportunities, ambitions, career paths and the changes young people want to see.</p><a href="#idea-studio">Build a pitch ↗</a></article>
+   <article><span>05 / GENERATIONS</span><h3>GENERATION TO GENERATION</h3><p>Bring youth and adult perspectives together with curiosity, respect and room to learn.</p><a href="#youth-prompt-text">Explore a prompt ↗</a></article>
+   <article><span>06 / COMMUNITY TAKEOVER</span><h3>TEEN TAKEOVER</h3><p>Help shape a future episode theme, question set or creative direction. Participation is reviewed before anything is scheduled.</p><a href="#contact-triton">Share an idea ↗</a></article>
+  </div>
+ </div>
+</section>
+<section class="youth-collections" id="youth-collections" aria-labelledby="youth-collections-title">
+ <div class="youth-collections-inner">
+  <div class="youth-collections-head"><div><p class="youth-kicker">WATCH · EXPLORE · REVISIT</p><h2 id="youth-collections-title">EPISODE COLLECTIONS.</h2></div><p>Explore the segment archive by theme. New collection entries will appear as episodes and clips are published; no unreleased episodes are listed as available.</p></div>
+  <div class="youth-collection-grid">
+   <a href="#past-segments"><b>THE COMPLETE CLIP ARCHIVE</b><span>Published Teenager Perspective clips in one place.</span><i>Explore archive ↗</i></a>
+   <a href="#past-segments"><b>SCHOOL & EVERYDAY LIFE</b><span>Learning, routines, friendships and daily experiences.</span><i>Explore collection ↗</i></a>
+   <a href="#past-segments"><b>CULTURE & DIGITAL LIFE</b><span>Technology, entertainment, trends and online culture.</span><i>Explore collection ↗</i></a>
+   <a href="#past-segments"><b>THE 253 & COMMUNITY</b><span>Local voices, youth projects and South Sound stories.</span><i>Explore collection ↗</i></a>
+   <a href="#past-segments"><b>GOALS & WHAT'S NEXT</b><span>Skills, ambitions, careers and the future.</span><i>Explore collection ↗</i></a>
+   <a href="#past-segments"><b>ROUND TABLE CONVERSATIONS</b><span>Multiple perspectives and respectful discussion.</span><i>Explore collection ↗</i></a>
+  </div>
+ </div>
+</section>
+<section class="youth-contributor" id="youth-contributor" aria-labelledby="youth-contributor-title">
+ <div class="youth-contributor-inner">
+  <div><p class="youth-kicker">THE YOUTH CONTRIBUTOR EXPERIENCE</p><h2 id="youth-contributor-title">DON'T JUST WATCH.<br><em>HELP CREATE.</em></h2><p>There are different ways to contribute, whether you enjoy asking questions, telling stories, being on camera, researching a topic or helping shape a conversation.</p>
+   <div class="youth-contributor-roles"><div><b>THE QUESTION MAKER</b><span>Suggest questions and conversation themes.</span></div><div><b>THE STORY FINDER</b><span>Recommend people, projects and local stories.</span></div><div><b>THE CREATIVE</b><span>Help develop formats, segments and ideas.</span></div><div><b>THE ON-CAMERA VOICE</b><span>Explore a hosted conversation or interview.</span></div></div>
+  </div>
+  <aside class="youth-ready-card"><p class="youth-kicker">YOUR CONTRIBUTOR CHECK-IN</p><h3>READY TO TAKE PART?</h3><p>Use this private checklist to prepare. Your selections stay in this browser session and are not submitted.</p>
+   <div class="youth-checklist" id="youth-checklist">
+    <label><input type="checkbox"> I have an idea or topic I care about.</label>
+    <label><input type="checkbox"> I can explain why this matters to young people.</label>
+    <label><input type="checkbox"> I know what I am comfortable sharing publicly.</label>
+    <label><input type="checkbox"> I will avoid private details about myself or others.</label>
+    <label><input type="checkbox"> If I am under 18, I will involve a parent, guardian or trusted adult before participating in recordings or sharing contact details.</label>
+   </div>
+   <div class="youth-check-progress"><span id="youth-check-count">0 of 5 complete</span><span class="youth-check-track"><i id="youth-check-fill"></i></span></div>
+   <button type="button" id="youth-check-reset">Reset checklist</button>
+   <a class="youth-contributor-cta" href="#contact-triton">START A CONTRIBUTOR CONVERSATION ↗</a>
+  </aside>
+ </div>
+</section>
+
 <section class="youth-archive" id="past-segments" aria-labelledby="youth-archive-title">
  <div class="youth-archive-inner">
   <div class="youth-archive-head"><div><p class="youth-kicker">THE TEENAGER PERSPECTIVE · ON DEMAND</p><h2 id="youth-archive-title">PAST SEGMENT CLIPS.<br>YOUTH VOICES, SAVED.</h2></div><p>Revisit Triton Peterson's individual Teenager Perspective clips. This archive is exclusively for clips from this segment — not complete Tacoma Nights episodes.</p></div>
