@@ -92,7 +92,8 @@ async function authenticate(session){
   $("user-label").textContent=user.email||"Production account";$("system-status").textContent=isAdmin?"Main Administrator":"Staff session active";
   $("session-info").innerHTML="<p><b>"+esc(user.email)+"</b></p><p>User ID: "+esc(user.id)+"</p><p>Access: "+(isAdmin?"Main Administrator":"Role-based staff")+"</p>";
   $("permissions-list").innerHTML=rows.map(x=>'<div class="item"><span>'+esc(titles[x.page_key]||x.page_key)+'</span><span class="pill">'+["view","create","update","delete"].filter(a=>x["can_"+a]).join(" · ")+'</span></div>').join("")||'<div class="empty">Main Administrator access bypasses individual page permissions.</div>';
-  await loadNavigationConfig();\n  await loadView("overview");
+  await loadNavigationConfig();
+  await loadView("overview");
  }catch(e){msg("auth-status",e.message||"Permission check failed.");$("auth-gate").style.display="grid";$("shell").hidden=true;}
 }
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-submit").disabled=true;msg("auth-status","Signing in…");const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});$("login-submit").disabled=false;if(r.error){msg("auth-status",r.error.message);return;}/* The single auth-state listener completes sign-in and permission loading. */});
