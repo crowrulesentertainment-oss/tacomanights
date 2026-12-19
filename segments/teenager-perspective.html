@@ -361,20 +361,7 @@ body:before{
 .youth-value p{font-size:.88rem;color:#bdbac4;line-height:1.65;margin:0}
 @media(max-width:850px){.youth-values-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.youth-idea-builder{grid-template-columns:1fr}.youth-values-grid{grid-template-columns:1fr}}
-</style></head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><a class="brand" href="../index.html"><span class="brand-mark">✦</span><span>TACOMA <b>NIGHTS</b></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU ☰</button><nav class="nav-links" id="primary-nav">
-<a href="../index.html">HOME</a>
-<a href="../shows.html">SHOWS</a>
-<a href="../episodes.html">EPISODES</a>
-<a href="../live.html">LIVE</a>
-<a href="../schedule.html">SCHEDULE</a>
-<a href="../segments.html">SEGMENTS</a>
-<a href="../community.html">COMMUNITY</a>
-<a href="../partners.html">PARTNERS</a>
-<a href="../about.html">ABOUT</a>
-<a class="nav-cta" href="../community.html">GET INVOLVED ↗</a>
-</nav></header>
-<main id="main">
+</style></head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><main id="main">
 <section class="youth-hero">
  <div class="youth-hero-photo" role="img" aria-label="American Lake in Lakewood, Washington, with Mount Rainier in the distance"></div><div class="youth-hero-shade"></div>
  <div class="youth-hero-content">
@@ -615,7 +602,6 @@ body:before{
  });
 })();
 </script><script>(()=>{const prompts=["What is one thing adults misunderstand about being a teenager today?","What makes a school or community feel welcoming to everyone?","How has technology changed the way your generation learns or connects?","What local place, person or project deserves a 253 Youth Spotlight?","What is one skill you wish every young person had a chance to learn?","What does a healthy balance between online life and real life look like?","What is one change that would make the South Sound better for young people?","How can different generations learn from each other without judging?","What does success mean to you beyond grades, money or popularity?","What topic do you wish people discussed more openly and respectfully?"];let index=0;const label=document.getElementById("youth-prompt-count"),prompt=document.getElementById("youth-prompt-text"),next=document.getElementById("youth-next-prompt"),use=document.getElementById("youth-use-prompt");if(!label||!prompt||!next||!use)return;next.addEventListener("click",()=>{index=(index+1)%prompts.length;prompt.textContent=prompts[index];label.textContent="CONVERSATION STARTER · "+String(index+1).padStart(2,"0")});use.addEventListener("click",()=>{const field=document.querySelector('#teenager-contact-form textarea[name="message"]');if(!field)return;field.value=(field.value?field.value.trim()+"\n\n":"")+prompts[index];document.getElementById("contact-triton").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});field.focus({preventScroll:true})})})();</script>
-<script src="../assets/js/platform-shell.js" defer></script>
 <script>
 (()=>{const cards=document.getElementById("youth-topic-cards"),tabs=document.querySelectorAll("[data-youth-filter]"),feedback=document.getElementById("youth-topic-feedback");if(!cards||!feedback)return;const items=[...cards.querySelectorAll("button[data-category]")];tabs.forEach(tab=>tab.addEventListener("click",()=>{const filter=tab.dataset.youthFilter;tabs.forEach(t=>{const active=t===tab;t.classList.toggle("is-active",active);t.setAttribute("aria-pressed",String(active));});let shown=0;items.forEach(item=>{const visible=filter==="all"||item.dataset.category===filter;item.hidden=!visible;if(visible)shown++;});feedback.textContent="Showing "+shown+" conversation "+(shown===1?"starter.":"starters.")+" Select one to add it to your message.";}));items.forEach(item=>item.addEventListener("click",()=>{const form=document.getElementById("teenager-contact-form"),message=form&&form.querySelector('textarea[name="message"]'),subject=form&&form.querySelector('input[name="subject"]'),kind=form&&form.querySelector('select[name="message_type"]');if(!message||!subject||!kind)return;const pitch="Community conversation idea\nTopic: "+item.dataset.topic+"\nQuestion: "+item.dataset.question;message.value=(message.value.trim()?message.value.trim()+"\n\n":"")+pitch;if(!subject.value.trim())subject.value="Community conversation idea: "+item.dataset.topic;kind.value="Topic suggestion";document.getElementById("contact-triton").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});message.focus({preventScroll:true});feedback.textContent="Prompt added to your message. Review it before choosing Send to Triton."; }));})();
 </script>
