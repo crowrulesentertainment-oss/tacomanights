@@ -101,6 +101,24 @@
 .previous-segment-copy .text-link{display:inline-block;margin-top:12px}
 @media(max-width:760px){.previous-segments .archive-heading{display:block}.previous-segment-card{grid-template-columns:1fr}}
 
+/* Sports desk layout refinement */
+.segment-hero{min-height:clamp(620px,84svh,920px);padding-block:clamp(90px,12vw,150px)}
+.segment-hero .wrap{width:min(100% - 40px,1240px);margin-inline:auto}
+.segment-hero h1{max-width:1000px;text-wrap:balance;letter-spacing:-.025em}
+.segment-hero .lead{max-width:760px;line-height:1.75}
+.segment-hero .hero-sidecard{border-radius:20px;backdrop-filter:blur(14px)}
+.sports-scoreline{border-radius:18px;box-shadow:0 18px 48px #0004}
+.segment-content{padding-block:clamp(58px,7vw,100px)}
+.segment-intro,.segment-details-grid,.archive-heading,.segment-nav{width:min(100% - 40px,1240px);margin-inline:auto}
+.coverage-grid{gap:clamp(12px,2vw,22px)}
+.coverage-card{border-radius:18px;border:1px solid #ffffff20;background:linear-gradient(145deg,#171f2b,#10141d);padding:clamp(18px,2.5vw,28px);transition:transform .2s,border-color .2s}
+.coverage-card:hover{transform:translateY(-3px);border-color:#d3b27670}
+.weekly-contact{border-radius:20px;padding:clamp(22px,3vw,38px)}
+.weekly-contact input,.weekly-contact select,.weekly-contact textarea{min-height:46px;border-radius:10px}
+.weekly-contact textarea{min-height:130px}
+.segment-host{border-radius:20px;padding:clamp(22px,3vw,38px)}
+.segment-cta{border-radius:22px;margin-inline:auto;width:min(100% - 40px,1240px)}
+@media(max-width:700px){.segment-hero{min-height:640px;padding-block:90px 72px}.segment-hero .wrap,.segment-intro,.segment-details-grid,.archive-heading,.segment-nav{width:calc(100% - 32px)}.segment-content{padding-block:54px}.coverage-grid{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="../assets/css/platform.css">
 </head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><main id="main">
 <section class="segment-hero"><div class="wrap">
