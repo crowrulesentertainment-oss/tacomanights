@@ -85,26 +85,17 @@ globalHeaderStyle.textContent=`
  .site-header .nav-links{top:var(--tn-header-height,68px)}
 }
 @media(prefers-reduced-motion:reduce){.site-header *{animation:none!important;transition:none!important}}
-`;
-
-
-/* Header alignment refinement: keep account actions at the far right. */
+/* Header alignment refinement: keep account actions aligned. */
 .site-header>.nav,.site-header>.wrap.nav{justify-content:flex-start;gap:10px 16px}
 .site-header .nav-links{flex:0 1 auto;margin-left:auto;justify-content:flex-end}
 .site-header .tn-member-nav{flex:0 0 auto;margin-left:auto!important}
 .site-header .nav-links>.tn-cta{margin-right:0}
-@media(min-width:1281px) and (max-width:1450px){
- .site-header>.nav,.site-header>.wrap.nav{gap:7px 10px}
- .site-header .brand{font-size:1.16rem}
- .site-header .nav-links>a,.site-header .tn-nav-group>summary{padding-inline:6px;font-size:.55rem}
- .site-header .tn-member-nav a,.site-header .tn-member-nav button{padding-inline:8px;font-size:.54rem}
-}
-@media(min-width:1281px) and (max-width:1450px){
- .site-header .tn-member-nav{gap:4px}
- .site-header .tn-member-nav a,.site-header .tn-member-nav button{padding-inline:6px;font-size:.51rem}
-}
+@media(min-width:1281px) and (max-width:1450px){.site-header>.nav,.site-header>.wrap.nav{gap:7px 10px}.site-header .brand{font-size:1.16rem}.site-header .nav-links>a,.site-header .tn-nav-group>summary{padding-inline:6px;font-size:.55rem}.site-header .tn-member-nav{gap:4px}.site-header .tn-member-nav a,.site-header .tn-member-nav button{padding-inline:6px;font-size:.51rem}}
 
-document.head.append(globalHeaderStyle);\nif(header?.classList.contains('tn-generated-header')){const brandStyle=document.createElement('style');brandStyle.textContent='.tn-generated-header .nav{width:min(100% - 40px,1380px);margin:auto;display:flex;align-items:center;gap:18px;min-height:76px}.tn-generated-header .brand{display:flex;align-items:center;gap:10px;font:900 1.35rem Barlow Condensed,sans-serif;letter-spacing:.05em}.tn-generated-header .brand small{display:block;font:700 .52rem DM Sans,sans-serif;letter-spacing:.16em;color:#d3b276}.tn-generated-header .brand-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid #d3b276;border-radius:50%;color:#d3b276}.tn-generated-header .menu-toggle{display:none}@media(max-width:1280px){.tn-generated-header .menu-toggle{display:inline-flex;margin-left:auto;padding:10px 14px;border:1px solid #d3b27680;border-radius:6px;background:#111923;color:#fff}.tn-generated-header .nav-links{display:none;position:fixed;top:var(--tn-header-height,72px);left:0;right:0;bottom:0;overflow:auto;background:#080b11;padding:18px 22px 32px;flex-direction:column;align-items:stretch}.tn-generated-header .nav-links.open{display:flex}}';document.head.append(brandStyle);}
+`;
+
+document.head.append(globalHeaderStyle);
+if(header?.classList.contains('tn-generated-header')){const brandStyle=document.createElement('style');brandStyle.textContent='.tn-generated-header .nav{width:min(100% - 40px,1380px);margin:auto;display:flex;align-items:center;gap:18px;min-height:76px}.tn-generated-header .brand{display:flex;align-items:center;gap:10px;font:900 1.35rem Barlow Condensed,sans-serif;letter-spacing:.05em}.tn-generated-header .brand small{display:block;font:700 .52rem DM Sans,sans-serif;letter-spacing:.16em;color:#d3b276}.tn-generated-header .brand-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid #d3b276;border-radius:50%;color:#d3b276}.tn-generated-header .menu-toggle{display:none}@media(max-width:1280px){.tn-generated-header .menu-toggle{display:inline-flex;margin-left:auto;padding:10px 14px;border:1px solid #d3b27680;border-radius:6px;background:#111923;color:#fff}.tn-generated-header .nav-links{display:none;position:fixed;top:var(--tn-header-height,72px);left:0;right:0;bottom:0;overflow:auto;background:#080b11;padding:18px 22px 32px;flex-direction:column;align-items:stretch}.tn-generated-header .nav-links.open{display:flex}}';document.head.append(brandStyle);}
 const setHeaderOffset=()=>{const h=header?.getBoundingClientRect().height||72;document.documentElement.style.setProperty('--tn-header-height',Math.round(h)+'px')};
 setHeaderOffset();window.addEventListener('resize',setHeaderOffset,{passive:true});
 })()
