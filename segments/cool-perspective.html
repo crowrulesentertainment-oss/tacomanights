@@ -137,6 +137,19 @@
 .cool-archive-foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:22px;color:#96939d;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:760px){.cool-archive-head{display:block}.cool-archive-head p:not(.eyebrow){margin-top:18px}.cool-archive-panel{grid-template-columns:1fr}.cool-archive-art{min-height:210px}.cool-archive-copy{padding:28px 24px}}
 
+/* Cinematic editorial layout refinement */
+.segment-hero{min-height:clamp(620px,84svh,920px);padding-block:clamp(90px,12vw,150px)}
+.segment-hero .wrap{width:min(100% - 40px,1240px);margin-inline:auto}
+.segment-hero h1{max-width:1000px;text-wrap:balance;letter-spacing:-.025em}
+.segment-hero .lead{max-width:760px;line-height:1.75}
+.segment-content{padding-block:clamp(58px,7vw,100px)}
+.segment-intro,.segment-details-grid,.archive-heading,.segment-nav{width:min(100% - 40px,1240px);margin-inline:auto}
+.segment-visual,.town-photo,.railroad-photo,.host-feature{border-radius:20px;overflow:hidden}
+.topic-grid{gap:clamp(12px,2vw,22px)}
+.topic-grid>*{border-radius:16px;border:1px solid #ffffff20;background:linear-gradient(145deg,#1a1d28,#10131b);padding:clamp(18px,2.5vw,28px)}
+.segment-host{border-radius:20px;padding:clamp(22px,3vw,38px)}
+.segment-cta{border-radius:22px;margin-inline:auto;width:min(100% - 40px,1240px)}
+@media(max-width:700px){.segment-hero{min-height:640px;padding-block:90px 72px}.segment-hero .wrap,.segment-intro,.segment-details-grid,.archive-heading,.segment-nav{width:calc(100% - 32px)}.segment-content{padding-block:54px}.topic-grid{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="../assets/css/platform.css">
 </head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><main id="main">
 <section class="vaughn-hero">
