@@ -1,12 +1,16 @@
 -- Allow approved production producers and administrators to review the team-wide assignment register.
 -- This grants read-only visibility; assignment creation and management policies remain unchanged.
 
-create or replace function public.tn_can_view_production_roster()
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to authenticated;
+
+create or replace function private.tn_can_view_production_roster()
 returns boolean
 language sql
 stable
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $$
   select exists (
     select 1
@@ -16,8 +20,8 @@ as $$
   );
 $$;
 
-revoke all on function public.tn_can_view_production_roster() from public;
-grant execute on function public.tn_can_view_production_roster() to authenticated;
+revoke all on function private.tn_can_view_production_roster() from public;
+grant execute on function private.tn_can_view_production_roster() to authenticated;
 
 drop policy if exists "production profiles self or admin read" on public.tn_production_profiles;
 create policy "production profiles self or production managers read"
@@ -26,7 +30,7 @@ for select
 to authenticated
 using (
   id = (select auth.uid())
-  or public.tn_can_view_production_roster()
+  or private.tn_can_view_production_roster()
 );
 
 drop policy if exists "production assignments owner or admin read" on public.tn_production_assignments;
@@ -36,5 +40,5 @@ for select
 to authenticated
 using (
   assignee_id = (select auth.uid())
-  or public.tn_can_view_production_roster()
+  or private.tn_can_view_production_roster()
 );
