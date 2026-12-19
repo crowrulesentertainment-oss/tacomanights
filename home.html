@@ -88,6 +88,57 @@
 @media(max-width:780px){.hero-scroll-cue{display:none}}
 @media(max-width:650px){.hero-rotator,.hero-rotator>.hero-slide{min-height:680px}.hero-rotator>.hero-alert-slide{padding:35px 0 90px}.hero-alert-slide .breaking-news-card{grid-template-columns:1fr;gap:10px;padding:23px}.hero-alert-slide .breaking-news-card h2{font-size:clamp(2.65rem,13vw,4.2rem)}.hero-slide-controls{bottom:18px;gap:8px;padding:7px 10px}.hero-arrow,.hero-pause{width:27px;height:27px}.hero-dot{width:15px}.hero-dot.is-active{width:28px}.hero-slide-count{font-size:.57rem}}
 @media(prefers-reduced-motion:reduce){.hero-rotator>.hero-slide.is-active{animation:none}.hero-scroll-cue span:after{animation:none}}
+
+/* 2027 homepage layout refinement: navigation -> hero -> content, with clear visual hierarchy */
+body{overflow-x:hidden}
+.site-header{position:sticky;top:0}
+.hero-rotator{display:block;margin:0;min-height:0;border-bottom:1px solid #ffffff20}
+.hero-rotator>.hero-slide{width:100%;min-height:clamp(620px,calc(100svh - 82px),760px)}
+.hero-rotator>.hero-slide.is-active{display:flex}
+.hero-rotator>.hero-slide:not(.is-active){display:none}
+.hero-rotator>.hero:not(.hero-alert-slide){padding:76px 0 142px}
+.hero-rotator>.hero:not(.hero-alert-slide):before{content:"253";position:absolute;z-index:-1;right:clamp(18px,7vw,120px);top:48%;transform:translateY(-50%);font:900 clamp(15rem,34vw,31rem)/.75 "Barlow Condensed",sans-serif;letter-spacing:-.09em;color:#ffffff09;text-shadow:0 0 80px #a51f3918;pointer-events:none}
+.hero-rotator .hero-copy{position:relative;z-index:2;max-width:780px;margin-left:max(26px,calc((100vw - var(--max))/2));margin-right:auto;padding:38px 0 32px}
+.hero-rotator .hero-copy .eyebrow{display:flex;align-items:center;gap:12px}
+.hero-rotator .hero-copy .eyebrow:before{content:"";display:inline-block;width:34px;height:2px;background:var(--red2)}
+.hero-rotator .hero h1{max-width:790px;font-size:clamp(5rem,10vw,9.4rem);letter-spacing:-.045em;text-shadow:0 8px 34px #0007}
+.hero-rotator .hero-copy>p:not(.eyebrow){max-width:590px}
+.hero-rotator .hero-foot{bottom:82px;padding-top:16px;border-top:1px solid #ffffff30}
+.hero-rotator .hero-scroll-cue{bottom:87px}
+.hero-slide-controls{bottom:20px;z-index:15}
+.hero-progress{z-index:14}
+.hero-rotator>.hero-alert-slide{min-height:clamp(620px,calc(100svh - 82px),760px);padding:65px 0 94px}
+.hero-alert-slide .breaking-news-card{backdrop-filter:blur(12px);border-radius:3px}
+.hero-alert-slide .breaking-news-card>div:first-child{border-right:1px solid #ffffff25;padding-right:22px}
+.hero-alert-slide .breaking-news-label{display:inline-flex;align-items:center;gap:9px}
+.hero-alert-slide .breaking-news-label:before{content:"";width:8px;height:8px;border-radius:50%;background:#df526a;box-shadow:0 0 0 5px #df526a22}
+main{display:block}
+#homeTicker{position:relative;z-index:2}
+section.content{scroll-margin-top:100px}
+.section-head{align-items:flex-end}
+@media(max-width:780px){
+ .hero-rotator>.hero-slide,.hero-rotator>.hero-alert-slide{min-height:680px}
+ .hero-rotator>.hero:not(.hero-alert-slide){padding:60px 0 150px}
+ .hero-rotator .hero-copy{width:calc(100% - 40px);margin:0 auto;padding:20px 0}
+ .hero-rotator>.hero:not(.hero-alert-slide):before{right:-25px;top:36%;font-size:clamp(13rem,48vw,23rem)}
+ .hero-rotator .hero-foot{bottom:82px}
+ .hero-rotator .hero-scroll-cue{display:none}
+ .hero-alert-slide .breaking-news-card>div:first-child{border-right:0;border-bottom:1px solid #ffffff25;padding:0 0 12px}
+}
+@media(max-width:560px){
+ .site-header{height:72px}
+ .nav-links{top:72px}
+ .hero-rotator>.hero-slide,.hero-rotator>.hero-alert-slide{min-height:650px}
+ .hero-rotator .hero-copy{width:calc(100% - 30px)}
+ .hero-rotator .hero h1{font-size:clamp(4rem,17vw,5.8rem);line-height:.82}
+ .hero-rotator .hero-foot{font-size:.58rem;bottom:82px}
+ .hero-rotator>.hero:not(.hero-alert-slide):before{top:31%;right:-35px;font-size:16rem}
+ .hero-alert-slide .breaking-news-card{margin:0 15px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-rotator>.hero:not(.hero-alert-slide):before{scroll-behavior:auto}
+}
+
 </style>
 <link rel="stylesheet" href="assets/css/platform.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
