@@ -4,9 +4,18 @@
 
   const script = document.currentScript;
   const root = new URL('../../', script.src);
-  const pagePath = location.pathname.split('/').filter(Boolean).pop() || 'index.html';
-  const url = (path) => path.startsWith('mailto:') ? path : new URL(path, root).href;
-  const isCurrentPage = (path) => { if (path.startsWith('mailto:')) return false; const target = new URL(path, root); const normalize = value => value.endsWith('/') ? value.slice(0, -1) : value; return normalize(target.pathname) === normalize(location.pathname); };
+  const url = (path) => {
+    if (/^(mailto:|https?:|tel:)/i.test(path)) return path;
+    return new URL(String(path).replace(/^\/+/, ''), root).href;
+  };
+  const normalizePath = (value) => (value.replace(/\/+$/, '') || root.pathname.replace(/\/+$/, '')).toLowerCase();
+  const currentPath = normalizePath(location.pathname);
+  const isCurrentPage = (path) => {
+    if (/^(mailto:|https?:|tel:)/i.test(path)) return false;
+    const targetPath = normalizePath(new URL(url(path)).pathname);
+    const homeAliases = [normalizePath(root.pathname), normalizePath(url('home.html')), normalizePath(url('index.html'))];
+    return targetPath === currentPath || (homeAliases.includes(targetPath) && homeAliases.includes(currentPath));
+  };
 
   const defaultGroups = [
     ['Watch', [['Episode Archive','episodes.html'],['Live Center','live.html'],['Newsroom','newsroom.html']]],
@@ -85,17 +94,17 @@
     .tn-brand-mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid #d3b276aa;border-radius:50%;color:#d3b276;font-size:1.2rem}
     .tn-brand-copy small{display:block;margin-top:6px;color:#d3b276;font:800 .48rem "DM Sans",Arial,sans-serif;letter-spacing:.15em}
     .tn-menu-toggle{display:none;margin-left:auto;min-height:42px;padding:9px 13px;border:1px solid #d3b27688;border-radius:6px;background:#111720;color:#fff;font:900 .68rem "DM Sans",Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
-    .tn-nav-links{display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 auto;min-width:0}
-    .tn-nav-links>a,.tn-nav-group>summary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:39px;padding:8px 9px;border:1px solid transparent;border-radius:6px;color:#e0e2e7;text-decoration:none;font:900 .61rem "DM Sans",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;cursor:pointer;list-style:none}
-    .tn-nav-group{position:relative;flex:0 0 auto}.tn-nav-group>summary::-webkit-details-marker{display:none}.tn-nav-group>summary:after{content:"▾";color:#d3b276;font-size:.7rem}
+    .tn-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.35vw,7px);flex:1 1 auto;min-width:0}
+    .tn-nav-links>a,.tn-nav-group>summary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px clamp(7px,.65vw,11px);border:1px solid transparent;border-radius:6px;color:#e0e2e7;text-decoration:none;font:900 .61rem "DM Sans",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;cursor:pointer;list-style:none}
+    .tn-nav-group{position:relative;flex:0 0 auto}.tn-nav-group>summary::-webkit-details-marker{display:none}.tn-nav-group>summary:after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid #d3b276;border-bottom:1.5px solid #d3b276;transform:rotate(45deg) translateY(-2px);transition:transform .18s}.tn-nav-group[open]>summary:after{transform:rotate(225deg) translate(-1px,-1px)}
     .tn-nav-group[open]>summary,.tn-nav-group>summary:hover,.tn-nav-links>a:hover{background:#ffffff0c;border-color:#ffffff30;color:#e4c68e}
-    .tn-nav-links>a[aria-current=page],.tn-nav-dropdown a[aria-current=page]{color:#e4c68e!important;border-color:#d3b27670!important;background:#d3b2760d!important}
-    .tn-nav-dropdown{position:absolute;top:calc(100% + 8px);left:0;z-index:1900;display:grid;gap:3px;min-width:235px;max-width:310px;max-height:min(68vh,560px);overflow:auto;padding:8px;background:#0d1119;border:1px solid #ffffff28;border-top:2px solid #a51f39;box-shadow:0 20px 50px #000b}
+    .tn-nav-links>a[aria-current=page]{color:#f0d49a!important;border-color:#d3b27690!important;background:#d3b27618!important;box-shadow:inset 0 -2px 0 #d3b276}
+    .tn-nav-dropdown{position:absolute;top:calc(100% + 8px);left:0;z-index:1900;display:grid;gap:3px;min-width:245px;max-width:310px;max-height:min(68vh,560px);overflow:auto;padding:8px;background:#0d1119;border:1px solid #ffffff28;border-top:2px solid #a51f39;box-shadow:0 20px 50px #000b}
     .tn-nav-dropdown a{display:flex;align-items:center;min-height:39px;padding:9px 12px;border-radius:5px;color:#dce0e7;text-decoration:none;font-size:.76rem;font-weight:700;line-height:1.35}
-    .tn-nav-dropdown a:hover,.tn-nav-dropdown a[aria-current=page]{background:#a51f3933;color:#fff}
+    .tn-nav-dropdown a:hover{background:#ffffff12;color:#fff}.tn-nav-dropdown a[aria-current=page]{background:#d3b27618;color:#f0d49a;border-left:2px solid #d3b276;padding-left:10px}
     .tn-nav-links>.tn-get-involved{border-color:#d3b27688;color:#e4c68e;margin-left:2px}
-    .tn-member-nav{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding-left:18px;flex:0 0 auto}
-    .tn-member-nav a,.tn-member-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:37px;padding:7px 10px;border:1px solid #d3b27680;border-radius:6px;background:transparent;color:#f4f1eb;text-decoration:none;font:900 .58rem "DM Sans",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+    .tn-member-nav{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding-left:clamp(14px,1.5vw,26px);flex:0 0 auto}
+    .tn-member-nav a,.tn-member-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border:1px solid #d3b27680;border-radius:6px;background:transparent;color:#f4f1eb;text-decoration:none;font:900 .58rem "DM Sans",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
     .tn-member-nav .tn-join{background:#a51f39;border-color:#df526a;color:white}.tn-member-nav .tn-member-hub{color:#e4c68e}.tn-member-nav [hidden]{display:none!important}
     .tn-site-header a:focus-visible,.tn-site-header button:focus-visible,.tn-site-header summary:focus-visible{outline:2px solid #e4c68e;outline-offset:3px}
     .tn-skip-link{position:fixed;top:10px;left:10px;z-index:4000;transform:translateY(-160%);padding:12px 16px;background:#fff;color:#090b10;border-radius:5px;font-weight:900}.tn-skip-link:focus{transform:translateY(0)}
@@ -125,7 +134,7 @@
   nav.addEventListener('click', event => {
     if (event.target.closest('a')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); toggle.querySelector('.tn-menu-label').textContent='MENU'; document.body.style.overflow=''; }
   });
-  window.addEventListener('resize', () => { if (innerWidth > 1320 && nav.classList.contains('open')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; } }, {passive:true});
+  window.addEventListener('resize', () => { setHeaderHeight(); if (innerWidth > 1320 && nav.classList.contains('open')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); toggle.querySelector('.tn-menu-label').textContent='MENU'; document.body.style.overflow=''; } }, {passive:true});
 
   const main = document.querySelector('main, #main-content, .content, .page-content');
   if (main && !main.id) main.id = 'main-content';
@@ -142,8 +151,11 @@
     memberNav.querySelector('.tn-member-hub').hidden = !signedIn;
     memberNav.querySelector('.tn-signout').hidden = !signedIn;
   }
-  async function loadSupabase() {
-    if (window.TACOMA_SUPABASE) return window.TACOMA_SUPABASE;
+  let supabasePromise = null;
+  function loadSupabase() {
+    if (window.TACOMA_SUPABASE) return Promise.resolve(window.TACOMA_SUPABASE);
+    if (supabasePromise) return supabasePromise;
+    supabasePromise = (async () => {
     const load = src => new Promise((resolve,reject) => {
       const existing = [...document.scripts].find(item => item.src === src);
       if (existing) { if (window.supabase || window.TACOMA_SUPABASE) resolve(); else { existing.addEventListener('load',resolve,{once:true}); existing.addEventListener('error',reject,{once:true}); } return; }
@@ -152,6 +164,8 @@
     if (!window.supabase) await load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
     if (!window.TACOMA_SUPABASE) await load(url('assets/js/supabase-client.js'));
     return window.TACOMA_SUPABASE || null;
+    })();
+    return supabasePromise;
   }
   memberNav.querySelector('.tn-signout').addEventListener('click',async event=>{
     const button=event.currentTarget; button.disabled=true;
