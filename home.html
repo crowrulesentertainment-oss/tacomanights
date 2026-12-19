@@ -38,7 +38,21 @@
 .site-header{background:#07080deF}
 @media(max-width:780px){.landmark-grid{grid-template-columns:1fr 1fr}.landmark-rainier{grid-column:1/-1;min-height:250px}}
 @media(max-width:560px){.landmark-strip{padding:68px 0 25px}.landmark-grid{grid-template-columns:1fr}.landmark-card,.landmark-rainier{grid-column:auto;min-height:235px}.photo-credit{line-height:1.7}}
-\n</style>
+\n
+/* Breaking news */
+.breaking-news{padding:30px 0;background:linear-gradient(105deg,#35101b,#171018 58%,#10131a);border-block:1px solid #df526a80}
+.breaking-news-card{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;padding:28px;background:#08090dcc;border:1px solid #df526a80;box-shadow:0 14px 42px #0005}
+.breaking-news-label{display:inline-flex;align-items:center;gap:9px;color:#ff8798;font-size:.68rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.breaking-news-label:before{content:"";width:8px;height:8px;border-radius:50%;background:#ed3657;box-shadow:0 0 0 5px #ed365733}
+.breaking-news-card h2{font-size:clamp(2rem,4vw,3.4rem);line-height:.9;margin:12px 0}
+.breaking-news-card p{color:#d2d4da;margin:8px 0}
+.breaking-news-meta{font-size:.68rem;color:#c5ccd5;letter-spacing:.08em;text-transform:uppercase}
+.breaking-news-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.breaking-news-actions a{display:inline-flex;padding:11px 15px;border:1px solid #df526a;color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.breaking-news-actions a.secondary{border-color:#ffffff55;color:#e0e2e7}
+@media(max-width:650px){.breaking-news-card{grid-template-columns:1fr;gap:12px;padding:21px}.breaking-news-card h2{font-size:2.5rem}}
+
+</style>
 <link rel="stylesheet" href="assets/css/platform.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-client.js"></script>
@@ -60,6 +74,26 @@
 <div class="actions"><a class="btn" href="#shows">Explore the shows ↗</a><a class="btn ghost" href="community.html">Be part of the story</a><a class="btn ghost" href="membership.html">Member sign in ↗</a><a class="btn ghost" href="production/remote-host/">Become a remote host ↗</a></div>
 </div><div class="wrap hero-foot"><span><strong>253 AT HEART.</strong> Open to the world.</span><span>Tacoma · Pierce County · South Sound</span></div></section>
 <div class="ticker" id="homeTicker" aria-label="Tacoma Nights announcements"><div class="ticker-track" id="homeTickerTrack"><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="shows.html#show-tacoma-nights"><b class="ticker-label">◆ TACOMA NIGHTS</b><span class="ticker-message">Explore the show</span></a><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="shows.html#show-back-deck-live"><b class="ticker-label">◆ BACK DECK LIVE</b><span class="ticker-message">Explore the show</span></a><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="segments.html"><b class="ticker-label">◆ THE PEOPLE’S PERSPECTIVE</b><span class="ticker-message">Discover our segments</span></a><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="community.html"><b class="ticker-label">◆ LOCAL ROOTS · GLOBAL REACH</b><span class="ticker-message">Join the community</span></a></div></div>
+
+<section class="breaking-news" id="breaking-news" aria-labelledby="breaking-news-title" data-home-section="breaking-news">
+  <div class="wrap">
+    <article class="breaking-news-card">
+      <div>
+        <span class="breaking-news-label">Breaking news · Public safety</span>
+        <p class="breaking-news-meta">Tacoma, Washington · December 18, 2026</p>
+      </div>
+      <div>
+        <h2 id="breaking-news-title">ENDANGERED MISSING PERSON ALERT</h2>
+        <p>Authorities are asking for the public’s help locating 27-year-old Courtney Cavallo, who was last seen in Tacoma on December 15. The Washington State Patrol issued an endangered missing person alert.</p>
+        <p><strong>If you have information or see Courtney, call 911 and reference case number 26-01981.</strong> Please follow official alerts for updates and share verified information responsibly.</p>
+        <div class="breaking-news-actions">
+          <a href="https://www.msn.com/en-us/news/other/missing-27-year-old-considered-at-risk-last-seen-in-tacoma-wa/ar-AA2jT5pk?ocid=BingNewsSerp" target="_blank" rel="noopener noreferrer">Read the report ↗</a>
+          <a class="secondary" href="https://wsp.wa.gov/crime/alerts-missing-persons" target="_blank" rel="noopener noreferrer">Washington State Patrol alerts ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
 
 <section class="landmark-strip" id="landmarks" data-home-section="landmarks" aria-label="Real places across Tacoma and the 253">
   <div class="wrap landmark-heading"><p class="eyebrow">Grounded in the place we call home</p><h2 data-section-title>THIS IS THE <span>253.</span></h2><p>From the water and working port to the bridges and mountain views, these are the landscapes that shape our corner of the Pacific Northwest.</p></div>
