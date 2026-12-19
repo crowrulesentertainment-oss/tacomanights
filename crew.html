@@ -61,6 +61,23 @@
 .crew-join p{max-width:650px;color:#d5e0e6;line-height:1.7}
 .crew-join a{display:inline-block;margin-top:12px;padding:13px 18px;background:#bd304b;color:#fff;text-decoration:none;font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
 .crew-hidden{display:none!important}
+.crew-count.total strong{color:#8ed9cb}
+.crew-toolbar{position:relative;z-index:2;box-shadow:0 16px 38px #0003}
+.crew-toolbar-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.crew-sort{padding:11px 12px;background:#07121c;border:1px solid #ffffff35;color:#e6edf2;font:600 .78rem "DM Sans";min-width:150px}
+.crew-sort:focus-visible,.crew-refresh:focus-visible,.crew-join a:focus-visible{outline:2px solid #f5ca72;outline-offset:3px}
+.crew-results{color:#9eafbd;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.crew-card{display:flex;flex-direction:column;min-height:230px}
+.crew-card h4{font-size:1.7rem}
+.crew-card .crew-bio{flex:1}
+.crew-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid #ffffff18}
+.crew-card-bottom small{color:#91a5b3;font-size:.61rem;letter-spacing:.1em;text-transform:uppercase}
+.crew-card-bottom strong{color:#f2c76f;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase}
+.crew-role:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+.crew-hero:after{content:"253";position:absolute;right:clamp(18px,6vw,90px);bottom:10px;color:#ffffff0b;font:900 clamp(7rem,20vw,18rem)/.8 "Barlow Condensed";letter-spacing:-.06em;pointer-events:none}
+.crew-section-head small{margin-left:auto;color:#91a5b3;font-size:.65rem;font-weight:800;letter-spacing:.12em}
+@media(max-width:650px){.crew-toolbar-tools{display:grid;grid-template-columns:1fr 1fr;width:100%}.crew-search{grid-column:1/-1}.crew-sort{width:100%}.crew-refresh{width:100%}.crew-results{grid-column:1/-1}}
+
 @media(max-width:650px){.crew-shell{width:min(100% - 28px,1240px);padding-top:35px}.crew-toolbar{align-items:stretch}.crew-search{width:100%}.crew-filters{display:grid;grid-template-columns:repeat(3,1fr)}.crew-filters button{padding:10px 6px;font-size:.58rem}.crew-grid{grid-template-columns:1fr}.crew-card{padding:19px}}
 @media(prefers-reduced-motion:reduce){.crew-card{transition:none}}
 </style>
@@ -71,10 +88,10 @@
 <main id="main-content">
 <section class="crew-hero"><div class="wrap"><p class="crew-eyebrow">Tacoma · Pierce County · South Sound · The 253</p><h1>THE PEOPLE<br>BEHIND <span>THE STORIES.</span></h1><p>Meet the approved crew, producers and administrators behind Tacoma Nights. This live directory is powered by the same production roster managed inside Mission Control.</p></div></section>
 <div class="crew-shell">
-<section class="crew-intro"><div><p class="crew-eyebrow">One community. Many voices.</p><h2>MEET THE CREW.</h2><p>Our team includes the hosts, producers, volunteers, storytellers and administrators who help keep the 253 connected.</p></div><div class="crew-counts"><div class="crew-count"><strong id="crewCount">—</strong><span>Crew members</span></div><div class="crew-count"><strong id="adminCount">—</strong><span>Administrators</span></div></div></section>
-<div class="crew-toolbar"><div class="crew-filters" role="group" aria-label="Filter directory"><button type="button" data-filter="all" aria-pressed="true">Everyone</button><button type="button" data-filter="crew" aria-pressed="false">Crew & Producers</button><button type="button" data-filter="admins" aria-pressed="false">Admins</button></div><input class="crew-search" id="crewSearch" type="search" placeholder="Search names, roles, skills or segments…" aria-label="Search crew directory"><button type="button" class="crew-refresh" id="crewRefresh">↻ Refresh roster</button></div><div class="crew-source"><span class="crew-live-dot"></span><strong>LIVE MISSION CONTROL ROSTER</strong><span id="rosterUpdated">Connecting…</span></div>
-<section class="crew-section" id="crewSection"><div class="crew-section-head"><h3>CREW & PRODUCERS</h3><span></span></div><div class="crew-grid" id="crewGrid"><div class="crew-status">Loading public crew profiles…</div></div></section>
-<section class="crew-section" id="adminSection"><div class="crew-section-head"><h3>ADMINISTRATION</h3><span></span></div><div class="crew-grid" id="adminGrid"><div class="crew-status">Loading administrators…</div></div></section>
+<section class="crew-intro"><div><p class="crew-eyebrow">One community. Many voices.</p><h2>MEET THE CREW.</h2><p>Our team includes the hosts, producers, volunteers, storytellers and administrators who help keep the 253 connected.</p></div><div class="crew-counts"><div class="crew-count total"><strong id="totalCount">—</strong><span>Team profiles</span></div><div class="crew-count"><strong id="crewCount">—</strong><span>Crew & producers</span></div><div class="crew-count"><strong id="adminCount">—</strong><span>Administrators</span></div></div></section>
+<div class="crew-toolbar"><div class="crew-filters" role="group" aria-label="Filter directory"><button type="button" data-filter="all" aria-pressed="true">Everyone</button><button type="button" data-filter="crew" aria-pressed="false">Crew & Producers</button><button type="button" data-filter="admins" aria-pressed="false">Admins</button></div><div class="crew-toolbar-tools"><input class="crew-search" id="crewSearch" type="search" placeholder="Search names, roles, skills or segments…" aria-label="Search crew directory"><select class="crew-sort" id="crewSort" aria-label="Sort crew directory"><option value="name">Sort: A–Z</option><option value="role">Sort: Role</option><option value="newest">Sort: Recently added</option></select><button type="button" class="crew-refresh" id="crewRefresh">↻ Refresh roster</button><span class="crew-results" id="crewResults" aria-live="polite">Preparing directory…</span></div></div><div class="crew-source"><span class="crew-live-dot"></span><strong>LIVE MISSION CONTROL ROSTER</strong><span id="rosterUpdated">Connecting…</span></div>
+<section class="crew-section" id="crewSection"><div class="crew-section-head"><h3>CREW & PRODUCERS</h3><span></span><small id="crewSectionCount">— PROFILES</small></div><div class="crew-grid" id="crewGrid"><div class="crew-status">Loading public crew profiles…</div></div></section>
+<section class="crew-section" id="adminSection"><div class="crew-section-head"><h3>ADMINISTRATION</h3><span></span><small id="adminSectionCount">— PROFILES</small></div><div class="crew-grid" id="adminGrid"><div class="crew-status">Loading administrators…</div></div></section>
 <p class="crew-footnote">Directory listings are sourced from approved Mission Control production profiles. Only display name, role, skills and segment interests are exposed publicly; private email addresses and account identifiers are never displayed.</p>
 <section class="crew-join"><p class="crew-eyebrow">Your story can be part of ours</p><h2>THERE'S ROOM<br>ON THE TEAM.</h2><p>Interested in hosting, producing, volunteering, reporting or helping build community programming? Tell us what you would like to contribute.</p><a href="volunteer-center.html">Explore ways to get involved ↗</a></section>
 </div>
@@ -86,9 +103,10 @@
 <script>
 (()=>{'use strict';
 const crewGrid=document.getElementById('crewGrid'),adminGrid=document.getElementById('adminGrid'),search=document.getElementById('crewSearch');
-const crewCount=document.getElementById('crewCount'),adminCount=document.getElementById('adminCount');
+const crewCount=document.getElementById('crewCount'),adminCount=document.getElementById('adminCount'),totalCount=document.getElementById('totalCount');
+const sort=document.getElementById('crewSort'),results=document.getElementById('crewResults');
 const updated=document.getElementById('rosterUpdated'),refresh=document.getElementById('crewRefresh');
-const state={profiles:[],filter:'all',term:''};
+const state={profiles:[],filter:'all',term:'',sort:'name'};
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const initials=name=>String(name||'TN').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
 const isAdmin=p=>p.role==='admin';
@@ -106,9 +124,16 @@ function matches(p){
  return !state.term||hay.includes(state.term);
 }
 function render(){
- const visible=state.profiles.filter(matches),crews=visible.filter(isCrew),admins=visible.filter(isAdmin);
+ const visible=state.profiles.filter(matches);
+ const sorters={name:(a,b)=>(a.display_name||'').localeCompare(b.display_name||''),role:(a,b)=>niceRole(a.role).localeCompare(niceRole(b.role))||(a.display_name||'').localeCompare(b.display_name||''),newest:(a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)};
+ visible.sort(sorters[state.sort]||sorters.name);
+ const crews=visible.filter(isCrew),admins=visible.filter(isAdmin);
+ totalCount.textContent=state.profiles.length;
  crewCount.textContent=state.profiles.filter(isCrew).length;
  adminCount.textContent=state.profiles.filter(isAdmin).length;
+ document.getElementById('crewSectionCount').textContent=crews.length+' SHOWN';
+ document.getElementById('adminSectionCount').textContent=admins.length+' SHOWN';
+ results.textContent='Showing '+visible.length+' of '+state.profiles.length+' profiles';
  crewGrid.innerHTML=crews.length?crews.map(card).join(''):'<div class="crew-status">No approved crew or producer profiles match this view.</div>';
  adminGrid.innerHTML=admins.length?admins.map(card).join(''):'<div class="crew-status">No administrator profiles are currently listed in the Mission Control production roster.</div>';
  document.getElementById('crewSection').classList.toggle('crew-hidden',state.filter==='admins');
@@ -139,6 +164,7 @@ async function load(){
 }
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.filter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
 search.addEventListener('input',()=>{state.term=search.value.trim().toLowerCase();render()});
+sort.addEventListener('change',()=>{state.sort=sort.value;render()});
 refresh.addEventListener('click',load);
 const year=document.querySelector('[data-year]');if(year)year.textContent=new Date().getFullYear();
 load();
