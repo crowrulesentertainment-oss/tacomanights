@@ -298,7 +298,7 @@ async function openWorkspace(session){
  $("welcome").textContent="WELCOME, "+(currentProfile.display_name||currentUser.email||"CREW MEMBER").toUpperCase()+".";
  $("profile-line").textContent=(currentProfile.role||"Crew").replaceAll("_"," ")+" · Your assignments, segment uploads, and producer feedback.";
  await loadWorkspace();
- show("production-notes-tab");if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(["admin","producer"].includes(currentProfile.role)){show("assignment-tracker-tab");}if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("cool_perspective"))show("cool-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("weekly_lineup"))show("weekly-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
+ if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(["admin","producer"].includes(currentProfile.role)){show("assignment-tracker-tab");}if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("cool_perspective"))show("cool-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("weekly_lineup"))show("weekly-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
 }
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
@@ -584,7 +584,8 @@ async function loadProductionNotes(){
  setStatus("production-notes-status",productionNotes.length+" note(s) available across "+visibleEpisodes.length+" accessible episode(s).","success");
 }
 $("production-notes-refresh").addEventListener("click",loadProductionNotes);
-$("production-notes-filter").addEventListener("change",()=>{const chosen=$("production-notes-filter").value;const box=$("production-notes-list");const rows=productionNotes.filter(n=>!chosen||n.episode_id===chosen);const map=Object.fromEntries(productionNoteEpisodes.map(ep=>[ep.id,ep]));if(!rows.length){box.innerHTML='<div class="empty"><strong>NO NOTES FOR THIS EPISODE</strong>Choose another episode or add a production note.</div>';return;}box.innerHTML=rows.map(n=>{const ep=map[n.episode_id]||{};return '<article class="assignment"><div class="assignment-top"><div><span class="eyebrow">'+safe(productionNoteEpisodeLabel(ep))+'</span><h3>'+safe(n.title)+'</h3><div class="meta"><span class="tag gold">'+safe((n.note_type||"general").replaceAll("_"," "))+'</span>'+(n.is_pinned?'<span class="tag green">PINNED</span>':"")+'</div></div><span class="due">'+safe(new Date(n.created_at).toLocaleString())+'</span></div><p style="white-space:pre-wrap">'+safe(n.body)+'</p></article>';}).join("");});
+$("production-notes-filter").addEventListener("change",loadProductionNotes);
+
 $("production-note-form").addEventListener("submit",async event=>{
  event.preventDefault();
  if(!["admin","producer"].includes(currentProfile?.role)){setStatus("production-note-status","Only production administrators and producers can publish episode notes.","error");return;}
