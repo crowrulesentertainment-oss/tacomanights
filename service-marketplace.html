@@ -130,5 +130,5 @@ async function loadQueue(){const {data,error}=await db.from("tn_community_servic
 ["search","region","category"].forEach(id=>$(id).addEventListener("input",render));$("search").insertAdjacentHTML("afterend",'<button class="market-btn market-save-search" id="save-current-search" type="button">SAVE THIS SEARCH + ALERT</button>');$("save-current-search").onclick=saveCurrentSearch;document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();tab(a.dataset.jump)}));$("volunteer-profile-form").onsubmit=saveVolunteerProfile;$("clear-filters").onclick=()=>{$("search").value="";$("region").value="";$("category").value="";render()};db.auth.onAuthStateChange(()=>load());load();
 })();
 </script><script src="assets/js/platform-shell.js" defer></script>
-<script src="assets/js/site-navigation.js?v=20261219-4" defer></script>
+<script src="assets/js/global-nav.js?v=20261219-2" defer></script>
 </body></html>
