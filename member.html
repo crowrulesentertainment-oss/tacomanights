@@ -34,7 +34,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/supabase-client.js"></script><script src="assets/js/tacoma.js"></script>
 <script>
 (()=> {
- const SUPABASE_URL="https://cevylpnoexugwgygvtgu.supabase.co",SUPABASE_KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
+ const SUPABASE_URL="https://tmcdmxolvsawgfnqirmy.supabase.co",SUPABASE_KEY="sb_publishable_kiLbysK9lxAvHvf1hFKI0g_1mF5R2CE";
  const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
  const $=id=>document.getElementById(id);
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -44,7 +44,7 @@
  async function init(){
   if(!id){$("member-state").textContent="No member profile was selected. Return to the community directory.";return}
   const session=await db.auth.getSession(),viewer=session.data?.session?.user;
-  const {data:p,error}=await db.from("community_profiles").select("id,username,display_name,bio,avatar_url,cover_url,website,location,interests,member_type,is_public,created_at").eq("id",id).maybeSingle();
+  const {data:p,error}=await db.from("community_profiles").select("id,username,display_name,bio,avatar_url,website,location,interests,member_type,is_public").eq("id",id).maybeSingle();
   if(error||!p||(!p.is_public&&viewer?.id!==p.id)){$("member-state").textContent="This profile is unavailable or is set to private. Public member profiles can be viewed by the community.";return}
   $("member-state").hidden=true;$("member-content").hidden=false;
   document.title=(p.display_name||"Member")+" | Tacoma Nights";
