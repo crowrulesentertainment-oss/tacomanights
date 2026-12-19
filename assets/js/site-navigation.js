@@ -19,8 +19,8 @@ memberNav.dataset.authState='checking';signIn.textContent='Checking…';signIn.s
 signOut.addEventListener('click',async()=>{signOut.disabled=true;try{const db=await loadMemberClient();if(!db)throw new Error('Member sign-in is temporarily unavailable.');const {error}=await db.auth.signOut();if(error)throw error;showMemberState(null);}catch(e){signOut.title=e.message;alert(e.message);}finally{signOut.disabled=false;}});
 loadMemberClient().then(async db=>{if(!db)throw new Error('Supabase client is unavailable');const {data,error}=await db.auth.getSession();if(error)throw error;showMemberState(data?.session?.user||null);db.auth.onAuthStateChange((_event,next)=>{showMemberState(next?.user||null);});}).catch(e=>{console.warn('Tacoma Nights member navigation:',e);memberNav.dataset.authState='unavailable';showMemberState(null);signIn.textContent='Sign in';signIn.removeAttribute('aria-disabled');join.hidden=false;});
 /* Global responsive header and menu behavior. */
-const header=n.closest('.site-header')||n.parentElement;
-const toggle=header?.querySelector('#menuToggle,#menu-toggle,#tnGlobalMenuToggle');
+const activeHeader=n.closest('.site-header')||n.parentElement;
+const toggle=activeHeader?.querySelector('#menuToggle,#menu-toggle,#tnGlobalMenuToggle');
 if(toggle){toggle.addEventListener('click',()=>{const open=!n.classList.contains('open');n.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');document.body.style.overflow=open?'hidden':'';});}
 const globalHeaderStyle=document.createElement('style');
 globalHeaderStyle.textContent=`
