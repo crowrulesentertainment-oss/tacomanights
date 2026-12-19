@@ -134,7 +134,7 @@ let gcaMcSeasons=[],gcaMcCategories=[],gcaMcNominations=[],gcaMcProfiles={};
 const gcaMcStatus=(id,message)=>{const el=$(id);if(el)el.textContent=message||""};
 const gcaMcYear=()=>Number($("gca-mc-season").value);
 async function loadGoldenCrowAwards(){
- if(!isAdmin){$("gca-admin-stats").innerHTML=cardStats("Access","Restricted");return}
+ if(!isAdmin){$("gca-admin-stats").innerHTML=cardStats(["Access","Restricted"]);return}
  const res=await sb.from("community_golden_crow_seasons").select("*").order("award_year",{ascending:false});
  if(res.error)throw res.error;
  gcaMcSeasons=res.data||[];
@@ -182,6 +182,7 @@ async function loadGoldenCrowArchive(year){
  const [nq,cq]=await Promise.all([nids.length?sb.from("community_golden_crow_nominations").select("id,nominee_user_id,statement").in("id",nids):Promise.resolve({data:[]}),cids.length?sb.from("community_golden_crow_categories").select("id,title").in("id",cids):Promise.resolve({data:[]})]);
  if(nq.error||cq.error)throw(nq.error||cq.error);
  const ns={};(nq.data||[]).forEach(n=>ns[n.id]=n);const cs={};(cq.data||[]).forEach(c=>cs[c.id]=c.title);
+ const profileIds=[...new Set((nq.data||[]).map(n=>n.nominee_user_id).filter(Boolean))];if(profileIds.length){const pr=await sb.from("community_profiles").select("id,user_id,username,display_name").in("id",profileIds);if(pr.error)throw pr.error;(pr.data||[]).forEach(p=>gcaMcProfiles[p.user_id||p.id]=p)}
  $("gca-mc-archive").innerHTML=rows.map(r=>{const n=ns[r.nomination_id],p=gcaMcProfiles[n?.nominee_user_id]||{};return '<article class="card '+(r.final_rank===1?"":"")+'"><span class="pill '+(r.final_rank===1?"gold":"")+'">'+(r.final_rank===1?"GOLDEN CROW WINNER":"FINALIST #"+r.final_rank)+'</span><h3 style="margin-top:9px">'+esc(cs[r.category_id]||"Award category")+'</h3><b>'+esc(p.display_name||p.username||"Honoree")+'</b><p>'+esc(n?.statement||"")+'</p><small>Votes: '+r.vote_count+' · Judges’ average: '+r.judge_average+'/10</small></article>'}).join("")||empty("No published results for this year.");
 }
 $("gca-refresh").addEventListener("click",()=>loadGoldenCrowAwards().catch(e=>gcaMcStatus("gca-mc-season-status",e.message)));
