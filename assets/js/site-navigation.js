@@ -99,7 +99,6 @@ if(header?.classList.contains('tn-generated-header')){const brandStyle=document.
 if(!document.querySelector('link[rel="icon"]')){const icon=document.createElement('link');icon.rel='icon';icon.type='image/svg+xml';icon.href=new URL('assets/favicon.svg',appRoot).href;document.head.append(icon);}
 const setHeaderOffset=()=>{const h=header?.getBoundingClientRect().height||72;document.documentElement.style.setProperty('--tn-header-height',Math.round(h)+'px')};
 setHeaderOffset();window.addEventListener('resize',setHeaderOffset,{passive:true});
-}
 /* Accessibility, resilient menu dismissal, and viewport-aware layout. */
 n.setAttribute('aria-label','Primary navigation');
 n.querySelectorAll('.tn-nav-group').forEach(group=>{
