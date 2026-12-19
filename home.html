@@ -154,33 +154,15 @@ section.content{scroll-margin-top:100px}
 <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
 <a href="#shows">Shows</a><a href="#schedule">Schedule</a><a href="#segments">Segments</a><a href="newsroom.html">Newsroom</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="service-marketplace.html">Service Marketplace</a><a href="about.html">About</a><a href="production/remote-host/">Remote hosts</a><a href="membership.html">Member login</a><a class="nav-cta" href="production/remote-host/">Become a host ↗</a>
 </nav></div></header>
-<div class="hero-rotator" id="heroRotator" aria-label="Featured Tacoma Nights banners">
-<section class="hero hero-slide is-active" id="hero" data-home-section="hero" aria-hidden="false"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-copy">
+<div class="hero-rotator" id="heroRotator" aria-label="Tacoma Nights featured banner">
+<section class="hero" id="hero" data-home-section="hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-copy">
 <p class="eyebrow">CrowRules Entertainment presents · The 253 · Tacoma, Washington</p>
 <h1 data-section-title>YOUR CITY.<br><span>YOUR STORIES.</span><br>YOUR WORLD.</h1>
 <p>A community television network rooted in Tacoma and the 253. Real people, local stories, different perspectives, and conversations that bring us together.</p>
 <div class="actions"><a class="btn" href="#shows">Explore the shows <span aria-hidden="true">↗</span></a><a class="btn ghost" href="community.html">Share your story <span aria-hidden="true">↗</span></a></div>
 </div><div class="wrap hero-foot"><span><strong>253 AT HEART.</strong> Open to the world.</span><span>Tacoma · Pierce County · South Sound</span></div><a class="hero-scroll-cue" href="#shows" aria-label="Scroll to explore the shows"><span></span> EXPLORE BELOW</a></section>
-<section class="breaking-news hero-slide hero-alert-slide" id="breaking-news" aria-labelledby="breaking-news-title" data-home-section="breaking-news" aria-hidden="true">
-  <div class="wrap">
-    <article class="breaking-news-card">
-      <div>
-        <span class="breaking-news-label">Breaking news · Public safety</span>
-        <p class="breaking-news-meta">Tacoma, Washington · December 18, 2026</p>
-      </div>
-      <div>
-        <h2 id="breaking-news-title">ENDANGERED MISSING PERSON ALERT</h2>
-        <p>Authorities are asking for the public’s help locating 27-year-old Courtney Cavallo, who was last seen in Tacoma on December 15. The Washington State Patrol issued an endangered missing person alert.</p>
-        <p><strong>If you have information or see Courtney, call 911 and reference case number 26-01981.</strong> Please follow official alerts for updates and share verified information responsibly.</p>
-        <div class="breaking-news-actions">
-          <a href="https://www.msn.com/en-us/news/other/missing-27-year-old-considered-at-risk-last-seen-in-tacoma-wa/ar-AA2jT5pk?ocid=BingNewsSerp" target="_blank" rel="noopener noreferrer">Read the report ↗</a>
-          <a class="secondary" href="https://wsp.wa.gov/crime/alerts-missing-persons" target="_blank" rel="noopener noreferrer">Washington State Patrol alerts ↗</a>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-<div class="hero-slide-controls" aria-label="Featured banner controls"><button type="button" class="hero-arrow" data-slide-step="-1" aria-label="Previous banner">‹</button><div class="hero-dots"><button type="button" class="hero-dot is-active" aria-label="Show Tacoma Nights introduction" aria-pressed="true"></button><button type="button" class="hero-dot" aria-label="Show public safety alert" aria-pressed="false"></button></div><span class="hero-slide-count" aria-live="polite">01 <i>/</i> 02</span><button type="button" class="hero-arrow" data-slide-step="1" aria-label="Next banner">›</button><button type="button" class="hero-pause" aria-label="Pause banner rotation" aria-pressed="false">Ⅱ</button></div><div class="hero-progress" aria-hidden="true"><span></span></div>
+
+
 </div>
 
 <main>
@@ -232,7 +214,6 @@ section.content{scroll-margin-top:100px}
 (()=>{const menu=document.getElementById('menuToggle'),nav=document.getElementById('primaryNav');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}})}const line=document.getElementById('topline');const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(line)line.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',progress,{passive:true});progress();document.getElementById('year').textContent=new Date().getFullYear();const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'))})();
 </script>
 
-<script>
-(()=>{const root=document.getElementById('heroRotator');if(!root)return;const slides=[...root.querySelectorAll('.hero-slide')],dots=[...root.querySelectorAll('.hero-dot')],count=root.querySelector('.hero-slide-count'),pause=root.querySelector('.hero-pause'),progress=root.querySelector('.hero-progress span');if(slides.length<2)return;const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;let current=0,timer=null,paused=!!reduced,remaining=7000,started=0;const setProgress=()=>{root.classList.remove('is-rotating');if(progress){progress.style.animation='none';void progress.offsetWidth;progress.style.animation='';}if(!paused){root.classList.add('is-rotating');}};const show=(index)=>{current=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{const active=i===current;slide.classList.toggle('is-active',active);slide.setAttribute('aria-hidden',String(!active));slide.inert=!active;});dots.forEach((dot,i)=>{const active=i===current;dot.classList.toggle('is-active',active);dot.setAttribute('aria-pressed',String(active));});if(count)count.innerHTML=String(current+1).padStart(2,'0')+' <i>/</i> '+String(slides.length).padStart(2,'0');setProgress();};const stop=()=>{if(timer){clearTimeout(timer);timer=null;}root.classList.remove('is-rotating');};const schedule=(delay=7000)=>{stop();if(paused||document.hidden)return;remaining=delay;started=Date.now();root.classList.add('is-rotating');timer=setTimeout(()=>{show(current+1);schedule(7000);},delay);};const setPaused=(value)=>{paused=value; if(pause){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Resume banner rotation':'Pause banner rotation');pause.setAttribute('aria-pressed',String(paused));}if(paused)stop();else schedule(remaining||7000);};dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);remaining=7000;schedule();}));root.querySelectorAll('[data-slide-step]').forEach(button=>button.addEventListener('click',()=>{show(current+Number(button.dataset.slideStep));remaining=7000;schedule();}));if(pause)pause.addEventListener('click',()=>setPaused(!paused));root.addEventListener('mouseenter',()=>{if(timer){remaining=Math.max(500,remaining-(Date.now()-started));stop();}});root.addEventListener('mouseleave',()=>schedule(remaining));root.addEventListener('focusin',()=>{if(timer){remaining=Math.max(500,remaining-(Date.now()-started));stop();}});root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))schedule(remaining);});root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(current+1);schedule();}else if(e.key==='ArrowLeft'){show(current-1);schedule();}});document.addEventListener('visibilitychange',()=>document.hidden?stop():schedule(remaining));show(0);setPaused(paused);})();</script>
+
 <script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
 </body></html>
