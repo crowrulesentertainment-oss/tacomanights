@@ -66,7 +66,7 @@ footer{padding:24px 0;border-top:1px solid #ffffff1c;color:#8fa0ac;font-size:.68
 </form></section><section class="application-panel"><div><div class="eyebrow">Ready to make an impact?</div><h2>LET'S HEAR<br>YOUR VOICE.</h2><p>Your application has been sent to Mission Control. Complete the form above to introduce yourself and share how you would contribute to Tacoma Nights.</p><div class="actions"><a class="button" href="#application-form">OPEN SECURE APPLICATION ↗</a><a class="button alt" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Remote%20Host%20Question">ASK A QUESTION</a></div><p class="fineprint">Submitting an account request does not guarantee a hosting role. All requests are subject to production review and approval.</p></div><aside class="application-side"><div class="eyebrow">Before you begin</div><h3>GOOD TO KNOW.</h3><ul><li>Be comfortable communicating on camera or audio.</li><li>Have access to a phone, camera or recording device and a reliable internet connection.</li><li>Be respectful, prepared and dependable.</li><li>Follow production briefs and recording guidelines.</li><li>Understand that hosting opportunities are volunteer/community participation at this stage and are not guaranteed paid positions.</li></ul></aside></section>
 </main>
 <footer><div class="wrap">© <span id="year"></span> CrowRules Entertainment · Tacoma Nights · One community, many voices.</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../../assets/js/supabase-client.js"></script><script src="../../assets/js/site-navigation.js"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../../assets/js/supabase-client.js"></script><script>
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("host-application-form").addEventListener("submit",async event=>{
  event.preventDefault();const form=event.currentTarget,data=new FormData(form),status=document.getElementById("host-application-status"),button=document.getElementById("host-application-submit");
@@ -79,4 +79,5 @@ document.getElementById("host-application-form").addEventListener("submit",async
  finally{button.disabled=false;button.textContent="SUBMIT APPLICATION TO MISSION CONTROL ↗";}
 });
 </script>
+<script src="../../assets/js/site-navigation.js?v=20261219-4" defer></script>
 </body></html>
