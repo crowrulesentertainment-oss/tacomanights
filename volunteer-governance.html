@@ -78,5 +78,6 @@ if(b.dataset.policyApprove){const {error}=await db.from("tn_gov_policy_versions_
 if(b.dataset.conflict)r=await db.from("tn_gov_conflicts_37").update({status:b.dataset.status,reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq("id",b.dataset.conflict);
 if(r?.error){say("Action could not be completed: "+r.error.message);b.disabled=false;return}say("Governance action saved.");await load()});
 db.auth.onAuthStateChange(()=>load());load()})();
-</script><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+</script><script src="assets/js/platform-shell.js" defer></script>
+<script src="assets/js/site-navigation.js?v=20261219-4" defer></script>
 </body></html>
