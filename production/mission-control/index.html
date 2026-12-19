@@ -274,7 +274,7 @@ async function handleAction(action,id,value){
   if(!isAdmin){alert("Only the Main Administrator can manage public member visibility.");return;}
   const makePublic=value==="true";
   if(!confirm(makePublic?"Make this member profile public in the directory?":"Remove this member profile from the public directory?"))return;
-  const r=await sb.from("community_profiles").update({is_public:makePublic,updated_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();
+  const r=await sb.from("community_profiles").update({is_public:makePublic}).eq("id",id).select("id").maybeSingle();
   if(r.error||!r.data){msg("community-member-status",r.error?.message||"Profile visibility was not updated.");return;}
   msg("community-member-status",makePublic?"Member profile is now public.":"Member profile is now private.");
   await loadModeration();return;
@@ -339,7 +339,7 @@ async function loadModeration(){
  $("moderation-reports").innerHTML=reports.map(x=>row(x.reason,"Report · "+date(x.created_at),x.status,editable?'<button class="btn secondary" data-action="report" data-id="'+x.id+'" data-value="reviewing">Review</button><button class="btn gold" data-action="report" data-id="'+x.id+'" data-value="resolved">Resolve</button><button class="btn secondary" data-action="report" data-id="'+x.id+'" data-value="dismissed">Dismiss</button>':"")).join("")||empty("No member reports.");
  if(!isAdmin){$("community-profile-admin").classList.add("hidden");return;}
  $("community-profile-admin").classList.remove("hidden");
- const result=await sb.from("community_profiles").select("id,username,display_name,bio,member_type,is_public,created_at").order("created_at",{ascending:false}).limit(500);
+ const result=await sb.from("community_profiles").select("id,username,display_name,bio,member_type,is_public").order("display_name",{ascending:true}).limit(500);
  if(result.error){$("community-member-list").innerHTML=empty("Member profiles unavailable: "+result.error.message);return;}
  cache.communityMembers=result.data||[];renderCommunityProfiles();
 }
