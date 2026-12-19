@@ -200,6 +200,59 @@
 @media(max-width:560px){.youth-hero{min-height:760px}.youth-hero-content{width:calc(100% - 36px);padding:80px 0 95px}.lakewood-cinema{padding:65px 18px}.lakewood-photo-grid{grid-template-columns:1fr}.lakewood-photo:first-child{grid-column:auto;height:280px}.lakewood-photo{height:270px}.youth-topics{background-attachment:scroll}}
 @media(prefers-reduced-motion:reduce){.youth-hero-photo{animation:none}.lakewood-photo img,.youth-topic-grid article{transition:none}}
 
+
+/* Bright, expressive youth identity — energetic color without sacrificing readability */
+:root{--teen-coral:#ff647c;--teen-orange:#ffad55;--teen-yellow:#ffe16b;--teen-mint:#68e0c0;--teen-blue:#65b9ff;--teen-violet:#b99aff}
+.youth-hero{background:#11102a}
+.youth-hero-photo{filter:saturate(1.18) contrast(1.08) brightness(.8)}
+.youth-hero-shade{background:linear-gradient(112deg,rgba(17,9,39,.9),rgba(20,24,61,.58) 48%,rgba(9,25,43,.18)),linear-gradient(0deg,#08090d 0%,transparent 48%)}
+.youth-hero h1{background:linear-gradient(95deg,#fff 4%,#ffe16b 35%,#ff8fa4 68%,#a9cfff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 7px 32px #0008}
+.youth-location{border-color:#ffad5580;background:linear-gradient(110deg,#ff647c30,#b99aff30);color:#fff}
+.youth-kicker{color:var(--teen-yellow)!important;letter-spacing:.2em}
+.youth-story{background:radial-gradient(ellipse at 8% 15%,#39204d 0,transparent 42%),linear-gradient(125deg,#101a37,#11101c 68%,#29172c)}
+.youth-story h2,.youth-story h3{color:#fff}
+.youth-story p{color:#e1dce9}
+.youth-topics{background:radial-gradient(ellipse at 85% 10%,#33235b 0,transparent 38%),linear-gradient(130deg,#10182e,#21152c 58%,#102b35)}
+.youth-topic-grid article:nth-child(4n+1){border-color:#ff647c80;background:linear-gradient(145deg,#462039e8,#171323f2)}
+.youth-topic-grid article:nth-child(4n+2){border-color:#65b9ff80;background:linear-gradient(145deg,#183b59e8,#111725f2)}
+.youth-topic-grid article:nth-child(4n+3){border-color:#68e0c080;background:linear-gradient(145deg,#16483fe8,#111a20f2)}
+.youth-topic-grid article:nth-child(4n){border-color:#b99aff80;background:linear-gradient(145deg,#39275ce8,#171323f2)}
+.youth-topic-grid article:hover{border-color:var(--teen-yellow);box-shadow:0 18px 42px #0008,0 0 0 1px #ffe16b35}
+.youth-topic-grid article h3{color:#fff}
+.youth-topic-grid article p{color:#e3ddeb}
+.lakewood-cinema{background:radial-gradient(ellipse at 10% 0%,#33214b 0,transparent 38%),linear-gradient(135deg,#10182e,#21152b 65%,#102b35)}
+.lakewood-cinema-heading h2 em{background:linear-gradient(90deg,#ff647c,#ffad55,#ffe16b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lakewood-photo{border:1px solid #ffffff35;border-radius:15px}
+.lakewood-photo img{filter:saturate(1.12) contrast(1.04) brightness(.9)}
+.lakewood-photo figcaption span{color:var(--teen-yellow)}
+.lakewood-photo-sources a{color:#91d9ff}
+.youth-newsroom{background:radial-gradient(ellipse at 90% 0%,#243e62 0,transparent 42%),#111326}
+.youth-newsroom-grid article{border-radius:16px;border:1px solid #ffffff26;background:linear-gradient(145deg,#292044,#15182a);box-shadow:0 15px 38px #0005}
+.youth-newsroom-grid article:nth-child(3n+1){border-top:3px solid var(--teen-coral)}
+.youth-newsroom-grid article:nth-child(3n+2){border-top:3px solid var(--teen-blue)}
+.youth-newsroom-grid article:nth-child(3n){border-top:3px solid var(--teen-mint)}
+.youth-topic-explorer{background:radial-gradient(ellipse at 10% 0%,#3b2451 0,transparent 40%),#10172a}
+.youth-topic-tabs button{border-color:#ffffff55;background:#ffffff0b}
+.youth-topic-tabs button:nth-child(3n+1){--tab-color:var(--teen-coral)}
+.youth-topic-tabs button:nth-child(3n+2){--tab-color:var(--teen-blue)}
+.youth-topic-tabs button:nth-child(3n){--tab-color:var(--teen-mint)}
+.youth-topic-tabs button.is-active{background:var(--tab-color,#ff647c);border-color:transparent;color:#171323}
+.youth-topic-cards button{border-radius:15px;background:linear-gradient(145deg,#202747,#171629);border-color:#ffffff30}
+.youth-topic-cards button:nth-child(4n+1){border-top:3px solid var(--teen-coral)}
+.youth-topic-cards button:nth-child(4n+2){border-top:3px solid var(--teen-blue)}
+.youth-topic-cards button:nth-child(4n+3){border-top:3px solid var(--teen-mint)}
+.youth-topic-cards button:nth-child(4n){border-top:3px solid var(--teen-violet)}
+.youth-topic-cards button:hover,.youth-topic-cards button:focus-visible{border-color:var(--teen-yellow);transform:translateY(-4px);box-shadow:0 12px 30px #0006}
+.youth-topic-cards i{color:var(--teen-yellow)}
+.youth-media-literacy{background:radial-gradient(ellipse at 90% 10%,#3b2451,#13172a 58%,#101d2c)}
+.youth-guide-list summary{color:#fff}
+.youth-guide-list details{border-color:#ffffff28}
+.youth-guide-list details:nth-child(3n+1) summary{color:#ff9aaa}
+.youth-guide-list details:nth-child(3n+2) summary{color:#8ccfff}
+.youth-guide-list details:nth-child(3n) summary{color:#85e8cc}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teen-yellow);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.youth-topic-grid article,.youth-newsroom-grid article,.youth-topic-cards button{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}}
+
 </style>
 <style>
 /* Youth-forward visual refresh: editorial energy layered over real Lakewood imagery. */
