@@ -328,7 +328,7 @@
 <section class="youth-topic-explorer" id="youth-topic-explorer" aria-labelledby="youth-topic-title">
  <div class="youth-topic-inner">
   <p class="youth-kicker">INTERACTIVE COMMUNITY PARTICIPATION</p><h2 id="youth-topic-title">WHAT SHOULD WE TALK ABOUT?</h2>
-  <p class="youth-topic-intro">Choose an area to explore sample prompts. Select one to bring it into your conversation pitch.</p>
+  <p class="youth-topic-intro">Choose an area to explore sample prompts. Select a prompt to add it directly to your message for Triton.</p>
   <div class="youth-topic-tabs" role="group" aria-label="Filter conversation prompts">
    <button type="button" class="is-active" data-youth-filter="all" aria-pressed="true">All ideas</button>
    <button type="button" data-youth-filter="school" aria-pressed="false">School & life</button>
@@ -507,4 +507,7 @@
  update();
 })();
 </script><script src="../assets/js/platform-shell.js" defer></script>
+<script>
+(()=>{const cards=document.getElementById("youth-topic-cards"),tabs=document.querySelectorAll("[data-youth-filter]"),feedback=document.getElementById("youth-topic-feedback");if(!cards||!feedback)return;const items=[...cards.querySelectorAll("button[data-category]")];tabs.forEach(tab=>tab.addEventListener("click",()=>{const filter=tab.dataset.youthFilter;tabs.forEach(t=>{const active=t===tab;t.classList.toggle("is-active",active);t.setAttribute("aria-pressed",String(active));});let shown=0;items.forEach(item=>{const visible=filter==="all"||item.dataset.category===filter;item.hidden=!visible;if(visible)shown++;});feedback.textContent="Showing "+shown+" conversation "+(shown===1?"starter.":"starters.")+" Select one to add it to your message.";}));items.forEach(item=>item.addEventListener("click",()=>{const form=document.getElementById("teenager-contact-form"),message=form&&form.querySelector('textarea[name="message"]'),subject=form&&form.querySelector('input[name="subject"]'),kind=form&&form.querySelector('select[name="message_type"]');if(!message||!subject||!kind)return;const pitch="Community conversation idea\nTopic: "+item.dataset.topic+"\nQuestion: "+item.dataset.question;message.value=(message.value.trim()?message.value.trim()+"\n\n":"")+pitch;if(!subject.value.trim())subject.value="Community conversation idea: "+item.dataset.topic;kind.value="Topic suggestion";document.getElementById("contact-triton").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});message.focus({preventScroll:true});feedback.textContent="Prompt added to your message. Review it before choosing Send to Triton."; }));})();
+</script>
 </body></html>
