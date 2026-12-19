@@ -5,24 +5,28 @@
   const ticker = document.getElementById("homeTicker");
   if (!db) return;
   const escapeText = value => String(value ?? "");
+  const safeTickerUrl = value => {
+    const candidate = String(value || "community.html").trim();
+    try {
+      const parsed = new URL(candidate, window.location.href);
+      return ["http:", "https:"].includes(parsed.protocol) ? candidate : "community.html";
+    } catch (_) {
+      return "community.html";
+    }
+  };
   const createTickerNode = item => {
-    const span = document.createElement("span");
-    span.className = "ticker-item";
+    const link = document.createElement("a");
+    link.className = "ticker-item";
+    link.href = safeTickerUrl(item.link_url);
+    link.setAttribute("aria-label", "Open " + escapeText(item.message || item.label || "Tacoma Nights announcement"));
     const label = document.createElement("b");
     label.className = "ticker-label";
     label.textContent = "◆ " + escapeText(item.label || "TACOMA NIGHTS");
     const message = document.createElement("span");
     message.className = "ticker-message";
     message.textContent = escapeText(item.message);
-    span.append(label, message);
-    if (item.link_url) {
-      const link = document.createElement("a");
-      link.href = item.link_url;
-      link.setAttribute("aria-label", "Open " + escapeText(item.message));
-      link.append(span);
-      return link;
-    }
-    return span;
+    link.append(label, message);
+    return link;
   };
   async function loadTicker() {
     if (!track) return;
@@ -41,7 +45,6 @@
     Array.from(track.children).forEach(node => {
       const clone = node.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
-      if (clone.matches("a")) clone.removeAttribute("href");
       track.append(clone);
     });
     if (ticker) ticker.dataset.managed = "true";
