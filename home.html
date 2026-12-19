@@ -7,6 +7,12 @@
 <meta name="description" content="Tacoma Nights — community television rooted in Tacoma, Pierce County and the South Sound. Real people. Local stories. Different perspectives.">
 <meta property="og:title" content="Tacoma Nights | Your 253, Your Stories">
 <meta property="og:description" content="Your city. Your stories. Your world. Community television from the 253.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crowrulesentertainment-oss.github.io/tacomanights/home.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tacoma Nights | Your 253, Your Stories">
+<meta name="twitter:description" content="Community television rooted in Tacoma, Pierce County and the South Sound.">
+<link rel="canonical" href="https://crowrulesentertainment-oss.github.io/tacomanights/home.html">
 <title>Tacoma Nights | Your 253, Your Stories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +42,7 @@
 <body>
 <div class="topline" id="topline"></div>
 <a class="skip-link" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
+<style>.skip-link:focus{left:16px!important;top:12px;z-index:3000;padding:12px 16px;background:#f7f6f3;color:#08090d;font-weight:900;outline:3px solid #d3b276}</style>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
@@ -95,13 +102,20 @@
 <div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener noreferrer">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact us</a></div>
 </div><div class="footer-bottom"><span>© <span id="year">2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · ONE COMMUNITY, MANY VOICES.</span></div></div></footer>
 <script>
-(()=>{const menu=document.getElementById('menuToggle'),nav=document.getElementById('primaryNav');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}})}
+(()=>{const menu=document.getElementById('menuToggle'),nav=document.getElementById('primaryNav');if(menu&&nav){nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}})}
 const line=document.getElementById('topline'),progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(line)line.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',progress,{passive:true});progress();const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
 const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'));
-const root=document.getElementById('heroRotator');if(!root)return;const slides=[...root.querySelectorAll(':scope > [data-slide]')],dots=[...root.querySelectorAll('[data-go]')],count=root.querySelector('[data-current]'),pause=root.querySelector('[data-pause]'),bar=root.querySelector('.hero-progress span');let index=0,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,timer=null;
+const root=document.getElementById('heroRotator');if(!root)return;const slides=[...root.querySelectorAll(':scope > [data-slide]')],dots=[...root.querySelectorAll('[data-go]')],count=root.querySelector('[data-current]'),pause=root.querySelector('[data-pause]'),bar=root.querySelector('.hero-progress span');let index=0,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,hoverPaused=false,timer=null;
 function show(n){index=(n+slides.length)%slides.length;slides.forEach((el,i)=>{el.classList.toggle('is-active',i===index);el.setAttribute('aria-hidden',String(i!==index))});dots.forEach((el,i)=>{el.classList.toggle('is-active',i===index);if(i===index)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')});if(count)count.textContent=String(index+1).padStart(2,'0');root.classList.remove('is-rotating');if(bar){bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''}if(!paused)root.classList.add('is-rotating')}
-function stop(){if(timer!==null){clearInterval(timer);timer=null}}function start(){stop();if(!paused&&!document.hidden){show(index);timer=setInterval(()=>show(index+1),7000)}}function go(n){show(n);start()}
-dots.forEach(d=>d.addEventListener('click',()=>go(Number(d.dataset.go)||0)));root.querySelector('[data-prev]').addEventListener('click',()=>go(index-1));root.querySelector('[data-next]').addEventListener('click',()=>go(index+1));pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Resume automatic rotation':'Pause automatic rotation');if(paused){stop();root.classList.remove('is-rotating')}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();root.classList.remove('is-rotating')}else start()});show(0);start();
+function stop(){if(timer!==null){clearInterval(timer);timer=null}}function start(){stop();if(!paused&&!hoverPaused&&!document.hidden){show(index);timer=setInterval(()=>show(index+1),7000)}}function go(n){show(n);start()}
+dots.forEach(d=>d.addEventListener('click',()=>go(Number(d.dataset.go)||0)));root.querySelector('[data-prev]').addEventListener('click',()=>go(index-1));root.querySelector('[data-next]').addEventListener('click',()=>go(index+1));
+// Pause rotation while the visitor is interacting with the hero.
+root.addEventListener('mouseenter',()=>{hoverPaused=true;stop();root.classList.remove('is-rotating')});root.addEventListener('mouseleave',()=>{hoverPaused=false;start()});root.addEventListener('focusin',()=>{hoverPaused=true;stop();root.classList.remove('is-rotating')});root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget)){hoverPaused=false;start()}});
+// Support swipe navigation on touch screens.
+let touchStartX=null;root.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touchStartX=e.clientX},{passive:true});root.addEventListener('pointerup',e=>{if(touchStartX===null)return;const delta=e.clientX-touchStartX;touchStartX=null;if(Math.abs(delta)>55)go(index+(delta<0?1:-1))},{passive:true});
+// Arrow keys work when focus is inside the hero controls.
+root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(index-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(index+1)}});
+pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Resume automatic rotation':'Pause automatic rotation');if(paused){stop();root.classList.remove('is-rotating')}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();root.classList.remove('is-rotating')}else start()});show(0);start();
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
