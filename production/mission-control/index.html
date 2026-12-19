@@ -274,7 +274,7 @@ async function handleAction(action,id,value){
   if(!isAdmin){alert("Only the Main Administrator can manage public member visibility.");return;}
   const makePublic=value==="true";
   if(!confirm(makePublic?"Make this member profile public in the directory?":"Remove this member profile from the public directory?"))return;
-  const r=await sb.from("community_profiles").update({is_public:makePublic}).eq("id",id).select("id").maybeSingle();
+  const r=await sb.from("member_profiles").update({is_private:!makePublic,profile_visibility:makePublic?"public":"private",updated_at:new Date().toISOString()}).eq("user_id",id).select("user_id").maybeSingle();
   if(r.error||!r.data){msg("community-member-status",r.error?.message||"Profile visibility was not updated.");return;}
   msg("community-member-status",makePublic?"Member profile is now public.":"Member profile is now private.");
   await loadModeration();return;
