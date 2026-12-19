@@ -253,6 +253,35 @@
 a:focus-visible,button:focus-visible{outline:3px solid var(--teen-yellow);outline-offset:4px}
 @media(prefers-reduced-motion:no-preference){.youth-topic-grid article,.youth-newsroom-grid article,.youth-topic-cards button{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}}
 
+
+/* Lakewood / 253 / Pacific Northwest page-wide atmosphere */
+html{background:#071923}
+body{
+ background-color:#0b1c27;
+ background-image:
+  linear-gradient(180deg,rgba(5,17,28,.78) 0%,rgba(7,20,29,.88) 35%,rgba(9,17,29,.9) 70%,rgba(6,19,27,.86) 100%),
+  url("https://assets.simpleviewinc.com/simpleview/image/upload/c_limit%2Cq_75%2Cw_1200/v1/crm/tacoma/Bluebeard-36_F9725739-F69C-16DA-6A15A05572ACF70E-f97254fbd4d03fb_f97263c7-c1aa-6933-247c755ffc6dfc01.png");
+ background-position:center,center;
+ background-size:cover;
+ background-attachment:fixed;
+ background-repeat:no-repeat;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 12% 18%,rgba(35,112,91,.2),transparent 42%),radial-gradient(ellipse at 88% 58%,rgba(42,104,155,.2),transparent 46%);
+}
+.youth-story,.youth-topics,.lakewood-cinema,.youth-newsroom,.youth-topic-explorer,.youth-media-literacy{
+ background-color:rgba(8,18,30,.84);
+ background-blend-mode:normal;
+}
+.youth-story{background-image:linear-gradient(115deg,rgba(7,22,34,.89),rgba(20,29,48,.84) 55%,rgba(12,40,45,.86))}
+.youth-topics{background-image:linear-gradient(120deg,rgba(7,20,31,.91),rgba(13,35,43,.87)),url("https://cityoflakewood.us/wp-content/uploads/2024/04/DSC09882-901x602.jpg")}
+.lakewood-cinema{background-image:linear-gradient(125deg,rgba(7,20,31,.91),rgba(15,34,45,.88) 60%,rgba(23,31,44,.9))}
+.youth-newsroom{background-image:linear-gradient(125deg,rgba(9,24,37,.93),rgba(22,31,48,.9))}
+.youth-topic-explorer{background-image:linear-gradient(125deg,rgba(10,25,37,.94),rgba(24,26,47,.91))}
+.youth-media-literacy{background-image:linear-gradient(125deg,rgba(9,24,36,.94),rgba(20,29,45,.91))}
+@media(max-width:700px){body{background-attachment:scroll;background-position:center,60% center}}
+
 </style>
 <style>
 /* Youth-forward visual refresh: editorial energy layered over real Lakewood imagery. */
