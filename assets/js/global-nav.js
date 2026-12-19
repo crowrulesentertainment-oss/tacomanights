@@ -186,7 +186,7 @@
       const {data,error}=await db.from('tn_public_navigation_items').select('group_name,label,url,sort_order,is_enabled').eq('is_enabled',true).order('sort_order',{ascending:true});
       if(error || !data?.length) return;
       const grouped=new Map();
-      data.forEach(item=>{ if(!grouped.has(item.group_name)) grouped.set(item.group_name,[]); grouped.get(item.group_name).push([item.label,item.url]); });
+      data.forEach(item=>{ const groupName=String(item.group_name||'').trim(); const label=String(item.label||'').trim(); if(!groupName||!label||!item.url) return; if(groupName.toLowerCase()==='watch' && ['tacoma nights','back deck live'].includes(label.toLowerCase())) return; if(!grouped.has(groupName)) grouped.set(groupName,[]); grouped.get(groupName).push([label,item.url]); });
       groups=[...grouped.entries()]; renderNavigation();
     } catch(error) { console.warn('Tacoma Nights navigation fallback active:',error); }
   }
