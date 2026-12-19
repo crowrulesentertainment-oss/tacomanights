@@ -53,8 +53,9 @@
   $("member-display-name").textContent=p.display_name||"Community Member";
   $("member-handle").textContent=(p.username?"@"+p.username+" · ":"")+"Tacoma Nights member";
   $("member-bio").textContent=p.bio||"This member has not added a bio yet.";
-  const cover=safeUrl(p.cover_url);if(cover)$("member-cover").style.backgroundImage='linear-gradient(0deg,#08090d9c,transparent 65%),url("'+cover.replace(/"/g,"%22")+'")';
-  const avatar=safeUrl(p.avatar_url);$("member-avatar").innerHTML=avatar?'<img src="'+esc(avatar)+'" alt="'+esc(p.display_name)+' profile photo">':esc((p.display_name||"M").slice(0,1).toUpperCase());
+  const {data:profileMedia}=await db.from("member_profiles").select("banner_url,avatar_url").eq("user_id",p.id).maybeSingle();
+  const cover=safeUrl(profileMedia?.banner_url);if(cover){const img=document.createElement("img");img.className="profile-cover-image";img.src=cover;img.alt="";$("member-cover").append(img)}
+  const avatar=safeUrl(profileMedia?.avatar_url||p.avatar_url);$("member-avatar").innerHTML=avatar?'<img src="'+esc(avatar)+'" alt="'+esc(p.display_name)+' profile photo">':esc((p.display_name||"M").slice(0,1).toUpperCase());
   const shareBtn=document.createElement("button");shareBtn.type="button";shareBtn.className="share-profile";shareBtn.textContent="↗ SHARE PROFILE";
   $("member-actions").append(shareBtn);
   shareBtn.addEventListener("click",async()=>{
@@ -67,6 +68,45 @@
   });
   if(viewer&&viewer.id===p.id){
    const edit=document.createElement("a");edit.className="secondary";edit.href="community.html";edit.textContent="EDIT MY PROFILE";$("member-actions").prepend(edit);
+  }
+  const isOwner=!!viewer&&viewer.id===p.id;
+  if(isOwner){
+   $("profile-owner-tools").hidden=false;$("timeline-composer").hidden=false;$("album-create-form").hidden=false;
+   const uploadProfileImage=async(file,kind)=>{
+    if(!file)return;
+    if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)||file.size>15728640){$("profile-upload-status").textContent="Choose a JPG, PNG, WEBP or GIF image under 15 MB.";return}
+    $("profile-upload-status").textContent="Uploading "+kind.toLowerCase()+"...";
+    try{
+     const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+     const path=viewer.id+"/profile/"+kind.toLowerCase()+"-"+Date.now()+"."+ext;
+     const {error:upErr}=await db.storage.from("member-media").upload(path,file,{contentType:file.type,upsert:false});if(upErr)throw upErr;
+     const {data:urlData}=db.storage.from("member-media").getPublicUrl(path);
+     const field=kind==="AVATAR"?"avatar_url":"banner_url";
+     const {error:saveErr}=await db.from("member_profiles").update({[field]:urlData.publicUrl,updated_at:new Date().toISOString()}).eq("user_id",viewer.id);if(saveErr)throw saveErr;
+     if(kind==="AVATAR")$("member-avatar").innerHTML='<img src="'+esc(urlData.publicUrl)+'" alt="'+esc(p.display_name||"Member")+' profile photo">';
+     else $("member-cover").innerHTML='<img class="profile-cover-image" src="'+esc(urlData.publicUrl)+'" alt="">';
+     $("profile-upload-status").textContent=kind+" uploaded successfully.";
+    }catch(err){$("profile-upload-status").textContent=err?.message||"Upload failed. Please try again."}
+   };
+   $("avatar-upload").addEventListener("change",e=>uploadProfileImage(e.target.files?.[0],"AVATAR"));
+   $("banner-upload").addEventListener("change",e=>uploadProfileImage(e.target.files?.[0],"BANNER"));
+   $("timeline-composer").addEventListener("submit",async e=>{
+    e.preventDefault();const b=$("publish-post");b.disabled=true;$("post-status").textContent="Publishing...";
+    try{
+     const payload={author_id:viewer.id,title:$("new-post-title").value.trim(),body:$("new-post-body").value.trim(),post_type:$("new-post-type").value,category:"general",status:"published",is_published:true};
+     const {data:saved,error:saveError}=await db.from("community_posts").insert(payload).select("id,title,body,category,post_type,created_at").single();if(saveError)throw saveError;
+     rows.unshift(saved);$("member-post-count").textContent=rows.length+" "+(rows.length===1?"POST":"POSTS");$("timeline-composer").reset();renderTimeline();$("post-status").textContent="Your update is live on your timeline.";
+    }catch(err){$("post-status").textContent=err?.message||"Could not publish your post."}
+    finally{b.disabled=false}
+   });
+   $("album-create-form").addEventListener("submit",async e=>{
+    e.preventDefault();const b=e.submitter;b.disabled=true;$("album-status").textContent="Creating album...";
+    try{
+     const {error:albumErr}=await db.from("member_photo_albums").insert({owner_id:viewer.id,title:$("album-title").value.trim(),description:$("album-description").value.trim()});if(albumErr)throw albumErr;
+     $("album-create-form").reset();$("album-status").textContent="Album created.";await loadAlbums();
+    }catch(err){$("album-status").textContent=err?.message||"Could not create album."}
+    finally{b.disabled=false}
+   });
   }
   const facts=[];
   if(p.member_type)facts.push(["MEMBER TYPE",String(p.member_type).replace(/_/g," ")]);
@@ -115,7 +155,33 @@
   };
   $("timeline-search").addEventListener("input",renderTimeline);
   $("timeline-filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$("timeline-filters").querySelectorAll("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderTimeline()});
-  renderTimeline();
+  renderTimeline();  $("timeline-composer").addEventListener("submit",()=>{});
+  async function loadAlbums(){
+   const {data:albums,error:albumErr}=await db.from("member_photo_albums").select("id,title,description,created_at").eq("owner_id",p.id).order("created_at",{ascending:false});
+   if(albumErr){$("member-albums").innerHTML='<div class="member-empty">Photo albums are temporarily unavailable.</div>';return}
+   $("album-count").textContent=(albums||[]).length+" ALBUMS";
+   if(!albums?.length){$("member-albums").innerHTML='<div class="member-empty">No photo albums yet.</div>';return}
+   $("member-albums").innerHTML=albums.map(a=>'<article class="album-card"><h3>'+esc(a.title)+'</h3><p>'+esc(a.description||"")+'</p>'+(isOwner?'<label class="album-upload-label">ADD PHOTOS <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple data-album="'+esc(a.id)+'"></label>':'')+'<div class="owner-tool-status" id="album-upload-'+esc(a.id)+'"></div><div class="album-photos" id="album-photos-'+esc(a.id)+'"></div></article>').join("");
+   for(const a of albums){
+    const {data:photos}=await db.from("member_album_photos").select("id,image_url,caption,created_at").eq("album_id",a.id).order("created_at",{ascending:false});
+    const target=$("album-photos-"+a.id);if(target)target.innerHTML=photos?.length?photos.map(ph=>'<img src="'+esc(safeUrl(ph.image_url))+'" alt="'+esc(ph.caption||a.title)+'" loading="lazy">').join(""):'<p>No photos in this album yet.</p>';
+   }
+   $("member-albums").querySelectorAll('input[type="file"][data-album]').forEach(input=>input.addEventListener("change",async()=>{
+    const files=[...(input.files||[])],albumId=input.dataset.album,status=$("album-upload-"+albumId);status.textContent="Uploading "+files.length+" photo(s)...";input.disabled=true;
+    try{
+     for(const file of files){
+      if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)||file.size>15728640)throw new Error("Each photo must be JPG, PNG, WEBP or GIF under 15 MB.");
+      const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg",path=viewer.id+"/albums/"+albumId+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+      const {error:upErr}=await db.storage.from("member-media").upload(path,file,{contentType:file.type,upsert:false});if(upErr)throw upErr;
+      const {data:urlData}=db.storage.from("member-media").getPublicUrl(path);
+      const {error:photoErr}=await db.from("member_album_photos").insert({album_id:albumId,owner_id:viewer.id,image_url:urlData.publicUrl,caption:""});if(photoErr)throw photoErr;
+     }
+     status.textContent="Photos added.";await loadAlbums();
+    }catch(err){status.textContent=err?.message||"Photo upload failed."}
+    finally{input.disabled=false}
+   }));
+  }
+  await loadAlbums();
  }
  init().catch(e=>{$("member-state").textContent="Unable to load this profile right now. Please try again.";console.error(e)});
 })();
