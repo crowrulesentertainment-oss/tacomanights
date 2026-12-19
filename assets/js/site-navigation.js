@@ -4,7 +4,7 @@
 
   const script = document.currentScript;
   const root = new URL('../../', script.src);
-  const pagePath = location.pathname.replace(/\\/+$/, '').split('/').pop() || 'index.html';
+  const pagePath = location.pathname.split('/').filter(Boolean).pop() || 'index.html';
   const url = (path) => path.startsWith('mailto:') ? path : new URL(path, root).href;
 
   const defaultGroups = [
