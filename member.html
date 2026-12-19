@@ -95,7 +95,7 @@
    $("timeline-composer").addEventListener("submit",async e=>{
     e.preventDefault();const b=$("publish-post");b.disabled=true;$("post-status").textContent="Publishing...";
     try{
-     const files=[...($("#new-post-media").files||[])],attachments=[];
+     const files=[...($("new-post-media").files||[])],attachments=[];
      const currentSession=(await db.auth.getSession()).data?.session;
      if(files.length&&!currentSession?.access_token)throw new Error("Your Tacoma Nights session expired. Sign in again before uploading.");
      const mimeByExt={jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime",m4v:"video/x-m4v"};
@@ -103,16 +103,16 @@
       const ext=(file.name.split(".").pop()||"").toLowerCase(),mime=file.type||mimeByExt[ext]||"";
       if(!["image/jpeg","image/png","image/webp","image/gif","video/mp4","video/webm","video/quicktime","video/x-m4v"].includes(mime))throw new Error("Unsupported file type: "+file.name);
       if(!file.size||file.size>50*1024*1024*1024)throw new Error("Each file must be under the configured 50 GB limit.");
-      $("#post-status").textContent="Authorizing "+file.name+"...";
+      $("post-status").textContent="Authorizing "+file.name+"...";
       const authUpload=await fetch(CROW_URL+"/functions/v1/tacoma-community-media",{method:"POST",headers:{"Content-Type":"application/json","apikey":CROW_KEY,"Authorization":"Bearer "+currentSession.access_token},body:JSON.stringify({filename:file.name,mime_type:mime,file_size:file.size})});
       const uploadInfo=await authUpload.json();if(!authUpload.ok)throw new Error(uploadInfo.error||"Could not authorize media upload.");
-      $("#post-status").textContent="Uploading "+file.name+"...";
+      $("post-status").textContent="Uploading "+file.name+"...";
       const {error:uploadError}=await mediaDb.storage.from(uploadInfo.bucket).uploadToSignedUrl(uploadInfo.path,uploadInfo.token,file,{contentType:mime,upsert:false});
       if(uploadError)throw uploadError;
       const {data:urlData}=mediaDb.storage.from(uploadInfo.bucket).getPublicUrl(uploadInfo.path);
       attachments.push({url:urlData.publicUrl,storage_path:uploadInfo.path,type:mime.startsWith("video/")?"video":"image",mime_type:mime,name:file.name,size:file.size});
      }
-     const payload={author_id:viewer.id,title:$("#new-post-title").value.trim(),body:$("#new-post-body").value.trim(),post_type:$("#new-post-type").value,category:"general",status:"published",is_published:true,media_attachments:attachments};
+     const payload={author_id:viewer.id,title:$("new-post-title").value.trim(),body:$("new-post-body").value.trim(),post_type:$("new-post-type").value,category:"general",status:"published",is_published:true,media_attachments:attachments};
      const {data:saved,error:saveError}=await db.from("community_posts").insert(payload).select("id,title,body,category,post_type,created_at,media_attachments").single();if(saveError)throw saveError;
      rows.unshift(saved);$("member-post-count").textContent=rows.length+" "+(rows.length===1?"POST":"POSTS");$("timeline-composer").reset();renderTimeline();$("post-status").textContent="Your update is live on your timeline.";
     }catch(err){$("post-status").textContent=err?.message||"Could not publish your post."}
@@ -203,7 +203,7 @@
     const {error}=await db.from("community_posts").delete().eq("id",postId).eq("author_id",viewer.id);if(error)throw error;
     const index=rows.findIndex(x=>x.id===postId);if(index>=0)rows.splice(index,1);
     delete commentsByPost[postId];
-    $("#member-post-count").textContent=rows.length+" "+(rows.length===1?"POST":"POSTS");
+    $("member-post-count").textContent=rows.length+" "+(rows.length===1?"POST":"POSTS");
     renderTimeline();
    }catch(err){button.disabled=false;button.textContent="DELETE POST";alert(err?.message||"Could not delete this post.")}
   });
