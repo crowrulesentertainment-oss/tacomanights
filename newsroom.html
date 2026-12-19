@@ -33,7 +33,6 @@
 .news-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .news-actions a{display:inline-flex;padding:11px 15px;border:1px solid var(--news-red);color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
 .news-actions a.secondary{border-color:#ffffff55;color:#e0e2e7}
-.editorial-note{padding:20px 22px;margin-top:26px;border-left:3px solid var(--news-gold);background:#141720;color:#aeb5bf;font-size:.86rem}
 .news-empty{padding:28px;border:1px dashed #ffffff35;color:#aeb5bf}
 @media(max-width:700px){.news-card{grid-template-columns:1fr;gap:12px;padding:22px}.news-section-heading{display:block}.news-section-heading p{margin-top:12px}}
 </style>
@@ -76,13 +75,13 @@ const date=v=>v?new Date(v).toLocaleDateString(undefined,{year:"numeric",month:"
 async function load(){
  if(!root)return;
  if(!sb){root.innerHTML='<div class="news-empty">Newsroom content is temporarily unavailable.</div>';return;}
- const {data,error}=await sb.from("tn_newsroom_stories").select("id,headline,category,location,excerpt,body,urgent_note,source_label,source_url,official_label,official_url,editorial_note,is_featured,published_at").eq("status","published").order("is_featured",{ascending:false}).order("published_at",{ascending:false});
+ const {data,error}=await sb.from("tn_newsroom_stories").select("id,headline,category,location,excerpt,body,urgent_note,source_label,source_url,official_label,official_url,is_featured,published_at").eq("status","published").order("is_featured",{ascending:false}).order("published_at",{ascending:false});
  if(error){root.innerHTML='<div class="news-empty">We could not load newsroom stories right now. Please refresh in a moment.</div>';return;}
  if(!data?.length){root.innerHTML="";if(empty)empty.hidden=false;return;}
  if(empty)empty.hidden=true;
  root.innerHTML=data.map(s=>{
   const source=safeUrl(s.source_url),official=safeUrl(s.official_url);
-  return '<article class="news-card"><div><span class="news-kicker">'+esc(s.category||"Newsroom")+'</span><p class="news-date">'+esc([s.location,date(s.published_at)].filter(Boolean).join(" · "))+'</p>'+(s.is_featured?'<p class="news-date">Featured story</p>':"")+'</div><div><h3>'+esc(s.headline)+'</h3>'+(s.excerpt?'<p>'+esc(s.excerpt)+'</p>':"")+(s.body&&s.body!==s.excerpt?'<p>'+esc(s.body).replace(/\r?\n/g,"<br>")+'</p>':"")+(s.urgent_note?'<p class="urgent"><strong>'+esc(s.urgent_note)+'</strong></p>':"")+'<div class="news-actions">'+(source?'<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(s.source_label||"Read the report")+' ↗</a>':"")+(official?'<a class="secondary" href="'+esc(official)+'" target="_blank" rel="noopener noreferrer">'+esc(s.official_label||"Official source")+' ↗</a>':"")+'</div>'+(s.editorial_note?'<p class="editorial-note"><strong>Newsroom note:</strong> '+esc(s.editorial_note)+'</p>':"")+'</div></article>';
+  return '<article class="news-card"><div><span class="news-kicker">'+esc(s.category||"Newsroom")+'</span><p class="news-date">'+esc([s.location,date(s.published_at)].filter(Boolean).join(" · "))+'</p>'+(s.is_featured?'<p class="news-date">Featured story</p>':"")+'</div><div><h3>'+esc(s.headline)+'</h3>'+(s.excerpt?'<p>'+esc(s.excerpt)+'</p>':"")+(s.body&&s.body!==s.excerpt?'<p>'+esc(s.body).replace(/\r?\n/g,"<br>")+'</p>':"")+(s.urgent_note?'<p class="urgent"><strong>'+esc(s.urgent_note)+'</strong></p>':"")+'<div class="news-actions">'+(source?'<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(s.source_label||"Read the report")+' ↗</a>':"")+(official?'<a class="secondary" href="'+esc(official)+'" target="_blank" rel="noopener noreferrer">'+esc(s.official_label||"Official source")+' ↗</a>':"")+'</div>'+'</div></article>';
  }).join("");
 }
 load();
