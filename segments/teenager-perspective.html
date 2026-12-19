@@ -162,6 +162,44 @@
 @media(max-width:900px){.youth-newsroom-grid{grid-template-columns:repeat(2,1fr)}.youth-topic-cards{grid-template-columns:repeat(2,1fr)}.youth-media-inner{grid-template-columns:1fr;gap:28px}}
 @media(max-width:560px){.youth-newsroom,.youth-topic-explorer,.youth-media-literacy{padding:70px 18px}.youth-newsroom-head{display:block}.youth-newsroom-grid,.youth-topic-cards{grid-template-columns:1fr}.youth-newsroom-grid article{min-height:220px}}
 
+
+/* Photorealistic Lakewood / South Sound visual direction */
+.youth-hero{min-height:min(900px,calc(100svh - 78px));isolation:isolate;background:#07090e}
+.youth-hero-photo{background-position:center 48%;filter:saturate(.88) contrast(1.13) brightness(.78);animation:youthCinematicDrift 28s ease-in-out infinite alternate;will-change:transform}
+.youth-hero-shade{background:linear-gradient(90deg,rgba(4,6,11,.91) 0%,rgba(4,6,11,.68) 42%,rgba(4,6,11,.16) 100%),linear-gradient(0deg,#08090d 0%,rgba(8,9,13,.1) 40%,rgba(8,9,13,.16) 100%)}
+.youth-hero-content{text-shadow:0 2px 24px #0009}
+.youth-hero h1{max-width:980px;text-wrap:balance;text-shadow:0 8px 36px #000b}
+.youth-location{display:inline-block;padding:9px 13px;border:1px solid #ffffff50;background:#080a10a8;backdrop-filter:blur(8px);border-radius:2px}
+.youth-kicker{ text-shadow:0 1px 12px #0008}
+.youth-story-image{filter:saturate(.9) contrast(1.08);background-position:center 54%;overflow:hidden}
+.youth-story-image:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,#07090ed9 100%),linear-gradient(90deg,#07090e22,transparent 65%);z-index:0}
+.youth-story-image:after{z-index:1;text-shadow:0 5px 24px #000}
+.youth-topics{background:linear-gradient(120deg,rgba(7,9,14,.94),rgba(21,14,21,.94)),url("https://cityoflakewood.us/wp-content/uploads/2024/04/DSC09882-901x602.jpg") center/cover fixed}
+.youth-topic-grid article{background:linear-gradient(145deg,#11151dcc,#0a0c12eF);backdrop-filter:blur(7px);border-color:#ffffff2a;box-shadow:0 16px 38px #0005;transition:transform .25s,border-color .25s,background .25s}
+.youth-topic-grid article:hover{transform:translateY(-5px);border-color:#d7ad72;background:#171923ed}
+.lakewood-cinema{padding:88px 24px 78px;background:#080a10;color:#f7f3ef;border-block:1px solid #ffffff18}
+.lakewood-cinema-heading{max-width:1180px;margin:0 auto 28px}
+.lakewood-cinema-heading h2{font-size:clamp(2.6rem,6vw,5.5rem);line-height:.92;letter-spacing:-.06em;margin:15px 0}
+.lakewood-cinema-heading h2 em{font-style:normal;color:#d24b62}
+.lakewood-cinema-heading>p:last-child{max-width:700px;color:#c9c5cb;line-height:1.7}
+.lakewood-photo-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:13px}
+.lakewood-photo{position:relative;height:clamp(260px,32vw,430px);margin:0;overflow:hidden;background:#171923;border:1px solid #ffffff25;box-shadow:0 20px 55px #0007}
+.lakewood-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05070deF 0%,#05070d66 33%,transparent 72%),linear-gradient(90deg,#05070d22,transparent)}
+.lakewood-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) contrast(1.1) brightness(.88);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.lakewood-photo:hover img{transform:scale(1.055);filter:saturate(1) contrast(1.08) brightness(.96)}
+.lakewood-photo figcaption{position:absolute;z-index:1;left:22px;right:18px;bottom:22px;display:flex;flex-direction:column;gap:7px}
+.lakewood-photo figcaption span{font-size:.65rem;letter-spacing:.17em;font-weight:900;color:#e8c27e}
+.lakewood-photo figcaption strong{font-size:clamp(1.1rem,2vw,1.65rem);letter-spacing:-.025em}
+.lakewood-photo figcaption small{font-size:.78rem;color:#d0cbd2}
+.lakewood-photo-credit{max-width:1180px;margin:17px auto 0;color:#aaa6b0;font-size:.72rem}
+.lakewood-photo-sources{max-width:1180px;margin:8px auto 0;display:flex;gap:18px;flex-wrap:wrap}
+.lakewood-photo-sources a{color:#e8c27e;font-size:.72rem;text-decoration:none}
+.lakewood-photo-sources a:hover{text-decoration:underline}
+@keyframes youthCinematicDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.11) translate3d(-.6%,.5%,0)}}
+@media(max-width:850px){.lakewood-photo-grid{grid-template-columns:1fr 1fr}.lakewood-photo:first-child{grid-column:1/-1;height:340px}}
+@media(max-width:560px){.youth-hero{min-height:760px}.youth-hero-content{width:calc(100% - 36px);padding:80px 0 95px}.lakewood-cinema{padding:65px 18px}.lakewood-photo-grid{grid-template-columns:1fr}.lakewood-photo:first-child{grid-column:auto;height:280px}.lakewood-photo{height:270px}.youth-topics{background-attachment:scroll}}
+@media(prefers-reduced-motion:reduce){.youth-hero-photo{animation:none}.lakewood-photo img,.youth-topic-grid article{transition:none}}
+
 </style>
 <style>
 /* Youth-forward visual refresh: editorial energy layered over real Lakewood imagery. */
@@ -272,6 +310,18 @@
  <div><small>SEGMENT HOST</small><strong>Triton Peterson</strong><span>A voice for the next generation</span></div>
  <div><small>THE FOCUS</small><strong>Youth Perspectives</strong><span>Life · Culture · Ideas · What's Next</span></div>
 </section>
+
+<section class="lakewood-cinema" aria-labelledby="lakewood-cinema-title">
+ <div class="lakewood-cinema-heading"><p class="youth-kicker">ROOTED IN REAL PLACES</p><h2 id="lakewood-cinema-title">LIFE AROUND <em>LAKEWOOD.</em></h2><p>From the trails at Fort Steilacoom Park to the water and open spaces of the South Sound, this is the real-world backdrop for the conversations happening here.</p></div>
+ <div class="lakewood-photo-grid">
+  <figure class="lakewood-photo lakewood-photo-trail"><img src="https://cityoflakewood.us/wp-content/uploads/2024/04/DSC09882-901x602.jpg" alt="Tree-lined walking path at Fort Steilacoom Park in Lakewood during autumn" loading="lazy"><figcaption><span>01 / OUTDOORS</span><strong>FORT STEILACOOM PARK</strong><small>Trails · Open space · Everyday moments</small></figcaption></figure>
+  <figure class="lakewood-photo lakewood-photo-water"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Beach_at_Waughop_Lake.jpg" alt="Shoreline and water at Waughop Lake in Lakewood" loading="lazy"><figcaption><span>02 / LOCAL LANDSCAPE</span><strong>WAUGHOP LAKE</strong><small>Room to think · Space to connect</small></figcaption></figure>
+  <figure class="lakewood-photo lakewood-photo-boardwalk"><img src="https://www.emeraldpalate.com/wp-content/uploads/2019/10/Things-to-do-in-Tacoma-WA-Lakewood-WA-Fort-Steilacoom-Park-Lake-Trail-lowres.jpg" alt="Boardwalk extending across the wetland shoreline at Fort Steilacoom Park" loading="lazy"><figcaption><span>03 / THE COMMUNITY</span><strong>THE 253, OUTSIDE</strong><small>Discover · Explore · Share your perspective</small></figcaption></figure>
+ </div>
+ <p class="lakewood-photo-credit">Local scenery: City of Lakewood · Waughop Lake · Fort Steilacoom Park. Photo links open their original source.</p>
+ <div class="lakewood-photo-sources"><a href="https://cityoflakewood.us/fort-steilacoom-park/" target="_blank" rel="noopener noreferrer">Fort Steilacoom Park · City of Lakewood ↗</a><a href="https://www.emeraldpalate.com/things-to-do-tacoma-washington/" target="_blank" rel="noopener noreferrer">Fort Steilacoom Park trail photo source ↗</a></div>
+</section>
+
 <section class="youth-story">
  <div><p class="youth-kicker">A GENERATION IN THE CONVERSATION</p><h2>THE FUTURE DESERVES A VOICE TODAY.</h2>
   <p>The Teenager Perspective makes room for young people to speak about the world as they experience it. Hosted by Triton Peterson, the segment brings youth viewpoints into the wider Tacoma Nights conversation, with a Lakewood and 253 home base.</p>
