@@ -27,5 +27,6 @@ $("i41-geo-form").addEventListener("submit",async e=>{e.preventDefault();const f
 $("i41-comparison-form").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,s=v(f,"reporting_status"),{error}=await db.from("tn_gov_impact_comparisons_41").insert({metric_id:v(f,"metric_id"),comparison_label:v(f,"comparison_label"),comparison_value:Number(v(f,"comparison_value")),comparison_unit:v(f,"comparison_unit"),comparison_source:v(f,"comparison_source"),methodology:v(f,"methodology"),period_start:v(f,"period_start"),period_end:v(f,"period_end"),reporting_status:s,created_by:user.id});say(error?"Comparison failed: "+error.message:"Comparison saved.");if(!error){f.reset();await load()}});
 db.auth.onAuthStateChange(()=>setTimeout(load,0));load();
 })();
-</script><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+</script><script src="assets/js/platform-shell.js" defer></script>
+<script src="assets/js/site-navigation.js?v=20261219-4" defer></script>
 </body></html>
