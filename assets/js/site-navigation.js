@@ -9,7 +9,7 @@
   const isCurrentPage = (path) => { if (path.startsWith('mailto:')) return false; const target = new URL(path, root); const normalize = value => value.endsWith('/') ? value.slice(0, -1) : value; return normalize(target.pathname) === normalize(location.pathname); };
 
   const defaultGroups = [
-    ['Watch', [['Tacoma Nights','home.html#shows'],['Back Deck Live','shows.html'],['Episode Archive','episodes.html'],['Live Center','live.html'],['Newsroom','newsroom.html']]],
+    ['Watch', [['Episode Archive','episodes.html'],['Live Center','live.html'],['Newsroom','newsroom.html']]],
     ['Programming', [['Weekly Schedule','schedule.html'],['All Segments','segments.html'],['People’s Perspective','segments/peoples-perspective.html'],['Teenager Perspective','segments/teenager-perspective.html'],['Cool Perspective','segments/cool-perspective.html'],['Weekly Lineup','segments/weekly-lineup.html']]],
     ['Community', [['Community Hub','community.html'],['Crew & Admins','crew.html'],['Community Impact','community-impact.html'],['Community Partners','partners.html'],['Local Marketplace','service-marketplace.html'],['Community Resources','governance-resource-exchange.html'],['Joint Projects','governance-joint-projects.html'],['Public Accountability','governance-transparency.html'],['Community Participation','governance-participation.html']]],
     ['Get Involved', [['Share Your Story','community.html'],['Become a Remote Host','production/remote-host/application.html'],['Volunteer Center','volunteer-center.html'],['Volunteer Training','volunteer-training.html'],['Leadership Pathways','volunteer-pathways.html'],['Volunteer Network','volunteer-network.html'],['Partner Portal','partner-portal.html'],['Partner Invitation','partner-invite.html']]],
