@@ -134,6 +134,43 @@
 .hero-slide.is-leaving{display:flex;animation:hero-stage-out .58s cubic-bezier(.4,0,.7,.2) both;pointer-events:none}
 @keyframes hero-stage-out{to{opacity:0;filter:brightness(.45);transform:scale(.985)}}
 
+
+/* HERO + TICKER LAYOUT — consistent slide frame, ticker below */
+.hero{display:block;overflow:visible}
+.hero-rotator,
+.hero-rotator:has(.slide-home.is-active){
+  height:660px!important;min-height:660px!important;max-height:660px!important;
+  position:relative;overflow:hidden;
+}
+.hero-slide{inset:0;height:100%;min-height:0;padding:58px 0 112px;align-items:center}
+.hero-slide.is-active,.hero-slide.is-leaving{display:flex}
+.hero-slide .hero-copy,.hero-slide .alert-panel{max-height:100%}
+.hero-slide .alert-panel{max-height:calc(100% - 12px);overflow:auto}
+.hero-foot{bottom:56px}
+.hero-controls,.hero-rotator:has(.slide-home.is-active) .hero-controls{bottom:14px}
+.hero-progress{bottom:0}
+.hero .ticker{
+  position:relative;inset:auto;z-index:20;width:100%;min-height:0;
+  border-top:1px solid #d3b27666;border-bottom:1px solid #ffffff20;
+  box-shadow:0 12px 32px #0008;
+}
+.hero .ticker[hidden]{display:none}
+.hero .ticker-track{min-height:58px;align-items:stretch}
+.hero .ticker a{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:8px 24px}
+@media(max-width:780px){
+  .hero-rotator,.hero-rotator:has(.slide-home.is-active){height:700px!important;min-height:700px!important;max-height:700px!important}
+  .hero-slide{padding:48px 0 112px}
+  .hero-slide .alert-panel{max-height:calc(100% - 8px)}
+}
+@media(max-width:560px){
+  .hero-rotator,.hero-rotator:has(.slide-home.is-active){height:760px!important;min-height:760px!important;max-height:760px!important}
+  .hero-slide{padding:42px 0 112px}
+  .hero-foot{bottom:56px}
+  .hero-controls,.hero-rotator:has(.slide-home.is-active) .hero-controls{bottom:12px}
+  .hero .ticker-track{min-height:56px}
+  .hero .ticker a{min-height:56px;padding:8px 16px}
+}
+
 </style>
 </head>
 <body>
@@ -161,8 +198,8 @@
 </section>
 <div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2"></button><button class="hero-dot" type="button" data-go="2" aria-label="Show slide 3"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 03</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
 <div class="hero-progress" aria-hidden="true"><span></span></div>
-<div class="ticker" id="homeTicker" aria-label="Tacoma Nights announcements" aria-live="polite" hidden><div class="ticker-track" id="homeTickerTrack"></div></div>
 </div>
+<div class="ticker" id="homeTicker" aria-label="Tacoma Nights announcements" aria-live="polite" hidden><div class="ticker-track" id="homeTickerTrack"></div></div>
 </div>
 <main id="main">
 <section class="landmark-section" id="landmarks"><div class="wrap landmark-heading"><p class="eyebrow">Grounded in the place we call home</p><h2>THIS IS THE <span>253.</span></h2><p>From the waterfront and working port to the bridges and mountain views, these are the real landscapes that shape our corner of the Pacific Northwest.</p></div><div class="wrap landmark-grid">
