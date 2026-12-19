@@ -299,6 +299,18 @@
   #heroRotator>.slide-home .hero-copy p:not(.eyebrow){font-size:.91rem;line-height:1.6}
 }
 
+
+/* HERO UPDATE — consistent 720px frame and new Tacoma Nights introduction */
+:root{--tn-hero-frame:720px!important}
+#heroRotator{height:720px!important;min-height:720px!important;max-height:720px!important}
+#heroRotator>.hero-slide,#heroRotator>.hero-slide.is-active,#heroRotator>.hero-slide.is-leaving{height:720px!important;min-height:720px!important;max-height:720px!important}
+#heroRotator>.slide-intro:before{background-image:url("https://images.pexels.com/photos/28488756/pexels-photo-28488756.jpeg?auto=compress&cs=tinysrgb&w=2400")!important;background-position:center 52%!important;background-size:cover!important;filter:saturate(.82) contrast(1.08)!important}
+#heroRotator>.slide-intro:after{background:linear-gradient(90deg,#040509f5 0%,#07090de8 42%,#08090d70 82%,#08090d35 100%),linear-gradient(0deg,#08090d 0%,transparent 38%,#08090d35 100%)!important}
+#heroRotator>.slide-intro .hero-copy{position:relative;z-index:6;width:min(1280px,calc(100% - 48px));margin-inline:auto}
+#heroRotator>.slide-intro .hero-copy-inner{max-width:900px;width:100%}
+#heroRotator>.slide-intro h1{max-width:900px;font-size:clamp(3.8rem,7.8vw,7.8rem)!important;line-height:.84!important;margin:18px 0!important}
+@media(max-width:780px){#heroRotator>.slide-intro .hero-copy{width:calc(100% - 36px)}#heroRotator>.slide-intro h1{font-size:clamp(3.7rem,9vw,6.2rem)!important}}
+@media(max-width:560px){#heroRotator>.slide-intro .hero-copy{width:calc(100% - 30px)}#heroRotator>.slide-intro h1{font-size:clamp(3.15rem,13vw,4.65rem)!important;line-height:.88!important}#heroRotator>.slide-intro .hero-copy p:not(.eyebrow){font-size:.91rem;line-height:1.6}}
 </style>
 </head>
 <body>
@@ -313,14 +325,21 @@
 </nav></div></header>
 <div class="hero">
 <div class="hero-rotator is-rotating" id="heroRotator" aria-label="Tacoma Nights featured stories">
-<section class="hero-slide slide-alert is-active" data-slide="1" aria-label="Slide 1 of 2: Public safety alert">
-<article class="alert-panel"><div><img class="alert-poster" src="https://wsp.wa.gov/wp-content/uploads/2026/12/Cavallo_Flyer-1.jpg" alt="Official Washington State Patrol endangered missing person alert poster for Courtney Cavallo" loading="eager" decoding="async"><p class="alert-meta">Official Washington State Patrol alert poster · December 18, 2026</p></div><div><span class="alert-label">● Breaking news · Public safety</span><p class="alert-meta">Tacoma, Washington · December 18, 2026</p><p class="eyebrow">Washington State Patrol alert</p><h2>ENDANGERED MISSING PERSON ALERT</h2><p>Authorities are seeking information about Courtney Cavallo, 27, last seen in Tacoma on December 15. The Washington State Patrol has issued an alert.</p><p><strong>If you have information, call 911.</strong> Reference case number <strong>26-01981</strong>. Follow official alerts and share verified information.</p><div class="alert-actions"><a href="https://wsp.wa.gov/crime/alerts-missing-persons" target="_blank" rel="noopener noreferrer">Washington State Patrol alerts ↗</a><a class="secondary" href="newsroom.html">Tacoma Nights newsroom ↗</a></div></div></article>
+<section class="hero-slide slide-intro is-active" data-slide="1" aria-label="Slide 1 of 3: Welcome to Tacoma Nights">
+<div class="hero-copy"><div class="hero-copy-inner">
+<p class="eyebrow">Welcome to Tacoma Nights · Rooted in the 253</p>
+<h1>THIS IS <span>TACOMA.</span><br>THIS IS <span>OUR</span> STORY.</h1>
+<p>Tacoma Nights is community television built around Tacoma, Pierce County and the South Sound. We bring local voices, real experiences and different perspectives together through conversations, stories and entertainment that reflect the place we call home.</p>
+<div class="actions"><a class="btn" href="about.html">Discover Tacoma Nights ↗</a><a class="btn ghost" href="#shows">Explore our shows ↗</a></div>
+</div></div>
+<div class="wrap hero-foot"><span><strong>ONE COMMUNITY. MANY PERSPECTIVES.</strong> Your city · Your stories · Your world.</span><span>Tacoma · Pierce County · South Sound · 253</span></div>
 </section>
-<section class="hero-slide slide-host" data-slide="2" aria-label="Slide 2 of 2: Become a remote host">
+<section class="hero-slide slide-alert" data-slide="2" aria-label="Slide 2 of 3: Public safety alert">
+<article class="alert-panel"><div><img class="alert-poster" src="https://wsp.wa.gov/wp-content/uploads/2026/12/Cavallo_Flyer-1.jpg" alt="Official Washington State Patrol endangered missing person alert poster for Courtney Cavallo" loading="eager" decoding="async"><p class="alert-meta">Official Washington State Patrol alert poster · December 18, 2026</p></div><div><span class="alert-label">● Breaking news · Public safety</span><p class="alert-meta">Tacoma, Washington · December 18, 2026</p><p class="eyebrow">Washington State Patrol alert</p><h2>ENDANGERED MISSING PERSON ALERT</h2><p>Authorities are seeking information about Courtney Cavallo, 27, last seen in Tacoma on December 15. The Washington State Patrol has issued an alert.</p><p><strong>If you have information, call 911.</strong> Reference case number <strong>26-01981</strong>. Follow official alerts and share verified information.</p><div class="alert-actions"><a href="https://wsp.wa.gov/crime/alerts-missing-persons" target="_blank" rel="noopener noreferrer">Washington State Patrol alerts ↗</a><a class="secondary" href="newsroom.html">Tacoma Nights newsroom ↗</a></div></div></article>
+</section><section class="hero-slide slide-host" data-slide="3" aria-label="Slide 3 of 3: Become a remote host">
 <div class="hero-copy"><div class="hero-copy-inner"><p class="eyebrow">Your voice belongs on the screen · Tacoma Nights</p><h1>YOUR VOICE.<br><span>YOUR CAMERA.</span><br>YOUR SHOW.</h1><p>Bring your perspective to the conversation. Join Tacoma Nights as a remote host and help create stories, interviews and conversations from wherever you are.</p><div class="actions"><a class="btn" href="production/remote-host/">Become a remote host ↗</a><a class="btn ghost" href="production/remote-host/">Explore remote hosting ↗</a></div></div></div>
 <div class="wrap hero-foot"><span><strong>BE PART OF THE STORY.</strong> Make your perspective heard.</span><span>Remote hosting · Open to new voices</span></div>
-</section>
-<div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 02</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
+</section><div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1: Introduction to Tacoma Nights" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2: Public safety alert"></button><button class="hero-dot" type="button" data-go="2" aria-label="Show slide 3: Become a remote host"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 03</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
 <div class="hero-progress" aria-hidden="true"><span></span></div>
 </div>
 <div class="ticker" id="homeTicker" aria-label="Tacoma Nights announcements" aria-live="polite" hidden><div class="ticker-track" id="homeTickerTrack"></div></div>
