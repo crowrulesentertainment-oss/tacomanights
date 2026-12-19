@@ -209,11 +209,11 @@
  messageField.addEventListener("input",()=>updateCount(messageField,$("people-message-count"),2000));
  updateCount(titleField,$("people-title-count"),140);
  updateCount(messageField,$("people-message-count"),2000);
- let activeSession=null;
+ let activeSession=null,selectedVideoIsVertical=false;
  const readinessItems=["ready-account","ready-name","ready-email","ready-video","ready-consent"];
  const updateReadiness=()=>{
   const email=$("people-email"),file=fileInput.files[0];
-  const validFile=!!file&&file.size<=50*1024*1024*1024&&(/^video\/(mp4|webm|quicktime)$/.test(file.type)||/\.(mp4|webm|mov)$/i.test(file.name));
+  const validFile=!!file&&file.size<=50*1024*1024*1024&&selectedVideoIsVertical&&(/^video\/(mp4|webm|quicktime)$/.test(file.type)||/\.(mp4|webm|mov)$/i.test(file.name));
   const states=[!!(activeSession&&activeSession.user),!!$("people-name").value.trim(),!!(email.value.trim()&&email.validity.valid),validFile,$("people-consent").checked];
   states.forEach((ready,index)=>$(readinessItems[index]).classList.toggle("is-ready",ready));
   const complete=states.filter(Boolean).length;
@@ -242,7 +242,7 @@
  sb.auth.onAuthStateChange((_event,session)=>renderAccount(session));
  let previewUrl=null;
  fileInput.addEventListener("change",async()=>{
-  const f=fileInput.files[0];progress.hidden=true;progress.value=0;
+  const f=fileInput.files[0];selectedVideoIsVertical=false;progress.hidden=true;progress.value=0;
   $("people-file-check").textContent="";
   if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
   const formatBytes=bytes=>bytes>=1024**3?(bytes/1024**3).toFixed(2)+" GB":bytes>=1024**2?(bytes/1024**2).toFixed(1)+" MB":(bytes/1024).toFixed(0)+" KB";
@@ -254,14 +254,14 @@
   updateReadiness();
   previewUrl=URL.createObjectURL(f);
   const probe=document.createElement("video");probe.preload="metadata";probe.onloadedmetadata=()=>{
-   const vertical=probe.videoHeight>probe.videoWidth;
+   const vertical=probe.videoHeight>probe.videoWidth;selectedVideoIsVertical=vertical;
    const duration=Number.isFinite(probe.duration)?Math.round(probe.duration):null;
    $("people-file-check").textContent=(vertical?"Vertical video detected":"This video appears horizontal; choose a vertical clip")+
     " · "+probe.videoWidth+" × "+probe.videoHeight+(duration===null?"":" · "+Math.floor(duration/60)+"m "+(duration%60)+"s");
    URL.revokeObjectURL(previewUrl);previewUrl=null;
    updateReadiness();
   };
-  probe.onerror=()=>{$("people-file-check").textContent="Video details could not be previewed. The file will still be checked when you submit.";if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}updateReadiness();};
+  probe.onerror=()=>{selectedVideoIsVertical=false;$("people-file-check").textContent="Video details could not be previewed. The file will still be checked when you submit.";if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}updateReadiness();};
   probe.src=previewUrl;
  });
  form.addEventListener("submit",async e=>{
