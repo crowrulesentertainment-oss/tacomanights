@@ -89,9 +89,9 @@
  }
  function renderUpcoming(rows){
   const now=Date.now();
-  const upcoming=(rows||[]).filter(x=>["planned","confirmed"].includes(x.status)&&new Date(x.starts_at).getTime()>=now).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
+  const upcoming=(rows||[]).filter(x=>["planned","confirmed"].includes(String(x.status||"").toLowerCase())&&Number.isFinite(new Date(x.starts_at).getTime())&&new Date(x.starts_at).getTime()>=now).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
   countdownTarget=upcoming[0]||null;drawCountdown();
-  $("upcoming-broadcasts").innerHTML=upcoming.length?upcoming.slice(0,6).map(x=>'<div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #ffffff18"><div><strong>'+esc(x.title)+'</strong><p class="countdown-note">'+esc(x.broadcast_type.toUpperCase())+' · '+esc(x.location_or_platform||"YouTube")+'</p></div><div style="text-align:right;color:#e39aa8;font-size:13px">'+esc(new Date(x.starts_at).toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}))+'</div></div>').join(""):'<p class="countdown-note">No additional broadcasts are currently scheduled. Check back for the next announcement.</p>';
+  $("upcoming-broadcasts").innerHTML=upcoming.length?upcoming.slice(0,6).map(x=>'<div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #ffffff18"><div><strong>'+esc(x.title)+'</strong><p class="countdown-note">'+esc(String(x.broadcast_type||'broadcast').toUpperCase())+' · '+esc(x.location_or_platform||"YouTube")+'</p></div><div style="text-align:right;color:#e39aa8;font-size:13px">'+esc(new Date(x.starts_at).toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}))+'</div></div>').join(""):'<p class="countdown-note">No additional broadcasts are currently scheduled. Check back for the next announcement.</p>';
  }
  async function load(){
   const [scheduleRes,liveRes]=await Promise.all([
