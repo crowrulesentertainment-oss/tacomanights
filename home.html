@@ -53,21 +53,41 @@
 @media(max-width:650px){.breaking-news-card{grid-template-columns:1fr;gap:12px;padding:21px}.breaking-news-card h2{font-size:2.5rem}}
 
 
-/* Two-slide hero rotation: 7 seconds per banner */
-.hero-rotator{position:relative;min-height:min(790px,calc(100svh - 82px));background:var(--bg);overflow:hidden}
+.skip-link{position:absolute;left:14px;top:-60px;z-index:2000;padding:10px 14px;background:var(--gold);color:#090a0e;font-weight:900}.skip-link:focus{top:12px}
+/* Refined rotating hero: accessible controls, stable sizing, cinematic alert slide */
+.hero-rotator{position:relative;min-height:min(790px,calc(100svh - 82px));background:#07080c;overflow:hidden;isolation:isolate}
 .hero-rotator>.hero-slide{display:none;min-height:min(790px,calc(100svh - 82px));}
 .hero-rotator>.hero-slide.is-active{display:flex;animation:hero-slide-in .55s ease both}
-.hero-rotator>.hero-alert-slide{align-items:center;padding:70px 0;background:radial-gradient(ellipse at 80% 45%,#8f1e3540,transparent 55%),linear-gradient(110deg,#090a10,#211019 65%,#090a10)}
-.hero-alert-slide .breaking-news-card{width:min(100%,1000px);margin:auto;grid-template-columns:220px 1fr;padding:clamp(24px,4vw,48px);box-shadow:0 24px 80px #0008}
-.hero-alert-slide .breaking-news-card h2{font-size:clamp(3rem,6vw,5.8rem)}
-.hero-alert-slide .breaking-news-card p{font-size:clamp(.95rem,1.4vw,1.1rem);line-height:1.8}
-.hero-slide-controls{position:absolute;z-index:8;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
-.hero-dot{width:34px;height:5px;padding:0;border:0;border-radius:10px;background:#ffffff65;cursor:pointer}
-.hero-dot.is-active{background:var(--gold);width:52px}
-@keyframes hero-slide-in{from{opacity:.25}to{opacity:1}}
-@media(max-width:650px){.hero-rotator,.hero-rotator>.hero-slide{min-height:650px}.hero-rotator>.hero-alert-slide{padding:48px 0 75px}.hero-alert-slide .breaking-news-card{grid-template-columns:1fr;gap:12px}.hero-alert-slide .breaking-news-card h2{font-size:clamp(2.8rem,13vw,4rem)}.hero-slide-controls{bottom:18px}}
-@media(prefers-reduced-motion:reduce){.hero-rotator>.hero-slide.is-active{animation:none}}
-
+.hero-rotator>.hero-alert-slide{align-items:center;justify-content:center;padding:70px 0 100px;background:radial-gradient(ellipse at 78% 45%,#9d203c55,transparent 52%),linear-gradient(115deg,#07080c 0%,#1b0c13 54%,#090b11 100%)}
+.hero-alert-slide:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08090d80,transparent 60%),repeating-linear-gradient(135deg,transparent 0 70px,#ffffff05 71px 72px)}
+.hero-alert-slide .breaking-news-card{position:relative;width:min(100%,1060px);margin:auto;grid-template-columns:minmax(180px,.65fr) 1.8fr;gap:clamp(20px,4vw,54px);padding:clamp(26px,5vw,58px);border:1px solid #df526a99;background:linear-gradient(135deg,#090a10f2,#171019ed);box-shadow:0 28px 90px #0009}
+.hero-alert-slide .breaking-news-label{font-size:.72rem}
+.hero-alert-slide .breaking-news-card h2{font-size:clamp(3rem,6.5vw,6rem);letter-spacing:-.025em;line-height:.84;margin:15px 0 20px}
+.hero-alert-slide .breaking-news-card p{font-size:clamp(.94rem,1.35vw,1.08rem);line-height:1.8}
+.hero-alert-slide .breaking-news-meta{font-size:.7rem;line-height:1.7}
+.hero-alert-slide .breaking-news-actions a{min-height:44px;align-items:center;transition:background .2s,border-color .2s}
+.hero-alert-slide .breaking-news-actions a:hover{background:#a51f39;border-color:#df526a}
+.hero-slide-controls{position:absolute;z-index:12;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 13px;border:1px solid #ffffff28;border-radius:40px;background:#07080dcc;backdrop-filter:blur(14px)}
+.hero-dots{display:flex;align-items:center;gap:8px}
+.hero-dot{width:22px;height:5px;padding:0;border:0;border-radius:10px;background:#ffffff55;cursor:pointer;transition:width .25s,background .25s}
+.hero-dot.is-active{width:38px;background:var(--gold)}
+.hero-arrow,.hero-pause{width:30px;height:30px;border:1px solid #ffffff40;border-radius:50%;background:#ffffff0b;color:#fff;cursor:pointer;font-size:1.15rem;line-height:1}
+.hero-arrow:hover,.hero-pause:hover{border-color:var(--gold);color:var(--gold)}
+.hero-pause{font-size:.78rem}
+.hero-slide-count{min-width:45px;color:#e5e6ea;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-align:center;font-variant-numeric:tabular-nums}
+.hero-slide-count i{color:var(--gold);font-style:normal;margin:0 3px}
+.hero-progress{position:absolute;z-index:11;left:0;right:0;bottom:0;height:3px;background:#ffffff18}
+.hero-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--red2),var(--gold))}
+.hero-rotator.is-rotating .hero-progress span{animation:hero-progress 7s linear forwards}
+.hero-scroll-cue{position:absolute;right:max(26px,calc((100vw - var(--max))/2));bottom:27px;display:flex;align-items:center;gap:10px;color:#c7cbd2;font-size:.58rem;font-weight:900;letter-spacing:.17em}
+.hero-scroll-cue span{width:22px;height:32px;border:1px solid #ffffff75;border-radius:14px;position:relative}
+.hero-scroll-cue span:after{content:"";position:absolute;top:6px;left:9px;width:2px;height:6px;background:var(--gold);animation:scroll-cue 1.5s ease-in-out infinite}
+@keyframes hero-slide-in{from{opacity:.3;transform:scale(1.008)}to{opacity:1;transform:scale(1)}}
+@keyframes hero-progress{from{width:0}to{width:100%}}
+@keyframes scroll-cue{0%,100%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:.2}}
+@media(max-width:780px){.hero-scroll-cue{display:none}}
+@media(max-width:650px){.hero-rotator,.hero-rotator>.hero-slide{min-height:680px}.hero-rotator>.hero-alert-slide{padding:35px 0 90px}.hero-alert-slide .breaking-news-card{grid-template-columns:1fr;gap:10px;padding:23px}.hero-alert-slide .breaking-news-card h2{font-size:clamp(2.65rem,13vw,4.2rem)}.hero-slide-controls{bottom:18px;gap:8px;padding:7px 10px}.hero-arrow,.hero-pause{width:27px;height:27px}.hero-dot{width:15px}.hero-dot.is-active{width:28px}.hero-slide-count{font-size:.57rem}}
+@media(prefers-reduced-motion:reduce){.hero-rotator>.hero-slide.is-active{animation:none}.hero-scroll-cue span:after{animation:none}}
 </style>
 <link rel="stylesheet" href="assets/css/platform.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -75,6 +95,7 @@
 <script src="assets/js/tacoma-data.js" defer></script><script src="assets/js/home-ticker.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <div class="topline" id="topline"></div>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
@@ -90,8 +111,8 @@
 <p class="eyebrow">CrowRules Entertainment presents · The 253 · Tacoma, Washington</p>
 <h1 data-section-title>YOUR CITY.<br><span>YOUR STORIES.</span><br>YOUR WORLD.</h1>
 <p>A community television network rooted in Tacoma and the 253. Real people, local stories, different perspectives, and conversations that bring us together.</p>
-<div class="actions"><a class="btn" href="#shows">Explore the shows ↗</a><a class="btn ghost" href="community.html">Be part of the story</a><a class="btn ghost" href="membership.html">Member sign in ↗</a><a class="btn ghost" href="production/remote-host/">Become a remote host ↗</a></div>
-</div><div class="wrap hero-foot"><span><strong>253 AT HEART.</strong> Open to the world.</span><span>Tacoma · Pierce County · South Sound</span></div></section>
+<div class="actions"><a class="btn" href="#shows">Explore the shows <span aria-hidden="true">↗</span></a><a class="btn ghost" href="community.html">Share your story <span aria-hidden="true">↗</span></a></div>
+</div><div class="wrap hero-foot"><span><strong>253 AT HEART.</strong> Open to the world.</span><span>Tacoma · Pierce County · South Sound</span></div><a class="hero-scroll-cue" href="#shows" aria-label="Scroll to explore the shows"><span></span> EXPLORE BELOW</a></section>
 <section class="breaking-news hero-slide hero-alert-slide" id="breaking-news" aria-labelledby="breaking-news-title" data-home-section="breaking-news" aria-hidden="true">
   <div class="wrap">
     <article class="breaking-news-card">
@@ -111,7 +132,7 @@
     </article>
   </div>
 </section>
-<div class="hero-slide-controls" aria-label="Banner controls"><button type="button" class="hero-dot is-active" aria-label="Show Tacoma Nights introduction" aria-pressed="true"></button><button type="button" class="hero-dot" aria-label="Show public safety alert" aria-pressed="false"></button></div>
+<div class="hero-slide-controls" aria-label="Featured banner controls"><button type="button" class="hero-arrow" data-slide-step="-1" aria-label="Previous banner">‹</button><div class="hero-dots"><button type="button" class="hero-dot is-active" aria-label="Show Tacoma Nights introduction" aria-pressed="true"></button><button type="button" class="hero-dot" aria-label="Show public safety alert" aria-pressed="false"></button></div><span class="hero-slide-count" aria-live="polite">01 <i>/</i> 02</span><button type="button" class="hero-arrow" data-slide-step="1" aria-label="Next banner">›</button><button type="button" class="hero-pause" aria-label="Pause banner rotation" aria-pressed="false">Ⅱ</button></div><div class="hero-progress" aria-hidden="true"><span></span></div>
 </div>
 <div class="ticker" id="homeTicker" aria-label="Tacoma Nights announcements"><div class="ticker-track" id="homeTickerTrack"><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="shows.html#show-tacoma-nights"><b class="ticker-label">◆ TACOMA NIGHTS</b><span class="ticker-message">Explore the show</span></a><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="shows.html#show-back-deck-live"><b class="ticker-label">◆ BACK DECK LIVE</b><span class="ticker-message">Explore the show</span></a><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="segments.html"><b class="ticker-label">◆ THE PEOPLE’S PERSPECTIVE</b><span class="ticker-message">Discover our segments</span></a><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="community.html"><b class="ticker-label">◆ LOCAL ROOTS · GLOBAL REACH</b><span class="ticker-message">Join the community</span></a></div></div>
 
@@ -160,7 +181,6 @@
 </script>
 
 <script>
-(()=>{const root=document.getElementById('heroRotator');if(!root)return;const slides=[...root.querySelectorAll('.hero-slide')],dots=[...root.querySelectorAll('.hero-dot')];if(slides.length<2)return;let current=0,timer;const show=(index)=>{current=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{const active=i===current;slide.classList.toggle('is-active',active);slide.setAttribute('aria-hidden',String(!active));});dots.forEach((dot,i)=>{const active=i===current;dot.classList.toggle('is-active',active);dot.setAttribute('aria-pressed',String(active));});};const restart=()=>{clearInterval(timer);timer=setInterval(()=>show(current+1),7000);};dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);restart();}));root.addEventListener('mouseenter',()=>clearInterval(timer));root.addEventListener('mouseleave',restart);root.addEventListener('focusin',()=>clearInterval(timer));root.addEventListener('focusout',restart);show(0);restart();})();
-</script>
+(()=>{const root=document.getElementById('heroRotator');if(!root)return;const slides=[...root.querySelectorAll('.hero-slide')],dots=[...root.querySelectorAll('.hero-dot')],count=root.querySelector('.hero-slide-count'),pause=root.querySelector('.hero-pause'),progress=root.querySelector('.hero-progress span');if(slides.length<2)return;const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;let current=0,timer=null,paused=!!reduced,remaining=7000,started=0;const setProgress=()=>{root.classList.remove('is-rotating');if(progress){progress.style.animation='none';void progress.offsetWidth;progress.style.animation='';}if(!paused){root.classList.add('is-rotating');}};const show=(index)=>{current=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{const active=i===current;slide.classList.toggle('is-active',active);slide.setAttribute('aria-hidden',String(!active));slide.inert=!active;});dots.forEach((dot,i)=>{const active=i===current;dot.classList.toggle('is-active',active);dot.setAttribute('aria-pressed',String(active));});if(count)count.innerHTML=String(current+1).padStart(2,'0')+' <i>/</i> '+String(slides.length).padStart(2,'0');setProgress();};const stop=()=>{if(timer){clearTimeout(timer);timer=null;}root.classList.remove('is-rotating');};const schedule=(delay=7000)=>{stop();if(paused||document.hidden)return;remaining=delay;started=Date.now();root.classList.add('is-rotating');timer=setTimeout(()=>{show(current+1);schedule(7000);},delay);};const setPaused=(value)=>{paused=value; if(pause){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Resume banner rotation':'Pause banner rotation');pause.setAttribute('aria-pressed',String(paused));}if(paused)stop();else schedule(remaining||7000);};dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);remaining=7000;schedule();}));root.querySelectorAll('[data-slide-step]').forEach(button=>button.addEventListener('click',()=>{show(current+Number(button.dataset.slideStep));remaining=7000;schedule();}));if(pause)pause.addEventListener('click',()=>setPaused(!paused));root.addEventListener('mouseenter',()=>{if(timer){remaining=Math.max(500,remaining-(Date.now()-started));stop();}});root.addEventListener('mouseleave',()=>schedule(remaining));root.addEventListener('focusin',()=>{if(timer){remaining=Math.max(500,remaining-(Date.now()-started));stop();}});root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))schedule(remaining);});root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(current+1);schedule();}else if(e.key==='ArrowLeft'){show(current-1);schedule();}});document.addEventListener('visibilitychange',()=>document.hidden?stop():schedule(remaining));show(0);setPaused(paused);})();</script>
 <script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
 </body></html>
