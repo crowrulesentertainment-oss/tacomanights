@@ -44,5 +44,6 @@ $("g39-budget-form").addEventListener("submit",async e=>{e.preventDefault();cons
 $("g39-outcome-form").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget;const {error}=await db.from("tn_gov_budget_outcomes_39").upsert({budget_id:v(f,"budget_id"),proposal_id:v(f,"proposal_id"),approved_amount:Number(v(f,"approved_amount")),outcome_status:v(f,"outcome_status"),public_rationale:v(f,"public_rationale"),published_by:user.id,published_at:new Date().toISOString()},{onConflict:"budget_id,proposal_id"});say(error?"Outcome could not be published: "+error.message:"Public funding outcome published.");if(!error)await load()});
 db.auth.onAuthStateChange(()=>setTimeout(load,0));load();
 })();
-</script><script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
+</script><script src="assets/js/platform-shell.js" defer></script>
+<script src="assets/js/site-navigation.js?v=20261219-4" defer></script>
 </body></html>
