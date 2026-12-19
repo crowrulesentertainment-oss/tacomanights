@@ -126,6 +126,42 @@
 @media(max-width:540px){.youth-feature-grid,.youth-collection-grid,.youth-contributor-roles{grid-template-columns:1fr}.youth-destination,.youth-collections,.youth-contributor{padding:72px 18px}}
 @media(prefers-reduced-motion:reduce){.youth-collection-grid a{transition:none}}
 
+
+/* Youth newsroom, topic explorer and creator field guide */
+.youth-newsroom,.youth-topic-explorer,.youth-media-literacy{padding:94px 24px;background:#090b11;color:#f7f3ef}
+.youth-newsroom-inner,.youth-topic-inner,.youth-media-inner{max-width:1180px;margin:auto}
+.youth-newsroom-head{display:flex;align-items:end;justify-content:space-between;gap:30px}
+.youth-newsroom h2,.youth-topic-explorer h2,.youth-media-literacy h2{font-size:clamp(2.5rem,5.8vw,5.3rem);line-height:.95;letter-spacing:-.055em;margin:18px 0}
+.youth-newsroom h2 em{font-style:normal;color:#d24b62}
+.youth-newsroom-head>p{max-width:430px;color:#c9c5cb;line-height:1.7}
+.youth-newsroom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:38px}
+.youth-newsroom-grid article{position:relative;min-height:260px;padding:25px;background:linear-gradient(145deg,#191c26,#101219);border:1px solid #30333e;border-radius:14px}
+.youth-newsroom-number{font-size:2.6rem;font-weight:950;color:#d24b62;letter-spacing:-.08em}
+.youth-newsroom-grid h3{font-size:1.4rem;margin:18px 0 8px}
+.youth-newsroom-grid p{color:#c9c5cb;line-height:1.65}
+.youth-newsroom-grid small{position:absolute;bottom:20px;left:25px;color:#e8c27e;font-weight:900;letter-spacing:.1em;font-size:.65rem}
+.youth-topic-explorer{background:#12151e}
+.youth-topic-intro{color:#c9c5cb;max-width:720px;line-height:1.65}
+.youth-topic-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0}
+.youth-topic-tabs button{border:1px solid #55515e;border-radius:30px;padding:10px 16px;color:#f4eff4;background:transparent;cursor:pointer}
+.youth-topic-tabs button.is-active{background:#b52e49;border-color:#b52e49}
+.youth-topic-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.youth-topic-cards button{text-align:left;display:flex;flex-direction:column;gap:11px;min-height:170px;padding:19px;background:#1a1d27;border:1px solid #373945;border-radius:12px;color:#f8f4f5;cursor:pointer}
+.youth-topic-cards button:hover,.youth-topic-cards button:focus-visible{border-color:#e8c27e;outline:none}
+.youth-topic-cards b{font-size:1rem}
+.youth-topic-cards span{color:#c9c5cb;line-height:1.5}
+.youth-topic-cards i{margin-top:auto;color:#e8c27e;font-style:normal;font-size:.8rem;font-weight:850}
+.youth-topic-cards button[hidden]{display:none}
+.youth-topic-feedback{font-size:.85rem;color:#e8c27e;margin-top:18px}
+.youth-media-literacy{background:radial-gradient(ellipse at 10% 20%,#25202b,#0a0c12 65%)}
+.youth-media-inner{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.youth-media-inner>div:first-child>p:not(.youth-kicker){color:#c9c5cb;line-height:1.7;max-width:440px}
+.youth-guide-list details{border-bottom:1px solid #393641;padding:17px 0}
+.youth-guide-list summary{cursor:pointer;font-weight:850;font-size:1.05rem}
+.youth-guide-list details p{color:#c9c5cb;line-height:1.7;margin:12px 0 2px}
+@media(max-width:900px){.youth-newsroom-grid{grid-template-columns:repeat(2,1fr)}.youth-topic-cards{grid-template-columns:repeat(2,1fr)}.youth-media-inner{grid-template-columns:1fr;gap:28px}}
+@media(max-width:560px){.youth-newsroom,.youth-topic-explorer,.youth-media-literacy{padding:70px 18px}.youth-newsroom-head{display:block}.youth-newsroom-grid,.youth-topic-cards{grid-template-columns:1fr}.youth-newsroom-grid article{min-height:220px}}
+
 </style>
 <style>
 /* Youth-forward visual refresh: editorial energy layered over real Lakewood imagery. */
@@ -295,6 +331,54 @@
 <section class="youth-how" aria-labelledby="youth-how-title"><p class="youth-kicker">YOUR IDEA CAN BECOME A CONVERSATION</p><h2 id="youth-how-title">HOW TO TAKE PART.</h2><div class="youth-how-grid"><article class="youth-how-card"><span>01 / SHARE</span><h3>Send an idea</h3><p>Submit a question, topic suggestion, youth spotlight nomination or a thought you would like the team to consider.</p></article><article class="youth-how-card"><span>02 / REVIEW</span><h3>Production checks it</h3><p>The Tacoma Nights team reviews messages for relevance, safety and privacy. Sending an idea does not guarantee publication.</p></article><article class="youth-how-card"><span>03 / CREATE</span><h3>Build the conversation</h3><p>Selected ideas may inspire a future question, interview, roundtable or segment. The team will decide what is suitable to produce.</p></article></div></section>
 <section class="youth-faq" aria-labelledby="youth-faq-title"><div class="youth-faq-inner"><p class="youth-kicker">GOOD TO KNOW</p><h2 id="youth-faq-title">A FEW QUICK ANSWERS.</h2><details><summary>Do I have to be from Lakewood?</summary><p>No. Lakewood and the 253 are the segment’s home base, and ideas from young people across the wider South Sound are welcome.</p></details><details><summary>Will my message automatically appear on the website or in a show?</summary><p>No. Messages go to the production inbox for review. Nothing is published automatically, and the team may contact you if it needs clarification.</p></details><details><summary>Can I share someone else’s story or photo?</summary><p>Only share material you have permission to use. Do not submit another person’s private information, image or recording without their permission.</p></details><details><summary>What should I leave out?</summary><p>Do not include home addresses, school schedules, phone numbers, passwords, private account details or other information that could identify or locate you.</p></details></div></section>
 <section class="youth-host"><div class="youth-host-badge">TP</div><div><p class="youth-kicker">MEET THE SEGMENT HOST</p><h2>TRITON PETERSON</h2><p>Lakewood, Washington · The 253</p><p>Triton brings a young voice to Tacoma Nights, sharing perspectives shaped by life in the South Sound and the experiences of his generation.</p></div></section>
+
+
+<section class="youth-newsroom" id="youth-newsroom" aria-labelledby="youth-newsroom-title">
+ <div class="youth-newsroom-inner">
+  <div class="youth-newsroom-head"><div><p class="youth-kicker">THE YOUTH NEWSROOM</p><h2 id="youth-newsroom-title">FIND THE STORY.<br><em>SHAPE THE CONVERSATION.</em></h2></div><p>Explore practical ways to turn an observation, question or local discovery into a thoughtful media idea.</p></div>
+  <div class="youth-newsroom-grid">
+   <article><span class="youth-newsroom-number">01</span><h3>NOTICE</h3><p>What is changing around you? Look for a local project, shared experience, question or perspective that deserves attention.</p><small>START WITH CURIOSITY</small></article>
+   <article><span class="youth-newsroom-number">02</span><h3>ASK</h3><p>Build open-ended questions. Avoid assumptions, leading language and questions that pressure someone to reveal private information.</p><small>MAKE ROOM FOR ANSWERS</small></article>
+   <article><span class="youth-newsroom-number">03</span><h3>CHECK</h3><p>Separate what you know from what you think. Confirm names, dates and claims; ask permission before using someone's story or image.</p><small>BE ACCURATE & FAIR</small></article>
+   <article><span class="youth-newsroom-number">04</span><h3>CREATE</h3><p>Choose a format: interview, roundtable, spotlight, explainer or short question. A strong idea can start small.</p><small>MAKE IT YOUR OWN</small></article>
+  </div>
+ </div>
+</section>
+<section class="youth-topic-explorer" id="youth-topic-explorer" aria-labelledby="youth-topic-title">
+ <div class="youth-topic-inner">
+  <p class="youth-kicker">INTERACTIVE COMMUNITY PARTICIPATION</p><h2 id="youth-topic-title">WHAT SHOULD WE TALK ABOUT?</h2>
+  <p class="youth-topic-intro">Choose an area to explore sample prompts. Select one to bring it into your conversation pitch.</p>
+  <div class="youth-topic-tabs" role="group" aria-label="Filter conversation prompts">
+   <button type="button" class="is-active" data-youth-filter="all" aria-pressed="true">All ideas</button>
+   <button type="button" data-youth-filter="school" aria-pressed="false">School & life</button>
+   <button type="button" data-youth-filter="culture" aria-pressed="false">Culture & tech</button>
+   <button type="button" data-youth-filter="community" aria-pressed="false">The 253</button>
+   <button type="button" data-youth-filter="future" aria-pressed="false">Future</button>
+  </div>
+  <div class="youth-topic-cards" id="youth-topic-cards">
+   <button type="button" data-category="school" data-topic="School and everyday life" data-question="What makes it easier for students to feel supported and included?"><b>School & belonging</b><span>What makes students feel supported and included?</span><i>Use this prompt ↗</i></button>
+   <button type="button" data-category="school" data-topic="Friendships and relationships" data-question="How do friendships change as people grow and discover who they are?"><b>Friendships & growing up</b><span>How do friendships change as people grow?</span><i>Use this prompt ↗</i></button>
+   <button type="button" data-category="culture" data-topic="Technology and digital culture" data-question="How can young people make social media work better for their wellbeing?"><b>Digital life</b><span>How can social media better support wellbeing?</span><i>Use this prompt ↗</i></button>
+   <button type="button" data-category="culture" data-topic="Music, arts and entertainment" data-question="Which local creative voices deserve a bigger audience?"><b>Creative voices</b><span>Which local creators deserve a bigger audience?</span><i>Use this prompt ↗</i></button>
+   <button type="button" data-category="community" data-topic="Community and the 253" data-question="What local place or project makes a positive difference for young people?"><b>253 community</b><span>What local project makes a difference?</span><i>Use this prompt ↗</i></button>
+   <button type="button" data-category="community" data-topic="Youth leadership and volunteering" data-question="What would make it easier for teens to get involved in community projects?"><b>Youth leadership</b><span>How can teens get involved locally?</span><i>Use this prompt ↗</i></button>
+   <button type="button" data-category="future" data-topic="Goals, careers and the future" data-question="What real-world skill should every young person have a chance to learn?"><b>Skills for tomorrow</b><span>What real-world skill should everyone learn?</span><i>Use this prompt ↗</i></button>
+   <button type="button" data-category="future" data-topic="Goals, careers and the future" data-question="What does a successful and meaningful future look like to young people?"><b>Defining success</b><span>What does a meaningful future look like?</span><i>Use this prompt ↗</i></button>
+  </div>
+  <p class="youth-topic-feedback" id="youth-topic-feedback" aria-live="polite">Showing all conversation starters.</p>
+ </div>
+</section>
+<section class="youth-media-literacy" id="youth-media-literacy" aria-labelledby="youth-media-title">
+ <div class="youth-media-inner"><div><p class="youth-kicker">CREATE WITH CONFIDENCE</p><h2 id="youth-media-title">THE CREATOR'S FIELD GUIDE.</h2><p>Good media is not about having the loudest voice. It is about listening carefully, asking better questions and treating people fairly.</p></div>
+  <div class="youth-guide-list">
+   <details><summary>Interviewing someone</summary><p>Introduce the topic, ask one question at a time, listen without interrupting and let people pass on a question. Confirm how they want to be identified before recording.</p></details>
+   <details><summary>Recording audio or video</summary><p>Choose a quiet, well-lit space. Check framing and sound before beginning. Do not record people who have not agreed to participate.</p></details>
+   <details><summary>Sharing a personal experience</summary><p>You decide what to share. You can keep details general, skip a question or stop participating. Avoid disclosing private information about yourself or others.</p></details>
+   <details><summary>Using facts, photos and music</summary><p>Check facts against reliable sources. Use images, music and clips only when you have permission or the rights to use them; credit sources where appropriate.</p></details>
+   <details><summary>Disagreeing respectfully</summary><p>Challenge ideas rather than attacking people. Make space for different experiences and correct mistakes when you learn something new.</p></details>
+  </div>
+ </div>
+</section>
 
 <section class="youth-destination" id="youth-destination" aria-labelledby="youth-destination-title">
  <div class="youth-destination-inner">
