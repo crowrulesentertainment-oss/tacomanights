@@ -94,7 +94,7 @@
     .tn-brand-mark{width:40px;height:40px;display:grid;place-items:center;border:1px solid #d3b276aa;border-radius:50%;color:#d3b276;font-size:1.2rem}
     .tn-brand-copy small{display:block;margin-top:6px;color:#d3b276;font:800 .48rem "DM Sans",Arial,sans-serif;letter-spacing:.15em}
     .tn-menu-toggle{display:none;margin-left:auto;min-height:42px;padding:9px 13px;border:1px solid #d3b27688;border-radius:6px;background:#111720;color:#fff;font:900 .68rem "DM Sans",Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
-    .tn-nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.35vw,7px);flex:1 1 auto;min-width:0}
+    .tn-nav-links{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:clamp(3px,.35vw,7px);flex:0 1 auto;min-width:0}
     .tn-nav-links>a,.tn-nav-group>summary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px clamp(7px,.65vw,11px);border:1px solid transparent;border-radius:6px;color:#e0e2e7;text-decoration:none;font:900 .61rem "DM Sans",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;cursor:pointer;list-style:none}
     .tn-nav-group{position:relative;flex:0 0 auto}.tn-nav-group>summary::-webkit-details-marker{display:none}.tn-nav-group>summary:after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid #d3b276;border-bottom:1.5px solid #d3b276;transform:rotate(45deg) translateY(-2px);transition:transform .18s}.tn-nav-group[open]>summary:after{transform:rotate(225deg) translate(-1px,-1px)}
     .tn-nav-group[open]>summary,.tn-nav-group>summary:hover,.tn-nav-links>a:hover{background:#ffffff0c;border-color:#ffffff30;color:#e4c68e}
@@ -186,7 +186,14 @@
       const {data,error}=await db.from('tn_public_navigation_items').select('group_name,label,url,sort_order,is_enabled').eq('is_enabled',true).order('sort_order',{ascending:true});
       if(error || !data?.length) return;
       const grouped=new Map();
-      data.forEach(item=>{ if(!grouped.has(item.group_name)) grouped.set(item.group_name,[]); grouped.get(item.group_name).push([item.label,item.url]); });
+      data.forEach(item=>{
+        const groupName=String(item.group_name||'').trim().toLowerCase();
+        const label=String(item.label||'').trim().toLowerCase();
+        const href=String(item.url||'').trim().toLowerCase().split('?')[0].replace(/^\\/+/, '');
+        if (groupName === 'watch' && (label === 'tacoma nights' || label === 'back deck live' || href === 'tacomanights' || href === 'back-deck-live' || href.includes('tacomanights') || href.includes('back-deck-live'))) return;
+        if(!grouped.has(item.group_name)) grouped.set(item.group_name,[]);
+        grouped.get(item.group_name).push([item.label,item.url]);
+      });
       groups=[...grouped.entries()]; renderNavigation();
     } catch(error) { console.warn('Tacoma Nights navigation fallback active:',error); }
   }
