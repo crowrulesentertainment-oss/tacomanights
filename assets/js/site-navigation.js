@@ -87,6 +87,23 @@ globalHeaderStyle.textContent=`
 @media(prefers-reduced-motion:reduce){.site-header *{animation:none!important;transition:none!important}}
 `;
 
+
+/* Header alignment refinement: keep account actions at the far right. */
+.site-header>.nav,.site-header>.wrap.nav{justify-content:flex-start;gap:10px 16px}
+.site-header .nav-links{flex:0 1 auto;margin-left:auto;justify-content:flex-end}
+.site-header .tn-member-nav{flex:0 0 auto;margin-left:auto!important}
+.site-header .nav-links>.tn-cta{margin-right:0}
+@media(min-width:1121px) and (max-width:1450px){
+ .site-header>.nav,.site-header>.wrap.nav{gap:7px 10px}
+ .site-header .brand{font-size:1.16rem}
+ .site-header .nav-links>a,.site-header .tn-nav-group>summary{padding-inline:6px;font-size:.55rem}
+ .site-header .tn-member-nav a,.site-header .tn-member-nav button{padding-inline:8px;font-size:.54rem}
+}
+@media(min-width:1121px) and (max-width:1260px){
+ .site-header .tn-member-nav{gap:4px}
+ .site-header .tn-member-nav a,.site-header .tn-member-nav button{padding-inline:6px;font-size:.51rem}
+}
+
 document.head.append(globalHeaderStyle);
 const setHeaderOffset=()=>{const h=header?.getBoundingClientRect().height||72;document.documentElement.style.setProperty('--tn-header-height',Math.round(h)+'px')};
 setHeaderOffset();window.addEventListener('resize',setHeaderOffset,{passive:true});
