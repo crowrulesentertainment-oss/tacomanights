@@ -107,8 +107,10 @@
       const authUpload=await fetch(CROW_URL+"/functions/v1/tacoma-community-media",{method:"POST",headers:{"Content-Type":"application/json","apikey":CROW_KEY,"Authorization":"Bearer "+currentSession.access_token},body:JSON.stringify({filename:file.name,mime_type:mime,file_size:file.size})});
       const uploadInfo=await authUpload.json();if(!authUpload.ok)throw new Error(uploadInfo.error||"Could not authorize media upload.");
       $("post-status").textContent="Uploading "+file.name+"...";
-      const {error:uploadError}=await mediaDb.storage.from(uploadInfo.bucket).uploadToSignedUrl(uploadInfo.path,uploadInfo.token,file,{contentType:mime,upsert:false});
-      if(uploadError)throw uploadError;
+      const signedPath=uploadInfo.path.split("/").map(encodeURIComponent).join("/");
+      const signedUrl=CROW_URL+"/storage/v1/object/upload/sign/"+encodeURIComponent(uploadInfo.bucket)+"/"+signedPath+"?token="+encodeURIComponent(uploadInfo.token);
+      const uploadResponse=await fetch(signedUrl,{method:"POST",headers:{"apikey":CROW_KEY,"Content-Type":mime,"x-upsert":"false"},body:file});
+      if(!uploadResponse.ok){let detail="";try{const result=await uploadResponse.json();detail=result.message||result.error||""}catch{}throw new Error(detail||"Media upload failed ("+uploadResponse.status+").");}
       const {data:urlData}=mediaDb.storage.from(uploadInfo.bucket).getPublicUrl(uploadInfo.path);
       attachments.push({url:urlData.publicUrl,storage_path:uploadInfo.path,type:mime.startsWith("video/")?"video":"image",mime_type:mime,name:file.name,size:file.size});
      }
