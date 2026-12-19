@@ -18,6 +18,8 @@
     const link = document.createElement("a");
     link.className = "ticker-item";
     link.href = safeTickerUrl(item.link_url);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
     link.setAttribute("aria-label", "Open " + escapeText(item.message || item.label || "Tacoma Nights announcement"));
     const label = document.createElement("b");
     label.className = "ticker-label";
