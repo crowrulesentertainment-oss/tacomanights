@@ -34,6 +34,9 @@ globalHeaderStyle.textContent=`
 .site-header .tn-nav-group{position:relative}
 .site-header .tn-nav-drop{position:absolute;top:calc(100% + 5px);left:0;min-width:225px;max-width:300px;max-height:min(65vh,520px);overflow:auto}
 .site-header .tn-member-nav{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:0 0 0 5px}
+.site-header .nav-links>.tn-live{margin-left:auto}
+.site-header .nav-links>.tn-cta{margin-left:4px}
+.site-header .nav-links>.tn-member-nav{margin-left:5px}
 .site-header .tn-member-nav a,.site-header .tn-member-nav button{min-height:36px;padding:8px 11px;font-size:.6rem}
 @media(max-width:1120px){
  .site-header>.nav,.site-header>.wrap.nav{min-height:72px;flex-wrap:wrap}
@@ -44,6 +47,8 @@ globalHeaderStyle.textContent=`
  .site-header .tn-nav-drop{position:static;width:100%;max-width:none;min-width:0;max-height:none;overflow:visible;background:#111923;border:0;border-left:2px solid #a51f39;box-shadow:none;padding:5px 8px 10px 15px}
  .site-header .tn-nav-drop a{padding:11px 12px;font-size:.78rem}
  .site-header .nav-links .tn-live,.site-header .nav-links .tn-cta{justify-content:center;margin-top:6px}
+ .site-header .nav-links>.tn-live{margin-left:0}
+ .site-header .nav-links>.tn-member-nav{margin-left:0}
  .site-header .tn-member-nav{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:10px 0 0;padding-top:14px;border-top:1px solid #ffffff24}
  .site-header .tn-member-nav a,.site-header .tn-member-nav button{width:100%;min-height:44px;font-size:.7rem}
  .site-header .tn-member-nav .tn-member-hub,.site-header .tn-member-nav .tn-member-signout{grid-column:1/-1}
