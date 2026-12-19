@@ -6,6 +6,7 @@
   const root = new URL('../../', script.src);
   const pagePath = location.pathname.split('/').filter(Boolean).pop() || 'index.html';
   const url = (path) => path.startsWith('mailto:') ? path : new URL(path, root).href;
+  const isCurrentPage = (path) => { if (path.startsWith('mailto:')) return false; const target = new URL(path, root); const normalize = value => value.endsWith('/') ? value.slice(0, -1) : value; return normalize(target.pathname) === normalize(location.pathname); };
 
   const defaultGroups = [
     ['Watch', [['Tacoma Nights','home.html#shows'],['Back Deck Live','shows.html'],['Episode Archive','episodes.html'],['Live Center','live.html'],['Newsroom','newsroom.html']]],
@@ -40,17 +41,15 @@
     <button class="tn-signout" type="button" hidden>Sign out</button>`;
 
   function renderNavigation() {
-    const home = `<a class="tn-home-link" href="${url('home.html')}" ${pagePath === 'home.html' || pagePath === 'index.html' ? 'aria-current="page"' : ''}>Home</a>`;
+    const home = `<a class="tn-home-link" href="${url('home.html')}" ${isCurrentPage('home.html') || isCurrentPage('index.html') ? 'aria-current="page"' : ''}>Home</a>`;
     const menus = groups.map(([name, items]) => {
-      const active = items.some(([, href]) => href.split(/[?#]/)[0].split('/').pop() === pagePath);
-      return `<details class="tn-nav-group" ${active ? 'data-current="true"' : ''}>
+      return `<details class="tn-nav-group">
         <summary>${name}</summary>
-        <div class="tn-nav-dropdown">${items.map(([label, href]) => `<a href="${url(href)}" ${href.split(/[?#]/)[0].split('/').pop() === pagePath ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</div>
+        <div class="tn-nav-dropdown">${items.map(([label, href]) => `<a href="${url(href)}" ${isCurrentPage(href) ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</div>
       </details>`;
     }).join('');
     nav.innerHTML = home + menus +
-      `<a class="tn-live-link" href="${url('live.html')}" ${pagePath === 'live.html' ? 'aria-current="page"' : ''}><span aria-hidden="true">●</span> LIVE</a>
-       <a class="tn-get-involved" href="${url('community.html')}">Get involved <span aria-hidden="true">↗</span></a>`;
+      `<a class="tn-get-involved" href="${url('community.html')}">Get involved <span aria-hidden="true">↗</span></a>`;
     nav.append(memberNav);
     nav.querySelectorAll('.tn-nav-group').forEach(group => {
       const summary = group.querySelector('summary');
@@ -90,18 +89,17 @@
     .tn-nav-links>a,.tn-nav-group>summary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:39px;padding:8px 9px;border:1px solid transparent;border-radius:6px;color:#e0e2e7;text-decoration:none;font:900 .61rem "DM Sans",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;cursor:pointer;list-style:none}
     .tn-nav-group{position:relative;flex:0 0 auto}.tn-nav-group>summary::-webkit-details-marker{display:none}.tn-nav-group>summary:after{content:"▾";color:#d3b276;font-size:.7rem}
     .tn-nav-group[open]>summary,.tn-nav-group>summary:hover,.tn-nav-links>a:hover{background:#ffffff0c;border-color:#ffffff30;color:#e4c68e}
-    .tn-nav-group[data-current=true]>summary,.tn-nav-links>a[aria-current=page]{color:#e4c68e;border-color:#d3b27670;background:#d3b2760d}
+    .tn-nav-links>a[aria-current=page],.tn-nav-dropdown a[aria-current=page]{color:#e4c68e!important;border-color:#d3b27670!important;background:#d3b2760d!important}
     .tn-nav-dropdown{position:absolute;top:calc(100% + 8px);left:0;z-index:1900;display:grid;gap:3px;min-width:235px;max-width:310px;max-height:min(68vh,560px);overflow:auto;padding:8px;background:#0d1119;border:1px solid #ffffff28;border-top:2px solid #a51f39;box-shadow:0 20px 50px #000b}
     .tn-nav-dropdown a{display:flex;align-items:center;min-height:39px;padding:9px 12px;border-radius:5px;color:#dce0e7;text-decoration:none;font-size:.76rem;font-weight:700;line-height:1.35}
     .tn-nav-dropdown a:hover,.tn-nav-dropdown a[aria-current=page]{background:#a51f3933;color:#fff}
-    .tn-nav-links>.tn-live-link{background:#a51f39;border-color:#df526a;color:#fff;padding-inline:13px}
     .tn-nav-links>.tn-get-involved{border-color:#d3b27688;color:#e4c68e;margin-left:2px}
     .tn-member-nav{display:inline-flex;align-items:center;gap:6px;margin-left:5px;flex:0 0 auto}
     .tn-member-nav a,.tn-member-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:37px;padding:7px 10px;border:1px solid #d3b27680;border-radius:6px;background:transparent;color:#f4f1eb;text-decoration:none;font:900 .58rem "DM Sans",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
     .tn-member-nav .tn-join{background:#a51f39;border-color:#df526a;color:white}.tn-member-nav .tn-member-hub{color:#e4c68e}.tn-member-nav [hidden]{display:none!important}
     .tn-site-header a:focus-visible,.tn-site-header button:focus-visible,.tn-site-header summary:focus-visible{outline:2px solid #e4c68e;outline-offset:3px}
     .tn-skip-link{position:fixed;top:10px;left:10px;z-index:4000;transform:translateY(-160%);padding:12px 16px;background:#fff;color:#090b10;border-radius:5px;font-weight:900}.tn-skip-link:focus{transform:translateY(0)}
-    @media(max-width:1320px){.tn-header-inner{width:min(100% - 32px,1000px);flex-wrap:wrap;min-height:72px;padding:9px 0}.tn-menu-toggle{display:inline-flex;align-items:center;gap:10px}.tn-nav-links{display:none;position:fixed;top:var(--tn-header-height,72px);left:0;right:0;bottom:0;z-index:1900;overflow:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;padding:18px max(18px,calc((100% - 760px)/2)) 32px;background:rgba(7,10,16,.99);border-top:1px solid #ffffff25}.tn-nav-links.open{display:flex}.tn-nav-links>a,.tn-nav-group,.tn-nav-group>summary{width:100%;justify-content:space-between;min-height:46px;padding:12px 14px;font-size:.76rem}.tn-nav-dropdown{position:static;min-width:0;max-width:none;max-height:none;overflow:visible;width:100%;padding:5px 8px 10px 15px;background:#111923;border:0;border-left:2px solid #a51f39;box-shadow:none}.tn-nav-dropdown a{min-height:42px;font-size:.8rem}.tn-nav-links>.tn-live-link,.tn-nav-links>.tn-get-involved{justify-content:center;margin-top:5px}.tn-member-nav{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:12px 0 0;padding-top:14px;border-top:1px solid #ffffff25}.tn-member-nav a,.tn-member-nav button{width:100%;min-height:44px;font-size:.7rem}.tn-member-nav .tn-member-hub,.tn-member-nav .tn-signout{grid-column:1/-1}}
+    @media(max-width:1320px){.tn-header-inner{width:min(100% - 32px,1000px);flex-wrap:wrap;min-height:72px;padding:9px 0}.tn-menu-toggle{display:inline-flex;align-items:center;gap:10px}.tn-nav-links{display:none;position:fixed;top:var(--tn-header-height,72px);left:0;right:0;bottom:0;z-index:1900;overflow:auto;overscroll-behavior:contain;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;padding:18px max(18px,calc((100% - 760px)/2)) 32px;background:rgba(7,10,16,.99);border-top:1px solid #ffffff25}.tn-nav-links.open{display:flex}.tn-nav-links>a,.tn-nav-group,.tn-nav-group>summary{width:100%;justify-content:space-between;min-height:46px;padding:12px 14px;font-size:.76rem}.tn-nav-dropdown{position:static;min-width:0;max-width:none;max-height:none;overflow:visible;width:100%;padding:5px 8px 10px 15px;background:#111923;border:0;border-left:2px solid #a51f39;box-shadow:none}.tn-nav-dropdown a{min-height:42px;font-size:.8rem}.tn-nav-links>.tn-get-involved{justify-content:center;margin-top:5px}.tn-member-nav{display:grid;grid-template-columns:1fr 1fr;width:100%;margin:12px 0 0;padding-top:14px;border-top:1px solid #ffffff25}.tn-member-nav a,.tn-member-nav button{width:100%;min-height:44px;font-size:.7rem}.tn-member-nav .tn-member-hub,.tn-member-nav .tn-signout{grid-column:1/-1}}
     @media(max-width:560px){.tn-header-inner{width:calc(100% - 26px);min-height:68px}.tn-brand{font-size:1.12rem;gap:8px}.tn-brand-mark{width:35px;height:35px}.tn-brand-copy small{font-size:.44rem}.tn-menu-toggle{padding:9px 10px;font-size:.62rem}}
     @media(prefers-reduced-motion:reduce){.tn-site-header *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
   `;
