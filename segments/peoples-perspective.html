@@ -198,7 +198,7 @@
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
 <script>
 (()=>{
- const sb=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-");
+ const sb=window.TACOMA_SUPABASE;\n if(!sb){console.error("Tacoma Nights Supabase client is unavailable.");return;}
  const $=id=>document.getElementById(id);
  $("people-random-video").title="The People’s Perspective — Tacoma Nights premiere";
  const form=$("people-video-form"),status=$("people-form-status"),button=$("people-submit-button"),progress=$("people-upload-progress"),fileInput=$("people-video-file"),fileHint=$("people-file-hint");
