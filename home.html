@@ -357,7 +357,7 @@ section.content{scroll-margin-top:100px}
  const current=rotator.querySelector('[data-hero-current]');
  const pause=rotator.querySelector('[data-hero-pause]');
  const progress=rotator.querySelector('.hero-progress span');
- let index=0, paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches, timer=null;
+ let index=0, paused=false, timer=null;
  const show=(next)=>{
    index=(next+slides.length)%slides.length;
    slides.forEach((slide,i)=>{const active=i===index;slide.classList.toggle('is-active',active);slide.setAttribute('aria-hidden',String(!active));});
@@ -379,10 +379,12 @@ section.content{scroll-margin-top:100px}
    if(paused){stop();rotator.classList.remove('is-rotating');}
    else start();
  });
- rotator.addEventListener('mouseenter',()=>{if(!paused)stop();});
- rotator.addEventListener('mouseleave',()=>{if(!paused)start();});
- rotator.addEventListener('focusin',stop);
- rotator.addEventListener('focusout',()=>{if(!paused)start();});
+ // Keep the three-slide banner rotating on a fixed 7-second interval.
+ // Pointer hover and keyboard focus do not interrupt automatic rotation.
+ document.addEventListener('visibilitychange',()=>{
+   if(document.hidden)stop();
+   else if(!paused)start();
+ });
  show(0);start();
 })();
 </script>
