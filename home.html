@@ -239,13 +239,22 @@ section.content{scroll-margin-top:100px}
 @media(prefers-reduced-motion:reduce){.hero-rotator>.hero-slide.is-active{animation:none}}
 
 
-/* FINAL HERO ROTATOR VISIBILITY: exactly one slide is visible at a time */
-#heroRotator{position:relative;display:block;overflow:hidden}
-#heroRotator>[data-slide]{display:none!important}
-#heroRotator>[data-slide].is-active{display:flex!important}
-#heroRotator>.hero-slide-controls,
-#heroRotator>.hero-progress{display:flex}
-#heroRotator>.hero-progress{display:block}
+/* HERO ROTATOR HARDENING: one full-width slide, with controls outside the slide stack */
+#heroRotator{position:relative;display:block;width:100%;min-height:clamp(620px,calc(100svh - 82px),760px);overflow:hidden;isolation:isolate}
+#heroRotator>[data-slide]{display:none!important;position:relative;flex:0 0 100%;width:100%;min-width:0}
+#heroRotator>[data-slide].is-active{display:flex!important;flex-direction:column}
+#heroRotator>.hero-slide-controls{display:flex!important}
+#heroRotator>.hero-progress{display:block!important}
+#heroRotator .hero-slide[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+#heroRotator .hero-slide[aria-hidden="false"]{visibility:visible;pointer-events:auto}
+#heroRotator .hero-alert-slide{align-items:center;justify-content:center}
+#heroRotator .hero-remote-slide{justify-content:center}
+#heroRotator .hero-progress span{width:0}
+@media(max-width:650px){#heroRotator{min-height:680px}}
+@media(prefers-reduced-motion:reduce){
+ #heroRotator>.hero-slide.is-active{animation:none!important}
+ #heroRotator .hero-progress span{animation:none!important}
+}
 
 </style>
 <link rel="stylesheet" href="assets/css/platform.css">
@@ -361,40 +370,62 @@ section.content{scroll-margin-top:100px}
 (()=> {
  const rotator=document.getElementById('heroRotator');
  if(!rotator)return;
- const slides=[...rotator.querySelectorAll('[data-slide]')];
- const dots=[...rotator.querySelectorAll('[data-hero-go]')];
+ const slides=Array.from(rotator.querySelectorAll(':scope > [data-slide]'));
+ if(!slides.length)return;
+ const dots=Array.from(rotator.querySelectorAll('[data-hero-go]'));
  const current=rotator.querySelector('[data-hero-current]');
  const pause=rotator.querySelector('[data-hero-pause]');
  const progress=rotator.querySelector('.hero-progress span');
- let index=0, paused=false, timer=null;
+ let index=Math.max(0,slides.findIndex(slide=>slide.classList.contains('is-active')));
+ let paused=false;
+ let timer=null;
  const show=(next)=>{
-   index=(next+slides.length)%slides.length;
-   slides.forEach((slide,i)=>{const active=i===index;slide.classList.toggle('is-active',active);slide.setAttribute('aria-hidden',String(!active));});
-   dots.forEach((dot,i)=>{const active=i===index;dot.classList.toggle('is-active',active);if(active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
+   index=((next%slides.length)+slides.length)%slides.length;
+   slides.forEach((slide,i)=>{
+     const active=i===index;
+     slide.classList.toggle('is-active',active);
+     slide.setAttribute('aria-hidden',String(!active));
+   });
+   dots.forEach((dot,i)=>{
+     const active=i===index;
+     dot.classList.toggle('is-active',active);
+     if(active)dot.setAttribute('aria-current','true');
+     else dot.removeAttribute('aria-current');
+   });
    if(current)current.textContent=String(index+1).padStart(2,'0');
-   rotator.classList.remove('is-rotating');void rotator.offsetWidth;
-   if(!paused){rotator.classList.add('is-rotating');}
+   rotator.classList.remove('is-rotating');
+   if(progress){progress.style.animation='none';void progress.offsetWidth;progress.style.animation='';}
+   void rotator.offsetWidth;
+   if(!paused)rotator.classList.add('is-rotating');
  };
- const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
- const start=()=>{stop();if(!paused){show(index);timer=setInterval(()=>show(index+1),7000);}};
- dots.forEach(dot=>dot.addEventListener('click',()=>{show(Number(dot.dataset.heroGo));start();}));
- rotator.querySelector('[data-hero-prev]')?.addEventListener('click',()=>{show(index-1);start();});
- rotator.querySelector('[data-hero-next]')?.addEventListener('click',()=>{show(index+1);start();});
+ const stop=()=>{if(timer!==null){window.clearInterval(timer);timer=null;}};
+ const start=()=>{
+   stop();
+   if(!paused&&!document.hidden){
+     show(index);
+     timer=window.setInterval(()=>show(index+1),7000);
+   }
+ };
+ const manualShow=next=>{show(next);start();};
+ dots.forEach(dot=>dot.addEventListener('click',()=>manualShow(Number(dot.dataset.heroGo)||0)));
+ rotator.querySelector('[data-hero-prev]')?.addEventListener('click',()=>manualShow(index-1));
+ rotator.querySelector('[data-hero-next]')?.addEventListener('click',()=>manualShow(index+1));
  pause?.addEventListener('click',()=>{
    paused=!paused;
-   pause.textContent=paused?'▶':'Ⅱ';
-   pause.setAttribute('aria-label',paused?'Resume automatic banner rotation':'Pause automatic banner rotation');
+   if(pause){
+     pause.textContent=paused?'▶':'Ⅱ';
+     pause.setAttribute('aria-label',paused?'Resume automatic banner rotation':'Pause automatic banner rotation');
+   }
    rotator.classList.toggle('is-paused',paused);
    if(paused){stop();rotator.classList.remove('is-rotating');}
    else start();
  });
- // Keep the three-slide banner rotating on a fixed 7-second interval.
- // Pointer hover and keyboard focus do not interrupt automatic rotation.
  document.addEventListener('visibilitychange',()=>{
-   if(document.hidden)stop();
+   if(document.hidden){stop();rotator.classList.remove('is-rotating');}
    else if(!paused)start();
  });
- show(0);start();
+ show(index);
+ start();
 })();
 </script>
 
