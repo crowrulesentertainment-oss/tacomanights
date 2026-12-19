@@ -80,6 +80,30 @@
 
 @media(max-width:650px){.crew-shell{width:min(100% - 28px,1240px);padding-top:35px}.crew-toolbar{align-items:stretch}.crew-search{width:100%}.crew-filters{display:grid;grid-template-columns:repeat(3,1fr)}.crew-filters button{padding:10px 6px;font-size:.58rem}.crew-grid{grid-template-columns:1fr}.crew-card{padding:19px}}
 @media(prefers-reduced-motion:reduce){.crew-card{transition:none}}
+
+/* Social-style crew profile experience */
+.crew-card{padding:0;overflow:hidden;border-radius:12px;background:#172331;border:1px solid #ffffff20;min-height:0;box-shadow:0 10px 28px #0005}
+.crew-card:before{display:none}.crew-cover{height:112px;position:relative;overflow:hidden;background:linear-gradient(125deg,#162c40,#7d2948 52%,#d29a52)}
+.crew-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#09131d99,transparent 70%),radial-gradient(circle at 78% 20%,#ffffff35,transparent 28%)}
+.crew-cover:after{content:"253";position:absolute;right:12px;bottom:-17px;color:#ffffff1a;font:900 6.5rem/.9 "Barlow Condensed";letter-spacing:-.06em}
+.crew-profile-main{padding:0 18px 17px;display:flex;flex-direction:column;flex:1}
+.crew-card-top{position:relative;align-items:flex-end;margin:-37px 0 12px;gap:12px;z-index:1}
+.crew-avatar{width:78px;height:78px;flex-basis:78px;border:4px solid #172331;box-shadow:0 4px 14px #0007;font-size:2rem}
+.crew-card h4{font:800 1.65rem/1.05 "Barlow Condensed";margin-bottom:5px}
+.crew-role{font-size:.58rem}.crew-bio{min-height:0;margin:10px 0;color:#c8d3dc}
+.crew-profile-meta{display:flex;gap:12px;flex-wrap:wrap;padding:11px 0;border-top:1px solid #ffffff18;border-bottom:1px solid #ffffff18;color:#9fb0be;font-size:.66rem}
+.crew-profile-meta span{display:inline-flex;align-items:center;gap:5px}.crew-profile-meta b{color:#e8c477;font-weight:800}
+.crew-tags{margin-top:12px}.crew-tags span{border-radius:5px;font-size:.56rem}
+.crew-profile-actions{margin-top:auto;padding-top:15px}.crew-view-profile{width:100%;padding:11px 13px;border:1px solid #6ca9bb66;border-radius:6px;background:#203b4c;color:#d9f2fb;font:800 .65rem "DM Sans";letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
+.crew-view-profile:hover{background:#2b5266;border-color:#8ed9cb}.crew-view-profile:focus-visible{outline:2px solid #f5ca72;outline-offset:3px}
+.crew-profile-dialog{position:fixed;inset:0;z-index:9999;display:none;place-items:center;padding:18px;background:#02070dcc;backdrop-filter:blur(8px)}.crew-profile-dialog.is-open{display:grid}
+.crew-profile-panel{position:relative;width:min(100%,560px);max-height:min(90vh,760px);overflow:auto;border:1px solid #ffffff2e;border-radius:14px;background:#111e2b;box-shadow:0 28px 90px #000b;color:#edf4f7}
+.crew-dialog-cover{height:155px;background:linear-gradient(125deg,#17334b,#8e2e4b 55%,#d29a52);position:relative;overflow:hidden}.crew-dialog-cover:after{content:"253";position:absolute;right:18px;bottom:-25px;color:#ffffff20;font:900 9rem/.9 "Barlow Condensed"}
+.crew-dialog-close{position:absolute;right:13px;top:13px;z-index:2;width:38px;height:38px;border:1px solid #ffffff60;border-radius:50%;background:#07111dcc;color:white;font-size:1.3rem;cursor:pointer}
+.crew-dialog-content{padding:0 25px 25px}.crew-dialog-head{display:flex;align-items:flex-end;gap:16px;margin-top:-42px;position:relative}.crew-dialog-avatar{width:94px;height:94px;flex:0 0 94px;border:5px solid #111e2b;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a42b47,#246c78);font:900 2.5rem "Barlow Condensed"}
+.crew-dialog-head h3{font:900 2.2rem/1 "Barlow Condensed";margin:0 0 8px;overflow-wrap:anywhere}.crew-dialog-head p{margin:0 0 7px;color:#f3c66f;font-size:.65rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.crew-dialog-content>p{color:#c3d0da;line-height:1.7}.crew-detail-block{margin-top:18px;padding:15px;border:1px solid #ffffff1c;border-radius:8px;background:#ffffff06}.crew-detail-block h4{margin:0 0 10px;color:#f3c66f;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase}.crew-dialog-tags{display:flex;flex-wrap:wrap;gap:7px}.crew-dialog-tags span{padding:7px 9px;border-radius:5px;background:#203b4c;border:1px solid #ffffff20;color:#d8e9f0;font-size:.7rem}
+@media(max-width:520px){.crew-dialog-content{padding:0 17px 20px}.crew-dialog-head h3{font-size:1.8rem}.crew-dialog-cover{height:125px}}
 </style>
 </head>
 <body>
@@ -96,7 +120,9 @@
 <section class="crew-join"><p class="crew-eyebrow">Your story can be part of ours</p><h2>THERE'S ROOM<br>ON THE TEAM.</h2><p>Interested in hosting, producing, volunteering, reporting or helping build community programming? Tell us what you would like to contribute.</p><div class="crew-join-actions"><a href="production/remote-host/index.html" class="crew-remote-cta"><span class="crew-cta-icon" aria-hidden="true">◉</span><span><strong>APPLY TO BE A REMOTE HOST</strong><small>Start your application in the Tacoma Nights production portal.</small></span><span aria-hidden="true">↗</span></a><a href="volunteer-center.html" class="crew-volunteer-cta">Explore other ways to get involved ↗</a></div></section>
 </div>
 </main>
-<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div><div><h4>The Shows</h4><a href="shows.html">Tacoma Nights</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Programming schedule</a></div><div><h4>Explore</h4><a href="community.html">Community</a><a href="crew.html">Meet the Crew</a><a href="partners.html">Community partners</a><a href="about.html">About Tacoma Nights</a></div><div><h4>Connect</h4><a href="volunteer-center.html">Get involved</a><a href="mailto:crowrulesentertainment@gmail.com">Contact us</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener noreferrer">CrowRules TV ↗</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · ONE COMMUNITY, MANY VOICES.</span></div></div></footer>
+
+<div class="crew-profile-dialog" id="crewProfileDialog" role="dialog" aria-modal="true" aria-labelledby="crewDialogName" aria-hidden="true"><div class="crew-profile-panel"><div class="crew-dialog-cover"></div><button class="crew-dialog-close" id="crewDialogClose" type="button" aria-label="Close profile">×</button><div class="crew-dialog-content"><div class="crew-dialog-head"><div class="crew-dialog-avatar" id="crewDialogAvatar"></div><div><h3 id="crewDialogName">Crew Profile</h3><p id="crewDialogRole"></p></div></div><p id="crewDialogIntro"></p><div class="crew-detail-block"><h4>Production skills</h4><div class="crew-dialog-tags" id="crewDialogSkills"></div></div><div class="crew-detail-block"><h4>Segments & interests</h4><div class="crew-dialog-tags" id="crewDialogInterests"></div></div><div class="crew-detail-block"><h4>Team since</h4><p id="crewDialogJoined" style="margin:0;color:#c3d0da"></p></div></div></div></div>
+\n<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div><div><h4>The Shows</h4><a href="shows.html">Tacoma Nights</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Programming schedule</a></div><div><h4>Explore</h4><a href="community.html">Community</a><a href="crew.html">Meet the Crew</a><a href="partners.html">Community partners</a><a href="about.html">About Tacoma Nights</a></div><div><h4>Connect</h4><a href="volunteer-center.html">Get involved</a><a href="mailto:crowrulesentertainment@gmail.com">Contact us</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener noreferrer">CrowRules TV ↗</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · ONE COMMUNITY, MANY VOICES.</span></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/site-navigation.js"></script>
@@ -114,8 +140,12 @@ const isCrew=p=>['crew','producer'].includes(p.role);
 const niceRole=role=>({crew:'Crew Member',producer:'Producer',admin:'Administrator'}[role]||role);
 function card(p){
  const name=p.display_name||'Tacoma Nights Team Member';
- const tags=[...(Array.isArray(p.skills)?p.skills:[]),...(Array.isArray(p.segment_interests)?p.segment_interests:[])].filter(Boolean).slice(0,6);
- return '<article class="crew-card"><div class="crew-card-top"><div class="crew-avatar" aria-hidden="true">'+esc(initials(name))+'</div><div><h4>'+esc(name)+'</h4><span class="crew-role" data-role="'+esc(p.role)+'">'+(isAdmin(p)?'✦ ':'● ')+esc(niceRole(p.role))+'</span></div></div><p class="crew-bio">'+(tags.length?'Production skills and segment interests from the Mission Control roster.':'Part of the Tacoma Nights production team, helping bring stories from the 253 to life.')+'</p>'+(tags.length?'<div class="crew-tags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')+'</article>';
+ const skills=(Array.isArray(p.skills)?p.skills:[]).filter(Boolean);
+ const interests=(Array.isArray(p.segment_interests)?p.segment_interests:[]).filter(Boolean);
+ const tags=[...skills,...interests].slice(0,5);
+ const index=state.profiles.indexOf(p);
+ const joined=p.created_at?new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'}).format(new Date(p.created_at)):'Team member';
+ return '<article class="crew-card"><div class="crew-cover" aria-hidden="true"></div><div class="crew-profile-main"><div class="crew-card-top"><div class="crew-avatar" aria-hidden="true">'+esc(initials(name))+'</div><div><h4>'+esc(name)+'</h4><span class="crew-role" data-role="'+esc(p.role)+'">'+(isAdmin(p)?'✦ ':'● ')+esc(niceRole(p.role))+'</span></div></div><p class="crew-bio">'+(skills.length?'Bringing '+esc(skills.slice(0,2).join(' and '))+' to Tacoma Nights.':'Part of the Tacoma Nights team, helping bring stories from the 253 to life.')+'</p><div class="crew-profile-meta"><span><b>◈</b> '+esc(skills.length)+' skills</span><span><b>◎</b> '+esc(interests.length)+' interests</span><span><b>↗</b> '+esc(joined)+'</span></div>'+(tags.length?'<div class="crew-tags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')+'<div class="crew-profile-actions"><button type="button" class="crew-view-profile" data-profile-index="'+index+'">View profile ↗</button></div></div></article>';
 }
 function matches(p){
  if(state.filter==='crew'&&!isCrew(p))return false;
@@ -162,7 +192,15 @@ async function load(){
   updated.textContent='Roster connection unavailable';
  }finally{refresh.disabled=false;refresh.textContent='↻ Refresh roster'}
 }
-document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.filter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
+
+const dialog=document.getElementById('crewProfileDialog');
+const closeDialog=()=>{dialog.classList.remove('is-open');dialog.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+function openProfile(index){const p=state.profiles[index];if(!p)return;const name=p.display_name||'Tacoma Nights Team Member';const skills=(Array.isArray(p.skills)?p.skills:[]).filter(Boolean);const interests=(Array.isArray(p.segment_interests)?p.segment_interests:[]).filter(Boolean);document.getElementById('crewDialogAvatar').textContent=initials(name);document.getElementById('crewDialogName').textContent=name;document.getElementById('crewDialogRole').textContent=niceRole(p.role);document.getElementById('crewDialogIntro').textContent=skills.length?'A member of the Tacoma Nights production team, contributing '+skills.join(', ')+'.':'A member of the Tacoma Nights team, helping bring stories from Tacoma and the 253 to life.';document.getElementById('crewDialogSkills').innerHTML=skills.length?skills.map(x=>'<span>'+esc(x)+'</span>').join(''):'<span>Not listed yet</span>';document.getElementById('crewDialogInterests').innerHTML=interests.length?interests.map(x=>'<span>'+esc(x)+'</span>').join(''):'<span>Not listed yet</span>';document.getElementById('crewDialogJoined').textContent=p.created_at?new Intl.DateTimeFormat('en-US',{dateStyle:'long'}).format(new Date(p.created_at)):'Not available';dialog.classList.add('is-open');dialog.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('crewDialogClose').focus();}
+document.addEventListener('click',e=>{const btn=e.target.closest('[data-profile-index]');if(btn)openProfile(Number(btn.dataset.profileIndex));});
+document.getElementById('crewDialogClose').addEventListener('click',closeDialog);
+dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.classList.contains('is-open'))closeDialog();});
+\ndocument.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.filter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
 search.addEventListener('input',()=>{state.term=search.value.trim().toLowerCase();render()});
 sort.addEventListener('change',()=>{state.sort=sort.value;render()});
 refresh.addEventListener('click',load);
