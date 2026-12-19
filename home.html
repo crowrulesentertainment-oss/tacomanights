@@ -209,6 +209,42 @@
   #heroRotator>.hero-slide>.alert-panel{max-height:calc(var(--tn-hero-frame) - 130px)!important}
 }
 
+
+
+/* SLIDE 1 REPAIR — restore clean headline layout without changing the shared frame */
+#heroRotator>.slide-home .hero-copy-inner{
+  width:100%;
+  max-width:930px;
+  padding-right:0!important;
+}
+#heroRotator>.slide-home .hero-copy-inner:before,
+#heroRotator>.slide-home .hero-copy-inner:after{display:none!important}
+#heroRotator>.slide-home h1{
+  max-width:900px;
+  font-size:clamp(4rem,7.4vw,7.6rem)!important;
+  line-height:.84!important;
+  letter-spacing:-.04em!important;
+  margin:16px 0 18px!important;
+}
+#heroRotator>.slide-home .hero-copy p:not(.eyebrow){
+  max-width:680px;
+  margin:0;
+}
+#heroRotator>.slide-home .actions{margin-top:20px!important}
+@media(max-width:780px){
+  #heroRotator>.slide-home h1{font-size:clamp(3.8rem,9vw,6.3rem)!important}
+}
+@media(max-width:560px){
+  #heroRotator>.slide-home .hero-copy-inner{max-width:100%}
+  #heroRotator>.slide-home h1{
+    font-size:clamp(3.25rem,13.4vw,4.7rem)!important;
+    line-height:.86!important;
+    margin:14px 0 16px!important;
+  }
+  #heroRotator>.slide-home .hero-copy p:not(.eyebrow){font-size:.92rem;line-height:1.65}
+  #heroRotator>.slide-home .actions{gap:9px;margin-top:17px!important}
+}
+
 </style>
 </head>
 <body>
