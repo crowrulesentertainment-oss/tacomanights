@@ -174,6 +174,70 @@ section.content{scroll-margin-top:100px}
  .hero-rotator .hero-slide-controls{bottom:18px}
 }
 
+
+/* Premium hero treatment: stronger hierarchy, layered depth and consistent slide framing */
+.hero-rotator{background:#07080c;box-shadow:0 24px 70px #0008}
+.hero-rotator>.hero-slide{min-height:clamp(650px,calc(100svh - 82px),790px)}
+.hero-rotator>.hero-slide:before{content:"";position:absolute;inset:18px;z-index:0;border:1px solid #ffffff12;pointer-events:none}
+.hero-rotator>.hero-slide:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#05060b12 0%,transparent 45%,#05060b8c 100%)}
+.hero-rotator .hero-copy{max-width:850px;padding:48px 0 58px}
+.hero-rotator .hero-copy .eyebrow{font-size:.72rem;letter-spacing:.23em;text-transform:uppercase}
+.hero-rotator .hero h1,.hero-rotator .hero-remote-slide h1{font-size:clamp(5.2rem,10.4vw,9.7rem);line-height:.78;letter-spacing:-.055em;margin:26px 0 30px}
+.hero-rotator .hero-copy>p:not(.eyebrow){font-size:clamp(1rem,1.45vw,1.16rem);max-width:620px;color:#e3e5e9}
+.hero-rotator .actions{gap:14px;margin-top:34px}
+.hero-rotator .btn{min-height:54px;padding:15px 23px;box-shadow:0 10px 28px #0003}
+.hero-rotator .btn.ghost{background:#08090db8;border-color:#ffffff70}
+.hero-rotator .hero-foot{z-index:2;bottom:88px;padding:16px 0 0;border-top:1px solid #ffffff30;color:#e0e2e7}
+.hero-rotator .hero-foot strong{letter-spacing:.16em}
+.hero-bg{background-position:center 45%;filter:saturate(.78) contrast(1.13)}
+.hero-rotator>.hero:not(.hero-alert-slide):before{right:clamp(15px,8vw,140px);top:45%;font-size:clamp(18rem,39vw,35rem);color:#ffffff0a;text-shadow:0 0 100px #a51f3928}
+.hero-rotator>.hero:not(.hero-alert-slide) .hero-copy:after{content:"TACOMA · WASHINGTON";display:inline-flex;margin-top:28px;padding:8px 12px;border-left:2px solid var(--red2);background:#08090d70;color:#c8cbd2;font-size:.62rem;font-weight:900;letter-spacing:.2em}
+.hero-rotator>.hero-alert-slide{background:radial-gradient(ellipse at 82% 22%,#a51f3940,transparent 40%),linear-gradient(130deg,#090a10 0%,#1a0c14 56%,#090b11 100%)}
+.hero-rotator>.hero-alert-slide:before{background:repeating-linear-gradient(135deg,transparent 0 54px,#ffffff05 55px 56px)}
+.hero-rotator>.hero-alert-slide .breaking-news-card{position:relative;z-index:2;grid-template-columns:minmax(190px,.68fr) 1.8fr;gap:clamp(25px,4vw,58px);padding:clamp(30px,5vw,64px);border-radius:4px;border-color:#df526a99;background:linear-gradient(135deg,#08090df5,#171019f2);box-shadow:0 30px 100px #0009}
+.hero-rotator>.hero-alert-slide .breaking-news-card>div:first-child{border-right:1px solid #ffffff25;padding-right:26px}
+.hero-rotator>.hero-alert-slide .breaking-news-card h2{font-size:clamp(3.4rem,6.5vw,6.4rem);letter-spacing:-.045em;line-height:.82;margin:20px 0 25px}
+.hero-rotator>.hero-alert-slide .breaking-news-card p{font-size:clamp(.95rem,1.35vw,1.08rem);line-height:1.8}
+.hero-rotator>.hero-alert-slide .breaking-news-meta{font-size:.67rem;letter-spacing:.12em}
+.hero-rotator>.hero-alert-slide .breaking-news-actions{gap:12px}
+.hero-rotator>.hero-alert-slide .breaking-news-actions a{min-height:48px;align-items:center;padding:13px 16px;background:#a51f39}
+.hero-rotator>.hero-alert-slide .breaking-news-actions a.secondary{background:transparent}
+.hero-rotator>.hero-remote-slide{background:radial-gradient(ellipse at 82% 45%,#a51f3938,transparent 42%),#08090d}
+.hero-rotator>.hero-remote-slide .hero-remote-bg{background-image:linear-gradient(90deg,#05060bf5 0%,#08090dce 43%,#08090d35 100%),linear-gradient(0deg,#07080c 0%,transparent 52%),url("https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=2200");background-position:center 42%;filter:saturate(.7) contrast(1.12)}
+.hero-rotator>.hero-remote-slide .hero-copy:after{content:"REMOTE HOST OPPORTUNITY  /  NOW WELCOMING NEW VOICES";display:inline-flex;margin-top:26px;padding:10px 14px;border:1px solid #d3b27670;background:#08090d80;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.15em}
+.hero-slide-controls{bottom:21px;gap:13px;padding:10px 15px;border-color:#ffffff35;background:#05060de8;box-shadow:0 12px 38px #0008}
+.hero-dot{height:6px;width:24px}
+.hero-dot.is-active{width:42px}
+.hero-arrow,.hero-pause{width:34px;height:34px;background:#ffffff10}
+.hero-slide-count{min-width:52px;font-size:.68rem}
+.hero-progress{height:4px;background:#ffffff20}
+.hero-progress span{background:linear-gradient(90deg,#a51f39,#df526a 55%,#d3b276)}
+@media(max-width:780px){
+ .hero-rotator>.hero-slide{min-height:700px}
+ .hero-rotator>.hero-slide:before{inset:10px}
+ .hero-rotator .hero-copy{width:calc(100% - 44px);margin:0 auto;padding:34px 0 70px}
+ .hero-rotator .hero h1,.hero-rotator .hero-remote-slide h1{font-size:clamp(4.7rem,13vw,7rem)}
+ .hero-rotator>.hero-alert-slide .breaking-news-card{grid-template-columns:1fr;gap:12px;padding:28px}
+ .hero-rotator>.hero-alert-slide .breaking-news-card>div:first-child{border-right:0;border-bottom:1px solid #ffffff25;padding:0 0 14px}
+ .hero-rotator .hero-foot{bottom:91px;width:calc(100% - 44px)}
+ .hero-rotator>.hero:not(.hero-alert-slide):before{font-size:clamp(15rem,45vw,24rem);top:37%;right:-18px}
+}
+@media(max-width:560px){
+ .hero-rotator>.hero-slide{min-height:670px}
+ .hero-rotator .hero-copy{width:calc(100% - 34px);padding:26px 0 82px}
+ .hero-rotator .hero h1,.hero-rotator .hero-remote-slide h1{font-size:clamp(4.15rem,16.5vw,5.7rem);margin:22px 0}
+ .hero-rotator .hero-copy>p:not(.eyebrow){font-size:.94rem;line-height:1.7}
+ .hero-rotator .actions{display:grid;grid-template-columns:1fr;max-width:310px;margin-top:24px}
+ .hero-rotator .btn{width:100%}
+ .hero-rotator .hero-foot{font-size:.56rem;line-height:1.7;bottom:92px}
+ .hero-rotator>.hero-alert-slide .breaking-news-card{margin:0 17px;padding:22px}
+ .hero-rotator>.hero-alert-slide .breaking-news-card h2{font-size:clamp(2.8rem,13vw,4.2rem)}
+ .hero-rotator .hero-slide-controls{bottom:17px;padding:7px 10px;gap:8px}
+ .hero-rotator .hero-arrow,.hero-rotator .hero-pause{width:29px;height:29px}
+ .hero-rotator .hero-dot{width:14px}.hero-rotator .hero-dot.is-active{width:28px}
+}
+@media(prefers-reduced-motion:reduce){.hero-rotator>.hero-slide.is-active{animation:none}}
+
 </style>
 <link rel="stylesheet" href="assets/css/platform.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
