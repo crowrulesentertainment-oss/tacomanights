@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1720">
+<meta name="description" content="Meet the Tacoma Nights crew and community administrators — the people helping bring stories from Tacoma, Pierce County and the 253 to life.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meet the Crew | Tacoma Nights">
+<meta property="og:description" content="The people behind the stories, conversations and community of Tacoma Nights.">
+<meta property="og:url" content="https://crowrulesentertainment-oss.github.io/tacomanights/crew.html">
+<title>Meet the Crew | Tacoma Nights · The 253</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v3.css">
+<style>
+.crew-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(80px,12vw,150px) 0 76px;background:#0b1b27 url("https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=2000") center 45%/cover no-repeat;border-bottom:1px solid #ffffff20}
+.crew-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07111df2 0%,#0b1b27d9 48%,#0b1b2760 100%),linear-gradient(0deg,#09131d 0%,transparent 65%)}
+.crew-hero .wrap{position:relative}.crew-eyebrow{color:#f3c66f;font-size:.7rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.crew-hero h1{font:900 clamp(4.2rem,11vw,9rem)/.78 "Barlow Condensed";letter-spacing:-.035em;text-transform:uppercase;margin:22px 0;max-width:950px}
+.crew-hero h1 span{background:linear-gradient(90deg,#ff6b78,#ffc66e 50%,#80d7c1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.crew-hero p:not(.crew-eyebrow){max-width:690px;color:#d6e0e8;line-height:1.8;font-size:1rem}
+.crew-shell{width:min(100% - 36px,1240px);margin:auto;padding:52px 0 90px}
+.crew-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.crew-intro h2{font:800 clamp(2.5rem,5vw,4.4rem)/.9 "Barlow Condensed";text-transform:uppercase;margin:8px 0}
+.crew-intro p{max-width:640px;color:#aebbc8;line-height:1.7;margin:0}
+.crew-counts{display:flex;gap:10px;flex-wrap:wrap}
+.crew-count{min-width:112px;padding:13px 16px;border:1px solid #ffffff24;background:linear-gradient(145deg,#172c3b,#101923)}
+.crew-count strong{display:block;font:800 2rem "Barlow Condensed";color:#f5ca72}
+.crew-count span{font-size:.62rem;color:#bdc8d1;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.crew-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0 24px;padding:14px;background:#101b27;border:1px solid #ffffff20}
+.crew-filters{display:flex;gap:7px;flex-wrap:wrap}
+.crew-filters button{border:1px solid #ffffff30;background:#172635;color:#dce6ed;padding:10px 14px;font:800 .65rem "DM Sans";letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.crew-filters button[aria-pressed=true]{background:#b72f49;border-color:#ed7181;color:white}
+.crew-search{width:min(100%,320px);padding:11px 13px;background:#07121c;border:1px solid #ffffff35;color:#fff;font:500 .85rem "DM Sans"}
+.crew-search:focus-visible,.crew-filters button:focus-visible{outline:2px solid #f5ca72;outline-offset:3px}
+.crew-section{margin-top:44px}.crew-section-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.crew-section-head h3{font:800 2.2rem "Barlow Condensed";text-transform:uppercase;margin:0}
+.crew-section-head span{height:1px;flex:1;background:linear-gradient(90deg,#b72f49,#5e9eaa,transparent)}
+.crew-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:15px}
+.crew-card{position:relative;overflow:hidden;min-width:0;padding:22px;background:linear-gradient(145deg,#172c3b,#111923 75%);border:1px solid #ffffff24;box-shadow:0 14px 32px #0004;transition:transform .2s,border-color .2s}
+.crew-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#ff6b78,#ffc66e,#80d7c1)}
+.crew-card:hover{transform:translateY(-4px);border-color:#e6bb6d80}
+.crew-card-top{display:flex;align-items:center;gap:14px;margin-bottom:15px}
+.crew-avatar{width:66px;height:66px;flex:0 0 66px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#a42b47,#246c78);border:2px solid #ffffff45;display:grid;place-items:center;color:white;font:800 1.8rem "Barlow Condensed"}
+.crew-card h4{font:800 1.55rem/1 "Barlow Condensed";margin:0 0 6px;color:#fff;overflow-wrap:anywhere}
+.crew-role{display:inline-flex;align-items:center;gap:6px;color:#f4c86f;font-size:.62rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.crew-bio{min-height:48px;color:#c3ced8;font-size:.82rem;line-height:1.65;margin:12px 0}
+.crew-location{color:#9eafbd;font-size:.72rem;margin-top:10px}
+.crew-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.crew-tags span{padding:5px 8px;border:1px solid #ffffff25;background:#ffffff09;color:#cdd9e1;font-size:.59rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.crew-link{display:inline-block;margin-top:15px;color:#8ed9cb;font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.crew-link:hover{color:#ffcf79}
+.crew-status{padding:20px;border:1px dashed #ffffff35;color:#bdc8d1;line-height:1.7;text-align:center;background:#101b27}
+.crew-status.error{border-color:#e36d7c;color:#ffd1d6}
+.crew-footnote{margin-top:28px;color:#8f9eaa;font-size:.73rem;line-height:1.7}
+.crew-join{margin-top:56px;padding:clamp(25px,5vw,48px);background:linear-gradient(115deg,#3a1c31,#142d3c 65%,#163b3c);border:1px solid #ffffff28}
+.crew-join h2{font:900 clamp(2.5rem,6vw,4.8rem)/.88 "Barlow Condensed";text-transform:uppercase;margin:0 0 14px}
+.crew-join p{max-width:650px;color:#d5e0e6;line-height:1.7}
+.crew-join a{display:inline-block;margin-top:12px;padding:13px 18px;background:#bd304b;color:#fff;text-decoration:none;font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.crew-hidden{display:none!important}
+@media(max-width:650px){.crew-shell{width:min(100% - 28px,1240px);padding-top:35px}.crew-toolbar{align-items:stretch}.crew-search{width:100%}.crew-filters{display:grid;grid-template-columns:repeat(3,1fr)}.crew-filters button{padding:10px 6px;font-size:.58rem}.crew-grid{grid-template-columns:1fr}.crew-card{padding:19px}}
+@media(prefers-reduced-motion:reduce){.crew-card{transition:none}}
+</style>
+</head>
+<body>
+<div class="topline" id="topline"></div>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="home.html">Home</a><a href="shows.html">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="crew.html" aria-current="page">Crew</a><a href="partners.html">Partners</a><a href="about.html">About</a></nav></div></header>
+<main id="main-content">
+<section class="crew-hero"><div class="wrap"><p class="crew-eyebrow">Tacoma · Pierce County · South Sound · The 253</p><h1>THE PEOPLE<br>BEHIND <span>THE STORIES.</span></h1><p>Meet the crew members and administrators helping Tacoma Nights bring local voices, fresh perspectives and community stories to the screen. This directory updates from our public Supabase member profiles.</p></div></section>
+<div class="crew-shell">
+<section class="crew-intro"><div><p class="crew-eyebrow">One community. Many voices.</p><h2>MEET THE CREW.</h2><p>Our team includes the hosts, producers, volunteers, storytellers and administrators who help keep the 253 connected.</p></div><div class="crew-counts"><div class="crew-count"><strong id="crewCount">—</strong><span>Crew members</span></div><div class="crew-count"><strong id="adminCount">—</strong><span>Administrators</span></div></div></section>
+<div class="crew-toolbar"><div class="crew-filters" role="group" aria-label="Filter directory"><button type="button" data-filter="all" aria-pressed="true">Everyone</button><button type="button" data-filter="crew" aria-pressed="false">Crew</button><button type="button" data-filter="admins" aria-pressed="false">Admins</button></div><input class="crew-search" id="crewSearch" type="search" placeholder="Search names, roles or locations…" aria-label="Search crew directory"></div>
+<section class="crew-section" id="crewSection"><div class="crew-section-head"><h3>CREW MEMBERS</h3><span></span></div><div class="crew-grid" id="crewGrid"><div class="crew-status">Loading public crew profiles…</div></div></section>
+<section class="crew-section" id="adminSection"><div class="crew-section-head"><h3>ADMINISTRATION</h3><span></span></div><div class="crew-grid" id="adminGrid"><div class="crew-status">Loading administrators…</div></div></section>
+<p class="crew-footnote">Directory listings include only active profiles marked public and not private. Members control their profile details and visibility through their account settings.</p>
+<section class="crew-join"><p class="crew-eyebrow">Your story can be part of ours</p><h2>THERE'S ROOM<br>ON THE TEAM.</h2><p>Interested in hosting, producing, volunteering, reporting or helping build community programming? Tell us what you would like to contribute.</p><a href="volunteer-center.html">Explore ways to get involved ↗</a></section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div><div><h4>The Shows</h4><a href="shows.html">Tacoma Nights</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Programming schedule</a></div><div><h4>Explore</h4><a href="community.html">Community</a><a href="crew.html">Meet the Crew</a><a href="partners.html">Community partners</a><a href="about.html">About Tacoma Nights</a></div><div><h4>Connect</h4><a href="volunteer-center.html">Get involved</a><a href="mailto:crowrulesentertainment@gmail.com">Contact us</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener noreferrer">CrowRules TV ↗</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · ONE COMMUNITY, MANY VOICES.</span></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/site-navigation.js"></script>
+<script>
+(()=>{'use strict';
+const crewTypes=new Set(['producer','volunteer','host','performer','journalist','educator']);
+const crewGrid=document.getElementById('crewGrid'),adminGrid=document.getElementById('adminGrid'),search=document.getElementById('crewSearch');
+const crewCount=document.getElementById('crewCount'),adminCount=document.getElementById('adminCount');
+const state={profiles:[],filter:'all',term:''};
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const safeUrl=value=>{try{const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:''}catch(_){return ''}};
+const initials=name=>String(name||'TN').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+const isAdmin=p=>p.role==='admin'||['admin','owner'].includes(p.community_type);
+const isCrew=p=>crewTypes.has(p.community_type);
+function card(p){
+ const name=p.display_name||p.username||'Tacoma Nights Team Member';
+ const role=isAdmin(p)?(p.community_type==='owner'?'Network Owner':'Administrator'):(p.community_type||'Crew').replaceAll('_',' ');
+ const avatar=safeUrl(p.avatar_url),website=safeUrl(p.website_url);
+ const tags=Array.isArray(p.interests)?p.interests.slice(0,4):[];
+ return '<article class="crew-card"><div class="crew-card-top">'+(avatar?'<img class="crew-avatar" src="'+esc(avatar)+'" alt="" loading="lazy">':'<div class="crew-avatar" aria-hidden="true">'+esc(initials(name))+'</div>')+'<div><h4>'+esc(name)+'</h4><span class="crew-role">'+(isAdmin(p)?'✦ ':'● ')+esc(role)+'</span></div></div><p class="crew-bio">'+esc(p.bio||'Proud to be part of the Tacoma Nights community and the stories of the 253.')+'</p>'+(p.location?'<div class="crew-location">⌖ '+esc(p.location)+'</div>':'')+(tags.length?'<div class="crew-tags">'+tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'')+(website?'<a class="crew-link" href="'+esc(website)+'" target="_blank" rel="noopener noreferrer">Website ↗</a>':'')+'</article>';
+}
+function matches(p){
+ const admin=isAdmin(p),crew=isCrew(p);
+ if(state.filter==='crew'&&(!crew||admin))return false;
+ if(state.filter==='admins'&&!admin)return false;
+ if(!admin&&!crew)return false;
+ const hay=[p.display_name,p.username,p.community_type,p.role,p.location,p.bio,...(p.interests||[])].join(' ').toLowerCase();
+ return !state.term||hay.includes(state.term);
+}
+function render(){
+ const visible=state.profiles.filter(matches),crews=visible.filter(p=>isCrew(p)&&!isAdmin(p)),admins=visible.filter(isAdmin);
+ crewCount.textContent=state.profiles.filter(p=>isCrew(p)&&!isAdmin(p)).length;
+ adminCount.textContent=state.profiles.filter(isAdmin).length;
+ crewGrid.innerHTML=crews.length?crews.map(card).join(''):'<div class="crew-status">No public crew profiles are listed yet. As crew members complete their public profiles, they will appear here automatically.</div>';
+ adminGrid.innerHTML=admins.length?admins.map(card).join(''):'<div class="crew-status">No public administrator profiles are currently listed.</div>';
+ document.getElementById('crewSection').classList.toggle('crew-hidden',state.filter==='admins');
+ document.getElementById('adminSection').classList.toggle('crew-hidden',state.filter==='crew');
+ if(state.term){crewGrid.querySelectorAll('.crew-card').forEach(el=>el.classList.toggle('crew-hidden',!el.textContent.toLowerCase().includes(state.term)));adminGrid.querySelectorAll('.crew-card').forEach(el=>el.classList.toggle('crew-hidden',!el.textContent.toLowerCase().includes(state.term)))}
+}
+async function load(){
+ if(!window.TACOMA_SUPABASE){crewGrid.innerHTML='<div class="crew-status error">The directory connection could not start. Please refresh the page in a moment.</div>';adminGrid.innerHTML='';return}
+ crewGrid.innerHTML='<div class="crew-status">Connecting to the Tacoma Nights directory…</div>';
+ const {data,error}=await window.TACOMA_SUPABASE.from('member_profiles').select('display_name,username,role,avatar_url,bio,location,community_type,profile_visibility,is_private,membership_status,interests,website_url').eq('membership_status','active').eq('is_private',false).eq('profile_visibility','public').order('display_name',{ascending:true});
+ if(error){console.error('Crew directory query failed:',error);crewGrid.innerHTML='<div class="crew-status error">We could not load the public crew directory. Please try again later.</div>';adminGrid.innerHTML='';return}
+ state.profiles=(data||[]).filter(p=>isAdmin(p)||isCrew(p));
+ render();
+}
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.filter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render()}));
+search.addEventListener('input',()=>{state.term=search.value.trim().toLowerCase();render()});
+const year=document.querySelector('[data-year]');if(year)year.textContent=new Date().getFullYear();
+load();
+})();
+</script>
+</body>
+</html>
