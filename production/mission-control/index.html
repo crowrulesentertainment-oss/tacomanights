@@ -42,7 +42,9 @@
 <section class="view" id="view-contact"><div class="head"><div><span class="eyebrow">INBOUND MESSAGES</span><h1>Contact Inbox</h1><p>Contact form submissions are reviewed in the shared submissions inbox.</p></div></div><div id="contact-list" class="list"></div></section>
 <section class="view" id="view-approvals"><div class="head"><div><span class="eyebrow">EDITORIAL WORKFLOW</span><h1>Editorial & Approvals</h1><p>Track content requiring producer or administrator review.</p></div><button class="btn" data-create="approvals">+ Submit for review</button></div><div id="approvals-list" class="list"></div></section>
 <section class="view" id="view-tools"><div class="head"><div><span class="eyebrow">PRODUCTION SYSTEM</span><h1>Existing Production Tools</h1><p>Open the dedicated production workspaces without duplicating their specialized controls.</p></div></div><div class="grid three"><a class="card" href="../remote-host/"><h2>Remote Host Portal ↗</h2><p>Host applications, assignments, uploads and contributor workspace.</p></a><a class="card" href="../../preview/live-control.html"><h2>Live Broadcast Control ↗</h2><p>Live show controls and broadcast operations.</p></a><a class="card" href="../../"><h2>Tacoma Nights Website ↗</h2><p>Return to the public website.</p></a></div></section>
-<section class="view" id="view-navigation"><div class="head"><div><span class="eyebrow">PUBLIC WEBSITE & WORKSPACE</span><h1>Navigation Menu Manager</h1><p>Control the Mission Control sidebar labels, sections, order and visibility. Changes are shared with every production account and preserve each user's existing page permissions.</p></div><div class="actions"><button class="btn secondary" id="nav-refresh">Refresh menu</button><button class="btn" id="nav-add">+ Add menu item</button></div></div><div class="notice">Menu visibility never grants access to a page. Existing Supabase staff checks and page-level permissions remain in force.</div><div id="navigation-manager-list" class="list"></div><div id="navigation-manager-status" class="statusline" role="status"></div></section><section class="view" id="view-settings"><div class="head"><div><span class="eyebrow">ACCOUNT & SECURITY</span><h1>Settings & Access</h1><p>Current session and assigned Mission Control permissions.</p></div></div><div class="grid two"><div class="card"><h2>Authenticated Session</h2><div id="session-info"></div></div><div class="card"><h2>Page Permissions</h2><div id="permissions-list" class="list"></div></div></div></section>
+<section class="view" id="view-navigation"><div class="head"><div><span class="eyebrow">PUBLIC WEBSITE & WORKSPACE</span><h1>Navigation Menu Manager</h1><p>Control the Mission Control sidebar labels, sections, order and visibility. Changes are shared with every production account and preserve each user's existing page permissions.</p></div><div class="actions"><button class="btn secondary" id="nav-refresh">Refresh menu</button><button class="btn" id="nav-add">+ Add menu item</button></div></div><div class="notice">Menu visibility never grants access to a Mission Control page. Existing Supabase staff checks and page-level permissions remain in force.</div>
+<div class="card" style="margin-bottom:16px"><div class="head"><div><span class="eyebrow">PUBLIC WEBSITE · SITEWIDE</span><h2>Public Website Navigation</h2><p>Manage the menus visitors see across Tacoma Nights. Hide items without deleting them, move links between menus, change their order, or add new links.</p></div><div class="actions"><button class="btn secondary" id="public-nav-refresh">Refresh public menus</button><button class="btn" id="public-nav-add">+ Add public link</button></div></div><div class="notice">Changes are saved to the shared Supabase navigation table and are loaded by the sitewide global navigation script. Home and member account controls remain fixed.</div><div id="public-navigation-manager-list" class="list"></div><div id="public-navigation-manager-status" class="statusline" role="status"></div></div>
+<div class="card"><div class="head"><div><span class="eyebrow">MISSION CONTROL · STAFF ONLY</span><h2>Production Workspace Navigation</h2><p>Manage the Mission Control sidebar separately from the public website menus.</p></div><div class="actions"><button class="btn secondary" id="nav-refresh">Refresh workspace menu</button><button class="btn" id="nav-add">+ Add workspace item</button></div></div><div id="navigation-manager-list" class="list"></div><div id="navigation-manager-status" class="statusline" role="status"></div></div></section><section class="view" id="view-settings"><div class="head"><div><span class="eyebrow">ACCOUNT & SECURITY</span><h1>Settings & Access</h1><p>Current session and assigned Mission Control permissions.</p></div></div><div class="grid two"><div class="card"><h2>Authenticated Session</h2><div id="session-info"></div></div><div class="card"><h2>Page Permissions</h2><div id="permissions-list" class="list"></div></div></div></section>
 <div class="footnote">CrowRules Entertainment · One company. One universe.</div>
 </div></main></div>
 <div class="modal" id="modal"><div class="modalbox"><div class="modalhead"><h2 id="modal-title">Edit record</h2><button class="x" id="modal-close">×</button></div><form id="record-form"><div id="modal-fields" class="formgrid"></div><div class="actions" style="margin-top:18px"><button class="btn" type="submit" id="modal-save">Save changes</button><button class="btn secondary" type="button" id="modal-cancel">Cancel</button></div><div id="modal-status" class="statusline" role="status"></div></form></div></div>
@@ -95,6 +97,7 @@ async function authenticate(session){
   $("session-info").innerHTML="<p><b>"+esc(user.email)+"</b></p><p>User ID: "+esc(user.id)+"</p><p>Access: "+(isAdmin?"Main Administrator":"Role-based staff")+"</p>";
   $("permissions-list").innerHTML=rows.map(x=>'<div class="item"><span>'+esc(titles[x.page_key]||x.page_key)+'</span><span class="pill">'+["view","create","update","delete"].filter(a=>x["can_"+a]).join(" · ")+'</span></div>').join("")||'<div class="empty">Main Administrator access bypasses individual page permissions.</div>';
   await loadNavigationConfig();
+  await loadPublicNavigationManager();
   await loadView("overview");
  }catch(e){msg("auth-status",e.message||"Permission check failed.");$("auth-gate").style.display="grid";$("shell").hidden=true;}
 }
@@ -134,6 +137,42 @@ async function loadNavigationConfig(){
  if(r.error)throw r.error;
  navigationItems=r.data||[];renderManagedNavigation();
 }
+const publicNavGroups=["Watch","Programming","Community","Get Involved","About"];
+let publicNavigationItems=[];
+function renderPublicNavigationManager(){
+ const host=$("public-navigation-manager-list");if(!host)return;
+ const sorted=[...publicNavigationItems].sort((a,b)=>String(a.group_name).localeCompare(String(b.group_name))||Number(a.sort_order)-Number(b.sort_order));
+ host.innerHTML=sorted.map(x=>'<article class="card" data-public-nav-row="'+esc(x.id)+'"><div class="formgrid"><div><label>Menu label</label><input data-public-nav-field="label" maxlength="80" value="'+esc(x.label)+'"></div><div><label>Menu</label><select data-public-nav-field="group_name">'+publicNavGroups.map(g=>'<option value="'+esc(g)+'" '+(x.group_name===g?'selected':'')+'>'+esc(g)+'</option>').join("")+'<option value="Other" '+(!publicNavGroups.includes(x.group_name)?'selected':'')+'>Other</option></select></div><div><label>Destination URL</label><input data-public-nav-field="url" type="text" maxlength="500" value="'+esc(x.url)+'" placeholder="page.html or https://…"></div><div><label>Display order</label><input data-public-nav-field="sort_order" type="number" min="1" max="9999" value="'+Number(x.sort_order)+'"></div><div class="full"><label><input data-public-nav-field="is_enabled" type="checkbox" style="width:auto" '+(x.is_enabled?'checked':'')+'> Show this link on the public website</label><small style="color:var(--muted)">Hidden links stay saved and can be restored at any time.</small></div></div><div class="actions" style="margin-top:12px"><button class="btn" data-save-public-nav="'+esc(x.id)+'">Save link</button><button class="btn danger" data-delete-public-nav="'+esc(x.id)+'">Delete permanently</button></div></article>').join("")||empty("No public menu links are configured.");
+}
+async function loadPublicNavigationManager(){
+ if(!isAdmin){$("public-navigation-manager-list").innerHTML=empty("Main Administrator access is required.");return;}
+ const r=await sb.from("tn_public_navigation_items").select("*").order("sort_order",{ascending:true});
+ if(r.error)throw r.error;
+ publicNavigationItems=r.data||[];renderPublicNavigationManager();
+ msg("public-navigation-manager-status","Loaded "+publicNavigationItems.length+" public menu links. Saves publish to the sitewide navigation source.");
+}
+function publicNavPatch(card){
+ const patch={label:card.querySelector('[data-public-nav-field="label"]').value.trim(),group_name:card.querySelector('[data-public-nav-field="group_name"]').value.trim(),url:card.querySelector('[data-public-nav-field="url"]').value.trim(),sort_order:Number(card.querySelector('[data-public-nav-field="sort_order"]').value),is_enabled:card.querySelector('[data-public-nav-field="is_enabled"]').checked,updated_at:new Date().toISOString()};
+ if(!patch.label||!patch.group_name||!patch.url||!Number.isInteger(patch.sort_order)||patch.sort_order<1)throw new Error("Enter a label, menu, destination URL and positive whole-number order.");
+ if(/^javascript:/i.test(patch.url))throw new Error("JavaScript URLs are not allowed.");
+ return patch;
+}
+$("public-navigation-manager-list").addEventListener("click",async e=>{
+ const save=e.target.closest("[data-save-public-nav]"),del=e.target.closest("[data-delete-public-nav]");
+ if(save){const card=save.closest("[data-public-nav-row]");save.disabled=true;try{const patch=publicNavPatch(card);const r=await sb.from("tn_public_navigation_items").update(patch).eq("id",save.dataset.savePublicNav).select("*").maybeSingle();if(r.error||!r.data)throw r.error||new Error("No navigation link was updated.");msg("public-navigation-manager-status","Saved. Public navigation will refresh on the next page load.");await loadPublicNavigationManager();}catch(err){msg("public-navigation-manager-status",err.message||"Could not save link.");}finally{save.disabled=false;}return;}
+ if(del){if(!confirm("Permanently delete this public menu link? Hiding it is safer if you may need it later."))return;del.disabled=true;try{const r=await sb.from("tn_public_navigation_items").delete().eq("id",del.dataset.deletePublicNav);if(r.error)throw r.error;await loadPublicNavigationManager();msg("public-navigation-manager-status","Link permanently deleted.");}catch(err){msg("public-navigation-manager-status",err.message||"Could not delete link.");}finally{del.disabled=false;}}
+});
+$("public-nav-refresh").onclick=()=>loadPublicNavigationManager().catch(e=>msg("public-navigation-manager-status",e.message));
+$("public-nav-add").onclick=async()=>{
+ const label=prompt("New menu link label:");if(!label?.trim())return;
+ const group=prompt("Menu name (Watch, Programming, Community, Get Involved, About, or your own):","Watch");if(!group?.trim())return;
+ const url=prompt("Destination URL (for example, page.html or https://example.com):");if(!url?.trim())return;
+ const order=Math.max(0,...publicNavigationItems.filter(x=>x.group_name===group.trim()).map(x=>Number(x.sort_order)||0))+10;
+ if(/^javascript:/i.test(url.trim())){alert("JavaScript URLs are not allowed.");return;}
+ const r=await sb.from("tn_public_navigation_items").insert({label:label.trim(),group_name:group.trim(),url:url.trim(),sort_order:order,is_enabled:true}).select("*").maybeSingle();
+ if(r.error||!r.data){msg("public-navigation-manager-status",r.error?.message||"Could not add link.");return;}
+ await loadPublicNavigationManager();msg("public-navigation-manager-status","New public link added.");
+};
 async function loadNavigationManager(){
  if(!isAdmin){$("navigation-manager-list").innerHTML=empty("Main Administrator access is required.");return;}
  await loadNavigationConfig();
