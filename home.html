@@ -338,16 +338,58 @@
 <div class="topline" id="topline" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <a class="skip-link" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
 <style>.skip-link:focus{left:16px!important;top:12px;z-index:3000;padding:12px 16px;background:#f7f6f3;color:#08090d;font-weight:900;outline:3px solid #d3b276}
+/* Clean, consistent global navigation */
+.site-header{height:82px;--nav:82px;background:rgba(8,9,13,.96);box-shadow:0 12px 32px #0004}
+.site-header .nav{gap:clamp(14px,2vw,30px)}
+.site-header .brand{flex:0 0 auto;font-size:1.48rem;letter-spacing:.055em}
+.site-header .brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#a51f39aa,#11151d);box-shadow:inset 0 0 0 1px #ffffff0b}
+.site-header .nav-links{flex:1;justify-content:flex-end;gap:clamp(12px,1.45vw,22px)}
+.site-header .nav-links>a,.site-header .nav-menu>summary{font:800 .64rem "DM Sans",sans-serif;letter-spacing:.065em;text-transform:uppercase;color:#dce1e8;white-space:nowrap}
+.site-header .nav-links>a:not(.nav-cta),.site-header .nav-menu>summary{position:relative;padding:12px 0}
+.site-header .nav-links>a:not(.nav-cta):after,.site-header .nav-menu>summary:after{content:"";position:absolute;left:0;right:100%;bottom:5px;height:2px;background:var(--gold);transition:right .2s}
+.site-header .nav-links>a:hover:after,.site-header .nav-menu>summary:hover:after{right:0}
+.site-header .nav-links>a:hover,.site-header .nav-menu>summary:hover{color:var(--gold)}
+.site-header .nav-menu{position:relative}
+.site-header .nav-menu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px}
+.site-header .nav-menu>summary::-webkit-details-marker{display:none}
+.site-header .nav-menu>summary:before{content:"";order:2;width:6px;height:6px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);margin-top:-4px}
+.site-header .nav-menu[open]>summary:before{transform:rotate(225deg);margin-top:3px}
+.site-header .nav-dropdown{position:absolute;top:calc(100% + 15px);left:-22px;min-width:225px;padding:10px;background:#10141cf7;border:1px solid #ffffff24;border-top:2px solid var(--gold);box-shadow:0 18px 45px #0009;display:grid;gap:2px}
+.site-header .nav-dropdown a{display:block;padding:10px 12px;border-radius:5px;font:700 .68rem "DM Sans",sans-serif;letter-spacing:.025em;text-transform:none;color:#dce1e8}
+.site-header .nav-dropdown a:hover{background:#ffffff0c;color:var(--gold)}
+.site-header .nav-links .nav-login{color:#c5cbd4}
+.site-header .nav-links .nav-cta{padding:11px 15px;border:1px solid var(--hot);border-radius:3px;background:linear-gradient(120deg,#a51f39,#71172b);font-size:.62rem;box-shadow:0 5px 18px #a51f3930}
+.site-header .nav-links .nav-cta:hover{color:#fff;background:#c12d49;border-color:#ef7186}
+.site-header .menu-toggle{display:none;border:1px solid #ffffff35;border-radius:4px;padding:10px 13px;background:#ffffff08;color:#fff;font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.site-header a:focus-visible,.site-header summary:focus-visible,.site-header button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:1120px) and (min-width:781px){.site-header .nav{gap:13px}.site-header .brand{font-size:1.28rem}.site-header .brand small{font-size:.42rem}.site-header .nav-links{gap:11px}.site-header .nav-links>a,.site-header .nav-menu>summary{font-size:.57rem}.site-header .nav-links .nav-cta{padding:10px 11px}}
+@media(max-width:780px){.site-header{height:72px;--nav:72px}.site-header .nav{width:calc(100% - 30px)}.site-header .brand{font-size:1.2rem}.site-header .brand-mark{width:37px;height:37px}.site-header .menu-toggle{display:block}.site-header .nav-links{display:none;position:fixed;top:72px;left:0;right:0;bottom:0;z-index:1501;padding:18px 22px 35px;background:#08090dfc;backdrop-filter:blur(18px);align-items:stretch;justify-content:flex-start;gap:0;overflow-y:auto;border-top:1px solid var(--line)}.site-header .nav-links.open{display:flex}.site-header .nav-links>a:not(.nav-cta),.site-header .nav-menu>summary{display:flex;padding:15px 4px;border-bottom:1px solid #ffffff18;font-size:.76rem}.site-header .nav-menu>summary:after{display:none}.site-header .nav-menu>summary:before{margin-left:auto}.site-header .nav-dropdown{position:static;min-width:0;margin:0 0 8px;padding:5px 8px;background:#111722;border:1px solid #ffffff15;border-top:0;box-shadow:none}.site-header .nav-dropdown a{padding:11px 12px;font-size:.75rem}.site-header .nav-links .nav-login{margin-top:8px}.site-header .nav-links .nav-cta{margin-top:14px;padding:15px;text-align:center;font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){.site-header *{transition:none!important}}
 /* Remove the decorative hero-side slogan panel and its remaining accent line. */
 .hero-copy-inner{padding-right:0!important}
 .hero-copy-inner:before,.hero-copy-inner:after{content:none!important;display:none!important}
 </style>
-<header class="site-header"><div class="wrap nav">
-<a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
-<button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
+<header class="site-header">
+<div class="wrap nav">
+<a class="brand" href="home.html" aria-label="Tacoma Nights home"><span class="brand-mark" aria-hidden="true">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">☰ <span>MENU</span></button>
 <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-<a href="#shows">Shows</a><a href="#schedule">Schedule</a><a href="#segments">Segments</a><a href="newsroom.html">Newsroom</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="service-marketplace.html">Marketplace</a><a href="about.html">About</a><a href="production/remote-host/">Remote hosts</a><a href="membership.html">Member login</a><a class="nav-cta" href="production/remote-host/">Become a host ↗</a>
-</nav></div></header>
+<a href="#shows">Watch</a>
+<a href="#schedule">Schedule</a>
+<a href="#segments">Segments</a>
+<a href="newsroom.html">Newsroom</a>
+<details class="nav-menu"><summary>Explore</summary><div class="nav-dropdown">
+<a href="community.html">Community hub</a>
+<a href="crew.html">Meet the crew</a>
+<a href="partners.html">Community partners</a>
+<a href="service-marketplace.html">Local marketplace</a>
+<a href="about.html">About Tacoma Nights</a>
+</div></details>
+<a class="nav-login" href="membership.html">Member login</a>
+<a class="nav-cta" href="production/remote-host/application.html">Join the team ↗</a>
+</nav>
+</div>
+</header>
 <div class="hero">
 <div class="hero-rotator is-rotating" id="heroRotator" aria-label="Tacoma Nights featured stories">
 <section class="hero-slide slide-intro is-active" data-slide="1" aria-label="Slide 1 of 3: Welcome to Tacoma Nights">
@@ -406,7 +448,7 @@
 </div><div class="footer-bottom"><span>© <span id="year">2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · ONE COMMUNITY, MANY VOICES.</span></div></div></footer>
 <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
 <script>
-(()=>{const menu=document.getElementById('menuToggle'),nav=document.getElementById('primaryNav');if(menu&&nav){nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}})}
+(()=>{const menu=document.getElementById('menuToggle'),nav=document.getElementById('primaryNav');if(menu&&nav){const closeMenu=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation menu');document.body.style.overflow='';nav.querySelectorAll('.nav-menu[open]').forEach(d=>d.removeAttribute('open'))};menu.addEventListener('click',()=>{const open=!nav.classList.contains('open');nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');document.body.style.overflow=open?'hidden':''});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});addEventListener('resize',()=>{if(innerWidth>780)closeMenu()})}
 const line=document.getElementById('topline'),backTop=document.getElementById('backToTop'),progress=()=>{const max=document.documentElement.scrollHeight-innerHeight,pct=max>0?Math.min(100,Math.max(0,scrollY/max*100)):0;if(line){line.style.width=pct+'%';line.setAttribute('aria-valuenow',String(Math.round(pct)))}if(backTop)backTop.hidden=scrollY<600};addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress,{passive:true});progress();if(backTop)backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
 const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'));
 const root=document.getElementById('heroRotator');if(!root)return;const slides=[...root.querySelectorAll(':scope > [data-slide]')],dots=[...root.querySelectorAll('[data-go]')],count=root.querySelector('[data-current]'),pause=root.querySelector('[data-pause]'),bar=root.querySelector('.hero-progress span');let index=Math.max(0,slides.findIndex(el=>el.classList.contains('is-active'))),paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,timer=null,leaveTimer=null;
