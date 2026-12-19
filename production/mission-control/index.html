@@ -339,15 +339,15 @@ async function loadModeration(){
  $("moderation-reports").innerHTML=reports.map(x=>row(x.reason,"Report · "+date(x.created_at),x.status,editable?'<button class="btn secondary" data-action="report" data-id="'+x.id+'" data-value="reviewing">Review</button><button class="btn gold" data-action="report" data-id="'+x.id+'" data-value="resolved">Resolve</button><button class="btn secondary" data-action="report" data-id="'+x.id+'" data-value="dismissed">Dismiss</button>':"")).join("")||empty("No member reports.");
  if(!isAdmin){$("community-profile-admin").classList.add("hidden");return;}
  $("community-profile-admin").classList.remove("hidden");
- const result=await sb.from("community_profiles").select("id,username,display_name,bio,member_type,role,is_public,created_at").order("created_at",{ascending:false}).limit(500);
+ const result=await sb.from("community_profiles").select("id,username,display_name,bio,member_type,is_public,created_at").order("created_at",{ascending:false}).limit(500);
  if(result.error){$("community-member-list").innerHTML=empty("Member profiles unavailable: "+result.error.message);return;}
  cache.communityMembers=result.data||[];renderCommunityProfiles();
 }
 function renderCommunityProfiles(){
  const all=cache.communityMembers||[],q=($("community-member-search").value||"").trim().toLowerCase(),visibility=$("community-member-visibility").value;
- const items=all.filter(x=>(!visibility||String(x.is_public)===visibility)&&(!q||[x.display_name,x.username,x.member_type,x.role,x.bio].join(" ").toLowerCase().includes(q)));
+ const items=all.filter(x=>(!visibility||String(x.is_public)===visibility)&&(!q||[x.display_name,x.username,x.member_type,x.bio].join(" ").toLowerCase().includes(q)));
  $("community-member-count").textContent=all.length+" profiles · "+all.filter(x=>x.is_public).length+" public";
- $("community-member-list").innerHTML=items.map(x=>row((x.display_name||"Community member")+" · @"+(x.username||"no username"),(x.member_type||"Member")+" · "+(x.role||"standard")+" · Joined "+date(x.created_at),x.is_public?"public":"private",'<a class="btn secondary" href="../../member.html?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">View profile</a><button class="btn '+(x.is_public?"danger":"gold")+'" data-action="community-profile-visibility" data-id="'+x.id+'" data-value="'+(!x.is_public)+'">'+(x.is_public?"Make private":"Make public")+'</button>')).join("")||empty("No profiles match this filter.");
+ $("community-member-list").innerHTML=items.map(x=>row((x.display_name||"Community member")+" · @"+(x.username||"no username"),(x.member_type||"Member")+" · "+(x.role||"Member")+" · Joined "+date(x.created_at),x.is_public?"public":"private",'<a class="btn secondary" href="../../member.html?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">View profile</a><button class="btn '+(x.is_public?"danger":"gold")+'" data-action="community-profile-visibility" data-id="'+x.id+'" data-value="'+(!x.is_public)+'">'+(x.is_public?"Make private":"Make public")+'</button>')).join("")||empty("No profiles match this filter.");
 }
 $("community-member-search").addEventListener("input",renderCommunityProfiles);
 $("community-member-visibility").addEventListener("change",renderCommunityProfiles);
