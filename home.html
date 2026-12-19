@@ -59,7 +59,7 @@ section.content{padding:95px 0}.section-head{display:flex;justify-content:space-
 </div>
 
 <main id="main">
-<div class="ticker" aria-label="Tacoma Nights announcements"><div class="ticker-track"><a href="shows.html#show-tacoma-nights"><b>◆ TACOMA NIGHTS</b><span>Explore the show</span></a><a href="shows.html#show-back-deck-live"><b>◆ BACK DECK LIVE</b><span>Explore the show</span></a><a href="segments.html"><b>◆ FOUR PERSPECTIVES</b><span>Discover our segments</span></a><a href="community.html"><b>◆ LOCAL ROOTS · GLOBAL REACH</b><span>Join the community</span></a><a href="shows.html#show-tacoma-nights"><b>◆ TACOMA NIGHTS</b><span>Explore the show</span></a><a href="shows.html#show-back-deck-live"><b>◆ BACK DECK LIVE</b><span>Explore the show</span></a><a href="segments.html"><b>◆ FOUR PERSPECTIVES</b><span>Discover our segments</span></a><a href="community.html"><b>◆ LOCAL ROOTS · GLOBAL REACH</b><span>Join the community</span></a></div></div>
+<div class="ticker" id="homeTicker" aria-label="Tacoma Nights announcements" aria-live="polite" hidden><div class="ticker-track" id="homeTickerTrack"></div></div>
 
 <section class="landmark-section" id="landmarks"><div class="wrap landmark-heading"><p class="eyebrow">Grounded in the place we call home</p><h2>THIS IS THE <span>253.</span></h2><p>From the waterfront and working port to the bridges and mountain views, these are the real landscapes that shape our corner of the Pacific Northwest.</p></div><div class="wrap landmark-grid">
 <figure class="landmark-card"><img src="https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Mount Rainier above the Tacoma and Puget Sound region" loading="lazy"><figcaption><b>TAHOMA / MOUNT RAINIER</b><span>The mountain on our horizon</span></figcaption></figure>
@@ -113,5 +113,8 @@ function stop(){if(timer!==null){clearInterval(timer);timer=null}}function start
 dots.forEach(d=>d.addEventListener('click',()=>go(Number(d.dataset.go)||0)));root.querySelector('[data-prev]').addEventListener('click',()=>go(index-1));root.querySelector('[data-next]').addEventListener('click',()=>go(index+1));pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Resume automatic rotation':'Pause automatic rotation');if(paused){stop();root.classList.remove('is-rotating')}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();root.classList.remove('is-rotating')}else start()});show(0);start();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script src="assets/js/home-ticker.js" defer></script>
 <script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
 </body></html>
