@@ -3,7 +3,7 @@
   const db = window.TACOMA_SUPABASE;
   const track = document.getElementById("homeTickerTrack");
   const ticker = document.getElementById("homeTicker");
-  if (!db) return;
+  if (!db) { console.error("Tacoma Nights ticker: Supabase client unavailable."); return; }
   const escapeText = value => String(value ?? "");
   const safeTickerUrl = value => {
     const candidate = String(value || "community.html").trim();
@@ -32,24 +32,35 @@
   };
   async function loadTicker() {
     if (!track) return;
+    const now = new Date().toISOString();
     const { data, error } = await db.from("tn_home_ticker_items")
       .select("id,label,message,link_url,sort_order")
       .eq("is_active", true)
-      .or("starts_at.is.null,starts_at.lte." + new Date().toISOString())
-      .or("ends_at.is.null,ends_at.gt." + new Date().toISOString())
+      .or("starts_at.is.null,starts_at.lte." + now)
+      .or("ends_at.is.null,ends_at.gt." + now)
       .order("sort_order", { ascending: true })
       .limit(40);
-    if (error || !data || !data.length) return;
     track.replaceChildren();
-    const items = data;
-    items.forEach(item => track.append(createTickerNode(item)));
+    if (error) {
+      console.error("Tacoma Nights ticker could not load:", error.message);
+      if (ticker) ticker.hidden = true;
+      return;
+    }
+    if (!data || !data.length) {
+      if (ticker) ticker.hidden = true;
+      return;
+    }
+    data.forEach(item => track.append(createTickerNode(item)));
     // Repeat the same aligned items to create a seamless continuous marquee.
     Array.from(track.children).forEach(node => {
       const clone = node.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
       track.append(clone);
     });
-    if (ticker) ticker.dataset.managed = "true";
+    if (ticker) {
+      ticker.dataset.managed = "true";
+      ticker.hidden = false;
+    }
   }
   loadTicker();
 
