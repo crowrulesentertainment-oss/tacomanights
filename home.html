@@ -238,6 +238,15 @@ section.content{scroll-margin-top:100px}
 }
 @media(prefers-reduced-motion:reduce){.hero-rotator>.hero-slide.is-active{animation:none}}
 
+
+/* FINAL HERO ROTATOR VISIBILITY: exactly one slide is visible at a time */
+#heroRotator{position:relative;display:block;overflow:hidden}
+#heroRotator>[data-slide]{display:none!important}
+#heroRotator>[data-slide].is-active{display:flex!important}
+#heroRotator>.hero-slide-controls,
+#heroRotator>.hero-progress{display:flex}
+#heroRotator>.hero-progress{display:block}
+
 </style>
 <link rel="stylesheet" href="assets/css/platform.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
