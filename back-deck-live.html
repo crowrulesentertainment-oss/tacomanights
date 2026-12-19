@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="Get to know Back Deck Live: relaxed conversations, personal stories and community connections. Watch the show, explore its episode archive and get involved.">
+<title>About Back Deck Live | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v3.css">
+<link rel="stylesheet" href="assets/css/platform.css">
+<style>
+.show-hero{min-height:560px;display:flex;align-items:flex-end;position:relative;isolation:isolate;overflow:hidden;padding:130px max(26px,calc((100vw - var(--max))/2)) 76px;background:#08090d url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2400&q=88') center/cover no-repeat}
+.show-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06070cf2 0%,#08090dc9 48%,#08090d30 100%),linear-gradient(0deg,#08090d 0%,transparent 65%)}
+.show-hero-copy{max-width:820px}.show-hero h1{font:900 clamp(76px,12vw,148px)/.78 'Barlow Condensed',sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:18px 0 24px}.show-hero h1 span{color:#d6a477}
+.show-hero-copy>p:not(.eyebrow){max-width:660px;color:#d5d8de;font-size:clamp(16px,1.6vw,20px);line-height:1.8}
+.show-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.show-section{padding:78px max(26px,calc((100vw - var(--max))/2))}
+.show-section.alt{background:linear-gradient(180deg,#11141b,#0a0c11);border-block:1px solid var(--line)}
+.show-section h2{font:900 clamp(42px,6vw,72px)/.9 'Barlow Condensed';text-transform:uppercase;margin:12px 0 20px}
+.show-lead{max-width:780px;color:var(--muted);font-size:16px;line-height:1.9}
+.show-link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.show-link-card{display:flex;flex-direction:column;min-height:230px;padding:25px;background:linear-gradient(145deg,#1a1e27,#101218);border:1px solid var(--line);text-decoration:none;color:var(--white);transition:transform .2s,border-color .2s}
+.show-link-card:hover{transform:translateY(-4px);border-color:#d6a477}
+.show-link-card .number{font:700 13px 'Barlow Condensed';letter-spacing:.2em;color:#d6a477}
+.show-link-card h3{font:800 34px/1 'Barlow Condensed';text-transform:uppercase;margin:22px 0 10px}
+.show-link-card p{color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 22px}
+.show-link-card b{margin-top:auto;color:#e6bd98;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.show-details{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.show-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.show-fact{padding:20px;border:1px solid var(--line);background:#ffffff08}
+.show-fact strong{display:block;font:800 30px 'Barlow Condensed';text-transform:uppercase;color:#f3e9e4}
+.show-fact span{font-size:11px;color:var(--muted);line-height:1.6}
+.show-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ffffff20;border:1px solid #ffffff20;margin-top:28px}
+.show-pillars article{padding:24px;background:#11141b}
+.show-pillars b{font:800 26px 'Barlow Condensed';color:#d6a477}
+.show-pillars h3{font:800 24px 'Barlow Condensed';text-transform:uppercase;margin:12px 0 8px}
+.show-pillars p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.show-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;border:1px solid var(--line);background:linear-gradient(110deg,#302115,#14151c 72%)}
+.show-cta h2{margin:0 0 8px}.show-cta p{margin:0;color:#c9cdd4;line-height:1.7}
+@media(max-width:850px){.show-link-grid{grid-template-columns:1fr 1fr}.show-details{grid-template-columns:1fr;gap:28px}.show-pillars{grid-template-columns:1fr 1fr}.show-section{padding:65px 26px}}
+@media(max-width:560px){.show-hero{min-height:470px;padding:110px 20px 58px;background-position:58% center}.show-hero h1{font-size:clamp(68px,18vw,96px)}.show-section{padding:58px 20px}.show-link-grid,.show-facts,.show-pillars{grid-template-columns:1fr}.show-link-card{min-height:190px}.show-cta{align-items:flex-start;flex-direction:column;padding:23px}}
+@media(prefers-reduced-motion:reduce){.show-link-card{transition:none}}
+</style>
+</head>
+<body>
+<div class="topline" id="topline"></div>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
+<nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html">About</a><a class="nav-cta" href="community.html">Get involved ↗</a></nav>
+</div></header>
+<main>
+<section class="show-hero"><div class="show-hero-copy"><p class="eyebrow">THE OPEN-CONVERSATION SHOW · CROW RULES TV</p><h1>BACK DECK<br><span>LIVE.</span></h1><p>Pull up a chair. Stay awhile. Back Deck Live is a relaxed conversation space for everyday lives, personal stories, community connections and the topics that bring people together.</p><div class="show-actions"><a class="btn" href="https://www.youtube.com/playlist?list=PLKfh6Jm08P-c" target="_blank" rel="noopener">Watch Back Deck Live ↗</a><a class="btn btn-ghost" href="episodes.html#back-deck-live">Explore the archives ↗</a></div></div></section>
+<section class="show-section"><div class="show-details"><div><p class="eyebrow">A place to pull up a chair</p><h2>GOOD CONVERSATIONS. REAL CONNECTIONS.</h2><p class="show-lead">Back Deck Live brings the feel of an easygoing get-together to a community show. It makes room for honest conversation, personal experiences, ideas, laughter, questions and different points of view—without needing every gathering to follow the same script.</p><p class="show-lead">The show is built around connection. Whether the subject is everyday life, creative plans, community, current happenings or something unexpected, the goal is to make space for people to listen, share and discover common ground.</p></div><div class="show-facts"><div class="show-fact"><strong>Relaxed</strong><span>Easygoing conversations and an open-door atmosphere.</span></div><div class="show-fact"><strong>People first</strong><span>Personal stories, lived experiences and shared ideas.</span></div><div class="show-fact"><strong>Saturdays</strong><span>Planned regular show night.</span></div><div class="show-fact"><strong>3:00 PM</strong><span>Pacific Time · check announcements for updates.</span></div></div></div></section>
+<section class="show-section alt"><p class="eyebrow">Your Back Deck Live destination</p><h2>WATCH. REVISIT. JOIN THE CONVERSATION.</h2><p class="show-lead">Find the show, catch up on past gatherings, check the schedule and share an idea for a future conversation.</p>
+<div class="show-link-grid">
+<a class="show-link-card" href="https://www.youtube.com/playlist?list=PLKfh6Jm08P-c" target="_blank" rel="noopener"><span class="number">01 / WATCH</span><h3>Watch the Show</h3><p>Open the official Back Deck Live playlist on CrowRules TV and choose an episode to watch.</p><b>Open the playlist ↗</b></a>
+<a class="show-link-card" href="episodes.html#back-deck-live"><span class="number">02 / CATCH UP</span><h3>Episode Archives</h3><p>Browse the Back Deck Live archive and revisit conversations, specials and past gatherings.</p><b>Browse the archives ↗</b></a>
+<a class="show-link-card" href="schedule.html"><span class="number">03 / PLAN AHEAD</span><h3>Show Schedule</h3><p>See the planned Saturday broadcast time and check for holiday or special-programming updates.</p><b>View the schedule ↗</b></a>
+<a class="show-link-card" href="community.html"><span class="number">04 / PARTICIPATE</span><h3>Community</h3><p>Share a topic, suggest a guest or tell us what you would like to talk about on a future show.</p><b>Join the community ↗</b></a>
+<a class="show-link-card" href="shows.html"><span class="number">05 / DISCOVER</span><h3>Our Shows</h3><p>Explore Back Deck Live alongside Tacoma Nights, the two flagship shows in the network.</p><b>Explore both shows ↗</b></a>
+<a class="show-link-card" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener"><span class="number">06 / FOLLOW</span><h3>CrowRules TV</h3><p>Visit the CrowRules TV YouTube channel for new episodes, updates and programming.</p><b>Visit YouTube ↗</b></a>
+</div></section>
+<section class="show-section"><p class="eyebrow">What makes the Back Deck feel like the Back Deck</p><h2>COME AS YOU ARE.<br>BRING A STORY.</h2><p class="show-lead">Every episode can take its own shape. These are the threads that keep the conversation welcoming, curious and connected.</p>
+<div class="show-pillars">
+<article><b>01</b><h3>Everyday Life</h3><p>Small moments, big changes, lessons learned and the experiences that make us who we are.</p></article>
+<article><b>02</b><h3>Open Conversations</h3><p>Thoughtful discussions, fresh perspectives and room to disagree respectfully.</p></article>
+<article><b>03</b><h3>Community Connections</h3><p>People, projects, local happenings and ideas that help bring communities together.</p></article>
+</div></section>
+<section class="show-section"><div class="show-cta"><div><p class="eyebrow">Your seat is waiting</p><h2>BE PART OF BACK DECK LIVE.</h2><p>Have a topic, a story or a perspective worth sharing? Help shape a future conversation.</p></div><a class="btn" href="community.html">Get involved ↗</a></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. One community. Made for the world. Presented by CrowRules Entertainment.</p></div>
+<div><h4>Back Deck Live</h4><a href="https://www.youtube.com/playlist?list=PLKfh6Jm08P-c" target="_blank" rel="noopener">Watch the playlist</a><a href="episodes.html#back-deck-live">Episode archives</a><a href="schedule.html">Schedule</a><a href="shows.html">All shows</a></div>
+<div><h4>Explore</h4><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html">About the project</a><a href="tacoma-nights.html">Tacoma Nights</a></div>
+<div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div>
+</div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>BACK DECK LIVE · PULL UP A CHAIR. STAY AWHILE.</span></div></div></footer>
+<script src="assets/js/v3.js" defer></script>
+<script src="assets/js/platform-shell.js" defer></script>
+<script src="assets/js/global-nav.js?v=20261219-9" defer></script>
+</body></html>
