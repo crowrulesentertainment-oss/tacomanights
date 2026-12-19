@@ -94,7 +94,7 @@
     .tn-nav-dropdown a{display:flex;align-items:center;min-height:39px;padding:9px 12px;border-radius:5px;color:#dce0e7;text-decoration:none;font-size:.76rem;font-weight:700;line-height:1.35}
     .tn-nav-dropdown a:hover,.tn-nav-dropdown a[aria-current=page]{background:#a51f3933;color:#fff}
     .tn-nav-links>.tn-get-involved{border-color:#d3b27688;color:#e4c68e;margin-left:2px}
-    .tn-member-nav{display:inline-flex;align-items:center;gap:6px;margin-left:5px;flex:0 0 auto}
+    .tn-member-nav{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding-left:18px;flex:0 0 auto}
     .tn-member-nav a,.tn-member-nav button{display:inline-flex;align-items:center;justify-content:center;min-height:37px;padding:7px 10px;border:1px solid #d3b27680;border-radius:6px;background:transparent;color:#f4f1eb;text-decoration:none;font:900 .58rem "DM Sans",Arial,sans-serif;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
     .tn-member-nav .tn-join{background:#a51f39;border-color:#df526a;color:white}.tn-member-nav .tn-member-hub{color:#e4c68e}.tn-member-nav [hidden]{display:none!important}
     .tn-site-header a:focus-visible,.tn-site-header button:focus-visible,.tn-site-header summary:focus-visible{outline:2px solid #e4c68e;outline-offset:3px}
