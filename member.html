@@ -90,12 +90,12 @@
      $("profile-upload-status").textContent=kind+" uploaded successfully.";
     }catch(err){$("profile-upload-status").textContent=err?.message||"Upload failed. Please try again."}
    };
-   $("avatar-upload").addEventListener("change",e=>uploadProfileImage(e.target.files?.[0],"AVATAR"));
+   $("avatar-upload").addEventListener("change",e=>uploadProfileImage(e.currentTarget?.files?.[0],"AVATAR"));
    $("banner-upload").addEventListener("change",e=>uploadProfileImage(e.target.files?.[0],"BANNER"));
    $("timeline-composer").addEventListener("submit",async e=>{
     e.preventDefault();const b=$("publish-post");b.disabled=true;$("post-status").textContent="Publishing...";
     try{
-     const files=[...($("new-post-media").files||[])],attachments=[];
+     const files=[...($("new-post-media")?.files||[])],attachments=[];
      const currentSession=(await db.auth.getSession()).data?.session;
      if(files.length&&!currentSession?.access_token)throw new Error("Your Tacoma Nights session expired. Sign in again before uploading.");
      const mimeByExt={jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime",m4v:"video/x-m4v"};
@@ -231,7 +231,7 @@
     const target=$("album-photos-"+a.id);if(target)target.innerHTML=photos?.length?photos.map(ph=>'<img src="'+esc(safeUrl(ph.image_url))+'" alt="'+esc(ph.caption||a.title)+'" loading="lazy">').join(""):'<p>No photos in this album yet.</p>';
    }
    $("member-albums").querySelectorAll('input[type="file"][data-album]').forEach(input=>input.addEventListener("change",async()=>{
-    const files=[...(input.files||[])],albumId=input.dataset.album,status=$("album-upload-"+albumId);status.textContent="Uploading "+files.length+" photo(s)...";input.disabled=true;
+    const files=[...(input?.files||[])],albumId=input.dataset.album,status=$("album-upload-"+albumId);status.textContent="Uploading "+files.length+" photo(s)...";input.disabled=true;
     try{
      for(const file of files){
       if(!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type)||file.size>15728640)throw new Error("Each photo must be JPG, PNG, WEBP or GIF under 15 MB.");
