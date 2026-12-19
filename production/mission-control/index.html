@@ -58,6 +58,7 @@ let user=null,isAdmin=false,access={},cache={},activeEditor=null,shows=[],member
 const pages=["overview","shows","segments","episodes","calendar","contributors","submissions","community","partners","sections","newsroom","ticker","contact","approvals","tools","settings"];
 const titles={overview:"Overview",admin:"Main Administrator",shows:"Show Management",segments:"Segment Studio",episodes:"Episode Studio",calendar:"Programming Calendar",contributors:"Contributors & Remote Hosts",submissions:"Community Submissions",community:"Community Moderation",partners:"Community Partners",sections:"Website Sections",newsroom:"Newsroom Manager",ticker:"Home Ticker Manager",contact:"Contact Inbox",approvals:"Editorial & Approvals",tools:"Existing Production Tools",settings:"Settings & Access",navigation:"Navigation Menu Manager",access:"Role & Page Access"};
 const configs={
+ communityProfiles:{table:"member_profiles",key:"user_id",page:"community",title:"Member profile",fields:[["display_name","Display name","text"],["username","Username","text"],["bio","Bio","textarea"],["avatar_url","Profile photo URL","url"],["location","Location","text"],["community_type","Member type","select",true,["listener","creator","guest"]],["interests","Interests (comma-separated)","text"],["website_url","Website URL","url"]],order:"display_name"},
  shows:{table:"tn_shows",page:"shows",title:"Show",fields:[["show_key","Key","text",true],["title","Title","text",true],["description","Description","textarea"],["schedule_label","Schedule label","text"],["premiere_at","Premiere date","datetime-local"],["status","Status","select",true,["active","paused","archived"]]],order:"title"},
  segments:{table:"tn_segments",page:"segments",title:"Segment",fields:[["segment_key","Key","text",true],["name","Name","text",true],["show_id","Show","select",false,"shows"],["description","Description","textarea"],["sort_order","Display order","number"],["is_active","Active","checkbox"]],order:"sort_order"},
  episodes:{table:"tn_production_episodes",page:"episodes",title:"Episode",fields:[["episode_number","Episode number","text",true],["title","Title","text",true],["show_id","Show","select",false,"shows"],["season_number","Season number","number"],["topic","Topic","textarea"],["premiere_at","Premiere date","datetime-local"],["status","Status","select",true,["idea","planning","pre_production","in_production","post_production","scheduled","published"]]],order:"created_at"},
@@ -237,7 +238,7 @@ async function loadEpisodes(){const [items,s]=await Promise.all([query("tn_produ
 async function loadCalendar(){const [items,s,e]=await Promise.all([query("tn_production_calendar","starts_at"),query("tn_shows","title"),query("tn_production_episodes","created_at")]);cache.episodes=e;$("calendar-list").innerHTML=items.map(x=>row(x.title,date(x.starts_at)+" · "+(s.find(z=>z.id===x.show_id)?.title||"No show"),x.status,editButton("calendar",x.id))).join("")||empty("No calendar events scheduled.");}
 function editButton(kind,id){return can(kind==="shows"?"shows":kind==="segments"?"segments":kind==="episodes"?"episodes":kind,"update")?'<button class="btn secondary" data-edit="'+kind+'" data-id="'+esc(id)+'">Edit</button>':"";}
 function openEditor(kind,id=null){
- const cfg=configs[kind];if(!cfg)return;const record=id?(cache[kind]||[]).find(x=>x.id===id):null;
+ const cfg=configs[kind];if(!cfg)return;const record=id?(cache[kind]||[]).find(x=>(x[cfg.key||"id"]??x.id)===id):null;
  if(id&&!record){loadView(kind);return;}
  if(!can(cfg.page,id?"update":"create")){alert("Your role cannot "+(id?"edit":"create")+" this record.");return;}
  activeEditor={kind,id,record};
@@ -257,17 +258,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-create],[d
 $("record-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!activeEditor)return;const {kind,id,record}=activeEditor,cfg=configs[kind],payload={};
  for(const [key,,type] of cfg.fields){const el=e.currentTarget.elements[key];let v=type==="checkbox"?el.checked:el.value;if(type==="number")v=v===""?null:Number(v);else if(type==="datetime-local")v=v?new Date(v).toISOString():null;else if(v==="")v=null;payload[key]=v;}
- if(kind==="shows"||kind==="segments")payload.updated_at=new Date().toISOString();
+ if(kind==="shows"||kind==="segments"||kind==="communityProfiles")payload.updated_at=new Date().toISOString();
+ if(kind==="communityProfiles")payload.interests=String(payload.interests||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,15);
  if(!id&&(kind==="shows"||kind==="segments"||kind==="episodes"||kind==="calendar"))payload.created_by=user.id;
  if(kind==="ticker"&&!id)payload.created_by=user.id;
  if(kind==="sections")payload.updated_by=user.id;
  if(kind==="newsroom"){payload.updated_by=user.id;if(!id)payload.created_by=user.id;if(payload.status==="published"&&!payload.published_at)payload.published_at=new Date().toISOString();}
  if(kind==="approvals"){payload.submitted_by=user.id;}
  $("modal-save").disabled=true;msg("modal-status","Saving…");
- let r=id?await sb.from(cfg.table).update(payload).eq("id",id).select("id").maybeSingle():await sb.from(cfg.table).insert(payload).select("id").maybeSingle();
+ const key=cfg.key||"id";let r=id?await sb.from(cfg.table).update(payload).eq(key,id).select(key).maybeSingle():await sb.from(cfg.table).insert(payload).select(key).maybeSingle();
  $("modal-save").disabled=false;
  if(r.error||!r.data){msg("modal-status",r.error?.message||"No record was saved. Check your page permissions.");return;}
- closeModal();await loadView(kind);
+ closeModal();await loadView(kind==="communityProfiles"?"community":kind);
 });
 async function handleAction(action,id,value){
  if(action==="community-profile-visibility"){
@@ -339,15 +341,15 @@ async function loadModeration(){
  $("moderation-reports").innerHTML=reports.map(x=>row(x.reason,"Report · "+date(x.created_at),x.status,editable?'<button class="btn secondary" data-action="report" data-id="'+x.id+'" data-value="reviewing">Review</button><button class="btn gold" data-action="report" data-id="'+x.id+'" data-value="resolved">Resolve</button><button class="btn secondary" data-action="report" data-id="'+x.id+'" data-value="dismissed">Dismiss</button>':"")).join("")||empty("No member reports.");
  if(!isAdmin){$("community-profile-admin").classList.add("hidden");return;}
  $("community-profile-admin").classList.remove("hidden");
- const result=await sb.from("community_profiles").select("id,username,display_name,bio,member_type,is_public").order("display_name",{ascending:true}).limit(500);
+ const result=await sb.from("member_profiles").select("user_id,username,display_name,bio,avatar_url,location,interests,community_type,website_url,is_private,profile_visibility").order("display_name",{ascending:true}).limit(500);
  if(result.error){$("community-member-list").innerHTML=empty("Member profiles unavailable: "+result.error.message);return;}
- cache.communityMembers=result.data||[];renderCommunityProfiles();
+ cache.communityProfiles=(result.data||[]).map(p=>({...p,id:p.user_id,member_type:p.community_type,is_public:!p.is_private&&p.profile_visibility==="public"}));cache.communityMembers=cache.communityProfiles;renderCommunityProfiles();
 }
 function renderCommunityProfiles(){
  const all=cache.communityMembers||[],q=($("community-member-search").value||"").trim().toLowerCase(),visibility=$("community-member-visibility").value;
  const items=all.filter(x=>(!visibility||String(x.is_public)===visibility)&&(!q||[x.display_name,x.username,x.member_type,x.bio].join(" ").toLowerCase().includes(q)));
  $("community-member-count").textContent=all.length+" profiles · "+all.filter(x=>x.is_public).length+" public";
- $("community-member-list").innerHTML=items.map(x=>row((x.display_name||"Community member")+" · @"+(x.username||"no username"),(x.member_type||"Member")+" · "+(x.role||"Member")+" · Joined "+date(x.created_at),x.is_public?"public":"private",'<a class="btn secondary" href="../../member.html?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">View profile</a><button class="btn '+(x.is_public?"danger":"gold")+'" data-action="community-profile-visibility" data-id="'+x.id+'" data-value="'+(!x.is_public)+'">'+(x.is_public?"Make private":"Make public")+'</button>')).join("")||empty("No profiles match this filter.");
+ $("community-member-list").innerHTML=items.map(x=>row((x.display_name||"Community member")+" · @"+(x.username||"no username"),(x.member_type||"Member")+" · "+(x.location||"Location not set")+" · "+(x.interests||[]).join(", "),x.is_public?"public":"private",'<a class="btn secondary" href="../../member.html?id='+encodeURIComponent(x.id)+'" target="_blank" rel="noopener noreferrer">View profile</a><button class="btn secondary" data-edit="communityProfiles" data-id="'+x.user_id+'">Edit profile</button><button class="btn '+(x.is_public?"danger":"gold")+'" data-action="community-profile-visibility" data-id="'+x.id+'" data-value="'+(!x.is_public)+'">'+(x.is_public?"Make private":"Make public")+'</button>')).join("")||empty("No profiles match this filter.");
 }
 $("community-member-search").addEventListener("input",renderCommunityProfiles);
 $("community-member-visibility").addEventListener("change",renderCommunityProfiles);
