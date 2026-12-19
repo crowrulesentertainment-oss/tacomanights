@@ -171,6 +171,44 @@
   .hero .ticker a{min-height:56px;padding:8px 16px}
 }
 
+
+/* HARD LOCK — one shared frame for every slide; ticker is a separate row */
+:root{--tn-hero-frame:660px}
+#heroRotator,
+#heroRotator:has(.slide-home.is-active){
+  display:block!important;
+  height:var(--tn-hero-frame)!important;
+  min-height:var(--tn-hero-frame)!important;
+  max-height:var(--tn-hero-frame)!important;
+  overflow:hidden!important;
+  contain:layout paint;
+}
+#heroRotator>.hero-slide,
+#heroRotator>.hero-slide.is-active,
+#heroRotator>.hero-slide.is-leaving{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:var(--tn-hero-frame)!important;
+  min-height:var(--tn-hero-frame)!important;
+  max-height:var(--tn-hero-frame)!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+#heroRotator>.hero-slide.is-active,
+#heroRotator>.hero-slide.is-leaving{display:flex!important}
+#heroRotator>.hero-slide>.alert-panel{
+  max-height:calc(var(--tn-hero-frame) - 150px)!important;
+  overflow:auto!important;
+}
+.hero>.ticker{position:relative!important;inset:auto!important;display:block;width:100%;min-height:58px}
+.hero>.ticker[hidden]{display:none!important}
+@media(max-width:780px){:root{--tn-hero-frame:700px}}
+@media(max-width:560px){
+  :root{--tn-hero-frame:760px}
+  #heroRotator>.hero-slide>.alert-panel{max-height:calc(var(--tn-hero-frame) - 130px)!important}
+}
+
 </style>
 </head>
 <body>
