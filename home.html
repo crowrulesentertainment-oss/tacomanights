@@ -1,433 +1,117 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090d">
 <meta name="description" content="Tacoma Nights — community television rooted in Tacoma, Pierce County and the South Sound. Real people. Local stories. Different perspectives.">
-<meta property="og:title" content="Tacoma Nights | Your 253, Your Stories">
-<meta property="og:description" content="Your city. Your stories. Your world. A community television network from the 253.">
+<meta property="og:title" content="Tacoma Nights | Your 253, Your Stories"><meta property="og:description" content="Your city. Your stories. Your world. Community television from the 253.">
 <title>Tacoma Nights | Your 253, Your Stories</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07080c;--panel:#11141b;--panel2:#191c25;--red:#a51f39;--red2:#df526a;--gold:#d3b276;--silver:#c5ccd5;--white:#f7f5f2;--muted:#aeb5bf;--line:#ffffff20;--max:1320px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;max-width:100%}.wrap{width:min(var(--max),calc(100% - 52px));margin:auto}.display,h1,h2,h3,.brand{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase}.eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.25em;color:var(--gold);text-transform:uppercase}.topline{height:3px;position:fixed;inset:0 auto auto 0;width:0;background:linear-gradient(90deg,var(--red),var(--gold));z-index:1200}.site-header{height:82px;position:sticky;top:0;z-index:1100;background:#08090deF;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;font-size:1.55rem;font-weight:900;line-height:.9;letter-spacing:.04em}.brand-mark{width:42px;height:42px;border:1px solid var(--silver);border-radius:50%;display:grid;place-items:center;color:var(--silver);font-size:1.35rem;box-shadow:0 0 25px #a51f3940}.brand small{display:block;margin-top:6px;font:800 .52rem "DM Sans";letter-spacing:.2em;color:var(--gold)}.nav-links{display:flex;align-items:center;gap:22px}.nav-links a{font-size:.66rem;font-weight:800;letter-spacing:.11em;color:#d4d6dc;text-transform:uppercase;transition:.2s}.nav-links a:hover{color:var(--gold)}.nav-links .nav-cta{padding:11px 15px;border:1px solid var(--red2);color:#fff}.menu-toggle{display:none;color:white;background:transparent;border:1px solid var(--line);padding:10px 13px}.hero{min-height:min(790px,calc(100svh - 82px));position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;padding:90px 0 130px}.hero-bg{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#05060bf2 0%,#08090dc9 44%,#08090d40 100%),linear-gradient(0deg,var(--bg),transparent 40%),url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400") center 48%/cover;transform:scale(1.02);animation:drift 26s ease-in-out infinite alternate}.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 72% 45%,transparent,#08090d55 75%)}.hero-copy{max-width:850px}.hero h1{font-size:clamp(5rem,11vw,10rem);line-height:.78;letter-spacing:-.035em;margin:22px 0 28px;font-weight:900}.hero h1 span{color:var(--red2)}.hero-copy>p:not(.eyebrow){max-width:650px;color:#e0e1e4;font-size:clamp(1rem,1.7vw,1.2rem);line-height:1.8}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:14px 21px;background:var(--red);border:1px solid var(--red);font-size:.68rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;transition:.25s}.btn:hover{transform:translateY(-3px);background:#c32d49;box-shadow:0 12px 30px #a51f3940}.btn.ghost{background:#08090d66;border-color:#ffffff70}.hero-foot{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:space-between;gap:18px;color:#d7d9de;font-size:.65rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.hero-foot strong{color:var(--gold)}.ticker{width:100%;overflow:hidden;background:#11131a;border-block:1px solid var(--line)}.ticker-track{display:flex;width:max-content;min-width:200%;min-height:52px;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:0;padding:0;will-change:transform;animation:ticker-scroll 34s linear infinite}.ticker-track:hover{animation-play-state:paused}.ticker-track>.ticker-item,.ticker-track>a{flex:0 0 auto;min-width:230px;display:grid;grid-template-columns:1fr;align-content:center;justify-items:center;gap:3px;padding:12px 26px;text-align:center;font-size:.66rem;font-weight:900;letter-spacing:.12em;line-height:1.5}.ticker-label{display:block;color:var(--red2);text-align:center;white-space:normal}.ticker-message{display:block;color:var(--white);font-size:.64rem;font-weight:700;letter-spacing:.04em;text-align:center}.ticker-track>a{color:inherit}@keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;min-width:0;width:100%;justify-content:center;flex-wrap:wrap}}section.content{padding:100px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:38px}.section-head h2,.content h2{font-size:clamp(3rem,6vw,5.4rem);line-height:.88;margin:12px 0 18px}.section-head>p{max-width:560px;color:var(--muted);margin:0}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.intro-copy p{color:var(--muted);line-height:1.9}.intro-image{min-height:470px;position:relative;background:linear-gradient(0deg,#08090d80,transparent),url("https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover;border:1px solid var(--line)}.image-tag{position:absolute;bottom:20px;left:20px;padding:12px 16px;background:#08090de8;color:var(--gold);font-size:.65rem;font-weight:900;letter-spacing:.15em}.dark-section{background:#0e1016;border-block:1px solid var(--line)}.show-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.show-card{position:relative;min-height:530px;overflow:hidden;border:1px solid var(--line);background:#12141b;isolation:isolate}.show-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#05060bf5 0%,#05060b50 66%,#05060b0a),var(--photo) center/cover;transition:transform .7s}.show-card:hover:before{transform:scale(1.045)}.show-content{position:absolute;inset:auto 0 0;padding:34px}.show-content .number{font-size:.65rem;font-weight:900;letter-spacing:.2em;color:var(--gold)}.show-content h3{font-size:clamp(3rem,5vw,4.8rem);line-height:.85;margin:15px 0}.show-content p{max-width:520px;color:#d2d3d7}.tag{display:inline-block;margin-top:5px;border:1px solid #d3b27680;padding:7px 10px;color:var(--gold);font-size:.6rem;font-weight:900;letter-spacing:.15em}.schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.schedule-card{padding:30px;background:linear-gradient(145deg,#1a1d26,#101218);border:1px solid var(--line)}.schedule-card h3{font-size:2.4rem;margin:8px 0}.schedule-time{font:900 clamp(3rem,6vw,4.5rem) "Barlow Condensed";color:var(--gold);line-height:1.1}.schedule-card p{color:var(--muted)}.schedule-foot{margin-top:18px;font-size:.7rem;letter-spacing:.08em;color:#c9cbd1}.segment-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.segment-card{min-height:285px;padding:25px;background:linear-gradient(145deg,#1a1d26,#0d0f14);border:1px solid var(--line);transition:.25s}.segment-card:hover{transform:translateY(-5px);border-color:var(--red2)}.segment-card .num{color:var(--red2);font-size:.65rem;font-weight:900;letter-spacing:.17em}.segment-card h3{font-size:1.8rem;line-height:.95;margin:18px 0 12px}.segment-card p{font-size:.84rem;color:var(--muted)}.segment-card a{display:inline-block;margin-top:10px;color:var(--gold);font-size:.65rem;font-weight:900;letter-spacing:.12em}.region{background:linear-gradient(100deg,#10121a,#15131a)}.region-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}.region-panel{padding:35px;border:1px solid #d3b27680;background:#07080c99}.region-panel strong{display:block;text-align:center;font:900 clamp(6rem,11vw,9rem) "Barlow Condensed";color:var(--gold);line-height:1}.region-panel p{text-align:center;color:var(--muted);font-size:.7rem;letter-spacing:.14em}.region-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.region-points div{text-align:center;border-top:2px solid var(--red);padding-top:13px}.region-points b{display:block;font:800 1.5rem "Barlow Condensed"}.region-points span{font-size:.62rem;color:var(--muted)}.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.community-card{padding:28px;background:var(--panel);border:1px solid var(--line)}.community-card .symbol{font-size:1.7rem;color:var(--gold)}.community-card h3{font-size:1.8rem;margin:12px 0}.community-card p{font-size:.86rem;color:var(--muted)}.community-card a{display:inline-block;margin-top:8px;color:var(--gold);font-size:.65rem;font-weight:900;letter-spacing:.13em}.partner-band{padding:76px 0;background:linear-gradient(110deg,#451321,#a51f39 55%,#35101c);text-align:center}.partner-band h2{max-width:850px;margin:15px auto;font-size:clamp(3rem,6vw,5.2rem);line-height:.9}.partner-band p{max-width:680px;margin:0 auto 25px;color:#f0dfe2}.partner-band .btn{background:#fff;color:#171116;border-color:#fff}.site-footer{padding:55px 0 22px;background:#050609;border-top:1px solid var(--line)}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding-bottom:35px}.footer-grid h4{font:700 1.2rem "Barlow Condensed";color:var(--gold);text-transform:uppercase}.footer-grid a{display:block;margin:10px 0;color:var(--muted);font-size:.8rem}.footer-grid a:hover{color:#fff}.footer-brand p{max-width:360px;color:var(--muted);font-size:.84rem}.footer-bottom{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:20px;color:#858a94;font-size:.65rem;letter-spacing:.08em}.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}@keyframes drift{to{transform:scale(1.1) translateX(-1%)}}@media(max-width:1000px){.nav-links{gap:12px}.nav-links a{font-size:.58rem}.segment-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}}@media(max-width:780px){.menu-toggle{display:block}.nav-links{display:none;position:fixed;top:82px;left:0;right:0;bottom:0;background:#08090df7;padding:25px 28px;flex-direction:column;align-items:stretch;gap:0;overflow:auto}.nav-links.open{display:flex}.nav-links a{padding:17px 0;border-bottom:1px solid var(--line);font-size:.78rem}.nav-links .nav-cta{margin-top:15px;text-align:center}.intro-grid,.region-grid{grid-template-columns:1fr}.intro-image{min-height:340px}.hero{min-height:690px}.show-card{min-height:470px}.community-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.wrap{width:calc(100% - 30px)}section.content{padding:72px 0}.brand{font-size:1.25rem}.brand-mark{width:36px;height:36px}.hero h1{font-size:clamp(4.3rem,18vw,6rem)}.hero{min-height:650px;padding:70px 0 145px}.hero-foot{display:block;line-height:2}.section-head{display:block}.section-head>p{margin-top:12px}.show-grid,.schedule-grid,.segment-grid,.community-grid{grid-template-columns:1fr}.show-card{min-height:450px}.show-content{padding:25px}.show-content h3{font-size:3.5rem}.region-points{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-bottom{flex-direction:column}.intro-image{min-height:290px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-/* Tacoma 253 cinematic photography upgrade */
-.hero-bg{background-image:linear-gradient(90deg,#04060bf5 0%,#070910dc 34%,#08090d72 67%,#08090d24 100%),linear-gradient(0deg,var(--bg) 0%,transparent 32%,#07080c30 100%),url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400");background-position:center 48%;filter:saturate(.83) contrast(1.08)}
-.hero:after{background:linear-gradient(115deg,transparent 35%,#a51f3920 100%),radial-gradient(ellipse at 72% 45%,transparent,#08090d44 75%)}
-.hero-copy{max-width:920px}.hero h1{text-shadow:0 8px 55px #000,0 2px 18px #000}
-.hero .eyebrow:before{content:"";display:inline-block;width:28px;height:1px;background:var(--red2);vertical-align:middle;margin-right:12px}
-.landmark-strip{padding:92px 0 30px;background:linear-gradient(180deg,#080a10,#10131a 80%,#0e1016);border-bottom:1px solid var(--line)}
-.landmark-heading{margin-bottom:30px}.landmark-heading h2{font:900 clamp(3.5rem,8vw,6.5rem)/.86 "Barlow Condensed",sans-serif;margin:14px 0}.landmark-heading h2 span{color:var(--red2)}.landmark-heading>p:last-child{max-width:690px;color:var(--muted)}
-.landmark-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
-.landmark-card{position:relative;min-height:290px;margin:0;overflow:hidden;background:#151923;border:1px solid #ffffff25;isolation:isolate}
-.landmark-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,#05060bf2,transparent);z-index:0}
-.landmark-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s;filter:saturate(.8) contrast(1.06)}
-.landmark-card:hover img{transform:scale(1.055)}
-.landmark-card figcaption{position:absolute;z-index:1;left:20px;right:18px;bottom:18px;display:grid;gap:4px}
-.landmark-card figcaption b{font:800 1.45rem "Barlow Condensed",sans-serif;letter-spacing:.06em}
-.landmark-card figcaption span{font-size:.72rem;color:#d7dbe2}
-.photo-credit{text-align:center;color:#737b87;font-size:.61rem;letter-spacing:.04em;margin:22px 15px 0}
-.intro-image{background-image:linear-gradient(0deg,#08090d9c,transparent 58%),url("https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=1600");background-position:center}
-.show-card:before{filter:saturate(.82) contrast(1.08)}
-.show-card:first-child:before{background-image:linear-gradient(0deg,#05060bf5 0%,#05060b4a 66%,#05060b05),var(--photo)}
-.show-card:last-child:before{background-image:linear-gradient(0deg,#05060bf5 0%,#05060b4a 66%,#05060b05),var(--photo)}
-.site-header{background:#07080deF}
-@media(max-width:780px){.landmark-grid{grid-template-columns:1fr 1fr}.landmark-rainier{grid-column:1/-1;min-height:250px}}
-@media(max-width:560px){.landmark-strip{padding:68px 0 25px}.landmark-grid{grid-template-columns:1fr}.landmark-card,.landmark-rainier{grid-column:auto;min-height:235px}.photo-credit{line-height:1.7}}
-\n
-/* Breaking news */
-.breaking-news{padding:30px 0;background:linear-gradient(105deg,#35101b,#171018 58%,#10131a);border-block:1px solid #df526a80}
-.breaking-news-card{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;padding:28px;background:#08090dcc;border:1px solid #df526a80;box-shadow:0 14px 42px #0005}
-.breaking-news-label{display:inline-flex;align-items:center;gap:9px;color:#ff8798;font-size:.68rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
-.breaking-news-label:before{content:"";width:8px;height:8px;border-radius:50%;background:#ed3657;box-shadow:0 0 0 5px #ed365733}
-.breaking-news-card h2{font-size:clamp(2rem,4vw,3.4rem);line-height:.9;margin:12px 0}
-.breaking-news-card p{color:#d2d4da;margin:8px 0}
-.breaking-news-meta{font-size:.68rem;color:#c5ccd5;letter-spacing:.08em;text-transform:uppercase}
-.breaking-news-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.breaking-news-actions a{display:inline-flex;padding:11px 15px;border:1px solid #df526a;color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
-.breaking-news-actions a.secondary{border-color:#ffffff55;color:#e0e2e7}
-@media(max-width:650px){.breaking-news-card{grid-template-columns:1fr;gap:12px;padding:21px}.breaking-news-card h2{font-size:2.5rem}}
-
-
-.skip-link{position:absolute;left:14px;top:-60px;z-index:2000;padding:10px 14px;background:var(--gold);color:#090a0e;font-weight:900}.skip-link:focus{top:12px}
-/* Refined rotating hero: accessible controls, stable sizing, cinematic alert slide */
-.hero-rotator{position:relative;min-height:min(790px,calc(100svh - 82px));background:#07080c;overflow:hidden;isolation:isolate}
-.hero-rotator>.hero-slide{display:none;min-height:min(790px,calc(100svh - 82px));}
-.hero-rotator>.hero-slide.is-active{display:flex;animation:hero-slide-in .55s ease both}
-.hero-rotator>.hero-alert-slide{align-items:center;justify-content:center;padding:70px 0 100px;background:radial-gradient(ellipse at 78% 45%,#9d203c55,transparent 52%),linear-gradient(115deg,#07080c 0%,#1b0c13 54%,#090b11 100%)}
-.hero-alert-slide:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#08090d80,transparent 60%),repeating-linear-gradient(135deg,transparent 0 70px,#ffffff05 71px 72px)}
-.hero-alert-slide .breaking-news-card{position:relative;width:min(100%,1060px);margin:auto;grid-template-columns:minmax(180px,.65fr) 1.8fr;gap:clamp(20px,4vw,54px);padding:clamp(26px,5vw,58px);border:1px solid #df526a99;background:linear-gradient(135deg,#090a10f2,#171019ed);box-shadow:0 28px 90px #0009}
-.hero-alert-slide .breaking-news-label{font-size:.72rem}
-.hero-alert-slide .breaking-news-card h2{font-size:clamp(3rem,6.5vw,6rem);letter-spacing:-.025em;line-height:.84;margin:15px 0 20px}
-.hero-alert-slide .breaking-news-card p{font-size:clamp(.94rem,1.35vw,1.08rem);line-height:1.8}
-.hero-alert-slide .breaking-news-meta{font-size:.7rem;line-height:1.7}
-.hero-alert-slide .breaking-news-actions a{min-height:44px;align-items:center;transition:background .2s,border-color .2s}
-.hero-alert-slide .breaking-news-actions a:hover{background:#a51f39;border-color:#df526a}
-.hero-slide-controls{position:absolute;z-index:12;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 13px;border:1px solid #ffffff28;border-radius:40px;background:#07080dcc;backdrop-filter:blur(14px)}
-.hero-dots{display:flex;align-items:center;gap:8px}
-.hero-dot{width:22px;height:5px;padding:0;border:0;border-radius:10px;background:#ffffff55;cursor:pointer;transition:width .25s,background .25s}
-.hero-dot.is-active{width:38px;background:var(--gold)}
-.hero-arrow,.hero-pause{width:30px;height:30px;border:1px solid #ffffff40;border-radius:50%;background:#ffffff0b;color:#fff;cursor:pointer;font-size:1.15rem;line-height:1}
-.hero-arrow:hover,.hero-pause:hover{border-color:var(--gold);color:var(--gold)}
-.hero-pause{font-size:.78rem}
-.hero-slide-count{min-width:45px;color:#e5e6ea;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-align:center;font-variant-numeric:tabular-nums}
-.hero-slide-count i{color:var(--gold);font-style:normal;margin:0 3px}
-.hero-progress{position:absolute;z-index:11;left:0;right:0;bottom:0;height:3px;background:#ffffff18}
-.hero-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--red2),var(--gold))}
-.hero-rotator.is-rotating .hero-progress span{animation:hero-progress 7s linear forwards}
-.hero-scroll-cue{position:absolute;right:max(26px,calc((100vw - var(--max))/2));bottom:27px;display:flex;align-items:center;gap:10px;color:#c7cbd2;font-size:.58rem;font-weight:900;letter-spacing:.17em}
-.hero-scroll-cue span{width:22px;height:32px;border:1px solid #ffffff75;border-radius:14px;position:relative}
-.hero-scroll-cue span:after{content:"";position:absolute;top:6px;left:9px;width:2px;height:6px;background:var(--gold);animation:scroll-cue 1.5s ease-in-out infinite}
-@keyframes hero-slide-in{from{opacity:.3;transform:scale(1.008)}to{opacity:1;transform:scale(1)}}
-@keyframes hero-progress{from{width:0}to{width:100%}}
-@keyframes scroll-cue{0%,100%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:.2}}
-@media(max-width:780px){.hero-scroll-cue{display:none}}
-@media(max-width:650px){.hero-rotator,.hero-rotator>.hero-slide{min-height:680px}.hero-rotator>.hero-alert-slide{padding:35px 0 90px}.hero-alert-slide .breaking-news-card{grid-template-columns:1fr;gap:10px;padding:23px}.hero-alert-slide .breaking-news-card h2{font-size:clamp(2.65rem,13vw,4.2rem)}.hero-slide-controls{bottom:18px;gap:8px;padding:7px 10px}.hero-arrow,.hero-pause{width:27px;height:27px}.hero-dot{width:15px}.hero-dot.is-active{width:28px}.hero-slide-count{font-size:.57rem}}
-@media(prefers-reduced-motion:reduce){.hero-rotator>.hero-slide.is-active{animation:none}.hero-scroll-cue span:after{animation:none}}
-
-/* 2027 homepage layout refinement: navigation -> hero -> content, with clear visual hierarchy */
-body{overflow-x:hidden}
-.site-header{position:sticky;top:0}
-.hero-rotator{display:block;margin:0;min-height:0;border-bottom:1px solid #ffffff20}
-.hero-rotator>.hero-slide{width:100%;min-height:clamp(620px,calc(100svh - 82px),760px)}
-.hero-rotator>.hero-slide.is-active{display:flex}
-.hero-rotator>.hero-slide:not(.is-active){display:none}
-.hero-rotator>.hero:not(.hero-alert-slide){padding:76px 0 142px}
-.hero-rotator>.hero:not(.hero-alert-slide):before{content:"253";position:absolute;z-index:-1;right:clamp(18px,7vw,120px);top:48%;transform:translateY(-50%);font:900 clamp(15rem,34vw,31rem)/.75 "Barlow Condensed",sans-serif;letter-spacing:-.09em;color:#ffffff09;text-shadow:0 0 80px #a51f3918;pointer-events:none}
-.hero-rotator .hero-copy{position:relative;z-index:2;max-width:780px;margin-left:max(26px,calc((100vw - var(--max))/2));margin-right:auto;padding:38px 0 32px}
-.hero-rotator .hero-copy .eyebrow{display:flex;align-items:center;gap:12px}
-.hero-rotator .hero-copy .eyebrow:before{content:"";display:inline-block;width:34px;height:2px;background:var(--red2)}
-.hero-rotator .hero h1{max-width:790px;font-size:clamp(5rem,10vw,9.4rem);letter-spacing:-.045em;text-shadow:0 8px 34px #0007}
-.hero-rotator .hero-copy>p:not(.eyebrow){max-width:590px}
-.hero-rotator .hero-foot{bottom:82px;padding-top:16px;border-top:1px solid #ffffff30}
-.hero-rotator .hero-scroll-cue{bottom:87px}
-.hero-slide-controls{bottom:20px;z-index:15}
-.hero-progress{z-index:14}
-.hero-rotator>.hero-alert-slide{min-height:clamp(620px,calc(100svh - 82px),760px);padding:65px 0 94px}
-.hero-alert-slide .breaking-news-card{backdrop-filter:blur(12px);border-radius:3px}
-.hero-alert-slide .breaking-news-card>div:first-child{border-right:1px solid #ffffff25;padding-right:22px}
-.hero-alert-slide .breaking-news-label{display:inline-flex;align-items:center;gap:9px}
-.hero-alert-slide .breaking-news-label:before{content:"";width:8px;height:8px;border-radius:50%;background:#df526a;box-shadow:0 0 0 5px #df526a22}
-main{display:block}
-#homeTicker{position:relative;z-index:2}
-section.content{scroll-margin-top:100px}
-.section-head{align-items:flex-end}
-@media(max-width:780px){
- .hero-rotator>.hero-slide,.hero-rotator>.hero-alert-slide{min-height:680px}
- .hero-rotator>.hero:not(.hero-alert-slide){padding:60px 0 150px}
- .hero-rotator .hero-copy{width:calc(100% - 40px);margin:0 auto;padding:20px 0}
- .hero-rotator>.hero:not(.hero-alert-slide):before{right:-25px;top:36%;font-size:clamp(13rem,48vw,23rem)}
- .hero-rotator .hero-foot{bottom:82px}
- .hero-rotator .hero-scroll-cue{display:none}
- .hero-alert-slide .breaking-news-card>div:first-child{border-right:0;border-bottom:1px solid #ffffff25;padding:0 0 12px}
-}
-@media(max-width:560px){
- .site-header{height:72px}
- .nav-links{top:72px}
- .hero-rotator>.hero-slide,.hero-rotator>.hero-alert-slide{min-height:650px}
- .hero-rotator .hero-copy{width:calc(100% - 30px)}
- .hero-rotator .hero h1{font-size:clamp(4rem,17vw,5.8rem);line-height:.82}
- .hero-rotator .hero-foot{font-size:.58rem;bottom:82px}
- .hero-rotator>.hero:not(.hero-alert-slide):before{top:31%;right:-35px;font-size:16rem}
- .hero-alert-slide .breaking-news-card{margin:0 15px}
-}
-@media(prefers-reduced-motion:reduce){
- .hero-rotator>.hero:not(.hero-alert-slide):before{scroll-behavior:auto}
-}
-
-
-/* Three-slide homepage carousel */
-.hero-rotator{position:relative}
-.hero-rotator>.hero-slide{position:relative;display:none;min-height:clamp(620px,calc(100svh - 82px),760px);width:100%;overflow:hidden}
-.hero-rotator>.hero-slide.is-active{display:flex;animation:hero-slide-in .5s ease both}
-.hero-rotator>.hero:not(.hero-alert-slide){align-items:center}
-.hero-rotator>.hero-alert-slide{align-items:center;justify-content:center;padding:65px 0 100px}
-.hero-rotator>.hero-alert-slide .breaking-news-card{width:min(100%,1060px);margin:auto}
-.hero-rotator>.hero-alert-slide .breaking-news-card>div:first-child{border-right:1px solid #ffffff25;padding-right:22px}
-.hero-remote-slide{align-items:center;background:linear-gradient(110deg,#08090df5,#10131bdc 55%,#08090d88)}
-.hero-remote-bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05060bf2 0%,#08090dc9 48%,#08090d55 100%),linear-gradient(0deg,#07080c 0%,transparent 50%),url("https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=2200") center/cover;filter:saturate(.72) contrast(1.08)}
-.hero-remote-slide h1{font-size:clamp(4.8rem,10vw,9rem);line-height:.82;letter-spacing:-.04em}
-.hero-remote-slide h1 span{color:var(--red2)}
-.hero-remote-slide .hero-copy{position:relative;z-index:2}
-.hero-remote-slide .hero-foot{bottom:82px;padding-top:16px;border-top:1px solid #ffffff30}
-.hero-rotator .hero-slide-controls{bottom:20px}
-.hero-rotator .hero-progress{bottom:0}
-.hero-rotator.is-rotating .hero-progress span{animation:hero-progress 7s linear forwards}
-.hero-rotator.is-paused .hero-progress span{animation-play-state:paused}
-.hero-dot:focus-visible,.hero-arrow:focus-visible,.hero-pause:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-@media(max-width:780px){
- .hero-rotator>.hero-slide{min-height:680px}
- .hero-rotator>.hero-alert-slide{padding:35px 0 95px}
- .hero-rotator>.hero-alert-slide .breaking-news-card{grid-template-columns:1fr;gap:10px;padding:23px}
- .hero-rotator>.hero-alert-slide .breaking-news-card>div:first-child{border-right:0;border-bottom:1px solid #ffffff25;padding:0 0 12px}
- .hero-remote-slide .hero-copy{width:calc(100% - 40px);margin:0 auto}
- .hero-remote-slide .hero-foot{bottom:82px}
-}
-@media(max-width:560px){
- .hero-rotator>.hero-slide{min-height:650px}
- .hero-remote-slide h1{font-size:clamp(4rem,17vw,5.8rem)}
- .hero-rotator>.hero-alert-slide .breaking-news-card{margin:0 15px}
- .hero-rotator .hero-slide-controls{bottom:18px}
-}
-
-
-/* Premium hero treatment: stronger hierarchy, layered depth and consistent slide framing */
-.hero-rotator{background:#07080c;box-shadow:0 24px 70px #0008}
-.hero-rotator>.hero-slide{min-height:clamp(650px,calc(100svh - 82px),790px)}
-.hero-rotator>.hero-slide:before{content:"";position:absolute;inset:18px;z-index:0;border:1px solid #ffffff12;pointer-events:none}
-.hero-rotator>.hero-slide:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#05060b12 0%,transparent 45%,#05060b8c 100%)}
-.hero-rotator .hero-copy{max-width:850px;padding:48px 0 58px}
-.hero-rotator .hero-copy .eyebrow{font-size:.72rem;letter-spacing:.23em;text-transform:uppercase}
-.hero-rotator .hero h1,.hero-rotator .hero-remote-slide h1{font-size:clamp(5.2rem,10.4vw,9.7rem);line-height:.78;letter-spacing:-.055em;margin:26px 0 30px}
-.hero-rotator .hero-copy>p:not(.eyebrow){font-size:clamp(1rem,1.45vw,1.16rem);max-width:620px;color:#e3e5e9}
-.hero-rotator .actions{gap:14px;margin-top:34px}
-.hero-rotator .btn{min-height:54px;padding:15px 23px;box-shadow:0 10px 28px #0003}
-.hero-rotator .btn.ghost{background:#08090db8;border-color:#ffffff70}
-.hero-rotator .hero-foot{z-index:2;bottom:88px;padding:16px 0 0;border-top:1px solid #ffffff30;color:#e0e2e7}
-.hero-rotator .hero-foot strong{letter-spacing:.16em}
-.hero-bg{background-position:center 45%;filter:saturate(.78) contrast(1.13)}
-.hero-rotator>.hero:not(.hero-alert-slide):before{right:clamp(15px,8vw,140px);top:45%;font-size:clamp(18rem,39vw,35rem);color:#ffffff0a;text-shadow:0 0 100px #a51f3928}
-.hero-rotator>.hero:not(.hero-alert-slide) .hero-copy:after{content:"TACOMA · WASHINGTON";display:inline-flex;margin-top:28px;padding:8px 12px;border-left:2px solid var(--red2);background:#08090d70;color:#c8cbd2;font-size:.62rem;font-weight:900;letter-spacing:.2em}
-.hero-rotator>.hero-alert-slide{background:radial-gradient(ellipse at 82% 22%,#a51f3940,transparent 40%),linear-gradient(130deg,#090a10 0%,#1a0c14 56%,#090b11 100%)}
-.hero-rotator>.hero-alert-slide:before{background:repeating-linear-gradient(135deg,transparent 0 54px,#ffffff05 55px 56px)}
-.hero-rotator>.hero-alert-slide .breaking-news-card{position:relative;z-index:2;grid-template-columns:minmax(190px,.68fr) 1.8fr;gap:clamp(25px,4vw,58px);padding:clamp(30px,5vw,64px);border-radius:4px;border-color:#df526a99;background:linear-gradient(135deg,#08090df5,#171019f2);box-shadow:0 30px 100px #0009}
-.hero-rotator>.hero-alert-slide .breaking-news-card>div:first-child{border-right:1px solid #ffffff25;padding-right:26px}
-.hero-rotator>.hero-alert-slide .breaking-news-card h2{font-size:clamp(3.4rem,6.5vw,6.4rem);letter-spacing:-.045em;line-height:.82;margin:20px 0 25px}
-.hero-rotator>.hero-alert-slide .breaking-news-card p{font-size:clamp(.95rem,1.35vw,1.08rem);line-height:1.8}
-.hero-rotator>.hero-alert-slide .breaking-news-meta{font-size:.67rem;letter-spacing:.12em}
-.hero-rotator>.hero-alert-slide .breaking-news-actions{gap:12px}
-.hero-rotator>.hero-alert-slide .breaking-news-actions a{min-height:48px;align-items:center;padding:13px 16px;background:#a51f39}
-.hero-rotator>.hero-alert-slide .breaking-news-actions a.secondary{background:transparent}
-.hero-rotator>.hero-remote-slide{background:radial-gradient(ellipse at 82% 45%,#a51f3938,transparent 42%),#08090d}
-.hero-rotator>.hero-remote-slide .hero-remote-bg{background-image:linear-gradient(90deg,#05060bf5 0%,#08090dce 43%,#08090d35 100%),linear-gradient(0deg,#07080c 0%,transparent 52%),url("https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=2200");background-position:center 42%;filter:saturate(.7) contrast(1.12)}
-.hero-rotator>.hero-remote-slide .hero-copy:after{content:"REMOTE HOST OPPORTUNITY  /  NOW WELCOMING NEW VOICES";display:inline-flex;margin-top:26px;padding:10px 14px;border:1px solid #d3b27670;background:#08090d80;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.15em}
-.hero-slide-controls{bottom:21px;gap:13px;padding:10px 15px;border-color:#ffffff35;background:#05060de8;box-shadow:0 12px 38px #0008}
-.hero-dot{height:6px;width:24px}
-.hero-dot.is-active{width:42px}
-.hero-arrow,.hero-pause{width:34px;height:34px;background:#ffffff10}
-.hero-slide-count{min-width:52px;font-size:.68rem}
-.hero-progress{height:4px;background:#ffffff20}
-.hero-progress span{background:linear-gradient(90deg,#a51f39,#df526a 55%,#d3b276)}
-@media(max-width:780px){
- .hero-rotator>.hero-slide{min-height:700px}
- .hero-rotator>.hero-slide:before{inset:10px}
- .hero-rotator .hero-copy{width:calc(100% - 44px);margin:0 auto;padding:34px 0 70px}
- .hero-rotator .hero h1,.hero-rotator .hero-remote-slide h1{font-size:clamp(4.7rem,13vw,7rem)}
- .hero-rotator>.hero-alert-slide .breaking-news-card{grid-template-columns:1fr;gap:12px;padding:28px}
- .hero-rotator>.hero-alert-slide .breaking-news-card>div:first-child{border-right:0;border-bottom:1px solid #ffffff25;padding:0 0 14px}
- .hero-rotator .hero-foot{bottom:91px;width:calc(100% - 44px)}
- .hero-rotator>.hero:not(.hero-alert-slide):before{font-size:clamp(15rem,45vw,24rem);top:37%;right:-18px}
-}
-@media(max-width:560px){
- .hero-rotator>.hero-slide{min-height:670px}
- .hero-rotator .hero-copy{width:calc(100% - 34px);padding:26px 0 82px}
- .hero-rotator .hero h1,.hero-rotator .hero-remote-slide h1{font-size:clamp(4.15rem,16.5vw,5.7rem);margin:22px 0}
- .hero-rotator .hero-copy>p:not(.eyebrow){font-size:.94rem;line-height:1.7}
- .hero-rotator .actions{display:grid;grid-template-columns:1fr;max-width:310px;margin-top:24px}
- .hero-rotator .btn{width:100%}
- .hero-rotator .hero-foot{font-size:.56rem;line-height:1.7;bottom:92px}
- .hero-rotator>.hero-alert-slide .breaking-news-card{margin:0 17px;padding:22px}
- .hero-rotator>.hero-alert-slide .breaking-news-card h2{font-size:clamp(2.8rem,13vw,4.2rem)}
- .hero-rotator .hero-slide-controls{bottom:17px;padding:7px 10px;gap:8px}
- .hero-rotator .hero-arrow,.hero-rotator .hero-pause{width:29px;height:29px}
- .hero-rotator .hero-dot{width:14px}.hero-rotator .hero-dot.is-active{width:28px}
-}
-@media(prefers-reduced-motion:reduce){.hero-rotator>.hero-slide.is-active{animation:none}}
-
-
-/* HERO ROTATOR HARDENING: one full-width slide, with controls outside the slide stack */
-#heroRotator{position:relative;display:block;width:100%;min-height:clamp(620px,calc(100svh - 82px),760px);overflow:hidden;isolation:isolate}
-#heroRotator>[data-slide]{display:none!important;position:relative;flex:0 0 100%;width:100%;min-width:0}
-#heroRotator>[data-slide].is-active{display:flex!important;flex-direction:column}
-#heroRotator>.hero-slide-controls{display:flex!important}
-#heroRotator>.hero-progress{display:block!important}
-#heroRotator .hero-slide[aria-hidden="true"]{visibility:hidden;pointer-events:none}
-#heroRotator .hero-slide[aria-hidden="false"]{visibility:visible;pointer-events:auto}
-#heroRotator .hero-alert-slide{align-items:center;justify-content:center}
-#heroRotator .hero-remote-slide{justify-content:center}
-#heroRotator .hero-progress span{width:0}
-@media(max-width:650px){#heroRotator{min-height:680px}}
-@media(prefers-reduced-motion:reduce){
- #heroRotator>.hero-slide.is-active{animation:none!important}
- #heroRotator .hero-progress span{animation:none!important}
-}
-
+:root{--bg:#08090d;--panel:#11151d;--panel2:#171d27;--red:#a51f39;--hot:#e04d68;--gold:#d3b276;--white:#f7f6f3;--muted:#aab2bf;--line:#ffffff20;--max:1320px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.65 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.display,h1,h2,h3,.brand{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase}.eyebrow{color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.23em;text-transform:uppercase}.topline{position:fixed;z-index:1500;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.site-header{height:82px;position:sticky;top:0;z-index:1400;background:#08090ded;border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-size:1.45rem;font-weight:900;letter-spacing:.04em;line-height:.9}.brand-mark{width:42px;height:42px;border:1px solid #c5ccd5;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:1.2rem}.brand small{display:block;margin-top:6px;font:800 .5rem "DM Sans";letter-spacing:.19em;color:var(--gold)}.nav-links{display:flex;align-items:center;gap:19px}.nav-links a{font-size:.63rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#d7dbe1}.nav-links a:hover{color:var(--gold)}.nav-links .nav-cta{border:1px solid var(--hot);padding:10px 14px;color:#fff}.menu-toggle{display:none;background:transparent;color:white;border:1px solid var(--line);padding:10px 13px}
+.hero-rotator{height:min(790px,calc(100svh - 82px));min-height:650px;position:relative;isolation:isolate;overflow:hidden;background:#08090d}.hero-slide{position:absolute;inset:0;display:none;align-items:center;min-height:100%;padding:70px 0 110px;isolation:isolate}.hero-slide.is-active{display:flex;animation:enter .65s ease both}.hero-slide:before{content:"";position:absolute;inset:0;z-index:-2;background-position:center;background-size:cover;transform:scale(1.02);animation:slowpan 18s ease-in-out infinite alternate}.hero-slide:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05060bf2 0%,#07090dd9 36%,#08090d55 75%,#08090d35),linear-gradient(0deg,#08090d 0%,transparent 28%,#08090d25 100%)}.slide-home:before{background-image:url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400");background-position:center 48%}.slide-alert:before{background-image:url("https://images.pexels.com/photos/36250510/pexels-photo-36250510.jpeg?auto=compress&cs=tinysrgb&w=2200");background-position:center 54%;filter:saturate(.55)}.slide-host:before{background-image:url("https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=2200");background-position:center 45%}.hero-copy{width:min(var(--max),calc(100% - 48px));margin:auto;max-width:var(--max)}.hero-copy-inner{max-width:850px}.hero h1{font-size:clamp(5rem,11vw,10rem);line-height:.78;letter-spacing:-.035em;margin:23px 0 27px;font-weight:900;text-shadow:0 8px 50px #000}.hero h1 span{color:var(--hot)}.hero-copy p:not(.eyebrow){max-width:670px;color:#e2e4e8;font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.85}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 20px;background:var(--red);border:1px solid var(--red);font-size:.67rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;transition:.2s}.btn:hover{transform:translateY(-3px);background:#c12d49}.btn.ghost{background:#08090d80;border-color:#ffffff80}.hero-foot{position:absolute;bottom:38px;left:0;right:0;display:flex;justify-content:space-between;gap:20px;color:#e0e2e6;font-size:.65rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero-foot strong{color:var(--gold)}
+.alert-panel{width:min(1020px,calc(100% - 48px));margin:auto;padding:clamp(25px,5vw,55px);display:grid;grid-template-columns:.7fr 1.7fr;gap:35px;background:#08090de8;border:1px solid #df526a99;box-shadow:0 25px 90px #0009;backdrop-filter:blur(10px)}.alert-label{color:#ff8b9e;font-size:.7rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.alert-panel h2{font-size:clamp(3rem,6.5vw,6rem);line-height:.84;margin:15px 0 20px}.alert-panel p{color:#e0e2e6}.alert-meta{font-size:.68rem;color:#c5ccd5;letter-spacing:.08em;text-transform:uppercase}.alert-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.alert-actions a{padding:11px 14px;border:1px solid var(--hot);font-size:.64rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.alert-actions a.secondary{border-color:#ffffff60}
+.hero-controls{position:absolute;z-index:10;bottom:17px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:11px;padding:8px 12px;border:1px solid #ffffff35;border-radius:40px;background:#07080ddf;backdrop-filter:blur(12px)}.hero-dots{display:flex;gap:7px}.hero-dot{width:21px;height:5px;padding:0;border:0;border-radius:8px;background:#ffffff60;cursor:pointer}.hero-dot.is-active{width:36px;background:var(--gold)}.hero-arrow,.hero-pause{width:29px;height:29px;border:1px solid #ffffff55;border-radius:50%;background:transparent;color:#fff;cursor:pointer}.hero-arrow:hover,.hero-pause:hover{color:var(--gold);border-color:var(--gold)}.hero-count{font-size:.62rem;font-weight:800;color:#e9e9ec;min-width:42px;text-align:center}.hero-count b{color:var(--gold)}.hero-progress{position:absolute;z-index:9;bottom:0;left:0;right:0;height:3px;background:#ffffff20}.hero-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--hot),var(--gold))}.hero-rotator.is-rotating .hero-progress span{animation:progress 7s linear forwards}
+.ticker{overflow:hidden;background:#11151d;border-block:1px solid var(--line)}.ticker-track{display:flex;width:max-content;min-width:200%;animation:ticker 35s linear infinite}.ticker-track:hover{animation-play-state:paused}.ticker a{min-width:240px;padding:15px 25px;text-align:center;font-size:.65rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-right:1px solid var(--line)}.ticker a b{color:var(--hot)}.ticker a span{display:block;color:#dce0e6;font-size:.61rem;font-weight:600;letter-spacing:.03em}
+section.content{padding:95px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:38px}.section-head h2,.content h2{font-size:clamp(3.2rem,6vw,5.5rem);line-height:.86;margin:12px 0}.section-head>p{max-width:550px;color:var(--muted);margin:0}.landmark-section{padding:88px 0 40px;background:linear-gradient(180deg,#0b0e14,#11151d)}.landmark-heading{margin-bottom:28px}.landmark-heading h2{font-size:clamp(3.5rem,8vw,6.4rem);margin:12px 0;line-height:.85}.landmark-heading h2 span{color:var(--hot)}.landmark-heading>p:last-child{max-width:700px;color:var(--muted)}.landmark-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}.landmark-card{position:relative;min-height:280px;overflow:hidden;border:1px solid var(--line);margin:0}.landmark-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.07);transition:transform .7s}.landmark-card:hover img{transform:scale(1.05)}.landmark-card:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,#05060bf2,transparent)}.landmark-card figcaption{position:absolute;z-index:1;bottom:17px;left:19px}.landmark-card b{display:block;font:800 1.5rem "Barlow Condensed";letter-spacing:.05em}.landmark-card span{font-size:.72rem;color:#d6dbe2}.photo-credit{text-align:center;color:#7d8591;font-size:.6rem;margin:17px 0 0}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.intro-copy p:not(.eyebrow){color:var(--muted);line-height:1.9}.intro-photo{min-height:440px;position:relative;background:linear-gradient(0deg,#05060b88,transparent),url("https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover;border:1px solid var(--line)}.photo-label{position:absolute;bottom:18px;left:18px;padding:10px 14px;background:#08090de8;color:var(--gold);font-size:.64rem;font-weight:900;letter-spacing:.12em}
+.dark-section{background:#0e1118;border-block:1px solid var(--line)}.show-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.show-card{min-height:510px;position:relative;overflow:hidden;border:1px solid var(--line);isolation:isolate}.show-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#05060bf5,#05060b30 68%,#05060b10),var(--photo) center/cover;transition:transform .7s;filter:saturate(.82) contrast(1.08)}.show-card:hover:before{transform:scale(1.045)}.show-content{position:absolute;left:0;right:0;bottom:0;padding:30px}.show-content .number{font-size:.64rem;font-weight:900;letter-spacing:.18em;color:var(--gold)}.show-content h3{font-size:clamp(3.5rem,6vw,5.2rem);line-height:.82;margin:14px 0}.show-content p{max-width:530px;color:#d7dbe1}.tag{display:inline-block;padding:6px 9px;border:1px solid #d3b27680;color:var(--gold);font-size:.6rem;font-weight:900;letter-spacing:.12em}
+.schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.schedule-card{padding:30px;background:linear-gradient(145deg,#1a202b,#10141c);border:1px solid var(--line)}.schedule-card h3{font-size:2.4rem;margin:8px 0}.schedule-time{font:900 clamp(3rem,6vw,4.5rem)/1 "Barlow Condensed";color:var(--gold)}.schedule-card p{color:var(--muted)}.schedule-foot{color:#9ca5b1;font-size:.7rem;margin-top:17px}
+.segment-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.segment-card{min-height:270px;padding:24px;background:linear-gradient(145deg,#1a202b,#0d1016);border:1px solid var(--line);transition:.2s}.segment-card:hover{transform:translateY(-4px);border-color:var(--hot)}.segment-card .num{color:var(--hot);font-size:.64rem;font-weight:900;letter-spacing:.15em}.segment-card h3{font-size:1.75rem;line-height:.95;margin:17px 0 12px}.segment-card p{font-size:.84rem;color:var(--muted)}.segment-card a,.community-card a{display:inline-block;margin-top:9px;color:var(--gold);font-size:.64rem;font-weight:900;letter-spacing:.1em}
+.region{background:linear-gradient(105deg,#111722,#17121a)}.region-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}.region-grid>div>p:not(.eyebrow){color:var(--muted)}.region-panel{padding:32px;border:1px solid #d3b27680;background:#07080c99}.region-panel strong{display:block;text-align:center;font:900 clamp(6rem,11vw,9rem)/1 "Barlow Condensed";color:var(--gold)}.region-panel>p{text-align:center;color:var(--muted);font-size:.68rem;letter-spacing:.13em}.region-points{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.region-points div{text-align:center;border-top:2px solid var(--red);padding-top:12px}.region-points b{display:block;font:800 1.4rem "Barlow Condensed"}.region-points span{font-size:.6rem;color:var(--muted)}
+.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.community-card{padding:26px;background:var(--panel);border:1px solid var(--line)}.community-card .symbol{font-size:1.7rem;color:var(--gold)}.community-card h3{font-size:1.8rem;margin:12px 0}.community-card p{font-size:.85rem;color:var(--muted)}
+.partner-band{padding:76px 0;background:linear-gradient(110deg,#40101d,#a51f39 58%,#2c0e18);text-align:center}.partner-band h2{max-width:850px;margin:15px auto;font-size:clamp(3rem,6vw,5.2rem);line-height:.88}.partner-band p{max-width:680px;margin:0 auto 25px;color:#f0dfe2}.partner-band .btn{background:#fff;color:#171116;border-color:#fff}
+.site-footer{padding:52px 0 22px;background:#050609;border-top:1px solid var(--line)}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:25px;padding-bottom:32px}.footer-grid h4{font:700 1.2rem "Barlow Condensed";color:var(--gold);text-transform:uppercase}.footer-grid a:not(.brand){display:block;margin:9px 0;color:var(--muted);font-size:.79rem}.footer-grid a:hover{color:#fff}.footer-brand p{max-width:350px;color:var(--muted);font-size:.83rem}.footer-bottom{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:18px;color:#858c97;font-size:.63rem;letter-spacing:.07em}.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}.reveal.visible{opacity:1;transform:none}
+@keyframes enter{from{opacity:.55}to{opacity:1}}@keyframes slowpan{to{transform:scale(1.09) translateX(-.6%)}}@keyframes progress{to{width:100%}}@keyframes ticker{to{transform:translateX(-50%)}}
+@media(max-width:1050px){.nav-links{gap:10px}.nav-links a{font-size:.57rem}.segment-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:780px){.menu-toggle{display:block}.nav-links{display:none;position:fixed;top:82px;left:0;right:0;bottom:0;background:#08090df7;padding:24px 28px;flex-direction:column;align-items:stretch;gap:0;overflow:auto}.nav-links.open{display:flex}.nav-links a{padding:15px 0;border-bottom:1px solid var(--line);font-size:.75rem}.nav-links .nav-cta{margin-top:13px;text-align:center}.hero-rotator{min-height:690px;height:calc(100svh - 82px)}.hero-slide{padding:60px 0 115px}.alert-panel{grid-template-columns:1fr;gap:8px}.landmark-grid{grid-template-columns:1fr 1fr}.landmark-card:first-child{grid-column:1/-1;min-height:250px}.intro-grid,.region-grid{grid-template-columns:1fr}.intro-photo{min-height:340px}.show-card{min-height:470px}.community-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrap,.hero-copy{width:calc(100% - 30px)}.brand{font-size:1.18rem}.brand-mark{width:36px;height:36px}.hero-rotator{min-height:670px}.hero h1{font-size:clamp(4.2rem,17vw,6rem)}.hero-slide{padding:52px 0 125px}.hero-foot{display:block;line-height:2.1;bottom:48px}.hero-foot span{display:block}.hero-controls{bottom:12px}.alert-panel{width:calc(100% - 30px);padding:23px}.alert-panel h2{font-size:3.25rem}.section-head{display:block}.section-head>p{margin-top:13px}section.content{padding:70px 0}.landmark-section{padding:68px 0 28px}.landmark-grid,.show-grid,.schedule-grid,.segment-grid,.community-grid{grid-template-columns:1fr}.landmark-card:first-child{grid-column:auto;min-height:235px}.landmark-card{min-height:225px}.show-card{min-height:440px}.show-content{padding:23px}.region-points{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-bottom{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-rotator.is-rotating .hero-progress span{animation:none}}
 </style>
-<link rel="stylesheet" href="assets/css/platform.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/js/supabase-client.js"></script>
-<script src="assets/js/tacoma-data.js" defer></script><script src="assets/js/home-ticker.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to content</a>
-<!-- Top announcement strip removed; navigation is the first visible site element. -->
+<div class="topline" id="topline"></div>
+<a class="skip-link" href="#main" style="position:absolute;left:-9999px">Skip to content</a>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
 <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-<a href="#shows">Shows</a><a href="#schedule">Schedule</a><a href="#segments">Segments</a><a href="newsroom.html">Newsroom</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="service-marketplace.html">Service Marketplace</a><a href="about.html">About</a><a href="production/remote-host/">Remote hosts</a><a href="membership.html">Member login</a><a class="nav-cta" href="production/remote-host/">Become a host ↗</a>
+<a href="#shows">Shows</a><a href="#schedule">Schedule</a><a href="#segments">Segments</a><a href="newsroom.html">Newsroom</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="service-marketplace.html">Marketplace</a><a href="about.html">About</a><a href="production/remote-host/">Remote hosts</a><a href="membership.html">Member login</a><a class="nav-cta" href="production/remote-host/">Become a host ↗</a>
 </nav></div></header>
-<div class="hero-rotator" id="heroRotator" aria-label="Tacoma Nights featured banner">
-<section class="hero hero-slide is-active" id="hero" data-home-section="hero" data-slide="1" aria-label="Slide 1 of 3"><div class="hero-bg" aria-hidden="true"></div><div class="wrap hero-copy">
-<p class="eyebrow">CrowRules Entertainment presents · The 253 · Tacoma, Washington</p>
-<h1 data-section-title>YOUR CITY.<br><span>YOUR STORIES.</span><br>YOUR WORLD.</h1>
-<p>A community television network rooted in Tacoma and the 253. Real people, local stories, different perspectives, and conversations that bring us together.</p>
-<div class="actions"><a class="btn" href="#shows">Explore the shows <span aria-hidden="true">↗</span></a><a class="btn ghost" href="community.html">Share your story <span aria-hidden="true">↗</span></a></div>
-</div><div class="wrap hero-foot"><span><strong>253 AT HEART.</strong> Open to the world.</span><span>Tacoma · Pierce County · South Sound</span></div><a class="hero-scroll-cue" href="#shows" aria-label="Scroll to explore the shows"><span></span> EXPLORE BELOW</a></section>
 
-<section class="hero-slide hero-alert-slide" data-slide="2" aria-label="Slide 2 of 3: Public safety alert">
-  <div class="wrap"><article class="breaking-news-card">
-    <div><span class="breaking-news-label">Breaking news · Public safety</span><p class="breaking-news-meta">Tacoma, Washington · December 18, 2026</p></div>
-    <div><p class="eyebrow">Washington State Patrol alert</p><h2>ENDANGERED MISSING PERSON ALERT</h2>
-      <p>Authorities are seeking information about Courtney Cavallo, 27, last seen in Tacoma on December 15. The Washington State Patrol has issued an alert.</p>
-      <p><strong>If you have information, call 911.</strong> Reference case number <strong>26-01981</strong>. Follow official alerts and share verified information.</p>
-      <div class="breaking-news-actions"><a href="https://wsp.wa.gov/crime/alerts-missing-persons" target="_blank" rel="noopener noreferrer">Washington State Patrol alerts ↗</a><a class="secondary" href="newsroom.html">Tacoma Nights newsroom ↗</a></div>
-    </div>
-  </article></div>
+<div class="hero-rotator is-rotating" id="heroRotator" aria-label="Tacoma Nights featured stories">
+<section class="hero-slide slide-home is-active" id="hero" data-slide="1" aria-label="Slide 1 of 3">
+<div class="hero-copy"><div class="hero-copy-inner"><p class="eyebrow">CrowRules Entertainment presents · Tacoma, Washington · The 253</p><h1>YOUR CITY.<br><span>YOUR STORIES.</span><br>YOUR WORLD.</h1><p>A community television network rooted in Tacoma and the 253. Real people, local stories, different perspectives, and conversations that bring us together.</p><div class="actions"><a class="btn" href="#shows">Explore the shows ↗</a><a class="btn ghost" href="community.html">Share your story ↗</a></div></div></div>
+<div class="wrap hero-foot"><span><strong>253 AT HEART.</strong> Open to the world.</span><span>Tacoma · Pierce County · South Sound</span></div>
 </section>
-
-<section class="hero-slide hero-remote-slide" data-slide="3" aria-label="Slide 3 of 3: Become a remote host">
-  <div class="hero-remote-bg" aria-hidden="true"></div>
-  <div class="wrap hero-copy">
-    <p class="eyebrow">Your voice belongs on the screen · Tacoma Nights</p>
-    <h1>YOUR VOICE.<br><span>YOUR CAMERA.</span><br>YOUR SHOW.</h1>
-    <p>Bring your perspective to the conversation. Join Tacoma Nights as a remote host and help create stories, interviews and conversations from wherever you are.</p>
-    <div class="actions"><a class="btn" href="production/remote-host/">Become a remote host <span aria-hidden="true">↗</span></a><a class="btn ghost" href="production/remote-host/">Explore remote hosting <span aria-hidden="true">↗</span></a></div>
-  </div>
-  <div class="wrap hero-foot"><span><strong>BE PART OF THE STORY.</strong> Make your perspective heard.</span><span>Remote hosting · Open to new voices</span></div>
+<section class="hero-slide slide-alert" data-slide="2" aria-label="Slide 2 of 3: Public safety alert">
+<article class="alert-panel"><div><span class="alert-label">● Breaking news · Public safety</span><p class="alert-meta">Tacoma, Washington · December 18, 2026</p></div><div><p class="eyebrow">Washington State Patrol alert</p><h2>ENDANGERED MISSING PERSON ALERT</h2><p>Authorities are seeking information about Courtney Cavallo, 27, last seen in Tacoma on December 15. The Washington State Patrol has issued an alert.</p><p><strong>If you have information, call 911.</strong> Reference case number <strong>26-01981</strong>. Follow official alerts and share verified information.</p><div class="alert-actions"><a href="https://wsp.wa.gov/crime/alerts-missing-persons" target="_blank" rel="noopener noreferrer">Washington State Patrol alerts ↗</a><a class="secondary" href="newsroom.html">Tacoma Nights newsroom ↗</a></div></div></article>
 </section>
-
-<div class="hero-slide-controls" role="group" aria-label="Hero banner controls">
-  <button class="hero-arrow" type="button" data-hero-prev aria-label="Previous banner">‹</button>
-  <div class="hero-dots" aria-label="Choose a banner">
-    <button class="hero-dot is-active" type="button" data-hero-go="0" aria-label="Show slide 1" aria-current="true"></button>
-    <button class="hero-dot" type="button" data-hero-go="1" aria-label="Show slide 2"></button>
-    <button class="hero-dot" type="button" data-hero-go="2" aria-label="Show slide 3"></button>
-  </div>
-  <span class="hero-slide-count" aria-live="polite"><span data-hero-current>01</span><i>/</i>03</span>
-  <button class="hero-arrow" type="button" data-hero-next aria-label="Next banner">›</button>
-  <button class="hero-pause" type="button" data-hero-pause aria-label="Pause automatic banner rotation">Ⅱ</button>
-</div>
+<section class="hero-slide slide-host" data-slide="3" aria-label="Slide 3 of 3: Become a remote host">
+<div class="hero-copy"><div class="hero-copy-inner"><p class="eyebrow">Your voice belongs on the screen · Tacoma Nights</p><h1>YOUR VOICE.<br><span>YOUR CAMERA.</span><br>YOUR SHOW.</h1><p>Bring your perspective to the conversation. Join Tacoma Nights as a remote host and help create stories, interviews and conversations from wherever you are.</p><div class="actions"><a class="btn" href="production/remote-host/">Become a remote host ↗</a><a class="btn ghost" href="production/remote-host/">Explore remote hosting ↗</a></div></div></div>
+<div class="wrap hero-foot"><span><strong>BE PART OF THE STORY.</strong> Make your perspective heard.</span><span>Remote hosting · Open to new voices</span></div>
+</section>
+<div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2"></button><button class="hero-dot" type="button" data-go="2" aria-label="Show slide 3"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 03</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
 <div class="hero-progress" aria-hidden="true"><span></span></div>
 </div>
 
-<main>
-<!-- Homepage public-safety alert: keep immediately below primary navigation. -->
+<main id="main">
+<div class="ticker" aria-label="Tacoma Nights announcements"><div class="ticker-track"><a href="shows.html#show-tacoma-nights"><b>◆ TACOMA NIGHTS</b><span>Explore the show</span></a><a href="shows.html#show-back-deck-live"><b>◆ BACK DECK LIVE</b><span>Explore the show</span></a><a href="segments.html"><b>◆ FOUR PERSPECTIVES</b><span>Discover our segments</span></a><a href="community.html"><b>◆ LOCAL ROOTS · GLOBAL REACH</b><span>Join the community</span></a><a href="shows.html#show-tacoma-nights"><b>◆ TACOMA NIGHTS</b><span>Explore the show</span></a><a href="shows.html#show-back-deck-live"><b>◆ BACK DECK LIVE</b><span>Explore the show</span></a><a href="segments.html"><b>◆ FOUR PERSPECTIVES</b><span>Discover our segments</span></a><a href="community.html"><b>◆ LOCAL ROOTS · GLOBAL REACH</b><span>Join the community</span></a></div></div>
 
-<div class="ticker" id="homeTicker" aria-label="Tacoma Nights announcements"><div class="ticker-track" id="homeTickerTrack"><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="shows.html#show-tacoma-nights"><b class="ticker-label">◆ TACOMA NIGHTS</b><span class="ticker-message">Explore the show</span></a><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="shows.html#show-back-deck-live"><b class="ticker-label">◆ BACK DECK LIVE</b><span class="ticker-message">Explore the show</span></a><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="segments.html"><b class="ticker-label">◆ THE PEOPLE’S PERSPECTIVE</b><span class="ticker-message">Discover our segments</span></a><a class="ticker-item" target="_blank" rel="noopener noreferrer" href="community.html"><b class="ticker-label">◆ LOCAL ROOTS · GLOBAL REACH</b><span class="ticker-message">Join the community</span></a></div></div>
+<section class="landmark-section" id="landmarks"><div class="wrap landmark-heading"><p class="eyebrow">Grounded in the place we call home</p><h2>THIS IS THE <span>253.</span></h2><p>From the waterfront and working port to the bridges and mountain views, these are the real landscapes that shape our corner of the Pacific Northwest.</p></div><div class="wrap landmark-grid">
+<figure class="landmark-card"><img src="https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Mount Rainier above the Tacoma and Puget Sound region" loading="lazy"><figcaption><b>TAHOMA / MOUNT RAINIER</b><span>The mountain on our horizon</span></figcaption></figure>
+<figure class="landmark-card"><img src="https://images.pexels.com/photos/28488756/pexels-photo-28488756.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Tacoma Narrows Bridge over Puget Sound" loading="lazy"><figcaption><b>TACOMA NARROWS</b><span>A landmark connection</span></figcaption></figure>
+<figure class="landmark-card"><img src="https://images.pexels.com/photos/36250510/pexels-photo-36250510.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Working Port of Tacoma waterfront" loading="lazy"><figcaption><b>PORT OF TACOMA</b><span>A working waterfront</span></figcaption></figure></div><p class="photo-credit">Photography via Pexels. Images depict real South Sound scenery.</p></section>
 
+<section class="content" id="intro"><div class="wrap intro-grid"><div class="intro-copy reveal"><p class="eyebrow">A community with a voice</p><h2>THE 253 IS OUR HOME.<br>THE WORLD IS OUR AUDIENCE.</h2><p>Tacoma Nights is built around the people, places, ideas and everyday experiences that make our community unique.</p><p>Our stories start in Tacoma, Pierce County and the South Sound. But the conversation doesn't stop at the county line.</p><p>Whether you're watching from down the street or across the world, there's a place for your voice.</p><a class="btn" href="about.html">Discover our story ↗</a></div><div class="intro-photo reveal"><span class="photo-label">ROOTED IN THE 253 · OPEN TO EVERYWHERE</span></div></div></section>
 
-
-<section class="landmark-strip" id="landmarks" data-home-section="landmarks" aria-label="Real places across Tacoma and the 253">
-  <div class="wrap landmark-heading"><p class="eyebrow">Grounded in the place we call home</p><h2 data-section-title>THIS IS THE <span>253.</span></h2><p>From the water and working port to the bridges and mountain views, these are the landscapes that shape our corner of the Pacific Northwest.</p></div>
-  <div class="wrap landmark-grid">
-    <figure class="landmark-card landmark-rainier"><img src="https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Mount Rainier rising above Puget Sound near Tacoma" loading="lazy"><figcaption><b>TAHOMA / MOUNT RAINIER</b><span>The mountain on our horizon</span></figcaption></figure>
-    <figure class="landmark-card"><img src="https://images.pexels.com/photos/28488756/pexels-photo-28488756.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Aerial view of the Tacoma Narrows Bridge" loading="lazy"><figcaption><b>TACOMA NARROWS</b><span>A landmark connection</span></figcaption></figure>
-    <figure class="landmark-card"><img src="https://images.pexels.com/photos/36250510/pexels-photo-36250510.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Cargo ships and cranes at the Port of Tacoma" loading="lazy"><figcaption><b>PORT OF TACOMA</b><span>A working waterfront</span></figcaption></figure>
-  </div>
-  <p class="photo-credit">Photography: William Jacobs, Josh Hild and Danniel Corbit via Pexels · Free-to-use photos</p>
-</section>\n<section class="content" id="intro" data-home-section="intro"><div class="wrap intro-grid"><div class="intro-copy reveal"><p class="eyebrow">A community with a voice</p><h2 data-section-title>THE 253 IS OUR HOME.<br>THE WORLD IS OUR AUDIENCE.</h2><p>Tacoma Nights is built around the people, places, ideas and everyday experiences that make our community unique.</p><p>Our stories start in Tacoma, Pierce County and the South Sound. But the conversation doesn't stop at the county line.</p><p>Whether you're watching from down the street or across the world, there's a place for your voice.</p><a class="btn" href="about.html">Discover our story ↗</a></div><div class="intro-image reveal"><span class="image-tag">ROOTED IN THE 253 · OPEN TO EVERYWHERE</span></div></div></section>
-<section class="content dark-section" id="shows" data-home-section="shows"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">The flagship programming</p><h2 data-section-title>TWO SHOWS.<br>ONE COMMUNITY.</h2></div><p>Two different experiences, connected by one mission: bringing people together through real conversations and shared stories.</p></div>
-<div class="show-grid">
+<section class="content dark-section" id="shows"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">The flagship programming</p><h2>TWO SHOWS.<br>ONE COMMUNITY.</h2></div><p>Two different experiences, connected by one mission: bringing people together through real conversations and shared stories.</p></div><div class="show-grid">
 <article class="show-card reveal" style="--photo:url('https://images.pexels.com/photos/28488756/pexels-photo-28488756.jpeg?auto=compress&cs=tinysrgb&w=1800')"><div class="show-content"><span class="number">FLAGSHIP SHOW 01</span><br><span class="tag">THE 253 COMMUNITY SHOW</span><h3>TACOMA<br>NIGHTS</h3><p>Your community. Your conversations. Your stories. Local voices, interviews, events, entertainment and the issues shaping life around the 253.</p><a class="btn" href="shows.html#show-tacoma-nights">Explore Tacoma Nights ↗</a></div></article>
 <article class="show-card reveal" style="--photo:url('https://images.pexels.com/photos/36250510/pexels-photo-36250510.jpeg?auto=compress&cs=tinysrgb&w=1800')"><div class="show-content"><span class="number">FLAGSHIP SHOW 02</span><br><span class="tag">RELAXED LIVE CONVERSATIONS</span><h3>BACK DECK<br>LIVE</h3><p>Pull up a chair. Stay awhile. A welcoming place for everyday stories, open discussions, entertainment and conversations that connect people.</p><a class="btn" href="shows.html#show-back-deck-live">Explore Back Deck Live ↗</a></div></article>
 </div></div></section>
-<section class="content" id="schedule" data-home-section="schedule"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Your weekly programming guide</p><h2 data-section-title>MAKE ROOM FOR<br>THE CONVERSATION.</h2></div><p>Keep up with both flagship shows and know when the next conversation is scheduled. All times are Pacific Time.</p></div><div class="schedule-grid">
+
+<section class="content" id="schedule"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Your weekly programming guide</p><h2>MAKE ROOM FOR<br>THE CONVERSATION.</h2></div><p>Keep up with both flagship shows and know when the next conversation is scheduled. All times are Pacific Time.</p></div><div class="schedule-grid">
 <article class="schedule-card reveal"><p class="eyebrow">FRIDAY NIGHT · FLAGSHIP</p><h3>TACOMA NIGHTS</h3><div class="schedule-time">7:00 PM</div><p>Weekly community programming. Season 2 premieres Friday, January 15, 2027.</p><a class="btn" href="schedule.html">Full schedule ↗</a></article>
 <article class="schedule-card reveal"><p class="eyebrow">SATURDAY AFTERNOON</p><h3>BACK DECK LIVE</h3><div class="schedule-time">3:00 PM</div><p>Relaxed live conversations and community connections. Check announcements for special programming.</p><a class="btn ghost" href="schedule.html">Full schedule ↗</a></article>
 </div><p class="schedule-foot">Programming dates and times may change. Check the official schedule and announcements before each broadcast.</p></div></section>
-<section class="content dark-section" id="segments" data-home-section="segments"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Four recurring features</p><h2 data-section-title>FOUR PERSPECTIVES.<br>COUNTLESS STORIES.</h2></div><p>Different generations, experiences and viewpoints help make every conversation richer.</p></div><div class="segment-grid">
+
+<section class="content dark-section" id="segments"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Four recurring features</p><h2>FOUR PERSPECTIVES.<br>COUNTLESS STORIES.</h2></div><p>Different generations, experiences and viewpoints help make every conversation richer.</p></div><div class="segment-grid">
 <article class="segment-card reveal"><span class="num">SEGMENT 01</span><h3>THE PEOPLE'S PERSPECTIVE</h3><p>Real people. Real opinions. Street interviews, local experiences and community voices across the 253.</p><a href="segments.html">DISCOVER THE SEGMENT ↗</a></article>
 <article class="segment-card reveal"><span class="num">SEGMENT 02</span><h3>THE TEENAGER PERSPECTIVE</h3><p>A platform for young voices discussing school, friendships, technology, culture and the future.</p><a href="segments.html">DISCOVER THE SEGMENT ↗</a></article>
 <article class="segment-card reveal"><span class="num">SEGMENT 03</span><h3>THE COOL PERSPECTIVE</h3><p>A fresh, entertaining look at trends, creativity, pop culture, music and what's happening around us.</p><a href="segments.html">DISCOVER THE SEGMENT ↗</a></article>
 <article class="segment-card reveal"><span class="num">SEGMENT 04</span><h3>THE WEEKLY LINEUP</h3><p>Your look at local events, activities, announcements, happenings and things to do around the 253.</p><a href="segments.html">DISCOVER THE SEGMENT ↗</a></article>
 </div></div></section>
-<section class="content region" id="region" data-home-section="region"><div class="wrap region-grid"><div class="reveal"><p class="eyebrow">Our home. Our community.</p><h2 data-section-title>THE 253 IS BIGGER THAN ONE CITY.</h2><p style="color:var(--muted)">We want to discover the people, places, neighborhoods and experiences that make the South Sound special. Tacoma is our home base; Pierce County and the wider South Sound are part of our story.</p><p style="color:var(--muted)">Our editorial promise: the 253 is our primary focus. We welcome stories from beyond the region when they connect to our community or broaden the conversation.</p></div><div class="region-panel reveal"><strong>253</strong><p>TACOMA · PIERCE COUNTY · SOUTH SOUND</p><div class="region-points"><div><b>LOCAL</b><span>Our home base</span></div><div><b>OPEN</b><span>Every voice matters</span></div><div><b>GLOBAL</b><span>Our wider audience</span></div></div></div></div></section>
-<section class="content" id="community" data-home-section="community"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Your place in the story</p><h2 data-section-title>THIS COMMUNITY<br>ISN'T JUST WATCHING.</h2></div><p>We want people to participate, contribute and help shape what Tacoma Nights becomes.</p></div><div class="community-grid">
+
+<section class="content region" id="region"><div class="wrap region-grid"><div class="reveal"><p class="eyebrow">Our home. Our community.</p><h2>THE 253 IS BIGGER THAN ONE CITY.</h2><p>We want to discover the people, places, neighborhoods and experiences that make the South Sound special. Tacoma is our home base; Pierce County and the wider South Sound are part of our story.</p><p>Our editorial promise: the 253 is our primary focus. We welcome stories from beyond the region when they connect to our community or broaden the conversation.</p></div><div class="region-panel reveal"><strong>253</strong><p>TACOMA · PIERCE COUNTY · SOUTH SOUND</p><div class="region-points"><div><b>LOCAL</b><span>Our home base</span></div><div><b>OPEN</b><span>Every voice matters</span></div><div><b>GLOBAL</b><span>Our wider audience</span></div></div></div></div></section>
+
+<section class="content" id="community"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Your place in the story</p><h2>THIS COMMUNITY<br>ISN'T JUST WATCHING.</h2></div><p>We want people to participate, contribute and help shape what Tacoma Nights becomes.</p></div><div class="community-grid">
 <article class="community-card reveal"><div class="symbol">✦</div><h3>SHARE YOUR STORY</h3><p>Tell us about a person, place, experience or issue that deserves more attention in the 253.</p><a href="community.html">SUBMIT A STORY ↗</a></article>
 <article class="community-card reveal"><div class="symbol">◉</div><h3>JOIN A CONVERSATION</h3><p>Take part in a segment, suggest a topic, share your perspective or join a future discussion.</p><a href="community.html">GET INVOLVED ↗</a></article>
 <article class="community-card reveal"><div class="symbol">⌂</div><h3>CONNECT LOCALLY</h3><p>Community organizations, independent businesses and local groups can help tell the stories of our region.</p><a href="partners.html">COMMUNITY PARTNERS ↗</a></article>
 </div></div></section>
-<section class="partner-band" id="partners" data-home-section="partners"><div class="wrap"><p class="eyebrow">The next chapter starts with us</p><h2 data-section-title>THE 253 HAS A STORY TO TELL.<br>LET'S TELL IT TOGETHER.</h2><p>From Tacoma to the world, every conversation can open a door to a new perspective. Come be part of it.</p><a class="btn" href="community.html">Become part of the story ↗</a></div></section>
+
+<section class="partner-band" id="partners"><div class="wrap"><p class="eyebrow">The next chapter starts with us</p><h2>THE 253 HAS A STORY TO TELL.<br>LET'S TELL IT TOGETHER.</h2><p>From Tacoma to the world, every conversation can open a door to a new perspective. Come be part of it.</p><a class="btn" href="community.html">Become part of the story ↗</a></div></section>
 </main>
+
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
 <div class="footer-brand"><a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div>
 <div><h4>The Shows</h4><a href="shows.html#show-tacoma-nights">Tacoma Nights</a><a href="shows.html#show-back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Programming schedule</a></div>
 <div><h4>Explore</h4><a href="newsroom.html">Newsroom & breaking news</a><a href="segments.html">Four segments</a><a href="community.html">Community</a><a href="partners.html">Community partners</a><a href="about.html">About Tacoma Nights</a><a href="production/remote-host/">Become a remote host</a></div>
-<div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact us</a></div>
+<div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener noreferrer">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact us</a></div>
 </div><div class="footer-bottom"><span>© <span id="year">2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · ONE COMMUNITY, MANY VOICES.</span></div></div></footer>
-<script>
-(()=>{const menu=document.getElementById('menuToggle'),nav=document.getElementById('primaryNav');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}})}const line=document.getElementById('topline');const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(line)line.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',progress,{passive:true});progress();document.getElementById('year').textContent=new Date().getFullYear();const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'))})();
-</script>
-
-
 
 <script>
-(()=> {
- const rotator=document.getElementById('heroRotator');
- if(!rotator)return;
- const slides=Array.from(rotator.querySelectorAll(':scope > [data-slide]'));
- if(!slides.length)return;
- const dots=Array.from(rotator.querySelectorAll('[data-hero-go]'));
- const current=rotator.querySelector('[data-hero-current]');
- const pause=rotator.querySelector('[data-hero-pause]');
- const progress=rotator.querySelector('.hero-progress span');
- let index=Math.max(0,slides.findIndex(slide=>slide.classList.contains('is-active')));
- let paused=false;
- let timer=null;
- const show=(next)=>{
-   index=((next%slides.length)+slides.length)%slides.length;
-   slides.forEach((slide,i)=>{
-     const active=i===index;
-     slide.classList.toggle('is-active',active);
-     slide.setAttribute('aria-hidden',String(!active));
-   });
-   dots.forEach((dot,i)=>{
-     const active=i===index;
-     dot.classList.toggle('is-active',active);
-     if(active)dot.setAttribute('aria-current','true');
-     else dot.removeAttribute('aria-current');
-   });
-   if(current)current.textContent=String(index+1).padStart(2,'0');
-   rotator.classList.remove('is-rotating');
-   if(progress){progress.style.animation='none';void progress.offsetWidth;progress.style.animation='';}
-   void rotator.offsetWidth;
-   if(!paused)rotator.classList.add('is-rotating');
- };
- const stop=()=>{if(timer!==null){window.clearInterval(timer);timer=null;}};
- const start=()=>{
-   stop();
-   if(!paused&&!document.hidden){
-     show(index);
-     timer=window.setInterval(()=>show(index+1),7000);
-   }
- };
- const manualShow=next=>{show(next);start();};
- dots.forEach(dot=>dot.addEventListener('click',()=>manualShow(Number(dot.dataset.heroGo)||0)));
- rotator.querySelector('[data-hero-prev]')?.addEventListener('click',()=>manualShow(index-1));
- rotator.querySelector('[data-hero-next]')?.addEventListener('click',()=>manualShow(index+1));
- pause?.addEventListener('click',()=>{
-   paused=!paused;
-   if(pause){
-     pause.textContent=paused?'▶':'Ⅱ';
-     pause.setAttribute('aria-label',paused?'Resume automatic banner rotation':'Pause automatic banner rotation');
-   }
-   rotator.classList.toggle('is-paused',paused);
-   if(paused){stop();rotator.classList.remove('is-rotating');}
-   else start();
- });
- document.addEventListener('visibilitychange',()=>{
-   if(document.hidden){stop();rotator.classList.remove('is-rotating');}
-   else if(!paused)start();
- });
- show(index);
- start();
+(()=>{const menu=document.getElementById('menuToggle'),nav=document.getElementById('primaryNav');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}})}
+const line=document.getElementById('topline'),progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(line)line.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',progress,{passive:true});progress();document.getElementById('year').textContent=new Date().getFullYear();
+const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'));
+const root=document.getElementById('heroRotator');if(!root)return;const slides=[...root.querySelectorAll(':scope > [data-slide]')],dots=[...root.querySelectorAll('[data-go]')],count=root.querySelector('[data-current]'),pause=root.querySelector('[data-pause]'),bar=root.querySelector('.hero-progress span');let index=0,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,timer=null;
+function show(n){index=(n+slides.length)%slides.length;slides.forEach((el,i)=>{el.classList.toggle('is-active',i===index);el.setAttribute('aria-hidden',String(i!==index))});dots.forEach((el,i)=>{el.classList.toggle('is-active',i===index);if(i===index)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')});if(count)count.textContent=String(index+1).padStart(2,'0');root.classList.remove('is-rotating');if(bar){bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''}if(!paused)root.classList.add('is-rotating')}
+function stop(){if(timer!==null){clearInterval(timer);timer=null}}function start(){stop();if(!paused&&!document.hidden){show(index);timer=setInterval(()=>show(index+1),7000)}}function go(n){show(n);start()}
+dots.forEach(d=>d.addEventListener('click',()=>go(Number(d.dataset.go)||0)));root.querySelector('[data-prev]').addEventListener('click',()=>go(index-1));root.querySelector('[data-next]').addEventListener('click',()=>go(index+1));pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Resume automatic rotation':'Pause automatic rotation');if(paused){stop();root.classList.remove('is-rotating')}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();root.classList.remove('is-rotating')}else start()});show(0);start();
 })();
 </script>
-
 <script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
 </body></html>
