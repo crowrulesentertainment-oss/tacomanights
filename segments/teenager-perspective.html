@@ -361,6 +361,21 @@ body:before{
 .youth-value p{font-size:.88rem;color:#bdbac4;line-height:1.65;margin:0}
 @media(max-width:850px){.youth-values-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.youth-idea-builder{grid-template-columns:1fr}.youth-values-grid{grid-template-columns:1fr}}
+/* Youth-first responsive layout refinement */
+.youth-hero{min-height:clamp(620px,84svh,920px);padding-block:clamp(88px,12vw,148px)}
+.youth-hero-content{width:min(100% - 40px,1240px);margin-inline:auto}
+.youth-hero h1{max-width:1000px;text-wrap:balance;letter-spacing:-.025em}
+.youth-deck{max-width:760px;line-height:1.7}
+.youth-facts{width:min(100% - 40px,1240px);margin-inline:auto;gap:12px}
+.lakewood-cinema,.youth-story,.youth-topics-inner,.youth-pathways-inner,.youth-safety{width:min(100% - 40px,1240px);margin-inline:auto}
+.lakewood-photo-grid,.youth-topic-grid,.youth-pathway-grid{gap:clamp(12px,2vw,22px)}
+.lakewood-photo,.youth-topic-grid>*,.youth-pathway{border-radius:18px;overflow:hidden}
+.youth-story{padding-block:clamp(54px,7vw,96px)}
+.youth-topic-grid>*{padding:clamp(18px,2.5vw,28px);border:1px solid #ffffff20;background:linear-gradient(145deg,#18202a,#10151d);box-shadow:0 14px 36px #0003}
+.youth-pathway{padding:clamp(18px,2.5vw,28px);border:1px solid #ffffff20;background:linear-gradient(145deg,#1a202b,#10141c)}
+.youth-pathway-link{min-height:44px}
+.youth-safety{padding:clamp(22px,3vw,38px);border-radius:20px}
+@media(max-width:700px){.youth-hero{min-height:640px;padding-block:90px 72px}.youth-hero-content,.youth-facts,.lakewood-cinema,.youth-story,.youth-topics-inner,.youth-pathways-inner,.youth-safety{width:calc(100% - 32px)}.youth-story{padding-block:54px}.youth-topic-grid,.youth-pathway-grid{grid-template-columns:1fr}}
 </style></head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><main id="main">
 <section class="youth-hero">
  <div class="youth-hero-photo" role="img" aria-label="American Lake in Lakewood, Washington, with Mount Rainier in the distance"></div><div class="youth-hero-shade"></div>
