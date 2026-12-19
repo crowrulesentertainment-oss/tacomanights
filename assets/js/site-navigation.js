@@ -17,11 +17,11 @@ async function loadMemberClient(){
 }
 memberNav.dataset.authState='checking';signIn.textContent='Checking…';signIn.setAttribute('aria-disabled','true');join.hidden=true;hub.hidden=true;signOut.hidden=true;
 signOut.addEventListener('click',async()=>{signOut.disabled=true;try{const db=await loadMemberClient();if(!db)throw new Error('Member sign-in is temporarily unavailable.');const {error}=await db.auth.signOut();if(error)throw error;showMemberState(null);}catch(e){signOut.title=e.message;alert(e.message);}finally{signOut.disabled=false;}});
-loadMemberClient().then(async db=>{if(!db)throw new Error('Supabase client is unavailable');const {data,error}=await db.auth.getSession();if(error)throw error;showMemberState(data?.session?.user||null);db.auth.onAuthStateChange((_event,next)=>{showMemberState(next?.user||null);});}).catch(e=>{console.warn('Tacoma Nights member navigation:',e);memberNav.dataset.authState='unavailable';showMemberState(null);});
+loadMemberClient().then(async db=>{if(!db)throw new Error('Supabase client is unavailable');const {data,error}=await db.auth.getSession();if(error)throw error;showMemberState(data?.session?.user||null);db.auth.onAuthStateChange((_event,next)=>{showMemberState(next?.user||null);});}).catch(e=>{console.warn('Tacoma Nights member navigation:',e);memberNav.dataset.authState='unavailable';showMemberState(null);signIn.textContent='Sign in';signIn.removeAttribute('aria-disabled');join.hidden=false;});
 /* Global responsive header and menu behavior. */
 const header=n.closest('.site-header')||n.parentElement;
 const toggle=header?.querySelector('#menuToggle,#menu-toggle,#tnGlobalMenuToggle');
-if(toggle){toggle.addEventListener('click',()=>{const open=!n.classList.contains('open');n.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';});}
+if(toggle){toggle.addEventListener('click',()=>{const open=!n.classList.contains('open');n.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');document.body.style.overflow=open?'hidden':'';});}
 const globalHeaderStyle=document.createElement('style');
 globalHeaderStyle.textContent=`
 .skip-nav{display:none!important}
@@ -125,13 +125,13 @@ document.addEventListener('keydown',event=>{
   if(event.key==='Escape'){
     dismissMenus();
     const button=document.querySelector('#menuToggle,#menu-toggle,#tnGlobalMenuToggle');
-    if(n.classList.contains('open')){n.classList.remove('open');button?.setAttribute('aria-expanded','false');document.body.style.overflow='';button?.focus();}
+    if(n.classList.contains('open')){n.classList.remove('open');button?.setAttribute('aria-expanded','false');button?.setAttribute('aria-label','Open navigation menu');document.body.style.overflow='';button?.focus();}
   }
 });
 window.addEventListener('resize',()=>{
   if(window.innerWidth>1280&&n.classList.contains('open')){
     n.classList.remove('open');document.body.style.overflow='';
-    document.querySelector('#menuToggle,#menu-toggle,#tnGlobalMenuToggle')?.setAttribute('aria-expanded','false');
+    const button=document.querySelector('#menuToggle,#menu-toggle,#tnGlobalMenuToggle');button?.setAttribute('aria-expanded','false');button?.setAttribute('aria-label','Open navigation menu');
   }
 },{passive:true});
 })()
