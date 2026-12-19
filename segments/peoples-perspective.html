@@ -284,7 +284,7 @@
    const path=sessionData.session.user.id+"/community-inbox/"+crypto.randomUUID()+"/"+Date.now()+"-"+safeName;
    await new Promise(async(resolve,reject)=>{
     const upload=new window.tus.Upload(file,{
-     endpoint:window.TACOMA_SUPABASE_CONFIG.url.replace(/\\/$/,"")+"/storage/v1/upload/resumable",
+     endpoint:window.TACOMA_SUPABASE_CONFIG.url+"/storage/v1/upload/resumable",
      headers:{authorization:"Bearer "+sessionData.session.access_token,apikey:window.TACOMA_SUPABASE_CONFIG.publishableKey},
      metadata:{bucketName:"tn-production-private",objectName:path,contentType:file.type||"video/mp4",cacheControl:"3600"},
      chunkSize:6*1024*1024,
