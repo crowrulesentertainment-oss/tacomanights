@@ -88,6 +88,7 @@
   <button class="tab active" data-tab="assignments" role="tab" aria-selected="true">MY ASSIGNMENTS</button>
   <button class="tab hidden" id="admin-tab" data-tab="admin" role="tab" aria-selected="false">ASSIGN WORK</button>
   <button class="tab hidden" id="admin-download-tab" data-tab="admin-downloads" role="tab" aria-selected="false">ADMIN DOWNLOADS</button>
+  <button class="tab hidden" id="assignment-tracker-tab" data-tab="assignment-tracker" role="tab" aria-selected="false">ASSIGNMENT TRACKER</button>
   <button class="tab" data-tab="upload" role="tab" aria-selected="false">UPLOAD A SEGMENT</button>
   <button class="tab" data-tab="submissions" role="tab" aria-selected="false">MY SUBMISSIONS</button>
   <button class="tab hidden" id="teenager-submissions-tab" data-tab="teenager-submissions" role="tab" aria-selected="false">TEENAGER PERSPECTIVE</button>
@@ -127,6 +128,22 @@
    </form>
    <aside class="panel"><div class="eyebrow">ASSIGNMENT WORKFLOW</div><h3>KEEP THE CREW IN SYNC.</h3><div class="help-card"><b>01 · SELECT A CREW MEMBER</b><p>Only approved production profiles are listed. Pending accounts cannot receive assignments.</p></div><div class="help-card" style="margin-top:10px"><b>02 · WRITE A CLEAR BRIEF</b><p>Include the segment's purpose, talking points, expected duration, format, and any special direction.</p></div><div class="help-card" style="margin-top:10px"><b>03 · SET A DEADLINE</b><p>The host sees the deadline in their local production desk, displayed in Pacific Time.</p></div></aside>
   </div>
+ </section>
+ <section id="panel-assignment-tracker" class="section-panel">
+  <div class="eyebrow">PRODUCTION OVERSIGHT</div><h3>ASSIGNMENTS ACROSS THE CREW</h3>
+  <p>Administrator and producer view of every assignment, its assigned crew member, episode, deadline, status, and who issued it.</p>
+  <div class="stats" style="margin-top:16px">
+   <div class="stat"><strong id="tracker-total">0</strong><span>Total assignments</span></div>
+   <div class="stat"><strong id="tracker-open">0</strong><span>Open assignments</span></div>
+   <div class="stat"><strong id="tracker-submitted">0</strong><span>Submitted / complete</span></div>
+  </div>
+  <div class="toolbar">
+   <input id="tracker-search" type="search" placeholder="Search assignment, episode, or crew member…" aria-label="Search assignments">
+   <select id="tracker-status" aria-label="Filter assignment status"><option value="">All statuses</option><option value="assigned">Assigned</option><option value="in_progress">In progress</option><option value="submitted">Submitted</option><option value="complete">Complete</option><option value="cancelled">Cancelled</option></select>
+   <button class="btn secondary" id="tracker-refresh" type="button">↻ REFRESH ASSIGNMENTS</button>
+  </div>
+  <p id="tracker-status-message" class="status" role="status"></p>
+  <div id="assignment-tracker-list" class="cards"><div class="empty">Loading team assignments…</div></div>
  </section>
  <section id="panel-assignments" class="section-panel active">
   <div class="toolbar"><div><div class="eyebrow">YOUR WORK QUEUE</div><h3>ASSIGNMENTS FROM THE PRODUCERS</h3></div><select id="assignment-filter" aria-label="Filter assignments"><option value="">All assignments</option><option value="assigned">Assigned</option><option value="in_progress">In progress</option><option value="submitted">Submitted</option><option value="complete">Complete</option></select></div>
@@ -258,7 +275,7 @@ async function openWorkspace(session){
  $("welcome").textContent="WELCOME, "+(currentProfile.display_name||currentUser.email||"CREW MEMBER").toUpperCase()+".";
  $("profile-line").textContent=(currentProfile.role||"Crew").replaceAll("_"," ")+" · Your assignments, segment uploads, and producer feedback.";
  await loadWorkspace();
- if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("cool_perspective"))show("cool-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("weekly_lineup"))show("weekly-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
+ if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(["admin","producer"].includes(currentProfile.role))show("assignment-tracker-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("cool_perspective"))show("cool-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("weekly_lineup"))show("weekly-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
 }
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
@@ -469,7 +486,50 @@ async function loadWeeklySubmissions(){
 }
 $("weekly-submissions-refresh").addEventListener("click",loadWeeklySubmissions);
 
-function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();if(name==="teenager-submissions")loadTeenagerSubmissions();if(name==="cool-submissions")loadCoolSubmissions();if(name==="weekly-submissions")loadWeeklySubmissions();}
+let trackedAssignments=[],trackerProfiles={},trackerEpisodes={};
+async function loadAssignmentTracker(){
+ if(!["admin","producer"].includes(currentProfile?.role))return;
+ const box=$("assignment-tracker-list");box.innerHTML='<div class="empty">Loading team assignments…</div>';
+ setStatus("tracker-status-message","Refreshing the production assignment register…");
+ const [ar,pr,er]=await Promise.all([
+  sb.from("tn_production_assignments").select("id,episode_id,assignee_id,assigned_by,title,instructions,due_at,status,created_at").order("created_at",{ascending:false}).limit(300),
+  sb.from("tn_production_profiles").select("id,display_name,email,role"),
+  sb.from("tn_production_episodes").select("id,episode_number,title")
+ ]);
+ if(ar.error||pr.error||er.error){
+  const error=ar.error||pr.error||er.error;
+  box.innerHTML='<div class="empty"><strong>ASSIGNMENT REGISTER UNAVAILABLE</strong>'+safe(friendlyError(error))+'<br>Confirm the latest producer-visibility database migration has been applied.</div>';
+  setStatus("tracker-status-message","Could not load the team assignment register: "+friendlyError(error),"error");return;
+ }
+ trackedAssignments=ar.data||[];trackerProfiles={};trackerEpisodes={};
+ (pr.data||[]).forEach(p=>trackerProfiles[p.id]=p);
+ (er.data||[]).forEach(ep=>trackerEpisodes[ep.id]=ep);
+ renderAssignmentTracker();
+ setStatus("tracker-status-message",trackedAssignments.length+" assignment(s) across the production team · refreshed "+new Date().toLocaleTimeString(),"success");
+}
+function renderAssignmentTracker(){
+ const term=($("tracker-search").value||"").trim().toLowerCase(),status=$("tracker-status").value;
+ const rows=trackedAssignments.filter(a=>{
+  const person=trackerProfiles[a.assignee_id]||{},ep=trackerEpisodes[a.episode_id]||{},assigner=trackerProfiles[a.assigned_by]||{};
+  const hay=[a.title,a.instructions,a.status,person.display_name,person.email,ep.episode_number,ep.title,assigner.display_name,assigner.email].join(" ").toLowerCase();
+  return (!status||a.status===status)&&(!term||hay.includes(term));
+ });
+ $("tracker-total").textContent=trackedAssignments.length;
+ $("tracker-open").textContent=trackedAssignments.filter(a=>!["complete","cancelled"].includes(a.status)).length;
+ $("tracker-submitted").textContent=trackedAssignments.filter(a=>["submitted","complete"].includes(a.status)).length;
+ const box=$("assignment-tracker-list");
+ if(!rows.length){box.innerHTML='<div class="empty"><strong>NO MATCHING ASSIGNMENTS</strong>Try a different search or status filter.</div>';return;}
+ box.innerHTML=rows.map(a=>{
+  const person=trackerProfiles[a.assignee_id]||{},ep=trackerEpisodes[a.episode_id]||{},assigner=trackerProfiles[a.assigned_by]||{};
+  const assignedTo=person.display_name||person.email||"Crew profile unavailable";
+  const assignedBy=assigner.display_name||assigner.email||(a.assigned_by===currentUser.id?"You":"Production administrator");
+  return '<article class="assignment"><div class="assignment-top"><div><span class="eyebrow">ASSIGNMENT · '+safe(ep.episode_number||"EPISODE")+' · '+safe(new Date(a.created_at).toLocaleDateString())+'</span><h3>'+safe(a.title)+'</h3><div class="meta"><span class="tag">'+safe(ep.title||"Episode details unavailable")+'</span>'+statusTag(a.status)+'</div></div><div class="due">'+safe(dateLabel(a.due_at))+'</div></div><div class="meta"><span class="tag gold">ASSIGNED TO · '+safe(assignedTo)+'</span><span class="tag">ISSUED BY · '+safe(assignedBy)+'</span><span class="tag">'+safe((person.role||"crew").replaceAll("_"," "))+'</span></div>'+(person.email?'<p><b>Crew email:</b> <a href="mailto:'+encodeURIComponent(person.email)+'">'+safe(person.email)+'</a></p>':"")+(a.instructions?'<p>'+safe(a.instructions).replace(/\n/g,"<br>")+'</p>':"")+'</article>';
+ }).join("");
+}
+$("tracker-refresh").addEventListener("click",loadAssignmentTracker);
+$("tracker-search").addEventListener("input",renderAssignmentTracker);
+$("tracker-status").addEventListener("change",renderAssignmentTracker);
+function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();if(name==="assignment-tracker"&&["admin","producer"].includes(currentProfile?.role))loadAssignmentTracker();if(name==="teenager-submissions")loadTeenagerSubmissions();if(name==="cool-submissions")loadCoolSubmissions();if(name==="weekly-submissions")loadWeeklySubmissions();}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 async function loadAdminDesk(){
  const [profiles,eps]=await Promise.all([
