@@ -50,16 +50,10 @@
 <section class="news-hero"><div class="wrap"><p class="eyebrow">Tacoma · Pierce County · South Sound</p><h1>THE <span>NEWSROOM.</span></h1><p>Breaking news, community updates and stories that matter to the 253. We aim to share verified information, link to original reporting and update coverage as details change.</p></div></section>
 <section class="news-main"><div class="wrap">
 <div class="news-section-heading"><div><p class="eyebrow">Latest coverage</p><h2>BREAKING NEWS & COMMUNITY UPDATES</h2></div><p>Check original sources and official agency notices for the latest information, especially when a story is developing.</p></div>
-<article class="news-card" aria-labelledby="courtney-story-title">
-<div><span class="news-kicker">Breaking news · Public safety</span><p class="news-date">Tacoma, Washington · December 18, 2026</p></div>
-<div><h3 id="courtney-story-title">Endangered Missing Person Alert</h3>
-<p>Authorities are asking for the public’s help locating 27-year-old Courtney Cavallo, who was last seen in Tacoma on December 15. The Washington State Patrol issued an endangered missing person alert.</p>
-<p class="urgent"><strong>If you have information or see Courtney, call 911 and reference case number 26-01981.</strong> Please follow official alerts for updates and share verified information responsibly.</p>
-<div class="news-actions"><a href="https://www.msn.com/en-us/news/other/missing-27-year-old-considered-at-risk-last-seen-in-tacoma-wa/ar-AA2jT5pk?ocid=BingNewsSerp" target="_blank" rel="noopener noreferrer">Read the report ↗</a><a class="secondary" href="https://wsp.wa.gov/crime/alerts-missing-persons" target="_blank" rel="noopener noreferrer">Washington State Patrol alerts ↗</a></div>
-</div></article>
-<p class="editorial-note"><strong>Newsroom note:</strong> This item reflects information available when it was posted. Missing-person alerts can change quickly. Confirm the person’s current status and any instructions through Washington State Patrol or local law enforcement before resharing. Tacoma Nights is not an emergency service; call 911 for immediate emergencies.</p>
+<div id="newsroom-stories" aria-live="polite"><div class="news-empty">Loading newsroom stories…</div></div>
+
 <div class="news-section-heading" style="margin-top:62px"><div><p class="eyebrow">More from the 253</p><h2>MORE STORIES COMING.</h2></div></div>
-<div class="news-empty">Our newsroom will feature breaking news, public-safety notices, local government updates, community announcements, events and stories from across Tacoma, Pierce County and the South Sound.</div>
+<div class="news-empty" id="newsroom-empty" hidden>No stories have been published yet. Please check back for breaking news, public-safety notices, local government updates, community announcements and stories from across the South Sound.</div>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
@@ -70,6 +64,29 @@
 </div><div class="footer-bottom"><span>© <span id="year">2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · ONE COMMUNITY, MANY VOICES.</span></div></div></footer>
 <script>
 (()=>{const menu=document.getElementById('menuToggle'),nav=document.getElementById('primaryNav');if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');document.body.style.overflow=''}})}const line=document.getElementById('topline');const progress=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(line)line.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',progress,{passive:true});progress();document.getElementById('year').textContent=new Date().getFullYear()})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script>
+(()=>{"use strict";
+const root=document.getElementById("newsroom-stories"), empty=document.getElementById("newsroom-empty"), sb=window.TACOMA_SUPABASE;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=v=>{try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:""}catch(_){return ""}};
+const date=v=>v?new Date(v).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"";
+async function load(){
+ if(!root)return;
+ if(!sb){root.innerHTML='<div class="news-empty">Newsroom content is temporarily unavailable.</div>';return;}
+ const {data,error}=await sb.from("tn_newsroom_stories").select("id,headline,category,location,excerpt,body,urgent_note,source_label,source_url,official_label,official_url,editorial_note,is_featured,published_at").eq("status","published").order("is_featured",{ascending:false}).order("published_at",{ascending:false});
+ if(error){root.innerHTML='<div class="news-empty">We could not load newsroom stories right now. Please refresh in a moment.</div>';return;}
+ if(!data?.length){root.innerHTML="";if(empty)empty.hidden=false;return;}
+ if(empty)empty.hidden=true;
+ root.innerHTML=data.map(s=>{
+  const source=safeUrl(s.source_url),official=safeUrl(s.official_url);
+  return '<article class="news-card"><div><span class="news-kicker">'+esc(s.category||"Newsroom")+'</span><p class="news-date">'+esc([s.location,date(s.published_at)].filter(Boolean).join(" · "))+'</p>'+(s.is_featured?'<p class="news-date">Featured story</p>':"")+'</div><div><h3>'+esc(s.headline)+'</h3>'+(s.excerpt?'<p>'+esc(s.excerpt)+'</p>':"")+(s.body?'<p>'+esc(s.body).replace(/\r?\n/g,"<br>")+'</p>':"")+(s.urgent_note?'<p class="urgent"><strong>'+esc(s.urgent_note)+'</strong></p>':"")+'<div class="news-actions">'+(source?'<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">'+esc(s.source_label||"Read the report")+' ↗</a>':"")+(official?'<a class="secondary" href="'+esc(official)+'" target="_blank" rel="noopener noreferrer">'+esc(s.official_label||"Official source")+' ↗</a>':"")+'</div>'+(s.editorial_note?'<p class="editorial-note"><strong>Newsroom note:</strong> '+esc(s.editorial_note)+'</p>':"")+'</div></article>';
+ }).join("");
+}
+load();
+})();
 </script>
 <script src="assets/js/site-navigation.js"></script><script src="assets/js/platform-shell.js" defer></script>
 </body></html>
