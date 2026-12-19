@@ -94,6 +94,7 @@
   <button class="tab hidden" id="teenager-submissions-tab" data-tab="teenager-submissions" role="tab" aria-selected="false">TEENAGER PERSPECTIVE</button>
   <button class="tab hidden" id="cool-submissions-tab" data-tab="cool-submissions" role="tab" aria-selected="false">COOL PERSPECTIVE</button>
   <button class="tab hidden" id="weekly-submissions-tab" data-tab="weekly-submissions" role="tab" aria-selected="false">WEEKLY LINEUP</button>
+  <button class="tab" data-tab="production-notes" role="tab" aria-selected="false">EPISODE PRODUCTION NOTES</button>
   <button class="tab" data-tab="guide" role="tab" aria-selected="false">RECORDING GUIDE</button>
  </div>
  <section id="panel-admin" class="section-panel">
@@ -207,6 +208,28 @@
   <div id="admin-download-status" class="status" role="status"></div>
   <div id="admin-download-list" class="cards"><div class="empty">Loading production media…</div></div>
  </section>
+ <section id="panel-production-notes" class="section-panel">
+  <div class="eyebrow">EPISODE DEVELOPMENT · PRODUCTION TEAM</div><h3>EPISODE PRODUCTION NOTES</h3>
+  <p>Keep episode-specific editorial direction, recording details, schedule changes, technical reminders, and crew updates in one shared workspace. Notes are visible only to approved production staff and crew assigned to the episode.</p>
+  <div class="toolbar">
+   <select id="production-notes-filter" aria-label="Filter production notes by episode"><option value="">All accessible episodes</option></select>
+   <button class="btn secondary" id="production-notes-refresh" type="button">↻ REFRESH NOTES</button>
+  </div>
+  <div id="production-notes-compose" class="panel hidden" style="margin:16px 0">
+   <div class="eyebrow">PRODUCER / ADMIN DESK</div><h3>ADD AN EPISODE NOTE</h3>
+   <form id="production-note-form">
+    <label class="field">Episode<select id="production-note-episode" required><option value="">Choose an episode</option></select></label>
+    <label class="field">Note title<input id="production-note-title" maxlength="180" required placeholder="e.g. Interview direction and key questions"></label>
+    <label class="field">Note category<select id="production-note-type"><option value="general">General production</option><option value="editorial">Editorial direction</option><option value="recording">Recording details</option><option value="schedule">Schedule update</option><option value="technical">Technical notes</option><option value="crew">Crew coordination</option></select></label>
+    <label class="field">Production note<textarea id="production-note-body" rows="6" maxlength="10000" required placeholder="Add episode-specific details, decisions, reminders, links, or follow-up items…"></textarea></label>
+    <label class="field" style="display:flex;align-items:center;gap:10px"><input id="production-note-pinned" type="checkbox" style="width:auto;margin:0"> Pin this note to the top of the episode</label>
+    <button class="btn" id="production-note-submit" type="submit">SAVE PRODUCTION NOTE ↗</button>
+    <p class="status" id="production-note-status" role="status"></p>
+   </form>
+  </div>
+  <div id="production-notes-status" class="status" role="status"></div>
+  <div id="production-notes-list" class="cards"><div class="empty">Sign in to view episode production notes.</div></div>
+ </section>
  <section id="panel-guide" class="section-panel">
   <div class="eyebrow">REMOTE RECORDING STANDARD</div><h3>HELP US GET THE BEST TAKE.</h3>
   <div class="help-grid">
@@ -275,7 +298,7 @@ async function openWorkspace(session){
  $("welcome").textContent="WELCOME, "+(currentProfile.display_name||currentUser.email||"CREW MEMBER").toUpperCase()+".";
  $("profile-line").textContent=(currentProfile.role||"Crew").replaceAll("_"," ")+" · Your assignments, segment uploads, and producer feedback.";
  await loadWorkspace();
- if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(["admin","producer"].includes(currentProfile.role))show("assignment-tracker-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("cool_perspective"))show("cool-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("weekly_lineup"))show("weekly-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
+ show("production-notes-tab");if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(["admin","producer"].includes(currentProfile.role)){show("assignment-tracker-tab");}if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("cool_perspective"))show("cool-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("weekly_lineup"))show("weekly-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
 }
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
@@ -529,8 +552,49 @@ function renderAssignmentTracker(){
 $("tracker-refresh").addEventListener("click",loadAssignmentTracker);
 $("tracker-search").addEventListener("input",renderAssignmentTracker);
 $("tracker-status").addEventListener("change",renderAssignmentTracker);
-function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();if(name==="assignment-tracker"&&["admin","producer"].includes(currentProfile?.role))loadAssignmentTracker();if(name==="teenager-submissions")loadTeenagerSubmissions();if(name==="cool-submissions")loadCoolSubmissions();if(name==="weekly-submissions")loadWeeklySubmissions();}
+function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();if(name==="assignment-tracker"&&["admin","producer"].includes(currentProfile?.role))loadAssignmentTracker();if(name==="teenager-submissions")loadTeenagerSubmissions();if(name==="cool-submissions")loadCoolSubmissions();if(name==="weekly-submissions")loadWeeklySubmissions();if(name==="production-notes")loadProductionNotes();}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+let productionNotes=[],productionNoteEpisodes=[];
+function productionNoteEpisodeLabel(ep){return (ep.episode_number||"EPISODE")+" · "+(ep.title||"Untitled episode");}
+async function loadProductionNotes(){
+ const box=$("production-notes-list");box.innerHTML='<div class="empty">Loading episode production notes…</div>';
+ setStatus("production-notes-status","Refreshing notes available to your production account…");
+ const [nr,er]=await Promise.all([
+  sb.from("tn_production_episode_notes").select("id,episode_id,author_id,title,body,note_type,is_pinned,created_at,updated_at").order("is_pinned",{ascending:false}).order("created_at",{ascending:false}).limit(300),
+  sb.from("tn_production_episodes").select("id,episode_number,title,topic,premiere_at,status").order("created_at",{ascending:false})
+ ]);
+ if(nr.error||er.error){const error=nr.error||er.error;box.innerHTML='<div class="empty"><strong>PRODUCTION NOTES UNAVAILABLE</strong>'+safe(friendlyError(error))+'</div>';setStatus("production-notes-status","Could not load episode notes: "+friendlyError(error),"error");return;}
+ productionNotes=nr.data||[];productionNoteEpisodes=er.data||[];
+ const episodeMap=Object.fromEntries(productionNoteEpisodes.map(ep=>[ep.id,ep]));
+ const accessibleIds=new Set([...productionNotes.map(n=>n.episode_id),...assignments.map(a=>a.episode_id)]);
+ const visibleEpisodes=productionNoteEpisodes.filter(ep=>accessibleIds.has(ep.id)||["admin","producer"].includes(currentProfile?.role));
+ const filter=$("production-notes-filter"),selected=filter.value;
+ filter.innerHTML='<option value="">All accessible episodes</option>'+visibleEpisodes.map(ep=>'<option value="'+safe(ep.id)+'">'+safe(productionNoteEpisodeLabel(ep))+'</option>').join("");
+ if(selected&&visibleEpisodes.some(ep=>ep.id===selected))filter.value=selected;
+ const episodeSelect=$("production-note-episode");
+ if(episodeSelect){const previous=episodeSelect.value;episodeSelect.innerHTML='<option value="">Choose an episode</option>'+productionNoteEpisodes.map(ep=>'<option value="'+safe(ep.id)+'">'+safe(productionNoteEpisodeLabel(ep))+'</option>').join("");if(previous)episodeSelect.value=previous;}
+ const manager=["admin","producer"].includes(currentProfile?.role);
+ $("production-notes-compose").classList.toggle("hidden",!manager);
+ const chosen=filter.value;
+ const rows=productionNotes.filter(n=>!chosen||n.episode_id===chosen);
+ if(!rows.length){box.innerHTML='<div class="empty"><strong>NO EPISODE NOTES YET</strong>'+(manager?'Add the first production note above to keep the team aligned.':'Production notes for your assigned episodes will appear here.')+'</div>';}
+ else box.innerHTML=rows.map(n=>{const ep=episodeMap[n.episode_id]||{};const category=(n.note_type||"general").replaceAll("_"," ");return '<article class="assignment"><div class="assignment-top"><div><span class="eyebrow">'+safe(productionNoteEpisodeLabel(ep))+'</span><h3>'+safe(n.title)+'</h3><div class="meta"><span class="tag gold">'+safe(category)+'</span>'+(n.is_pinned?'<span class="tag green">PINNED</span>':"")+'</div></div><span class="due">'+safe(new Date(n.created_at).toLocaleString())+'</span></div><p style="white-space:pre-wrap">'+safe(n.body)+'</p>'+(manager?'<div class="media-actions"><button class="btn secondary" type="button" data-note-pin="'+safe(n.id)+'" data-pinned="'+String(n.is_pinned)+'">'+(n.is_pinned?'UNPIN NOTE':'PIN NOTE')+'</button><button class="btn secondary" type="button" data-note-delete="'+safe(n.id)+'">DELETE NOTE</button></div>':"")+'</article>';}).join("");
+ box.querySelectorAll("[data-note-pin]").forEach(button=>button.addEventListener("click",async()=>{button.disabled=true;const pinned=button.dataset.pinned==="true";const result=await sb.from("tn_production_episode_notes").update({is_pinned:!pinned,updated_at:new Date().toISOString()}).eq("id",button.dataset.notePin);if(result.error){setStatus("production-notes-status","Could not update note: "+friendlyError(result.error),"error");button.disabled=false;return;}await loadProductionNotes();}));
+ box.querySelectorAll("[data-note-delete]").forEach(button=>button.addEventListener("click",async()=>{const note=productionNotes.find(n=>n.id===button.dataset.noteDelete);if(!note||!confirm("Delete this episode production note? This cannot be undone."))return;button.disabled=true;const result=await sb.from("tn_production_episode_notes").delete().eq("id",note.id);if(result.error){setStatus("production-notes-status","Could not delete note: "+friendlyError(result.error),"error");button.disabled=false;return;}await loadProductionNotes();}));
+ setStatus("production-notes-status",productionNotes.length+" note(s) available across "+visibleEpisodes.length+" accessible episode(s).","success");
+}
+$("production-notes-refresh").addEventListener("click",loadProductionNotes);
+$("production-notes-filter").addEventListener("change",()=>{const chosen=$("production-notes-filter").value;const box=$("production-notes-list");const rows=productionNotes.filter(n=>!chosen||n.episode_id===chosen);const map=Object.fromEntries(productionNoteEpisodes.map(ep=>[ep.id,ep]));if(!rows.length){box.innerHTML='<div class="empty"><strong>NO NOTES FOR THIS EPISODE</strong>Choose another episode or add a production note.</div>';return;}box.innerHTML=rows.map(n=>{const ep=map[n.episode_id]||{};return '<article class="assignment"><div class="assignment-top"><div><span class="eyebrow">'+safe(productionNoteEpisodeLabel(ep))+'</span><h3>'+safe(n.title)+'</h3><div class="meta"><span class="tag gold">'+safe((n.note_type||"general").replaceAll("_"," "))+'</span>'+(n.is_pinned?'<span class="tag green">PINNED</span>':"")+'</div></div><span class="due">'+safe(new Date(n.created_at).toLocaleString())+'</span></div><p style="white-space:pre-wrap">'+safe(n.body)+'</p></article>';}).join("");});
+$("production-note-form").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!["admin","producer"].includes(currentProfile?.role)){setStatus("production-note-status","Only production administrators and producers can publish episode notes.","error");return;}
+ const button=$("production-note-submit");button.disabled=true;setStatus("production-note-status","Saving production note…");
+ const payload={episode_id:$("production-note-episode").value,author_id:currentUser.id,title:$("production-note-title").value.trim(),body:$("production-note-body").value.trim(),note_type:$("production-note-type").value,is_pinned:$("production-note-pinned").checked};
+ const result=await sb.from("tn_production_episode_notes").insert(payload).select("id").single();
+ button.disabled=false;
+ if(result.error){setStatus("production-note-status","Could not save production note: "+friendlyError(result.error),"error");return;}
+ $("production-note-form").reset();setStatus("production-note-status","Episode production note saved and shared with assigned crew.","success");await loadProductionNotes();
+});
 async function loadAdminDesk(){
  const [profiles,eps]=await Promise.all([
   sb.from("tn_production_profiles").select("id,display_name,email,role,created_at").order("created_at",{ascending:true}),
