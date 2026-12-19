@@ -1,3 +1,12 @@
+/* Ensure every page using the shared platform shell receives the global navigation. */
+(() => {
+  "use strict";
+  if (!window.__TN_SITE_NAV_INIT && !document.querySelector("#primaryNav,#primary-nav")) {
+    const script = document.createElement("script");
+    script.src = new URL("site-navigation.js", new URL("./", document.currentScript.src)).href;
+    document.head.append(script);
+  }
+})();
 /* Shared Tacoma Nights behavior: accessible nav, active links, footer year. */
 (() => {
   "use strict";
