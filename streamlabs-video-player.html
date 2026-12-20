@@ -31,22 +31,22 @@
     const message=document.getElementById("player-message");
     const sb=window.TACOMA_SUPABASE;
     let queue=[],index=0,activeSignature="",refreshBusy=false,channel=null,player=null,apiReady=false;
-    let liveMode=false,playlistIds=[],playlistIndex=-1;
+    let liveMode=false,playlistIds=[],playlistIndex=-1,activeItem=null,pendingResume=null;\n    const RESUME_KEY="tacoma-nights-player-resume-v1";\n    function readResume(){try{return JSON.parse(localStorage.getItem(RESUME_KEY)||"null")}catch(_){return null}}\n    function saveResume(){try{if(!player||!apiReady||!activeItem||liveMode)return;const time=Number(player.getCurrentTime?.()||0);if(!Number.isFinite(time))return;const currentPlaylistIndex=Number(player.getPlaylistIndex?.());localStorage.setItem(RESUME_KEY,JSON.stringify({itemSignature:signature(activeItem),time:Math.max(0,time),playlistIndex:Number.isInteger(currentPlaylistIndex)&&currentPlaylistIndex>=0?currentPlaylistIndex:0,updatedAt:Date.now()}))}catch(error){console.debug("Playback position could not be saved",error)}}\n    function restoreResume(item){const saved=readResume();if(!saved||saved.itemSignature!==signature(item))return null;return {time:Math.max(0,Number(saved.time)||0),playlistIndex:Math.max(0,Number(saved.playlistIndex)||0)}}
     function show(title,detail=""){message.hidden=false;message.textContent="";const strong=document.createElement("span");strong.textContent=title;message.append(strong);if(detail){const small=document.createElement("small");small.textContent=detail;message.append(small)}frame.hidden=true;activeSignature="";}
     function validMedia(item){return item.media_type==="video"&&item.youtube_video_id||item.media_type==="playlist"&&item.youtube_playlist_id}
     function signature(item){return [item.id,item.media_type,item.youtube_video_id||"",item.youtube_playlist_id||""].join("|")}
-    function showItem(item,mode="rotation"){
+    function showItem(item,mode="rotation",resume=null){
       if(!item||!player||!apiReady)return;
       const sig=mode+"|"+signature(item);
       if(sig===activeSignature)return;
-      activeSignature=sig;liveMode=mode==="live";playlistIds=[];
+      activeSignature=sig;liveMode=mode==="live";activeItem=item;playlistIds=[];pendingResume=resume;
       frame.hidden=false;message.hidden=true;
       if(item.media_type==="playlist"&&item.youtube_playlist_id){
         player.loadPlaylist({listType:"playlist",list:item.youtube_playlist_id,index:0});
         playlistIds=player.getPlaylist()||[];
         playlistIndex=0;
       }else if(item.youtube_video_id){
-        player.loadVideoById({videoId:item.youtube_video_id});
+        player.loadVideoById({videoId:item.youtube_video_id,startSeconds:resume?.time||0});
         playlistIds=[];playlistIndex=-1;
       }
     }
