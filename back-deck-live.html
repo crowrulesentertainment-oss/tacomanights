@@ -64,7 +64,7 @@
 <a class="show-link-card" href="shows.html"><span class="number">05 / DISCOVER</span><h3>Our Shows</h3><p>Explore Back Deck Live alongside Tacoma Nights, the two flagship shows in the network.</p><b>Explore both shows ↗</b></a>
 <a class="show-link-card" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener"><span class="number">06 / FOLLOW</span><h3>CrowRules TV</h3><p>Visit the CrowRules TV YouTube channel for new episodes, updates and programming.</p><b>Visit YouTube ↗</b></a>
 </div></section>
-<section class="show-section" id="subscriber-goal"><div class="show-cta" style="background:linear-gradient(110deg,#24121a,#151821 72%);align-items:center"><div style="flex:1"><p class="eyebrow">Help the community channel grow</p><h2>THE ROAD TO 1,000.</h2><p>Our CrowRules TV YouTube subscriber goal is <strong style="color:#fff">1,000 subscribers</strong>. Subscribe, share the channel, and invite someone who loves community stories to join the journey.</p><div style="margin-top:18px;max-width:540px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e7cbd1"><span>Current subscribers</span><strong>818 / 1,000</strong></div><div style="height:10px;background:#ffffff20;border-radius:99px;margin-top:9px;overflow:hidden" role="progressbar" aria-label="CrowRules TV subscriber goal progress" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="818"><div style="height:100%;width:81.8%;background:linear-gradient(90deg,#a92d49,#ef9eaa);border-radius:99px"></div></div><p style="font-size:12px;color:#e7cbd1;margin:9px 0 0"><strong>81.8% complete</strong> · 182 subscribers to go</p></div></div><a class="btn" href="https://www.youtube.com/@CrowRules_TV?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to CrowRules TV ↗</a></div></section>
+<section class="show-section" id="subscriber-goal"><div class="show-cta" style="background:linear-gradient(110deg,#24121a,#151821 72%);align-items:center"><div style="flex:1"><p class="eyebrow">Help the community channel grow</p><h2>THE ROAD TO 1,000.</h2><p>Our CrowRules TV YouTube subscriber goal is <strong style="color:#fff">1,000 subscribers</strong>. Subscribe, share the channel, and invite someone who loves community stories to join the journey.</p><div style="margin-top:18px;max-width:540px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e7cbd1"><span>Current subscribers</span><strong id="crowrulesSubscriberCount" aria-live="polite">Loading live count…</strong></div><div id="crowrulesSubscriberProgress" style="height:10px;background:#ffffff20;border-radius:99px;margin-top:9px;overflow:hidden" role="progressbar" aria-label="CrowRules TV subscriber goal progress" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0"><div id="crowrulesSubscriberBar" style="height:100%;width:0%;background:linear-gradient(90deg,#a92d49,#ef9eaa);border-radius:99px;transition:width .5s ease"></div></div><p id="crowrulesSubscriberStatus" style="font-size:12px;color:#e7cbd1;margin:9px 0 0">Connecting to YouTube…</p><p style="font-size:11px;color:#b9bbc4;margin:7px 0 0">Public YouTube subscriber totals may be rounded. Automatically refreshes every 5 minutes.</p></div></div><a class="btn" href="https://www.youtube.com/@CrowRules_TV?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to CrowRules TV ↗</a></div></section>
 <section class="show-section"><p class="eyebrow">What makes the Back Deck feel like the Back Deck</p><h2>COME AS YOU ARE.<br>BRING A STORY.</h2><p class="show-lead">Every episode can take its own shape. These are the threads that keep the conversation welcoming, curious and connected.</p>
 <div class="show-pillars">
 <article><b>01</b><h3>Everyday Life</h3><p>Small moments, big changes, lessons learned and the experiences that make us who we are.</p></article>
@@ -82,4 +82,40 @@
 <script src="assets/js/v3.js" defer></script>
 <script src="assets/js/platform-shell.js" defer></script>
 <script src="assets/js/global-nav.js?v=20261219-9" defer></script>
+<script>
+(()=>{
+  const endpoint="https://tmcdmxolvsawgfnqirmy.supabase.co/functions/v1/crowrules-tv-subscriber-count";
+  const goal=1000;
+  const countEl=document.getElementById("crowrulesSubscriberCount");
+  const barEl=document.getElementById("crowrulesSubscriberBar");
+  const progressEl=document.getElementById("crowrulesSubscriberProgress");
+  const statusEl=document.getElementById("crowrulesSubscriberStatus");
+  if(!countEl||!barEl||!progressEl||!statusEl)return;
+  const numberFormat=new Intl.NumberFormat("en-US");
+  async function refreshCount(){
+    try{
+      const response=await fetch(endpoint,{headers:{accept:"application/json"},cache:"no-store"});
+      if(!response.ok)throw new Error("Subscriber service returned "+response.status);
+      const data=await response.json();
+      if(data.hidden===true){countEl.textContent="Hidden by YouTube";barEl.style.width="0%";progressEl.setAttribute("aria-valuenow","0");statusEl.textContent="YouTube is not currently displaying a public subscriber total.";return;}
+      const raw=data.subscriberCount??data.subscribers??data.subscriber_count;
+      const count=Number(raw);
+      if(!Number.isFinite(count)||count<0)throw new Error("No public subscriber count was returned.");
+      const safeCount=Math.floor(count);
+      const percent=Math.min(100,(safeCount/goal)*100);
+      countEl.textContent=numberFormat.format(safeCount)+" / "+numberFormat.format(goal);
+      barEl.style.width=percent+"%";
+      progressEl.setAttribute("aria-valuenow",String(Math.min(goal,safeCount)));
+      const remaining=Math.max(0,goal-safeCount);
+      statusEl.innerHTML="<strong>"+percent.toFixed(1)+"% complete</strong> · "+(remaining?numberFormat.format(remaining)+" subscribers to go":"Goal reached!");
+    }catch(error){
+      countEl.textContent="Temporarily unavailable";
+      statusEl.textContent="Could not refresh the YouTube count. Retrying automatically in 5 minutes.";
+      console.warn("CrowRules TV subscriber count:",error);
+    }
+  }
+  refreshCount();
+  window.setInterval(refreshCount,300000);
+})();
+</script>
 </body></html>
