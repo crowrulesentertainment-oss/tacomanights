@@ -82,11 +82,46 @@ h1{clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.7,0,.2,1)
 .start-action{border:1px solid #d9bd8677;padding:14px 25px;color:#fff;background:#ffffff08;font-size:10px;letter-spacing:.28em;font-weight:800;text-transform:uppercase;animation:pulseStart 1.8s ease-in-out infinite;cursor:pointer}
 #musicState{position:absolute;z-index:13;left:clamp(24px,5vw,72px);bottom:clamp(28px,7vh,80px);color:#ffffff9c;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
 @keyframes pulseStart{50%{box-shadow:0 0 32px #c52d4b55;border-color:#f07888}}
+
+/* THEATRICAL CUT — widescreen optics, deep blacks, filmic movement */
+#broadcast{background:#000}
+#shot{inset:-7%;filter:saturate(.72) contrast(1.18) brightness(.82);transform:scale(1.13);transition:filter 1.4s ease}
+#shot.enter{animation:theatricalPush var(--duration,7s) cubic-bezier(.12,.55,.2,1) both}
+#grade{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.2) 56%,rgba(0,0,0,.35)),linear-gradient(0deg,rgba(0,0,0,.78),transparent 35%,rgba(0,0,0,.3));}
+#grade:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.68) 100%);z-index:1}
+#grade:after{background:linear-gradient(180deg,rgba(0,0,0,.15),transparent 28%,transparent 72%,rgba(0,0,0,.3)),radial-gradient(ellipse at 74% 50%,rgba(177,35,60,.16),transparent 55%)}
+#letterbox:before,#letterbox:after{height:clamp(30px,8.2vh,110px);background:linear-gradient(#000,#050506)}
+#content{padding:8vw 11vw}
+#copy{max-width:1100px}
+h1{font-size:clamp(72px,12.2vw,196px);line-height:.72;letter-spacing:-.045em;text-shadow:0 12px 70px #000}
+.kicker{font-size:clamp(9px,.72vw,12px);letter-spacing:.48em}
+.subtitle{font-size:clamp(10px,.86vw,14px);letter-spacing:.34em}
+#copy:after{bottom:-42px;width:min(540px,52vw);height:2px}
+#sceneMark{display:none}
+#ambient:before{width:78vw;height:78vw;right:-38vw;top:-42vw;border-color:#d9bd8610}
+#ambient:after{width:48vw;height:48vw;left:-30vw;bottom:-32vw;border-color:#c52d4b18}
+#flare{background:linear-gradient(180deg,transparent 49.6%,rgba(255,224,177,.42) 50%,rgba(255,255,255,.1) 50.12%,transparent 50.7%);opacity:0;transition:opacity .35s}
+#flare.on{opacity:1}
+#brandReveal{background:radial-gradient(ellipse at center,#151016 0%,#050406 48%,#000 100%)}
+.brand-overline{letter-spacing:.62em;font-size:clamp(9px,.72vw,12px)}
+.brand-title{font-size:clamp(100px,20vw,330px);line-height:.68;letter-spacing:-.055em;text-shadow:0 0 100px #c52d4b50,0 16px 80px #000}
+.brand-rule{width:min(580px,58vw);height:1px;margin:42px auto 26px}
+.brand-tag{letter-spacing:.5em;font-size:clamp(9px,.8vw,13px)}
+#brandReveal:before{width:min(94vw,1250px);border-color:#d9bd8618;box-shadow:0 0 0 5vw #d9bd8605,0 0 0 12vw #d9bd8603}
+#brandReveal:after{top:50%;opacity:.65}
+#startSlate{background:radial-gradient(ellipse at 50% 44%,#26141c 0%,#09070b 43%,#000 78%)}
+#startSlate:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#d9bd8610 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#d9bd8610 50%,transparent 50.2%);opacity:.5}
+.start-title{font-size:clamp(78px,13vw,190px);line-height:.7;letter-spacing:-.06em;text-shadow:0 0 70px #c52d4b50}
+.start-action{background:transparent;border-color:#d9bd8688;padding:16px 30px;letter-spacing:.38em}
+#musicState{display:none}
+#soundHint{display:none}
+@keyframes theatricalPush{0%{transform:scale(1.14) translate3d(0,1.2%,0);filter:saturate(.65) contrast(1.16) brightness(.68)}100%{transform:scale(1.28) translate3d(-1.4%,-.8%,0);filter:saturate(.82) contrast(1.2) brightness(.9)}}
+@media(max-aspect-ratio:4/3){#content{padding:8vw}h1{font-size:clamp(58px,13vw,140px)}#letterbox:before,#letterbox:after{height:5vh}}
 </style>
 </head>
 <body>
 <div id="broadcast" aria-label="Tacoma Nights television show opening">
-<div id="shot"></div><div id="grade"></div><div id="ambient"></div><div id="flare"></div><div id="sceneMark">TACOMA NIGHTS<strong id="sceneNumber">01 / 08</strong></div><div id="content"><section id="copy"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="subtitle" id="subtitle"></p></section></div>
+<div id="shot"></div><div id="grade"></div><div id="ambient"></div><div id="flare"></div><div id="sceneMark">TACOMA NIGHTS<strong id="sceneNumber">01 / 08</strong></div><div id="filmOptics" aria-hidden="true"></div><div id="content"><section id="copy"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="subtitle" id="subtitle"></p></section></div>
 <div id="brandReveal"><div class="brand-overline">CrowRules Entertainment presents</div><div class="brand-title">TACOMA<span>NIGHTS</span></div><div class="brand-rule"></div><div class="brand-tag">Your city · Your stories · Your world</div></div>
 <div id="endFade"></div><audio id="themeAudio" src="nights.mp3" preload="auto"></audio><div id="startSlate"><div class="start-eyebrow">CrowRules Entertainment presents</div><div class="start-title">TACOMA<span>NIGHTS</span></div><button class="start-action" id="startButton" type="button">Start the show · sound on</button></div><div id="musicState">Original Tacoma Nights theme · nights.mp3</div><div id="grain"></div><div id="letterbox"></div><div id="soundHint">Television opening sequence · click to replay</div>
 </div>
@@ -108,10 +143,10 @@ const mark=document.getElementById("sceneNumber"),flare=document.getElementById(
 const shot=document.getElementById("shot"),copy=document.getElementById("copy");
 const brand=document.getElementById("brandReveal"),end=document.getElementById("endFade");
 const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle");
-let active=-1,playing=false,finished=false,raf=0;
+let active=-1,playing=false,finished=false,raf=0,sceneTimer=0;
 function scene(index){
 if(index===active||index<0||index>=shots.length)return;
-active=index;const s=shots[index];copy.classList.remove("show");shot.classList.add("out");flare.classList.add("on");
+active=index;const s=shots[index];clearTimeout(sceneTimer);copy.classList.remove("show");shot.classList.add("out");flare.classList.add("on");
 mark.textContent=String(index+1).padStart(2,"0")+" / 08";
 setTimeout(()=>{
 if(!playing||active!==index)return;
@@ -127,7 +162,7 @@ if(!playing)return;
 const duration=audio.duration||0,progress=duration?audio.currentTime/duration:0;
 let index=0;for(let i=0;i<cues.length;i++){if(progress>=cues[i])index=i;}
 if(index!==active)scene(index);
-if(progress>=.965&&!brand.classList.contains("show")){copy.classList.remove("show");shot.classList.add("out");brand.classList.add("show");}
+if(progress>=.955&&!brand.classList.contains("show")){copy.classList.remove("show");shot.classList.add("out");brand.classList.add("show");}
 if(progress>=.995&&!finished){finished=true;end.classList.add("show");}
 if(!audio.ended)raf=requestAnimationFrame(frame);
 }
@@ -135,10 +170,10 @@ async function start(){
 if(playing){audio.pause();audio.currentTime=0;}
 try{audio.currentTime=0;await audio.play();}
 catch(e){document.getElementById("musicState").textContent="Tap start again when audio is ready.";return;}
-playing=true;slate.classList.add("hide");active=-1;finished=false;
+playing=true;slate.classList.add("hide");active=-1;finished=false;clearTimeout(sceneTimer);
 brand.classList.remove("show");end.classList.remove("show");cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
 }
-audio.addEventListener("ended",()=>{playing=false;finished=true;brand.classList.add("show");end.classList.add("show");});
+audio.addEventListener("ended",()=>{playing=false;finished=true;cancelAnimationFrame(raf);clearTimeout(sceneTimer);brand.classList.add("show");end.classList.add("show");});
 audio.addEventListener("error",()=>{document.getElementById("musicState").textContent="Unable to load nights.mp3 — check the audio path.";});
 document.getElementById("startButton").addEventListener("click",start);
 document.getElementById("broadcast").addEventListener("click",e=>{if(!playing&&e.target!==document.getElementById("startButton"))start();});
