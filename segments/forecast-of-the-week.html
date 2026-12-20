@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08111b">
-<meta name="description" content="Forecast of the Week with Triton Peterson: a live seven-day weather outlook for Tacoma, Pierce County and the South Sound.">
+<meta name="description" content="Forecast of the Week with Triton Peterson: a live seven-day weather outlook personalized to each visitor’s location.">
 <meta property="og:type" content="website"><meta property="og:title" content="Forecast of the Week | Tacoma Nights"><meta property="og:description" content="Your week, weather-wise. Hosted by Triton Peterson.">
 <title>Forecast of the Week with Triton Peterson | Tacoma Nights</title>
 <link rel="stylesheet" href="../assets/css/tacoma.css"><link rel="stylesheet" href="../assets/css/platform.css"><script defer src="../assets/js/tacoma.js"></script>
@@ -47,10 +47,10 @@
 <section class="forecast-hero"><div class="hero-inner"><p class="eyebrow">TACOMA NIGHTS PRESENTS · THE WEEK AHEAD</p><p class="hero-location">TACOMA · PIERCE COUNTY · THE SOUTH SOUND</p><h1>FORECAST<br><em>OF THE WEEK.</em></h1><p class="hero-deck">A clear-eyed look at the weather shaping our week — from the first commute to the weekend plans. Know what may be ahead and make the most of the days in front of you.</p><div class="host"><span class="host-mark">TP</span><span><small>HOSTED BY</small><strong>Triton Peterson</strong></span></div><div class="actions"><a class="btn btn-primary" href="#live-outlook">VIEW THE LIVE 7-DAY FORECAST ↓</a><a class="btn btn-outline" href="../segments.html">ALL TACOMA NIGHTS SEGMENTS</a></div></div></section>
 <section class="facts"><div><small>OUR COVERAGE</small><strong>South Sound</strong><span>Tacoma · Pierce County · 253</span></div><div><small>YOUR HOST</small><strong>Triton Peterson</strong><span>Forecast of the Week</span></div><div><small>THE MISSION</small><strong>Plan with confidence</strong><span>Weather · Conditions · Community</span></div></section>
 <section class="live-weather" id="live-outlook" aria-labelledby="live-title"><div class="section-inner">
- <div class="live-head"><div><p class="eyebrow">OFFICIAL LIVE DATA · NATIONAL WEATHER SERVICE</p><h2 id="live-title">THE LATEST OUTLOOK.</h2><p class="live-status" id="weather-status" role="status" aria-live="polite">Loading the latest Tacoma forecast…</p></div><button class="refresh-btn" id="refresh-weather" type="button">↻ REFRESH FORECAST</button></div>
+ <div class="live-head"><div><p class="eyebrow">OFFICIAL LIVE DATA · NATIONAL WEATHER SERVICE</p><h2 id="live-title">THE LATEST OUTLOOK.</h2><p class="live-status" id="weather-status" role="status" aria-live="polite">Finding your location…</p></div><div class="actions"><button class="refresh-btn" id="locate-weather" type="button">◎ USE MY LOCATION</button><button class="refresh-btn" id="refresh-weather" type="button">↻ REFRESH FORECAST</button></div></div><form id="location-form" class="location-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px" role="search"><label for="location-query" class="eyebrow" style="align-self:center">FORECAST FOR</label><input id="location-query" name="location" type="search" placeholder="Enter city, state or ZIP code" autocomplete="postal-code" required style="flex:1;min-width:220px;padding:13px 15px;border-radius:5px;border:1px solid #ffffff45;background:#101d29;color:#fff;font:inherit"><button class="refresh-btn" type="submit">FIND WEATHER</button></form>
  <div id="forecast-grid" class="forecast-grid" aria-live="polite"><article class="forecast-day"><div class="day">TACOMA</div><p>Retrieving the latest official forecast…</p></article></div>
- <div class="alerts-panel"><h3>ACTIVE WEATHER ALERTS · TACOMA / PIERCE COUNTY</h3><div id="alerts-content" class="alert-empty" role="status" aria-live="polite">Checking official alerts…</div></div>
- <div class="live-meta" id="weather-meta">Forecast location: Tacoma, Washington · Data supplied by the National Weather Service.</div>
+ <div class="alerts-panel"><h3 id="alerts-title">ACTIVE WEATHER ALERTS</h3><div id="alerts-content" class="alert-empty" role="status" aria-live="polite">Checking official alerts…</div></div>
+ <div class="live-meta" id="weather-meta">Forecast location: Finding your location · Data supplied by the National Weather Service.</div>
  <a class="weather-link" href="https://www.weather.gov/sew/" target="_blank" rel="noopener noreferrer">↗ NATIONAL WEATHER SERVICE · SEATTLE / SOUTH SOUND OFFICE</a>
 </div></section>
 <section class="section"><div class="section-inner intro-grid"><div><p class="eyebrow">A LOCAL LOOK AT WHAT'S AHEAD</p><h2>WEATHER THAT MEETS REAL LIFE.</h2><p>Forecast of the Week connects the weather to the way we live in the South Sound. We look beyond a temperature number to the bigger picture: rain and wind, changing conditions, outdoor plans, road and commute considerations, and the details worth keeping an eye on.</p><p>Whether you're heading to school, work, a local event, the waterfront or the mountains, a little preparation can make a difference.</p></div><div class="intro-art" role="img" aria-label="Dramatic Pacific Northwest sky and changing weather"></div></div></section>
@@ -62,54 +62,38 @@
 <script src="../assets/js/v3.js" defer></script><script src="../assets/js/platform-shell.js" defer></script><script src="../assets/js/global-nav.js?v=20261219-5" defer></script>
 <script>
 (() => {
- const pointUrl='https://api.weather.gov/points/47.2529,-122.4443';
- const headers={Accept:'application/geo+json','User-Agent':'CrowRulesEntertainment-TacomaNights (public forecast display)'};
- const grid=document.getElementById('forecast-grid'),status=document.getElementById('weather-status'),meta=document.getElementById('weather-meta'),alerts=document.getElementById('alerts-content'),refresh=document.getElementById('refresh-weather');
- let loading=false;
- const iconFor=text=>{const t=(text||'').toLowerCase();if(/thunder|storm/.test(t))return '⛈️';if(/snow|flurr/.test(t))return '🌨️';if(/rain|shower|drizzle/.test(t))return '🌧️';if(/fog|mist|haze/.test(t))return '🌫️';if(/cloud/.test(t)&&/partly|mostly/.test(t))return '⛅';if(/cloud|overcast/.test(t))return '☁️';if(/sun|clear/.test(t))return '☀️';return '🌦️';};
+ const headers={Accept:'application/geo+json'};
+ const grid=document.getElementById('forecast-grid'),status=document.getElementById('weather-status'),meta=document.getElementById('weather-meta'),alerts=document.getElementById('alerts-content'),refresh=document.getElementById('refresh-weather'),locate=document.getElementById('locate-weather'),form=document.getElementById('location-form'),query=document.getElementById('location-query'),alertTitle=document.getElementById('alerts-title');
+ let loading=false,current={lat:47.2529,lon:-122.4443,name:'Tacoma, Washington'},autoRefresh;
  const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const dateKey=(value,timeZone)=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value));const part=type=>parts.find(x=>x.type===type)?.value||'';return part('year')+'-'+part('month')+'-'+part('day');};
- const dateLabel=(value,timeZone)=>new Intl.DateTimeFormat('en-US',{timeZone,weekday:'long',month:'short',day:'numeric'}).format(new Date(value));
+ const iconFor=text=>{const t=(text||'').toLowerCase();if(/thunder|storm/.test(t))return '⛈️';if(/snow|flurr/.test(t))return '🌨️';if(/rain|shower|drizzle/.test(t))return '🌧️';if(/fog|mist|haze/.test(t))return '🌫️';if(/cloud/.test(t)&&/partly|mostly/.test(t))return '⛅';if(/cloud|overcast/.test(t))return '☁️';if(/sun|clear/.test(t))return '☀️';return '🌦️';};
+ const dateKey=(value,tz)=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value));const v=t=>p.find(x=>x.type===t)?.value||'';return v('year')+'-'+v('month')+'-'+v('day');};
+ const dateLabel=(value,tz)=>new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'long',month:'short',day:'numeric'}).format(new Date(value));
+ async function json(url){const r=await fetch(url,{headers,cache:'no-store'});if(!r.ok)throw new Error('Weather service returned '+r.status);return r.json();}
  async function load(){
-  if(loading)return;loading=true;refresh.disabled=true;refresh.textContent='↻ UPDATING…';status.textContent='Contacting the National Weather Service…';
+  if(loading)return;loading=true;refresh.disabled=true;refresh.textContent='↻ UPDATING…';status.textContent='Loading the official forecast for '+current.name+'…';
   try{
-   const pointRes=await fetch(pointUrl,{headers,cache:'no-store'});if(!pointRes.ok)throw new Error('NWS location service returned '+pointRes.status);
-   const point=await pointRes.json(),p=point.properties,timeZone=p.timeZone||'America/Los_Angeles';
-   const [forecastRes,alertRes]=await Promise.all([
-    fetch(p.forecast,{headers,cache:'no-store'}),
-    fetch('https://api.weather.gov/alerts/active?point=47.2529,-122.4443',{headers,cache:'no-store'})
-   ]);
-   if(!forecastRes.ok)throw new Error('NWS forecast service returned '+forecastRes.status);
-   const forecast=await forecastRes.json(),periods=forecast.properties.periods||[];
-   if(!periods.length)throw new Error('NWS returned no forecast periods.');
-   const grouped=new Map();
-   periods.forEach(period=>{const key=dateKey(period.startTime,timeZone);if(!grouped.has(key))grouped.set(key,{key,date:period.startTime,periods:[]});grouped.get(key).periods.push(period);});
+   const point=await json('https://api.weather.gov/points/'+current.lat+','+current.lon),p=point.properties,tz=p.timeZone||'UTC';
+   const [forecast,alertData]=await Promise.all([json(p.forecast),json('https://api.weather.gov/alerts/active?point='+current.lat+','+current.lon)]);
+   const periods=forecast.properties.periods||[];if(!periods.length)throw new Error('No forecast periods were returned.');
+   const grouped=new Map();periods.forEach(x=>{const key=dateKey(x.startTime,tz);if(!grouped.has(key))grouped.set(key,{date:x.startTime,periods:[]});grouped.get(key).periods.push(x);});
    const days=[...grouped.values()].slice(0,7);
-   grid.innerHTML=days.map(day=>{
-    const daytime=day.periods.find(x=>x.isDaytime)||day.periods[0],nighttime=day.periods.find(x=>!x.isDaytime);
-    const high=day.periods.filter(x=>x.isDaytime&&Number.isFinite(x.temperature)).map(x=>x.temperature).sort((a,b)=>b-a)[0];
-    const low=day.periods.filter(x=>!x.isDaytime&&Number.isFinite(x.temperature)).map(x=>x.temperature).sort((a,b)=>a-b)[0];
-    const temps=(high!=null?high+'°':'—')+' / '+(low!=null?low+'°':'—'),detail=daytime.detailedForecast||daytime.shortForecast||'See official forecast for details.';
-    return '<article class="forecast-day"><div class="day">'+safe(dateLabel(day.date,timeZone))+'</div><div class="symbol" aria-hidden="true">'+iconFor(daytime.shortForecast)+'</div><h3>'+safe(daytime.shortForecast||'Forecast')+'</h3><div class="temps">'+safe(temps)+' <small>F</small></div><p>'+safe(detail)+'</p>'+(nighttime?'<p><strong>Night:</strong> '+safe(nighttime.shortForecast||'See details')+'</p>':'')+'</article>';
-   }).join('');
-   const updated=new Date(forecast.properties.updated||Date.now());
-   status.textContent='Live seven-day outlook loaded · Updated '+new Intl.DateTimeFormat('en-US',{timeZone,dateStyle:'medium',timeStyle:'short'}).format(updated)+' Tacoma time';
-   meta.textContent='Forecast location: Tacoma, Washington · Seven local calendar days · High / low temperatures in °F · NWS data updated '+new Intl.DateTimeFormat('en-US',{timeZone,dateStyle:'medium',timeStyle:'short'}).format(updated)+'. Forecasts can change.';
-   if(alertRes.ok){
-    const data=await alertRes.json(),features=data.features||[];
-    if(!features.length)alerts.innerHTML='<p class="alert-empty">No active NWS alerts are currently listed for Tacoma. Check the official alert map for the latest regional information.</p>';
-    else alerts.innerHTML=features.slice(0,8).map(feature=>{const a=feature.properties||{},url=a.id||'https://www.weather.gov/alerts';return '<article class="alert-item"><strong>'+safe(a.event||'Weather alert')+' · '+safe(a.severity||'Information')+'</strong><p>'+safe(a.headline||a.description||'See the official alert for details.')+'</p><a href="'+safe(url)+'" target="_blank" rel="noopener noreferrer">Read official alert ↗</a></article>';}).join('');
-   }else alerts.innerHTML='<p class="alert-empty">The NWS alert feed is temporarily unavailable. Check the official alert map.</p>';
-  }catch(error){
-   status.textContent='Live weather data is temporarily unavailable.';
-   grid.innerHTML='<div class="live-error">We could not load the live NWS forecast. Please refresh in a moment or use the official forecast link below.</div>';
-   alerts.innerHTML='<p class="alert-empty">Alert information could not be loaded. Please check the official NWS alert map.</p>';
-   meta.textContent='Live feed error: '+safe(error.message)+'. This page does not invent or substitute weather readings.';
-  }finally{loading=false;refresh.disabled=false;refresh.textContent='↻ REFRESH FORECAST';}
+   grid.innerHTML=days.map(day=>{const d=day.periods.find(x=>x.isDaytime)||day.periods[0],n=day.periods.find(x=>!x.isDaytime),hi=day.periods.filter(x=>x.isDaytime&&Number.isFinite(x.temperature)).map(x=>x.temperature).sort((a,b)=>b-a)[0],lo=day.periods.filter(x=>!x.isDaytime&&Number.isFinite(x.temperature)).map(x=>x.temperature).sort((a,b)=>a-b)[0];return '<article class="forecast-day"><div class="day">'+safe(dateLabel(day.date,tz))+'</div><div class="symbol" aria-hidden="true">'+iconFor(d.shortForecast)+'</div><h3>'+safe(d.shortForecast||'Forecast')+'</h3><div class="temps">'+(hi??'—')+'° / '+(lo??'—')+'° <small>F</small></div><p>'+safe(d.detailedForecast||d.shortForecast||'See official forecast.')+'</p>'+(n?'<p><strong>Night:</strong> '+safe(n.shortForecast||'See details')+'</p>':'')+'</article>';}).join('');
+   const updated=new Date(forecast.properties.updated||Date.now());status.textContent='Live seven-day forecast · '+current.name+' · Updated '+new Intl.DateTimeFormat('en-US',{timeZone:tz,dateStyle:'medium',timeStyle:'short'}).format(updated);
+   meta.textContent='Forecast location: '+current.name+' · Local calendar days · Temperatures in °F · Official National Weather Service data.';
+   alertTitle.textContent='ACTIVE WEATHER ALERTS · '+current.name.toUpperCase();
+   const features=alertData.features||[];alerts.innerHTML=features.length?features.slice(0,10).map(f=>{const a=f.properties||{};return '<article class="alert-item"><strong>'+safe(a.event||'Weather alert')+' · '+safe(a.severity||'Information')+'</strong><p>'+safe(a.headline||a.description||'See official alert details.')+'</p><a href="'+safe(a.id||'https://www.weather.gov/alerts')+'" target="_blank" rel="noopener noreferrer">Read official alert ↗</a></article>';}).join(''):'<p class="alert-empty">No active NWS alerts are currently listed for this location.</p>';
+  }catch(e){status.textContent='Could not load weather for '+current.name+'.';grid.innerHTML='<div class="live-error">The official forecast is temporarily unavailable. Try another location or refresh.</div>';alerts.textContent='Alert information is temporarily unavailable.';meta.textContent='Weather feed error: '+safe(e.message)+'. No estimated or invented readings are shown.';}
+  finally{loading=false;refresh.disabled=false;refresh.textContent='↻ REFRESH FORECAST';}
  }
- refresh.addEventListener('click',load);load();
- window.setInterval(()=>{if(!document.hidden)load();},30*60*1000);
+ async function setLocation(lat,lon,name){if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)throw new Error('Invalid location coordinates.');current={lat,lon,name};await load();}
+ async function geolocate(){status.textContent='Requesting your browser location permission…';if(!navigator.geolocation){status.textContent='Location services are not available. Enter a city or ZIP code below.';return;}navigator.geolocation.getCurrentPosition(async pos=>{try{await setLocation(pos.coords.latitude,pos.coords.longitude,'Your current location');}catch(e){status.textContent='Could not load your local forecast. Enter a city or ZIP code.';}},()=>{status.textContent='Location permission was not granted. Enter a city or ZIP code to get your forecast.';},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});}
+ async function searchLocation(value){status.textContent='Finding '+value+'…';const data=await json('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(value)+'&count=1&language=en&format=json');const place=data.results?.[0];if(!place)throw new Error('No matching city or ZIP code was found.');const name=[place.name,place.admin1,place.country].filter(Boolean).join(', ');await setLocation(place.latitude,place.longitude,name);}
+ refresh.addEventListener('click',load);locate.addEventListener('click',geolocate);
+ form.addEventListener('submit',async e=>{e.preventDefault();try{await searchLocation(query.value.trim());}catch(err){status.textContent=err.message+' Try a nearby city or ZIP code.';}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+ if(navigator.geolocation){geolocate();}else{status.textContent='Enter a city or ZIP code to personalize your forecast.';}
+ autoRefresh=window.setInterval(()=>{if(!document.hidden)load();},30*60*1000);
 })();
-</script>
+</script>>
 </body></html>
