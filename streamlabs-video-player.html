@@ -42,16 +42,30 @@
       if(refreshBusy)return;refreshBusy=true;
       try{
         if(!sb){show("PLAYER CONNECTION UNAVAILABLE","The Tacoma Nights Supabase client did not load.");return}
+        // A broadcast published in Broadcast Control takes priority over scheduled/replay media.
+        const live=await sb.from("back_deck_live_broadcasts")
+          .select("id,title,youtube_video_id,status,is_featured,updated_at")
+          .eq("status","live").eq("is_featured",true)
+          .order("updated_at",{ascending:false}).limit(1).maybeSingle();
+        if(live.error)throw live.error;
+        if(live.data?.youtube_video_id){
+          const item=live.data;
+          const src="https://www.youtube.com/embed/"+encodeURIComponent(item.youtube_video_id)+"?autoplay=1&mute=1&playsinline=1&controls=1&rel=0";
+          const signature=["LIVE",item.id,item.youtube_video_id].join("|");
+          if(signature!==activeSignature){frame.src=src;activeSignature=signature}
+          frame.hidden=false;message.hidden=true;
+          return;
+        }
         const result=await sb.from("tn_media_library").select("id,title,description,media_type,youtube_video_id,youtube_playlist_id,is_featured,is_published,sort_order,created_at").eq("is_published",true).order("is_featured",{ascending:false}).order("sort_order",{ascending:true}).order("created_at",{ascending:false}).limit(1).maybeSingle();
         if(result.error)throw result.error;
         const item=result.data;
-        if(!item){show("NO PROGRAMMING SELECTED","Publish a video or playlist in Mission Control’s Video & Playlist Library.");return}
+        if(!item){show("OFF AIR · NO PROGRAMMING","Start the broadcast in Broadcast Control, or publish a video or playlist in Mission Control.");return}
         const src=mediaUrl(item);
         if(!src){show("MEDIA LINK NEEDS ATTENTION","Check the YouTube video or playlist ID in Mission Control.");return}
         const signature=[item.id,item.media_type,item.youtube_video_id||"",item.youtube_playlist_id||""].join("|");
         if(signature!==activeSignature){frame.src=src;activeSignature=signature}
         frame.hidden=false;message.hidden=true;
-      }catch(error){console.error("Mission Control player:",error);if(!activeSignature)show("UNABLE TO LOAD PROGRAMMING","Check the public tn_media_library read policy and YouTube embed permissions.");}
+      }catch(error){console.error("Mission Control player:",error);if(!activeSignature)show("UNABLE TO LOAD PROGRAMMING","Check public read access for the live broadcast and media library tables, plus YouTube embed permissions.");}
       finally{refreshBusy=false}
     }
     loadCurrent();
