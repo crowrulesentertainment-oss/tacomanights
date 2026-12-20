@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tacoma Nights | The Weekly Lineup — Soda &amp; Sports United</title>
+<style>
+:root{--blue:#08caff;--green:#8cff00;--white:#f7fbff;--navy:#061226;--panel:rgba(3,10,25,.82);--gold:#e8f4ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+#stage{position:absolute;width:1920px;height:1080px;left:0;top:0;transform-origin:top left;overflow:hidden;background:transparent}
+.side{position:absolute;top:0;bottom:0;width:656px;overflow:hidden;background:#061226}
+.left{left:0}.right{right:0}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.12) contrast(1.08)}
+.left .photo{background-image:url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1100&q=85');background-position:center}
+.right .photo{background-image:url('https://images.unsplash.com/photo-1471295253337-3ceaaedca402?auto=format&fit=crop&w=1100&q=85');background-position:center}
+.side:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,7,20,.75),rgba(1,7,20,.18) 35%,rgba(1,7,20,.55) 65%,rgba(1,7,20,.94)),linear-gradient(90deg,rgba(1,7,20,.18),rgba(1,7,20,.58))}
+.left:after{background:linear-gradient(180deg,rgba(1,7,20,.8),rgba(1,7,20,.2) 35%,rgba(1,7,20,.56) 68%,rgba(1,7,20,.96)),linear-gradient(90deg,rgba(1,7,20,.1),rgba(1,7,20,.55))}
+.content{position:absolute;z-index:2;inset:0;padding:48px 42px;display:flex;flex-direction:column}
+.neon{height:5px;background:linear-gradient(90deg,transparent,var(--blue),#fff,var(--green),transparent);box-shadow:0 0 16px var(--blue),0 0 24px var(--green);margin:0 -42px 24px}
+.brand{display:flex;align-items:center;gap:12px;text-transform:uppercase;font-weight:1000;font-style:italic;font-size:29px;line-height:1;letter-spacing:-1px;text-shadow:0 3px 8px #000}
+.brand .amp{color:var(--green)}.brand small{display:block;font-size:11px;letter-spacing:3px;color:#d7edff;font-style:normal;margin-top:8px}
+.eyebrow{margin-top:24px;border:1px solid var(--green);border-radius:28px;padding:11px 14px;text-align:center;color:white;font-size:14px;font-weight:900;letter-spacing:2px;text-transform:uppercase;background:rgba(0,0,0,.42);box-shadow:0 0 14px rgba(140,255,0,.55),inset 0 0 12px rgba(8,202,255,.2)}
+.showtitle{margin:35px 0 0;text-transform:uppercase;font-size:65px;line-height:.91;letter-spacing:-2px;font-weight:1000;font-style:italic;text-shadow:0 5px 18px #000}
+.showtitle .the{font-size:38px;display:block;color:#fff}.showtitle .weekly{display:block;color:#fff}.showtitle .lineup{display:block;color:var(--green);text-shadow:0 0 18px rgba(140,255,0,.55),0 4px 12px #000}
+.rule{height:5px;background:linear-gradient(90deg,var(--green),var(--blue),transparent);margin:17px 0 0;box-shadow:0 0 14px var(--blue)}
+.tagline{font-size:31px;line-height:1.02;font-weight:1000;font-style:italic;text-transform:uppercase;margin:30px 0 0;text-align:center;text-shadow:0 4px 12px #000}
+.tagline span{color:var(--green)}
+.sport-chip{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sport-chip span{padding:12px 10px;background:rgba(2,10,25,.72);border:1px solid rgba(8,202,255,.55);font-size:12px;font-weight:900;letter-spacing:1.5px;text-align:center;text-transform:uppercase;box-shadow:inset 0 0 12px rgba(8,202,255,.1)}
+.sport-chip span:nth-child(even){border-color:rgba(140,255,0,.55)}
+.footer{margin-top:20px;display:flex;justify-content:space-between;font-size:11px;font-weight:900;letter-spacing:2px;color:#d9edff;text-transform:uppercase}
+.footer b{color:var(--green)}
+.right .content{padding:48px 42px}
+.right .web{margin-top:22px;border:2px solid var(--blue);border-radius:40px;padding:14px 10px;text-align:center;font-size:25px;font-weight:1000;font-style:italic;background:rgba(0,0,0,.55);box-shadow:0 0 14px var(--blue),inset 0 0 12px rgba(8,202,255,.2);text-shadow:0 3px 8px #000}
+.mic{font-size:68px;text-align:center;margin:26px 0 12px;text-shadow:0 0 18px var(--blue)}
+.right h2{margin:0;text-align:center;text-transform:uppercase;font-size:52px;line-height:.95;font-weight:1000;font-style:italic;text-shadow:0 4px 14px #000}
+.right h2 span{color:var(--green)}
+.right .description{font-size:17px;line-height:1.45;text-align:center;margin:20px 4px;color:#e6f2ff}
+.callout{margin-top:12px;padding:17px 16px;border:1px solid var(--green);border-radius:18px;background:rgba(0,0,0,.62);box-shadow:0 0 14px rgba(140,255,0,.25)}
+.callout small{display:block;color:var(--green);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.callout strong{font-size:21px;line-height:1.1;text-transform:uppercase}
+.contact{margin-top:auto;padding:14px 10px;border:2px solid var(--green);border-radius:40px;text-align:center;font-size:23px;font-weight:1000;font-style:italic;background:rgba(0,0,0,.6);box-shadow:0 0 14px rgba(140,255,0,.55)}
+.right .footer{margin-top:18px}
+.edge{position:absolute;top:0;bottom:0;width:3px;z-index:4;background:linear-gradient(transparent,var(--blue),var(--green),var(--blue),transparent);box-shadow:0 0 15px var(--blue)}
+.left .edge{right:0}.right .edge{left:0}
+.center{position:absolute;left:656px;top:0;width:608px;height:1080px;pointer-events:none;z-index:5}
+.center .frame{position:absolute;inset:0;border:1px solid transparent}
+#stage.guides .center .frame{border:2px dashed rgba(8,202,255,.8)}
+#stage.guides .center:before{content:"VERTICAL VIDEO · 9:16 SAFE AREA";position:absolute;top:20px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 12px;background:rgba(0,0,0,.8);color:var(--green);font-size:12px;font-weight:900;letter-spacing:2px}
+#controls{position:fixed;right:14px;top:14px;z-index:20;display:flex;gap:7px;align-items:center;padding:9px;background:rgba(2,8,20,.94);border:1px solid rgba(8,202,255,.55);border-radius:9px;color:#fff;font:12px Arial}
+#controls button,#controls select{background:#0c1b32;color:#fff;border:1px solid #267a9b;border-radius:5px;padding:8px;cursor:pointer}
+#controls button.active{border-color:var(--green);color:var(--green)}
+body.clean #controls{opacity:.08}body.clean #controls:hover{opacity:1}
+@media(max-width:700px){#controls{transform:scale(.8);transform-origin:top right}}
+</style></head>
+<body>
+<div id="controls">
+ <label for="scene">Scene</label><select id="scene"><option value="opening">Opening</option><option value="football">Football</option><option value="baseball">Baseball</option><option value="basketball">Basketball</option><option value="beyond">Beyond the Scoreboard</option><option value="closing">Closing</option></select>
+ <button id="guides" class="active" type="button">Guides on</button><button id="clean" type="button">Clean view</button><button id="full" type="button">Fullscreen</button>
+</div>
+<main id="stage" class="guides">
+ <section class="side left"><div class="photo"></div><div class="edge"></div><div class="content">
+  <div class="neon"></div>
+  <div class="brand"><div>SODA <span class="amp">&amp;</span> SPORTS<br>UNITED<small>FAMILY · COMMUNITY · CONNECTIONS</small></div></div>
+  <div class="eyebrow">Tacoma Nights presents</div>
+  <h1 class="showtitle" id="leftTitle"><span class="the">THE</span><span class="weekly">WEEKLY</span><span class="lineup">LINEUP</span></h1>
+  <div class="rule"></div>
+  <div class="tagline" id="leftTag">BEYOND THE<br><span>SCOREBOARD</span></div>
+  <div class="sport-chip"><span>Football</span><span>Baseball</span><span>Basketball</span><span>Hockey &amp; more</span></div>
+  <div class="footer"><span>California · Pacific Northwest</span><b>253 SPORTS</b></div>
+ </div></section>
+ <section class="side right"><div class="photo"></div><div class="edge"></div><div class="content">
+  <div class="neon"></div>
+  <div class="web">SodaSportsUnited.com</div>
+  <div class="mic">🎙</div>
+  <h2 id="rightTitle">THE<br><span>DUGOUT LINE</span></h2>
+  <div class="description" id="rightDesc">Sports talk, fan perspectives, big moments and the stories that go beyond the scoreboard.</div>
+  <div class="callout"><small id="featureLabel">This week's focus</small><strong id="feature">The people, passion and play behind the game.</strong></div>
+  <div class="contact">SODA &amp; SPORTS UNITED</div>
+  <div class="footer"><span>One region. Every game.</span><b>TACOMA NIGHTS</b></div>
+ </div></section>
+ <div class="center"><div class="frame"></div></div>
+</main>
+<script>
+(()=>{const stage=document.getElementById('stage');const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';stage.style.left=((innerWidth-1920*s)/2)+'px';stage.style.top=((innerHeight-1080*s)/2)+'px'};addEventListener('resize',fit);fit();
+const data={
+opening:['THE<br><span>DUGOUT LINE</span>','Sports talk, fan perspectives, big moments and the stories that go beyond the scoreboard.','This week\'s focus','The people, passion and play behind the game.','BEYOND THE<br><span>SCOREBOARD</span>'],
+football:['FOOTBALL<br><span>SPOTLIGHT</span>','From the gridiron to the fans in the stands, we cover the matchups, rivalries and stories shaping football.','Featured coverage','NFL · College football · West Coast and Northwest teams.','THE GAME<br><span>GOES ON</span>'],
+baseball:['AROUND THE<br><span>DIAMOND</span>','Ballpark atmosphere, dugout conversations, baseball traditions and the people who make the game special.','Featured coverage','MLB · Minor League · College baseball.','FROM THE<br><span>DIAMOND</span>'],
+basketball:['COURTSIDE<br><span>CONVERSATION</span>','The energy of the arena, the culture around the game and the stories beyond the final buzzer.','Featured coverage','NBA · WNBA · College basketball.','MORE THAN<br><span>THE SCORE</span>'],
+beyond:['BEYOND THE<br><span>SCOREBOARD</span>','Athletes, families, fans and communities: the human stories that make sports matter.','The bigger picture','Community · Connection · Competition · Inspiration.','PEOPLE MAKE<br><span>THE GAME</span>'],
+closing:['THANKS FOR<br><span>WATCHING</span>','Stay connected with Soda & Sports United and join us for the next Weekly Lineup.','Stay connected','SodaSportsUnited.com','UNTIL NEXT<br><span>GAME TIME</span>']};
+document.getElementById('scene').addEventListener('change',e=>{const d=data[e.target.value];document.getElementById('rightTitle').innerHTML=d[0];document.getElementById('rightDesc').textContent=d[1];document.getElementById('featureLabel').textContent=d[2];document.getElementById('feature').textContent=d[3];document.getElementById('leftTag').innerHTML=d[4]});
+document.getElementById('guides').addEventListener('click',e=>{stage.classList.toggle('guides');e.currentTarget.classList.toggle('active');e.currentTarget.textContent=stage.classList.contains('guides')?'Guides on':'Guides off'});
+document.getElementById('clean').addEventListener('click',()=>document.body.classList.toggle('clean'));
+document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
+})();
+</script></body></html>
