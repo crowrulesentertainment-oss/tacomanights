@@ -78,8 +78,11 @@ body.preview .center-label{color:#fff;background:#07111caa;padding:7px 10px}
 @media(max-aspect-ratio:16/9){#stage{width:100vw;height:56.25vw;min-height:0;position:absolute;top:50%;transform:translateY(-50%)}}
 
 /* Full-bleed weather scenery with a true transparent portrait aperture */
-#scenery{background:#071522;overflow:hidden}
-.scene{position:absolute;inset:-2%;background:center/cover no-repeat;opacity:0;transform:scale(1.04);transition:opacity 1.8s ease,transform 12s ease;filter:saturate(.92) contrast(1.04);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#stage{width:100vw;height:100vh;min-width:0;min-height:0;aspect-ratio:auto}
+#scenery{position:absolute;inset:0;width:100%;height:100%;background:#071522;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%;background-position:center center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:scale(1.025);transition:opacity 1.8s ease,transform 12s ease;filter:saturate(.92) contrast(1.04);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media(max-aspect-ratio:16/9){#stage{width:100vw;height:100vh;top:0;left:0;transform:none}.scene{background-size:cover}}
+@media(min-aspect-ratio:16/9){.scene{background-size:cover}}
 .scene.active{opacity:1;transform:scale(1)}
 .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,10,18,.82),rgba(4,15,26,.24) 48%,rgba(3,10,18,.78)),linear-gradient(0deg,rgba(2,8,14,.7),transparent 38%,rgba(2,8,14,.4))}
 #opening{position:absolute;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:#06111c;pointer-events:none;animation:openingExit .9s ease 5.8s forwards}
@@ -185,16 +188,29 @@ async function loadWeather(loc){
   const p=point.properties, forecast=await getJson(p.forecast), periods=forecast.properties.periods||[];
   const hourlyUrl=p.forecastHourly, hourly=hourlyUrl?await getJson(hourlyUrl):null, now=(hourly?.properties?.periods||[])[0];
   const current=now||periods[0]||{};
-  const temp=current.temperature;
+  let observed=null;
+  try{
+   const stationList=await getJson(p.observationStations);
+   const station=stationList.features?.[0]?.properties?.stationIdentifier;
+   if(station){const latest=await getJson('https://api.weather.gov/stations/'+station+'/observations/latest');observed=latest.properties||null}
+  }catch(observationError){console.warn('Latest station observation unavailable; using forecast values.',observationError)}
+  const observedTemp=observed?.temperature?.value;
+  const temp=observedTemp!=null?Math.round(observedTemp*9/5+32):current.temperature;
+  const observedText=observed?.textDescription;
+  const liveCondition=observedText||current.shortForecast||'Local conditions';
+  const liveWind=observed?.windSpeed?.value!=null?Math.round(observed.windSpeed.value*0.621371)+' mph':current.windSpeed||'—';
+  const liveHumidity=observed?.relativeHumidity?.value!=null?Math.round(observed.relativeHumidity.value)+'%':(current.relativeHumidity?.value!=null?Math.round(current.relativeHumidity.value)+'%':'—');
+  const liveVisibility=observed?.visibility?.value!=null?(observed.visibility.value/1609.344).toFixed(1)+' mi':'—';
   $('temperature').textContent=(temp!=null?temp:'--')+'°';
-  $('condition').textContent=current.shortForecast||'Local conditions';transitionScene(sceneType(current.shortForecast),false);
-  setScene(sceneFor(current.shortForecast),false);
-  $('currentIcon').textContent=iconFor(current.shortForecast);
-  $('feels').textContent=(current.windSpeed?'Wind '+current.windSpeed+' '+(current.windDirection||'')+' · ':'')+(current.isDaytime?'Daytime outlook':'Latest forecast period');
-  $('wind').textContent=current.windSpeed||'—';
-  $('humidity').textContent=current.relativeHumidity?.value!=null?Math.round(current.relativeHumidity.value)+'%':'—';
+  $('condition').textContent=liveCondition;transitionScene(sceneType(liveCondition),false);
+  setScene(sceneFor(liveCondition),false);
+  $('currentIcon').textContent=iconFor(liveCondition);
+  $('feels').textContent=(observed?.timestamp?'LIVE STATION OBSERVATION · ':'FORECAST ESTIMATE · ')+(observed?.windDirection?.value!=null?'Wind direction '+Math.round(observed.windDirection.value)+'°':'');
+  $('wind').textContent=liveWind;
+  $('humidity').textContent=liveHumidity;
   $('precip').textContent=current.probabilityOfPrecipitation?.value!=null?current.probabilityOfPrecipitation.value+'%':'—';
-  $('visibility').textContent='—';
+  $('visibility').textContent=liveVisibility;
+  if(observed?.timestamp){$('sunline').textContent='OBSERVED '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date(observed.timestamp))+' · NEAREST NWS STATION'};
   const grouped=[];const seen=new Set();
   for(const item of periods){const date=new Date(item.startTime),key=date.toLocaleDateString();let row=grouped.find(x=>x.key===key);if(!row){row={key,date,high:null,low:null,desc:item.shortForecast||'',pop:item.probabilityOfPrecipitation?.value,icon:iconFor(item.shortForecast)};grouped.push(row)}if(item.isDaytime)row.high=item.temperature;else row.low=item.temperature;if(item.isDaytime){row.desc=item.shortForecast||row.desc;row.pop=item.probabilityOfPrecipitation?.value??row.pop;row.icon=iconFor(row.desc)}}
   const upcoming=grouped.slice(0,7);
@@ -205,16 +221,14 @@ async function loadWeather(loc){
   $('headline').textContent=wet.length?wet[0].desc+' expected '+dayName(wet[0].date)+'. Keep an eye on changing conditions.':'No major precipitation signal in the current outlook. Conditions can change.';if(upcoming.length){const tally={};upcoming.forEach(d=>{const k=sceneType(d.desc);tally[k]=(tally[k]||0)+1});transitionScene(Object.keys(tally).sort((a,b)=>tally[b]-tally[a])[0],false)}
   if(upcoming.length>1){const dominant=upcoming.map(d=>sceneFor(d.desc)).sort((a,b)=>upcoming.filter(x=>sceneFor(x.desc)===b).length-upcoming.filter(x=>sceneFor(x.desc)===a).length)[0];setScene(dominant,false)}
   $('sunline').textContent='LOCAL FORECAST · '+(p.radarStation||'NWS')+' · '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date());
-  $('updated').textContent='UPDATED '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date());
+  $('updated').textContent='LIVE · '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date());
  }catch(err){$('condition').textContent='Forecast temporarily unavailable';$('feels').textContent='The National Weather Service could not be reached. Try refreshing.';$('updated').textContent='UPDATE FAILED';console.error(err)}
 }
 function useGeo(){if(!navigator.geolocation){loadWeather(fallback);return}navigator.geolocation.getCurrentPosition(pos=>loadWeather({lat:pos.coords.latitude,lon:pos.coords.longitude,name:'Your location'}),()=>loadWeather(fallback),{enableHighAccuracy:false,timeout:9000,maximumAge:900000})}
 $('locate').addEventListener('click',useGeo);$('refresh').addEventListener('click',()=>loadWeather(activeLocation));
 $('mode').addEventListener('change',e=>{document.body.className=e.target.value;if(e.target.value==='preview')$('notice').style.display='block';else $('notice').style.display='none'});
 if(new URLSearchParams(location.search).get('mode')==='preview'){document.body.className='preview';$('mode').value='preview';$('notice').style.display='block'}
-$('sceneA').style.backgroundImage='url("'+scenes.cloud+'")';$('sceneB').style.backgroundImage='url("'+scenes.cloud+'")';
-$('sceneA').style.backgroundImage='url("'+sceneryImages.cloud+'")';$('sceneB').style.backgroundImage='url("'+sceneryImages.cloud+'")';fmtTime();setInterval(fmtTime,15000);useGeo();setInterval(()=>loadWeather(activeLocation),15*60*1000);setInterval(()=>{const kinds=Object.keys(sceneryImages),i=kinds.indexOf(currentScene);transitionScene(kinds[(i+1)%kinds.length],true)},45000);
-setInterval(()=>{const kinds=Object.keys(scenes),idx=kinds.indexOf(activeScene);setScene(kinds[(idx+1)%kinds.length],true)},45000);
+$('sceneA').style.backgroundImage='url("'+sceneryImages.cloud+'")';$('sceneB').style.backgroundImage='url("'+sceneryImages.cloud+'")';fmtTime();setInterval(fmtTime,15000);useGeo();setInterval(()=>loadWeather(activeLocation),5*60*1000);
 })();
 </script>
 </body>
