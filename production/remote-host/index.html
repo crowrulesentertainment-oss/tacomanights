@@ -86,6 +86,7 @@
   <div class="stat"><strong id="stat-ready">0</strong><span>Ready for review</span></div>
   <div class="stat"><strong id="stat-overdue">0</strong><span>Overdue assignments</span></div>
   <div class="stat"><strong id="stat-submitted">0</strong><span>Segments submitted</span></div>
+  <div class="stat"><strong id="stat-all-submissions">—</strong><span>Submissions · all crew</span></div>
   <div class="stat"><strong id="stat-revision">0</strong><span>Revisions requested</span></div>
   <div class="stat"><strong id="stat-crew">—</strong><span>Active crew members</span></div>
  </div>
@@ -408,6 +409,8 @@ async function loadWorkspace(){
  $("stat-ready").textContent=assignments.filter(x=>(x.progress_stage||"")==="ready_for_review").length;
  $("stat-overdue").textContent=activeAssignments.filter(x=>x.due_at&&new Date(x.due_at).getTime()<now).length;
  $("stat-submitted").textContent=uploads.length;
+ const allCrewSubmissions=await sb.from("tn_production_uploads").select("id",{count:"exact",head:true});
+ $("stat-all-submissions").textContent=allCrewSubmissions.error?"—":(allCrewSubmissions.count??0);
  $("stat-revision").textContent=uploads.filter(x=>x.status==="revision").length;
  const crewCount=await sb.from("tn_production_profiles").select("id",{count:"exact",head:true}).in("role",["crew","producer","admin"]);
  $("stat-crew").textContent=crewCount.error?"—":(crewCount.count??0);
