@@ -133,11 +133,21 @@ body.playback #coverageBadge{display:block}
 #alertBanner.advisory{background:linear-gradient(90deg,rgba(24,65,91,.96),rgba(10,31,48,.92));border-color:rgba(145,213,240,.7)}
 @media(max-width:700px){#alertBanner{top:8.5%;font-size:8px;padding:6px 8px;gap:7px}#alertBanner .alert-tag{font-size:8px}}
 
+
+/* Live map and animated precipitation radar sit beneath the glass broadcast panels. */
+#weatherMap{position:absolute;inset:0;z-index:1;opacity:.62;filter:saturate(.78) contrast(1.08);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+#weatherMap .leaflet-control-container{display:none}
+#weatherMap .leaflet-tile{filter:brightness(.78) saturate(.72) hue-rotate(8deg)}
+#radarLegend{position:absolute;left:50%;bottom:8.2%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:8px;padding:5px 9px;background:rgba(3,12,21,.72);border:1px solid rgba(169,232,245,.28);border-radius:3px;color:#d8edf4;font-size:8px;letter-spacing:.12em;white-space:nowrap;pointer-events:none}
+#radarLegend .radar-dot{width:7px;height:7px;border-radius:50%;background:#72e3bd;box-shadow:0 0 9px #72e3bd}
+#radarLegend.offline .radar-dot{background:#d9b875;box-shadow:0 0 8px #d9b875}
+body.broadcast #radarLegend{display:none}body.playback #weatherMap,body.playback #radarLegend{display:none}
+body.preview #weatherMap{opacity:.5}
 </style>
 </head>
 <body class="broadcast">
 <div id="stage">
-  <div id="scenery"><div class="scene active" id="sceneA"></div><div class="scene" id="sceneB"></div></div><div class="vignette"></div>
+  <div id="scenery"><div class="scene active" id="sceneA"></div><div class="scene" id="sceneB"></div><div id="weatherMap" aria-hidden="true"></div></div><div class="vignette"></div>
   <div id="opening" aria-hidden="true"><div class="opening-sky"></div><div class="opening-content"><div class="opening-mark">✦</div><div class="opening-kicker">CROWRULES ENTERTAINMENT PRESENTS</div><div class="opening-title">FORECAST<br><em>OF THE WEEK</em></div><div class="opening-rule"></div><div class="opening-sub">TACOMA NIGHTS · THE SOUTH SOUND WEATHER REPORT</div></div><div class="opening-flash"></div></div>
   <header class="topbar">
     <div class="brand"><div class="brandmark">✦</div><div>TACOMA NIGHTS<small>FORECAST OF THE WEEK</small></div></div>
@@ -173,7 +183,7 @@ body.playback #coverageBadge{display:block}
   </section>
   <div id="alertBanner" role="status" aria-live="polite"><span class="alert-tag">NWS ALERT</span><span class="alert-copy" id="alertText"></span></div>
   <div id="status">WEATHER DATA: NATIONAL WEATHER SERVICE · CRTV</div>
-  <div id="coverageBadge"></div>
+  <div id="coverageBadge"></div><div id="radarLegend"><span class="radar-dot"></span><span id="radarLabel">LIVE RADAR · LOADING</span></div>
   <footer class="bottombar"><div class="bottom-left">YOUR CITY. YOUR WEATHER. <span>YOUR WEEK.</span></div><div class="bottom-right"><span class="live-dot"></span>LIVE FORECAST · TACOMA NIGHTS</div></footer>
   <div id="controls">
     <select id="mode"><option value="broadcast">OBS transparent mode</option><option value="preview">Live preview</option><option value="record">Record mode</option><option value="playback">Playback mode</option></select>
@@ -190,24 +200,27 @@ body.playback #coverageBadge{display:block}
     <div class="tool-status" id="productionStatus">LIVE PREVIEW · Weather refreshes automatically. Save a dated snapshot when the final forecast is ready.</div>
   </aside>
 </div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
 const fallback={lat:47.2529,lon:-122.4443,name:'Tacoma, Washington'};
 const SNAPSHOT_KEY='tacomaNightsForecastSnapshotV1';
+let weatherMap=null,baseMapLayer=null,radarLayer=null,radarFrames=[],radarTimer=null,radarFrameIndex=0,radarReady=false;
 let productionMode='live';
 let lastRenderedSnapshot=null;
 const dateInput=id=>$(id)?.value||'';
 function coverageLabel(start,end){const a=new Date(start+'T12:00:00'),b=new Date(end+'T12:00:00');if(!start||!end||Number.isNaN(+a)||Number.isNaN(+b)||b<a)return 'Select a valid coverage period';return new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(a)+' — '+new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',year:'numeric'}).format(b)}
 function setProductionMode(mode){productionMode=mode;document.body.classList.remove('record','playback');if(mode==='record')document.body.classList.add('record');if(mode==='playback')document.body.classList.add('playback');$('productionStatus').textContent=mode==='live'?'LIVE PREVIEW · Weather refreshes automatically.':mode==='record'?'RECORD MODE · Save a fixed snapshot after the forecast has been refreshed.':'PLAYBACK MODE · Showing the saved snapshot; live weather updates are paused.';$('bottom-right')?.classList.toggle('playback-label',mode==='playback')}
-function captureSnapshot(){return {version:1,savedAt:new Date().toISOString(),location:$('place').textContent,temperature:$('temperature').textContent,condition:$('condition').textContent,feels:$('feels').textContent,wind:$('wind').textContent,humidity:$('humidity').textContent,precip:$('precip').textContent,visibility:$('visibility').textContent,sunline:$('sunline').textContent,days:$('days').innerHTML,headline:$('headline').textContent,weekRange:$('weekRange').textContent,alertText:$('alertText').textContent,scene:activeScene,coverageStart:dateInput('coverageStart'),coverageEnd:dateInput('coverageEnd')}}
+function captureSnapshot(){return {version:1,savedAt:new Date().toISOString(),location:$('place').textContent,temperature:$('temperature').textContent,condition:$('condition').textContent,feels:$('feels').textContent,wind:$('wind').textContent,humidity:$('humidity').textContent,precip:$('precip').textContent,visibility:$('visibility').textContent,sunline:$('sunline').textContent,days:$('days').innerHTML,headline:$('headline').textContent,weekRange:$('weekRange').textContent,alertText:$('alertText').textContent,scene:activeScene,coverageStart:dateInput('coverageStart'),coverageEnd:dateInput('coverageEnd'),mapCenter:activeLocation?{lat:activeLocation.lat,lon:activeLocation.lon}:null}}
 function validSnapshot(s){return !!s&&s.version===1&&typeof s.savedAt==='string'&&typeof s.location==='string'&&typeof s.temperature==='string'&&typeof s.condition==='string'&&typeof s.days==='string'&&typeof s.headline==='string'&&typeof s.coverageStart==='string'&&typeof s.coverageEnd==='string'&&s.coverageEnd>=s.coverageStart&&['rain','storm','snow','clear','fog','cloud'].includes(s.scene)}
 function safeDaysMarkup(markup){const parsed=new DOMParser().parseFromString('<div>'+markup+'</div>','text/html'),root=parsed.body.firstElementChild;return Array.from(root.children).filter(el=>el.classList.contains('day')).map(el=>{const name=el.querySelector('.day-name')?.textContent||'—',icon=el.querySelector('.day-icon')?.textContent||'◌',temps=el.querySelector('.day-temps')?.childNodes[0]?.textContent||'—',small=el.querySelector('.day-temps small')?.textContent||'';return '<div class="day"><span class="day-name">'+name.replace(/[<>]/g,'')+'</span><span class="day-icon">'+icon.replace(/[<>]/g,'')+'</span><span class="day-temps">'+temps.replace(/[<>]/g,'')+'<small>'+small.replace(/[<>]/g,'')+'</small></span></div>'}).join('')}
 function exportSnapshot(){let snap;try{snap=JSON.parse(localStorage.getItem(SNAPSHOT_KEY)||'null')}catch(e){}if(!validSnapshot(snap)){$('productionStatus').textContent='Save a valid snapshot before exporting.';return}const blob=new Blob([JSON.stringify(snap,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-forecast-'+snap.coverageStart+'-to-'+snap.coverageEnd+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('productionStatus').textContent='SNAPSHOT EXPORTED · Keep this JSON with the episode project.'}
 function importSnapshot(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const snap=JSON.parse(String(reader.result));if(!validSnapshot(snap))throw new Error('Snapshot format or coverage dates are invalid.');snap.days=safeDaysMarkup(snap.days);localStorage.setItem(SNAPSHOT_KEY,JSON.stringify(snap));$('productionStatus').textContent='SNAPSHOT IMPORTED · '+(snap.coverageLabel||coverageLabel(snap.coverageStart,snap.coverageEnd));loadSnapshot()}catch(e){$('productionStatus').textContent='IMPORT FAILED · '+e.message}};reader.onerror=()=>$('productionStatus').textContent='Could not read that snapshot file.';reader.readAsText(file)}
 function saveSnapshot(){const start=dateInput('coverageStart'),end=dateInput('coverageEnd');if(!start||!end||end<start){$('productionStatus').textContent='Choose a valid start and end date before saving.';return}const snap=captureSnapshot();snap.coverageLabel=coverageLabel(start,end);try{localStorage.setItem(SNAPSHOT_KEY,JSON.stringify(snap));$('productionStatus').textContent='SNAPSHOT SAVED · '+snap.coverageLabel+' · '+new Date(snap.savedAt).toLocaleDateString();setProductionMode('record')}catch(e){$('productionStatus').textContent='Could not save snapshot in this browser. Check storage permissions.';console.error(e)}}
-function loadSnapshot(){let snap;try{snap=JSON.parse(localStorage.getItem(SNAPSHOT_KEY)||'null')}catch(e){snap=null}if(!validSnapshot(snap)){$('productionStatus').textContent='No valid forecast snapshot found. Save or import one first.';return}setProductionMode('playback');$('place').textContent=snap.location;$('temperature').textContent=snap.temperature;$('condition').textContent=snap.condition;$('feels').textContent=snap.feels;$('wind').textContent=snap.wind;$('humidity').textContent=snap.humidity;$('precip').textContent=snap.precip;$('visibility').textContent=snap.visibility;$('sunline').textContent=snap.sunline;$('days').innerHTML=safeDaysMarkup(snap.days);$('headline').textContent=snap.headline;$('weekRange').textContent=snap.coverageLabel||snap.weekRange;setAlertBanner(snap.alertText||'');$('coverageBadge').textContent='RECORDED FORECAST · '+(snap.coverageLabel||coverageLabel(snap.coverageStart,snap.coverageEnd));$('status').textContent='RECORDED FORECAST · '+new Date(snap.savedAt).toLocaleDateString()+' · CRTV';$('coverageStart').value=snap.coverageStart||'2026-12-19';$('coverageEnd').value=snap.coverageEnd||'2026-12-25';setScene(snap.scene||'cloud',true);$('productionStatus').textContent='PLAYBACK · Snapshot saved '+new Date(snap.savedAt).toLocaleString()+' · No live requests will change this graphic.'}
+function loadSnapshot(){let snap;try{snap=JSON.parse(localStorage.getItem(SNAPSHOT_KEY)||'null')}catch(e){snap=null}if(!validSnapshot(snap)){$('productionStatus').textContent='No valid forecast snapshot found. Save or import one first.';return}setProductionMode('playback');$('place').textContent=snap.location;$('temperature').textContent=snap.temperature;$('condition').textContent=snap.condition;$('feels').textContent=snap.feels;$('wind').textContent=snap.wind;$('humidity').textContent=snap.humidity;$('precip').textContent=snap.precip;$('visibility').textContent=snap.visibility;$('sunline').textContent=snap.sunline;$('days').innerHTML=safeDaysMarkup(snap.days);$('headline').textContent=snap.headline;$('weekRange').textContent=snap.coverageLabel||snap.weekRange;setAlertBanner(snap.alertText||'');$('coverageBadge').textContent='RECORDED FORECAST · '+(snap.coverageLabel||coverageLabel(snap.coverageStart,snap.coverageEnd));$('status').textContent='RECORDED FORECAST · '+new Date(snap.savedAt).toLocaleDateString()+' · CRTV';$('coverageStart').value=snap.coverageStart||'2026-12-19';$('coverageEnd').value=snap.coverageEnd||'2026-12-25';setScene(snap.scene||'cloud',true);if(snap.mapCenter?.lat!=null&&snap.mapCenter?.lon!=null)centerWeatherMap(snap.mapCenter.lat,snap.mapCenter.lon);$('productionStatus').textContent='PLAYBACK · Snapshot saved '+new Date(snap.savedAt).toLocaleDateString()+' · No live requests will change this graphic.'}
 
 let activeLocation={...fallback};
 
@@ -225,6 +238,28 @@ function setScene(kind,force){if(!scenes[kind]||(!force&&kind===activeScene))ret
 function iconFor(text){const t=(text||'').toLowerCase();if(/thunder|storm/.test(t))return'⛈';if(/snow|blizzard|flurr/.test(t))return'❄';if(/rain|shower|drizzle/.test(t))return'🌧';if(/fog|mist|haze/.test(t))return'🌫';if(/partly|mostly sunny/.test(t))return'🌤';if(/sunny|clear/.test(t))return'☀';return'☁'}
 function dayName(date){return new Intl.DateTimeFormat(undefined,{weekday:'short'}).format(date).toUpperCase()}
 
+function initWeatherMap(){
+ if(!window.L){$('radarLabel').textContent='MAP LIBRARY UNAVAILABLE';$('radarLegend').classList.add('offline');return}
+ weatherMap=L.map('weatherMap',{zoomControl:false,attributionControl:false,scrollWheelZoom:false,dragging:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false}).setView([fallback.lat,fallback.lon],7);
+ baseMapLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,opacity:.68}).addTo(weatherMap);
+ weatherMap.whenReady(()=>setTimeout(()=>weatherMap.invalidateSize(),250));
+}
+function centerWeatherMap(lat,lon){if(!weatherMap||!Number.isFinite(+lat)||!Number.isFinite(+lon))return;weatherMap.setView([+lat,+lon],7,{animate:false});setTimeout(()=>weatherMap.invalidateSize(),100)}
+async function loadRadar(){
+ if(!weatherMap||productionMode==='playback')return;
+ try{
+  const data=await getJson('https://api.rainviewer.com/public/weather-maps.json');
+  const frames=(data.radar?.past||[]).slice(-8);
+  if(!frames.length)throw new Error('No recent radar frames');
+  radarFrames=frames;radarFrameIndex=0;radarReady=true;
+  if(radarTimer)clearInterval(radarTimer);
+  showRadarFrame();
+  radarTimer=setInterval(()=>{if(productionMode==='playback')return;radarFrameIndex=(radarFrameIndex+1)%radarFrames.length;showRadarFrame()},850);
+  $('radarLabel').textContent='PRECIPITATION RADAR · ANIMATED · '+new Date(frames[frames.length-1].time*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+  $('radarLegend').classList.remove('offline');
+ }catch(err){console.warn('Live radar feed unavailable.',err);$('radarLabel').textContent='RADAR TEMPORARILY UNAVAILABLE · LIVE MAP';$('radarLegend').classList.add('offline');if(radarLayer){weatherMap.removeLayer(radarLayer);radarLayer=null}if(radarTimer){clearInterval(radarTimer);radarTimer=null}}
+}
+function showRadarFrame(){if(!radarFrames.length||!weatherMap)return;const frame=radarFrames[radarFrameIndex],host='https://tilecache.rainviewer.com'+frame.path;const layer=L.tileLayer(host+'/256/{z}/{x}/{y}/2/1_1.png',{tileSize:256,opacity:.66,transparent:true,maxNativeZoom:7,maxZoom:12,zIndex:450, crossOrigin:true});if(radarLayer)weatherMap.removeLayer(radarLayer);radarLayer=layer.addTo(weatherMap)}
 function showNotice(){if(new URLSearchParams(location.search).get('mode')==='preview')$('notice').style.display='block'}
 async function getJson(url){const r=await fetch(url,{headers:{'Accept':'application/geo+json'}});if(!r.ok)throw new Error('Weather service returned '+r.status);return r.json()}
 function setAlertBanner(message,severity){
@@ -248,7 +283,7 @@ async function loadWeatherAlerts(lat,lon){
  }catch(error){console.warn('NWS alert feed unavailable.',error);setAlertBanner('');}
 }
 async function loadWeather(loc){
- activeLocation=loc;$('place').textContent=loc.name||'Your location';$('condition').textContent='Retrieving forecast…';
+ activeLocation=loc;centerWeatherMap(loc.lat,loc.lon);$('place').textContent=loc.name||'Your location';$('condition').textContent='Retrieving forecast…';
  try{
   const point=await getJson('https://api.weather.gov/points/'+loc.lat.toFixed(4)+','+loc.lon.toFixed(4));
   const p=point.properties, forecast=await getJson(p.forecast), periods=forecast.properties.periods||[];
@@ -292,6 +327,7 @@ async function loadWeather(loc){
   setScene(sceneFor(liveCondition),false);
   $('sunline').textContent='LOCAL FORECAST · CRTV WEATHER DESK · NWS DATA';
   $('status').textContent='WEATHER DATA: NATIONAL WEATHER SERVICE · CRTV';
+  loadRadar();
  }catch(err){$('condition').textContent='Forecast temporarily unavailable';$('feels').textContent='The National Weather Service could not be reached. Try refreshing.';$('status').textContent='WEATHER DATA TEMPORARILY UNAVAILABLE · CRTV';console.error(err)}
 }
 function useGeo(){if(!navigator.geolocation){loadWeather(fallback);return}navigator.geolocation.getCurrentPosition(pos=>loadWeather({lat:pos.coords.latitude,lon:pos.coords.longitude,name:'Your location'}),()=>loadWeather(fallback),{enableHighAccuracy:false,timeout:9000,maximumAge:900000})}
@@ -304,6 +340,7 @@ $('returnLive').addEventListener('click',()=>{setProductionMode('live');$('cover
 $('coverageStart').addEventListener('change',()=>{if(productionMode!=='playback')$('weekRange').textContent=coverageLabel(dateInput('coverageStart'),dateInput('coverageEnd'))});
 $('coverageEnd').addEventListener('change',()=>{if(productionMode!=='playback')$('weekRange').textContent=coverageLabel(dateInput('coverageStart'),dateInput('coverageEnd'))});
 $('mode').addEventListener('change',e=>{const mode=e.target.value;if(mode==='record'){document.body.className='record';setProductionMode('record');$('notice').style.display='block';return}if(mode==='playback'){loadSnapshot();$('notice').style.display='block';return}document.body.className=mode;setProductionMode('live');$('notice').style.display=mode==='preview'?'block':'none'});
+initWeatherMap();loadRadar();
 if(new URLSearchParams(location.search).get('mode')==='preview'){document.body.className='preview';$('mode').value='preview';$('notice').style.display='block'}
 $('sceneA').style.backgroundImage='url("'+scenes.cloud+'")';$('sceneB').style.backgroundImage='url("'+scenes.cloud+'")';useGeo();setInterval(()=>{if(productionMode==='live')loadWeather(activeLocation)},5*60*1000);
 })();
