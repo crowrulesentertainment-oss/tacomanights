@@ -89,6 +89,9 @@
   <div class="stat"><strong id="stat-all-submissions">—</strong><span>Submissions · all crew</span></div>
   <div class="stat"><strong id="stat-revision">0</strong><span>Revisions requested</span></div>
   <div class="stat"><strong id="stat-crew">—</strong><span>Active crew members</span></div>
+  <div class="stat"><strong id="stat-teenager-mailbox">—</strong><span>Teenager Perspective mailbox</span></div>
+  <div class="stat"><strong id="stat-cool-mailbox">—</strong><span>Cool Perspective mailbox</span></div>
+  <div class="stat"><strong id="stat-weekly-mailbox">—</strong><span>Weekly Lineup mailbox</span></div>
  </div>
  <div class="tabs" role="tablist">
   <button class="tab active" data-tab="assignments" role="tab" aria-selected="true">MY ASSIGNMENTS</button>
@@ -411,6 +414,14 @@ async function loadWorkspace(){
  $("stat-submitted").textContent=uploads.length;
  const allCrewSubmissions=await sb.from("tn_production_uploads").select("id",{count:"exact",head:true});
  $("stat-all-submissions").textContent=allCrewSubmissions.error?"—":(allCrewSubmissions.count??0);
+ const [teenagerMailbox,coolMailbox,weeklyMailbox]=await Promise.all([
+  sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","teenager_perspective"),
+  sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","cool_perspective"),
+  sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","weekly_lineup")
+ ]);
+ $("stat-teenager-mailbox").textContent=teenagerMailbox.error?"—":(teenagerMailbox.count??0);
+ $("stat-cool-mailbox").textContent=coolMailbox.error?"—":(coolMailbox.count??0);
+ $("stat-weekly-mailbox").textContent=weeklyMailbox.error?"—":(weeklyMailbox.count??0);
  $("stat-revision").textContent=uploads.filter(x=>x.status==="revision").length;
  const crewCount=await sb.from("tn_production_profiles").select("id",{count:"exact",head:true}).in("role",["crew","producer","admin"]);
  $("stat-crew").textContent=crewCount.error?"—":(crewCount.count??0);
