@@ -30,48 +30,87 @@
     const frame=document.getElementById("youtube-player");
     const message=document.getElementById("player-message");
     const sb=window.TACOMA_SUPABASE;
-    let activeSignature="",refreshBusy=false,channel=null;
-    function show(text,detail=""){message.hidden=false;message.innerHTML="";const strong=document.createElement("span");strong.textContent=text;message.append(strong);if(detail){const small=document.createElement("small");small.textContent=detail;message.append(small)}frame.hidden=true;frame.removeAttribute("src");activeSignature="";}
-    function mediaUrl(item){
-      const autoplay="autoplay=1&mute=1&playsinline=1&controls=1&rel=0";
-      if(item.media_type==="playlist"&&item.youtube_playlist_id)return "https://www.youtube.com/embed/videoseries?list="+encodeURIComponent(item.youtube_playlist_id)+"&"+autoplay;
-      if(item.media_type==="video"&&item.youtube_video_id)return "https://www.youtube.com/embed/"+encodeURIComponent(item.youtube_video_id)+"?"+autoplay;
-      return "";
+    let queue=[],index=0,activeSignature="",refreshBusy=false,channel=null,player=null,apiReady=false;
+    let liveMode=false,playlistIds=[],playlistIndex=-1;
+    function show(title,detail=""){message.hidden=false;message.textContent="";const strong=document.createElement("span");strong.textContent=title;message.append(strong);if(detail){const small=document.createElement("small");small.textContent=detail;message.append(small)}frame.hidden=true;activeSignature="";}
+    function validMedia(item){return item.media_type==="video"&&item.youtube_video_id||item.media_type==="playlist"&&item.youtube_playlist_id}
+    function signature(item){return [item.id,item.media_type,item.youtube_video_id||"",item.youtube_playlist_id||""].join("|")}
+    function showItem(item,mode="rotation"){
+      if(!item||!player||!apiReady)return;
+      const sig=mode+"|"+signature(item);
+      if(sig===activeSignature)return;
+      activeSignature=sig;liveMode=mode==="live";playlistIds=[];
+      frame.hidden=false;message.hidden=true;
+      if(item.media_type==="playlist"&&item.youtube_playlist_id){
+        player.loadPlaylist({listType:"playlist",list:item.youtube_playlist_id,index:0});
+        playlistIds=player.getPlaylist()||[];
+        playlistIndex=0;
+      }else if(item.youtube_video_id){
+        player.loadVideoById({videoId:item.youtube_video_id});
+        playlistIds=[];playlistIndex=-1;
+      }
     }
-    async function loadCurrent(){
-      if(refreshBusy)return;refreshBusy=true;
+    function nextItem(){
+      if(liveMode){activeSignature="";loadCurrent(true);return}
+      if(!queue.length)return;
+      index=(index+1)%queue.length;
+      showItem(queue[index]);
+    }
+    function onPlayerState(event){
+      // A playlist remains in its own sequence until its final item finishes.
+      if(event.data===0){
+        if(playlistIds.length){
+          const current=player.getPlaylistIndex();
+          if(current>=0&&current<playlistIds.length-1)return;
+          playlistIds=[];
+        }
+        nextItem();
+      }
+    }
+    window.onYouTubeIframeAPIReady=()=>{
+      player=new YT.Player("youtube-player",{events:{onReady:()=>{apiReady=true;loadCurrent()},onStateChange:onPlayerState,onError:e=>console.warn("YouTube player error",e.data)}});
+    };
+    const api=document.createElement("script");api.src="https://www.youtube.com/iframe_api";document.head.appendChild(api);
+    async function loadCurrent(force=false){
+      if(refreshBusy||!apiReady)return;refreshBusy=true;
       try{
         if(!sb){show("PLAYER CONNECTION UNAVAILABLE","The Tacoma Nights Supabase client did not load.");return}
-        // A broadcast published in Broadcast Control takes priority over scheduled/replay media.
+        // A published live broadcast always overrides the automated channel.
         const live=await sb.from("back_deck_live_broadcasts")
           .select("id,title,youtube_video_id,status,is_featured,updated_at")
           .eq("status","live").eq("is_featured",true)
           .order("updated_at",{ascending:false}).limit(1).maybeSingle();
         if(live.error)throw live.error;
         if(live.data?.youtube_video_id){
-          const item=live.data;
-          const src="https://www.youtube.com/embed/"+encodeURIComponent(item.youtube_video_id)+"?autoplay=1&mute=1&playsinline=1&controls=1&rel=0";
-          const signature=["LIVE",item.id,item.youtube_video_id].join("|");
-          if(signature!==activeSignature){frame.src=src;activeSignature=signature}
-          frame.hidden=false;message.hidden=true;
+          const item={...live.data,media_type:"video"};
+          const sig="LIVE|"+signature(item);
+          if(force||sig!==activeSignature)showItem(item,"live");
           return;
         }
-        const result=await sb.from("tn_media_library").select("id,title,description,media_type,youtube_video_id,youtube_playlist_id,is_featured,is_published,sort_order,created_at").eq("is_published",true).order("is_featured",{ascending:false}).order("sort_order",{ascending:true}).order("created_at",{ascending:false}).limit(1).maybeSingle();
+        if(liveMode){activeSignature="";liveMode=false}
+        const result=await sb.from("tn_media_library")
+          .select("id,title,description,media_type,youtube_video_id,youtube_playlist_id,is_featured,is_published,sort_order,created_at")
+          .eq("is_published",true)
+          .order("is_featured",{ascending:false})
+          .order("sort_order",{ascending:true})
+          .order("created_at",{ascending:false})
+          .limit(100);
         if(result.error)throw result.error;
-        const item=result.data;
-        if(!item){show("OFF AIR · NO PROGRAMMING","Start the broadcast in Broadcast Control, or publish a video or playlist in Mission Control.");return}
-        const src=mediaUrl(item);
-        if(!src){show("MEDIA LINK NEEDS ATTENTION","Check the YouTube video or playlist ID in Mission Control.");return}
-        const signature=[item.id,item.media_type,item.youtube_video_id||"",item.youtube_playlist_id||""].join("|");
-        if(signature!==activeSignature){frame.src=src;activeSignature=signature}
-        frame.hidden=false;message.hidden=true;
+        const nextQueue=(result.data||[]).filter(validMedia);
+        if(!nextQueue.length){queue=[];show("OFF AIR · NO PROGRAMMING","Publish YouTube videos or playlists in Mission Control to start the automated channel.");return}
+        const oldSig=queue.map(signature).join("~"),newSig=nextQueue.map(signature).join("~");
+        if(oldSig!==newSig||force){queue=nextQueue;index=Math.min(index,queue.length-1);if(!activeSignature||oldSig!==newSig)showItem(queue[index]);}
+        else if(!activeSignature)showItem(queue[index]);
       }catch(error){console.error("Mission Control player:",error);if(!activeSignature)show("UNABLE TO LOAD PROGRAMMING","Check public read access for the live broadcast and media library tables, plus YouTube embed permissions.");}
       finally{refreshBusy=false}
     }
-    loadCurrent();
-    setInterval(loadCurrent,10000);
+    // Recheck for live overrides and newly published programming; do not interrupt the current item.
+    setInterval(()=>loadCurrent(false),10000);
     if(sb){
-      channel=sb.channel("tn-media-library-player").on("postgres_changes",{event:"*",schema:"public",table:"tn_media_library"},()=>loadCurrent()).subscribe();
+      channel=sb.channel("tn-media-library-player")
+        .on("postgres_changes",{event:"*",schema:"public",table:"tn_media_library"},()=>loadCurrent(false))
+        .on("postgres_changes",{event:"*",schema:"public",table:"back_deck_live_broadcasts"},()=>loadCurrent(false))
+        .subscribe();
       window.addEventListener("beforeunload",()=>{if(channel)sb.removeChannel(channel)});
     }
   })();
