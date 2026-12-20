@@ -92,6 +92,8 @@
   <div class="stat"><strong id="stat-teenager-mailbox">—</strong><span>Teenager Perspective mailbox</span></div>
   <div class="stat"><strong id="stat-cool-mailbox">—</strong><span>Cool Perspective mailbox</span></div>
   <div class="stat"><strong id="stat-weekly-mailbox">—</strong><span>Weekly Lineup mailbox</span></div>
+  <div class="stat"><strong id="stat-chat-messages">—</strong><span>Live chat messages · 24h</span></div>
+  <div class="stat"><strong id="stat-chatters">—</strong><span>Active live chatters</span></div>
  </div>
  <div class="tabs" role="tablist">
   <button class="tab active" data-tab="assignments" role="tab" aria-selected="true">MY ASSIGNMENTS</button>
@@ -422,6 +424,9 @@ async function loadWorkspace(){
  $("stat-teenager-mailbox").textContent=teenagerMailbox.error?"—":(teenagerMailbox.count??0);
  $("stat-cool-mailbox").textContent=coolMailbox.error?"—":(coolMailbox.count??0);
  $("stat-weekly-mailbox").textContent=weeklyMailbox.error?"—":(weeklyMailbox.count??0);
+ const since24h=new Date(Date.now()-24*60*60*1000).toISOString();
+ const chatActivity=await sb.from("tn_production_chat_messages").select("id",{count:"exact",head:true}).gte("created_at",since24h);
+ $("stat-chat-messages").textContent=chatActivity.error?"—":(chatActivity.count??0);
  $("stat-revision").textContent=uploads.filter(x=>x.status==="revision").length;
  const crewCount=await sb.from("tn_production_profiles").select("id",{count:"exact",head:true}).in("role",["crew","producer","admin"]);
  $("stat-crew").textContent=crewCount.error?"—":(crewCount.count??0);
@@ -767,10 +772,19 @@ async function loadCrewChat(){
  if(result.error){box.innerHTML='<div class="empty"><strong>CHAT COULD NOT LOAD</strong>'+safe(friendlyError(result.error))+'</div>';setStatus("crew-chat-status","Could not load crew chat: "+friendlyError(result.error),"error");return;}
  renderCrewChat(result.data||[]);
 }
+function updateActiveChatters(){
+ const presence=crewChatChannel?.presenceState?.()||{};
+ const unique=new Set();
+ Object.values(presence).flat().forEach(entry=>{if(entry?.user_id)unique.add(entry.user_id);});
+ $("stat-chatters").textContent=String(unique.size);
+}
 function connectCrewChat(){
  if(crewChatChannel)return;
  $("crew-chat-connection").textContent="CONNECTING…";
- crewChatChannel=sb.channel("tn-production-crew-chat")
+ crewChatChannel=sb.channel("tn-production-crew-chat",{config:{presence:{key:currentUser.id}}})
+  .on("presence",{event:"sync"},updateActiveChatters)
+  .on("presence",{event:"join"},updateActiveChatters)
+  .on("presence",{event:"leave"},updateActiveChatters)
   .on("postgres_changes",{event:"INSERT",schema:"public",table:"tn_production_chat_messages"},payload=>{
    const box=$("crew-chat-messages");
    const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<110;
@@ -793,7 +807,11 @@ function connectCrewChat(){
   .subscribe(status=>{
    $("crew-chat-connection").textContent=status==="SUBSCRIBED"?"LIVE":"RECONNECTING";
    $("crew-chat-connection").className="tag "+(status==="SUBSCRIBED"?"green":"gold");
-   if(status==="SUBSCRIBED")loadCrewChat();
+   if(status==="SUBSCRIBED"){
+    loadCrewChat();
+    crewChatChannel.track({user_id:currentUser.id,display_name:currentProfile?.display_name||"Crew member",online_at:new Date().toISOString()});
+    updateActiveChatters();
+   }else $("stat-chatters").textContent="—";
   });
 }
 $("crew-chat-form").addEventListener("submit",async event=>{
