@@ -215,13 +215,50 @@ h1{font-size:62px;line-height:.96;margin:18px 0 14px;letter-spacing:-2.1px;text-
  .content>*{opacity:1;filter:none;transform:none}
 }
 
+
+/* Dedicated photographic layers in BOTH side panels */
+.side .scenic{background-color:#121820;overflow:hidden}
+.scenic-photo{
+ position:absolute;inset:0;width:100%;height:100%;display:block;
+ object-fit:cover;object-position:center;
+ transform:scale(1.045);
+ filter:saturate(1.08) contrast(1.1) brightness(.94);
+ will-change:transform,filter;
+}
+.scenic-photo-left{
+ object-position:54% 48%;
+ animation:photo-drift-left 38s ease-in-out infinite alternate;
+}
+.scenic-photo-right{
+ object-position:52% 46%;
+ animation:photo-drift-right 44s ease-in-out infinite alternate;
+}
+@keyframes photo-drift-left{
+ 0%{transform:scale(1.045) translate3d(-.4%,.15%,0);filter:saturate(1.02) contrast(1.08) brightness(.88)}
+ 100%{transform:scale(1.17) translate3d(.55%,-.5%,0);filter:saturate(1.16) contrast(1.13) brightness(1)}
+}
+@keyframes photo-drift-right{
+ 0%{transform:scale(1.04) translate3d(.35%,.2%,0);filter:saturate(1.04) contrast(1.08) brightness(.9)}
+ 100%{transform:scale(1.16) translate3d(-.6%,-.45%,0);filter:saturate(1.18) contrast(1.14) brightness(1.02)}
+}
+.scenic:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(5,8,12,.16),transparent 25% 66%,rgba(4,6,10,.38)),
+ radial-gradient(ellipse at 52% 42%,transparent 35%,rgba(0,0,0,.22) 100%);
+}
+.left .scenic-photo{object-position:52% 47%}
+.right .scenic-photo{object-position:56% 45%}
+@media(prefers-reduced-motion:reduce){
+ .scenic-photo{animation:none!important;transform:scale(1.05);filter:saturate(1.05) contrast(1.08)}
+}
+
 </style>
 </head>
 <body>
 
 <main id="stage">
  <section class="side left" aria-label="Teenager Perspective title panel">
-  <div class="scenic"></div><div class="edge"></div>
+  <div class="scenic"><img class="scenic-photo scenic-photo-left" src="https://cityoflakewood.us/wp-content/uploads/2018/09/IMG_2725-974x649.jpg" alt="Lakewood, Washington scenic waterfront landscape" fetchpriority="high"></div><div class="edge"></div>
   <div class="content">
    <div class="kicker">Tacoma Nights · A South Sound Story</div>
    <div class="brand">TACOMA <span>NIGHTS</span></div>
@@ -237,7 +274,7 @@ h1{font-size:62px;line-height:.96;margin:18px 0 14px;letter-spacing:-2.1px;text-
   </div>
  </section>
  <section class="side right" aria-label="Conversation themes and show identity">
-  <div class="scenic"></div><div class="edge"></div>
+  <div class="scenic"><img class="scenic-photo scenic-photo-right" src="https://cityoflakewood.us/wp-content/uploads/2024/06/DSC09882.jpg" alt="Lakewood, Washington local scenery" loading="eager" fetchpriority="high"></div><div class="edge"></div>
   <div class="content">
    <div class="kicker">A different point of view</div>
    <h2 id="rightTitle">Real life.<br><span>Real voices.</span></h2>
