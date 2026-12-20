@@ -74,7 +74,7 @@ body{padding-top:0!important}
  if(!sb){console.error("Tacoma Nights Supabase client is unavailable.");return;}
  const $=id=>document.getElementById(id);
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const REPLAY_ID="X3sm4WGnqXE";
+ const REPLAY_ID="KvUjOOSJTpU";
  let countdownTarget=null;
  function yt(v){if(!v)return"";const s=String(v).trim();if(/^[A-Za-z0-9_-]{11}$/.test(s))return s;try{const u=new URL(s);if(u.hostname.includes("youtu.be"))return u.pathname.split("/").filter(Boolean)[0]||"";if(u.hostname.includes("youtube.com"))return u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop()||""}catch{}return""}
  function drawCountdown(){
@@ -108,11 +108,11 @@ body{padding-top:0!important}
    $("chat-container").innerHTML='<iframe title="Tacoma Nights YouTube live chat" src="https://www.youtube.com/live_chat?v='+encodeURIComponent(id)+'&embed_domain='+encodeURIComponent(location.hostname)+'" loading="lazy"></iframe>';
    $("chat-foot").textContent="YouTube live chat · Keep the conversation welcoming.";
   }else{
-   $("broadcast-status").classList.remove("is-live");$("status-label").textContent="OFF AIR";
+   $("broadcast-status").classList.remove("is-live");$("status-label").textContent="NEW YEAR’S EVE · SCHEDULED";
    $("broadcast-player").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(REPLAY_ID)+'?rel=0" title="Featured Tacoma Nights broadcast replay" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
-   $("player-caption").textContent="Featured replay · No active live broadcast is currently published.";
+   $("player-caption").innerHTML="New Year’s Eve 24-hour broadcast · December 31, 2026 at noon through January 1, 2027 at noon Pacific. <a href=\"https://youtube.com/live/KvUjOOSJTpU\" target=\"_blank\" rel=\"noopener\" style=\"color:#e39aa8;text-decoration:underline\">Open the YouTube broadcast ↗</a>";
    $("chat-container").innerHTML='<div class="chat-placeholder"><h3>YOUR VOICE BELONGS HERE.</h3><p>YouTube live chat will open here when a broadcast goes live. Until then, join the Tacoma Nights community.</p><a class="btn btn-ghost" href="community.html">OPEN COMMUNITY ↗</a></div>';
-   $("chat-foot").textContent="Chat becomes available when an active YouTube live broadcast is published.";
+   $("chat-foot").innerHTML="New Year’s Eve stream chat will be available during the YouTube broadcast. <a href=\"https://youtube.com/live/KvUjOOSJTpU\" target=\"_blank\" rel=\"noopener\" style=\"color:#e39aa8;text-decoration:underline\">Open live chat on YouTube ↗</a>";
   }
  }
  const channel=sb.channel("tacoma-nights-broadcast-center")
