@@ -79,6 +79,52 @@ body.clean #controls{opacity:.08}body.clean #controls:hover{opacity:1}
 .right .contact,.right .web{animation:pulseNeon 3s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.right .contact,.right .web{animation:none}}
 
+
+/* Expanded cinematic sports-broadcast package */
+:root{--electric:#13d9ff;--lime:#a5ff19}
+.side{isolation:isolate}
+.photo{transform:scale(1.035);animation:slowPush 28s ease-in-out infinite alternate}
+.left .photo{background-image:linear-gradient(135deg,rgba(4,18,42,.12),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1500&q=90')}
+.right .photo{background-image:linear-gradient(135deg,rgba(4,18,42,.05),rgba(0,0,0,.24)),url('https://images.unsplash.com/photo-1471295253337-3ceaaedca402?auto=format&fit=crop&w=1500&q=90')}
+@keyframes slowPush{from{transform:scale(1.035) translateY(0)}to{transform:scale(1.11) translateY(-9px)}}
+.side:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;opacity:.23;background:repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.14) 55px,transparent 57px 112px);mix-blend-mode:screen}
+.content:before{content:"";position:absolute;z-index:-1;inset:20px 16px;border:1px solid rgba(255,255,255,.12);clip-path:polygon(0 0,100% 0,100% 84%,90% 100%,0 100%);pointer-events:none}
+.content:after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:210px;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent);pointer-events:none}
+.brand{position:relative;padding-left:8px}
+.brand:after{content:"SPORTS NETWORK";position:absolute;left:68px;top:43px;font-size:9px;letter-spacing:4px;color:var(--blue);font-style:normal;text-shadow:0 0 10px var(--blue)}
+.eyebrow{position:relative;overflow:hidden}
+.eyebrow:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--green);box-shadow:0 0 12px var(--green)}
+.showtitle{font-size:73px;margin-top:39px;text-shadow:0 7px 25px #000,0 0 22px rgba(8,202,255,.24)}
+.showtitle .lineup{font-size:1.12em;letter-spacing:-4px}
+.tagline{padding:16px 8px;border-top:1px solid rgba(8,202,255,.55);border-bottom:1px solid rgba(140,255,0,.55);background:linear-gradient(90deg,transparent,rgba(0,0,0,.46),transparent);text-shadow:0 0 18px rgba(8,202,255,.3),0 4px 12px #000}
+.sport-chip{gap:8px}
+.sport-chip span{padding:14px 8px;border-radius:5px;font-size:13px;box-shadow:0 5px 15px rgba(0,0,0,.28),inset 0 0 16px rgba(8,202,255,.13)}
+.sport-chip span:nth-child(1):before{content:"🏈 ";opacity:1;background:none;position:static}
+.sport-chip span:nth-child(2):before{content:"⚾ ";opacity:1;background:none;position:static}
+.sport-chip span:nth-child(3):before{content:"🏀 ";opacity:1;background:none;position:static}
+.sport-chip span:nth-child(4):before{content:"🏒 ";opacity:1;background:none;position:static}
+.footer{padding-top:12px;border-top:1px solid rgba(255,255,255,.24)}
+.right .web{position:relative;letter-spacing:.5px;border-radius:7px;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%)}
+.right .mic{font-size:62px;margin:10px 0 0}
+.right h2{font-size:61px;line-height:.9;margin-top:8px}
+.right .description{padding:12px 10px;border-left:3px solid var(--blue);border-right:3px solid var(--green);background:rgba(0,0,0,.36)}
+.callout{border-radius:7px;border-width:2px;background:linear-gradient(115deg,rgba(1,8,20,.88),rgba(4,24,42,.72));box-shadow:0 0 20px rgba(140,255,0,.22),inset 0 0 18px rgba(8,202,255,.1)}
+.callout small{letter-spacing:3px}
+.callout strong{font-size:23px}
+.sports-strip span{border-radius:4px;padding:12px 2px;box-shadow:0 5px 15px rgba(0,0,0,.32),inset 0 0 15px rgba(8,202,255,.16)}
+.sports-strip b{font-size:25px;filter:drop-shadow(0 0 7px rgba(8,202,255,.55))}
+.contact{position:relative;overflow:hidden;border-width:2px;border-radius:8px;background:linear-gradient(110deg,rgba(0,0,0,.88),rgba(10,34,20,.84));box-shadow:0 0 24px rgba(140,255,0,.35),inset 0 0 18px rgba(140,255,0,.12)}
+.contact:before,.contact:after{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.contact:before{left:0}.contact:after{right:0;background:var(--green);box-shadow:0 0 12px var(--green)}
+.contact .phone-icon{font-size:42px}
+.contact strong{font-size:32px;letter-spacing:1.5px}
+/* Small broadcast labels remain within the scenic side panels only. */
+.left .content:before{background:linear-gradient(90deg,rgba(8,202,255,.04),transparent 42%,rgba(140,255,0,.04))}
+.right .content:before{background:linear-gradient(90deg,rgba(8,202,255,.04),transparent 42%,rgba(140,255,0,.04))}
+.center{background:transparent!important}
+@media(prefers-reduced-motion:reduce){.photo{animation:none}}
+
+.contact .contact-note{font-size:9px;letter-spacing:2px;color:var(--green);margin-top:3px}.contact .phone-copy{align-items:center}
 </style></head>
 <body>
 <div id="controls">
@@ -89,7 +135,7 @@ body.clean #controls{opacity:.08}body.clean #controls:hover{opacity:1}
  <section class="side left"><div class="photo"></div><div class="edge"></div><div class="content">
   <div class="neon"></div>
   <div class="brand"><div>SODA <span class="amp">&amp;</span> SPORTS<br>UNITED<small>FAMILY · COMMUNITY · CONNECTIONS</small></div></div>
-  <div class="eyebrow">Tacoma Nights presents</div>
+  <div class="eyebrow">Tacoma Nights presents · 253 Sports</div>
   <h1 class="showtitle" id="leftTitle"><span class="the">THE</span><span class="weekly">WEEKLY</span><span class="lineup">LINEUP</span></h1>
   <div class="rule"></div>
   <div class="tagline" id="leftTag">BEYOND THE<br><span>SCOREBOARD</span></div>
@@ -98,17 +144,18 @@ body.clean #controls{opacity:.08}body.clean #controls:hover{opacity:1}
  </div></section>
  <section class="side right"><div class="photo"></div><div class="edge"></div><div class="content">
   <div class="neon"></div>
-  <div class="web">SodaSportsUnited.com</div>
+  <div class="web"><span aria-hidden="true">✦</span> SODASPORTSUNITED.COM <span aria-hidden="true">✦</span></div>
   <div class="mic">🎙</div>
   <h2 id="rightTitle">THE<br><span>DUGOUT LINE</span></h2>
   <div class="description" id="rightDesc">Sports talk, fan perspectives, big moments and the stories that go beyond the scoreboard.</div>
   <div class="callout"><small id="featureLabel">This week's focus</small><strong id="feature">The people, passion and play behind the game.</strong></div>
+  <div class="callout" style="margin-top:10px;padding:12px 14px;text-align:center;border-color:rgba(8,202,255,.7)"><small>FROM THE WEST COAST TO THE NORTHWEST</small><strong>ONE PASSION. EVERY SPORT. EVERY FAN.</strong></div>
   <div class="sports-strip" aria-label="Sports covered">
    <span><b>🏈</b>FOOTBALL</span><span><b>⚾</b>BASEBALL</span><span><b>🏀</b>BASKETBALL</span><span><b>🏒</b>HOCKEY</span>
   </div>
   <div class="contact">
    <span class="phone-icon" aria-hidden="true">☎</span>
-   <span class="phone-copy"><small>CALL OR TEXT THE DUGOUT LINE</small><strong>(206) 602-4385</strong></span>
+   <span class="phone-copy"><small>CALL OR TEXT THE DUGOUT LINE</small><strong>(206) 602-4385</strong><small class="contact-note">YOUR VOICE BELONGS IN THE CONVERSATION</small></span>
   </div>
   <div class="footer"><span>One region. Every game.</span><b>TACOMA NIGHTS</b></div>
  </div></section>
