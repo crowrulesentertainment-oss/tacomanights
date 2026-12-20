@@ -81,7 +81,7 @@
 <section id="dashboard" class="hidden">
  <div class="dashboard-head"><div><div class="eyebrow">REMOTE CREW WORKSPACE</div><h2 id="welcome">YOUR PRODUCTION DESK.</h2><p id="profile-line">Your assignments and submissions.</p></div><button class="btn secondary" id="refresh">↻ REFRESH WORKSPACE</button></div>
  <div class="stats">
-  <div class="stat"><strong id="stat-assigned">0</strong><span>Active assignments</span></div>
+  <div class="stat"><strong id="stat-assigned">0</strong><span>Active assignments · all crew</span></div>
   <div class="stat"><strong id="stat-completed">0</strong><span>Completed assignments</span></div>
   <div class="stat"><strong id="stat-ready">0</strong><span>Ready for review</span></div>
   <div class="stat"><strong id="stat-overdue">0</strong><span>Overdue assignments</span></div>
@@ -402,7 +402,8 @@ async function loadWorkspace(){
  const activeAssignments=assignments.filter(x=>!["complete","completed","cancelled"].includes((x.status||"").toLowerCase()));
  const completedAssignments=assignments.filter(x=>["complete","completed"].includes((x.status||"").toLowerCase()));
  const now=Date.now();
- $("stat-assigned").textContent=activeAssignments.length;
+ const allCrewActive=await sb.from("tn_production_assignments").select("id",{count:"exact",head:true}).not("status","in",'("complete","completed","cancelled")');
+ $("stat-assigned").textContent=allCrewActive.error?"—":(allCrewActive.count??0);
  $("stat-completed").textContent=completedAssignments.length;
  $("stat-ready").textContent=assignments.filter(x=>(x.progress_stage||"")==="ready_for_review").length;
  $("stat-overdue").textContent=activeAssignments.filter(x=>x.due_at&&new Date(x.due_at).getTime()<now).length;
