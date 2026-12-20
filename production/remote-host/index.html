@@ -195,12 +195,12 @@
  </section>
  <section id="panel-upload" class="section-panel">
   <div class="eyebrow">SEND YOUR WORK TO PRODUCTION</div><h3>UPLOAD YOUR SEGMENT</h3>
-  <p>Choose the assignment this recording belongs to. Your upload is private and will be available to the authorized production team for review. Secure CrowRules storage supports files up to 50 GB per upload.</p>
+  <p>Choose the assignment this recording belongs to. Your upload is private and will be available to the authorized production team for review. Secure CrowRules storage supports files up to 50 GB per file.</p>
   <div class="upload-layout">
    <form id="upload-form" class="panel">
     <label class="field">Assignment<select id="upload-assignment" required><option value="">Choose one of your assignments</option></select></label>
     <label class="field">Submission title<input id="upload-title" required maxlength="180" placeholder="e.g. The Cool Perspective — Episode 02"></label>
-    <label class="field">Recording files<input id="upload-file" type="file" required multiple accept="video/*,audio/*,image/*,.pdf,.doc,.docx,.txt"></label><p class="file-note">Select multiple clips, camera angles, audio tracks, or supporting files. Files are uploaded one at a time under the same segment submission.</p>
+    <label class="field">Recording files<input id="upload-file" type="file" required multiple accept="video/mp4,video/webm,video/quicktime,video/x-m4v,audio/aac,audio/mp3,audio/mp4,audio/mpeg,audio/ogg,audio/wav,audio/webm,audio/x-m4a,audio/x-wav,image/jpeg,image/png,image/webp,.mp4,.webm,.mov,.m4v,.aac,.mp3,.m4a,.ogg,.wav,.jpg,.jpeg,.png,.webp"></label><p class="file-note">Supported files: MP4, WebM, MOV, M4V; AAC, MP3, M4A, OGG, WAV; JPG, PNG and WebP. Select multiple files; they are uploaded one at a time under this submission. Documents and other image/video formats are not accepted yet.</p>
     <label class="field">Notes for the producer<textarea id="upload-notes" rows="4" maxlength="3000" placeholder="Add context, timestamps, alternate takes, or anything the editor should know."></textarea></label>
     <section class="panel" id="segment-preview" aria-live="polite" style="padding:16px;background:#0d0e14">
      <div class="eyebrow">PRE-SUBMISSION REVIEW</div><h3>SEGMENT UPLOAD PREVIEW</h3>
@@ -482,7 +482,14 @@ function populateAssignmentSelect(){
  $("upload-assignment").innerHTML='<option value="">Choose one of your assignments</option>'+eligible.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.title)+' · '+safe(episodesById[x.episode_id]?.title||"Episode")+'</option>').join("");
 }
 
-function uploadResumable(file,prepared,onProgress){
+function segmentMimeType(file){
+  const declared=(file.type||"").toLowerCase();if(declared)return declared;
+  const ext=(file.name.split(".").pop()||"").toLowerCase();
+  const byExtension={mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime",m4v:"video/x-m4v",aac:"audio/aac",mp3:"audio/mpeg",m4a:"audio/x-m4a",ogg:"audio/ogg",wav:"audio/wav",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp"};
+  return byExtension[ext]||"";
+ }
+ const SUPPORTED_SEGMENT_TYPES=new Set(["video/mp4","video/webm","video/quicktime","video/x-m4v","audio/aac","audio/mp3","audio/mp4","audio/mpeg","audio/ogg","audio/wav","audio/webm","audio/x-m4a","audio/x-wav","image/jpeg","image/png","image/webp"]);
+ function uploadResumable(file,prepared,mimeType,onProgress){
  return new Promise((resolve,reject)=>{
   if(!window.tus?.Upload){reject(new Error("The resumable upload library could not be loaded. Refresh the page and try again."));return;}
   const projectId="cevylpnoexugwgygvtgu";
@@ -491,7 +498,7 @@ function uploadResumable(file,prepared,onProgress){
    chunkSize:6*1024*1024,
    retryDelays:[0,3000,5000,10000,20000,30000],
    headers:{"apikey":MEDIA_KEY,"x-signature":prepared.token},
-   metadata:{bucketName:"tacoma-nights-clips",objectName:prepared.path,contentType:file.type||"application/octet-stream"},
+   metadata:{bucketName:"tacoma-nights-clips",objectName:prepared.path,contentType:mimeType},
    uploadDataDuringCreation:true,
    removeFingerprintOnSuccess:true,
    onError:error=>reject(error),
@@ -1083,6 +1090,10 @@ $("upload-form").addEventListener("submit",async e=>{
  e.preventDefault();
  const assignment=assignments.find(x=>x.id===$("upload-assignment").value),files=Array.from($("upload-file").files||[]);
  if(!assignment||!files.length){setStatus("upload-status","Choose an assignment and at least one recording file.","error");return;}
+ const empty=files.find(file=>!file.size);
+ if(empty){setStatus("upload-status",empty.name+" is empty. Choose a recording file with content.","error");return;}
+ const unsupported=files.find(file=>!SUPPORTED_SEGMENT_TYPES.has(segmentMimeType(file)));
+ if(unsupported){setStatus("upload-status",unsupported.name+" has an unsupported file type. Use MP4, WebM, MOV, M4V, AAC, MP3, M4A, OGG, WAV, JPG, PNG or WebP.","error");return;}
  const oversized=files.find(file=>file.size>50*1024*1024*1024);
  if(oversized){setStatus("upload-status",oversized.name+" exceeds the 50 GB per-file limit.","error");return;}
  const btn=$("upload-btn");btn.disabled=true;const title=$("upload-title").value.trim(),notes=$("upload-notes").value.trim()||null;
@@ -1092,12 +1103,13 @@ $("upload-form").addEventListener("submit",async e=>{
   const file=files[index];let path=null;
   try{
    setStatus("upload-status","Preparing file "+(index+1)+" of "+files.length+": "+file.name);
-   const prepared=await mediaRequest("create-upload",{assignment_id:assignment.id,filename:file.name,mime_type:file.type||"application/octet-stream",file_size:file.size});path=prepared.path;
-   await uploadResumable(file,prepared,percent=>{
+   const mimeType=segmentMimeType(file);
+   const prepared=await mediaRequest("create-upload",{assignment_id:assignment.id,filename:file.name,mime_type:mimeType,file_size:file.size});path=prepared.path;
+   await uploadResumable(file,prepared,mimeType,percent=>{
     const overall=totalBytes?Math.round((completedBytes+file.size*percent/100)/totalBytes*100):0;
     $("upload-progress").style.width=overall+"%";$("upload-progress-label").textContent="File "+(index+1)+" of "+files.length+" · "+overall+"% overall · "+file.name;
    });
-   const row=await sb.from("tn_production_uploads").insert({episode_id:assignment.episode_id,assignment_id:assignment.id,uploader_id:currentUser.id,title:files.length>1?title+" — "+file.name:title,notes,storage_path:path,original_filename:file.name,mime_type:file.type||null,file_size:file.size,status:"submitted"}).select("id").single();
+   const row=await sb.from("tn_production_uploads").insert({episode_id:assignment.episode_id,assignment_id:assignment.id,uploader_id:currentUser.id,title:files.length>1?title+" — "+file.name:title,notes,storage_path:path,original_filename:file.name,mime_type:mimeType,file_size:file.size,status:"submitted"}).select("id").single();
    if(row.error)throw new Error("Submission record could not be saved: "+friendlyError(row.error));
    path=null;succeeded.push(file.name);
   }catch(error){if(path){try{await mediaRequest("delete-upload",{path});}catch(cleanupError){console.warn("Temporary upload cleanup failed",cleanupError);}}failed.push(file.name+": "+friendlyError(error));}
