@@ -80,9 +80,11 @@ body.preview .center-label{color:#fff;background:#07111caa;padding:7px 10px}
 /* Full-bleed weather scenery with a true transparent portrait aperture */
 #stage{width:100vw;height:100vh;min-width:0;min-height:0;aspect-ratio:auto}
 #scenery{position:absolute;inset:0;width:100%;height:100%;background:#071522;overflow:hidden}
-.scene{position:absolute;inset:0;width:100%;height:100%;background-position:center center;background-size:cover;background-repeat:no-repeat;opacity:0;transform:scale(1.025);transition:opacity 1.8s ease,transform 12s ease;filter:saturate(.92) contrast(1.04);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-@media(max-aspect-ratio:16/9){#stage{width:100vw;height:100vh;top:0;left:0;transform:none}.scene{background-size:cover}}
-@media(min-aspect-ratio:16/9){.scene{background-size:cover}}
+.scene{position:absolute;inset:0;width:100%;height:100%;background-position:center center;background-size:100% 100%;background-repeat:no-repeat;opacity:0;transform:scale(1.025);transition:opacity 1.8s ease,transform 12s ease;filter:saturate(.92) contrast(1.04);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* Weather artwork is deliberately stretched edge-to-edge to fill the complete 1920×1080 canvas. The center portrait aperture remains transparent for the host video in OBS. */
+.scene{background-size:100% 100%}
+@media(max-aspect-ratio:16/9){#stage{width:100vw;height:100vh;top:0;left:0;transform:none}.scene{background-size:100% 100%}}
+@media(min-aspect-ratio:16/9){.scene{background-size:100% 100%}}
 .scene.active{opacity:1;transform:scale(1)}
 .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,10,18,.82),rgba(4,15,26,.24) 48%,rgba(3,10,18,.78)),linear-gradient(0deg,rgba(2,8,14,.7),transparent 38%,rgba(2,8,14,.4))}
 #opening{position:absolute;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:#06111c;pointer-events:none;animation:openingExit .9s ease 5.8s forwards}
@@ -207,7 +209,7 @@ const scenes={
  cloud:'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=2400&q=90'
 };
 let activeScene='cloud',frontScene='sceneA';
-function sceneFor(text){const t=(text||'').toLowerCase();if(/thunder|storm|severe/.test(t))return'storm';if(/snow|blizzard|flurr|ice/.test(t))return'snow';if(/rain|shower|drizzle/.test(t))return'rain';if(/fog|mist|haze/.test(t))return'fog';if(/sunny|clear/.test(t))return'clear';return'cloud'}
+function sceneFor(text){const t=(text||'').toLowerCase();if(/thunder|storm|lightning|tornado|severe/.test(t))return'storm';if(/snow|blizzard|flurr|sleet|ice pellets|freezing/.test(t))return'snow';if(/rain|shower|drizzle/.test(t))return'rain';if(/fog|mist|haze|smoke/.test(t))return'fog';if(/sunny|mostly clear|clear sky/.test(t))return'clear';return'cloud'}
 function setScene(kind,force){if(!scenes[kind]||(!force&&kind===activeScene))return;activeScene=kind;const next=frontScene==='sceneA'?'sceneB':'sceneA';const incoming=$(next),outgoing=$(frontScene);incoming.style.backgroundImage='url("'+scenes[kind]+'")';incoming.classList.add('active');outgoing.classList.remove('active');frontScene=next}
 function iconFor(text){const t=(text||'').toLowerCase();if(/thunder|storm/.test(t))return'⛈';if(/snow|blizzard|flurr/.test(t))return'❄';if(/rain|shower|drizzle/.test(t))return'🌧';if(/fog|mist|haze/.test(t))return'🌫';if(/partly|mostly sunny/.test(t))return'🌤';if(/sunny|clear/.test(t))return'☀';return'☁'}
 function dayName(date){return new Intl.DateTimeFormat(undefined,{weekday:'short'}).format(date).toUpperCase()}
@@ -252,7 +254,10 @@ async function loadWeather(loc){
   const range=coverageLabel(start,end);
   $('weekRange').textContent=range+' · '+(p.timeZone||'Local time');
   const wet=upcoming.filter(d=>/rain|shower|storm|snow/.test(d.desc.toLowerCase()));
-  $('headline').textContent=wet.length?wet[0].desc+' expected '+dayName(wet[0].date)+'. Keep an eye on changing conditions.':'No major precipitation signal in the current outlook. Conditions can change.';if(upcoming.length){const counts={};upcoming.forEach(d=>{const kind=sceneFor(d.desc);counts[kind]=(counts[kind]||0)+1});const dominant=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];if(dominant)setScene(dominant,false)}
+  $('headline').textContent=wet.length?wet[0].desc+' expected '+dayName(wet[0].date)+'. Keep an eye on changing conditions.':'No major precipitation signal in the current outlook. Conditions can change.';
+  // Keep the scenery tied to the latest observed conditions (or the nearest forecast fallback).
+  // Do not let the dominant weather later in the week overwrite the current-weather scene.
+  setScene(sceneFor(liveCondition),false);
   $('sunline').textContent='LOCAL FORECAST · CRTV WEATHER DESK · NWS DATA';
   $('status').textContent='WEATHER DATA: NATIONAL WEATHER SERVICE · CRTV';
  }catch(err){$('condition').textContent='Forecast temporarily unavailable';$('feels').textContent='The National Weather Service could not be reached. Try refreshing.';$('status').textContent='WEATHER DATA TEMPORARILY UNAVAILABLE · CRTV';console.error(err)}
