@@ -20,7 +20,28 @@ function validate(cues,main,standby){if(!Array.isArray(cues)||!cues.length)throw
 async function runCue(c){if(!armed||stopped||!slConnected)return;try{await switchScene(c.scene);record('cue','CUE: '+c.title+' → '+c.scene);if(/break/i.test((c.title||'')+' '+(c.scene||''))){const ms=Math.max(60000,Math.min(7200000,durationMs(c.duration)));breakRestoreAt=Date.now()+ms;record('info','Break return scheduled in '+Math.round(ms/60000)+' minute(s).');sendState()}}catch(err){record('error','Cue failed: '+err.message);if(standbyScene&&scenes.some(s=>s.name===standbyScene)){try{await switchScene(standbyScene);record('warning','Moved to standby after cue failure.')}catch(e){record('error','Standby fallback failed: '+e.message)}}armed=false;record('warning','Automation disarmed after a failed cue. Check Streamlabs before re-arming.');sendState()}}
 async function tick(){if(!armed||stopped||!slConnected)return;const now=Date.now();if(breakRestoreAt&&now>=breakRestoreAt){breakRestoreAt=0;try{await switchScene(mainScene);record('success','Break finished. Main program restored automatically.')}catch(e){record('error','Could not restore main program: '+e.message);armed=false}sendState()}for(const c of schedule.filter(x=>!x.done&&Number(x.at)<=now)){c.done=true;if(now-Number(c.at)>600000){record('warning','Skipped overdue cue (more than 10 minutes late): '+c.title);continue}await runCue(c);if(!armed)break}sendState()}
 function handle(client,msg){const reply=(type,data={})=>client.send(JSON.stringify({type,...data}));(async()=>{try{switch(msg.type){case'hello':reply('state',state());break;case'connect':await connectSL(msg.token,msg.port||59650);reply('connected',state());break;case'disconnect':armed=false;closeSL();record('warning','Disconnected by operator.');reply('state',state());break;case'schedule':if(armed)throw new Error('Disarm automation before replacing the cue plan.');if(!Array.isArray(msg.cues))throw new Error('Invalid cue list.');schedule=msg.cues.map(c=>({...c,at:Number(c.at),done:false})).sort((a,b)=>a.at-b.at);mainScene=String(msg.mainScene||'Main Program');standbyScene=String(msg.standbyScene||'');if(slConnected)validate(schedule,mainScene,standbyScene);record('success','Received '+schedule.length+' scheduled cues from Tacoma Nights.');reply('scheduleAccepted',{count:schedule.length});sendState();break;case'arm':if(!slConnected)throw new Error('Connect to Streamlabs Desktop first.');validate(schedule,mainScene,standbyScene);if(schedule.every(c=>c.done||c.at<Date.now()-60000))throw new Error('No upcoming cues remain in this schedule.');stopped=false;armed=true;record('success','AUTOMATION ARMED. Scheduled cues can now switch scenes.');reply('armed',state());sendState();break;case'disarm':armed=false;breakRestoreAt=0;record('warning','Automation disarmed by operator.');reply('state',state());sendState();break;case'emergency':armed=false;stopped=true;breakRestoreAt=0;record('error','EMERGENCY STOP: all scheduled automation halted.');reply('state',state());sendState();break;case'switch':if(armed)throw new Error('Disarm automation before using manual scene controls.');await switchScene(String(msg.scene||''));reply('switched',{scene:msg.scene});break;case'restore':armed=false;breakRestoreAt=0;await switchScene(mainScene);record('success','Main program scene restored manually.');reply('restored',{scene:mainScene});sendState();break;default:throw new Error('Unknown companion command.')}}catch(e){reply('error',{message:e.message});record('error',e.message)}})()}
-const server=http.createServer((req,res)=>{if(req.url==='/health'){res.writeHead(200,{'content-type':'application/json','access-control-allow-origin':'*'});return res.end(JSON.stringify({ok:true,app:'Tacoma Nights Streamlabs Companion',...state()}))}res.writeHead(200,{'content-type':'text/plain; charset=utf-8'});res.end('Tacoma Nights Streamlabs Companion is running on localhost.')});
+const server=http.createServer((req,res)=>{
+  const origin=req.headers.origin||'';
+  const allowed=!origin||ALLOWED_ORIGINS.has(origin);
+  if(req.url==='/health'){
+    if(!allowed){res.writeHead(403,{'content-type':'application/json'});return res.end(JSON.stringify({ok:false,error:'Origin not allowed'}))}
+    const cors={
+      'access-control-allow-origin':origin||'*',
+      'access-control-allow-methods':'GET, OPTIONS',
+      'access-control-allow-headers':'content-type',
+      'access-control-allow-private-network':'true',
+      'vary':'Origin',
+      'content-type':'application/json; charset=utf-8',
+      'cache-control':'no-store'
+    };
+    if(req.method==='OPTIONS'){res.writeHead(204,cors);return res.end()}
+    if(req.method!=='GET'){res.writeHead(405,cors);return res.end(JSON.stringify({ok:false,error:'Method not allowed'}))}
+    res.writeHead(200,cors);
+    return res.end(JSON.stringify({ok:true,app:'Tacoma Nights Streamlabs Companion',host:HOST,port:PORT,websocket:'ws://'+HOST+':'+PORT, ...state()}));
+  }
+  res.writeHead(200,{'content-type':'text/plain; charset=utf-8'});
+  res.end('Tacoma Nights Streamlabs Companion is running on localhost.');
+});
 const wss=new WebSocketServer({server,verifyClient:(info,done)=>{
   const origin=info?.origin||'';
   const allowed=!origin||ALLOWED_ORIGINS.has(origin);
