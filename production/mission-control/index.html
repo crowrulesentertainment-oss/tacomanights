@@ -366,7 +366,8 @@ async function handleAction(action,id,value){
   await loadModeration();return;
  }
 
- if(action==="delete-segment"){if(!can("segments","delete")){alert("Your role cannot delete segments.");return;}const item=(cache.segments||[]).find(x=>x.id===id);if(!item)return;if(!confirm("Permanently delete the segment “"+item.name+"”? This cannot be undone."))return;const r=await sb.from("tn_segments").delete().eq("id",id).select("id").maybeSingle();if(r.error||!r.data){alert(r.error?.message||"Segment was not deleted. Check your delete permission.");return;}await loadSegments();return;}\n if(action==="newsroom-status"){
+ if(action==="delete-segment"){if(!can("segments","delete")){alert("Your role cannot delete segments.");return;}const item=(cache.segments||[]).find(x=>x.id===id);if(!item)return;if(!confirm("Permanently delete the segment “"+item.name+"”? This cannot be undone."))return;const r=await sb.from("tn_segments").delete().eq("id",id).select("id").maybeSingle();if(r.error||!r.data){alert(r.error?.message||"Segment was not deleted. Check your delete permission.");return;}await loadSegments();return;}
+ if(action==="newsroom-status"){
   const patch={status:value,updated_by:user.id,updated_at:new Date().toISOString()};
   if(value==="published"){const story=(cache.newsroom||[]).find(x=>x.id===id);patch.published_at=story?.published_at||new Date().toISOString();}
   const r=await sb.from("tn_newsroom_stories").update(patch).eq("id",id).select("id").maybeSingle();
