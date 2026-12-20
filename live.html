@@ -113,7 +113,7 @@ body{padding-top:0!important}
    $("chat-foot").textContent="YouTube live chat · Keep the conversation welcoming.";
   }else{
    $("broadcast-status").classList.remove("is-live");$("status-label").textContent="OFF AIR";
-   $("broadcast-player").innerHTML='<iframe src="streamlabs-video-player.html" title="Tacoma Nights Mission Control programmed video player" loading="eager" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+   // Keep the original player iframe mounted so its playback state is not reset.
    $("player-caption").textContent="Mission Control programming · Playing the currently published video or playlist. Update the selection in Mission Control’s Video & Playlist Library.";
    $("chat-container").innerHTML='<div class="chat-placeholder"><h3>YOUR VOICE BELONGS HERE.</h3><p>YouTube live chat will open here when a broadcast goes live. Until then, join the Tacoma Nights community.</p><a class="btn btn-ghost" href="community.html">OPEN COMMUNITY ↗</a></div>';
    $("chat-foot").textContent="Chat becomes available when an active YouTube live broadcast is published.";
