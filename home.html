@@ -357,6 +357,59 @@
 .subscriber-foot{text-align:center;margin-top:17px;color:#ffffff9c;font-size:.57rem;font-weight:900;letter-spacing:.2em}
 @media(max-width:780px){.subscriber-panel{padding-top:0}.subscriber-heading{margin-bottom:18px}.subscriber-card{padding:18px}.subscriber-card>p{min-height:0}}
 @media(max-width:560px){.subscriber-cards{grid-template-columns:1fr;gap:10px}.subscriber-heading h2{font-size:3.7rem}.subscriber-card{padding:15px}.subscriber-name{font-size:2.7rem}.subscriber-foot{font-size:.48rem;letter-spacing:.12em}.slide-subs{padding:35px 0 110px}}
+
+/* SLIDE 02 FIT PASS — keep all subscriber content inside the hero frame */
+.hero-rotator:has(.slide-subs.is-active){height:650px;min-height:650px;max-height:650px}
+.slide-subs{padding:30px 0 92px;align-items:center;overflow:hidden}
+.subscriber-panel{width:min(1120px,calc(100% - 56px));padding:0;margin-inline:auto}
+.subscriber-heading{margin:0 auto 20px;max-width:780px}
+.subscriber-heading .eyebrow{font-size:.61rem;letter-spacing:.19em}
+.subscriber-heading h2{font-size:clamp(3.1rem,6vw,5.3rem);line-height:.8;margin:8px 0 11px}
+.subscriber-heading>p:last-child{font-size:.82rem;line-height:1.45}
+.subscriber-cards{gap:14px}
+.subscriber-card{padding:20px 23px 18px;min-width:0}
+.subscriber-channel{font-size:.54rem}
+.subscriber-name{font-size:clamp(2.25rem,3.6vw,3.65rem);line-height:.88;margin:10px 0 7px;overflow-wrap:anywhere}
+.subscriber-card>p{min-height:34px;font-size:.74rem;line-height:1.4;margin:8px 0 13px}
+.goal-line{margin-bottom:6px}
+.goal-line strong{font-size:1.45rem}
+.goal-track{height:6px;margin-bottom:13px}
+.subscriber-card .btn{min-height:42px;padding:10px 14px;white-space:normal;line-height:1.25}
+.subscriber-foot{margin-top:12px;font-size:.51rem;letter-spacing:.16em}
+@media(max-width:780px){
+ .hero-rotator:has(.slide-subs.is-active){height:760px;min-height:760px;max-height:760px}
+ .slide-subs{padding:28px 0 105px}
+ .subscriber-panel{width:calc(100% - 36px)}
+ .subscriber-heading{margin-bottom:15px}
+ .subscriber-heading h2{font-size:4.4rem}
+ .subscriber-card{padding:17px}
+ .subscriber-name{font-size:clamp(2.35rem,7vw,3.25rem)}
+}
+@media(max-width:560px){
+ .hero-rotator:has(.slide-subs.is-active){height:850px;min-height:850px;max-height:850px}
+ .slide-subs{padding:22px 0 118px}
+ .subscriber-panel{width:calc(100% - 30px)}
+ .subscriber-heading{margin-bottom:12px}
+ .subscriber-heading h2{font-size:3.55rem;line-height:.82;margin:7px 0 9px}
+ .subscriber-heading>p:last-child{font-size:.73rem;line-height:1.38;max-width:340px}
+ .subscriber-cards{grid-template-columns:1fr;gap:9px}
+ .subscriber-card{padding:13px 15px}
+ .subscriber-channel{font-size:.48rem}
+ .subscriber-name{font-size:2.55rem;margin:7px 0 5px}
+ .subscriber-card>p{min-height:0;font-size:.69rem;margin:5px 0 8px}
+ .goal-line{font-size:.53rem;margin-bottom:5px}
+ .goal-line strong{font-size:1.2rem}
+ .goal-track{margin-bottom:9px;height:5px}
+ .subscriber-card .btn{min-height:36px;padding:8px 10px;font-size:.54rem}
+ .subscriber-foot{font-size:.43rem;letter-spacing:.09em;margin-top:9px}
+}
+@media(max-height:760px) and (min-width:781px){
+ .hero-rotator:has(.slide-subs.is-active){height:610px;min-height:610px;max-height:610px}
+ .slide-subs{padding:18px 0 82px}
+ .subscriber-heading{margin-bottom:12px}
+ .subscriber-card{padding:15px 18px}
+ .subscriber-foot{margin-top:8px}
+}
 </style>
 </head>
 <body>
