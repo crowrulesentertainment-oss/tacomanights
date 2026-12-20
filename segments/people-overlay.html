@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071521">
+<title>People of the 253 | Tacoma Nights</title>
+<style>
+:root{--ice:#9ce8ff;--cyan:#45c9ee;--ink:#06121d;--white:#f7fbff;--muted:#c4d7e2;--gold:#e8c98d}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+body{font-family:Inter,Arial,Helvetica,sans-serif;color:var(--white)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;display:grid;grid-template-columns:656px 608px 656px;overflow:hidden;background:transparent}
+.panel{height:1080px;position:relative;overflow:hidden;isolation:isolate;background:#071521}
+.panel:before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transform:scale(1.035);animation:slowDrift 28s ease-in-out infinite alternate}
+.left:before{background-image:linear-gradient(180deg,rgba(3,13,22,.18),rgba(3,13,22,.48) 44%,rgba(3,13,22,.94)),url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85")}
+.right:before{background-image:linear-gradient(180deg,rgba(3,13,22,.25),rgba(3,13,22,.48) 45%,rgba(3,13,22,.96)),url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85")}
+.panel:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.035) 4px),linear-gradient(115deg,transparent 25%,rgba(122,220,255,.14) 50%,transparent 72%);pointer-events:none}
+.left{border-right:1px solid rgba(156,232,255,.42);padding:54px 42px 42px 48px}
+.right{border-left:1px solid rgba(156,232,255,.42);padding:54px 48px 42px 42px}
+.center-space{height:1080px;background:transparent;position:relative;pointer-events:none}
+@keyframes slowDrift{from{transform:scale(1.035) translate3d(-.5%,0,0)}to{transform:scale(1.12) translate3d(1%, -1%,0)}}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.25)}
+.brand{font-size:19px;font-weight:900;letter-spacing:.19em}
+.brand span{color:var(--ice)}
+.live-tag{font-size:10px;font-weight:800;letter-spacing:.16em;color:#dff8ff;border:1px solid rgba(156,232,255,.65);padding:8px 10px;background:rgba(3,19,30,.45)}
+.kicker{margin-top:46px;color:var(--ice);font-size:13px;font-weight:800;letter-spacing:.26em;text-transform:uppercase}
+h1{font-size:66px;line-height:.91;letter-spacing:-.055em;margin:16px 0 20px;font-weight:950;text-transform:uppercase;text-shadow:0 8px 30px rgba(0,0,0,.38)}
+h1 em{font-style:normal;color:var(--ice)}
+.lede{font-size:17px;line-height:1.55;color:#e3edf3;max-width:490px;margin:0}
+.photo-card{position:relative;margin-top:38px;height:280px;border:1px solid rgba(205,241,255,.52);box-shadow:0 22px 55px rgba(0,0,0,.32);overflow:hidden;background:#142c3c}
+.photo-card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.83) contrast(1.05);transition:opacity .8s ease}
+.photo-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(2,12,20,.9))}
+.photo-caption{position:absolute;z-index:1;left:22px;right:20px;bottom:20px}
+.photo-caption small{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--ice)}
+.photo-caption strong{display:block;font-size:25px;line-height:1.05;margin-top:7px;text-transform:uppercase}
+.location-line{display:flex;align-items:center;gap:10px;margin-top:28px;color:#e5f5fc;font-size:12px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+.location-line:before{content:"";width:30px;height:2px;background:var(--ice)}
+.story-label{margin-top:46px;color:var(--ice);font-size:12px;letter-spacing:.25em;font-weight:900;text-transform:uppercase}
+.right h2{font-size:43px;line-height:1.02;letter-spacing:-.04em;margin:17px 0 15px;text-transform:uppercase}
+.right h2 span{color:var(--ice)}
+.right-intro{font-size:16px;line-height:1.55;color:#d7e6ed;margin:0;max-width:490px}
+.story-list{margin-top:34px;display:grid;gap:12px}
+.story{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;padding:15px 16px;background:linear-gradient(100deg,rgba(5,22,34,.8),rgba(8,30,45,.42));border-left:2px solid rgba(156,232,255,.8);backdrop-filter:blur(4px)}
+.story .num{font-size:12px;font-weight:900;color:var(--ice);letter-spacing:.1em}
+.story strong{font-size:15px;letter-spacing:.07em;text-transform:uppercase;display:block}
+.story small{display:block;color:#bfd1dc;font-size:12px;margin-top:4px}
+.quote{margin-top:36px;padding:24px 22px;border-top:1px solid rgba(156,232,255,.55);border-bottom:1px solid rgba(156,232,255,.25);background:linear-gradient(110deg,rgba(3,17,28,.6),transparent)}
+.quote p{font-family:Georgia,serif;font-style:italic;font-size:23px;line-height:1.28;margin:0;color:#fff}
+.quote small{display:block;margin-top:14px;color:var(--ice);font-size:10px;font-weight:900;letter-spacing:.2em}
+.footer{position:absolute;left:48px;right:42px;bottom:42px;border-top:1px solid rgba(255,255,255,.28);padding-top:17px;display:flex;justify-content:space-between;gap:12px;color:#d4e4ec;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.right .footer{left:42px;right:48px}
+.footer b{color:var(--ice)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.08;z-index:4;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");mix-blend-mode:screen}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="People of the 253 broadcast overlay">
+ <section class="panel left">
+  <div class="topline"><div class="brand">TACOMA <span>NIGHTS</span></div><div class="live-tag">THE 253 • COMMUNITY</div></div>
+  <div class="kicker">A South Sound story</div>
+  <h1>People of<br>the <em>253.</em></h1>
+  <p class="lede">The faces, places, and everyday moments that make this corner of the Pacific Northwest feel like home.</p>
+  <div class="photo-card">
+   <img id="leftPhoto" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85" alt="Waterfront scenery" />
+   <div class="photo-caption"><small id="leftEyebrow">OUR HOME • OUR COMMUNITY</small><strong id="leftCaption">Life along the Sound</strong></div>
+  </div>
+  <div class="location-line" id="locationLine">Tacoma • Pierce County • South Sound</div>
+  <div class="footer"><span>Every face has a story.</span><b>253 / PNW</b></div>
+ </section>
+ <div class="center-space" aria-label="Transparent vertical video area"></div>
+ <section class="panel right">
+  <div class="topline"><div class="brand">PEOPLE <span>FIRST</span></div><div class="live-tag">REAL VOICES</div></div>
+  <div class="story-label">Beyond the headlines</div>
+  <h2>Every story<br>has a <span>place.</span></h2>
+  <p class="right-intro">Meet the neighbors, makers, students, volunteers, and local voices shaping the 253—one conversation at a time.</p>
+  <div class="story-list">
+   <div class="story"><div class="num">01 /</div><div><strong>Neighbors &amp; Neighborhoods</strong><small>The people who make a place feel like home.</small></div></div>
+   <div class="story"><div class="num">02 /</div><div><strong>Local Voices</strong><small>Ideas, perspectives, and stories worth hearing.</small></div></div>
+   <div class="story"><div class="num">03 /</div><div><strong>Everyday Impact</strong><small>Small acts making a meaningful difference.</small></div></div>
+   <div class="story"><div class="num">04 /</div><div><strong>Creative South Sound</strong><small>The people building, creating, and inspiring.</small></div></div>
+  </div>
+  <div class="quote"><p>“The heart of a community is found in the people who call it home.”</p><small>PEOPLE OF THE 253 • TACOMA NIGHTS</small></div>
+  <div class="footer"><span>Your story matters.</span><b>Every voice belongs.</b></div>
+ </section>
+ <div class="grain"></div>
+</main>
+<script>
+(()=>{
+ const stage=document.getElementById('stage');
+ function scaleStage(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.setProperty('--scale',s)}
+ addEventListener('resize',scaleStage);scaleStage();
+ const slides=[
+  {src:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85',eyebrow:'OUR HOME • OUR COMMUNITY',caption:'Life along the Sound',place:'Tacoma • Pierce County • South Sound'},
+  {src:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85',eyebrow:'CONNECTIONS • COMMUNITY',caption:'Stronger together',place:'Neighbors • Families • Friends'},
+  {src:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=85',eyebrow:'PEOPLE • PURPOSE • PRIDE',caption:'The people make the place',place:'Stories from across the 253'},
+  {src:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85',eyebrow:'LOCAL • INDEPENDENT • CREATIVE',caption:'Local stories, lasting impact',place:'Small businesses • Big heart'}
+ ];
+ let index=0;const photo=document.getElementById('leftPhoto');
+ function nextSlide(){index=(index+1)%slides.length;const s=slides[index];photo.style.opacity='0';setTimeout(()=>{photo.src=s.src;document.getElementById('leftEyebrow').textContent=s.eyebrow;document.getElementById('leftCaption').textContent=s.caption;document.getElementById('locationLine').textContent=s.place;photo.style.opacity='1'},650)}
+ setInterval(nextSlide,9000);
+})();
+</script>
+</body>
+</html>
