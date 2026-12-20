@@ -11,7 +11,9 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--paper);font-family:Arial,Helvetica,sans-serif}
 body{display:grid;place-items:center}
-#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;overflow:hidden;background:transparent;isolation:isolate}
+#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;overflow:hidden;background:#17100d;isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;z-index:0;background-image:linear-gradient(180deg,rgba(7,9,14,.22),rgba(7,9,14,.68)),linear-gradient(90deg,rgba(13,11,12,.42),rgba(22,15,12,.12) 48%,rgba(13,11,12,.42)),url('https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg');background-size:cover;background-position:center 48%;filter:saturate(.9) contrast(1.08)}
+#stage:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.8%,rgba(8,10,15,.14) 39%,rgba(8,10,15,.3) 50%,rgba(8,10,15,.14) 61%,transparent 66.2%),radial-gradient(ellipse at 50% 48%,transparent 15%,rgba(5,6,10,.3) 100%)}
 .panel{position:absolute;inset:0 auto 0 auto;width:700px;overflow:hidden;background:#111218;isolation:isolate}
 .panel.left{left:0}.panel.right{right:0}
 .photo-layer{position:absolute;inset:-2%;background-size:cover;background-position:center;filter:saturate(.82) contrast(1.12) brightness(.8) sepia(.09);transform:scale(1.035);transition:opacity 1.6s ease,transform 12s ease}
@@ -65,7 +67,7 @@ h1 span{display:block;color:var(--gold)}
 .bottom-brand{position:absolute;left:43px;right:43px;bottom:18px;z-index:4;display:flex;justify-content:space-between;align-items:center;color:#ffffffb0;font-size:9px;letter-spacing:1.7px;text-transform:uppercase;pointer-events:none}
 .photo-credit{position:absolute;left:43px;right:43px;bottom:3px;z-index:4;color:#ffffffa0;font-size:7px;letter-spacing:.45px;pointer-events:none}
 .bottom-brand b{color:var(--gold)}
-/* The center is transparent by design: place a 9:16 camera source beneath this browser overlay. */
+/* Full-canvas scenic color treatment; the center retains its framed portrait composition. */
 #camera-window{position:absolute;left:700px;top:0;width:520px;height:1080px;z-index:1;background:transparent;pointer-events:none}
 .camera-edge{position:absolute;top:0;bottom:0;width:1px;z-index:3;background:linear-gradient(180deg,transparent,#e6bd79a8 13%,#ffffff45 50%,#e6bd79a8 87%,transparent);pointer-events:none}
 .camera-edge.left{left:699px}.camera-edge.right{left:1219px}
@@ -133,7 +135,7 @@ h1 span{display:block;color:var(--gold)}
   <div class="bottom-brand"><span>REAL LIFE · LOCAL ROOTS · BIG IDEAS</span><b>CROWRULES ENTERTAINMENT</b></div>
   <div class="photo-credit">VAUGHN PHOTOGRAPHY: JOHN PHELAN / WIKIMEDIA COMMONS (CC BY 3.0) · RAILROAD IMAGE: WIKIMEDIA COMMONS</div>
  </section>
- <div id="camera-window" aria-label="Transparent 520 by 1080 portrait video space"></div>
+ <div id="camera-window" aria-label="520 by 1080 center composition over full-color scenic background"></div>
  <div class="camera-edge left"></div><div class="camera-edge right"></div>
  <div class="camera-corner tl"></div><div class="camera-corner tr"></div><div class="camera-corner bl"></div><div class="camera-corner br"></div>
  <div class="camera-label top">JONCOOL123 · VAUGHN, NEW MEXICO</div>
