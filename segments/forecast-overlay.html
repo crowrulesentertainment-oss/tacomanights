@@ -155,6 +155,34 @@ body.preview #weatherMap{opacity:.94}
 body.broadcast #forecast-intro-play{display:none}
 body.preview #forecast-intro-play.visible,body.record #forecast-intro-play.visible,body.playback #forecast-intro-play.visible{display:block}
 @media(prefers-reduced-motion:reduce){#opening{transition:none}}
+/* Expanded cinematic intro: layered atmosphere, moving cloud banks, radar sweep and broadcast typography. */
+#opening{isolation:isolate}
+.opening-sky{transform-origin:center;animation:forecastSkyDrift 22s ease-in-out infinite alternate!important;filter:saturate(.95) contrast(1.08)}
+.opening-cloud{position:absolute;z-index:1;pointer-events:none;width:78vw;height:34vh;left:-15%;top:9%;opacity:.0;filter:blur(2px);background:radial-gradient(ellipse at 25% 55%,rgba(205,230,241,.25),transparent 48%),radial-gradient(ellipse at 62% 42%,rgba(130,181,205,.22),transparent 53%),radial-gradient(ellipse at 85% 65%,rgba(220,238,245,.16),transparent 40%);mix-blend-mode:screen;animation:cloudTraverse 18s linear infinite}
+.opening-cloud.cloud-two{top:auto;left:auto;right:-24%;bottom:5%;width:68vw;height:27vh;opacity:.55;transform:scaleX(-1);animation:cloudTraverseReverse 25s linear infinite}
+.opening-horizon{position:absolute;z-index:1;left:0;right:0;bottom:-2%;height:36%;pointer-events:none;background:linear-gradient(0deg,rgba(1,7,14,.92),rgba(4,20,32,.35) 55%,transparent);border-top:1px solid rgba(175,224,238,.12)}
+.opening-radar{position:absolute;z-index:1;left:50%;top:50%;width:min(85vw,1100px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:.24;background:repeating-radial-gradient(circle,transparent 0 84px,rgba(135,220,239,.22) 85px 86px,transparent 87px 168px);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.opening-radar:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 78%,rgba(91,208,235,.0) 82%,rgba(91,208,235,.42) 100%);animation:radarRotate 9s linear infinite}
+.opening-particles{position:absolute;z-index:2;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(2px 2px at 12% 23%,#dff8ff 45%,transparent 70%),radial-gradient(1px 1px at 75% 18%,#dff8ff 45%,transparent 70%),radial-gradient(2px 2px at 88% 71%,#dff8ff 45%,transparent 70%),radial-gradient(1px 1px at 31% 82%,#dff8ff 45%,transparent 70%),radial-gradient(1px 1px at 58% 66%,#dff8ff 45%,transparent 70%);animation:particlePulse 4s ease-in-out infinite alternate}
+.opening-content{z-index:4;max-width:90vw}
+.opening-kicker{animation:kickerTrack 1s ease .45s both}
+.opening-title{animation:titleImpact 1.25s cubic-bezier(.16,1,.3,1) .55s both;text-shadow:0 8px 55px #000,0 0 35px rgba(83,193,222,.2)}
+.opening-title em{background:linear-gradient(100deg,#a9e8f5,#fff 48%,#9ad8e9);background-clip:text;-webkit-background-clip:text;color:transparent}
+.opening-sub{animation:messageRise .9s ease 1.25s both}
+.opening-message{margin:26px auto 0;min-height:25px;color:#fff;font-size:clamp(13px,1.5vw,20px);font-weight:950;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 3px 20px #000;animation:messageRise .8s ease 1.55s both}
+.opening-message-meta{margin-top:12px;color:var(--ice);font-size:9px;letter-spacing:.24em;font-weight:900;animation:messageRise .8s ease 1.8s both}
+.opening-corner{position:absolute;z-index:5;bottom:4.5%;color:rgba(222,242,248,.72);font-size:8px;letter-spacing:.2em;font-weight:900}
+.opening-corner-left{left:3.2%}.opening-corner-right{right:3.2%;text-align:right}
+.opening-flash{z-index:6;animation:openingSweep 2.1s ease 1.9s both}
+@keyframes forecastSkyDrift{from{transform:scale(1.03) translate3d(-1%,0,0)}to{transform:scale(1.16) translate3d(1.5%,-1%,0)}}
+@keyframes cloudTraverse{0%{transform:translate3d(-8%,0,0) scale(1)}50%{transform:translate3d(12%,4%,0) scale(1.08)}100%{transform:translate3d(30%,-2%,0) scale(1.02)}}
+@keyframes cloudTraverseReverse{0%{transform:translate3d(12%,0,0) scaleX(-1)}100%{transform:translate3d(-22%,-5%,0) scaleX(-1)}}
+@keyframes radarRotate{to{transform:rotate(360deg)}}
+@keyframes particlePulse{from{opacity:.12;transform:translateY(0)}to{opacity:.48;transform:translateY(-8px)}}
+@keyframes titleImpact{0%{opacity:0;transform:scale(.78) translateY(30px);filter:blur(14px);letter-spacing:.02em}65%{opacity:1;transform:scale(1.035) translateY(-3px);filter:blur(0)}100%{transform:scale(1);letter-spacing:-.065em}}
+@keyframes kickerTrack{from{opacity:0;letter-spacing:.7em;transform:translateY(-14px)}to{opacity:1;letter-spacing:.35em;transform:translateY(0)}}
+@keyframes messageRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}\n.opening-message.message-change{animation:messageSwap .65s cubic-bezier(.2,.8,.2,1) both}\n@keyframes messageSwap{from{opacity:0;transform:translateY(12px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(max-width:700px){.opening-message{letter-spacing:.1em}.opening-message-meta{font-size:7px;letter-spacing:.12em}.opening-corner{font-size:6px}}
 /* Broadcast resilience and motion accessibility */
 @media(prefers-reduced-motion:reduce){.scene,.opening-sky,.opening-content,.opening-flash,.opening-rule{animation:none!important;transition:none!important}#opening{animation:openingExit .01s linear 0s forwards!important}.scene{transform:none!important}}
 #weatherMap .leaflet-tile{transition:opacity .25s ease}
@@ -164,7 +192,7 @@ body.preview #forecast-intro-play.visible,body.record #forecast-intro-play.visib
 <body class="broadcast">
 <div id="stage">
   <div id="scenery"><div class="scene active" id="sceneA"></div><div class="scene" id="sceneB"></div></div><div class="vignette"></div>
-  <div id="opening" aria-hidden="true"><div class="opening-sky"></div><div class="opening-content"><div class="opening-mark">✦</div><div class="opening-kicker">CROWRULES ENTERTAINMENT PRESENTS</div><div class="opening-title">FORECAST<br><em>OF THE WEEK</em></div><div class="opening-rule"></div><div class="opening-sub">TACOMA NIGHTS · THE SOUTH SOUND WEATHER REPORT</div></div><div class="opening-flash"></div></div>
+  <div id="opening" aria-hidden="true"><div class="opening-sky"></div><div class="opening-cloud cloud-one"></div><div class="opening-cloud cloud-two"></div><div class="opening-horizon"></div><div class="opening-radar"></div><div class="opening-particles"></div><div class="opening-content"><div class="opening-mark">✦</div><div class="opening-kicker">CROWRULES ENTERTAINMENT PRESENTS</div><div class="opening-title">FORECAST<br><em>OF THE WEEK</em></div><div class="opening-rule"></div><div class="opening-sub">TACOMA NIGHTS · THE SOUTH SOUND WEATHER REPORT</div><div class="opening-message" id="openingMessage">YOUR WEEK. YOUR WEATHER. YOUR SOUTH SOUND.</div><div class="opening-message-meta">LOCAL CONDITIONS · SEVEN-DAY OUTLOOK · CRTV WEATHER DESK</div></div><div class="opening-flash"></div><div class="opening-corner opening-corner-left">CRTV / WEATHER NETWORK</div><div class="opening-corner opening-corner-right">SOUTH SOUND · WASHINGTON</div></div>
   <audio id="forecast-intro-audio" preload="auto" src="https://crowrulesentertainment-oss.github.io/tacomanights/forecast.mp3"></audio>
   <button id="forecast-intro-play" type="button" aria-label="Play forecast intro">▶ PLAY FORECAST INTRO</button>
   <header class="topbar">
@@ -414,12 +442,16 @@ $('coverageStart').addEventListener('change',()=>{if(productionMode!=='playback'
 $('coverageEnd').addEventListener('change',()=>{if(productionMode!=='playback')$('weekRange').textContent=coverageLabel(dateInput('coverageStart'),dateInput('coverageEnd'))});
 $('mode').addEventListener('change',e=>{const mode=e.target.value;if(mode==='record'){document.body.className='record';setProductionMode('record');$('notice').style.display='block';return}if(mode==='playback'){loadSnapshot();$('notice').style.display='block';return}document.body.className=mode;setProductionMode('live');$('notice').style.display=mode==='preview'?'block':'none'});
 function finishForecastIntro(){const opening=$('opening');if(opening){opening.classList.add('finished');opening.setAttribute('aria-hidden','true')}const play=$('forecast-intro-play');if(play)play.classList.remove('visible')}
-function startForecastIntro(){const audio=$('forecast-intro-audio'),play=$('forecast-intro-play');if(!audio)return;
+function startForecastIntro(){const audio=$('forecast-intro-audio'),play=$('forecast-intro-play'),message=$('openingMessage');if(!audio)return;
+ const messages=['YOUR WEEK. YOUR WEATHER. YOUR SOUTH SOUND.','FROM TACOMA TO THE SOUTH SOUND — WE HAVE YOU COVERED.','SEVEN DAYS. ONE LOCAL OUTLOOK.','RAIN OR SHINE, STAY AHEAD OF THE FORECAST.','LIVE CONDITIONS. LOCAL PERSPECTIVE.','KNOW WHAT IS COMING. PLAN WHAT IS NEXT.','YOUR COMMUNITY. YOUR FORECAST.'];
+ let lastMessage=-1;
+ const syncMessage=()=>{if(!message||!Number.isFinite(audio.duration)||audio.duration<=0)return;const index=Math.min(messages.length-1,Math.floor((audio.currentTime/ audio.duration)*messages.length));if(index!==lastMessage){lastMessage=index;message.classList.remove('message-change');void message.offsetWidth;message.textContent=messages[index];message.classList.add('message-change')}};
+ audio.addEventListener('timeupdate',syncMessage);
  audio.addEventListener('ended',finishForecastIntro,{once:true});
  audio.addEventListener('error',()=>{if(play){play.textContent='INTRO AUDIO UNAVAILABLE';play.classList.add('visible')}},{once:true});
  const attempt=audio.play();
- if(attempt&&typeof attempt.then==='function')attempt.then(()=>{if(play)play.classList.remove('visible')}).catch(()=>{if(play){play.textContent='▶ PLAY FORECAST INTRO';play.classList.add('visible')}});
- if(play)play.addEventListener('click',()=>{audio.play().then(()=>play.classList.remove('visible')).catch(()=>{play.textContent='AUDIO COULD NOT START'})});
+ if(attempt&&typeof attempt.then==='function')attempt.then(()=>{if(play)play.classList.remove('visible');syncMessage()}).catch(()=>{if(play){play.textContent='▶ PLAY FORECAST INTRO';play.classList.add('visible')}});
+ if(play)play.addEventListener('click',()=>{audio.play().then(()=>{play.classList.remove('visible');syncMessage()}).catch(()=>{play.textContent='AUDIO COULD NOT START'})});
 }
 startForecastIntro();initWeatherMap();loadRadar();radarRefreshTimer=setInterval(()=>{if(productionMode!=='playback')loadRadar()},10*60*1000);
 if(new URLSearchParams(location.search).get('mode')==='preview'){document.body.className='preview';$('mode').value='preview';$('notice').style.display='block'}
