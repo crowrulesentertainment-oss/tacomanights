@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tacoma Nights | Weekly Lineup — Cinematic Sports Intro</title>
+<style>
+:root{--cyan:#10d9ff;--lime:#a5ff19;--ink:#020711;--white:#f7fbff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+#intro{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:#020711;transform-origin:top left;opacity:1;transition:opacity 1.35s ease}
+#world{position:absolute;inset:-3%;background-size:cover;background-position:center;filter:saturate(1.18) contrast(1.12);transform:scale(1.04);transition:background-image .6s ease}
+#world:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,5,15,.86),rgba(0,5,15,.24) 48%,rgba(0,5,15,.78)),linear-gradient(0deg,rgba(0,4,12,.85),transparent 48%,rgba(0,4,12,.48))}
+#grain{position:absolute;inset:-50%;z-index:5;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");animation:grain .25s steps(2) infinite}
+#scan{position:absolute;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.025) 5px,transparent 6px);mix-blend-mode:screen}
+.beam{position:absolute;z-index:2;top:-25%;bottom:-25%;width:5px;background:linear-gradient(transparent,var(--cyan),white,var(--lime),transparent);filter:blur(2px);box-shadow:0 0 34px 12px rgba(16,217,255,.28);transform:skewX(-18deg);animation:beam 7s ease-in-out infinite}
+.beam.one{left:13%}.beam.two{right:18%;animation-delay:2.5s;opacity:.65}
+#flash{position:absolute;inset:0;z-index:8;background:white;opacity:0;pointer-events:none}
+#content{position:absolute;z-index:6;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:90px 140px}
+.kicker{font-size:24px;font-weight:900;letter-spacing:12px;text-transform:uppercase;color:var(--cyan);text-shadow:0 0 22px rgba(16,217,255,.7);opacity:0;transform:translateY(24px);transition:all .7s ease}
+.headline{margin:25px 0 0;font-size:112px;line-height:.88;letter-spacing:-5px;font-weight:1000;font-style:italic;text-transform:uppercase;text-shadow:0 8px 28px #000;opacity:0;transform:translateY(35px) scale(.97);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.headline .accent{color:var(--lime);text-shadow:0 0 30px rgba(165,255,25,.42),0 8px 28px #000}
+.subline{margin-top:30px;font-size:27px;font-weight:900;letter-spacing:6px;text-transform:uppercase;text-shadow:0 3px 16px #000;opacity:0;transform:translateY(20px);transition:all .8s ease .12s}
+#content.show .kicker,#content.show .headline,#content.show .subline{opacity:1;transform:translateY(0) scale(1)}
+#content.brand .headline{font-size:105px}
+#brandmark{position:absolute;top:58px;left:72px;z-index:7;font-size:22px;font-weight:1000;font-style:italic;letter-spacing:1px;text-transform:uppercase;text-shadow:0 3px 12px #000}
+#brandmark span{color:var(--lime)}
+#bottomline{position:absolute;left:72px;right:72px;bottom:54px;z-index:7;display:flex;align-items:center;gap:18px;font-size:13px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:#e7f7ff}
+#bottomline:before{content:"";height:3px;flex:1;background:linear-gradient(90deg,var(--cyan),var(--lime),transparent);box-shadow:0 0 14px var(--cyan)}
+#bottomline:after{content:"";height:3px;flex:1;background:linear-gradient(90deg,transparent,var(--lime),var(--cyan));box-shadow:0 0 14px var(--cyan)}
+#progress{position:absolute;left:0;bottom:0;height:7px;width:0;z-index:10;background:linear-gradient(90deg,var(--cyan),white,var(--lime));box-shadow:0 0 20px var(--cyan)}
+#start{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,rgba(1,8,22,.45),rgba(0,0,0,.88));transition:opacity .5s ease}
+#start.hidden{opacity:0;pointer-events:none}
+#start button{border:2px solid var(--lime);padding:22px 42px;background:rgba(1,10,24,.88);color:white;font-size:24px;font-weight:1000;letter-spacing:4px;text-transform:uppercase;cursor:pointer;box-shadow:0 0 30px rgba(16,217,255,.45),inset 0 0 24px rgba(165,255,25,.1);transform:skewX(-7deg)}
+#start button:hover{background:rgba(8,35,53,.96);box-shadow:0 0 42px rgba(165,255,25,.45)}
+#status{position:absolute;right:72px;top:62px;z-index:7;font-size:13px;letter-spacing:3px;color:#d8efff;text-transform:uppercase;text-align:right}
+#status strong{display:block;color:var(--lime);font-size:16px;margin-top:7px}
+@keyframes beam{0%,100%{transform:translateX(-80px) skewX(-18deg);opacity:.25}50%{transform:translateX(90px) skewX(-18deg);opacity:.85}}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+@keyframes drift{from{transform:scale(1.04) translateX(-.4%)}to{transform:scale(1.13) translateX(.5%)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div id="world"></div><div class="beam one"></div><div class="beam two"></div><div id="scan"></div><div id="grain"></div><div id="flash"></div>
+  <div id="brandmark">SODA <span>&amp;</span> SPORTS UNITED</div>
+  <div id="status">TACOMA NIGHTS<strong>SPORTS • CULTURE • COMMUNITY</strong></div>
+  <main id="content">
+    <div class="kicker" id="kicker">The passion. The people. The game.</div>
+    <h1 class="headline" id="headline">MORE THAN<br><span class="accent">A GAME.</span></h1>
+    <div class="subline" id="subline">West Coast energy • Northwest pride</div>
+  </main>
+  <div id="bottomline">One passion. Every sport. Every fan.</div>
+  <div id="progress"></div>
+  <div id="start"><button id="startButton">▶ &nbsp; Start the show</button></div>
+  <audio id="theme" preload="auto" playsinline>
+    <source src="https://crowrulesentertainment-oss.github.io/tacomanights/weeklylineup.mp3" type="audio/mpeg">
+  </audio>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('intro'), world=document.getElementById('world'), content=document.getElementById('content');
+ const kicker=document.getElementById('kicker'), headline=document.getElementById('headline'), subline=document.getElementById('subline');
+ const audio=document.getElementById('theme'), start=document.getElementById('start'), progress=document.getElementById('progress'), flash=document.getElementById('flash');
+ const scenes=[
+  {at:0,bg:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2200&q=90",k:"Under the lights",h:"THE GAME<br>IS <span class='accent'>ALIVE.</span>",s:"Every city. Every team. Every fan."},
+  {at:.15,bg:"https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=2200&q=90",k:"Football • intensity • impact",h:"BRING THE<br><span class='accent'>ENERGY.</span>",s:"Big plays. Big moments. All in."},
+  {at:.31,bg:"https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=2200&q=90",k:"Baseball • tradition • summer nights",h:"FROM FIRST<br>PITCH TO <span class='accent'>FINAL OUT.</span>",s:"The stories go beyond the scoreboard."},
+  {at:.47,bg:"https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=2200&q=90",k:"Basketball • speed • heart",h:"HEART OF<br>THE <span class='accent'>HUSTLE.</span>",s:"The court. The crowd. The moment."},
+  {at:.62,bg:"https://images.unsplash.com/photo-1515703407324-5f753afd8be8?auto=format&fit=crop&w=2200&q=90",k:"Hockey • grit • glory",h:"PLAY WITH<br><span class='accent'>PURPOSE.</span>",s:"Every shift brings a new story."},
+  {at:.76,bg:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2200&q=90",k:"Fans make the game",h:"ONE CROWD.<br><span class='accent'>ONE COMMUNITY.</span>",s:"From the West Coast to the Pacific Northwest."},
+  {at:.88,bg:"https://images.unsplash.com/photo-1471295253337-3ceaaedca402?auto=format&fit=crop&w=2200&q=90",k:"Soda & Sports United • Tacoma Nights",h:"THE WEEKLY<br><span class='accent'>LINEUP.</span>",s:"Beyond the scoreboard. Into the conversation."}
+ ];
+ let active=-1,started=false,ended=false,raf=0;
+ function fit(){const scale=Math.min(innerWidth/1920,innerHeight/1080);root.style.transform='scale('+scale+')';root.style.left=((innerWidth-1920*scale)/2)+'px';root.style.top=((innerHeight-1080*scale)/2)+'px'}
+ addEventListener('resize',fit);fit();
+ function showScene(index,hard=false){
+  if(index===active)return;active=index;const s=scenes[index];
+  flash.animate([{opacity:0},{opacity:.72,offset:.12},{opacity:0}],{duration:520,easing:'ease-out'});
+  world.style.backgroundImage='url("'+s.bg+'")';
+  content.classList.remove('show');content.classList.toggle('brand',index===6);
+  setTimeout(()=>{kicker.textContent=s.k;headline.innerHTML=s.h;subline.textContent=s.s;content.classList.add('show')},hard?0:180);
+ }
+ function tick(){
+  if(!started||ended)return;
+  const d=audio.duration, t=audio.currentTime;
+  if(Number.isFinite(d)&&d>0){
+   const ratio=Math.min(1,t/d);progress.style.width=(ratio*100)+'%';
+   let idx=0;for(let i=0;i<scenes.length;i++){if(ratio>=scenes[i].at)idx=i}
+   showScene(idx);
+  }
+  raf=requestAnimationFrame(tick);
+ }
+ async function play(){
+  if(started)return;
+  try{await audio.play();started=true;start.classList.add('hidden');showScene(0,true);cancelAnimationFrame(raf);tick()}
+  catch(e){start.classList.remove('hidden');document.getElementById('startButton').textContent='Tap to play intro';}
+ }
+ audio.addEventListener('ended',()=>{
+  ended=true;cancelAnimationFrame(raf);progress.style.width='100%';
+  kicker.textContent='Soda & Sports United';headline.innerHTML='THE WEEKLY<br><span class="accent">LINEUP.</span>';subline.textContent='Now let’s get into the game.';
+  content.classList.add('show');setTimeout(()=>{root.style.opacity='0';setTimeout(()=>{root.style.display='none';document.body.style.background='transparent';document.dispatchEvent(new Event('weeklylineup:intro-ended'))},1400)},850);
+ });
+ audio.addEventListener('error',()=>{document.getElementById('startButton').textContent='Audio unavailable — retry';start.classList.remove('hidden')});
+ document.getElementById('startButton').addEventListener('click',play);
+ // Try autoplay for OBS/Streamlabs browser sources; user gesture fallback remains visible if blocked.
+ if(new URLSearchParams(location.search).get('autoplay')!=='0')play();
+})();
+</script>
+</body>
+</html>
