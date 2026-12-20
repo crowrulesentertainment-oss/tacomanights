@@ -59,6 +59,7 @@
     function onPlayerState(event){
       // A playlist remains in its own sequence until its final item finishes.
       if(event.data===0){
+        const loadedPlaylist=player.getPlaylist()||[];if(loadedPlaylist.length)playlistIds=loadedPlaylist;
         if(playlistIds.length){
           const current=player.getPlaylistIndex();
           if(current>=0&&current<playlistIds.length-1)return;
@@ -68,7 +69,7 @@
       }
     }
     window.onYouTubeIframeAPIReady=()=>{
-      player=new YT.Player("youtube-player",{events:{onReady:()=>{apiReady=true;loadCurrent()},onStateChange:onPlayerState,onError:e=>console.warn("YouTube player error",e.data)}});
+      player=new YT.Player("youtube-player",{playerVars:{autoplay:1,mute:1,playsinline:1,controls:1,rel:0},events:{onReady:()=>{apiReady=true;loadCurrent()},onStateChange:onPlayerState,onError:e=>console.warn("YouTube player error",e.data)}});
     };
     const api=document.createElement("script");api.src="https://www.youtube.com/iframe_api";document.head.appendChild(api);
     async function loadCurrent(force=false){
