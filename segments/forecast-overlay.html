@@ -123,6 +123,16 @@ body.playback #status{color:#f0d7a4}
 #coverageBadge{position:absolute;left:50%;bottom:6.2%;transform:translateX(-50%);z-index:5;color:#f0d7a4;font-size:9px;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 2px 8px #000;white-space:nowrap}
 body.broadcast #coverageBadge{display:none}
 body.playback #coverageBadge{display:block}
+
+/* Active National Weather Service alert ribbon */
+#alertBanner{position:absolute;left:3.1%;right:3.1%;top:9.2%;z-index:8;display:none;align-items:center;gap:12px;min-height:34px;padding:8px 13px;background:linear-gradient(90deg,rgba(112,24,34,.96),rgba(54,15,24,.91));border:1px solid rgba(255,190,170,.7);box-shadow:0 8px 24px #0007;color:#fff;font-size:10px;letter-spacing:.06em}
+#alertBanner.visible{display:flex}
+#alertBanner .alert-tag{flex:none;font-size:9px;font-weight:950;letter-spacing:.16em;color:#ffe0b8}
+#alertBanner .alert-copy{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+#alertBanner.watch{background:linear-gradient(90deg,rgba(105,69,20,.96),rgba(50,35,17,.92));border-color:rgba(245,210,130,.7)}
+#alertBanner.advisory{background:linear-gradient(90deg,rgba(24,65,91,.96),rgba(10,31,48,.92));border-color:rgba(145,213,240,.7)}
+@media(max-width:700px){#alertBanner{top:8.5%;font-size:8px;padding:6px 8px;gap:7px}#alertBanner .alert-tag{font-size:8px}}
+
 </style>
 </head>
 <body class="broadcast">
@@ -161,6 +171,7 @@ body.playback #coverageBadge{display:block}
     </div>
     <div class="headline"><span>WHAT TO WATCH THIS WEEK</span><strong id="headline">Your forecast is loading.</strong></div>
   </section>
+  <div id="alertBanner" role="status" aria-live="polite"><span class="alert-tag">NWS ALERT</span><span class="alert-copy" id="alertText"></span></div>
   <div id="status">WEATHER DATA: NATIONAL WEATHER SERVICE · CRTV</div>
   <div id="coverageBadge"></div>
   <footer class="bottombar"><div class="bottom-left">YOUR CITY. YOUR WEATHER. <span>YOUR WEEK.</span></div><div class="bottom-right"><span class="live-dot"></span>LIVE FORECAST · TACOMA NIGHTS</div></footer>
@@ -190,13 +201,13 @@ let lastRenderedSnapshot=null;
 const dateInput=id=>$(id)?.value||'';
 function coverageLabel(start,end){const a=new Date(start+'T12:00:00'),b=new Date(end+'T12:00:00');if(!start||!end||Number.isNaN(+a)||Number.isNaN(+b)||b<a)return 'Select a valid coverage period';return new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(a)+' — '+new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',year:'numeric'}).format(b)}
 function setProductionMode(mode){productionMode=mode;document.body.classList.remove('record','playback');if(mode==='record')document.body.classList.add('record');if(mode==='playback')document.body.classList.add('playback');$('productionStatus').textContent=mode==='live'?'LIVE PREVIEW · Weather refreshes automatically.':mode==='record'?'RECORD MODE · Save a fixed snapshot after the forecast has been refreshed.':'PLAYBACK MODE · Showing the saved snapshot; live weather updates are paused.';$('bottom-right')?.classList.toggle('playback-label',mode==='playback')}
-function captureSnapshot(){return {version:1,savedAt:new Date().toISOString(),location:$('place').textContent,temperature:$('temperature').textContent,condition:$('condition').textContent,feels:$('feels').textContent,wind:$('wind').textContent,humidity:$('humidity').textContent,precip:$('precip').textContent,visibility:$('visibility').textContent,sunline:$('sunline').textContent,days:$('days').innerHTML,headline:$('headline').textContent,weekRange:$('weekRange').textContent,scene:activeScene,coverageStart:dateInput('coverageStart'),coverageEnd:dateInput('coverageEnd')}}
+function captureSnapshot(){return {version:1,savedAt:new Date().toISOString(),location:$('place').textContent,temperature:$('temperature').textContent,condition:$('condition').textContent,feels:$('feels').textContent,wind:$('wind').textContent,humidity:$('humidity').textContent,precip:$('precip').textContent,visibility:$('visibility').textContent,sunline:$('sunline').textContent,days:$('days').innerHTML,headline:$('headline').textContent,weekRange:$('weekRange').textContent,alertText:$('alertText').textContent,scene:activeScene,coverageStart:dateInput('coverageStart'),coverageEnd:dateInput('coverageEnd')}}
 function validSnapshot(s){return !!s&&s.version===1&&typeof s.savedAt==='string'&&typeof s.location==='string'&&typeof s.temperature==='string'&&typeof s.condition==='string'&&typeof s.days==='string'&&typeof s.headline==='string'&&typeof s.coverageStart==='string'&&typeof s.coverageEnd==='string'&&s.coverageEnd>=s.coverageStart&&['rain','storm','snow','clear','fog','cloud'].includes(s.scene)}
 function safeDaysMarkup(markup){const parsed=new DOMParser().parseFromString('<div>'+markup+'</div>','text/html'),root=parsed.body.firstElementChild;return Array.from(root.children).filter(el=>el.classList.contains('day')).map(el=>{const name=el.querySelector('.day-name')?.textContent||'—',icon=el.querySelector('.day-icon')?.textContent||'◌',temps=el.querySelector('.day-temps')?.childNodes[0]?.textContent||'—',small=el.querySelector('.day-temps small')?.textContent||'';return '<div class="day"><span class="day-name">'+name.replace(/[<>]/g,'')+'</span><span class="day-icon">'+icon.replace(/[<>]/g,'')+'</span><span class="day-temps">'+temps.replace(/[<>]/g,'')+'<small>'+small.replace(/[<>]/g,'')+'</small></span></div>'}).join('')}
 function exportSnapshot(){let snap;try{snap=JSON.parse(localStorage.getItem(SNAPSHOT_KEY)||'null')}catch(e){}if(!validSnapshot(snap)){$('productionStatus').textContent='Save a valid snapshot before exporting.';return}const blob=new Blob([JSON.stringify(snap,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-forecast-'+snap.coverageStart+'-to-'+snap.coverageEnd+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('productionStatus').textContent='SNAPSHOT EXPORTED · Keep this JSON with the episode project.'}
 function importSnapshot(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const snap=JSON.parse(String(reader.result));if(!validSnapshot(snap))throw new Error('Snapshot format or coverage dates are invalid.');snap.days=safeDaysMarkup(snap.days);localStorage.setItem(SNAPSHOT_KEY,JSON.stringify(snap));$('productionStatus').textContent='SNAPSHOT IMPORTED · '+(snap.coverageLabel||coverageLabel(snap.coverageStart,snap.coverageEnd));loadSnapshot()}catch(e){$('productionStatus').textContent='IMPORT FAILED · '+e.message}};reader.onerror=()=>$('productionStatus').textContent='Could not read that snapshot file.';reader.readAsText(file)}
 function saveSnapshot(){const start=dateInput('coverageStart'),end=dateInput('coverageEnd');if(!start||!end||end<start){$('productionStatus').textContent='Choose a valid start and end date before saving.';return}const snap=captureSnapshot();snap.coverageLabel=coverageLabel(start,end);try{localStorage.setItem(SNAPSHOT_KEY,JSON.stringify(snap));$('productionStatus').textContent='SNAPSHOT SAVED · '+snap.coverageLabel+' · '+new Date(snap.savedAt).toLocaleDateString();setProductionMode('record')}catch(e){$('productionStatus').textContent='Could not save snapshot in this browser. Check storage permissions.';console.error(e)}}
-function loadSnapshot(){let snap;try{snap=JSON.parse(localStorage.getItem(SNAPSHOT_KEY)||'null')}catch(e){snap=null}if(!validSnapshot(snap)){$('productionStatus').textContent='No valid forecast snapshot found. Save or import one first.';return}setProductionMode('playback');$('place').textContent=snap.location;$('temperature').textContent=snap.temperature;$('condition').textContent=snap.condition;$('feels').textContent=snap.feels;$('wind').textContent=snap.wind;$('humidity').textContent=snap.humidity;$('precip').textContent=snap.precip;$('visibility').textContent=snap.visibility;$('sunline').textContent=snap.sunline;$('days').innerHTML=safeDaysMarkup(snap.days);$('headline').textContent=snap.headline;$('weekRange').textContent=snap.coverageLabel||snap.weekRange;$('coverageBadge').textContent='RECORDED FORECAST · '+(snap.coverageLabel||coverageLabel(snap.coverageStart,snap.coverageEnd));$('status').textContent='RECORDED FORECAST · '+new Date(snap.savedAt).toLocaleDateString()+' · CRTV';$('coverageStart').value=snap.coverageStart||'2026-12-19';$('coverageEnd').value=snap.coverageEnd||'2026-12-25';setScene(snap.scene||'cloud',true);$('productionStatus').textContent='PLAYBACK · Snapshot saved '+new Date(snap.savedAt).toLocaleString()+' · No live requests will change this graphic.'}
+function loadSnapshot(){let snap;try{snap=JSON.parse(localStorage.getItem(SNAPSHOT_KEY)||'null')}catch(e){snap=null}if(!validSnapshot(snap)){$('productionStatus').textContent='No valid forecast snapshot found. Save or import one first.';return}setProductionMode('playback');$('place').textContent=snap.location;$('temperature').textContent=snap.temperature;$('condition').textContent=snap.condition;$('feels').textContent=snap.feels;$('wind').textContent=snap.wind;$('humidity').textContent=snap.humidity;$('precip').textContent=snap.precip;$('visibility').textContent=snap.visibility;$('sunline').textContent=snap.sunline;$('days').innerHTML=safeDaysMarkup(snap.days);$('headline').textContent=snap.headline;$('weekRange').textContent=snap.coverageLabel||snap.weekRange;setAlertBanner(snap.alertText||'');$('coverageBadge').textContent='RECORDED FORECAST · '+(snap.coverageLabel||coverageLabel(snap.coverageStart,snap.coverageEnd));$('status').textContent='RECORDED FORECAST · '+new Date(snap.savedAt).toLocaleDateString()+' · CRTV';$('coverageStart').value=snap.coverageStart||'2026-12-19';$('coverageEnd').value=snap.coverageEnd||'2026-12-25';setScene(snap.scene||'cloud',true);$('productionStatus').textContent='PLAYBACK · Snapshot saved '+new Date(snap.savedAt).toLocaleString()+' · No live requests will change this graphic.'}
 
 let activeLocation={...fallback};
 
@@ -216,11 +227,32 @@ function dayName(date){return new Intl.DateTimeFormat(undefined,{weekday:'short'
 
 function showNotice(){if(new URLSearchParams(location.search).get('mode')==='preview')$('notice').style.display='block'}
 async function getJson(url){const r=await fetch(url,{headers:{'Accept':'application/geo+json'}});if(!r.ok)throw new Error('Weather service returned '+r.status);return r.json()}
+function setAlertBanner(message,severity){
+ const banner=$('alertBanner'),copy=$('alertText'),text=String(message||'').trim();
+ banner.classList.remove('visible','watch','advisory');
+ if(!text){copy.textContent='';return}
+ copy.textContent=text;banner.classList.add('visible');
+ if(severity==='Minor'||severity==='Moderate')banner.classList.add('watch');
+ if(severity==='Unknown')banner.classList.add('advisory');
+}
+async function loadWeatherAlerts(lat,lon){
+ try{
+  const data=await getJson('https://api.weather.gov/alerts/active?point='+encodeURIComponent(lat+','+lon));
+  const features=Array.isArray(data.features)?data.features:[];
+  if(!features.length){setAlertBanner('');return}
+  const rank={Extreme:0,Severe:1,Moderate:2,Minor:3,Unknown:4};
+  features.sort((a,b)=>(rank[a.properties?.severity]??5)-(rank[b.properties?.severity]??5));
+  const a=features[0].properties||{};
+  const title=[a.event,a.headline].filter(Boolean).join(' · ')||'Active weather alert for this area';
+  setAlertBanner(title+(features.length>1?' · +'+(features.length-1)+' additional alert'+(features.length>2?'s':''):''),a.severity);
+ }catch(error){console.warn('NWS alert feed unavailable.',error);setAlertBanner('');}
+}
 async function loadWeather(loc){
  activeLocation=loc;$('place').textContent=loc.name||'Your location';$('condition').textContent='Retrieving forecast…';
  try{
   const point=await getJson('https://api.weather.gov/points/'+loc.lat.toFixed(4)+','+loc.lon.toFixed(4));
   const p=point.properties, forecast=await getJson(p.forecast), periods=forecast.properties.periods||[];
+  loadWeatherAlerts(loc.lat,loc.lon);
   const hourlyUrl=p.forecastHourly, hourly=hourlyUrl?await getJson(hourlyUrl):null, now=(hourly?.properties?.periods||[])[0];
   const current=now||periods[0]||{};
   let observed=null;
