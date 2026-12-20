@@ -38,6 +38,44 @@
 @media(max-width:900px){.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.forecast-grid{grid-template-columns:1fr}.forecast-day{min-height:0}}
 
+
+/* Broadcast frame: live NWS data + portrait host video */
+.broadcast-frame{display:grid;grid-template-columns:minmax(245px,.9fr) minmax(250px,1.12fr) minmax(245px,.9fr);gap:12px;margin-top:28px;min-height:620px;padding:12px;background:linear-gradient(135deg,#182433,#070b12 55%,#321015);border:2px solid #9ba9b8;box-shadow:0 0 0 3px #8e1421,0 18px 55px #0009}
+.broadcast-panel{min-width:0;background:linear-gradient(180deg,#101b28,#050a10);border:1px solid #aab5c2;box-shadow:inset 0 0 22px #0009;overflow:hidden}
+.broadcast-panel>h3{margin:0;padding:17px 12px;text-align:center;font-size:1rem;letter-spacing:.12em;color:#fff;background:linear-gradient(100deg,#4b0710,#c0182b 50%,#4b0710);border-bottom:2px solid #e5b75e}
+.frame-date{text-align:center;color:#f2c878;font-size:.72rem;font-weight:900;letter-spacing:.12em;padding:10px 8px;margin:0;border-bottom:1px solid #ffffff26}
+.broadcast-frame .forecast-grid{display:flex;flex-direction:column;gap:0;margin:0}
+.broadcast-frame .forecast-day{display:grid;grid-template-columns:82px minmax(0,1fr);gap:2px 9px;align-items:center;min-height:66px;padding:8px 12px;border:0;border-bottom:1px solid #ffffff20;border-radius:0;background:transparent}
+.broadcast-frame .forecast-day .day{grid-row:1/4;color:#f2c878;font-size:.72rem;letter-spacing:.06em}
+.broadcast-frame .forecast-day .symbol{grid-column:2;grid-row:1;font-size:1.15rem;margin:0}
+.broadcast-frame .forecast-day h3{grid-column:2;grid-row:2;font-size:.83rem;margin:0}
+.broadcast-frame .forecast-day .temps{grid-column:2;grid-row:3;font-size:.86rem;color:#fff}
+.broadcast-frame .forecast-day p{display:none}
+.frame-footnote{text-align:center;color:#aebbc8;font-size:.66rem;letter-spacing:.12em;padding:12px 8px}
+.broadcast-video{display:grid;place-items:center;min-height:590px;padding:10px;background:linear-gradient(135deg,#5e101b,#080d15 18%,#080d15 82%,#5e101b);border:2px solid #d4b36d;box-shadow:0 0 18px #e4a94755,inset 0 0 18px #000}
+.video-safe{width:min(100%,340px);height:100%;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:18px 10px;text-align:center;border:1px dashed #ffffff35;background:linear-gradient(180deg,#ffffff05,transparent 65%,#0008);color:#fff}
+.video-kicker{font-size:.66rem;letter-spacing:.2em;color:#f2c878;font-weight:900}
+.video-safe strong{font-size:.95rem;letter-spacing:.08em}
+.video-safe>span:last-child{font-size:.72rem;color:#c5d0da}
+.weather-desk{padding-bottom:12px}
+.desk-feature{display:flex;gap:12px;align-items:center;padding:20px 14px;border-bottom:1px solid #ffffff24}
+.desk-icon{font-size:2.5rem}
+.desk-feature small{display:block;color:#f2c878;font-size:.62rem;letter-spacing:.1em;font-weight:900}
+.desk-feature strong{display:block;font-size:1.05rem;margin:6px 0}
+.desk-feature p{margin:0;color:#c2ced9;font-size:.82rem}
+.desk-stat{display:flex;justify-content:space-between;gap:10px;padding:14px;border-bottom:1px solid #ffffff20;font-size:.72rem}
+.desk-stat span{color:#aebbc8;letter-spacing:.08em;font-weight:900}
+.desk-stat strong{text-align:right;color:#fff}
+.desk-alerts{padding:15px 13px}
+.desk-alerts h4{font-size:.78rem;letter-spacing:.08em;margin:0 0 10px;color:#f2c878}
+.desk-alerts .alert-item{padding:10px 0}
+.desk-alerts .alert-item p{font-size:.76rem}
+.desk-alerts .alert-empty{font-size:.8rem}
+.desk-source{margin:8px 13px 0;padding:12px;border-top:1px solid #ffffff24;text-align:center;font-size:.65rem;line-height:1.8;letter-spacing:.1em;color:#aebbc8}
+.desk-source a{color:var(--sky);font-weight:900;text-decoration:none}
+@media(max-width:900px){.broadcast-frame{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.broadcast-video{grid-column:1/-1;grid-row:1;min-height:560px}.video-safe{min-height:520px}.broadcast-panel{min-width:0}}
+@media(max-width:560px){.broadcast-frame{grid-template-columns:1fr;padding:8px}.broadcast-video{grid-column:auto;grid-row:auto;min-height:560px}.video-safe{min-height:520px}.broadcast-frame .forecast-day{grid-template-columns:90px minmax(0,1fr)}}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas>
@@ -49,9 +87,27 @@
 <section class="live-weather" id="live-outlook" aria-labelledby="live-title">
  <div class="section-inner">
   <div class="live-head"><div><p class="eyebrow">OFFICIAL LIVE DATA · NATIONAL WEATHER SERVICE</p><h2 id="live-title">THE LATEST OUTLOOK.</h2><p class="live-status" id="weather-status" role="status" aria-live="polite">Loading the latest Tacoma forecast…</p></div><button class="refresh-btn" id="refresh-weather" type="button">↻ REFRESH FORECAST</button></div>
-  <div id="forecast-grid" class="forecast-grid" aria-live="polite"><article class="forecast-day"><div class="day">TACOMA</div><p>Retrieving the latest official forecast…</p></article></div>
+  <div class="broadcast-frame" aria-label="Live Tacoma weather broadcast frame">
+   <section class="broadcast-panel outlook-panel" aria-labelledby="frame-outlook-title">
+    <h3 id="frame-outlook-title">SOUTH SOUND OUTLOOK</h3>
+    <p class="frame-date" id="frame-date">LIVE 7-DAY FORECAST</p>
+    <div id="forecast-grid" class="forecast-grid" aria-live="polite"><article class="forecast-day"><div class="day">TACOMA</div><p>Retrieving the latest official forecast…</p></article></div>
+    <p class="frame-footnote">TACOMA · PIERCE COUNTY · 253</p>
+   </section>
+   <div class="broadcast-video" aria-label="Vertical video area reserved for Forecast of the Week host Triton Peterson">
+    <div class="video-safe"><span class="video-kicker">TACOMA NIGHTS</span><strong>FORECAST OF THE WEEK</strong><span>Vertical video from Triton Peterson</span></div>
+   </div>
+   <aside class="broadcast-panel weather-desk" aria-labelledby="weather-desk-title">
+    <h3 id="weather-desk-title">WEATHER DESK</h3>
+    <div class="desk-feature"><span class="desk-icon" id="desk-icon" aria-hidden="true">🌦️</span><div><small>RIGHT NOW / NEXT PERIOD</small><strong id="desk-condition">Loading conditions…</strong><p id="desk-temp">Temperature details loading</p></div></div>
+    <div class="desk-stat"><span>WIND</span><strong id="desk-wind">Updating…</strong></div>
+    <div class="desk-stat"><span>PRECIPITATION</span><strong id="desk-rain">Updating…</strong></div>
+    <div class="desk-alerts"><h4>ACTIVE WEATHER ALERTS</h4><div id="alerts-content" class="alert-empty" role="status" aria-live="polite">Checking official alerts…</div></div>
+    <div class="desk-source">OFFICIAL SOURCE<br><a href="https://www.weather.gov/sew/" target="_blank" rel="noopener noreferrer">NATIONAL WEATHER SERVICE ↗</a></div>
+   </aside>
+  </div>
   <div class="live-meta" id="weather-meta">Forecast location: Tacoma, Washington · Data supplied by the National Weather Service.</div>
-  <div class="alerts-panel" aria-labelledby="alerts-title"><h3 id="alerts-title">ACTIVE WEATHER ALERTS</h3><div id="alerts-content" class="alert-empty" role="status" aria-live="polite">Checking for active alerts for this location…</div></div>
+
   <a class="weather-link" href="https://www.weather.gov/sew/" target="_blank" rel="noopener noreferrer">↗ NATIONAL WEATHER SERVICE · SEATTLE / SOUTH SOUND OFFICE</a>
  </div>
 </section>
@@ -114,6 +170,12 @@
     day.periods.push(period);
    });
    const days = grouped.slice(0,7);
+   const frameDate = document.getElementById('frame-date');
+   if (frameDate && days.length) {
+    const first = new Date(days[0].date), last = new Date(days[days.length-1].date);
+    const fmt = d => new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric'}).format(d);
+    frameDate.textContent = fmt(first).toUpperCase() + ' – ' + fmt(last).toUpperCase() + ' · LIVE OUTLOOK';
+   }
    grid.innerHTML = days.map(day => {
     const daytime = day.periods.find(x => x.isDaytime) || day.periods[0];
     const nighttime = day.periods.find(x => !x.isDaytime);
@@ -124,6 +186,18 @@
     const detail = daytime.shortForecast || daytime.detailedForecast || 'See the official forecast for details.';
     return '<article class="forecast-day"><div class="day">'+safe(label)+'</div><div class="symbol" aria-hidden="true">'+iconFor(detail)+'</div><h3>'+safe(daytime.shortForecast || 'Forecast')+'</h3><div class="temps">'+safe(temp)+' <small>F</small></div><p>'+safe(detail)+'</p>'+(nighttime ? '<p><strong>Night:</strong> '+safe(nighttime.shortForecast || 'See details')+'</p>' : '')+'</article>';
    }).join('');
+   const current = periods[0] || {};
+   const nextTemp = current.temperature != null ? current.temperature + '°' + (current.temperatureUnit || 'F') : 'Not available';
+   const deskCondition = document.getElementById('desk-condition');
+   const deskTemp = document.getElementById('desk-temp');
+   const deskIcon = document.getElementById('desk-icon');
+   const deskWind = document.getElementById('desk-wind');
+   const deskRain = document.getElementById('desk-rain');
+   if (deskCondition) deskCondition.textContent = current.shortForecast || 'Forecast details unavailable';
+   if (deskTemp) deskTemp.textContent = (current.name || 'Next period') + ' · ' + nextTemp;
+   if (deskIcon) deskIcon.textContent = iconFor(current.shortForecast || '');
+   if (deskWind) deskWind.textContent = current.windSpeed ? current.windSpeed + ' ' + (current.windDirection || '') : 'Not reported';
+   if (deskRain) deskRain.textContent = current.probabilityOfPrecipitation && current.probabilityOfPrecipitation.value != null ? current.probabilityOfPrecipitation.value + '% chance' : 'Not specified';
    const updated = new Date(forecast.properties.updated || Date.now());
    status.textContent = 'Live outlook loaded · ' + new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short'}).format(updated);
    meta.textContent = 'Forecast for Tacoma, Washington · NWS forecast periods · Temperatures in °F · Last data update: ' + updated.toLocaleString() + '. Forecasts can change; check official alerts before travel or outdoor activities.';
@@ -149,6 +223,9 @@
  }
  refresh.addEventListener('click', load);
  load();
+ // Refresh the live NWS frame every 30 minutes and when viewers return to the tab.
+ window.setInterval(() => { if (!document.hidden) load(); }, 30 * 60 * 1000);
+ document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 })();
 </script>
 
