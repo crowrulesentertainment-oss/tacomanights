@@ -42,6 +42,34 @@ h1 span{display:block;color:var(--red2)}
 #endFade.show{animation:fadeEnd 2.2s ease forwards}
 #soundHint{position:absolute;z-index:12;right:clamp(20px,4vw,60px);bottom:clamp(28px,7vh,80px);color:#ffffff88;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity 1s}
 #broadcast:hover #soundHint{opacity:.65}
+
+/* Broadcast-grade cinematic graphics */
+#shot:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.10) 48%,transparent 57%);transform:translateX(-120%);pointer-events:none}
+#shot.enter:after{animation:lightSweep 1.5s .25s ease-out both}
+#content:before{content:"";position:absolute;left:7.2vw;top:22%;height:56%;width:2px;background:linear-gradient(transparent,var(--red2),var(--gold),transparent);box-shadow:0 0 22px #c52d4b99;transform:scaleY(0);transform-origin:center;transition:transform .8s .25s ease}
+#copy.show:before{transform:scaleY(1)}
+#copy{position:relative}
+#copy:after{content:"";position:absolute;left:0;bottom:-30px;width:min(440px,50vw);height:1px;background:linear-gradient(90deg,var(--red2),rgba(217,189,134,.7),transparent);transform:scaleX(0);transform-origin:left;transition:transform .9s .4s ease}
+#copy.show:after{transform:scaleX(1)}
+#sceneMark{position:absolute;right:clamp(28px,5vw,76px);top:clamp(75px,12vh,130px);z-index:5;text-align:right;color:#fff9;font-size:9px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;text-shadow:0 2px 14px #000}
+#sceneMark strong{display:block;margin-top:8px;color:var(--gold);font:700 clamp(18px,2vw,30px)/1 "Barlow Condensed",sans-serif;letter-spacing:.12em}
+#ambient{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#ambient:before,#ambient:after{content:"";position:absolute;width:55vw;height:55vw;border:1px solid #ffffff12;border-radius:50%;right:-25vw;top:-20vw;box-shadow:0 0 0 5vw #ffffff05,0 0 0 10vw #ffffff03;animation:orbit 24s linear infinite}
+#ambient:after{width:34vw;height:34vw;right:auto;left:-18vw;top:auto;bottom:-22vw;animation-duration:32s;animation-direction:reverse}
+#flare{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 80% 50%,rgba(197,45,75,.22),transparent 38%);opacity:0;transition:opacity .7s}
+#flare.on{opacity:1}
+#brandReveal:before{content:"";position:absolute;width:min(80vw,1000px);aspect-ratio:1;border:1px solid #d9bd8630;border-radius:50%;box-shadow:0 0 0 3vw #d9bd8608,0 0 0 8vw #d9bd8605;animation:brandOrbit 28s linear infinite}
+#brandReveal:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,#c52d4b88,#d9bd8688,transparent);box-shadow:0 0 32px #c52d4b55}
+.brand-overline,.brand-title,.brand-rule,.brand-tag{position:relative;z-index:1}
+.kicker{opacity:0;transform:translateX(-18px);transition:opacity .65s .1s,transform .65s .1s}
+#copy.show .kicker{opacity:1;transform:translateX(0)}
+h1{clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.7,0,.2,1)}
+#copy.show h1{clip-path:inset(0 0 0 0)}
+.subtitle{opacity:0;transform:translateY(12px);transition:opacity .6s .45s,transform .6s .45s}
+#copy.show .subtitle{opacity:1;transform:translateY(0)}
+@keyframes lightSweep{to{transform:translateX(120%)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes brandOrbit{to{transform:rotate(-360deg)}}
 @keyframes cameraMove{from{transform:scale(1.08) translate3d(0,0,0)}to{transform:scale(1.22) translate3d(-1.2%,-.7%,0)}}
 @keyframes fadeEnd{0%{opacity:0}35%{opacity:1}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){#shot.enter{animation:none;transform:scale(1.04)}*{transition-duration:.01ms!important}}
@@ -49,7 +77,7 @@ h1 span{display:block;color:var(--red2)}
 </head>
 <body>
 <div id="broadcast" aria-label="Tacoma Nights television show opening">
-<div id="shot"></div><div id="grade"></div><div id="content"><section id="copy"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="subtitle" id="subtitle"></p></section></div>
+<div id="shot"></div><div id="grade"></div><div id="ambient"></div><div id="flare"></div><div id="sceneMark">TACOMA NIGHTS<strong id="sceneNumber">01 / 08</strong></div><div id="content"><section id="copy"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="subtitle" id="subtitle"></p></section></div>
 <div id="brandReveal"><div class="brand-overline">CrowRules Entertainment presents</div><div class="brand-title">TACOMA<span>NIGHTS</span></div><div class="brand-rule"></div><div class="brand-tag">Your city · Your stories · Your world</div></div>
 <div id="endFade"></div><div id="grain"></div><div id="letterbox"></div><div id="soundHint">Television opening sequence · click to replay</div>
 </div>
@@ -65,18 +93,18 @@ const shots=[
 {image:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2400&q=90",kicker:"The games. The moments. The conversation.",title:"THE WEEKLY",accent:"LINEUP.",subtitle:"Soda & Sports United",time:4500},
 {image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",kicker:"Five perspectives. One community.",title:"THIS IS",accent:"TACOMA NIGHTS.",subtitle:"CrowRules Entertainment",time:5000}
 ];
-const shot=document.getElementById("shot"),copy=document.getElementById("copy"),brand=document.getElementById("brandReveal"),end=document.getElementById("endFade");
+const mark=document.getElementById("sceneNumber"),flare=document.getElementById("flare");\nconst shot=document.getElementById("shot"),copy=document.getElementById("copy"),brand=document.getElementById("brandReveal"),end=document.getElementById("endFade");
 const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle");
 let timers=[],started=false;
 const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id)};
 function clear(){timers.forEach(clearTimeout);timers=[]}
 function showScene(s){
 copy.classList.remove("show");shot.classList.add("out");
-later(()=>{shot.style.backgroundImage='url("'+s.image+'")';shot.classList.remove("out");shot.style.setProperty("--duration",s.time/1000+"s");shot.classList.remove("enter");void shot.offsetWidth;shot.classList.add("enter");kicker.textContent=s.kicker;title.innerHTML=s.title+'<span>'+s.accent+'</span>';subtitle.textContent=s.subtitle;copy.classList.add("show");},550);
+later(()=>{shot.style.backgroundImage='url("'+s.image+'")';shot.classList.remove("out");shot.style.setProperty("--duration",s.time/1000+"s");shot.classList.remove("enter");void shot.offsetWidth;shot.classList.add("enter");kicker.textContent=s.kicker;title.innerHTML=s.title+'<span>'+s.accent+'</span>';subtitle.textContent=s.subtitle;copy.classList.add("show");later(()=>flare.classList.remove("on"),420);},550);
 }
 function play(){
 clear();started=true;brand.classList.remove("show");end.classList.remove("show");let t=0;
-shots.forEach((s,i)=>{later(()=>showScene(s),t);t+=s.time;});
+shots.forEach((s,i)=>{later(()=>showScene(s,i),t);t+=s.time;});
 later(()=>{copy.classList.remove("show");shot.classList.add("out");},t-900);
 later(()=>{brand.classList.add("show");},t);
 later(()=>{brand.classList.remove("show");end.classList.add("show");},t+5600);
