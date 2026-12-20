@@ -30,6 +30,11 @@ h1 em{font-style:normal;color:var(--ice)}
 .lede{font-size:17px;line-height:1.55;color:#e3edf3;max-width:490px;margin:0}
 .photo-card{position:relative;margin-top:38px;height:280px;border:1px solid rgba(205,241,255,.52);box-shadow:0 22px 55px rgba(0,0,0,.32);overflow:hidden;background:#142c3c}
 .photo-card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.83) contrast(1.05);transition:opacity .8s ease}
+.photo-card:before{content:"";position:absolute;z-index:2;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--ice),rgba(69,201,238,.08));transform:scaleX(var(--progress,0));transform-origin:left;box-shadow:0 0 14px rgba(156,232,255,.7)}
+.story{transition:transform .35s ease,border-color .35s ease}
+.story:hover{transform:translateX(5px);border-left-color:#fff}
+.quote p{transition:opacity .4s ease}
+.question-index{color:var(--ice);font-weight:900;font-size:10px;letter-spacing:.2em;margin-bottom:10px}
 .photo-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(2,12,20,.9))}
 .photo-caption{position:absolute;z-index:1;left:22px;right:20px;bottom:20px}
 .photo-caption small{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--ice)}
@@ -81,7 +86,7 @@ h1 em{font-style:normal;color:var(--ice)}
    <div class="story"><div class="num">03 /</div><div><strong>What's Changing?</strong><small>Local issues, hopes, and ideas for the future.</small></div></div>
    <div class="story"><div class="num">04 /</div><div><strong>What's Next for Us?</strong><small>Your perspective helps tell the Tacoma story.</small></div></div>
   </div>
-  <div class="quote"><p>“A community is stronger when everyone has a chance to be heard.”</p><small>THE PEOPLE'S PERSPECTIVE • TACOMA NIGHTS</small></div>
+  <div class="quote"><div class="question-index">QUESTION OF THE MOMENT</div><p id="promptText">“What is one thing you would change to make our community better?”</p><small id="promptLabel">THE PEOPLE'S PERSPECTIVE • TACOMA NIGHTS</small></div>
   <div class="footer"><span>Speak up. Be heard.</span><b>The 253 has a voice.</b></div>
  </section>
  <div class="grain"></div>
@@ -95,11 +100,23 @@ h1 em{font-style:normal;color:var(--ice)}
   {src:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85',eyebrow:'YOUR COMMUNITY • YOUR VOICE',caption:'A closer look at the 253',place:'Tacoma • Pierce County • South Sound'},
   {src:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85',eyebrow:'COMMUNITY CONVERSATIONS',caption:'Different views. Shared home.',place:'Neighbors • Families • Friends'},
   {src:'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=85',eyebrow:'LOCAL PERSPECTIVES',caption:'What's happening in our community',place:'Stories from across the 253'},
-  {src:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85',eyebrow:'TACOMA • PIERCE COUNTY • SOUTH SOUND',caption:'What's next for the 253?,place:'Small businesses • Big heart'}
+  {src:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85',eyebrow:'TACOMA • PIERCE COUNTY • SOUTH SOUND',caption:'What comes next for the 253?',place:'Tacoma • Pierce County • South Sound'}
  ];
  let index=0;const photo=document.getElementById('leftPhoto');
+ const questions=[
+  "What is one thing you would change to make our community better?",
+  "What makes you proud to call the 253 home?",
+  "What is a local place more people should know about?",
+  "What do you want the next generation to experience here?",
+  "Who in your neighborhood deserves a thank-you?"
+ ];
+ let questionIndex=0;
  function nextSlide(){index=(index+1)%slides.length;const s=slides[index];photo.style.opacity='0';setTimeout(()=>{photo.src=s.src;document.getElementById('leftEyebrow').textContent=s.eyebrow;document.getElementById('leftCaption').textContent=s.caption;document.getElementById('locationLine').textContent=s.place;photo.style.opacity='1'},650)}
- setInterval(nextSlide,9000);
+ function nextQuestion(){questionIndex=(questionIndex+1)%questions.length;const p=document.getElementById('promptText');if(!p)return;p.style.opacity='0';setTimeout(()=>{p.textContent='“'+questions[questionIndex]+'”';p.style.opacity='1'},400)}
+ const photoCard=document.querySelector('.photo-card');let progressStart=performance.now();
+ function animateProgress(now){const elapsed=(now-progressStart)%9000;photoCard.style.setProperty('--progress',elapsed/9000);requestAnimationFrame(animateProgress)}
+ requestAnimationFrame(animateProgress);
+ setInterval(nextSlide,9000);setInterval(nextQuestion,7500);
 })();
 </script>
 </body>
