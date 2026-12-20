@@ -146,6 +146,11 @@ body.playback #coverageBadge{display:block}
 body.playback #weatherMap,body.playback #radarLegend,body.playback #mapCredit{display:none}
 body.preview #weatherMap{opacity:.94}
 .left .sunline{position:absolute;left:28px;right:28px;bottom:184px;min-height:22px}
+
+/* Broadcast resilience and motion accessibility */
+@media(prefers-reduced-motion:reduce){.scene,.opening-sky,.opening-content,.opening-flash,.opening-rule{animation:none!important;transition:none!important}#opening{animation:openingExit .01s linear 0s forwards!important}.scene{transform:none!important}}
+#weatherMap .leaflet-tile{transition:opacity .25s ease}
+#alertBanner[role="status"]{font-weight:800}
 </style>
 </head>
 <body class="broadcast">
@@ -214,7 +219,7 @@ body.preview #weatherMap{opacity:.94}
 const $=id=>document.getElementById(id);
 const fallback={lat:47.2529,lon:-122.4443,name:'Tacoma, Washington'};
 const SNAPSHOT_KEY='tacomaNightsForecastSnapshotV1';
-let weatherMap=null,baseMapLayer=null,radarLayer=null,radarFrames=[],radarTimer=null,radarFrameIndex=0,radarReady=false;
+let weatherMap=null,baseMapLayer=null,radarLayer=null,radarFrames=[],radarTimer=null,radarRefreshTimer=null,radarFrameIndex=0,radarReady=false;
 let productionMode='live';
 let lastRenderedSnapshot=null;
 const dateInput=id=>$(id)?.value||'';
@@ -292,7 +297,10 @@ async function loadWeather(loc){
  activeLocation=loc;centerWeatherMap(loc.lat,loc.lon);$('place').textContent=loc.name||'Your location';$('condition').textContent='Retrieving forecast…';
  try{
   const point=await getJson('https://api.weather.gov/points/'+loc.lat.toFixed(4)+','+loc.lon.toFixed(4));
-  const p=point.properties, forecast=await getJson(p.forecast), periods=forecast.properties.periods||[];
+  const p=point.properties;
+  if((!loc.name||loc.name==='Your location')&&p.relativeLocation?.properties){const near=p.relativeLocation.properties;loc.name=[near.city,near.state].filter(Boolean).join(', ')||loc.name;}
+  $('place').textContent=loc.name||'Your location';
+  const forecast=await getJson(p.forecast), periods=forecast.properties.periods||[];
   loadWeatherAlerts(loc.lat,loc.lon);
   const hourlyUrl=p.forecastHourly, hourly=hourlyUrl?await getJson(hourlyUrl):null, now=(hourly?.properties?.periods||[])[0];
   const current=now||periods[0]||{};
@@ -302,6 +310,9 @@ async function loadWeather(loc){
    const station=stationList.features?.[0]?.properties?.stationIdentifier;
    if(station){const latest=await getJson('https://api.weather.gov/stations/'+station+'/observations/latest');observed=latest.properties||null}
   }catch(observationError){console.warn('Latest station observation unavailable; using forecast values.',observationError)}
+  const observationAge=observed?.timestamp?Date.now()-new Date(observed.timestamp).getTime():Infinity;
+  const observationIsFresh=observationAge>=0&&observationAge<=90*60*1000;
+  if(!observationIsFresh)observed=null;
   const observedTemp=observed?.temperature?.value;
   const temp=observedTemp!=null?Math.round(observedTemp*9/5+32):current.temperature;
   const observedText=observed?.textDescription;
@@ -336,7 +347,8 @@ async function loadWeather(loc){
   const range=coverageLabel(start,end);
   $('weekRange').textContent=range+' · '+forecastZone.replace(/_/g,' ');
   const wet=upcoming.filter(d=>/rain|shower|storm|snow/.test(d.desc.toLowerCase()));
-  const wettest=upcoming.reduce((best,d)=>d.pop!=null&&(!best||d.pop>best.pop)?d:best,null);\n  $('headline').textContent=wettest&&wettest.pop>=40?wettest.desc+' · '+wettest.pop+'% precipitation chance '+dayName(wettest.date)+'. Plan for changing conditions.':wet.length?wet[0].desc+' possible '+dayName(wet[0].date)+'. Monitor the outlook as the week approaches.':'No significant precipitation signal in the available outlook. Conditions can change.';
+  const wettest=upcoming.reduce((best,d)=>d.pop!=null&&(!best||d.pop>best.pop)?d:best,null);
+  $('headline').textContent=wettest&&wettest.pop>=40?wettest.desc+' · '+wettest.pop+'% precipitation chance '+dayName(wettest.date)+'. Plan for changing conditions.':wet.length?wet[0].desc+' possible '+dayName(wet[0].date)+'. Monitor the outlook as the week approaches.':'No significant precipitation signal in the available outlook. Conditions can change.';
   // Keep the scenery tied to the latest observed conditions (or the nearest forecast fallback).
   // Do not let the dominant weather later in the week overwrite the current-weather scene.
   setScene(sceneFor(liveCondition),false);
@@ -355,7 +367,7 @@ $('returnLive').addEventListener('click',()=>{setProductionMode('live');$('cover
 $('coverageStart').addEventListener('change',()=>{if(productionMode!=='playback')$('weekRange').textContent=coverageLabel(dateInput('coverageStart'),dateInput('coverageEnd'))});
 $('coverageEnd').addEventListener('change',()=>{if(productionMode!=='playback')$('weekRange').textContent=coverageLabel(dateInput('coverageStart'),dateInput('coverageEnd'))});
 $('mode').addEventListener('change',e=>{const mode=e.target.value;if(mode==='record'){document.body.className='record';setProductionMode('record');$('notice').style.display='block';return}if(mode==='playback'){loadSnapshot();$('notice').style.display='block';return}document.body.className=mode;setProductionMode('live');$('notice').style.display=mode==='preview'?'block':'none'});
-initWeatherMap();loadRadar();
+initWeatherMap();loadRadar();radarRefreshTimer=setInterval(()=>{if(productionMode!=='playback')loadRadar()},10*60*1000);
 if(new URLSearchParams(location.search).get('mode')==='preview'){document.body.className='preview';$('mode').value='preview';$('notice').style.display='block'}
 $('sceneA').style.backgroundImage='url("'+scenes.cloud+'")';$('sceneB').style.backgroundImage='url("'+scenes.cloud+'")';useGeo();setInterval(()=>{if(productionMode==='live')loadWeather(activeLocation)},5*60*1000);
 })();
