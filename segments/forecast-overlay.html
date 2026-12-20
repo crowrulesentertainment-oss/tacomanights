@@ -293,6 +293,42 @@ async function loadWeatherAlerts(lat,lon){
   setAlertBanner(title+(features.length>1?' · +'+(features.length-1)+' additional alert'+(features.length>2?'s':''):''),a.severity);
  }catch(error){console.warn('NWS alert feed unavailable.',error);setAlertBanner('');}
 }
+function openMeteoDescription(code){
+ const map={0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Freezing fog',51:'Light drizzle',53:'Drizzle',55:'Dense drizzle',56:'Freezing drizzle',57:'Heavy freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Heavy freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Rain showers',81:'Rain showers',82:'Heavy rain showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorms',96:'Thunderstorms with hail',99:'Severe thunderstorms'};
+ return map[Number(code)]||'Variable conditions';
+}
+async function loadOpenMeteoFallback(loc,reason){
+ const url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(loc.lat)+'&longitude='+encodeURIComponent(loc.lon)+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,visibility&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=7';
+ const data=await getJson(url),current=data.current||{},daily=data.daily||{};
+ const zone=data.timezone||'Local time';
+ const nearby=loc.name&&loc.name!=='Your location'?loc.name:'Nearby area';
+ $('place').textContent=nearby;
+ const description=openMeteoDescription(current.weather_code);
+ $('temperature').textContent=current.temperature_2m!=null?Math.round(current.temperature_2m)+'°':'--°';
+ $('condition').textContent=description;
+ $('currentIcon').textContent=iconFor(description);
+ $('feels').textContent='BACKUP WEATHER FEED · OPEN-METEO';
+ $('wind').textContent=current.wind_speed_10m!=null?Math.round(current.wind_speed_10m)+' mph':'—';
+ $('humidity').textContent=current.relative_humidity_2m!=null?Math.round(current.relative_humidity_2m)+'%':'—';
+ $('precip').textContent=current.precipitation!=null?Number(current.precipitation).toFixed(2)+' in':'—';
+ $('visibility').textContent=current.visibility!=null?(current.visibility/1609.344).toFixed(1)+' mi':'—';
+ const days=(daily.time||[]).map((date,i)=>({date:new Date(date+'T12:00:00'),key:date,high:daily.temperature_2m_max?.[i],low:daily.temperature_2m_min?.[i],pop:daily.precipitation_probability_max?.[i],desc:openMeteoDescription(daily.weather_code?.[i])}));
+ const start=dateInput('coverageStart')||days[0]?.key||'',end=dateInput('coverageEnd')||days[6]?.key||'';
+ const upcoming=days.filter(d=>d.key>=start&&d.key<=end).slice(0,7);
+ $('days').innerHTML=upcoming.length?upcoming.map(d=>'<div class="day"><span class="day-name">'+dayName(d.date)+'</span><span class="day-icon">'+iconFor(d.desc)+'</span><span class="day-temps">'+(d.high!=null?Math.round(d.high)+'°':'—')+' / '+(d.low!=null?Math.round(d.low)+'°':'—')+'<small>'+(d.pop!=null?Math.round(d.pop)+'% precip':'High / low')+'</small></span></div>').join(''):'<div class="day"><span class="day-name">—</span><span class="day-icon">◌</span><span class="day-temps">Forecast not available yet<small>Check the selected coverage dates</small></span></div>';
+ const range=coverageLabel(start,end);
+ $('weekRange').textContent=range+' · '+zone.replace(/_/g,' ');
+ const wettest=upcoming.reduce((best,d)=>d.pop!=null&&(!best||d.pop>best.pop)?d:best,null);
+ $('headline').textContent=wettest&&wettest.pop>=40?wettest.desc+' · '+Math.round(wettest.pop)+'% precipitation chance '+dayName(wettest.date)+'. Plan for changing conditions.':'Backup forecast active. '+(upcoming[0]?.desc||description)+'. Check the outlook again before broadcast.';
+ setScene(sceneFor(description),true);
+ $('sunline').textContent='BACKUP WEATHER SOURCE · OPEN-METEO · '+zone.replace(/_/g,' ');
+ $('status').textContent='WEATHER DATA: OPEN-METEO BACKUP · CRTV';
+ setAlertBanner('');
+ $('radarLabel').textContent='RADAR MAY BE UNAVAILABLE · BACKUP FORECAST ACTIVE';
+ $('radarLegend').classList.add('offline');
+ loadRadar();
+ console.warn('National Weather Service request failed; Open-Meteo backup is active.',reason);
+}
 async function loadWeather(loc){
  activeLocation=loc;centerWeatherMap(loc.lat,loc.lon);$('place').textContent=loc.name||'Your location';$('condition').textContent='Retrieving forecast…';
  try{
@@ -355,7 +391,7 @@ async function loadWeather(loc){
   $('sunline').textContent=observationStatus+' · '+forecastZone.replace(/_/g,' ')+' · NWS DATA';
   $('status').textContent='WEATHER DATA: NATIONAL WEATHER SERVICE · CRTV';
   loadRadar();
- }catch(err){$('condition').textContent='Forecast temporarily unavailable';$('feels').textContent='The National Weather Service could not be reached. Try refreshing.';$('status').textContent='WEATHER DATA TEMPORARILY UNAVAILABLE · CRTV';console.error(err)}
+ }catch(err){try{await loadOpenMeteoFallback(loc,err)}catch(backupError){$('condition').textContent='Weather temporarily unavailable';$('feels').textContent='Primary and backup weather services could not be reached. Try refreshing.';$('status').textContent='WEATHER DATA UNAVAILABLE · CRTV';console.error('Primary weather feed failed:',err,'Backup weather feed failed:',backupError)}}
 }
 function useGeo(){if(!navigator.geolocation){loadWeather(fallback);return}navigator.geolocation.getCurrentPosition(pos=>loadWeather({lat:pos.coords.latitude,lon:pos.coords.longitude,name:'Your location'}),()=>loadWeather(fallback),{enableHighAccuracy:false,timeout:9000,maximumAge:900000})}
 $('locate').addEventListener('click',()=>{if(productionMode==='playback')setProductionMode('live');useGeo()});$('refresh').addEventListener('click',()=>loadWeather(activeLocation));
