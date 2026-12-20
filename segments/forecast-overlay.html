@@ -147,6 +147,14 @@ body.playback #weatherMap,body.playback #radarLegend,body.playback #mapCredit{di
 body.preview #weatherMap{opacity:.94}
 .left .sunline{position:absolute;left:28px;right:28px;bottom:269px;min-height:22px}
 
+/* Song-synchronized forecast intro: JavaScript closes the opening only when the track ends. */
+#opening{animation:none!important;opacity:1;visibility:visible;transition:opacity .9s ease}
+#opening.finished{opacity:0;visibility:hidden}
+#forecast-intro-play{position:absolute;z-index:30;left:50%;top:calc(50% + 190px);transform:translateX(-50%);display:none;padding:13px 20px;background:rgba(5,18,30,.94);border:1px solid var(--gold);color:var(--gold);font-weight:900;letter-spacing:.16em;cursor:pointer;box-shadow:0 0 28px #0009}
+#forecast-intro-play.visible{display:block}
+body.broadcast #forecast-intro-play{display:none}
+body.preview #forecast-intro-play.visible,body.record #forecast-intro-play.visible,body.playback #forecast-intro-play.visible{display:block}
+@media(prefers-reduced-motion:reduce){#opening{transition:none}}
 /* Broadcast resilience and motion accessibility */
 @media(prefers-reduced-motion:reduce){.scene,.opening-sky,.opening-content,.opening-flash,.opening-rule{animation:none!important;transition:none!important}#opening{animation:openingExit .01s linear 0s forwards!important}.scene{transform:none!important}}
 #weatherMap .leaflet-tile{transition:opacity .25s ease}
@@ -157,6 +165,8 @@ body.preview #weatherMap{opacity:.94}
 <div id="stage">
   <div id="scenery"><div class="scene active" id="sceneA"></div><div class="scene" id="sceneB"></div></div><div class="vignette"></div>
   <div id="opening" aria-hidden="true"><div class="opening-sky"></div><div class="opening-content"><div class="opening-mark">✦</div><div class="opening-kicker">CROWRULES ENTERTAINMENT PRESENTS</div><div class="opening-title">FORECAST<br><em>OF THE WEEK</em></div><div class="opening-rule"></div><div class="opening-sub">TACOMA NIGHTS · THE SOUTH SOUND WEATHER REPORT</div></div><div class="opening-flash"></div></div>
+  <audio id="forecast-intro-audio" preload="auto" src="https://crowrulesentertainment-oss.github.io/tacomanights/forecast.mp3"></audio>
+  <button id="forecast-intro-play" type="button" aria-label="Play forecast intro">▶ PLAY FORECAST INTRO</button>
   <header class="topbar">
     <div class="brand"><div class="brandmark">✦</div><div>TACOMA NIGHTS<small>FORECAST OF THE WEEK</small></div></div>
     <div class="topright">THE SOUTH SOUND WEATHER REPORT<strong>CRTV WEATHER DESK</strong></div>
@@ -403,7 +413,15 @@ $('returnLive').addEventListener('click',()=>{setProductionMode('live');$('cover
 $('coverageStart').addEventListener('change',()=>{if(productionMode!=='playback')$('weekRange').textContent=coverageLabel(dateInput('coverageStart'),dateInput('coverageEnd'))});
 $('coverageEnd').addEventListener('change',()=>{if(productionMode!=='playback')$('weekRange').textContent=coverageLabel(dateInput('coverageStart'),dateInput('coverageEnd'))});
 $('mode').addEventListener('change',e=>{const mode=e.target.value;if(mode==='record'){document.body.className='record';setProductionMode('record');$('notice').style.display='block';return}if(mode==='playback'){loadSnapshot();$('notice').style.display='block';return}document.body.className=mode;setProductionMode('live');$('notice').style.display=mode==='preview'?'block':'none'});
-initWeatherMap();loadRadar();radarRefreshTimer=setInterval(()=>{if(productionMode!=='playback')loadRadar()},10*60*1000);
+function finishForecastIntro(){const opening=$('opening');if(opening){opening.classList.add('finished');opening.setAttribute('aria-hidden','true')}const play=$('forecast-intro-play');if(play)play.classList.remove('visible')}
+function startForecastIntro(){const audio=$('forecast-intro-audio'),play=$('forecast-intro-play');if(!audio)return;
+ audio.addEventListener('ended',finishForecastIntro,{once:true});
+ audio.addEventListener('error',()=>{if(play){play.textContent='INTRO AUDIO UNAVAILABLE';play.classList.add('visible')}},{once:true});
+ const attempt=audio.play();
+ if(attempt&&typeof attempt.then==='function')attempt.then(()=>{if(play)play.classList.remove('visible')}).catch(()=>{if(play){play.textContent='▶ PLAY FORECAST INTRO';play.classList.add('visible')}});
+ if(play)play.addEventListener('click',()=>{audio.play().then(()=>play.classList.remove('visible')).catch(()=>{play.textContent='AUDIO COULD NOT START'})});
+}
+startForecastIntro();initWeatherMap();loadRadar();radarRefreshTimer=setInterval(()=>{if(productionMode!=='playback')loadRadar()},10*60*1000);
 if(new URLSearchParams(location.search).get('mode')==='preview'){document.body.className='preview';$('mode').value='preview';$('notice').style.display='block'}
 $('sceneA').style.backgroundImage='url("'+scenes.cloud+'")';$('sceneB').style.backgroundImage='url("'+scenes.cloud+'")';useGeo();setInterval(()=>{if(productionMode==='live')loadWeather(activeLocation)},5*60*1000);
 })();
