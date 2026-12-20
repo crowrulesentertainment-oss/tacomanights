@@ -213,7 +213,7 @@
     <button class="btn full" id="upload-btn" type="submit">UPLOAD SEGMENT SECURELY ↗</button>
     <p id="upload-status" class="status" role="status"></p>
    </form>
-   <aside class="panel"><div class="eyebrow">UPLOAD CHECKLIST</div><h3>BEFORE YOU SEND</h3><div class="help-card"><b>01 · FILE</b><p>Send the original recording at the best quality available. Video, audio, images and production documents are supported.</p></div><div class="help-card" style="margin-top:10px"><b>02 · LABEL</b><p>Use a clear title and select the correct assignment so the producer can route your segment.</p></div><div class="help-card" style="margin-top:10px"><b>03 · NOTES</b><p>Tell us about alternate takes, edits needed, pronunciation, or anything important about the recording.</p></div><div class="notice">Uploads are stored in a private production bucket. Only you and authorized production reviewers can access them.</div></aside>
+   <aside class="panel"><div class="eyebrow">UPLOAD CHECKLIST</div><h3>BEFORE YOU SEND</h3><div class="help-card"><b>01 · FILE</b><p>Send the original recording at the best quality available. Supported formats: MP4, WebM, MOV, M4V; AAC, MP3, M4A, OGG, WAV; JPG, PNG and WebP.</p></div><div class="help-card" style="margin-top:10px"><b>02 · LABEL</b><p>Use a clear title and select the correct assignment so the producer can route your segment.</p></div><div class="help-card" style="margin-top:10px"><b>03 · NOTES</b><p>Tell us about alternate takes, edits needed, pronunciation, or anything important about the recording.</p></div><div class="notice">Uploads are stored in a private production bucket. Only you and authorized production reviewers can access them.</div></aside>
   </div>
  </section>
 
@@ -483,7 +483,7 @@ function populateAssignmentSelect(){
 }
 
 function segmentMimeType(file){
-  const declared=(file.type||"").toLowerCase();if(declared)return declared;
+  const declared=(file.type||"").toLowerCase();if(declared&&SUPPORTED_SEGMENT_TYPES.has(declared))return declared;
   const ext=(file.name.split(".").pop()||"").toLowerCase();
   const byExtension={mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime",m4v:"video/x-m4v",aac:"audio/aac",mp3:"audio/mpeg",m4a:"audio/x-m4a",ogg:"audio/ogg",wav:"audio/wav",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp"};
   return byExtension[ext]||"";
