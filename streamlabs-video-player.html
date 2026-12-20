@@ -151,7 +151,7 @@
         if(!sb){showMessage("PLAYER CONNECTION UNAVAILABLE","The Tacoma Nights Supabase client did not load.");return}
         const live=await sb.from("back_deck_live_broadcasts")
           .select("id,title,youtube_video_id,status,is_featured,updated_at")
-          .eq("status","live").eq("is_featured",true)
+          .eq("status","live")
           .order("updated_at",{ascending:false}).limit(1).maybeSingle();
         if(live.error)throw live.error;
         if(live.data&&live.data.youtube_video_id){
