@@ -642,7 +642,7 @@ function renderAssignmentTracker(){
  const term=($("tracker-search").value||"").trim().toLowerCase(),status=$("tracker-status").value;
  const rows=trackedAssignments.filter(a=>{
   const person=trackerProfiles[a.assignee_id]||{},ep=trackerEpisodes[a.episode_id]||{},assigner=trackerProfiles[a.assigned_by]||{};
-  const hay=[a.title,a.instructions,a.status,person.display_name,person.email,ep.episode_number,ep.title,assigner.display_name,assigner.email].join(" ").toLowerCase();
+  const hay=[a.title,a.instructions,a.status,a.progress_stage,a.progress_note,person.display_name,person.email,ep.episode_number,ep.title,assigner.display_name,assigner.email].join(" ").toLowerCase();
   return (!status||a.status===status)&&(!term||hay.includes(term));
  });
  $("tracker-total").textContent=trackedAssignments.length;
