@@ -3,69 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07090e">
-<meta name="description" content="Tacoma Nights — five perspectives, one 253. A cinematic introduction to the people, places, stories and spirit of the South Sound.">
-<title>Tacoma Nights | The 253 After Dark</title>
+<meta name="theme-color" content="#05060a">
+<meta name="description" content="Tacoma Nights — television show opening sequence from CrowRules Entertainment.">
+<title>Tacoma Nights | Television Opening</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#c83250;--redlight:#f07888;--gold:#d9bd86;--white:#f7f5f2;--muted:#c4c5cb;--ink:#07090e;--line:#ffffff38}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:var(--white);font-family:"DM Sans",sans-serif}body{overflow:hidden}
-#intro{position:relative;width:100vw;height:100svh;min-height:540px;overflow:hidden;background:#07090e;isolation:isolate}
-#sceneImage{position:absolute;inset:-3%;z-index:-3;background-size:cover;background-position:center;transform:scale(1.05);transition:opacity 1.15s ease,transform 8s ease;filter:saturate(.83) contrast(1.08)}
-#sceneImage.fade{opacity:.15;transform:scale(1.01)}
-.scrim{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(4,6,11,.91),rgba(4,6,11,.55) 48%,rgba(4,6,11,.22)),linear-gradient(0deg,rgba(4,6,11,.88),transparent 45%,rgba(4,6,11,.4));}
-.scrim:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 74% 40%,rgba(200,50,80,.18),transparent 45%),linear-gradient(120deg,transparent 58%,rgba(217,189,134,.08))}
-.grain{position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
-header{position:absolute;top:0;left:0;right:0;padding:26px clamp(22px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);z-index:5}
-.brand{display:flex;align-items:center;gap:13px;font:900 1.3rem/.9 "Barlow Condensed",sans-serif;letter-spacing:.09em}.brandmark{width:38px;height:38px;border:1px solid #d8dce2;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:19px}.brand small{display:block;margin-top:6px;color:var(--gold);font:800 .52rem "DM Sans",sans-serif;letter-spacing:.2em}
-.header-right{font-size:.63rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#e2e0dd}
-main{position:absolute;inset:0;display:flex;align-items:center;padding:120px clamp(24px,10vw,160px) 120px;z-index:2}
-.copy{max-width:880px;animation:rise .9s both}.eyebrow{display:flex;align-items:center;gap:13px;color:var(--gold);font-size:.68rem;font-weight:900;letter-spacing:.27em;text-transform:uppercase}.eyebrow:before{content:"";width:38px;height:1px;background:var(--redlight)}
-h1{margin:24px 0 0;font:900 clamp(4.4rem,10vw,9.6rem)/.79 "Barlow Condensed",sans-serif;letter-spacing:-.035em;text-transform:uppercase;text-shadow:0 8px 45px #0008;max-width:950px}
-h1 .accent{display:block;color:var(--redlight)}
-.description{max-width:640px;margin:30px 0 0;color:#e1e0df;font-size:clamp(.95rem,1.55vw,1.2rem);line-height:1.75;font-weight:500}
-.tagline{margin:25px 0 0;color:var(--gold);font-size:.73rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
-footer{position:absolute;bottom:0;left:0;right:0;z-index:5;padding:22px clamp(22px,5vw,76px) 26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;border-top:1px solid var(--line);background:linear-gradient(0deg,rgba(4,5,9,.72),transparent)}
-.progress-wrap{display:flex;align-items:center;gap:12px}.progress-label{font-size:.58rem;font-weight:900;letter-spacing:.15em;color:#d7d5d3;white-space:nowrap}.progress{height:2px;width:min(220px,22vw);background:#ffffff38;overflow:hidden}.progress span{display:block;width:0;height:100%;background:var(--redlight);transition:width .25s linear}
-.segment-nav{display:flex;gap:7px;align-items:center}.segment-nav button{border:1px solid #ffffff42;background:#0b0d13a8;color:#c9c8c8;padding:9px 11px;font:800 .58rem "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}.segment-nav button.active,.segment-nav button:hover{border-color:var(--redlight);color:white;background:#a5223d70}
-.controls{display:flex;justify-content:flex-end;align-items:center;gap:9px}.control{border:1px solid #ffffff55;background:#080a10a8;color:white;padding:10px 14px;font-size:.62rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}.control.primary{background:var(--red);border-color:var(--redlight)}.control:hover{background:#a92240}
-.corner{position:absolute;right:clamp(22px,5vw,76px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:#ffffff82;font-size:.55rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase}
-.flash{position:absolute;inset:0;background:white;z-index:4;opacity:0;pointer-events:none}.flash.go{animation:flash .65s ease}
-@keyframes flash{0%{opacity:0}18%{opacity:.13}100%{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){header{padding:18px 18px}.header-right{display:none}.brand{font-size:1.12rem}main{padding:100px 25px 175px}.corner{display:none}footer{grid-template-columns:1fr auto;padding:15px 18px 19px;gap:12px}.segment-nav{grid-column:1/-1;grid-row:1;justify-content:center;flex-wrap:wrap}.segment-nav button{padding:8px 9px;font-size:.51rem}.progress-wrap{grid-column:1;grid-row:2}.controls{grid-column:2;grid-row:2}.control{padding:9px 10px;font-size:.54rem}.description{line-height:1.6}}
-@media(max-width:430px){h1{font-size:clamp(3.7rem,17vw,5.5rem)}.progress-label{display:none}.progress{width:90px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--red:#c52d4b;--red2:#f07888;--gold:#d9bd86;--white:#f7f5f2}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#030407;color:var(--white)}
+body{font-family:"DM Sans",sans-serif}
+#broadcast{position:relative;width:100vw;height:100vh;height:100svh;overflow:hidden;background:#030407;isolation:isolate}
+#shot{position:absolute;inset:-4%;z-index:-3;background:#080b11 center/cover no-repeat;opacity:1;transform:scale(1.08);filter:saturate(.78) contrast(1.12);will-change:transform,opacity}
+#shot.enter{animation:cameraMove var(--duration,7s) linear both}
+#shot.out{opacity:0;transition:opacity .65s ease}
+#grade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(2,4,8,.74),rgba(2,4,8,.15) 62%,rgba(2,4,8,.32)),linear-gradient(0deg,rgba(2,4,8,.7),transparent 42%,rgba(2,4,8,.25));}
+#grade:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 46%,rgba(177,35,60,.18),transparent 48%),linear-gradient(125deg,transparent 56%,rgba(217,189,134,.08))}
+#grain{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+#letterbox:before,#letterbox:after{content:"";position:absolute;left:0;right:0;height:clamp(18px,5vh,62px);z-index:9;background:#020306}
+#letterbox:before{top:0}#letterbox:after{bottom:0}
+#content{position:absolute;inset:0;z-index:4;display:flex;align-items:center;padding:8vw 10vw}
+#copy{max-width:1000px;opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+#copy.show{opacity:1;transform:translateY(0)}
+.kicker{display:flex;align-items:center;gap:16px;color:var(--gold);font-size:clamp(9px,.85vw,14px);font-weight:800;letter-spacing:.32em;text-transform:uppercase;text-shadow:0 2px 12px #000}
+.kicker:before{content:"";width:clamp(28px,3vw,58px);height:1px;background:var(--red2);box-shadow:0 0 14px var(--red2)}
+h1{margin:25px 0 0;font:900 clamp(64px,11vw,174px)/.76 "Barlow Condensed",sans-serif;letter-spacing:-.035em;text-transform:uppercase;text-shadow:0 8px 45px #0009}
+h1 span{display:block;color:var(--red2)}
+.subtitle{margin:27px 0 0;color:#f2eee8;font-size:clamp(11px,1.15vw,18px);font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 15px #000}
+#brandReveal{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#030407;opacity:0;pointer-events:none;transition:opacity 1s ease}
+#brandReveal.show{opacity:1}
+.brand-overline{color:var(--gold);font-size:clamp(9px,.85vw,14px);font-weight:800;letter-spacing:.48em;text-transform:uppercase}
+.brand-title{margin:24px 0 0;font:900 clamp(90px,18vw,290px)/.72 "Barlow Condensed",sans-serif;letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 0 70px #c52d4b35}
+.brand-title span{display:block;color:var(--red2)}
+.brand-rule{width:min(440px,48vw);height:2px;margin:34px auto 22px;background:linear-gradient(90deg,transparent,var(--red2),var(--gold),transparent);box-shadow:0 0 24px #c52d4b88}
+.brand-tag{color:#f0ece6;font-size:clamp(10px,1vw,16px);font-weight:700;letter-spacing:.38em;text-transform:uppercase}
+#endFade{position:absolute;inset:0;z-index:7;background:#020306;opacity:0;pointer-events:none}
+#endFade.show{animation:fadeEnd 2.2s ease forwards}
+#soundHint{position:absolute;z-index:12;right:clamp(20px,4vw,60px);bottom:clamp(28px,7vh,80px);color:#ffffff88;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity 1s}
+#broadcast:hover #soundHint{opacity:.65}
+@keyframes cameraMove{from{transform:scale(1.08) translate3d(0,0,0)}to{transform:scale(1.22) translate3d(-1.2%,-.7%,0)}}
+@keyframes fadeEnd{0%{opacity:0}35%{opacity:1}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#shot.enter{animation:none;transform:scale(1.04)}*{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<div id="intro" aria-label="Tacoma Nights cinematic introduction">
-<div id="sceneImage" role="img" aria-label="Cinematic Tacoma and Pacific Northwest scenery"></div><div class="scrim"></div><div class="grain"></div><div class="flash" id="flash"></div>
-<header><div class="brand"><span class="brandmark">✦</span><span>TACOMA NIGHTS<small>CROWRULES ENTERTAINMENT PRESENTS</small></span></div><div class="header-right">Your city · Your stories · Your world</div></header>
-<main><section class="copy" aria-live="polite"><div class="eyebrow" id="eyebrow">A city with a story to tell</div><h1 id="headline">THIS IS <span class="accent">THE 253.</span></h1><p class="description" id="description">From the waterfront to the neighborhoods beyond, the South Sound is full of voices, ideas, ambition and stories worth hearing.</p><p class="tagline" id="tagline">Real places. Real people. Real perspectives.</p></section></main>
-<div class="corner">South Sound · Pacific Northwest · 253</div>
-<footer><div class="progress-wrap"><span class="progress-label" id="counter">01 / 07</span><div class="progress"><span id="progressFill"></span></div></div><nav class="segment-nav" aria-label="Jump to a segment"><button data-step="0" class="active">The City</button><button data-step="1">Cool</button><button data-step="2">Teenager</button><button data-step="3">People</button><button data-step="4">Forecast</button><button data-step="5">Lineup</button></nav><div class="controls"><button class="control" id="pause">Pause</button><button class="control primary" id="next">Skip intro ↗</button></div></footer>
+<div id="broadcast" aria-label="Tacoma Nights television show opening">
+<div id="shot"></div><div id="grade"></div><div id="content"><section id="copy"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="subtitle" id="subtitle"></p></section></div>
+<div id="brandReveal"><div class="brand-overline">CrowRules Entertainment presents</div><div class="brand-title">TACOMA<span>NIGHTS</span></div><div class="brand-rule"></div><div class="brand-tag">Your city · Your stories · Your world</div></div>
+<div id="endFade"></div><div id="grain"></div><div id="letterbox"></div><div id="soundHint">Television opening sequence · click to replay</div>
 </div>
 <script>
 (()=>{
-const scenes=[
-{eyebrow:"A city with a story to tell",title:"THIS IS",accent:"THE 253.",description:"From the waterfront to the neighborhoods beyond, the South Sound is full of voices, ideas, ambition and stories worth hearing.",tagline:"Real places. Real people. Real perspectives.",image:"https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400",duration:6000},
-{eyebrow:"A different way of seeing the world",title:"THE COOL",accent:"PERSPECTIVE.",description:"Fresh points of view. Unexpected conversations. A look beyond the ordinary, wherever the story takes us.",tagline:"Stay curious. See it differently.",image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",duration:5600},
-{eyebrow:"The next generation has something to say",title:"THE TEENAGER",accent:"PERSPECTIVE.",description:"Real talk from young voices in our communities. Their questions, their experiences, their ideas about what comes next.",tagline:"Young voices. Big ideas. A future in focus.",image:"https://cityoflakewood.us/wp-content/uploads/2024/06/DSC09882.jpg",duration:5600},
-{eyebrow:"The stories belong to all of us",title:"THE PEOPLE'S",accent:"PERSPECTIVE.",description:"Street-level conversations and honest community perspectives on the issues, ideas and everyday experiences shaping Tacoma and the 253.",tagline:"Your voice. Your view. Our 253.",image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90",duration:6200},
-{eyebrow:"A fresh look at what's ahead",title:"FORECAST",accent:"OF THE WEEK.",description:"From changing skies to the week ahead, stay connected to the weather shaping plans and everyday life across the places we call home.",tagline:"The latest outlook. Wherever you are.",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90",duration:5600},
-{eyebrow:"The games. The moments. The conversation.",title:"THE WEEKLY",accent:"LINEUP.",description:"A weekly look at the teams, matchups and sports stories bringing fans together — from the Pacific Northwest and beyond.",tagline:"Soda & Sports United · Let the conversation begin.",image:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2400&q=90",duration:6000},
-{eyebrow:"One region. Countless stories.",title:"TACOMA",accent:"NIGHTS.",description:"Five perspectives. One community. A closer look at the people, places and stories shaping life across the 253.",tagline:"Your city. Your stories. Your world.",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=90",duration:7000}
+const shots=[
+{image:"https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400",kicker:"The Pacific Northwest",title:"AFTER DARK",accent:"WE COME ALIVE.",subtitle:"Tacoma · Washington · The 253",time:4800},
+{image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=90",kicker:"A place we call home",title:"ONE CITY.",accent:"MANY STORIES.",subtitle:"From the waterfront to every neighborhood",time:4400},
+{image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",kicker:"Different eyes. New ideas.",title:"THE COOL",accent:"PERSPECTIVE.",subtitle:"See the world a little differently",time:4300},
+{image:"https://cityoflakewood.us/wp-content/uploads/2024/06/DSC09882.jpg",kicker:"The next generation speaks",title:"THE TEENAGER",accent:"PERSPECTIVE.",subtitle:"Young voices · Big ideas · What's next",time:4300},
+{image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90",kicker:"Real people. Honest conversations.",title:"THE PEOPLE'S",accent:"PERSPECTIVE.",subtitle:"Your voice · Your view · Our 253",time:4700},
+{image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90",kicker:"The week ahead",title:"FORECAST",accent:"OF THE WEEK.",subtitle:"The latest outlook · Wherever you are",time:4300},
+{image:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2400&q=90",kicker:"The games. The moments. The conversation.",title:"THE WEEKLY",accent:"LINEUP.",subtitle:"Soda & Sports United",time:4500},
+{image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",kicker:"Five perspectives. One community.",title:"THIS IS",accent:"TACOMA NIGHTS.",subtitle:"CrowRules Entertainment",time:5000}
 ];
-const $=id=>document.getElementById(id);let index=0,elapsed=0,last=0,paused=false,raf=0;
-const image=$("sceneImage"),buttons=[...document.querySelectorAll("[data-step]")];
-function render(i){index=(i+scenes.length)%scenes.length;const s=scenes[index];$("eyebrow").textContent=s.eyebrow;$("headline").innerHTML=s.title+' <span class="accent">'+s.accent+'</span>';$("description").textContent=s.description;$("tagline").textContent=s.tagline;$("counter").textContent=String(index+1).padStart(2,"0")+" / "+String(scenes.length).padStart(2,"0");buttons.forEach(b=>b.classList.toggle("active",Number(b.dataset.step)===index));image.classList.add("fade");$("flash").classList.remove("go");void $("flash").offsetWidth;$("flash").classList.add("go");setTimeout(()=>{image.style.backgroundImage='url("'+s.image+'")';image.classList.remove("fade")},260);elapsed=0;$("progressFill").style.width="0%";$("next").textContent=index===scenes.length-1?"Replay intro ↻":"Skip intro ↗";}
-function tick(t){if(!last)last=t;const dt=t-last;last=t;if(!paused){elapsed+=dt;const s=scenes[index];$("progressFill").style.width=Math.min(100,elapsed/s.duration*100)+"%";if(elapsed>=s.duration){if(index<scenes.length-1)render(index+1);else{paused=true;$("pause").textContent="Replay";}}}raf=requestAnimationFrame(tick)}
-buttons.forEach(b=>b.addEventListener("click",()=>{paused=false;$("pause").textContent="Pause";render(Number(b.dataset.step))}));
-$("next").addEventListener("click",()=>{if(index===scenes.length-1){paused=false;$("pause").textContent="Pause";render(0)}else{paused=true;$("pause").textContent="Resume";render(index+1);}});
-$("pause").addEventListener("click",()=>{if(index===scenes.length-1&&paused){render(0);paused=false;$("pause").textContent="Pause";return}paused=!paused;$("pause").textContent=paused?"Resume":"Pause";});
-render(0);raf=requestAnimationFrame(tick);
+const shot=document.getElementById("shot"),copy=document.getElementById("copy"),brand=document.getElementById("brandReveal"),end=document.getElementById("endFade");
+const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle");
+let timers=[],started=false;
+const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id)};
+function clear(){timers.forEach(clearTimeout);timers=[]}
+function showScene(s){
+copy.classList.remove("show");shot.classList.add("out");
+later(()=>{shot.style.backgroundImage='url("'+s.image+'")';shot.classList.remove("out");shot.style.setProperty("--duration",s.time/1000+"s");shot.classList.remove("enter");void shot.offsetWidth;shot.classList.add("enter");kicker.textContent=s.kicker;title.innerHTML=s.title+'<span>'+s.accent+'</span>';subtitle.textContent=s.subtitle;copy.classList.add("show");},550);
+}
+function play(){
+clear();started=true;brand.classList.remove("show");end.classList.remove("show");let t=0;
+shots.forEach((s,i)=>{later(()=>showScene(s),t);t+=s.time;});
+later(()=>{copy.classList.remove("show");shot.classList.add("out");},t-900);
+later(()=>{brand.classList.add("show");},t);
+later(()=>{brand.classList.remove("show");end.classList.add("show");},t+5600);
+}
+document.getElementById("broadcast").addEventListener("click",()=>{if(started)play();});
+document.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();play();}});
+play();
 })();
 </script>
 </body>
