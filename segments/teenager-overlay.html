@@ -82,6 +82,48 @@ h1 em{font-style:normal;color:var(--crimson)}
 #controls select{background:#17191d;color:#fff;border:1px solid #67523a;padding:8px;border-radius:6px}
 body.clean #controls{opacity:.12}body.clean #controls:hover{opacity:1}
 @media(max-width:700px){#controls{transform:scale(.8);transform-origin:top right}}
+
+/* Lakewood cinematic finish — 1920 × 1080 broadcast composition */
+#stage{background:#090b10;isolation:isolate}
+.side{background:#11151b}
+.scenic{transform:scale(1.035);will-change:transform,filter;filter:saturate(.94) contrast(1.12) brightness(.82);animation:lakewood-pan 34s cubic-bezier(.45,0,.55,1) infinite alternate}
+.left .scenic{background-position:50% 46%;animation-duration:38s}
+.right .scenic{background-position:52% 48%;animation-duration:44s;animation-delay:-13s}
+@keyframes lakewood-pan{0%{transform:scale(1.035) translate3d(-.7%,.2%,0);filter:saturate(.88) contrast(1.08) brightness(.78)}100%{transform:scale(1.13) translate3d(.8%,-.6%,0);filter:saturate(1.02) contrast(1.16) brightness(.9)}}
+.side:before{z-index:2;opacity:.62;background:
+ radial-gradient(ellipse at 50% 18%,rgba(232,194,126,.15),transparent 48%),
+ linear-gradient(125deg,rgba(200,61,88,.2),transparent 38%),
+ repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 4px)}
+.side:after{z-index:1;background:
+ linear-gradient(180deg,rgba(3,5,9,.78) 0%,rgba(4,6,10,.25) 30%,rgba(4,6,10,.34) 55%,rgba(3,5,9,.94) 100%),
+ linear-gradient(90deg,rgba(3,5,9,.26),rgba(3,5,9,.08) 52%,rgba(3,5,9,.4))}
+.content{z-index:3;padding:42px 42px 34px}
+.content:before{inset:20px 18px;border-color:rgba(232,194,126,.23);box-shadow:inset 0 0 44px rgba(0,0,0,.2)}
+.kicker{font-size:14px;letter-spacing:3.2px;text-shadow:0 2px 12px #000}
+.brand{margin-top:16px;padding:8px 12px;background:linear-gradient(90deg,rgba(5,6,9,.76),rgba(5,6,9,.12));text-shadow:0 2px 12px #000}
+h1{font-size:62px;line-height:.96;margin:18px 0 14px;letter-spacing:-2.1px;text-wrap:balance}
+.subhead{font-size:19px;line-height:1.42;max-width:535px}
+.topic{margin-top:26px;padding:19px 20px 20px;background:linear-gradient(105deg,rgba(5,7,11,.88),rgba(5,7,11,.56));border:1px solid rgba(232,194,126,.18);border-left:4px solid var(--crimson);box-shadow:0 16px 42px rgba(0,0,0,.28)}
+.topic-title{font-size:22px;line-height:1.18}
+.host-card{margin-top:auto;padding:18px 18px 16px;background:linear-gradient(105deg,rgba(5,6,9,.86),rgba(5,6,9,.36));border-left:3px solid var(--gold);border-top:1px solid rgba(232,194,126,.42);box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.host-name{font-size:29px}
+.footer{margin-top:18px;font-size:10px;letter-spacing:1.8px}
+.right .content{padding:46px 42px 34px}
+.right h2{font-size:43px;line-height:1.02;margin:18px 0 12px;letter-spacing:-1.2px}
+.right .intro{font-size:18px;line-height:1.43}
+.pill{margin-top:17px}
+.values{gap:12px}
+.value{padding:16px 17px;background:linear-gradient(110deg,rgba(4,6,10,.8),rgba(4,6,10,.5));border-color:rgba(232,194,126,.18);box-shadow:0 10px 28px rgba(0,0,0,.17)}
+.value span{font-size:17px}
+.center-tag{font-size:10px;letter-spacing:2.6px;box-shadow:0 5px 22px rgba(0,0,0,.28);backdrop-filter:blur(8px)}
+.center-tag.top{top:24px}
+.center-tag.bottom{bottom:24px}
+.center-guide:before{opacity:.3}
+.edge{width:2px;box-shadow:0 0 16px rgba(232,194,126,.28)}
+/* subtle film texture and edge falloff, without obscuring text */
+#stage:after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.18) 100%);opacity:.7}
+@media(prefers-reduced-motion:reduce){.scenic{animation:none;transform:scale(1.04)}}
+
 </style>
 </head>
 <body>
@@ -94,12 +136,12 @@ body.clean #controls{opacity:.12}body.clean #controls:hover{opacity:1}
    <div class="brand">TACOMA <span>NIGHTS</span></div>
    <h1 id="mainTitle">The<br><em>Teenager</em><br>Perspective</h1>
    <div class="subhead" id="mainSub">Young voices. Real experiences. A fresh perspective on life in the 253.</div>
+   <div class="topic"><div class="topic-label" id="topicLabel">Tonight's conversation</div><div class="topic-title" id="topicTitle">Growing up in the South Sound</div></div>
    <div class="host-card">
     <div class="host-label">Your host</div>
     <div class="host-name">Triton Peterson</div>
     <div class="host-place">Lakewood, Washington · The 253</div>
    </div>
-   <div class="topic"><div class="topic-label" id="topicLabel">Tonight's conversation</div><div class="topic-title" id="topicTitle">Growing up in the South Sound</div></div>
    <div class="footer"><span>Young voices matter</span><strong>253 · PNW</strong></div>
   </div>
  </section>
@@ -124,19 +166,29 @@ body.clean #controls{opacity:.12}body.clean #controls:hover{opacity:1}
 </main>
 <script>
 (()=> {
+ 'use strict';
  const stage=document.getElementById('stage');
- const fit=()=>{const scale=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+scale+')';stage.style.left=((innerWidth-1920*scale)/2)+'px';stage.style.top=((innerHeight-1080*scale)/2)+'px';};
- addEventListener('resize',fit,{passive:true});fit();
+ const fit=()=>{
+  const scale=Math.min(window.innerWidth/1920,window.innerHeight/1080);
+  stage.style.transform='scale('+scale+')';
+  stage.style.left=((window.innerWidth-1920*scale)/2)+'px';
+  stage.style.top=((window.innerHeight-1080*scale)/2)+'px';
+ };
+ window.addEventListener('resize',fit,{passive:true});
+ fit();
  const scenes={
   opening:{title:'The<br><em>Teenager</em><br>Perspective',sub:'Young voices. Real experiences. A fresh perspective on life in the 253.',topicLabel:"Tonight's conversation",topic:'Growing up in the South Sound',right:'Real life.<br><span>Real voices.</span>',intro:'A space for honest conversations about the things shaping teenage life, community, and the future.'},
   discussion:{title:'The<br><em>Conversation</em><br>Starts Here',sub:'Listening first. Sharing openly. Making room for different points of view.',topicLabel:'In the conversation',topic:'What matters to young people today?',right:'Listen.<br><span>Learn. Connect.</span>',intro:'Thoughtful discussion grounded in real experiences from young people and the communities around them.'},
   topic:{title:'One topic.<br><em>Many</em><br>Perspectives.',sub:'Big questions, everyday experiences, and ideas worth talking about.',topicLabel:'Topic spotlight',topic:'Your voice can shape the conversation',right:'Ideas that<br><span>move us forward.</span>',intro:'From school and digital culture to opportunity and community, every perspective adds something.'},
   closing:{title:'The story<br><em>continues</em><br>with you.',sub:'Thanks for being part of the conversation. Keep listening, keep learning, keep speaking up.',topicLabel:'Take it with you',topic:'Your perspective matters.',right:'Young voices.<br><span>Lasting impact.</span>',intro:'The Teenager Perspective is part of the Tacoma Nights story — a place for the next generation to be heard.'}
  };
- const selected=new URLSearchParams(location.search).get('scene');
- const data=scenes[selected]||scenes.opening;
- const values=[data.title,data.sub,data.topicLabel,data.topic,data.right,data.intro];
- ['mainTitle','mainSub','topicLabel','topicTitle','rightTitle','rightIntro'].forEach((id,i)=>document.getElementById(id).innerHTML=values[i]);
+ const requested=new URLSearchParams(window.location.search).get('scene');
+ const data=Object.prototype.hasOwnProperty.call(scenes,requested)?scenes[requested]:scenes.opening;
+ const set=(id,value)=>{const node=document.getElementById(id);if(node)node.innerHTML=value;};
+ set('mainTitle',data.title);set('mainSub',data.sub);set('topicLabel',data.topicLabel);
+ set('topicTitle',data.topic);set('rightTitle',data.right);set('rightIntro',data.intro);
+ // Preload the two Lakewood photographs so the first frame is less likely to flash blank.
+ ['https://cityoflakewood.us/wp-content/uploads/2018/09/IMG_2725-974x649.jpg','https://cityoflakewood.us/wp-content/uploads/2024/06/DSC09882.jpg'].forEach(src=>{const img=new Image();img.decoding='async';img.src=src;});
 })();
 </script>
 </body>
