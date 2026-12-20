@@ -1,0 +1,20 @@
+{
+  "goal": 1000,
+  "updatedAt": null,
+  "channels": [
+    {
+      "key": "tv",
+      "handle": "@CrowRules_TV",
+      "title": "CrowRules TV",
+      "url": "https://www.youtube.com/@CrowRules_TV",
+      "subscribers": null
+    },
+    {
+      "key": "entertainment",
+      "handle": "@CrowRulesEntertainment",
+      "title": "CrowRules Entertainment",
+      "url": "https://www.youtube.com/@CrowRulesEntertainment",
+      "subscribers": null
+    }
+  ]
+}
