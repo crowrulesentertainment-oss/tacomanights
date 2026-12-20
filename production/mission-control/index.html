@@ -113,12 +113,13 @@ async function authenticate(session){
   setText("user-label",user.email||"Production account");setText("system-status",isAdmin?"Main Administrator":"Staff session active");
   $("session-info").innerHTML="<p><b>"+esc(user.email)+"</b></p><p>User ID: "+esc(user.id)+"</p><p>Access: "+(isAdmin?"Main Administrator":"Role-based staff")+"</p>";
   $("permissions-list").innerHTML=rows.map(x=>'<div class="item"><span>'+esc(titles[x.page_key]||x.page_key)+'</span><span class="pill">'+["view","create","update","delete"].filter(a=>x["can_"+a]).join(" · ")+'</span></div>').join("")||'<div class="empty">Main Administrator access bypasses individual page permissions.</div>';
-  await loadNavigationConfig();
-  await loadPublicNavigationManager();
-  await loadView("overview");
- }catch(e){msg("auth-status",e.message||"Permission check failed.");$("auth-gate").style.display="grid";$("shell").hidden=true;}
+  // A menu or dashboard query must never revoke an otherwise valid sign-in.
+  try{await loadNavigationConfig();}catch(err){console.error("Mission Control navigation menu failed to load:",err);setText("system-status","Signed in · navigation unavailable");}
+  try{await loadPublicNavigationManager();}catch(err){console.error("Public navigation manager failed to load:",err);msg("public-navigation-manager-status","Navigation manager could not load: "+(err.message||"Unknown error"));}
+  try{await loadView("overview");}catch(err){console.error("Mission Control overview failed to load:",err);}
+ }catch(e){console.error("Mission Control authentication/permission check failed:",e);msg("auth-status",e.message||"Permission check failed.");$("auth-gate").style.display="grid";$("shell").hidden=true;}
 }
-$("login-form").addEventListener("submit",async e=>{e.preventDefault();$("login-submit").disabled=true;msg("auth-status","Signing in…");const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});$("login-submit").disabled=false;if(r.error){msg("auth-status",r.error.message);return;}/* The single auth-state listener completes sign-in and permission loading. */});
+$("login-form").addEventListener("submit",async e=>{e.preventDefault();const button=$("login-submit");button.disabled=true;msg("auth-status","Signing in…");try{const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error){msg("auth-status",r.error.message);return;}msg("auth-status","Signed in. Loading your production workspace…");}catch(err){console.error("Mission Control sign-in failed:",err);msg("auth-status",err.message||"Sign-in could not complete. Please try again.");}finally{button.disabled=false;}});
 $("signout").onclick=async()=>{await sb.auth.signOut();user=null;isAdmin=false;access={};$("shell").hidden=true;$("auth-gate").style.display="grid";msg("auth-status","Signed out.");};
 sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>authenticate(session),0);});
 async function query(table,order,limit=300){const r=await sb.from(table).select("*").order(order||"created_at",{ascending:["title","sort_order","starts_at"].includes(order)}).limit(limit);if(r.error)throw r.error;return r.data||[];}
