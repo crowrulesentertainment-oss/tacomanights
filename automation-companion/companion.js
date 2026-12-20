@@ -54,5 +54,6 @@ const wss=new WebSocketServer({server,verifyClient:(info,done)=>{
 wss.on('connection',c=>{clients.add(c);c.on('message',raw=>{try{handle(c,JSON.parse(raw.toString()))}catch{c.send(JSON.stringify({type:'error',message:'Invalid message.'}))}});c.on('close',()=>clients.delete(c));c.send(JSON.stringify({type:'state',...state()}))});
 server.listen(PORT,HOST,()=>{console.log('\nTACOMA NIGHTS · STREAMLABS COMPANION\nLocal control socket: ws://'+HOST+':'+PORT+'\nHealth check: http://'+HOST+':'+PORT+'/health\nKeep this window open during the event. Press Ctrl+C to stop.\n')});
 const scheduler=setInterval(tick,500);
-function shutdown(){armed=false;clearInterval(scheduler);closeSL();server.close(()=>process.exit(0))}
+const statusHeartbeat=setInterval(()=>{if(slConnected)sendState()},2000);
+function shutdown(){armed=false;clearInterval(scheduler);clearInterval(statusHeartbeat);closeSL();server.close(()=>process.exit(0))}
 process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);
