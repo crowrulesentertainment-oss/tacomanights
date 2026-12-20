@@ -75,37 +75,38 @@ h1 span{display:block;color:var(--gold)}
 .camera-label{position:absolute;left:50%;transform:translateX(-50%);z-index:4;background:#090a0edb;border:1px solid #e6bd7966;padding:8px 13px;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px;white-space:nowrap;pointer-events:none}
 .camera-label.top{top:18px}.camera-label.bottom{bottom:18px;color:#eee8df;border-color:#ffffff35}
 
-/* Cinematic segment opening */
-#intro-sequence{position:absolute;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(86,57,37,.38),rgba(5,6,10,.96) 68%),linear-gradient(110deg,rgba(8,9,13,.72),rgba(8,9,13,.9));opacity:0;visibility:hidden;pointer-events:none}
+/* Cinematic segment opening — composed on the 1920×1080 broadcast stage */
+#intro-sequence{position:absolute;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(119,76,42,.42),rgba(5,6,10,.94) 66%),linear-gradient(110deg,rgba(8,9,13,.76),rgba(8,9,13,.9));opacity:0;visibility:hidden;pointer-events:none}
 #intro-sequence.playing{visibility:visible;opacity:1;pointer-events:auto}
-#intro-sequence:before,#intro-sequence:after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);opacity:.8}
-#intro-sequence:before{top:25%}#intro-sequence:after{bottom:25%}
-#intro-sequence.playing:before{animation:intro-rule 6.4s ease both}#intro-sequence.playing:after{animation:intro-rule 6.4s ease both}
-.intro-content{position:relative;z-index:2;text-align:center;width:1160px;padding:30px}
-.intro-overline{font-size:15px;font-weight:900;letter-spacing:8px;color:var(--gold);opacity:0;transform:translateY(18px)}
-.intro-title{font-size:112px;line-height:.88;font-weight:950;letter-spacing:-5px;text-transform:uppercase;color:#fff;text-shadow:0 12px 60px #000;margin:32px 0 20px;opacity:0;transform:scale(.92)}
-.intro-title span{display:block;color:var(--gold)}
-.intro-subtitle{font-size:22px;letter-spacing:5px;color:#eee5d9;font-weight:800;opacity:0;transform:translateY(15px)}
-.intro-host{margin-top:35px;font-size:13px;letter-spacing:5px;color:#d6c7b5;opacity:0}
-.intro-mark{margin:0 auto 28px;width:72px;height:3px;background:var(--red);transform:scaleX(0)}
-#intro-sequence.playing .intro-overline{animation:intro-rise .8s .35s ease forwards}
-#intro-sequence.playing .intro-mark{animation:intro-rule .65s .8s ease forwards}
-#intro-sequence.playing .intro-title{animation:intro-title-in 1.1s 1.15s cubic-bezier(.2,.8,.2,1) forwards}
-#intro-sequence.playing .intro-subtitle{animation:intro-rise .8s 2.2s ease forwards}
-#intro-sequence.playing .intro-host{animation:intro-rise .8s 3s ease forwards}
-#intro-sequence.leaving{opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
+#intro-sequence:before{content:"";position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 38%,rgba(230,189,121,.19) 49%,rgba(255,239,204,.08) 51%,transparent 62%);transform:translateX(-70%) skewX(-12deg);pointer-events:none}
+#intro-sequence:after{content:"";position:absolute;inset:0;opacity:.2;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.035) 5px);pointer-events:none}
+#intro-sequence.playing:before{animation:intro-sweep 2.2s .15s ease-out forwards}
+.intro-frame{position:absolute;inset:74px 110px;border-top:1px solid #e6bd7966;border-bottom:1px solid #e6bd7966;transform:scaleX(.15);opacity:0}
+#intro-sequence.playing .intro-frame{animation:intro-frame-in 1.2s .2s ease forwards}
+.intro-content{position:relative;z-index:2;text-align:center;width:1400px;padding:30px}
+.intro-overline{font-size:15px;font-weight:900;letter-spacing:9px;color:var(--gold);opacity:0;transform:translateY(18px)}
+.intro-title{font-size:128px;line-height:.86;font-weight:950;letter-spacing:-6px;text-transform:uppercase;color:#fff;text-shadow:0 12px 60px #000;margin:34px 0 24px;opacity:0;transform:translateY(34px) scale(.94);clip-path:inset(0 0 100% 0)}
+.intro-title span{display:block;color:var(--gold);text-shadow:0 8px 44px #000}
+.intro-subtitle{font-size:23px;letter-spacing:7px;color:#eee5d9;font-weight:800;opacity:0;transform:translateY(15px)}
+.intro-host{margin-top:39px;font-size:14px;letter-spacing:6px;color:#d6c7b5;opacity:0;transform:translateY(12px)}
+.intro-mark{margin:0 auto 28px;width:86px;height:3px;background:var(--red);transform:scaleX(0);box-shadow:0 0 24px #b83249aa}
+.intro-corner{position:absolute;width:34px;height:34px;border-color:var(--gold);border-style:solid;opacity:0}
+.intro-corner.tl{left:0;top:0;border-width:2px 0 0 2px}.intro-corner.tr{right:0;top:0;border-width:2px 2px 0 0}.intro-corner.bl{left:0;bottom:0;border-width:0 0 2px 2px}.intro-corner.br{right:0;bottom:0;border-width:0 2px 2px 0}
+#intro-sequence.playing .intro-overline{animation:intro-rise .8s .45s ease forwards}
+#intro-sequence.playing .intro-mark{animation:intro-rule .7s .9s ease forwards}
+#intro-sequence.playing .intro-title{animation:intro-title-reveal 1.25s 1.25s cubic-bezier(.2,.8,.2,1) forwards}
+#intro-sequence.playing .intro-subtitle{animation:intro-rise .8s 2.55s ease forwards}
+#intro-sequence.playing .intro-host{animation:intro-rise .8s 3.35s ease forwards}
+#intro-sequence.playing .intro-corner{animation:intro-corner-in .6s 1s ease forwards}
+#intro-sequence.leaving{opacity:0;visibility:hidden;transition:opacity 1.25s ease,visibility 0s 1.25s}
 @keyframes intro-rise{to{opacity:1;transform:translateY(0)}}
-@keyframes intro-title-in{to{opacity:1;transform:scale(1)}}
+@keyframes intro-title-reveal{to{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0)}}
 @keyframes intro-rule{to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){#intro-sequence.playing *{animation:none!important;opacity:1!important;transform:none!important}}
+@keyframes intro-sweep{to{transform:translateX(70%) skewX(-12deg)}}
+@keyframes intro-frame-in{to{opacity:1;transform:scaleX(1)}}
+@keyframes intro-corner-in{to{opacity:.9}}
+@media(prefers-reduced-motion:reduce){#intro-sequence.playing *{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}}
 
-#toolbar{position:fixed;right:14px;top:14px;z-index:99;display:flex;gap:7px;opacity:.15;transition:opacity .2s}
-#toolbar:hover,#toolbar:focus-within{opacity:1}
-#toolbar button{border:1px solid #ffffff55;border-radius:4px;padding:9px 11px;background:#101117;color:#fff;font-weight:700;cursor:pointer}
-#toolbar button:hover{border-color:var(--gold);color:var(--gold)}
-#stage.guides #camera-window{outline:2px dashed #35e5ff99;background:#35e5ff0d}
-#stage.clean .panel{opacity:0}
-#stage.clean .camera-edge,#stage.clean .camera-corner,#stage.clean .camera-label{opacity:0}
 @media(prefers-reduced-motion:no-preference){.photo-layer.active{animation:cinematic-drift 18s ease-in-out infinite alternate}@keyframes cinematic-drift{from{transform:scale(1.035) translate3d(-.35%,0,0)}to{transform:scale(1.105) translate3d(.35%,-.2%,0)}}}
 @media(prefers-reduced-motion:reduce){.photo-layer{transition:none}}
 </style>
@@ -166,7 +167,7 @@ h1 span{display:block;color:var(--gold)}
   <div class="photo-credit">SCENERY: VAUGHN, NEW MEXICO · PHOTOGRAPHIC SOURCES: WIKIMEDIA COMMONS</div>
  </section>
 </div>
-<div id="intro-sequence" aria-hidden="true">
+<div id="intro-sequence" aria-hidden="true">\n <div class="intro-frame"><i class="intro-corner tl"></i><i class="intro-corner tr"></i><i class="intro-corner bl"></i><i class="intro-corner br"></i></div>
  <div class="intro-content">
   <div class="intro-overline">TACOMA NIGHTS PRESENTS · A CRTV ORIGINAL</div>
   <div class="intro-mark"></div>
@@ -174,13 +175,6 @@ h1 span{display:block;color:var(--gold)}
   <div class="intro-subtitle">SMALL TOWN. BIG PERSPECTIVE.</div>
   <div class="intro-host">FEATURING JONCOOL123 · VAUGHN, NEW MEXICO</div>
  </div>
-</div>
-<div id="toolbar" aria-label="Overlay production controls">
- <button id="playIntro" type="button" title="Play the cinematic segment introduction">Play intro</button>
- <button id="guides" type="button" title="Show transparent portrait video guide">Video guide</button>
- <button id="clean" type="button" title="Hide side panels">Clean view</button>
- <button id="pause" type="button" title="Pause or resume scenic and spotlight rotation">Pause motion</button>
- <button id="fullscreen" type="button" title="Toggle fullscreen">Fullscreen</button>
 </div>
 <script>
 (()=> {
@@ -199,12 +193,8 @@ h1 span{display:block;color:var(--gold)}
    window.setTimeout(()=>intro.classList.remove('playing','leaving'),1150);
   },5900);
  };
- document.getElementById('playIntro').addEventListener('click',playIntro);
  const fit=()=>{const scale=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.setProperty('--scale',String(scale));};
  fit();window.addEventListener('resize',fit,{passive:true});
- document.getElementById('guides').addEventListener('click',()=>stage.classList.toggle('guides'));
- document.getElementById('clean').addEventListener('click',()=>stage.classList.toggle('clean'));
- document.getElementById('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){console.warn('Fullscreen unavailable',e);}});
  const spotlights=[
   ['THE BIG SCREEN','The movies, performances, and stories worth talking about.'],
   ['BINGE-WORTHY','Series, streaming discoveries, and the next great watch.'],
@@ -217,11 +207,8 @@ h1 span{display:block;color:var(--gold)}
  const rotatePanel=(panel)=>{const a=panel.querySelector('.photo-a'),b=panel.querySelector('.photo-b');const aActive=a.classList.contains('active');a.classList.toggle('active',!aActive);a.classList.toggle('secondary',aActive);b.classList.toggle('active',aActive);b.classList.toggle('secondary',!aActive);};
  const startMotion=()=>{if(spotTimer||sceneTimer)return;spotTimer=window.setInterval(()=>{index=(index+1)%spotlights.length;paintSpotlight();},8500);sceneTimer=window.setInterval(()=>{document.querySelectorAll('.panel').forEach(rotatePanel);},18000);};
  const stopMotion=()=>{window.clearInterval(spotTimer);window.clearInterval(sceneTimer);spotTimer=null;sceneTimer=null;};
- document.getElementById('pause').addEventListener('click',event=>{paused=!paused;if(paused){stopMotion();event.currentTarget.textContent='Resume motion';}else{startMotion();event.currentTarget.textContent='Pause motion';}});
  paintSpotlight();startMotion();
  if(new URLSearchParams(location.search).has('intro'))playIntro();
- if(new URLSearchParams(location.search).has('guide'))stage.classList.add('guides');
- if(new URLSearchParams(location.search).has('clean'))stage.classList.add('clean');
 })();
 </script>
 </body>
