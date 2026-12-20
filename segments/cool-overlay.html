@@ -7,12 +7,12 @@
 <meta name="description" content="Tacoma Nights — The Cool Perspective broadcast overlay for JonCool123, live from Vaughn, New Mexico.">
 <title>Cool Perspective Overlay | Tacoma Nights</title>
 <style>
-:root{--red:#c33a52;--gold:#e8c27e;--ink:#08090d;--white:#f4f1ec;--muted:#c9c4c1;--canvas-w:1280;--canvas-h:720;--video-w:405px}
+:root{--red:#c33a52;--gold:#e8c27e;--ink:#08090d;--white:#f4f1ec;--muted:#c9c4c1;--canvas-w:1920;--canvas-h:1080;--video-w:607.5px}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}
 body{display:grid;place-items:center}
-#stage{position:absolute;width:1280px;height:720px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center center;overflow:hidden;background:transparent;isolation:isolate}
-.panel{position:absolute;top:0;bottom:0;width:437.5px;overflow:hidden;background:#0b0c11}
+#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center center;overflow:hidden;background:transparent;isolation:isolate}
+.panel{position:absolute;top:0;bottom:0;width:656px;overflow:hidden;background:#0b0c11}
 .panel.left{left:0}.panel.right{right:0}
 .panel-photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.83) contrast(1.08);transform:scale(1.025)}
 .left .panel-photo{background-image:url('https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg');background-position:54% center}
@@ -52,12 +52,12 @@ h1 span{display:block;color:var(--red)}
 .bottom-brand{position:absolute;left:38px;right:38px;bottom:25px;display:flex;justify-content:space-between;align-items:center;z-index:4;color:#ffffffa8;font-size:11px;letter-spacing:2px;text-transform:uppercase}
 .bottom-brand b{color:var(--gold)}
 /* The camera window is intentionally not painted. Place a 9:16 source behind this overlay. */
-.video-window{position:absolute;left:437.5px;top:0;width:405px;height:720px;z-index:1;pointer-events:none;background:transparent}
+.video-window{position:absolute;left:656.25px;top:0;width:607.5px;height:1080px;z-index:1;pointer-events:none;background:transparent}
 .frame-edge{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,#e8c27eaa 12%,#ffffff44 50%,#e8c27eaa 88%,transparent);z-index:3;pointer-events:none}
-.frame-edge.left{left:436px}.frame-edge.right{left:842px}
+.frame-edge.left{left:655px}.frame-edge.right{left:1263px}
 .corner{position:absolute;width:30px;height:30px;border-color:var(--gold);border-style:solid;z-index:4;opacity:.9}
-.corner.tl{left:443px;top:18px;border-width:2px 0 0 2px}.corner.tr{left:817px;top:18px;border-width:2px 2px 0 0}
-.corner.bl{left:443px;bottom:18px;border-width:0 0 2px 2px}.corner.br{left:817px;bottom:18px;border-width:0 2px 2px 0}
+.corner.tl{left:665px;top:18px;border-width:2px 0 0 2px}.corner.tr{left:1225px;top:18px;border-width:2px 2px 0 0}
+.corner.bl{left:665px;bottom:18px;border-width:0 0 2px 2px}.corner.br{left:1225px;bottom:18px;border-width:0 2px 2px 0}
 .center-top{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:4;padding:7px 14px;background:#08090dcc;border:1px solid #e8c27e66;color:#e8c27e;font-size:10px;font-weight:900;letter-spacing:2.5px;white-space:nowrap}
 .center-bottom{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:4;padding:8px 16px;background:#08090dcc;border:1px solid #ffffff33;color:#ffffffd9;font-size:10px;font-weight:800;letter-spacing:2px;white-space:nowrap}
 .credit{position:absolute;left:18px;bottom:7px;font-size:9px;line-height:1.3;color:#ffffff9c;z-index:5;max-width:610px}
@@ -69,38 +69,10 @@ h1 span{display:block;color:var(--red)}
 #stage.clean .frame-edge,#stage.clean .corner,#stage.clean .center-top,#stage.clean .center-bottom{opacity:0}
 #stage.guides .video-window{outline:2px dashed #35e5ff88;background:#35e5ff0c}
 @media(prefers-reduced-motion:no-preference){.panel-photo{animation:slow-drift 32s ease-in-out infinite alternate}@keyframes slow-drift{from{transform:scale(1.025) translateX(-.4%)}to{transform:scale(1.08) translateX(.4%)}}}
-
-/* HD scene system, lower thirds, topic slates and producer controls */
-.panel{transition:opacity .5s ease}
-.lower-third{position:absolute;left:22px;bottom:82px;z-index:8;display:flex;align-items:center;gap:13px;padding:11px 16px;background:linear-gradient(100deg,#090a0ff2,#171018e8);border-left:4px solid var(--red);box-shadow:0 8px 28px #0009;opacity:0;transform:translateY(16px);transition:.35s;pointer-events:none}
-.lower-third.show{opacity:1;transform:translateY(0)}
-.lower-third .lt-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-weight:900}
-.lower-third small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;font-weight:900}
-.lower-third strong{display:block;color:white;font-size:16px;margin-top:3px}
-.lower-third span{display:block;color:#c9c4c1;font-size:10px;margin-top:3px}
-.topic-slate{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#5b2634ed,#090a0ff5 72%);opacity:0;pointer-events:none;transition:opacity .4s}
-.topic-slate.show{opacity:1}
-.topic-slate div{text-align:center;padding:24px}
-.topic-slate small{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:900}
-.topic-slate h3{font-size:50px;line-height:.9;margin:18px 0;color:#fff;text-transform:uppercase}
-.topic-slate p{font-size:13px;color:#e2d8d4;letter-spacing:2px}
-.episode-id{position:absolute;top:76px;right:38px;z-index:5;text-align:right;color:#fff;background:#090a0dbb;padding:9px 12px;border-right:3px solid var(--gold);max-width:255px}
-.episode-id small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;font-weight:900}
-.episode-id strong{display:block;font-size:13px;margin-top:4px}
-.episode-id span{display:block;font-size:10px;color:#c9c4c1;margin-top:3px}
-#producer{position:fixed;left:12px;top:12px;z-index:120;display:flex;flex-wrap:wrap;gap:6px;max-width:min(700px,calc(100vw - 24px));padding:9px;background:#08090ded;border:1px solid #ffffff44;border-radius:8px;box-shadow:0 8px 35px #0009;opacity:.18;transition:opacity .2s}
-#producer:hover,#producer:focus-within{opacity:1}
-#producer button{border:1px solid #ffffff40;border-radius:4px;padding:7px 9px;background:#171820;color:#fff;font-size:10px;font-weight:800;cursor:pointer}
-#producer button[aria-pressed="true"],#producer button:hover{border-color:var(--gold);color:var(--gold)}
-#producer .group-label{align-self:center;color:var(--gold);font-size:9px;letter-spacing:1px;font-weight:900;padding:0 3px}
-#producer input{width:115px;background:#101117;border:1px solid #ffffff40;border-radius:4px;color:white;padding:7px;font-size:10px}
-#stage[data-scene="topic"] .topic-stack{opacity:.2}
-#stage[data-scene="closing"] .right-kicker{margin-top:80px}
-@media(max-width:700px){#producer{opacity:.08}.episode-id{right:22px}}
 </style>
 </head>
 <body>
-<div id="stage" aria-label="1280 by 720 Cool Perspective broadcast overlay">
+<div id="stage" aria-label="1920 by 1080 Cool Perspective broadcast overlay">
  <section class="panel left" aria-label="Vaughn highway scenic panel">
   <div class="panel-photo"></div><div class="panel-shade"></div>
   <div class="panel-inner">
@@ -114,7 +86,7 @@ h1 span{display:block;color:var(--red)}
   </div>
   <div class="bottom-brand"><span>ONE CITY. MANY STORIES.</span><b>CROW RULES ENTERTAINMENT</b></div>
  </section>
- <div class="video-window" aria-label="Transparent vertical video area, 607.5 by 720 pixels"></div>
+ <div class="video-window" aria-label="Transparent vertical video area, 607.5 by 1080 pixels"></div>
  <div class="frame-edge left"></div><div class="frame-edge right"></div>
  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
  <div class="center-top">JONCOOL123 · VAUGHN, NM</div>
@@ -139,18 +111,6 @@ h1 span{display:block;color:var(--red)}
   <div class="bottom-brand"><span>VAUGHN, NM <b>↗</b> TACOMA, WA</span><b>THE CONVERSATION CONTINUES</b></div>
  </section>
  <div class="credit">SCENERY: VAUGHN, NEW MEXICO · HIGHWAY PHOTO: JOHN PHELAN / WIKIMEDIA COMMONS (CC BY 3.0) · RAILROAD ARCHIVE PHOTO: WIKIMEDIA COMMONS</div>
-
- <div class="episode-id"><small>EPISODE / FEATURE</small><strong id="episode-title">THE COOL PERSPECTIVE</strong><span id="episode-date">VAUGHN, NEW MEXICO</span></div>
- <div class="lower-third" id="lower-third"><div class="lt-mark">JC</div><div><small>TACOMA NIGHTS · SEGMENT 03</small><strong>JONCOOL123</strong><span>Vaughn, New Mexico · The Cool Perspective</span></div></div>
- <div class="topic-slate" id="topic-slate"><div><small>TACOMA NIGHTS PRESENTS</small><h3 id="slate-title">POP CULTURE</h3><p id="slate-subtitle">THE COOL PERSPECTIVE · JONCOOL123</p></div></div>
-</div>
-<div id="producer" aria-label="Producer scene controls">
- <span class="group-label">SCENE</span><button data-scene="opening" aria-pressed="true">Opening</button><button data-scene="discussion">Discussion</button><button data-scene="topic">Topic</button><button data-scene="closing">Closing</button>
- <span class="group-label">LOWER THIRD</span><button id="show-host">Host ID</button><button id="hide-lower">Hide</button>
- <span class="group-label">TOPIC SLATE</span><button data-topic="POP CULTURE">Pop Culture</button><button data-topic="MUSIC & ENTERTAINMENT">Music</button><button data-topic="UNEXPECTED TAKES">Unexpected</button>
- <span class="group-label">SCENERY</span><button id="next-scenery">Next view</button>
- <span class="group-label">EPISODE</span><input id="episode-input" aria-label="Episode title" placeholder="Episode title"><input id="date-input" aria-label="Recording date" placeholder="Recording date"><button id="apply-episode">Update</button>
- <button id="toggle-guides">Video guide</button><button id="fullscreen">Fullscreen</button>
 </div>
 <div id="toolbar" aria-label="Overlay controls">
  <button id="guides" type="button" title="Show transparent video-area guide">Video guide</button>
@@ -160,40 +120,11 @@ h1 span{display:block;color:var(--red)}
 <script>
 (()=> {
  const stage=document.getElementById('stage');
-
- const fit=()=>{const scale=Math.min(window.innerWidth/1280,window.innerHeight/720);stage.style.setProperty('--scale',String(scale));};
+ const fit=()=>{const scale=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.setProperty('--scale',String(scale));};
  fit();window.addEventListener('resize',fit,{passive:true});
- const scenery=[
-  ["https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg","https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Santa_Fe_R.R._crosses_the_Southern_Pacific_R.R._at_Vaughn1a34744v.jpg"],
-  ["https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85"],
-  ["https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85"],
-  ["https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=85"]
- ];
- let sceneIndex=0;const panels=stage.querySelectorAll('.panel-photo');
- const applyScenery=()=>{panels[0].style.backgroundImage='url("'+scenery[sceneIndex][0]+'")';panels[1].style.backgroundImage='url("'+scenery[sceneIndex][1]+'")';};
- document.getElementById('next-scenery').addEventListener('click',()=>{sceneIndex=(sceneIndex+1)%scenery.length;applyScenery();});
- const lower=document.getElementById('lower-third');
- document.getElementById('show-host').addEventListener('click',()=>lower.classList.add('show'));
- document.getElementById('hide-lower').addEventListener('click',()=>lower.classList.remove('show'));
- document.querySelectorAll('#producer [data-scene]').forEach(b=>b.addEventListener('click',()=>{
-  stage.dataset.scene=b.dataset.scene;
-  document.querySelectorAll('#producer [data-scene]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  document.getElementById('topic-slate').classList.toggle('show',b.dataset.scene==='topic');
- }));
- const descriptions={"POP CULTURE":"What's trending, changing and worth another look.","MUSIC & ENTERTAINMENT":"New discoveries, favorites and creative voices.","UNEXPECTED TAKES":"Opinions, humor and a different angle."};
- document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>{
-  document.getElementById('slate-title').textContent=b.dataset.topic;
-  document.getElementById('slate-subtitle').textContent=descriptions[b.dataset.topic]||'THE COOL PERSPECTIVE · JONCOOL123';
-  stage.dataset.scene='topic';document.getElementById('topic-slate').classList.add('show');
-  document.querySelectorAll('#producer [data-scene]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.scene==='topic')));
- }));
- document.getElementById('apply-episode').addEventListener('click',()=>{
-  const t=document.getElementById('episode-input').value.trim(),d=document.getElementById('date-input').value.trim();
-  if(t)document.getElementById('episode-title').textContent=t;
-  if(d)document.getElementById('episode-date').textContent=d;
- });
- document.getElementById('toggle-guides').addEventListener('click',()=>stage.classList.toggle('guides'));
- document.getElementById('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){console.warn('Fullscreen unavailable.',e);}});
+ document.getElementById('guides').addEventListener('click',()=>stage.classList.toggle('guides'));
+ document.getElementById('clean').addEventListener('click',()=>stage.classList.toggle('clean'));
+ document.getElementById('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){console.warn('Fullscreen is unavailable in this browser.',e);}});
  if(new URLSearchParams(location.search).has('guide'))stage.classList.add('guides');
  if(new URLSearchParams(location.search).has('clean'))stage.classList.add('clean');
 })();
