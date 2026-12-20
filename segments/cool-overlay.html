@@ -62,7 +62,8 @@ h1 span{display:block;color:var(--gold)}
 .spotlight-top{display:flex;justify-content:space-between;gap:10px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2.5px}
 #spotlightTitle{font-size:24px;line-height:1.12;font-weight:950;text-transform:uppercase;margin-top:9px}
 #spotlightCopy{font-size:13px;color:#d4ccc3;line-height:1.45;margin-top:6px}
-.bottom-brand{position:absolute;left:43px;right:43px;bottom:18px;z-index:4;display:flex;justify-content:space-between;align-items:center;color:#ffffffb0;font-size:9px;letter-spacing:1.7px;text-transform:uppercase;pointer-events:none}\n.photo-credit{position:absolute;left:43px;right:43px;bottom:3px;z-index:4;color:#ffffffa0;font-size:7px;letter-spacing:.45px;pointer-events:none}
+.bottom-brand{position:absolute;left:43px;right:43px;bottom:18px;z-index:4;display:flex;justify-content:space-between;align-items:center;color:#ffffffb0;font-size:9px;letter-spacing:1.7px;text-transform:uppercase;pointer-events:none}
+.photo-credit{position:absolute;left:43px;right:43px;bottom:3px;z-index:4;color:#ffffffa0;font-size:7px;letter-spacing:.45px;pointer-events:none}
 .bottom-brand b{color:var(--gold)}
 /* The center is transparent by design: place a 9:16 camera source beneath this browser overlay. */
 #camera-window{position:absolute;left:700px;top:0;width:520px;height:1080px;z-index:1;background:transparent;pointer-events:none}
@@ -97,7 +98,8 @@ h1 span{display:block;color:var(--gold)}
 @keyframes intro-title-in{to{opacity:1;transform:scale(1)}}
 @keyframes intro-rule{to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){#intro-sequence.playing *{animation:none!important;opacity:1!important;transform:none!important}}
-\n#toolbar{position:fixed;right:14px;top:14px;z-index:99;display:flex;gap:7px;opacity:.15;transition:opacity .2s}
+
+#toolbar{position:fixed;right:14px;top:14px;z-index:99;display:flex;gap:7px;opacity:.15;transition:opacity .2s}
 #toolbar:hover,#toolbar:focus-within{opacity:1}
 #toolbar button{border:1px solid #ffffff55;border-radius:4px;padding:9px 11px;background:#101117;color:#fff;font-weight:700;cursor:pointer}
 #toolbar button:hover{border-color:var(--gold);color:var(--gold)}
@@ -128,7 +130,8 @@ h1 span{display:block;color:var(--gold)}
     <div class="location-line"><strong>VAUGHN, NEW MEXICO</strong><span>GUADALUPE COUNTY · USA</span></div>
    </div>
   </div>
-  <div class="bottom-brand"><span>REAL LIFE · LOCAL ROOTS · BIG IDEAS</span><b>CROWRULES ENTERTAINMENT</b></div>\n  <div class="photo-credit">VAUGHN PHOTOGRAPHY: JOHN PHELAN / WIKIMEDIA COMMONS (CC BY 3.0) · RAILROAD IMAGE: WIKIMEDIA COMMONS</div>
+  <div class="bottom-brand"><span>REAL LIFE · LOCAL ROOTS · BIG IDEAS</span><b>CROWRULES ENTERTAINMENT</b></div>
+  <div class="photo-credit">VAUGHN PHOTOGRAPHY: JOHN PHELAN / WIKIMEDIA COMMONS (CC BY 3.0) · RAILROAD IMAGE: WIKIMEDIA COMMONS</div>
  </section>
  <div id="camera-window" aria-label="Transparent 520 by 1080 portrait video space"></div>
  <div class="camera-edge left"></div><div class="camera-edge right"></div>
@@ -159,11 +162,22 @@ h1 span{display:block;color:var(--gold)}
     <div id="spotlightCopy">The movies, performances, and stories worth talking about.</div>
    </div>
   </div>
-  <div class="bottom-brand"><span>VAUGHN, NM <b>↗</b> EVERYWHERE</span><b>THE CONVERSATION CONTINUES</b></div>\n  <div class="photo-credit">SCENERY: VAUGHN, NEW MEXICO · PHOTOGRAPHIC SOURCES: WIKIMEDIA COMMONS</div>
+  <div class="bottom-brand"><span>VAUGHN, NM <b>↗</b> EVERYWHERE</span><b>THE CONVERSATION CONTINUES</b></div>
+  <div class="photo-credit">SCENERY: VAUGHN, NEW MEXICO · PHOTOGRAPHIC SOURCES: WIKIMEDIA COMMONS</div>
  </section>
 </div>
+<div id="intro-sequence" aria-hidden="true">
+ <div class="intro-content">
+  <div class="intro-overline">TACOMA NIGHTS PRESENTS · A CRTV ORIGINAL</div>
+  <div class="intro-mark"></div>
+  <div class="intro-title">COOL <span>PERSPECTIVE</span></div>
+  <div class="intro-subtitle">SMALL TOWN. BIG PERSPECTIVE.</div>
+  <div class="intro-host">FEATURING JONCOOL123 · VAUGHN, NEW MEXICO</div>
+ </div>
+</div>
 <div id="toolbar" aria-label="Overlay production controls">
- <button id="playIntro" type="button" title="Play the cinematic segment introduction">Play intro</button>\n <button id="guides" type="button" title="Show transparent portrait video guide">Video guide</button>
+ <button id="playIntro" type="button" title="Play the cinematic segment introduction">Play intro</button>
+ <button id="guides" type="button" title="Show transparent portrait video guide">Video guide</button>
  <button id="clean" type="button" title="Hide side panels">Clean view</button>
  <button id="pause" type="button" title="Pause or resume scenic and spotlight rotation">Pause motion</button>
  <button id="fullscreen" type="button" title="Toggle fullscreen">Fullscreen</button>
@@ -205,7 +219,8 @@ h1 span{display:block;color:var(--gold)}
  const stopMotion=()=>{window.clearInterval(spotTimer);window.clearInterval(sceneTimer);spotTimer=null;sceneTimer=null;};
  document.getElementById('pause').addEventListener('click',event=>{paused=!paused;if(paused){stopMotion();event.currentTarget.textContent='Resume motion';}else{startMotion();event.currentTarget.textContent='Pause motion';}});
  paintSpotlight();startMotion();
- if(new URLSearchParams(location.search).has('intro'))playIntro();\n if(new URLSearchParams(location.search).has('guide'))stage.classList.add('guides');
+ if(new URLSearchParams(location.search).has('intro'))playIntro();
+ if(new URLSearchParams(location.search).has('guide'))stage.classList.add('guides');
  if(new URLSearchParams(location.search).has('clean'))stage.classList.add('clean');
 })();
 </script>
