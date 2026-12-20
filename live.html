@@ -97,7 +97,7 @@ body{padding-top:0!important}
  async function load(){
   const [scheduleRes,liveRes]=await Promise.all([
    sb.from("tacoma_nights_broadcast_schedule_public").select("*").order("starts_at",{ascending:true}).limit(20),
-   sb.from("back_deck_live_broadcast_public").select("id,title,youtube_video_id,status,is_featured,updated_at").eq("is_featured",true).eq("status","live").limit(1).maybeSingle()
+   sb.from("back_deck_live_broadcast_public").select("id,title,youtube_video_id,status,is_featured,updated_at").eq("status","live").order("updated_at",{ascending:false}).limit(1).maybeSingle()
   ]);
   if(scheduleRes.error)console.warn("Broadcast schedule:",scheduleRes.error);
   renderUpcoming(scheduleRes.data||[]);
@@ -107,7 +107,7 @@ body{padding-top:0!important}
    // Keep the persistent Mission Control player iframe mounted. It handles the live
    // broadcast override itself and retains the viewer's local playback position for
    // programmed videos/playlists when they refresh or return to this page.
-   $("broadcast-status").classList.add("is-live");$("status-label").textContent="LIVE NOW";
+   $("broadcast-status").classList.add("is-live");$("status-label").textContent="● ON AIR";
    $("player-caption").textContent=(live.title||"Tacoma Nights")+" · Live broadcast powered by the persistent Mission Control player.";
    $("chat-container").innerHTML='<iframe title="Tacoma Nights YouTube live chat" src="https://www.youtube.com/live_chat?v='+encodeURIComponent(id)+'&embed_domain='+encodeURIComponent(location.hostname)+'" loading="lazy"></iframe>';
    $("chat-foot").textContent="YouTube live chat · Keep the conversation welcoming.";
