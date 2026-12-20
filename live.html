@@ -104,9 +104,11 @@ body{padding-top:0!important}
   const live=liveRes.data;
   if(live&&yt(live.youtube_video_id)){
    const id=yt(live.youtube_video_id);
-   $("broadcast-player").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0" title="'+esc(live.title||"Tacoma Nights live broadcast")+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+   // Keep the persistent Mission Control player iframe mounted. It handles the live
+   // broadcast override itself and retains the viewer's local playback position for
+   // programmed videos/playlists when they refresh or return to this page.
    $("broadcast-status").classList.add("is-live");$("status-label").textContent="LIVE NOW";
-   $("player-caption").textContent=(live.title||"Tacoma Nights")+" · Live broadcast powered by YouTube.";
+   $("player-caption").textContent=(live.title||"Tacoma Nights")+" · Live broadcast powered by the persistent Mission Control player.";
    $("chat-container").innerHTML='<iframe title="Tacoma Nights YouTube live chat" src="https://www.youtube.com/live_chat?v='+encodeURIComponent(id)+'&embed_domain='+encodeURIComponent(location.hostname)+'" loading="lazy"></iframe>';
    $("chat-foot").textContent="YouTube live chat · Keep the conversation welcoming.";
   }else{
