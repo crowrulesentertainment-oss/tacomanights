@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111c">
+<meta name="description" content="Tacoma Nights Forecast of the Week — cinematic, live weather broadcast overlay.">
+<title>Forecast Overlay | Tacoma Nights</title>
+<style>
+:root{--ice:#a9e8f5;--cyan:#55c9e8;--gold:#e8c98d;--white:#f6f8fa;--muted:#bdcbd5;--panel:rgba(5,14,24,.78);--line:rgba(190,225,239,.25);--red:#d84d62}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Inter,Arial,sans-serif}
+#stage{position:relative;width:100vw;height:100vh;min-width:960px;min-height:540px;aspect-ratio:16/9;overflow:hidden;background:transparent}
+#scenery{position:absolute;inset:0;background:#081522 url('https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400') center/cover no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:saturate(.82)}
+#scenery:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,10,18,.82),rgba(4,15,26,.26) 48%,rgba(3,10,18,.78)),linear-gradient(0deg,rgba(2,8,14,.7),transparent 38%,rgba(2,8,14,.4))}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(1,6,12,.3) 100%)}
+.topbar,.bottombar{position:absolute;left:3.1%;right:3.1%;display:flex;justify-content:space-between;align-items:center;z-index:4}
+.topbar{top:2.5%;height:55px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:13px;text-transform:uppercase;font-weight:900;letter-spacing:.13em;font-size:17px;text-shadow:0 2px 16px #000}
+.brandmark{width:36px;height:36px;border:1px solid #d5e9ef;border-radius:50%;display:grid;place-items:center;color:var(--ice);font-size:19px;box-shadow:0 0 22px #57c5e633}
+.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:.24em;margin-top:4px}
+.topright{text-align:right;font-size:10px;letter-spacing:.19em;font-weight:800;color:#d9e7ed;text-transform:uppercase}
+.topright strong{display:block;color:var(--ice);font-size:14px;margin-top:5px;letter-spacing:.1em}
+.panel{position:absolute;top:12.2%;bottom:11.2%;width:18.3%;z-index:3;padding:23px 22px;background:linear-gradient(145deg,rgba(5,16,28,.87),rgba(8,22,35,.65));border:1px solid rgba(197,231,242,.26);box-shadow:0 18px 60px #0005;backdrop-filter:blur(12px)}
+.left{left:3.1%;border-left:3px solid var(--cyan)}.right{right:3.1%;border-right:3px solid var(--cyan)}
+.kicker{font-size:10px;letter-spacing:.2em;color:var(--ice);font-weight:900;text-transform:uppercase}
+.location{margin-top:22px;color:var(--gold);font-size:11px;letter-spacing:.2em;font-weight:900;text-transform:uppercase}
+.temperature{font-size:94px;line-height:.92;font-weight:300;letter-spacing:-.08em;margin:8px 0 5px;font-variant-numeric:tabular-nums}
+.condition{font-size:17px;font-weight:700}.feels{color:var(--muted);font-size:12px;margin-top:7px}
+.weather-symbol{font-size:47px;line-height:1;margin:14px 0 7px;filter:drop-shadow(0 0 18px #75d8f577)}
+.rule{height:1px;background:var(--line);margin:20px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:17px 10px}
+.metric span{display:block;color:#a9bdca;font-size:9px;letter-spacing:.13em;text-transform:uppercase}.metric strong{display:block;font-size:17px;margin-top:6px;font-weight:700;font-variant-numeric:tabular-nums}
+.sunline{font-size:11px;color:var(--muted);line-height:1.8}
+.outlook-title{font-size:25px;line-height:.95;font-weight:900;letter-spacing:-.04em;margin:13px 0 8px;text-transform:uppercase}
+.outlook-sub{font-size:10px;color:var(--muted);line-height:1.5;margin-bottom:17px}
+.day{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:7px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.day-name{font-size:10px;font-weight:900;letter-spacing:.08em}.day-icon{font-size:20px;text-align:center}.day-temps{text-align:right;font-size:11px;font-weight:800;white-space:nowrap}.day-temps small{display:block;color:#a9bdca;font-size:9px;font-weight:500;margin-top:3px}
+.headline{margin-top:18px;padding:13px;background:rgba(100,190,216,.1);border-left:2px solid var(--gold)}
+.headline span{display:block;color:var(--gold);font-size:9px;letter-spacing:.17em;font-weight:900}.headline strong{display:block;font-size:12px;line-height:1.45;margin-top:7px}
+.center-guide{position:absolute;left:37%;width:26%;top:9%;height:82%;z-index:2;pointer-events:none;border:1px solid rgba(164,224,239,.36);box-shadow:0 0 35px rgba(73,186,217,.08),inset 0 0 35px rgba(73,186,217,.05)}
+.center-guide:before,.center-guide:after{content:"";position:absolute;width:28px;height:28px;border-color:var(--ice);border-style:solid;opacity:.8}
+.center-guide:before{left:-1px;top:-1px;border-width:2px 0 0 2px}.center-guide:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+.center-label{position:absolute;top:10.2%;left:50%;transform:translateX(-50%);z-index:3;color:rgba(202,235,243,.7);font-size:9px;letter-spacing:.2em;font-weight:800;white-space:nowrap;pointer-events:none}
+.bottombar{bottom:2.5%;height:47px;border-top:1px solid var(--line);padding-top:12px}
+.bottom-left{font-size:10px;font-weight:900;letter-spacing:.16em}.bottom-left span{color:var(--gold)}
+.bottom-right{font-size:10px;color:#c4d3dc;letter-spacing:.12em;text-align:right}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ce1b3;margin-right:7px;box-shadow:0 0 12px #7ce1b3}
+#status{position:absolute;left:3.1%;bottom:8.1%;z-index:5;color:#c7d8e2;font-size:9px;letter-spacing:.08em}
+#controls{position:absolute;right:3.1%;top:9.5%;z-index:10;display:flex;gap:7px}
+button,select{background:rgba(5,15,25,.9);color:#eaf7fb;border:1px solid #a9e8f577;border-radius:4px;padding:8px 10px;font-size:10px}
+body.broadcast #controls{display:none}body.broadcast .center-guide,body.broadcast .center-label{opacity:0}
+body.preview #stage{min-width:0;min-height:0}
+body.preview #scenery{mask:none;-webkit-mask:none}
+body.preview .center-guide{background:repeating-linear-gradient(45deg,rgba(91,199,225,.06),rgba(91,199,225,.06) 10px,transparent 10px,transparent 20px)}
+body.preview .center-label{color:#fff;background:#07111caa;padding:7px 10px}
+#notice{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;text-align:center;color:#eaf7fb;background:#07111caa;padding:18px 25px;border:1px dashed #9be4f5;display:none;pointer-events:none}
+#notice strong{display:block;font-size:17px;letter-spacing:.1em}#notice span{font-size:11px;color:#bed5df}
+@media(max-aspect-ratio:16/9){#stage{width:100vw;height:56.25vw;min-height:0;position:absolute;top:50%;transform:translateY(-50%)}}
+</style>
+</head>
+<body class="broadcast">
+<div id="stage">
+  <div id="scenery"></div><div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">✦</div><div>TACOMA NIGHTS<small>FORECAST OF THE WEEK</small></div></div>
+    <div class="topright">THE SOUTH SOUND WEATHER REPORT<strong id="clock">--:-- --</strong></div>
+  </header>
+  <section class="panel left">
+    <div class="kicker">Current conditions</div>
+    <div class="location" id="place">Tacoma, Washington</div>
+    <div class="weather-symbol" id="currentIcon">☁</div>
+    <div class="temperature" id="temperature">--°</div>
+    <div class="condition" id="condition">Loading local forecast</div>
+    <div class="feels" id="feels">Checking weather service…</div>
+    <div class="rule"></div>
+    <div class="metrics">
+      <div class="metric"><span>Wind</span><strong id="wind">—</strong></div>
+      <div class="metric"><span>Humidity</span><strong id="humidity">—</strong></div>
+      <div class="metric"><span>Precipitation</span><strong id="precip">—</strong></div>
+      <div class="metric"><span>Visibility</span><strong id="visibility">—</strong></div>
+    </div>
+    <div class="rule"></div>
+    <div class="sunline" id="sunline">LOCAL WEATHER · UPDATED AUTOMATICALLY</div>
+  </section>
+  <div class="center-guide"></div><div class="center-label">VERTICAL SEGMENT VIDEO · 9:16</div>
+  <div id="notice"><strong>VERTICAL VIDEO SOURCE</strong><span>Place the 9:16 host video underneath this overlay in OBS.</span></div>
+  <section class="panel right">
+    <div class="kicker">The week ahead</div>
+    <div class="outlook-title">Seven-day<br>outlook.</div>
+    <div class="outlook-sub" id="weekRange">Your local forecast, wherever you are.</div>
+    <div id="days">
+      <div class="day"><span class="day-name">—</span><span class="day-icon">◌</span><span class="day-temps">Loading</span></div>
+    </div>
+    <div class="headline"><span>WHAT TO WATCH THIS WEEK</span><strong id="headline">Your forecast is loading.</strong></div>
+  </section>
+  <div id="status">SOURCE: NATIONAL WEATHER SERVICE · <span id="updated">CONNECTING</span></div>
+  <footer class="bottombar"><div class="bottom-left">YOUR CITY. YOUR WEATHER. <span>YOUR WEEK.</span></div><div class="bottom-right"><span class="live-dot"></span>LIVE FORECAST · TACOMA NIGHTS</div></footer>
+  <div id="controls">
+    <select id="mode"><option value="broadcast">OBS transparent mode</option><option value="preview">Preview with video guide</option></select>
+    <button id="locate">USE MY LOCATION</button><button id="refresh">REFRESH</button>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const fallback={lat:47.2529,lon:-122.4443,name:'Tacoma, Washington'};
+let activeLocation={...fallback};
+const cToF=c=>Math.round(c*9/5+32);
+const kmToMph=k=>Math.round(k*.621371);
+function iconFor(text){const t=(text||'').toLowerCase();if(/thunder|storm/.test(t))return'⛈';if(/snow|blizzard|flurr/.test(t))return'❄';if(/rain|shower|drizzle/.test(t))return'🌧';if(/fog|mist|haze/.test(t))return'🌫';if(/partly|mostly sunny/.test(t))return'🌤';if(/sunny|clear/.test(t))return'☀';return'☁'}
+function dayName(date){return new Intl.DateTimeFormat(undefined,{weekday:'short'}).format(date).toUpperCase()}
+function fmtTime(){ $('clock').textContent=new Intl.DateTimeFormat(undefined,{timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,hour:'numeric',minute:'2-digit'}).format(new Date())}
+function showNotice(){if(new URLSearchParams(location.search).get('mode')==='preview')$('notice').style.display='block'}
+async function getJson(url){const r=await fetch(url,{headers:{'Accept':'application/geo+json'}});if(!r.ok)throw new Error('Weather service returned '+r.status);return r.json()}
+async function loadWeather(loc){
+ activeLocation=loc;$('place').textContent=loc.name||'Your location';$('condition').textContent='Retrieving forecast…';
+ try{
+  const point=await getJson('https://api.weather.gov/points/'+loc.lat.toFixed(4)+','+loc.lon.toFixed(4));
+  const p=point.properties, forecast=await getJson(p.forecast), periods=forecast.properties.periods||[];
+  const hourlyUrl=p.forecastHourly, hourly=hourlyUrl?await getJson(hourlyUrl):null, now=(hourly?.properties?.periods||[])[0];
+  const current=now||periods[0]||{};
+  const temp=current.temperature;
+  $('temperature').textContent=(temp!=null?temp:'--')+'°';
+  $('condition').textContent=current.shortForecast||'Local conditions';
+  $('currentIcon').textContent=iconFor(current.shortForecast);
+  $('feels').textContent=(current.windSpeed?'Wind '+current.windSpeed+' '+(current.windDirection||'')+' · ':'')+(current.isDaytime?'Daytime outlook':'Latest forecast period');
+  $('wind').textContent=current.windSpeed||'—';
+  $('humidity').textContent=current.relativeHumidity?.value!=null?Math.round(current.relativeHumidity.value)+'%':'—';
+  $('precip').textContent=current.probabilityOfPrecipitation?.value!=null?current.probabilityOfPrecipitation.value+'%':'—';
+  $('visibility').textContent='—';
+  const grouped=[];const seen=new Set();
+  for(const item of periods){const date=new Date(item.startTime),key=date.toLocaleDateString();let row=grouped.find(x=>x.key===key);if(!row){row={key,date,high:null,low:null,desc:item.shortForecast||'',pop:item.probabilityOfPrecipitation?.value,icon:iconFor(item.shortForecast)};grouped.push(row)}if(item.isDaytime)row.high=item.temperature;else row.low=item.temperature;if(item.isDaytime){row.desc=item.shortForecast||row.desc;row.pop=item.probabilityOfPrecipitation?.value??row.pop;row.icon=iconFor(row.desc)}}
+  const upcoming=grouped.slice(0,7);
+  $('days').innerHTML=upcoming.map(d=>'<div class="day"><span class="day-name">'+dayName(d.date)+'</span><span class="day-icon">'+d.icon+'</span><span class="day-temps">'+(d.high!=null?d.high+'°':'—')+' / '+(d.low!=null?d.low+'°':'—')+'<small>'+(d.pop!=null?d.pop+'% precip':'High / low')+'</small></span></div>').join('');
+  const range=upcoming.length?new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(upcoming[0].date)+' — '+new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(upcoming[upcoming.length-1].date):'Seven-day local outlook';
+  $('weekRange').textContent=range+' · '+(p.timeZone||'Local time');
+  const wet=upcoming.filter(d=>/rain|shower|storm|snow/.test(d.desc.toLowerCase()));
+  $('headline').textContent=wet.length?wet[0].desc+' expected '+dayName(wet[0].date)+'. Keep an eye on changing conditions.':'No major precipitation signal in the current outlook. Conditions can change.';
+  $('sunline').textContent='LOCAL FORECAST · '+(p.radarStation||'NWS')+' · '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date());
+  $('updated').textContent='UPDATED '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date());
+ }catch(err){$('condition').textContent='Forecast temporarily unavailable';$('feels').textContent='The National Weather Service could not be reached. Try refreshing.';$('updated').textContent='UPDATE FAILED';console.error(err)}
+}
+function useGeo(){if(!navigator.geolocation){loadWeather(fallback);return}navigator.geolocation.getCurrentPosition(pos=>loadWeather({lat:pos.coords.latitude,lon:pos.coords.longitude,name:'Your location'}),()=>loadWeather(fallback),{enableHighAccuracy:false,timeout:9000,maximumAge:900000})}
+$('locate').addEventListener('click',useGeo);$('refresh').addEventListener('click',()=>loadWeather(activeLocation));
+$('mode').addEventListener('change',e=>{document.body.className=e.target.value;if(e.target.value==='preview')$('notice').style.display='block';else $('notice').style.display='none'});
+if(new URLSearchParams(location.search).get('mode')==='preview'){document.body.className='preview';$('mode').value='preview';$('notice').style.display='block'}
+fmtTime();setInterval(fmtTime,15000);useGeo();setInterval(()=>loadWeather(activeLocation),15*60*1000);
+})();
+</script>
+</body>
+</html>
