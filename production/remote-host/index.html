@@ -95,6 +95,7 @@
   <button class="tab hidden" id="cool-submissions-tab" data-tab="cool-submissions" role="tab" aria-selected="false">COOL PERSPECTIVE</button>
   <button class="tab hidden" id="weekly-submissions-tab" data-tab="weekly-submissions" role="tab" aria-selected="false">WEEKLY LINEUP</button>
   <button class="tab" data-tab="production-notes" role="tab" aria-selected="false">EPISODE PRODUCTION NOTES</button>
+  <button class="tab" data-tab="crew-chat" role="tab" aria-selected="false">CREW CHAT <span id="crew-chat-unread" class="tag red hidden">NEW</span></button>
   <button class="tab" data-tab="guide" role="tab" aria-selected="false">RECORDING GUIDE</button>
  </div>
  <section id="panel-admin" class="section-panel">
@@ -145,6 +146,24 @@
   </div>
   <p id="tracker-status-message" class="status" role="status"></p>
   <div id="assignment-tracker-list" class="cards"><div class="empty">Loading team assignments…</div></div>
+ </section>
+ <section id="panel-crew-chat" class="section-panel">
+  <div class="eyebrow">LIVE PRODUCTION COMMUNICATIONS</div><h3>CREW CHAT ROOM</h3>
+  <p>Coordinate recordings, schedules, episode details, and production updates with approved Tacoma Nights crew. Messages update live for everyone in the room.</p>
+  <div class="panel" style="padding:0;overflow:hidden">
+   <div style="padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><div class="eyebrow">TACOMA NIGHTS · PRIVATE CREW CHANNEL</div><strong style="font-size:.9rem">GENERAL PRODUCTION CHAT</strong></div>
+    <span class="tag green" id="crew-chat-connection">CONNECTING…</span>
+   </div>
+   <div id="crew-chat-messages" role="log" aria-live="polite" aria-relevant="additions" style="height:min(52vh,520px);min-height:260px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px">
+    <div class="empty">Loading crew messages…</div>
+   </div>
+   <form id="crew-chat-form" style="padding:14px;border-top:1px solid var(--line);background:#0c0d13">
+    <label class="field" for="crew-chat-input">MESSAGE THE CREW<textarea id="crew-chat-input" rows="2" maxlength="2000" required placeholder="Share a production update or ask the crew a question…" style="resize:vertical"></textarea></label>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="file-note">Be respectful. Do not post passwords or private participant information.</span><button class="btn" id="crew-chat-send" type="submit">SEND MESSAGE ↗</button></div>
+    <p class="status" id="crew-chat-status" role="status"></p>
+   </form>
+  </div>
  </section>
  <section id="panel-assignments" class="section-panel active">
   <div class="toolbar"><div><div class="eyebrow">YOUR WORK QUEUE</div><h3>ASSIGNMENTS FROM THE PRODUCERS</h3></div><select id="assignment-filter" aria-label="Filter assignments"><option value="">All assignments</option><option value="assigned">Assigned</option><option value="in_progress">In progress</option><option value="submitted">Submitted</option><option value="complete">Complete</option></select></div>
@@ -350,7 +369,7 @@ function friendlyError(error){return error?.message||"Something went wrong. Plea
 async function openWorkspace(session){
  hide("admin-tab");hide("admin-download-tab");currentProfile=null;
  currentSession=session;currentUser=session?.user||null;
- if(!currentUser){show("login-view");hide("pending-view");hide("dashboard");hide("signout");return;}
+ if(!currentUser){if(crewChatChannel){sb.removeChannel(crewChatChannel);crewChatChannel=null;}show("login-view");hide("pending-view");hide("dashboard");hide("signout");return;}
  hide("login-view");hide("pending-view");hide("dashboard");show("signout");
  let p=await sb.from("tn_production_profiles").select("id,email,display_name,role,segment_interests,skills").eq("id",currentUser.id).maybeSingle();
  if(!p.error&&!p.data){await sb.rpc("tn_request_remote_host_account",{p_display_name:currentUser.user_metadata?.display_name||currentUser.email?.split("@")[0]||"Remote Host"});p=await sb.from("tn_production_profiles").select("id,email,display_name,role,segment_interests,skills").eq("id",currentUser.id).maybeSingle();}
@@ -362,6 +381,7 @@ async function openWorkspace(session){
  $("welcome").textContent="WELCOME, "+(currentProfile.display_name||currentUser.email||"CREW MEMBER").toUpperCase()+".";
  $("profile-line").textContent=(currentProfile.role||"Crew").replaceAll("_"," ")+" · Your assignments, segment uploads, and producer feedback.";
  await loadWorkspace();
+ await loadCrewChat();connectCrewChat();
  if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(["admin","producer"].includes(currentProfile.role)){show("assignment-tracker-tab");}if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("cool_perspective"))show("cool-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("weekly_lineup"))show("weekly-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
 }
 async function loadWorkspace(){
@@ -616,6 +636,66 @@ function renderAssignmentTracker(){
 $("tracker-refresh").addEventListener("click",loadAssignmentTracker);
 $("tracker-search").addEventListener("input",renderAssignmentTracker);
 $("tracker-status").addEventListener("change",renderAssignmentTracker);
+
+let crewChatChannel=null,crewChatSeenIds=new Set();
+function crewChatTime(value){return new Date(value).toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});}
+function renderCrewChat(rows){
+ const box=$("crew-chat-messages"),wasNearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<90;
+ if(!rows.length){box.innerHTML='<div class="empty"><strong>THE ROOM IS OPEN</strong>No messages yet. Start the conversation with your crew.</div>';return;}
+ box.innerHTML=rows.map(message=>{
+  const mine=message.sender_id===currentUser?.id;
+  const name=mine?(currentProfile?.display_name||"You"):"Crew member";
+  return '<article style="max-width:min(88%,680px);align-self:'+(mine?'flex-end':'flex-start')+';background:'+(mine?'#351722':'#191a22')+';border:1px solid '+(mine?'#8c3448':'#ffffff1c')+';border-radius:12px;padding:11px 13px"><div style="display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px"><strong style="font-size:.72rem;color:'+(mine?'#f09aaa':'var(--gold)')+'">'+safe(name)+'</strong><time style="font-size:.62rem;color:#999">'+safe(crewChatTime(message.created_at))+'</time></div><div style="font-size:.86rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere">'+safe(message.body)+'</div></article>';
+ }).join("");
+ if(wasNearBottom)box.scrollTop=box.scrollHeight;
+}
+async function loadCrewChat(){
+ const box=$("crew-chat-messages");
+ const result=await sb.from("tn_production_chat_messages").select("id,sender_id,body,created_at").order("created_at",{ascending:true}).limit(150);
+ if(result.error){box.innerHTML='<div class="empty"><strong>CHAT COULD NOT LOAD</strong>'+safe(friendlyError(result.error))+'</div>';setStatus("crew-chat-status","Could not load crew chat: "+friendlyError(result.error),"error");return;}
+ renderCrewChat(result.data||[]);
+}
+function connectCrewChat(){
+ if(crewChatChannel)return;
+ $("crew-chat-connection").textContent="CONNECTING…";
+ crewChatChannel=sb.channel("tn-production-crew-chat")
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"tn_production_chat_messages"},payload=>{
+   const box=$("crew-chat-messages");
+   const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<110;
+   const message=payload.new;
+   if(message?.id&&!crewChatSeenIds.has(message.id)){
+    crewChatSeenIds.add(message.id);
+    if(box.querySelector(".empty"))box.innerHTML="";
+    const mine=message.sender_id===currentUser?.id;
+    const name=mine?(currentProfile?.display_name||"You"):"Crew member";
+    const article=document.createElement("article");
+    article.style.cssText="max-width:min(88%,680px);align-self:"+(mine?"flex-end":"flex-start")+";background:"+(mine?"#351722":"#191a22")+";border:1px solid "+(mine?"#8c3448":"#ffffff1c")+";border-radius:12px;padding:11px 13px";
+    const head=document.createElement("div");head.style.cssText="display:flex;gap:12px;justify-content:space-between;margin-bottom:6px";
+    const who=document.createElement("strong");who.style.cssText="font-size:.72rem;color:"+(mine?"#f09aaa":"var(--gold)");who.textContent=name;
+    const time=document.createElement("time");time.style.cssText="font-size:.62rem;color:#999";time.textContent=crewChatTime(message.created_at);
+    const body=document.createElement("div");body.style.cssText="font-size:.86rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere";body.textContent=message.body;
+    head.append(who,time);article.append(head,body);box.append(article);
+    if(nearBottom)box.scrollTop=box.scrollHeight;
+   }
+  })
+  .subscribe(status=>{
+   $("crew-chat-connection").textContent=status==="SUBSCRIBED"?"LIVE":"RECONNECTING";
+   $("crew-chat-connection").className="tag "+(status==="SUBSCRIBED"?"green":"gold");
+   if(status==="SUBSCRIBED")loadCrewChat();
+  });
+}
+$("crew-chat-form").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const input=$("crew-chat-input"),button=$("crew-chat-send"),body=input.value.trim();
+ if(!body)return;
+ if(!currentUser||!currentProfile||!["crew","producer","admin"].includes(currentProfile.role)){setStatus("crew-chat-status","Your approved crew session is required to send messages.","error");return;}
+ button.disabled=true;setStatus("crew-chat-status","Sending…");
+ const result=await sb.from("tn_production_chat_messages").insert({sender_id:currentUser.id,body}).select("id").single();
+ button.disabled=false;
+ if(result.error){setStatus("crew-chat-status","Message could not be sent: "+friendlyError(result.error),"error");return;}
+ input.value="";setStatus("crew-chat-status","Message sent.","success");input.focus();
+});
+
 function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();if(name==="assignment-tracker"&&["admin","producer"].includes(currentProfile?.role))loadAssignmentTracker();if(name==="teenager-submissions")loadTeenagerSubmissions();if(name==="cool-submissions")loadCoolSubmissions();if(name==="weekly-submissions")loadWeeklySubmissions();if(name==="production-notes")loadProductionNotes();}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 let productionNotes=[],productionNoteEpisodes=[];
