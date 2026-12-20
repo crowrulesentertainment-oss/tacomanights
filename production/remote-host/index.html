@@ -368,7 +368,7 @@ const mediaClient=window.supabase.createClient(MEDIA_URL,MEDIA_KEY,{auth:{persis
 const REMOTE_HOST_REDIRECT=location.origin+location.pathname;
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:"implicit"}});
 const $=id=>document.getElementById(id);
-let currentUser=null,currentSession=null,currentProfile=null,assignments=[],episodesById={},uploads=[],adminUploads=[],activeUpload=null;
+let currentUser=null,currentSession=null,currentProfile=null,assignments=[],episodesById={},segmentNames={},uploads=[],adminUploads=[],activeUpload=null;
 $("year").textContent=new Date().getFullYear();
 (function handleAuthRedirectError(){
  const params=new URLSearchParams(location.hash.replace(/^#/,""));
@@ -415,7 +415,7 @@ async function loadWorkspace(){
  assignments=a.data||[];
  episodesById={};
  const ids=[...new Set(assignments.map(x=>x.episode_id).filter(Boolean))];
- if(ids.length){const e=await sb.from("tn_production_episodes").select("id,episode_number,title,topic,premiere_at,status").in("id",ids);if(e.error){$("assignment-list").innerHTML='<div class="empty">Episode details could not be loaded: '+safe(friendlyError(e.error))+'</div>';return;} (e.data||[]).forEach(x=>episodesById[x.id]=x);}
+ if(ids.length){const e=await sb.from("tn_production_episodes").select("id,episode_number,title,topic,premiere_at,status,segment_id").in("id",ids);if(e.error){$("assignment-list").innerHTML='<div class="empty">Episode details could not be loaded: '+safe(friendlyError(e.error))+'</div>';return;} (e.data||[]).forEach(x=>episodesById[x.id]=x);const segmentIds=[...new Set((e.data||[]).map(x=>x.segment_id).filter(Boolean))];segmentNames={};if(segmentIds.length){const sr=await sb.from("tn_segments").select("id,name").in("id",segmentIds);if(!sr.error)(sr.data||[]).forEach(x=>segmentNames[x.id]=x.name);}}
  const u=await sb.from("tn_production_uploads").select("id,episode_id,title,notes,storage_path,original_filename,mime_type,file_size,status,producer_note,created_at,reviewed_at").eq("uploader_id",currentUser.id).order("created_at",{ascending:false}).limit(100);
  if(u.error){setStatus("upload-status","Uploads could not be loaded: "+friendlyError(u.error),"error");uploads=[];}else uploads=u.data||[];
  const activeAssignments=assignments.filter(x=>!["complete","completed","cancelled"].includes((x.status||"").toLowerCase()));
