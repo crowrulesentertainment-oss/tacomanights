@@ -3,125 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090d">
-<meta name="description" content="Tacoma Nights — The Cool Perspective broadcast overlay for JonCool123, live from Vaughn, New Mexico.">
-<title>Cool Perspective Overlay | Tacoma Nights</title>
+<meta name="theme-color" content="#090a0e">
+<meta name="description" content="Cool Perspective — a cinematic Tacoma Nights entertainment segment with JonCool123 in Vaughn, New Mexico.">
+<title>Cool Perspective | Tacoma Nights</title>
 <style>
-:root{--red:#c33a52;--gold:#e8c27e;--ink:#08090d;--white:#f4f1ec;--muted:#c9c4c1;--canvas-w:1920;--canvas-h:1080;--video-w:607.5px}
+:root{--gold:#e6bd79;--copper:#bd7650;--red:#b83249;--ink:#090a0e;--paper:#f5f0e8;--muted:#c8c0b6;--panel:700px;--center:520px;--scale:1}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--paper);font-family:Arial,Helvetica,sans-serif}
 body{display:grid;place-items:center}
-#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center center;overflow:hidden;background:transparent;isolation:isolate}
-.panel{position:absolute;top:0;bottom:0;width:700px;overflow:hidden;background:#0b0c11}
+#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;overflow:hidden;background:transparent;isolation:isolate}
+.panel{position:absolute;inset:0 auto 0 auto;width:700px;overflow:hidden;background:#111218;isolation:isolate}
 .panel.left{left:0}.panel.right{right:0}
-.panel-photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.83) contrast(1.08);transform:scale(1.025)}
-.left .panel-photo{background-image:url('https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg');background-position:54% center}
-.right .panel-photo{background-image:url('https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Santa_Fe_R.R._crosses_the_Southern_Pacific_R.R._at_Vaughn1a34744v.jpg');background-position:52% center}
-
-/* Expanded New Mexico high-plains scenic treatment */
-.panel-photo{background-size:cover;background-repeat:no-repeat;filter:saturate(.92) contrast(1.12)}
-.left .panel-photo{background-position:54% center}
-.right .panel-photo{background-position:52% center}
-.panel:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(135deg,rgba(199,132,65,.13),transparent 38%,rgba(8,10,16,.2))}
-.left .panel:after{background:linear-gradient(135deg,rgba(209,150,82,.16),transparent 44%)}
-
-.panel-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,10,.84),rgba(5,6,10,.25) 32%,rgba(5,6,10,.45) 60%,rgba(5,6,10,.96)),linear-gradient(90deg,rgba(5,6,10,.32),transparent 55%)}
-.left .panel-shade{background:linear-gradient(180deg,rgba(5,6,10,.88),rgba(5,6,10,.18) 30%,rgba(5,6,10,.35) 57%,rgba(5,6,10,.97)),linear-gradient(90deg,rgba(5,6,10,.28),transparent 65%)}
-.right .panel-shade{background:linear-gradient(180deg,rgba(5,6,10,.88),rgba(5,6,10,.28) 30%,rgba(5,6,10,.44) 58%,rgba(5,6,10,.97)),linear-gradient(270deg,rgba(5,6,10,.26),transparent 65%)}
-.panel-inner{position:absolute;inset:0;padding:46px 44px;display:flex;flex-direction:column;z-index:2}
-.brandline{font-size:17px;font-weight:900;letter-spacing:5px;color:#fff;text-transform:uppercase}
-.brandline span{color:var(--red)}
-.eyebrow{font-size:13px;line-height:1.4;letter-spacing:3.5px;font-weight:800;color:var(--gold);text-transform:uppercase}
-.left .segment-no{margin-top:72px;color:#ffffff9c;font-size:18px;letter-spacing:5px;font-weight:800}
-h1{font-size:82px;line-height:.84;letter-spacing:-4px;margin:18px 0 22px;font-weight:950;text-transform:uppercase;text-shadow:0 8px 35px #000}
-h1 span{display:block;color:var(--red)}
-.deck{font-size:24px;line-height:1.48;color:#eee8e2;max-width:590px}
-.host-card{margin-top:40px;padding:22px 23px;border-left:4px solid var(--gold);background:linear-gradient(100deg,#101117e8,#10111788);max-width:600px}
-.host-card small{display:block;color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:900;margin-bottom:8px}
-.host-card strong{font-size:27px;letter-spacing:1px}
-.host-card em{display:block;font-style:normal;color:#c8c2c1;font-size:15px;margin-top:5px}
-.place-tag{margin-top:auto;padding-top:25px;border-top:1px solid #ffffff42}
-.place-tag strong{display:block;font-size:18px;letter-spacing:2px}
-.place-tag span{display:block;color:#c7c1bf;font-size:13px;letter-spacing:1.5px;margin-top:7px}
-.right .panel-inner{padding:46px 44px}
-.right-head{display:flex;justify-content:space-between;align-items:center;gap:15px}
-.right-kicker{margin-top:78px}
-.right h2{font-size:43px;line-height:.98;letter-spacing:-1.5px;text-transform:uppercase;margin:15px 0 18px}
+.photo-layer{position:absolute;inset:-2%;background-size:cover;background-position:center;filter:saturate(.82) contrast(1.12) brightness(.8) sepia(.09);transform:scale(1.035);transition:opacity 1.6s ease,transform 12s ease}
+.photo-layer.secondary{opacity:0}
+.left .photo-a{background-image:url('https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg');background-position:54% center}
+.left .photo-b{background-image:url('https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Santa_Fe_R.R._crosses_the_Southern_Pacific_R.R._at_Vaughn1a34744v.jpg');background-position:50% center}
+.right .photo-a{background-image:url('https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Santa_Fe_R.R._crosses_the_Southern_Pacific_R.R._at_Vaughn1a34744v.jpg');background-position:50% center}
+.right .photo-b{background-image:url('https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg');background-position:48% center}
+.panel:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(120deg,rgba(222,165,96,.17),transparent 42%),linear-gradient(180deg,rgba(5,6,10,.82),rgba(5,6,10,.15) 31%,rgba(5,6,10,.34) 56%,rgba(5,6,10,.96))}
+.panel:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.35;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 4px)}
+.panel-inner{position:absolute;inset:0;padding:42px 43px 44px;display:flex;flex-direction:column;z-index:2}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:17px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:#fff}
+.brand span{color:var(--red)}
+.brand-tag{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--gold);border:1px solid #e6bd7966;padding:8px 10px;background:#090a0e70}
+.kicker{font-size:12px;line-height:1.5;letter-spacing:3px;font-weight:900;color:var(--gold);text-transform:uppercase}
+.left-intro{margin-top:70px}
+.chapter{font-size:12px;letter-spacing:4px;color:#ffffffa8;font-weight:800}
+h1{font-size:79px;line-height:.86;letter-spacing:-4px;margin:20px 0 22px;font-weight:950;text-transform:uppercase;text-shadow:0 8px 32px #000}
+h1 span{display:block;color:var(--gold)}
+.lead{font-size:22px;line-height:1.48;color:#f0e8df;max-width:600px;margin:0}
+.host-block{margin-top:34px;padding:19px 21px;background:linear-gradient(100deg,rgba(8,9,13,.88),rgba(8,9,13,.48));border-left:4px solid var(--gold);max-width:600px}
+.host-block label{display:block;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:3px;margin-bottom:7px}
+.host-block strong{font-size:27px;letter-spacing:1.4px}
+.host-block small{display:block;margin-top:5px;color:#d2c9c0;font-size:14px;letter-spacing:.4px}
+.left-feature{margin-top:auto;padding:19px 20px;background:linear-gradient(110deg,rgba(8,9,13,.91),rgba(8,9,13,.48));border-top:1px solid #e6bd7970}
+.feature-label{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:3px}
+.feature-title{font-size:25px;font-weight:900;line-height:1.1;margin-top:8px;text-transform:uppercase}
+.feature-copy{font-size:14px;line-height:1.5;color:#d8d0c7;margin-top:7px}
+.location-line{margin-top:18px;display:flex;justify-content:space-between;align-items:end;border-top:1px solid #ffffff40;padding-top:14px}
+.location-line strong{font-size:14px;letter-spacing:2px}
+.location-line span{font-size:10px;color:#d4c7b7;letter-spacing:1.5px}
+.right .panel-inner{padding:42px 43px 44px}
+.right-head{margin-bottom:64px}
+.right-intro{max-width:610px}
+.right h2{font-size:53px;line-height:.95;letter-spacing:-2px;margin:17px 0 17px;text-transform:uppercase}
 .right h2 span{color:var(--gold)}
-.right-copy{font-size:20px;line-height:1.65;color:#e0d9d4;max-width:600px}
-.topic-stack{margin-top:34px;border-top:1px solid #ffffff55}
-.topic{padding:20px 0;border-bottom:1px solid #ffffff38;display:flex;gap:18px;align-items:center}
-.topic b{font-size:13px;color:var(--gold);letter-spacing:2px}
-.topic span{font-size:17px;font-weight:800;letter-spacing:1.2px}
-.quote{margin-top:auto;border-left:3px solid var(--red);padding:16px 18px;background:#0a0b10c9;color:#eee;font-size:19px;line-height:1.45;font-weight:700}
-.quote small{display:block;color:var(--gold);font-size:11px;letter-spacing:2px;margin-top:10px}
-.bottom-brand{position:absolute;left:44px;right:44px;bottom:25px;display:flex;justify-content:space-between;align-items:center;z-index:4;color:#ffffffa8;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.right-lead{font-size:19px;line-height:1.55;color:#e4ddd4;margin:0;max-width:590px}
+.entertainment-label{margin-top:37px;padding-bottom:13px;border-bottom:1px solid #ffffff50;display:flex;justify-content:space-between;align-items:center}
+.entertainment-label strong{font-size:11px;letter-spacing:3px;color:var(--gold)}
+.entertainment-label span{font-size:10px;color:#d1c6ba;letter-spacing:1.5px}
+.topic-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.topic{min-height:86px;padding:14px 15px;background:linear-gradient(125deg,rgba(8,9,13,.87),rgba(8,9,13,.48));border:1px solid #ffffff2b;position:relative;overflow:hidden}
+.topic:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--copper)}
+.topic b{display:block;font-size:10px;color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+.topic strong{font-size:17px;letter-spacing:.8px;text-transform:uppercase}
+.spotlight{margin-top:auto;padding:19px 20px 17px;background:linear-gradient(105deg,rgba(9,10,14,.95),rgba(9,10,14,.62));border-left:4px solid var(--red);min-height:124px}
+.spotlight-top{display:flex;justify-content:space-between;gap:10px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2.5px}
+#spotlightTitle{font-size:24px;line-height:1.12;font-weight:950;text-transform:uppercase;margin-top:9px}
+#spotlightCopy{font-size:13px;color:#d4ccc3;line-height:1.45;margin-top:6px}
+.bottom-brand{position:absolute;left:43px;right:43px;bottom:18px;z-index:4;display:flex;justify-content:space-between;align-items:center;color:#ffffffb0;font-size:9px;letter-spacing:1.7px;text-transform:uppercase;pointer-events:none}
 .bottom-brand b{color:var(--gold)}
-/* The camera window is intentionally not painted. Place a 9:16 source behind this overlay. */
-.video-window{position:absolute;left:700px;top:0;width:520px;height:1080px;z-index:1;pointer-events:none;background:transparent}
-.frame-edge{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,#e8c27eaa 12%,#ffffff44 50%,#e8c27eaa 88%,transparent);z-index:3;pointer-events:none}
-.frame-edge.left{left:699px}.frame-edge.right{left:1219px}
-.corner{position:absolute;width:30px;height:30px;border-color:var(--gold);border-style:solid;z-index:4;opacity:.9}
-.corner.tl{left:710px;top:18px;border-width:2px 0 0 2px}.corner.tr{left:1180px;top:18px;border-width:2px 2px 0 0}
-.corner.bl{left:710px;bottom:18px;border-width:0 0 2px 2px}.corner.br{left:1180px;bottom:18px;border-width:0 2px 2px 0}
-.center-top{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:4;padding:7px 14px;background:#08090dcc;border:1px solid #e8c27e66;color:#e8c27e;font-size:10px;font-weight:900;letter-spacing:2.5px;white-space:nowrap}
-.center-bottom{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:4;padding:8px 16px;background:#08090dcc;border:1px solid #ffffff33;color:#ffffffd9;font-size:10px;font-weight:800;letter-spacing:2px;white-space:nowrap}
-.credit{position:absolute;left:18px;bottom:7px;font-size:9px;line-height:1.3;color:#ffffff9c;z-index:5;max-width:610px}
-#toolbar{position:fixed;right:14px;top:14px;z-index:99;display:flex;gap:8px;opacity:.18;transition:opacity .2s}
+/* The center is transparent by design: place a 9:16 camera source beneath this browser overlay. */
+#camera-window{position:absolute;left:700px;top:0;width:520px;height:1080px;z-index:1;background:transparent;pointer-events:none}
+.camera-edge{position:absolute;top:0;bottom:0;width:1px;z-index:3;background:linear-gradient(180deg,transparent,#e6bd79a8 13%,#ffffff45 50%,#e6bd79a8 87%,transparent);pointer-events:none}
+.camera-edge.left{left:699px}.camera-edge.right{left:1219px}
+.camera-corner{position:absolute;width:26px;height:26px;border:solid var(--gold);z-index:4;opacity:.82;pointer-events:none}
+.camera-corner.tl{left:715px;top:18px;border-width:2px 0 0 2px}.camera-corner.tr{left:1179px;top:18px;border-width:2px 2px 0 0}
+.camera-corner.bl{left:715px;bottom:18px;border-width:0 0 2px 2px}.camera-corner.br{left:1179px;bottom:18px;border-width:0 2px 2px 0}
+.camera-label{position:absolute;left:50%;transform:translateX(-50%);z-index:4;background:#090a0edb;border:1px solid #e6bd7966;padding:8px 13px;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px;white-space:nowrap;pointer-events:none}
+.camera-label.top{top:18px}.camera-label.bottom{bottom:18px;color:#eee8df;border-color:#ffffff35}
+#toolbar{position:fixed;right:14px;top:14px;z-index:99;display:flex;gap:7px;opacity:.15;transition:opacity .2s}
 #toolbar:hover,#toolbar:focus-within{opacity:1}
-#toolbar button{border:1px solid #ffffff55;border-radius:5px;padding:9px 12px;background:#101117;color:#fff;font-weight:700;cursor:pointer}
+#toolbar button{border:1px solid #ffffff55;border-radius:4px;padding:9px 11px;background:#101117;color:#fff;font-weight:700;cursor:pointer}
 #toolbar button:hover{border-color:var(--gold);color:var(--gold)}
+#stage.guides #camera-window{outline:2px dashed #35e5ff99;background:#35e5ff0d}
 #stage.clean .panel{opacity:0}
-#stage.clean .frame-edge,#stage.clean .corner,#stage.clean .center-top,#stage.clean .center-bottom{opacity:0}
-#stage.guides .video-window{outline:2px dashed #35e5ff88;background:#35e5ff0c}
-@media(prefers-reduced-motion:no-preference){.panel-photo{animation:slow-drift 32s ease-in-out infinite alternate}@keyframes slow-drift{from{transform:scale(1.025) translateX(-.4%)}to{transform:scale(1.08) translateX(.4%)}}}
+#stage.clean .camera-edge,#stage.clean .camera-corner,#stage.clean .camera-label{opacity:0}
+@media(prefers-reduced-motion:no-preference){.photo-layer.active{animation:cinematic-drift 18s ease-in-out infinite alternate}@keyframes cinematic-drift{from{transform:scale(1.035) translate3d(-.35%,0,0)}to{transform:scale(1.105) translate3d(.35%,-.2%,0)}}}
+@media(prefers-reduced-motion:reduce){.photo-layer{transition:none}}
 </style>
 </head>
 <body>
-<div id="stage" aria-label="1920 by 1080 Cool Perspective broadcast overlay">
- <section class="panel left" aria-label="Vaughn highway scenic panel">
-  <div class="panel-photo"></div><div class="panel-shade"></div>
+<div id="stage" aria-label="Cool Perspective 1920 by 1080 broadcast overlay">
+ <section class="panel left" aria-label="Vaughn New Mexico scenic and host panel">
+  <div class="photo-layer photo-a active"></div><div class="photo-layer photo-b secondary"></div>
   <div class="panel-inner">
-   <div class="brandline">TACOMA <span>NIGHTS</span></div>
-   <div class="segment-no">SEGMENT 03 <span style="color:var(--red)">/</span> THE SOUTH SOUND MEETS THE HIGH PLAINS</div>
-   <p class="eyebrow">A DIFFERENT POINT OF VIEW</p>
-   <h1>THE COOL <span>PERSPECTIVE.</span></h1>
-   <p class="deck">From the wide-open roads of central New Mexico, JonCool123 brings a small-town point of view to the bigger conversations.</p>
-   <div class="host-card"><small>YOUR HOST</small><strong>JONCOOL123</strong><em>Vaughn, New Mexico · Hometown voice</em></div>
-   <div class="place-tag"><strong>VAUGHN, NEW MEXICO</strong><span>GUADALUPE COUNTY · HIGH-PLAINS COUNTRY</span></div>
+   <div class="brand-row"><div class="brand">TACOMA <span>NIGHTS</span></div><div class="brand-tag">CRTV ORIGINAL</div></div>
+   <div class="left-intro">
+    <div class="chapter">SEGMENT 03 / THE SOUTHWEST CONNECTION</div>
+    <p class="kicker" style="margin:25px 0 0">A DIFFERENT POINT OF VIEW</p>
+    <h1>COOL <span>PERSPECTIVE.</span></h1>
+    <p class="lead">Small-town roots. Wide-open horizons. A fresh take on the people, stories, and entertainment shaping the conversation.</p>
+    <div class="host-block"><label>YOUR HOST · REPORTING FROM VAUGHN</label><strong>JONCOOL123</strong><small>Vaughn, New Mexico · High Plains perspective</small></div>
+   </div>
+   <div class="left-feature">
+    <div class="feature-label">THE VAUGHN CONNECTION</div>
+    <div class="feature-title">A SMALL TOWN WITH A BIG VIEW.</div>
+    <div class="feature-copy">From the open highway to the historic rail lines, the high plains offer a distinctive backdrop for a perspective that travels well beyond town limits.</div>
+    <div class="location-line"><strong>VAUGHN, NEW MEXICO</strong><span>GUADALUPE COUNTY · USA</span></div>
+   </div>
   </div>
-  <div class="bottom-brand"><span>ONE CITY. MANY STORIES.</span><b>CROW RULES ENTERTAINMENT</b></div>
+  <div class="bottom-brand"><span>REAL LIFE · LOCAL ROOTS · BIG IDEAS</span><b>CROWRULES ENTERTAINMENT</b></div>
  </section>
- <div class="video-window" aria-label="Transparent vertical video area, 520 by 1080 pixels"></div>
- <div class="frame-edge left"></div><div class="frame-edge right"></div>
- <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
- <div class="center-top">JONCOOL123 · VAUGHN, NM</div>
- <div class="center-bottom">THE COOL PERSPECTIVE · TACOMA NIGHTS</div>
- <section class="panel right" aria-label="Segment topics and show identity">
-  <div class="panel-photo"></div><div class="panel-shade"></div>
+ <div id="camera-window" aria-label="Transparent 520 by 1080 portrait video space"></div>
+ <div class="camera-edge left"></div><div class="camera-edge right"></div>
+ <div class="camera-corner tl"></div><div class="camera-corner tr"></div><div class="camera-corner bl"></div><div class="camera-corner br"></div>
+ <div class="camera-label top">JONCOOL123 · VAUGHN, NEW MEXICO</div>
+ <div class="camera-label bottom">THE COOL PERSPECTIVE · TACOMA NIGHTS</div>
+ <section class="panel right" aria-label="Entertainment and pop culture panel">
+  <div class="photo-layer photo-a active"></div><div class="photo-layer photo-b secondary"></div>
   <div class="panel-inner">
-   <div class="right-head"><div class="brandline">THE <span>253</span></div></div>
-   <div class="right-kicker">
-    <p class="eyebrow">VAUGHN, NEW MEXICO · EST. IN THE HIGH PLAINS</p>
-    <h2>FROM THE HIGH PLAINS <span>TO EVERYWHERE.</span></h2>
-    <p class="right-copy">A New Mexico perspective on the stories, sounds, ideas and unexpected moments shaping the conversation — from the high plains to the Pacific Northwest.</p>
+   <div class="brand-row right-head"><div class="brand">THE <span>253</span> · THE WORLD</div><div class="brand-tag">CULTURE DESK</div></div>
+   <div class="right-intro">
+    <p class="kicker" style="margin:0">FROM THE HIGH PLAINS TO EVERYWHERE</p>
+    <h2>WHAT'S <span>HAPPENING.</span><br>WHAT'S COOL.</h2>
+    <p class="right-lead">Movies, television, music, gaming, and the moments everyone is talking about — seen through an independent, small-town lens.</p>
    </div>
-   <div class="topic-stack">
-    <div class="topic"><b>01</b><span>POP CULTURE</span></div>
-    <div class="topic"><b>02</b><span>MUSIC & ENTERTAINMENT</span></div>
-    <div class="topic"><b>03</b><span>UNEXPECTED TAKES</span></div>
-    <div class="topic"><b>04</b><span>THE WIDER WORLD</span></div>
-    <div class="topic"><b>05</b><span>SMALL-TOWN LIFE & BIG IDEAS</span></div>
+   <div class="entertainment-label"><strong>THE ENTERTAINMENT RADAR</strong><span>THE CULTURE CONVERSATION</span></div>
+   <div class="topic-list">
+    <div class="topic"><b>01 / SCREEN</b><strong>Movies & Film</strong></div>
+    <div class="topic"><b>02 / STREAM</b><strong>TV & Streaming</strong></div>
+    <div class="topic"><b>03 / SOUND</b><strong>Music & Artists</strong></div>
+    <div class="topic"><b>04 / PLAY</b><strong>Gaming Culture</strong></div>
+    <div class="topic"><b>05 / TREND</b><strong>Pop Culture</strong></div>
+    <div class="topic"><b>06 / TALK</b><strong>What's Trending</strong></div>
    </div>
-   <div class="quote">A voice from Vaughn. A conversation without borders.<small>THE COOL ANGLE · JONCOOL123</small></div>
+   <div class="spotlight" aria-live="polite">
+    <div class="spotlight-top"><span>THE COOL SPOTLIGHT</span><span id="spotlightIndex">01 / 05</span></div>
+    <div id="spotlightTitle">THE BIG SCREEN</div>
+    <div id="spotlightCopy">The movies, performances, and stories worth talking about.</div>
+   </div>
   </div>
-  <div class="bottom-brand"><span>VAUGHN, NM <b>↗</b> TACOMA, WA</span><b>THE CONVERSATION CONTINUES</b></div>
+  <div class="bottom-brand"><span>VAUGHN, NM <b>↗</b> EVERYWHERE</span><b>THE CONVERSATION CONTINUES</b></div>
  </section>
- <div class="credit">SCENERY: VAUGHN, NEW MEXICO · HIGHWAY PHOTO: JOHN PHELAN / WIKIMEDIA COMMONS (CC BY 3.0) · RAILROAD ARCHIVE PHOTO: WIKIMEDIA COMMONS</div>
 </div>
-<div id="toolbar" aria-label="Overlay controls">
- <button id="guides" type="button" title="Show transparent video-area guide">Video guide</button>
- <button id="clean" type="button" title="Hide scenic side panels">Clean view</button>
+<div id="toolbar" aria-label="Overlay production controls">
+ <button id="guides" type="button" title="Show transparent portrait video guide">Video guide</button>
+ <button id="clean" type="button" title="Hide side panels">Clean view</button>
+ <button id="pause" type="button" title="Pause or resume scenic and spotlight rotation">Pause motion</button>
  <button id="fullscreen" type="button" title="Toggle fullscreen">Fullscreen</button>
 </div>
 <script>
@@ -131,7 +151,21 @@ h1 span{display:block;color:var(--red)}
  fit();window.addEventListener('resize',fit,{passive:true});
  document.getElementById('guides').addEventListener('click',()=>stage.classList.toggle('guides'));
  document.getElementById('clean').addEventListener('click',()=>stage.classList.toggle('clean'));
- document.getElementById('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){console.warn('Fullscreen is unavailable in this browser.',e);}});
+ document.getElementById('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){console.warn('Fullscreen unavailable',e);}});
+ const spotlights=[
+  ['THE BIG SCREEN','The movies, performances, and stories worth talking about.'],
+  ['BINGE-WORTHY','Series, streaming discoveries, and the next great watch.'],
+  ['SOUND CHECK','Artists, new music, live shows, and the songs in rotation.'],
+  ['PLAYER ONE','Gaming releases, creators, and the culture around play.'],
+  ['THE CULTURE MIX','Unexpected trends, viral moments, and conversations beyond the headlines.']
+ ];
+ let index=0,paused=false,spotTimer=null,sceneTimer=null;
+ const paintSpotlight=()=>{const item=spotlights[index];document.getElementById('spotlightTitle').textContent=item[0];document.getElementById('spotlightCopy').textContent=item[1];document.getElementById('spotlightIndex').textContent=String(index+1).padStart(2,'0')+' / '+String(spotlights.length).padStart(2,'0');};
+ const rotatePanel=(panel)=>{const a=panel.querySelector('.photo-a'),b=panel.querySelector('.photo-b');const aActive=a.classList.contains('active');a.classList.toggle('active',!aActive);a.classList.toggle('secondary',aActive);b.classList.toggle('active',aActive);b.classList.toggle('secondary',!aActive);};
+ const startMotion=()=>{if(spotTimer||sceneTimer)return;spotTimer=window.setInterval(()=>{index=(index+1)%spotlights.length;paintSpotlight();},8500);sceneTimer=window.setInterval(()=>{document.querySelectorAll('.panel').forEach(rotatePanel);},18000);};
+ const stopMotion=()=>{window.clearInterval(spotTimer);window.clearInterval(sceneTimer);spotTimer=null;sceneTimer=null;};
+ document.getElementById('pause').addEventListener('click',event=>{paused=!paused;if(paused){stopMotion();event.currentTarget.textContent='Resume motion';}else{startMotion();event.currentTarget.textContent='Pause motion';}});
+ paintSpotlight();startMotion();
  if(new URLSearchParams(location.search).has('guide'))stage.classList.add('guides');
  if(new URLSearchParams(location.search).has('clean'))stage.classList.add('clean');
 })();
