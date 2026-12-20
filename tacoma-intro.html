@@ -148,14 +148,14 @@ function scene(index){
 if(index===active||index<0||index>=shots.length)return;
 active=index;const s=shots[index];clearTimeout(sceneTimer);copy.classList.remove("show");shot.classList.add("out");flare.classList.add("on");
 mark.textContent=String(index+1).padStart(2,"0")+" / 08";
-setTimeout(()=>{
+sceneTimer=setTimeout(()=>{
 if(!playing||active!==index)return;
 shot.style.backgroundImage='url("'+s.image+'")';shot.classList.remove("out");
 shot.style.setProperty("--duration",Math.max(3,audio.duration*(index===7?.12:.17))+"s");
 shot.classList.remove("enter");void shot.offsetWidth;shot.classList.add("enter");
 kicker.textContent=s.kicker;title.innerHTML=s.title+'<span>'+s.accent+'</span>';
 subtitle.textContent=s.subtitle;copy.classList.add("show");setTimeout(()=>flare.classList.remove("on"),420);
-},420);
+},520);
 }
 function frame(){
 if(!playing)return;
