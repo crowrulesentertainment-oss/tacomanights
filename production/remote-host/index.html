@@ -82,6 +82,9 @@
  <div class="dashboard-head"><div><div class="eyebrow">REMOTE CREW WORKSPACE</div><h2 id="welcome">YOUR PRODUCTION DESK.</h2><p id="profile-line">Your assignments and submissions.</p></div><button class="btn secondary" id="refresh">↻ REFRESH WORKSPACE</button></div>
  <div class="stats">
   <div class="stat"><strong id="stat-assigned">0</strong><span>Active assignments</span></div>
+  <div class="stat"><strong id="stat-completed">0</strong><span>Completed assignments</span></div>
+  <div class="stat"><strong id="stat-ready">0</strong><span>Ready for review</span></div>
+  <div class="stat"><strong id="stat-overdue">0</strong><span>Overdue assignments</span></div>
   <div class="stat"><strong id="stat-submitted">0</strong><span>Segments submitted</span></div>
   <div class="stat"><strong id="stat-revision">0</strong><span>Revisions requested</span></div>
   <div class="stat"><strong id="stat-crew">—</strong><span>Active crew members</span></div>
@@ -396,7 +399,13 @@ async function loadWorkspace(){
  if(ids.length){const e=await sb.from("tn_production_episodes").select("id,episode_number,title,topic,premiere_at,status").in("id",ids);if(e.error){$("assignment-list").innerHTML='<div class="empty">Episode details could not be loaded: '+safe(friendlyError(e.error))+'</div>';return;} (e.data||[]).forEach(x=>episodesById[x.id]=x);}
  const u=await sb.from("tn_production_uploads").select("id,episode_id,title,notes,storage_path,original_filename,mime_type,file_size,status,producer_note,created_at,reviewed_at").eq("uploader_id",currentUser.id).order("created_at",{ascending:false}).limit(100);
  if(u.error){setStatus("upload-status","Uploads could not be loaded: "+friendlyError(u.error),"error");uploads=[];}else uploads=u.data||[];
- $("stat-assigned").textContent=assignments.filter(x=>!["complete","cancelled"].includes(x.status)).length;
+ const activeAssignments=assignments.filter(x=>!["complete","completed","cancelled"].includes((x.status||"").toLowerCase()));
+ const completedAssignments=assignments.filter(x=>["complete","completed"].includes((x.status||"").toLowerCase()));
+ const now=Date.now();
+ $("stat-assigned").textContent=activeAssignments.length;
+ $("stat-completed").textContent=completedAssignments.length;
+ $("stat-ready").textContent=assignments.filter(x=>(x.progress_stage||"")==="ready_for_review").length;
+ $("stat-overdue").textContent=activeAssignments.filter(x=>x.due_at&&new Date(x.due_at).getTime()<now).length;
  $("stat-submitted").textContent=uploads.length;
  $("stat-revision").textContent=uploads.filter(x=>x.status==="revision").length;
  const crewCount=await sb.from("tn_production_profiles").select("id",{count:"exact",head:true}).in("role",["crew","producer","admin"]);
