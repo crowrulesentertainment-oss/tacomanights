@@ -39,6 +39,38 @@
 @media(max-width:760px){.facts{grid-template-columns:1fr}.facts>div{border-right:0;border-bottom:1px solid #ffffff18;padding:17px 20px}.facts>div:last-child{border:0}.intro-grid{grid-template-columns:1fr;gap:25px}.weekly-grid{grid-template-columns:1fr}.host-panel{grid-template-columns:1fr;text-align:center;justify-items:center;padding:28px 20px}.section{padding:65px 0}.intro-art{min-height:260px}}
 @media(max-width:520px){.forecast-grid{grid-template-columns:1fr}.forecast-day{min-height:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Weekly forecast dashboard refresh */
+.live-weather{padding:clamp(58px,7vw,100px) 0;background:radial-gradient(ellipse at 12% 0%,#1b526b55,transparent 42%),linear-gradient(145deg,#07121d,#0d1c29 58%,#08111b)}
+.live-weather .section-inner{width:min(1320px,calc(100% - 40px))}
+.live-head{align-items:center;margin-bottom:26px;padding-bottom:25px;border-bottom:1px solid #ffffff20}
+.live-head h2{font-size:clamp(2.8rem,6vw,5.2rem);margin:8px 0 10px;line-height:.92}
+.live-head .eyebrow{margin:0}.live-status{margin:0;color:#c2d3df;font-size:.9rem}
+.live-head .actions{gap:9px}.refresh-btn{min-height:44px;border-radius:7px;transition:background .2s,border-color .2s,transform .2s}
+.refresh-btn:hover{background:#173449;border-color:var(--sky);transform:translateY(-1px)}
+.location-form{align-items:center;padding:16px;background:#132536;border:1px solid #ffffff1b;border-radius:12px;box-shadow:0 14px 38px #0003}
+.location-form label{padding:0 8px 0 2px;white-space:nowrap}
+.location-form input{min-height:48px!important;border-radius:7px!important;background:#091722!important;border-color:#ffffff25!important;outline:none}
+.location-form input:focus{border-color:var(--sky)!important;box-shadow:0 0 0 3px #75d5ee25}
+.forecast-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px}
+.forecast-caption-note{font-size:.67rem;letter-spacing:.12em;color:#9fb5c4;font-weight:800}
+.forecast-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:14px;align-items:stretch}
+.forecast-day{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;min-height:260px;padding:18px 15px;border-radius:12px;border:1px solid #ffffff1c;background:linear-gradient(155deg,#1b3143,#101d2a 72%);box-shadow:0 12px 28px #0002;transition:transform .2s,border-color .2s}
+.forecast-day:hover{transform:translateY(-4px);border-color:#75d5ee88;background:linear-gradient(155deg,#24475d,#101d2a 75%)}
+.forecast-day:first-child{background:linear-gradient(155deg,#1c5066,#102635 75%);border-color:#75d5ee77}
+.forecast-day .day{font-size:.72rem;letter-spacing:.08em;color:#aeeafa;min-height:34px}
+.forecast-day .symbol{font-size:2.5rem;margin:13px 0 9px;filter:drop-shadow(0 5px 8px #0005)}
+.forecast-day h3{font-size:.95rem;line-height:1.35;min-height:2.6em;margin:0;color:#eaf5fb}
+.forecast-day .temps{display:flex;align-items:baseline;gap:5px;margin-top:13px;font-size:1.5rem;letter-spacing:-.04em;color:#fff;white-space:nowrap}
+.forecast-day .temps small{font-size:.65rem;color:#a9bfce;letter-spacing:0}
+.forecast-day p{font-size:.78rem;line-height:1.55;margin:12px 0 0;color:#b9cbd7}
+.forecast-day p strong{color:#f3cf89}.forecast-day p+p{padding-top:10px;border-top:1px solid #ffffff18}
+.alerts-panel{margin-top:24px;padding:24px 26px;background:linear-gradient(135deg,#182b3b,#101b27);border:1px solid #ffffff20;border-radius:13px;box-shadow:0 15px 35px #0002}
+.alerts-panel h3{font-size:.85rem;letter-spacing:.1em;color:#f2ca83}.alert-item{padding:15px 0}.alert-item strong{font-size:.95rem}.alert-item p{line-height:1.65}
+.live-meta{margin-top:17px;font-size:.78rem}.live-weather .weather-link{padding:13px 0 0}
+@media(max-width:1100px){.forecast-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.forecast-day{min-height:235px}}
+@media(max-width:760px){.live-head{align-items:flex-start}.live-head .actions{width:100%}.live-head .actions button{flex:1}.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.location-form{padding:13px}.location-form label{width:100%}}
+@media(max-width:460px){.live-weather .section-inner{width:calc(100% - 28px)}.forecast-grid{gap:9px}.forecast-day{padding:15px 12px;min-height:225px}.forecast-day .temps{font-size:1.3rem}.live-head .actions{flex-direction:column}.live-head .actions button{width:100%}}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas>
@@ -48,7 +80,7 @@
 <section class="facts"><div><small>OUR COVERAGE</small><strong>South Sound</strong><span>Tacoma · Pierce County · 253</span></div><div><small>YOUR HOST</small><strong>Triton Peterson</strong><span>Forecast of the Week</span></div><div><small>THE MISSION</small><strong>Plan with confidence</strong><span>Weather · Conditions · Community</span></div></section>
 <section class="live-weather" id="live-outlook" aria-labelledby="live-title"><div class="section-inner">
  <div class="live-head"><div><p class="eyebrow">OFFICIAL LIVE DATA · NATIONAL WEATHER SERVICE</p><h2 id="live-title">THE LATEST OUTLOOK.</h2><p class="live-status" id="weather-status" role="status" aria-live="polite">Finding your location…</p></div><div class="actions"><button class="refresh-btn" id="locate-weather" type="button">◎ USE MY LOCATION</button><button class="refresh-btn" id="refresh-weather" type="button">↻ REFRESH FORECAST</button></div></div><form id="location-form" class="location-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px" role="search"><label for="location-query" class="eyebrow" style="align-self:center">FORECAST FOR</label><input id="location-query" name="location" type="search" placeholder="Enter city, state or ZIP code" autocomplete="postal-code" required style="flex:1;min-width:220px;padding:13px 15px;border-radius:5px;border:1px solid #ffffff45;background:#101d29;color:#fff;font:inherit"><button class="refresh-btn" type="submit">FIND WEATHER</button></form>
- <div id="forecast-grid" class="forecast-grid" aria-live="polite"><article class="forecast-day"><div class="day">TACOMA</div><p>Retrieving the latest official forecast…</p></article></div>
+ <div class="forecast-caption"><span class="eyebrow">YOUR NEXT SEVEN DAYS</span><span class="forecast-caption-note">DAYTIME HIGH / NIGHTTIME LOW · °F</span></div><div id="forecast-grid" class="forecast-grid" aria-live="polite"><article class="forecast-day"><div class="day">TACOMA</div><p>Retrieving the latest official forecast…</p></article></div>
  <div class="alerts-panel"><h3 id="alerts-title">ACTIVE WEATHER ALERTS</h3><div id="alerts-content" class="alert-empty" role="status" aria-live="polite">Checking official alerts…</div></div>
  <div class="live-meta" id="weather-meta">Forecast location: Finding your location · Data supplied by the National Weather Service.</div>
  <a class="weather-link" href="https://www.weather.gov/sew/" target="_blank" rel="noopener noreferrer">↗ NATIONAL WEATHER SERVICE · SEATTLE / SOUTH SOUND OFFICE</a>
@@ -78,7 +110,7 @@
    const periods=forecast.properties.periods||[];if(!periods.length)throw new Error('No forecast periods were returned.');
    const grouped=new Map();periods.forEach(x=>{const key=dateKey(x.startTime,tz);if(!grouped.has(key))grouped.set(key,{date:x.startTime,periods:[]});grouped.get(key).periods.push(x);});
    const days=[...grouped.values()].slice(0,7);
-   grid.innerHTML=days.map(day=>{const d=day.periods.find(x=>x.isDaytime)||day.periods[0],n=day.periods.find(x=>!x.isDaytime),hi=day.periods.filter(x=>x.isDaytime&&Number.isFinite(x.temperature)).map(x=>x.temperature).sort((a,b)=>b-a)[0],lo=day.periods.filter(x=>!x.isDaytime&&Number.isFinite(x.temperature)).map(x=>x.temperature).sort((a,b)=>a-b)[0];return '<article class="forecast-day"><div class="day">'+safe(dateLabel(day.date,tz))+'</div><div class="symbol" aria-hidden="true">'+iconFor(d.shortForecast)+'</div><h3>'+safe(d.shortForecast||'Forecast')+'</h3><div class="temps">'+(hi??'—')+'° / '+(lo??'—')+'° <small>F</small></div><p>'+safe(d.detailedForecast||d.shortForecast||'See official forecast.')+'</p>'+(n?'<p><strong>Night:</strong> '+safe(n.shortForecast||'See details')+'</p>':'')+'</article>';}).join('');
+   grid.innerHTML=days.map((day,index)=>{const d=day.periods.find(x=>x.isDaytime)||day.periods[0],n=day.periods.find(x=>!x.isDaytime),hi=day.periods.filter(x=>x.isDaytime&&Number.isFinite(x.temperature)).map(x=>x.temperature).sort((a,b)=>b-a)[0],lo=day.periods.filter(x=>!x.isDaytime&&Number.isFinite(x.temperature)).map(x=>x.temperature).sort((a,b)=>a-b)[0];return '<article class="forecast-day"><div class="day">'+(index===0?'TODAY · ':'')+safe(dateLabel(day.date,tz))+'</div><div class="symbol" aria-hidden="true">'+iconFor(d.shortForecast)+'</div><h3>'+safe(d.shortForecast||'Forecast')+'</h3><div class="temps">'+(hi??'—')+'° <small>HIGH</small></div><p>Night low: <strong>'+(lo??'—')+'°F</strong></p><p>'+safe(d.detailedForecast||d.shortForecast||'See official forecast.')+'</p>'+(n?'<p><strong>Night:</strong> '+safe(n.shortForecast||'See details')+'</p>':'')+'</article>';}).join('');
    const updated=new Date(forecast.properties.updated||Date.now());status.textContent='Live seven-day forecast · '+current.name+' · Updated '+new Intl.DateTimeFormat('en-US',{timeZone:tz,dateStyle:'medium',timeStyle:'short'}).format(updated);
    meta.textContent='Forecast location: '+current.name+' · Local calendar days · Temperatures in °F · Official National Weather Service data.';
    alertTitle.textContent='ACTIVE WEATHER ALERTS · '+current.name.toUpperCase();
@@ -95,5 +127,5 @@
  if(navigator.geolocation){geolocate();}else{status.textContent='Enter a city or ZIP code to personalize your forecast.';}
  autoRefresh=window.setInterval(()=>{if(!document.hidden)load();},30*60*1000);
 })();
-</script>>
+</script>
 </body></html>
