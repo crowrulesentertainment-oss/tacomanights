@@ -111,6 +111,36 @@ h1 span{display:block;color:var(--gold)}
 
 @media(prefers-reduced-motion:no-preference){.photo-layer.active{animation:cinematic-drift 18s ease-in-out infinite alternate}@keyframes cinematic-drift{from{transform:scale(1.035) translate3d(-.35%,0,0)}to{transform:scale(1.105) translate3d(.35%,-.2%,0)}}}
 @media(prefers-reduced-motion:reduce){.photo-layer{transition:none}}
+
+/* Song-synced cinematic title sequence */
+#intro-sequence{background:#07080c;isolation:isolate}
+#intro-sequence:before{z-index:2;inset:-15%;background:linear-gradient(105deg,transparent 34%,rgba(244,202,137,.28) 48%,rgba(255,244,222,.12) 50%,transparent 63%);opacity:.8}
+#intro-sequence:after{z-index:8;opacity:.24}
+.intro-scenery{position:absolute;inset:0;overflow:hidden;z-index:0}
+.intro-shot{position:absolute;inset:-5%;background-size:cover;background-position:center;opacity:0;transform:scale(1.14);filter:saturate(.82) contrast(1.12) brightness(.65);transition:opacity 1.5s ease,transform 8s ease}
+.intro-shot.active{opacity:1;transform:scale(1.02)}
+.intro-shot.shot-vaughn{background-image:url('https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg')}
+.intro-shot.shot-rail{background-image:url('https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Santa_Fe_R.R._crosses_the_Southern_Pacific_R.R._at_Vaughn1a34744v.jpg')}
+.intro-shot.shot-highplains{background-image:linear-gradient(90deg,rgba(6,8,13,.25),rgba(6,8,13,.5)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85')}
+.intro-scenery:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,9,.56),rgba(4,5,9,.12) 48%,rgba(4,5,9,.56)),linear-gradient(0deg,rgba(4,5,9,.82),transparent 45%,rgba(4,5,9,.52));}
+.intro-grain{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+.intro-vignette{position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 240px 65px #030408}
+.intro-frame{z-index:4;inset:65px 105px}
+.intro-content{z-index:5}
+.intro-overline{font-size:14px;letter-spacing:10px}
+.intro-title{font-size:148px;letter-spacing:-8px;text-shadow:0 12px 65px #000,0 0 32px #d7a75b35}
+.intro-subtitle{font-size:24px;letter-spacing:9px}
+.intro-host{letter-spacing:7px}
+.intro-location{font-size:12px;letter-spacing:5px;color:#e6bd79;margin-top:23px;opacity:0;transform:translateY(10px)}
+#intro-sequence.playing .intro-location{animation:intro-rise .8s 4.1s ease forwards}
+.intro-audio-prompt{position:absolute;z-index:20;left:50%;bottom:105px;transform:translateX(-50%);display:none;padding:14px 24px;border:1px solid #e6bd79;background:#090a0eeF;color:#fff;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+#intro-sequence.needs-gesture .intro-audio-prompt{display:block}
+.intro-progress{position:absolute;z-index:12;left:110px;right:110px;bottom:55px;height:3px;background:#ffffff35;transform-origin:left}
+.intro-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#b83249,#e6bd79);box-shadow:0 0 15px #e6bd79aa}
+.intro-audio-state{position:absolute;z-index:12;right:112px;bottom:69px;font-size:9px;letter-spacing:3px;color:#eee2d0}
+#intro-sequence.playing .intro-progress-fill{transition:width .2s linear}
+@media(prefers-reduced-motion:reduce){.intro-shot{transition:none}}
+
 </style>
 </head>
 <body>
@@ -167,7 +197,13 @@ h1 span{display:block;color:var(--gold)}
   <div class="bottom-brand"><span>VAUGHN, NM <b>↗</b> EVERYWHERE</span><b>THE CONVERSATION CONTINUES</b></div>
   <div class="photo-credit">SCENERY: VAUGHN, NEW MEXICO · PHOTOGRAPHIC SOURCES: WIKIMEDIA COMMONS</div>
  </section>
+<audio id="cool-intro-audio" preload="auto" src="https://crowrulesentertainment-oss.github.io/tacomanights/coolperspective.mp3"></audio>
 <div id="intro-sequence" aria-hidden="true">
+ <div class="intro-scenery" aria-hidden="true"><div class="intro-shot shot-vaughn active"></div><div class="intro-shot shot-rail"></div><div class="intro-shot shot-highplains"></div></div>
+ <div class="intro-vignette"></div><div class="intro-grain"></div>
+ <div class="intro-progress"><div class="intro-progress-fill" id="intro-progress-fill"></div></div>
+ <div class="intro-audio-state" id="intro-audio-state">ORIGINAL THEME · COOL PERSPECTIVE</div>
+ <button class="intro-audio-prompt" id="intro-audio-prompt" type="button">▶ PLAY THE INTRO</button>
  <div class="intro-frame"><i class="intro-corner tl"></i><i class="intro-corner tr"></i><i class="intro-corner bl"></i><i class="intro-corner br"></i></div>
  <div class="intro-content">
   <div class="intro-overline">TACOMA NIGHTS PRESENTS · A CRTV ORIGINAL</div>
@@ -175,6 +211,7 @@ h1 span{display:block;color:var(--gold)}
   <div class="intro-title">COOL <span>PERSPECTIVE</span></div>
   <div class="intro-subtitle">SMALL TOWN. BIG PERSPECTIVE.</div>
   <div class="intro-host">FEATURING JONCOOL123 · VAUGHN, NEW MEXICO</div>
+  <div class="intro-location">FROM THE HIGH PLAINS · TO THE 253 · TO EVERYWHERE</div>
  </div>
 </div>
 </div>
@@ -182,21 +219,48 @@ h1 span{display:block;color:var(--gold)}
 (()=> {
  const stage=document.getElementById('stage');
  const intro=document.getElementById('intro-sequence');
- let introTimer=null;
- const playIntro=()=>{
-  window.clearTimeout(introTimer);
-  intro.classList.remove('leaving','playing');
-  void intro.offsetWidth;
-  intro.classList.add('playing');
-  intro.setAttribute('aria-hidden','false');
-  introTimer=window.setTimeout(()=>{
-   intro.classList.add('leaving');
-   intro.setAttribute('aria-hidden','true');
-   window.setTimeout(()=>intro.classList.remove('playing','leaving'),1150);
-  },7000);
- };
+ const audio=document.getElementById('cool-intro-audio');
+ const playButton=document.getElementById('intro-audio-prompt');
+ const progress=document.getElementById('intro-progress-fill');
+ const audioState=document.getElementById('intro-audio-state');
+ const shots=[...document.querySelectorAll('.intro-shot')];
+ let sceneTimer=null, raf=0, introActive=false, finishing=false;
  const fit=()=>{const scale=Math.min(window.innerWidth/1920,window.innerHeight/1080);stage.style.setProperty('--scale',String(scale));};
  fit();window.addEventListener('resize',fit,{passive:true});
+ const setShot=(i)=>shots.forEach((s,n)=>s.classList.toggle('active',n===i));
+ const updateProgress=()=>{
+  if(!introActive)return;
+  const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:0;
+  const pct=duration?Math.min(100,(audio.currentTime/duration)*100):0;
+  progress.style.width=pct+'%';
+  if(duration)audioState.textContent='INTRO FILM · '+Math.floor(audio.currentTime)+' / '+Math.ceil(duration)+' SEC';
+  raf=requestAnimationFrame(updateProgress);
+ };
+ const finish=()=>{
+  if(finishing)return;finishing=true;introActive=false;cancelAnimationFrame(raf);clearInterval(sceneTimer);
+  progress.style.width='100%';intro.classList.add('leaving');intro.setAttribute('aria-hidden','true');
+  window.setTimeout(()=>{intro.classList.remove('playing','leaving','needs-gesture');progress.style.width='0%';finishing=false;},1300);
+ };
+ const begin=()=>{
+  if(introActive)return;
+  finishing=false;introActive=true;intro.classList.remove('leaving','needs-gesture','playing');
+  void intro.offsetWidth;intro.classList.add('playing');intro.setAttribute('aria-hidden','false');
+  setShot(0);let scene=0;clearInterval(sceneTimer);
+  sceneTimer=setInterval(()=>{scene=(scene+1)%shots.length;setShot(scene);},Math.max(4500,(Number.isFinite(audio.duration)?audio.duration*1000:24000)/shots.length));
+  audioState.textContent='ORIGINAL THEME · COOL PERSPECTIVE';
+  raf=requestAnimationFrame(updateProgress);
+ };
+ const startAudio=async()=>{
+  try{await audio.play();begin();}
+  catch(e){intro.classList.add('playing','needs-gesture');intro.setAttribute('aria-hidden','false');audioState.textContent='TAP TO START THE MUSIC';}
+ };
+ playButton.addEventListener('click',async()=>{
+  try{await audio.play();intro.classList.remove('needs-gesture');begin();}
+  catch(e){audioState.textContent='AUDIO COULD NOT START · CHECK THE AUDIO FILE';}
+ });
+ audio.addEventListener('ended',finish);
+ audio.addEventListener('error',()=>{audioState.textContent='INTRO AUDIO UNAVAILABLE';});
+ audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(audio.duration))audioState.textContent='ORIGINAL THEME · '+Math.ceil(audio.duration)+' SECONDS';});
  const spotlights=[
   ['THE BIG SCREEN','The movies, performances, and stories worth talking about.'],
   ['BINGE-WORTHY','Series, streaming discoveries, and the next great watch.'],
@@ -204,13 +268,13 @@ h1 span{display:block;color:var(--gold)}
   ['PLAYER ONE','Gaming releases, creators, and the culture around play.'],
   ['THE CULTURE MIX','Unexpected trends, viral moments, and conversations beyond the headlines.']
  ];
- let index=0,paused=false,spotTimer=null,sceneTimer=null;
+ let index=0,spotTimer=null,sceneTimerMain=null;
  const paintSpotlight=()=>{const item=spotlights[index];document.getElementById('spotlightTitle').textContent=item[0];document.getElementById('spotlightCopy').textContent=item[1];document.getElementById('spotlightIndex').textContent=String(index+1).padStart(2,'0')+' / '+String(spotlights.length).padStart(2,'0');};
  const rotatePanel=(panel)=>{const a=panel.querySelector('.photo-a'),b=panel.querySelector('.photo-b');const aActive=a.classList.contains('active');a.classList.toggle('active',!aActive);a.classList.toggle('secondary',aActive);b.classList.toggle('active',aActive);b.classList.toggle('secondary',!aActive);};
- const startMotion=()=>{if(spotTimer||sceneTimer)return;spotTimer=window.setInterval(()=>{index=(index+1)%spotlights.length;paintSpotlight();},8500);sceneTimer=window.setInterval(()=>{document.querySelectorAll('.panel').forEach(rotatePanel);},18000);};
- const stopMotion=()=>{window.clearInterval(spotTimer);window.clearInterval(sceneTimer);spotTimer=null;sceneTimer=null;};
- paintSpotlight();startMotion();
- if(new URLSearchParams(location.search).has('intro'))playIntro();
+ paintSpotlight();
+ spotTimer=setInterval(()=>{index=(index+1)%spotlights.length;paintSpotlight();},8500);
+ sceneTimerMain=setInterval(()=>{document.querySelectorAll('.panel').forEach(rotatePanel);},18000);
+ if(new URLSearchParams(location.search).has('intro'))startAudio();
 })();
 </script>
 </body>
