@@ -369,7 +369,7 @@ async function loadForecastDesk(){
 }
 $("forecast-create-form").addEventListener("submit",async e=>{
  e.preventDefault();
- if(!can("forecast_desk","create")||!can("episodes","create")||!can("tools","create")){msg("forecast-create-status","Your account does not have permission to create forecast episodes and assignments.");return;}
+ if(!can("forecast_desk","create")||!can("episodes","create")){msg("forecast-create-status","Your account does not have permission to create forecast episodes and assignments.");return;}
  const submit=$("forecast-create-submit");submit.disabled=true;msg("forecast-create-status","Creating the episode and Triton's assignment…");
  try{
   const seg=await sb.from("tn_segments").select("id,show_id").eq("segment_key","forecast-of-the-week").single();if(seg.error)throw seg.error;
@@ -401,7 +401,7 @@ $("forecast-episodes").addEventListener("click",async e=>{
   await loadForecastDesk();return;
  }
  const b=e.target.closest("[data-forecast-assignment-save]");if(!b)return;
- if(!can("forecast_desk","update")||!can("tools","update"))return;
+ if(!can("forecast_desk","update"))return;
  const id=b.dataset.forecastAssignmentSave,select=$("forecast-episodes").querySelector('[data-forecast-assignment-status="'+id+'"]');
  b.disabled=true;const r=await sb.from("tn_production_assignments").update({status:select.value}).eq("id",id).select("id").maybeSingle();b.disabled=false;
  if(r.error||!r.data){alert(r.error?.message||"Assignment status was not updated.");return;}await loadForecastDesk();
