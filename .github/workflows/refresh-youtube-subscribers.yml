@@ -1,0 +1,69 @@
+name: Refresh YouTube subscriber counts
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Fetch public channel statistics
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = 'assets/data/youtube-subscribers.json';
+          const config = JSON.parse(fs.readFileSync(path, 'utf8'));
+          if (!process.env.YOUTUBE_API_KEY) {
+            throw new Error('Missing repository secret YOUTUBE_API_KEY. Add a YouTube Data API v3 key in Settings > Secrets and variables > Actions.');
+          }
+
+          async function fetchChannel(channel) {
+            const params = new URLSearchParams({
+              part: 'statistics,snippet',
+              forHandle: channel.handle,
+              key: process.env.YOUTUBE_API_KEY
+            });
+            const response = await fetch('https://www.googleapis.com/youtube/v3/channels?' + params);
+            const payload = await response.json();
+            if (!response.ok) throw new Error(`YouTube API error for ${channel.handle}: ${payload.error?.message || response.status}`);
+            const item = payload.items?.[0];
+            if (!item) throw new Error(`No YouTube channel found for handle ${channel.handle}`);
+            const count = item.statistics?.subscriberCount;
+            if (count == null) throw new Error(`Subscriber count is hidden or unavailable for ${channel.handle}`);
+            return {
+              ...channel,
+              channelId: item.id,
+              title: item.snippet?.title || channel.title,
+              subscribers: Number(count),
+              hiddenSubscriberCount: Boolean(item.statistics?.hiddenSubscriberCount)
+            };
+          }
+
+          (async () => {
+            config.channels = await Promise.all(config.channels.map(fetchChannel));
+            config.updatedAt = new Date().toISOString();
+            fs.writeFileSync(path, JSON.stringify(config, null, 2) + '\n');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+      - name: Commit refreshed counts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/youtube-subscribers.json
+          if git diff --cached --quiet; then
+            echo "Subscriber counts are unchanged."
+          else
+            git commit -m "Refresh YouTube subscriber counts"
+            git push
+          fi
