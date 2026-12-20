@@ -187,6 +187,11 @@ body.preview #forecast-intro-play.visible,body.record #forecast-intro-play.visib
 @media(prefers-reduced-motion:reduce){.scene,.opening-sky,.opening-content,.opening-flash,.opening-rule{animation:none!important;transition:none!important}#opening{animation:openingExit .01s linear 0s forwards!important}.scene{transform:none!important}}
 #weatherMap .leaflet-tile{transition:opacity .25s ease}
 #alertBanner[role="status"]{font-weight:800}
+
+/* Keep the portrait video aperture completely clean: no horizon seam or scenery
+   edge may draw a horizontal line across the host video. */
+.opening-horizon{border-top:0!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
 </style>
 </head>
 <body class="broadcast">
