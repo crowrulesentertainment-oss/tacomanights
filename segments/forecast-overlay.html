@@ -134,20 +134,23 @@ body.playback #coverageBadge{display:block}
 @media(max-width:700px){#alertBanner{top:8.5%;font-size:8px;padding:6px 8px;gap:7px}#alertBanner .alert-tag{font-size:8px}}
 
 
-/* Live map and animated precipitation radar sit beneath the glass broadcast panels. */
-#weatherMap{position:absolute;inset:0;z-index:1;opacity:.62;filter:saturate(.78) contrast(1.08);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none}
+/* Compact live radar map anchored at the bottom of the left conditions panel. */
+.left{overflow:hidden}
+#weatherMap{position:absolute;left:28px;right:28px;bottom:24px;height:145px;z-index:2;opacity:.94;filter:saturate(.82) contrast(1.06);border:1px solid rgba(169,232,245,.5);border-radius:4px;overflow:hidden;box-shadow:0 8px 24px #0008;pointer-events:none}
 #weatherMap .leaflet-control-container{display:none}
 #weatherMap .leaflet-tile{filter:brightness(.78) saturate(.72) hue-rotate(8deg)}
-#mapCredit{position:absolute;right:3.1%;bottom:8.1%;z-index:4;color:#d4e3e9;background:rgba(3,12,21,.68);padding:4px 7px;font-size:7px;letter-spacing:.08em;pointer-events:none}body.playback #mapCredit{display:none}\n#radarLegend{position:absolute;left:50%;bottom:8.2%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:8px;padding:5px 9px;background:rgba(3,12,21,.72);border:1px solid rgba(169,232,245,.28);border-radius:3px;color:#d8edf4;font-size:8px;letter-spacing:.12em;white-space:nowrap;pointer-events:none}
-#radarLegend .radar-dot{width:7px;height:7px;border-radius:50%;background:#72e3bd;box-shadow:0 0 9px #72e3bd}
+#mapCredit{position:absolute;right:34px;bottom:31px;z-index:5;color:#d4e3e9;background:rgba(3,12,21,.78);padding:4px 6px;font-size:6px;letter-spacing:.05em;pointer-events:none}
+#radarLegend{position:absolute;left:34px;bottom:31px;z-index:5;display:flex;align-items:center;gap:6px;padding:4px 6px;background:rgba(3,12,21,.82);border:1px solid rgba(169,232,245,.28);border-radius:3px;color:#d8edf4;font-size:7px;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
+#radarLegend .radar-dot{width:6px;height:6px;border-radius:50%;background:#72e3bd;box-shadow:0 0 9px #72e3bd}
 #radarLegend.offline .radar-dot{background:#d9b875;box-shadow:0 0 8px #d9b875}
-body.broadcast #radarLegend{display:none}body.playback #weatherMap,body.playback #radarLegend{display:none}
-body.preview #weatherMap{opacity:.5}
+body.playback #weatherMap,body.playback #radarLegend,body.playback #mapCredit{display:none}
+body.preview #weatherMap{opacity:.94}
+.left .sunline{position:absolute;left:28px;right:28px;bottom:184px;min-height:22px}
 </style>
 </head>
 <body class="broadcast">
 <div id="stage">
-  <div id="scenery"><div class="scene active" id="sceneA"></div><div class="scene" id="sceneB"></div><div id="weatherMap" aria-hidden="true"></div></div><div class="vignette"></div>
+  <div id="scenery"><div class="scene active" id="sceneA"></div><div class="scene" id="sceneB"></div></div><div class="vignette"></div>
   <div id="opening" aria-hidden="true"><div class="opening-sky"></div><div class="opening-content"><div class="opening-mark">✦</div><div class="opening-kicker">CROWRULES ENTERTAINMENT PRESENTS</div><div class="opening-title">FORECAST<br><em>OF THE WEEK</em></div><div class="opening-rule"></div><div class="opening-sub">TACOMA NIGHTS · THE SOUTH SOUND WEATHER REPORT</div></div><div class="opening-flash"></div></div>
   <header class="topbar">
     <div class="brand"><div class="brandmark">✦</div><div>TACOMA NIGHTS<small>FORECAST OF THE WEEK</small></div></div>
@@ -169,6 +172,9 @@ body.preview #weatherMap{opacity:.5}
     </div>
     <div class="rule"></div>
     <div class="sunline" id="sunline">LOCAL WEATHER · UPDATED AUTOMATICALLY</div>
+    <div id="weatherMap" aria-label="Live precipitation radar map"></div>
+    <div id="radarLegend"><span class="radar-dot"></span><span id="radarLabel">LIVE RADAR · LOADING</span></div>
+    <div id="mapCredit">MAP © OPENSTREETMAP · RADAR © RAINVIEWER</div>
   </section>
   <div class="center-guide"></div><div class="center-label">VERTICAL SEGMENT VIDEO · 9:16</div>
   <div id="notice"><strong>VERTICAL VIDEO SOURCE</strong><span>Place the 9:16 host video underneath this overlay in OBS.</span></div>
@@ -183,7 +189,7 @@ body.preview #weatherMap{opacity:.5}
   </section>
   <div id="alertBanner" role="status" aria-live="polite"><span class="alert-tag">NWS ALERT</span><span class="alert-copy" id="alertText"></span></div>
   <div id="status">WEATHER DATA: NATIONAL WEATHER SERVICE · CRTV</div>
-  <div id="coverageBadge"></div><div id="mapCredit">MAP © OPENSTREETMAP · RADAR © RAINVIEWER</div><div id="radarLegend"><span class="radar-dot"></span><span id="radarLabel">LIVE RADAR · LOADING</span></div>
+  <div id="coverageBadge"></div>
   <footer class="bottombar"><div class="bottom-left">YOUR CITY. YOUR WEATHER. <span>YOUR WEEK.</span></div><div class="bottom-right"><span class="live-dot"></span>LIVE FORECAST · TACOMA NIGHTS</div></footer>
   <div id="controls">
     <select id="mode"><option value="broadcast">OBS transparent mode</option><option value="preview">Live preview</option><option value="record">Record mode</option><option value="playback">Playback mode</option></select>
