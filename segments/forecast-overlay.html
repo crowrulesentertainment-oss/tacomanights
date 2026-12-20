@@ -155,7 +155,7 @@ body.playback #status{color:#f0d7a4}
   <div id="status">SOURCE: NATIONAL WEATHER SERVICE · <span id="updated">CONNECTING</span></div>
   <footer class="bottombar"><div class="bottom-left">YOUR CITY. YOUR WEATHER. <span>YOUR WEEK.</span></div><div class="bottom-right"><span class="live-dot"></span>LIVE FORECAST · TACOMA NIGHTS</div></footer>
   <div id="controls">
-    <select id="mode"><option value="broadcast">OBS transparent mode</option><option value="preview">Preview with video guide</option></select>
+    <select id="mode"><option value="broadcast">OBS transparent mode</option><option value="preview">Live preview</option><option value="record">Record mode</option><option value="playback">Playback mode</option></select>
     <button id="locate">USE MY LOCATION</button><button id="refresh">REFRESH</button>
   </div>
   <aside id="production-tools" aria-label="Forecast production controls">
@@ -250,7 +250,7 @@ $('playSnapshot').addEventListener('click',loadSnapshot);
 $('returnLive').addEventListener('click',()=>{setProductionMode('live');loadWeather(activeLocation)});
 $('coverageStart').addEventListener('change',()=>{if(productionMode!=='playback')$('weekRange').textContent=coverageLabel(dateInput('coverageStart'),dateInput('coverageEnd'))});
 $('coverageEnd').addEventListener('change',()=>{if(productionMode!=='playback')$('weekRange').textContent=coverageLabel(dateInput('coverageStart'),dateInput('coverageEnd'))});
-$('mode').addEventListener('change',e=>{document.body.className=e.target.value;if(e.target.value==='preview')$('notice').style.display='block';else $('notice').style.display='none'});
+$('mode').addEventListener('change',e=>{const mode=e.target.value;if(mode==='record'){document.body.className='record';setProductionMode('record');$('notice').style.display='block';return}if(mode==='playback'){loadSnapshot();$('notice').style.display='block';return}document.body.className=mode;setProductionMode('live');$('notice').style.display=mode==='preview'?'block':'none'});
 if(new URLSearchParams(location.search).get('mode')==='preview'){document.body.className='preview';$('mode').value='preview';$('notice').style.display='block'}
 $('sceneA').style.backgroundImage='url("'+scenes.cloud+'")';$('sceneB').style.backgroundImage='url("'+scenes.cloud+'")';fmtTime();setInterval(fmtTime,15000);useGeo();setInterval(()=>{if(productionMode==='live')loadWeather(activeLocation)},5*60*1000);
 })();
