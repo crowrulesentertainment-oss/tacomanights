@@ -151,31 +151,6 @@ const $=id=>document.getElementById(id);
 const fallback={lat:47.2529,lon:-122.4443,name:'Tacoma, Washington'};
 let activeLocation={...fallback};
 
-const sceneryImages={
- rain:'https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=2400&q=90',
- storm:'https://images.unsplash.com/photo-1500673922987-e212871facef?auto=format&fit=crop&w=2400&q=90',
- snow:'https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=2400&q=90',
- clear:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90',
- fog:'https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?auto=format&fit=crop&w=2400&q=90',
- cloud:'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=2400&q=90'
-};
-let currentScene='cloud',frontLayer='sceneA';
-function sceneType(text){const t=(text||'').toLowerCase();if(/thunder|storm|severe/.test(t))return'storm';if(/snow|blizzard|flurr|ice/.test(t))return'snow';if(/rain|shower|drizzle/.test(t))return'rain';if(/fog|mist|haze/.test(t))return'fog';if(/sunny|clear/.test(t))return'clear';return'cloud'}
-function transitionScene(kind,force){if(!sceneryImages[kind]||(!force&&kind===currentScene))return;currentScene=kind;const next=frontLayer==='sceneA'?'sceneB':'sceneA';$(next).style.backgroundImage='url("'+sceneryImages[kind]+'")';$(next).classList.add('active');$(frontLayer).classList.remove('active');frontLayer=next}
-
-const cToF=c=>Math.round(c*9/5+32);
-const kmToMph=k=>Math.round(k*.621371);
-const scenes={
- rain:'https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=2400&q=90',
- storm:'https://images.unsplash.com/photo-1500673922987-e212871facef?auto=format&fit=crop&w=2400&q=90',
- snow:'https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=2400&q=90',
- clear:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90',
- fog:'https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?auto=format&fit=crop&w=2400&q=90',
- cloud:'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=2400&q=90'
-};
-let activeScene='cloud',frontScene='sceneA';
-function sceneFor(text){const t=(text||'').toLowerCase();if(/thunder|storm|severe/.test(t))return'storm';if(/snow|blizzard|flurr|ice/.test(t))return'snow';if(/rain|shower|drizzle/.test(t))return'rain';if(/fog|mist|haze/.test(t))return'fog';if(/sunny|clear/.test(t))return'clear';return'cloud'}
-function setScene(kind,force){if(!scenes[kind]||(!force&&kind===activeScene))return;activeScene=kind;const next=frontScene==='sceneA'?'sceneB':'sceneA';const incoming=$(next),outgoing=$(frontScene);incoming.style.backgroundImage='url("'+scenes[kind]+'")';incoming.classList.add('active');outgoing.classList.remove('active');frontScene=next}
 function iconFor(text){const t=(text||'').toLowerCase();if(/thunder|storm/.test(t))return'⛈';if(/snow|blizzard|flurr/.test(t))return'❄';if(/rain|shower|drizzle/.test(t))return'🌧';if(/fog|mist|haze/.test(t))return'🌫';if(/partly|mostly sunny/.test(t))return'🌤';if(/sunny|clear/.test(t))return'☀';return'☁'}
 function dayName(date){return new Intl.DateTimeFormat(undefined,{weekday:'short'}).format(date).toUpperCase()}
 function fmtTime(){ $('clock').textContent=new Intl.DateTimeFormat(undefined,{timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,hour:'numeric',minute:'2-digit'}).format(new Date())}
@@ -202,7 +177,7 @@ async function loadWeather(loc){
   const liveHumidity=observed?.relativeHumidity?.value!=null?Math.round(observed.relativeHumidity.value)+'%':(current.relativeHumidity?.value!=null?Math.round(current.relativeHumidity.value)+'%':'—');
   const liveVisibility=observed?.visibility?.value!=null?(observed.visibility.value/1609.344).toFixed(1)+' mi':'—';
   $('temperature').textContent=(temp!=null?temp:'--')+'°';
-  $('condition').textContent=liveCondition;transitionScene(sceneType(liveCondition),false);
+  $('condition').textContent=liveCondition;
   setScene(sceneFor(liveCondition),false);
   $('currentIcon').textContent=iconFor(liveCondition);
   $('feels').textContent=(observed?.timestamp?'LIVE STATION OBSERVATION · ':'FORECAST ESTIMATE · ')+(observed?.windDirection?.value!=null?'Wind direction '+Math.round(observed.windDirection.value)+'°':'');
@@ -218,8 +193,7 @@ async function loadWeather(loc){
   const range=upcoming.length?new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(upcoming[0].date)+' — '+new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(upcoming[upcoming.length-1].date):'Seven-day local outlook';
   $('weekRange').textContent=range+' · '+(p.timeZone||'Local time');
   const wet=upcoming.filter(d=>/rain|shower|storm|snow/.test(d.desc.toLowerCase()));
-  $('headline').textContent=wet.length?wet[0].desc+' expected '+dayName(wet[0].date)+'. Keep an eye on changing conditions.':'No major precipitation signal in the current outlook. Conditions can change.';if(upcoming.length){const tally={};upcoming.forEach(d=>{const k=sceneType(d.desc);tally[k]=(tally[k]||0)+1});transitionScene(Object.keys(tally).sort((a,b)=>tally[b]-tally[a])[0],false)}
-  if(upcoming.length>1){const dominant=upcoming.map(d=>sceneFor(d.desc)).sort((a,b)=>upcoming.filter(x=>sceneFor(x.desc)===b).length-upcoming.filter(x=>sceneFor(x.desc)===a).length)[0];setScene(dominant,false)}
+  $('headline').textContent=wet.length?wet[0].desc+' expected '+dayName(wet[0].date)+'. Keep an eye on changing conditions.':'No major precipitation signal in the current outlook. Conditions can change.';if(upcoming.length){const counts={};upcoming.forEach(d=>{const kind=sceneFor(d.desc);counts[kind]=(counts[kind]||0)+1});const dominant=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];if(dominant)setScene(dominant,false)}
   $('sunline').textContent='LOCAL FORECAST · '+(p.radarStation||'NWS')+' · '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date());
   $('updated').textContent='LIVE · '+new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date());
  }catch(err){$('condition').textContent='Forecast temporarily unavailable';$('feels').textContent='The National Weather Service could not be reached. Try refreshing.';$('updated').textContent='UPDATE FAILED';console.error(err)}
@@ -228,7 +202,7 @@ function useGeo(){if(!navigator.geolocation){loadWeather(fallback);return}naviga
 $('locate').addEventListener('click',useGeo);$('refresh').addEventListener('click',()=>loadWeather(activeLocation));
 $('mode').addEventListener('change',e=>{document.body.className=e.target.value;if(e.target.value==='preview')$('notice').style.display='block';else $('notice').style.display='none'});
 if(new URLSearchParams(location.search).get('mode')==='preview'){document.body.className='preview';$('mode').value='preview';$('notice').style.display='block'}
-$('sceneA').style.backgroundImage='url("'+sceneryImages.cloud+'")';$('sceneB').style.backgroundImage='url("'+sceneryImages.cloud+'")';fmtTime();setInterval(fmtTime,15000);useGeo();setInterval(()=>loadWeather(activeLocation),5*60*1000);
+$('sceneA').style.backgroundImage='url("'+scenes.cloud+'")';$('sceneB').style.backgroundImage='url("'+scenes.cloud+'")';fmtTime();setInterval(fmtTime,15000);useGeo();setInterval(()=>loadWeather(activeLocation),5*60*1000);
 })();
 </script>
 </body>
