@@ -261,7 +261,7 @@ async function loadRadar(){
   if(radarTimer)clearInterval(radarTimer);
   showRadarFrame();
   radarTimer=setInterval(()=>{if(productionMode==='playback')return;radarFrameIndex=(radarFrameIndex+1)%radarFrames.length;showRadarFrame()},850);
-  $('radarLabel').textContent='PRECIPITATION RADAR · ANIMATED · '+new Date(frames[frames.length-1].time*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+  $('radarLabel').textContent='PRECIPITATION RADAR · ANIMATED';
   $('radarLegend').classList.remove('offline');
  }catch(err){console.warn('Live radar feed unavailable.',err);$('radarLabel').textContent='RADAR TEMPORARILY UNAVAILABLE · LIVE MAP';$('radarLegend').classList.add('offline');if(radarLayer){weatherMap.removeLayer(radarLayer);radarLayer=null}if(radarTimer){clearInterval(radarTimer);radarTimer=null}}
 }
@@ -318,20 +318,29 @@ async function loadWeather(loc){
   $('humidity').textContent=liveHumidity;
   $('precip').textContent=current.probabilityOfPrecipitation?.value!=null?current.probabilityOfPrecipitation.value+'%':'—';
   $('visibility').textContent=liveVisibility;
-  if(observed?.timestamp){$('sunline').textContent='LATEST AVAILABLE OBSERVATION · CRTV WEATHER DESK'};
-  const grouped=[];const seen=new Set();
-  for(const item of periods){const date=new Date(item.startTime),key=date.toLocaleDateString();let row=grouped.find(x=>x.key===key);if(!row){row={key,date,high:null,low:null,desc:item.shortForecast||'',pop:item.probabilityOfPrecipitation?.value,icon:iconFor(item.shortForecast)};grouped.push(row)}if(item.isDaytime)row.high=item.temperature;else row.low=item.temperature;if(item.isDaytime){row.desc=item.shortForecast||row.desc;row.pop=item.probabilityOfPrecipitation?.value??row.pop;row.icon=iconFor(row.desc)}}
-  const start=dateInput('coverageStart')||new Date().toISOString().slice(0,10),end=dateInput('coverageEnd')||new Date(Date.now()+6*86400000).toISOString().slice(0,10);
-  const upcoming=grouped.filter(d=>{const key=d.date.getFullYear()+'-'+String(d.date.getMonth()+1).padStart(2,'0')+'-'+String(d.date.getDate()).padStart(2,'0');return key>=start&&key<=end}).slice(0,7);
+  const observationStatus=observed?.timestamp?'LIVE STATION OBSERVATION':'NWS FORECAST ESTIMATE';
+  const forecastZone=p.timeZone||'UTC';
+  const dateKeyInZone=value=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:forecastZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value));const part=type=>parts.find(x=>x.type===type)?.value||'';return part('year')+'-'+part('month')+'-'+part('day')};
+  const dateAtNoon=(key)=>new Date(key+'T12:00:00');
+  const grouped=new Map();
+  for(const item of periods){
+   const key=dateKeyInZone(item.startTime);
+   let row=grouped.get(key);
+   if(!row){row={key,date:dateAtNoon(key),high:null,low:null,desc:item.shortForecast||'',pop:item.probabilityOfPrecipitation?.value,icon:iconFor(item.shortForecast)};grouped.set(key,row)}
+   if(item.isDaytime){row.high=item.temperature;row.desc=item.shortForecast||row.desc;row.pop=item.probabilityOfPrecipitation?.value??row.pop;row.icon=iconFor(row.desc)}
+   else row.low=item.temperature;
+  }
+  const start=dateInput('coverageStart')||dateKeyInZone(Date.now()),end=dateInput('coverageEnd')||dateKeyInZone(Date.now()+6*86400000);
+  const upcoming=[...grouped.values()].filter(d=>d.key>=start&&d.key<=end).slice(0,7);
   $('days').innerHTML=upcoming.length?upcoming.map(d=>'<div class="day"><span class="day-name">'+dayName(d.date)+'</span><span class="day-icon">'+d.icon+'</span><span class="day-temps">'+(d.high!=null?d.high+'°':'—')+' / '+(d.low!=null?d.low+'°':'—')+'<small>'+(d.pop!=null?d.pop+'% precip':'High / low')+'</small></span></div>').join(''):'<div class="day"><span class="day-name">—</span><span class="day-icon">◌</span><span class="day-temps">Forecast not available yet<small>Check again closer to the coverage dates</small></span></div>';
   const range=coverageLabel(start,end);
-  $('weekRange').textContent=range+' · '+(p.timeZone||'Local time');
+  $('weekRange').textContent=range+' · '+forecastZone.replace(/_/g,' ');
   const wet=upcoming.filter(d=>/rain|shower|storm|snow/.test(d.desc.toLowerCase()));
-  $('headline').textContent=wet.length?wet[0].desc+' expected '+dayName(wet[0].date)+'. Keep an eye on changing conditions.':'No major precipitation signal in the current outlook. Conditions can change.';
+  const wettest=upcoming.reduce((best,d)=>d.pop!=null&&(!best||d.pop>best.pop)?d:best,null);\n  $('headline').textContent=wettest&&wettest.pop>=40?wettest.desc+' · '+wettest.pop+'% precipitation chance '+dayName(wettest.date)+'. Plan for changing conditions.':wet.length?wet[0].desc+' possible '+dayName(wet[0].date)+'. Monitor the outlook as the week approaches.':'No significant precipitation signal in the available outlook. Conditions can change.';
   // Keep the scenery tied to the latest observed conditions (or the nearest forecast fallback).
   // Do not let the dominant weather later in the week overwrite the current-weather scene.
   setScene(sceneFor(liveCondition),false);
-  $('sunline').textContent='LOCAL FORECAST · CRTV WEATHER DESK · NWS DATA';
+  $('sunline').textContent=observationStatus+' · '+forecastZone.replace(/_/g,' ')+' · NWS DATA';
   $('status').textContent='WEATHER DATA: NATIONAL WEATHER SERVICE · CRTV';
   loadRadar();
  }catch(err){$('condition').textContent='Forecast temporarily unavailable';$('feels').textContent='The National Weather Service could not be reached. Try refreshing.';$('status').textContent='WEATHER DATA TEMPORARILY UNAVAILABLE · CRTV';console.error(err)}
