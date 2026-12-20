@@ -135,7 +135,7 @@
  const dateLabel=(value,tz)=>new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'long',month:'short',day:'numeric'}).format(new Date(value));
  async function json(url){const r=await fetch(url,{headers,cache:'no-store'});if(!r.ok)throw new Error('Weather service returned '+r.status);return r.json();}
  async function load(){
-  if(loading)return;loading=true;hourlyGrid.innerHTML='<p class="alert-empty">Updating hourly outlook…</p>';weekGlance.innerHTML='<div class="glance-stat"><span>WEEKLY HIGH</span><strong>—</strong></div><div class="glance-stat"><span>WEEKLY LOW</span><strong>—</strong></div><div class="glance-stat"><span>RAIN CHANCE</span><strong>—</strong></div>;refresh.disabled=true;refresh.textContent='↻ UPDATING…';status.textContent='Loading the official forecast for '+current.name+'…';
+  if(loading)return;loading=true;hourlyGrid.innerHTML='<p class="alert-empty">Updating hourly outlook…</p>';weekGlance.innerHTML='<div class="glance-stat"><span>WEEKLY HIGH</span><strong>—</strong></div><div class="glance-stat"><span>WEEKLY LOW</span><strong>—</strong></div><div class="glance-stat"><span>RAIN CHANCE</span><strong>—</strong></div>';refresh.disabled=true;refresh.textContent='↻ UPDATING…';status.textContent='Loading the official forecast for '+current.name+'…';
   try{
    const point=await json('https://api.weather.gov/points/'+current.lat+','+current.lon),p=point.properties,tz=p.timeZone||'UTC';
    const [forecast,hourly,alertData]=await Promise.all([json(p.forecast),json(p.forecastHourly),json('https://api.weather.gov/alerts/active?point='+current.lat+','+current.lon)]);
