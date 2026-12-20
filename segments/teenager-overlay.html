@@ -6,9 +6,17 @@
 <title>Tacoma Nights | Teenager Perspective Broadcast Overlay</title>
 <style>
 :root{--crimson:#c83d58;--gold:#e8c27e;--white:#f7f5f1;--muted:#c9c5c1;--ink:#090a0d;--panel:rgba(8,10,14,.88);--line:rgba(232,194,126,.48);--left-image:url('https://cityoflakewood.us/wp-content/uploads/2018/09/IMG_2725-974x649.jpg');--right-image:url('https://cityoflakewood.us/wp-content/uploads/2024/06/DSC09882.jpg')}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{background:#08090d}
+body{background:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}
 #stage{position:relative;width:1920px;height:1080px;transform-origin:top left;overflow:hidden;background:transparent}
-.side{position:absolute;top:0;bottom:0;width:656px;overflow:hidden;background:#0b0d11}
+.side{position:absolute;top:0;bottom:0;width:656px;overflow:hidden;background:#0b0d11;isolation:isolate}
+.side .scenic{transform:scale(1.035);animation:scene-drift 28s ease-in-out infinite alternate}
+.left .scenic{background-position:52% center}
+.right .scenic{background-position:48% center;animation-delay:-9s}
+.side:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.38;background:linear-gradient(115deg,rgba(200,61,88,.22),transparent 42%),repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.018) 5px)}
+@keyframes scene-drift{from{transform:scale(1.035) translate3d(-.4%,0,0)}to{transform:scale(1.11) translate3d(.5%,-.3%,0)}}
 .left{left:0}.right{right:0}
 .scenic{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.82) contrast(1.08);transition:background-image .5s}
 .left .scenic{background-image:var(--left-image);background-position:52% center}
@@ -17,14 +25,24 @@
 .left:after{background:linear-gradient(180deg,rgba(4,5,8,.78),rgba(5,6,9,.22) 36%,rgba(5,6,9,.56) 67%,rgba(4,5,8,.96)),linear-gradient(90deg,rgba(4,5,8,.15),rgba(4,5,8,.48))}
 .edge{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(transparent,var(--gold),var(--crimson),transparent);opacity:.78;z-index:4}
 .left .edge{right:0}.right .edge{left:0}
-.content{position:absolute;z-index:2;inset:0;padding:54px 48px;display:flex;flex-direction:column}
+.content{position:absolute;z-index:2;inset:0;padding:48px 46px 40px;display:flex;flex-direction:column}
+.content:before{content:"";position:absolute;inset:24px 22px;border:1px solid rgba(232,194,126,.16);pointer-events:none}
+.content>*{position:relative}
+.kicker{font-size:14px;letter-spacing:3px}
+.brand{display:inline-flex;align-self:flex-start;margin-top:20px;padding:9px 12px;border-left:3px solid var(--crimson);background:rgba(5,6,9,.38)}
+
 .kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:16px;font-weight:800;letter-spacing:4px;text-transform:uppercase}
 .kicker:before{content:"";width:34px;height:2px;background:var(--crimson)}
 .brand{margin-top:22px;font-size:15px;letter-spacing:5px;font-weight:800;color:#fff}
 .brand span{color:var(--crimson)}
-h1{font-size:58px;line-height:.98;letter-spacing:-2px;text-transform:uppercase;margin:22px 0 18px;font-weight:900;text-shadow:0 4px 25px #000}
+h1{font-size:66px;line-height:.94;letter-spacing:-2.5px;text-transform:uppercase;margin:22px 0 18px;font-weight:900;text-shadow:0 4px 25px #000}
 h1 em{font-style:normal;color:var(--crimson)}
-.subhead{max-width:500px;color:#eee;font-size:20px;line-height:1.45;font-weight:500}
+.subhead{max-width:520px;color:#eee;font-size:21px;line-height:1.48;font-weight:500;text-shadow:0 2px 15px #000}
+.host-card{padding:22px 20px 18px;background:linear-gradient(105deg,rgba(5,6,9,.82),rgba(5,6,9,.28));border-left:3px solid var(--gold);border-top:1px solid var(--line)}
+.host-name{font-size:35px;letter-spacing:.5px}
+.topic{margin-top:26px;padding:22px 22px 23px;background:linear-gradient(110deg,rgba(4,5,8,.84),rgba(4,5,8,.5));box-shadow:0 14px 40px rgba(0,0,0,.22)}
+.topic-title{font-size:25px}
+
 .host-card{margin-top:auto;border-top:1px solid var(--line);padding-top:24px}
 .host-label{font-size:12px;letter-spacing:4px;color:var(--gold);font-weight:800;text-transform:uppercase}
 .host-name{font-size:32px;font-weight:900;margin:8px 0 4px;text-transform:uppercase}
@@ -34,18 +52,26 @@ h1 em{font-style:normal;color:var(--crimson)}
 .topic-title{font-size:23px;line-height:1.15;font-weight:800;margin-top:9px}
 .footer{margin-top:28px;display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.7);font-size:11px;letter-spacing:2px;text-transform:uppercase}
 .footer strong{color:var(--gold)}
-.right .content{padding:58px 48px 48px}
+.right .content{padding:52px 46px 40px}
 .right .kicker{font-size:14px}
-.right h2{font-size:39px;line-height:1.04;text-transform:uppercase;margin:20px 0 12px;font-weight:900}
+.right h2{font-size:45px;line-height:1.04;text-transform:uppercase;margin:20px 0 12px;font-weight:900}
 .right h2 span{color:var(--gold)}
-.right .intro{font-size:17px;line-height:1.5;color:#e6e2dc;max-width:500px}
+.right .intro{font-size:19px;line-height:1.5;color:#e6e2dc;max-width:500px}
 .pill{display:inline-flex;align-self:flex-start;margin-top:20px;padding:10px 14px;border:1px solid rgba(232,194,126,.6);color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;background:rgba(0,0,0,.35)}
-.values{margin-top:auto;display:grid;gap:12px}
-.value{padding:16px 18px;background:rgba(4,5,8,.64);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(4px)}
+.values{margin-top:auto;display:grid;gap:14px}
+.value{padding:18px 20px;background:rgba(4,5,8,.64);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(4px)}
 .value b{display:block;color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
-.value span{font-size:17px;line-height:1.3;font-weight:700}
+.value span{font-size:18px;line-height:1.3;font-weight:700}
 .right .footer{margin-top:22px}
 .center-guide{position:absolute;left:656px;top:0;width:608px;height:1080px;pointer-events:none;z-index:5}
+.center-guide:before,.center-guide:after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:1px;height:100%;background:linear-gradient(180deg,transparent,rgba(232,194,126,.2) 18%,rgba(200,61,88,.22) 50%,rgba(232,194,126,.2) 82%,transparent);opacity:.55}
+.center-guide .frame{border:0}
+.center-guide .frame:before,.center-guide .frame:after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,194,126,.36),transparent)}
+.center-guide .frame:before{top:0}.center-guide .frame:after{bottom:0}
+#stage.guides .center-guide .frame{border:1px dashed rgba(232,194,126,.68)}
+.center-tag{position:absolute;left:50%;transform:translateX(-50%);z-index:6;padding:10px 15px;background:rgba(7,8,12,.84);border:1px solid rgba(232,194,126,.4);color:var(--gold);font-size:11px;font-weight:900;letter-spacing:3px;white-space:nowrap}
+.center-tag.top{top:22px}.center-tag.bottom{bottom:22px;color:#f5f1e9;border-color:rgba(255,255,255,.25)}
+
 .center-guide .frame{position:absolute;inset:0;border:1px dashed rgba(232,194,126,.0);transition:border-color .2s}
 #stage.guides .center-guide .frame{border-color:rgba(232,194,126,.68)}
 #stage.guides .center-guide:before{content:"VERTICAL VIDEO SAFE AREA · 9:16";position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:2px;color:var(--gold);background:rgba(0,0,0,.75);padding:8px 12px;white-space:nowrap}
@@ -59,13 +85,8 @@ body.clean #controls{opacity:.12}body.clean #controls:hover{opacity:1}
 </style>
 </head>
 <body>
-<div id="controls" aria-label="Overlay production controls">
- <label for="scene">Scene</label><select id="scene"><option value="opening">Opening</option><option value="discussion">Discussion</option><option value="topic">Topic focus</option><option value="closing">Closing</option></select>
- <button id="guides" class="active" type="button">Guides on</button>
- <button id="clean" type="button">Clean view</button>
- <button id="full" type="button">Fullscreen</button>
-</div>
-<main id="stage" class="guides">
+
+<main id="stage">
  <section class="side left" aria-label="Teenager Perspective title panel">
   <div class="scenic"></div><div class="edge"></div>
   <div class="content">
@@ -98,23 +119,24 @@ body.clean #controls{opacity:.12}body.clean #controls:hover{opacity:1}
   </div>
  </section>
  <div class="center-guide"><div class="frame"></div></div>
+ <div class="center-tag top">TEENAGER PERSPECTIVE · TACOMA NIGHTS</div>
+ <div class="center-tag bottom">YOUNG VOICES · REAL EXPERIENCES · THE 253</div>
 </main>
 <script>
 (()=> {
  const stage=document.getElementById('stage');
- const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';stage.style.left=((innerWidth-1920*s)/2)+'px';stage.style.top=((innerHeight-1080*s)/2)+'px';};
- addEventListener('resize',fit);fit();
+ const fit=()=>{const scale=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+scale+')';stage.style.left=((innerWidth-1920*scale)/2)+'px';stage.style.top=((innerHeight-1080*scale)/2)+'px';};
+ addEventListener('resize',fit,{passive:true});fit();
  const scenes={
   opening:{title:'The<br><em>Teenager</em><br>Perspective',sub:'Young voices. Real experiences. A fresh perspective on life in the 253.',topicLabel:"Tonight's conversation",topic:'Growing up in the South Sound',right:'Real life.<br><span>Real voices.</span>',intro:'A space for honest conversations about the things shaping teenage life, community, and the future.'},
   discussion:{title:'The<br><em>Conversation</em><br>Starts Here',sub:'Listening first. Sharing openly. Making room for different points of view.',topicLabel:'In the conversation',topic:'What matters to young people today?',right:'Listen.<br><span>Learn. Connect.</span>',intro:'Thoughtful discussion grounded in real experiences from young people and the communities around them.'},
   topic:{title:'One topic.<br><em>Many</em><br>Perspectives.',sub:'Big questions, everyday experiences, and ideas worth talking about.',topicLabel:'Topic spotlight',topic:'Your voice can shape the conversation',right:'Ideas that<br><span>move us forward.</span>',intro:'From school and digital culture to opportunity and community, every perspective adds something.'},
   closing:{title:'The story<br><em>continues</em><br>with you.',sub:'Thanks for being part of the conversation. Keep listening, keep learning, keep speaking up.',topicLabel:'Take it with you',topic:'Your perspective matters.',right:'Young voices.<br><span>Lasting impact.</span>',intro:'The Teenager Perspective is part of the Tacoma Nights story — a place for the next generation to be heard.'}
  };
- const ids=['mainTitle','mainSub','topicLabel','topicTitle','rightTitle','rightIntro'];
- document.getElementById('scene').addEventListener('change',e=>{const d=scenes[e.target.value];ids.forEach((id,i)=>document.getElementById(id).innerHTML=[d.title,d.sub,d.topicLabel,d.topic,d.right,d.intro][i]);});
- document.getElementById('guides').addEventListener('click',e=>{stage.classList.toggle('guides');e.currentTarget.classList.toggle('active');e.currentTarget.textContent=stage.classList.contains('guides')?'Guides on':'Guides off';});
- document.getElementById('clean').addEventListener('click',()=>document.body.classList.toggle('clean'));
- document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();});
+ const selected=new URLSearchParams(location.search).get('scene');
+ const data=scenes[selected]||scenes.opening;
+ const values=[data.title,data.sub,data.topicLabel,data.topic,data.right,data.intro];
+ ['mainTitle','mainSub','topicLabel','topicTitle','rightTitle','rightIntro'].forEach((id,i)=>document.getElementById(id).innerHTML=values[i]);
 })();
 </script>
 </body>
