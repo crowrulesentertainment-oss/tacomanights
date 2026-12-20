@@ -73,46 +73,77 @@ h1{clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.7,0,.2,1)
 @keyframes cameraMove{from{transform:scale(1.08) translate3d(0,0,0)}to{transform:scale(1.22) translate3d(-1.2%,-.7%,0)}}
 @keyframes fadeEnd{0%{opacity:0}35%{opacity:1}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){#shot.enter{animation:none;transform:scale(1.04)}*{transition-duration:.01ms!important}}
+
+#startSlate{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at center,#171019 0%,#030407 70%);transition:opacity .8s ease}
+#startSlate.hide{opacity:0;pointer-events:none}
+.start-eyebrow{color:var(--gold);font-size:11px;letter-spacing:.42em;font-weight:800;text-transform:uppercase}
+.start-title{margin:18px 0 28px;font:900 clamp(58px,10vw,140px)/.8 "Barlow Condensed",sans-serif;letter-spacing:-.03em}
+.start-title span{display:block;color:var(--red2)}
+.start-action{border:1px solid #d9bd8677;padding:14px 25px;color:#fff;background:#ffffff08;font-size:10px;letter-spacing:.28em;font-weight:800;text-transform:uppercase;animation:pulseStart 1.8s ease-in-out infinite;cursor:pointer}
+#musicState{position:absolute;z-index:13;left:clamp(24px,5vw,72px);bottom:clamp(28px,7vh,80px);color:#ffffff9c;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+@keyframes pulseStart{50%{box-shadow:0 0 32px #c52d4b55;border-color:#f07888}}
 </style>
 </head>
 <body>
 <div id="broadcast" aria-label="Tacoma Nights television show opening">
 <div id="shot"></div><div id="grade"></div><div id="ambient"></div><div id="flare"></div><div id="sceneMark">TACOMA NIGHTS<strong id="sceneNumber">01 / 08</strong></div><div id="content"><section id="copy"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="subtitle" id="subtitle"></p></section></div>
 <div id="brandReveal"><div class="brand-overline">CrowRules Entertainment presents</div><div class="brand-title">TACOMA<span>NIGHTS</span></div><div class="brand-rule"></div><div class="brand-tag">Your city · Your stories · Your world</div></div>
-<div id="endFade"></div><div id="grain"></div><div id="letterbox"></div><div id="soundHint">Television opening sequence · click to replay</div>
+<div id="endFade"></div><audio id="themeAudio" src="nights.mp3" preload="auto"></audio><div id="startSlate"><div class="start-eyebrow">CrowRules Entertainment presents</div><div class="start-title">TACOMA<span>NIGHTS</span></div><button class="start-action" id="startButton" type="button">Start the show · sound on</button></div><div id="musicState">Original Tacoma Nights theme · nights.mp3</div><div id="grain"></div><div id="letterbox"></div><div id="soundHint">Television opening sequence · click to replay</div>
 </div>
 <script>
 (()=>{
 const shots=[
-{image:"https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400",kicker:"The Pacific Northwest",title:"AFTER DARK",accent:"WE COME ALIVE.",subtitle:"Tacoma · Washington · The 253",time:4800},
-{image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=90",kicker:"A place we call home",title:"ONE CITY.",accent:"MANY STORIES.",subtitle:"From the waterfront to every neighborhood",time:4400},
-{image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",kicker:"Different eyes. New ideas.",title:"THE COOL",accent:"PERSPECTIVE.",subtitle:"See the world a little differently",time:4300},
-{image:"https://cityoflakewood.us/wp-content/uploads/2024/06/DSC09882.jpg",kicker:"The next generation speaks",title:"THE TEENAGER",accent:"PERSPECTIVE.",subtitle:"Young voices · Big ideas · What's next",time:4300},
-{image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90",kicker:"Real people. Honest conversations.",title:"THE PEOPLE'S",accent:"PERSPECTIVE.",subtitle:"Your voice · Your view · Our 253",time:4700},
-{image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90",kicker:"The week ahead",title:"FORECAST",accent:"OF THE WEEK.",subtitle:"The latest outlook · Wherever you are",time:4300},
-{image:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2400&q=90",kicker:"The games. The moments. The conversation.",title:"THE WEEKLY",accent:"LINEUP.",subtitle:"Soda & Sports United",time:4500},
-{image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",kicker:"Five perspectives. One community.",title:"THIS IS",accent:"TACOMA NIGHTS.",subtitle:"CrowRules Entertainment",time:5000}
+{image:"https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400",kicker:"The Pacific Northwest",title:"AFTER DARK",accent:"WE COME ALIVE.",subtitle:"Tacoma · Washington · The 253"},
+{image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=90",kicker:"A place we call home",title:"ONE CITY.",accent:"MANY STORIES.",subtitle:"From the waterfront to every neighborhood"},
+{image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",kicker:"Different eyes. New ideas.",title:"THE COOL",accent:"PERSPECTIVE.",subtitle:"See the world a little differently"},
+{image:"https://cityoflakewood.us/wp-content/uploads/2024/06/DSC09882.jpg",kicker:"The next generation speaks",title:"THE TEENAGER",accent:"PERSPECTIVE.",subtitle:"Young voices · Big ideas · What's next"},
+{image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90",kicker:"Real people. Honest conversations.",title:"THE PEOPLE'S",accent:"PERSPECTIVE.",subtitle:"Your voice · Your view · Our 253"},
+{image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90",kicker:"The week ahead",title:"FORECAST",accent:"OF THE WEEK.",subtitle:"The latest outlook · Wherever you are"},
+{image:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2400&q=90",kicker:"The games. The moments. The conversation.",title:"THE WEEKLY",accent:"LINEUP.",subtitle:"Soda & Sports United"},
+{image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",kicker:"Hosted by Jonathan Riehle · That's Riley",title:"THIS IS",accent:"TACOMA NIGHTS.",subtitle:"CrowRules Entertainment"}
 ];
+const cues=[0,.105,.205,.305,.455,.605,.755,.895];
+const audio=document.getElementById("themeAudio"),slate=document.getElementById("startSlate");
 const mark=document.getElementById("sceneNumber"),flare=document.getElementById("flare");
-const shot=document.getElementById("shot"),copy=document.getElementById("copy"),brand=document.getElementById("brandReveal"),end=document.getElementById("endFade");
+const shot=document.getElementById("shot"),copy=document.getElementById("copy");
+const brand=document.getElementById("brandReveal"),end=document.getElementById("endFade");
 const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle");
-let timers=[],started=false;
-const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id)};
-function clear(){timers.forEach(clearTimeout);timers=[]}
-function showScene(s,index){
-copy.classList.remove("show");shot.classList.add("out");flare.classList.add("on");mark.textContent=String(index+1).padStart(2,"0")+" / 08";
-later(()=>{shot.style.backgroundImage='url("'+s.image+'")';shot.classList.remove("out");shot.style.setProperty("--duration",s.time/1000+"s");shot.classList.remove("enter");void shot.offsetWidth;shot.classList.add("enter");kicker.textContent=s.kicker;title.innerHTML=s.title+'<span>'+s.accent+'</span>';subtitle.textContent=s.subtitle;copy.classList.add("show");later(()=>flare.classList.remove("on"),420);},550);
+let active=-1,playing=false,finished=false,raf=0;
+function scene(index){
+if(index===active||index<0||index>=shots.length)return;
+active=index;const s=shots[index];copy.classList.remove("show");shot.classList.add("out");flare.classList.add("on");
+mark.textContent=String(index+1).padStart(2,"0")+" / 08";
+setTimeout(()=>{
+if(!playing||active!==index)return;
+shot.style.backgroundImage='url("'+s.image+'")';shot.classList.remove("out");
+shot.style.setProperty("--duration",Math.max(3,audio.duration*(index===7?.12:.17))+"s");
+shot.classList.remove("enter");void shot.offsetWidth;shot.classList.add("enter");
+kicker.textContent=s.kicker;title.innerHTML=s.title+'<span>'+s.accent+'</span>';
+subtitle.textContent=s.subtitle;copy.classList.add("show");setTimeout(()=>flare.classList.remove("on"),420);
+},420);
 }
-function play(){
-clear();started=true;mark.textContent="01 / 08";flare.classList.remove("on");brand.classList.remove("show");end.classList.remove("show");let t=0;
-shots.forEach((s,i)=>{later(()=>showScene(s,i),t);t+=s.time;});
-later(()=>{copy.classList.remove("show");shot.classList.add("out");},t-900);
-later(()=>{brand.classList.add("show");},t);
-later(()=>{brand.classList.remove("show");end.classList.add("show");},t+5600);
+function frame(){
+if(!playing)return;
+const duration=audio.duration||0,progress=duration?audio.currentTime/duration:0;
+let index=0;for(let i=0;i<cues.length;i++){if(progress>=cues[i])index=i;}
+if(index!==active)scene(index);
+if(progress>=.965&&!brand.classList.contains("show")){copy.classList.remove("show");shot.classList.add("out");brand.classList.add("show");}
+if(progress>=.995&&!finished){finished=true;end.classList.add("show");}
+if(!audio.ended)raf=requestAnimationFrame(frame);
 }
-document.getElementById("broadcast").addEventListener("click",()=>{if(started)play();});
-document.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();play();}});
-play();
+async function start(){
+if(playing){audio.pause();audio.currentTime=0;}
+try{audio.currentTime=0;await audio.play();}
+catch(e){document.getElementById("musicState").textContent="Tap start again when audio is ready.";return;}
+playing=true;slate.classList.add("hide");active=-1;finished=false;
+brand.classList.remove("show");end.classList.remove("show");cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+}
+audio.addEventListener("ended",()=>{playing=false;finished=true;brand.classList.add("show");end.classList.add("show");});
+audio.addEventListener("error",()=>{document.getElementById("musicState").textContent="Unable to load nights.mp3 — check the audio path.";});
+document.getElementById("startButton").addEventListener("click",start);
+document.getElementById("broadcast").addEventListener("click",e=>{if(!playing&&e.target!==document.getElementById("startButton"))start();});
+document.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!playing){e.preventDefault();start();}});
+audio.load();
 })();
 </script>
 </body>
