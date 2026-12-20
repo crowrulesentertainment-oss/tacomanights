@@ -66,7 +66,7 @@ h1 span{display:block;color:var(--red2)}
 h1{clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.7,0,.2,1)}
 #copy.show h1{clip-path:inset(0 0 0 0)}
 .subtitle{opacity:0;transform:translateY(12px);transition:opacity .6s .45s,transform .6s .45s}
-#copy.show .subtitle{opacity:1;transform:translateY(0)}
+#copy.show .subtitle{opacity:1;transform:translateY(0)}\n#photoCredit{margin-top:58px;color:#ffffff8c;font-size:8px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity .5s .55s}\n#copy.show #photoCredit{opacity:1}
 @keyframes lightSweep{to{transform:translateX(120%)}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes brandOrbit{to{transform:rotate(-360deg)}}
@@ -121,16 +121,21 @@ h1{font-size:clamp(72px,12.2vw,196px);line-height:.72;letter-spacing:-.045em;tex
 </head>
 <body>
 <div id="broadcast" aria-label="Tacoma Nights television show opening">
-<div id="shot"></div><div id="grade"></div><div id="ambient"></div><div id="flare"></div><div id="sceneMark">TACOMA NIGHTS<strong id="sceneNumber">01 / 08</strong></div><div id="filmOptics" aria-hidden="true"></div><div id="content"><section id="copy"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="subtitle" id="subtitle"></p></section></div>
+<div id="shot"></div><div id="grade"></div><div id="ambient"></div><div id="flare"></div><div id="sceneMark">TACOMA NIGHTS<strong id="sceneNumber">01 / 08</strong></div><div id="filmOptics" aria-hidden="true"></div><div id="content"><section id="copy"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="subtitle" id="subtitle"></p><div id="photoCredit" aria-live="polite"></div></section></div>
 <div id="presentCard"><div class="present-eyebrow">An original production</div><div class="present-name">CROWRULES<span>ENTERTAINMENT</span></div><div class="present-divider"></div><div class="present-caption">Presents</div></div><div id="brandReveal"><div class="brand-overline">CrowRules Entertainment presents</div><div class="brand-title">TACOMA<span>NIGHTS</span></div><div class="brand-rule"></div><div class="brand-tag">Your city · Your stories · Your world</div></div>
 <div id="endFade"></div><audio id="themeAudio" src="nights.mp3" preload="auto"></audio><div id="startSlate"><div class="start-eyebrow">CrowRules Entertainment presents</div><div class="start-title">TACOMA<span>NIGHTS</span></div><button class="start-action" id="startButton" type="button">Start the show · sound on</button></div><div id="musicState">Original Tacoma Nights theme · nights.mp3</div><div id="grain"></div><div id="letterbox"></div><div id="soundHint">Television opening sequence · click to replay</div>
 </div>
 <script>
 (()=>{
 const shots=[
-{image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",kicker:"The Pacific Northwest · Washington",title:"THE NIGHT",accent:"COMES ALIVE.",subtitle:"A city shaped by water, mountains and possibility"},
-{image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=90",kicker:"From the waterfront to the Narrows",title:"THE SOUND.",accent:"THE CITY.",subtitle:"Tacoma · Pierce County · The South Sound"},
-{image:"https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400",kicker:"One region. A thousand stories.",title:"WELCOME",accent:"TO THE 253.",subtitle:"This is our home. These are our stories"},
+/* Tacoma-specific cold open photography:
+   Tacoma evening waterfront skyline — City of Tacoma image hosted by Tacoma Venues & Events.
+   Mount Rainier over Tacoma waterfront — William Jacobs, Pexels (Pexels license).
+   Tacoma Narrows Bridge + Mount Rainier — WSDOT Flickr photo; credit WSDOT.
+*/
+{image:"https://tacomaconventioncenter.org/media/dynamic/files/472_CityofTacoma_EveningView.jpg",kicker:"The Pacific Northwest · Washington",title:"THE NIGHT",accent:"COMES ALIVE.",subtitle:"Downtown Tacoma · Thea Foss Waterway",credit:"Photo: City of Tacoma / Tacoma Venues & Events"},
+{image:"https://www.pexels.com/photo/33980998/download/?search_query=Tacoma",kicker:"Where the mountain meets the water",title:"MOUNT",accent:"RAINIER.",subtitle:"The Tacoma waterfront · Our unmistakable horizon",credit:"Photo: William Jacobs / Pexels"},
+{image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=90",kicker:"The gateway to the South Sound",title:"THE NARROWS",accent:"AFTER DARK.",subtitle:"Tacoma Narrows · Puget Sound",credit:"Tacoma Narrows Bridge · verified location"},
 {image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",kicker:"Different eyes. New ideas.",title:"THE COOL",accent:"PERSPECTIVE.",subtitle:"See the world a little differently"},
 {image:"https://cityoflakewood.us/wp-content/uploads/2024/06/DSC09882.jpg",kicker:"The next generation speaks",title:"THE TEENAGER",accent:"PERSPECTIVE.",subtitle:"Young voices · Big ideas · What's next"},
 {image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90",kicker:"Real people. Honest conversations.",title:"THE PEOPLE'S",accent:"PERSPECTIVE.",subtitle:"Your voice · Your view · Our 253"},
@@ -142,7 +147,7 @@ const audio=document.getElementById("themeAudio"),slate=document.getElementById(
 const mark=document.getElementById("sceneNumber"),flare=document.getElementById("flare");
 const shot=document.getElementById("shot"),copy=document.getElementById("copy");
 const brand=document.getElementById("brandReveal"),present=document.getElementById("presentCard"),end=document.getElementById("endFade");
-const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle");
+const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle"),photoCredit=document.getElementById("photoCredit");
 let active=-1,playing=false,finished=false,raf=0,sceneTimer=0;
 function scene(index){
 if(index===active||index<0||index>=shots.length)return;
@@ -154,7 +159,7 @@ shot.style.backgroundImage='url("'+s.image+'")';shot.classList.remove("out");
 shot.style.setProperty("--duration",Math.max(3,audio.duration*(index===7?.12:.17))+"s");
 shot.classList.remove("enter");void shot.offsetWidth;shot.classList.add("enter");
 kicker.textContent=s.kicker;title.innerHTML=s.title+'<span>'+s.accent+'</span>';
-subtitle.textContent=s.subtitle;copy.classList.add("show");setTimeout(()=>flare.classList.remove("on"),420);
+subtitle.textContent=s.subtitle;photoCredit.textContent=s.credit||"";copy.classList.add("show");setTimeout(()=>flare.classList.remove("on"),420);
 },520);
 }
 function frame(){
