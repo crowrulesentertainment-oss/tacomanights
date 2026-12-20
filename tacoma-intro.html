@@ -93,17 +93,18 @@ const shots=[
 {image:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2400&q=90",kicker:"The games. The moments. The conversation.",title:"THE WEEKLY",accent:"LINEUP.",subtitle:"Soda & Sports United",time:4500},
 {image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=90",kicker:"Five perspectives. One community.",title:"THIS IS",accent:"TACOMA NIGHTS.",subtitle:"CrowRules Entertainment",time:5000}
 ];
-const mark=document.getElementById("sceneNumber"),flare=document.getElementById("flare");\nconst shot=document.getElementById("shot"),copy=document.getElementById("copy"),brand=document.getElementById("brandReveal"),end=document.getElementById("endFade");
+const mark=document.getElementById("sceneNumber"),flare=document.getElementById("flare");
+const shot=document.getElementById("shot"),copy=document.getElementById("copy"),brand=document.getElementById("brandReveal"),end=document.getElementById("endFade");
 const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle");
 let timers=[],started=false;
 const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id)};
 function clear(){timers.forEach(clearTimeout);timers=[]}
-function showScene(s){
-copy.classList.remove("show");shot.classList.add("out");
+function showScene(s,index){
+copy.classList.remove("show");shot.classList.add("out");flare.classList.add("on");mark.textContent=String(index+1).padStart(2,"0")+" / 08";
 later(()=>{shot.style.backgroundImage='url("'+s.image+'")';shot.classList.remove("out");shot.style.setProperty("--duration",s.time/1000+"s");shot.classList.remove("enter");void shot.offsetWidth;shot.classList.add("enter");kicker.textContent=s.kicker;title.innerHTML=s.title+'<span>'+s.accent+'</span>';subtitle.textContent=s.subtitle;copy.classList.add("show");later(()=>flare.classList.remove("on"),420);},550);
 }
 function play(){
-clear();started=true;brand.classList.remove("show");end.classList.remove("show");let t=0;
+clear();started=true;mark.textContent="01 / 08";flare.classList.remove("on");brand.classList.remove("show");end.classList.remove("show");let t=0;
 shots.forEach((s,i)=>{later(()=>showScene(s,i),t);t+=s.time;});
 later(()=>{copy.classList.remove("show");shot.classList.add("out");},t-900);
 later(()=>{brand.classList.add("show");},t);
