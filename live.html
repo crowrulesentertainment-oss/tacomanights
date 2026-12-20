@@ -62,7 +62,7 @@ body{padding-top:0!important}
 <section class="legacy-story" aria-labelledby="legacy-story-title"><div class="legacy-story-inner"><p class="eyebrow">BEFORE TACOMA NIGHTS · THE BEGINNING OF THE JOURNEY</p><div class="legacy-era"><span>Talk Radio · Seasons 1–3</span><span>Tacoma &amp; Beyond</span><span>The predecessor</span></div><h2 id="legacy-story-title">EVERY STORY HAS A <span>BEGINNING.</span></h2><p>Before Tacoma Nights, there was <strong>Talk Radio</strong> — the original show that laid the groundwork for everything that followed. Across its first three seasons, Talk Radio: Tacoma and Beyond gave the conversation a starting place: exploring headlines, people, community, and life in Tacoma and beyond.</p><p>Those early episodes are part of the story, too. They capture the ideas, experiments, conversations, and lessons that helped shape the show you see today. Tacoma Nights is the next chapter — carrying that spirit forward with a wider community focus, more voices, and a growing production vision.</p><p>Take a look back, revisit the conversations, and see how the journey has grown from Talk Radio into Tacoma Nights. The past isn't separate from what we're building now; it's part of how we got here.</p><div class="legacy-actions"><a class="btn" href="https://www.youtube.com/results?search_query=Talk+Radio+Tacoma+and+Beyond+CrowRules" target="_blank" rel="noopener">RELIVE TALK RADIO ↗</a><a class="btn btn-ghost" href="episodes.html">EXPLORE TACOMA NIGHTS EPISODES ↗</a></div></div></section>
 <div class="section-head" style="margin:54px 0 22px"><div><p class="eyebrow">THE PROGRAMMING LINEUP</p><h2>MORE WAYS TO TUNE IN.</h2></div></div>
 <div class="program-grid"><article class="program-card"><p class="eyebrow">FLAGSHIP · FRIDAY NIGHTS</p><h3>TACOMA NIGHTS</h3><div class="time">7:00 PM</div><p>Season 2 is planned to premiere Friday, January 15, 2027. Follow official announcements for episode-specific broadcast links.</p><a class="btn" href="shows.html#show-tacoma-nights">SHOW DETAILS ↗</a></article><article class="program-card"><p class="eyebrow">COMMUNITY CONVERSATIONS · SATURDAYS</p><h3>BACK DECK LIVE</h3><div class="time">3:00 PM</div><p>Relaxed Saturday afternoon conversations when the series is in session. Check announcements for the next gathering.</p><a class="btn" href="shows.html#show-back-deck-live">SHOW DETAILS ↗</a></article></div>
-<div class="command-note"><strong>Broadcast integrity:</strong> Live status and the YouTube chat are driven by the current featured broadcast in Supabase. Upcoming dates come from the public broadcast calendar. <a href="live-control.html">OPEN ADMIN BROADCAST CONTROL ↗</a></div>
+<div class="command-note"><strong>Broadcast integrity:</strong> ON AIR status follows the active item in Mission Control’s Video & Playlist Library; YouTube live chat appears only for an actual live broadcast. Upcoming dates come from the public broadcast calendar. <a href="live-control.html">OPEN ADMIN BROADCAST CONTROL ↗</a></div>
 </section>
 <section class="section"><div class="cta-panel"><div><h2>BE PART OF THE NEXT CONVERSATION.</h2><p>Follow Tacoma Nights updates, share a perspective, or suggest a story.</p></div><a class="btn" href="community.html">JOIN THE COMMUNITY ↗</a></div></section>
 </main>
@@ -95,9 +95,10 @@ body{padding-top:0!important}
   $("upcoming-broadcasts").innerHTML=upcoming.length?upcoming.slice(0,6).map(x=>'<div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #ffffff18"><div><strong>'+esc(x.title)+'</strong><p class="countdown-note">'+esc(String(x.broadcast_type||'broadcast').toUpperCase())+' · '+esc(x.location_or_platform||"YouTube")+'</p></div><div style="text-align:right;color:#e39aa8;font-size:13px">'+esc(new Date(x.starts_at).toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}))+'</div></div>').join(""):'<p class="countdown-note">No additional broadcasts are currently scheduled. Check back for the next announcement.</p>';
  }
  async function load(){
-  const [scheduleRes,liveRes]=await Promise.all([
+  const [scheduleRes,liveRes,mediaRes]=await Promise.all([
    sb.from("tacoma_nights_broadcast_schedule_public").select("*").order("starts_at",{ascending:true}).limit(20),
-   sb.from("back_deck_live_broadcast_public").select("id,title,youtube_video_id,status,is_featured,updated_at").eq("status","live").order("updated_at",{ascending:false}).limit(1).maybeSingle()
+   sb.from("back_deck_live_broadcast_public").select("id,title,youtube_video_id,status,is_featured,updated_at").eq("status","live").order("updated_at",{ascending:false}).limit(1).maybeSingle(),
+   sb.from("tn_media_library").select("id,title,media_type,is_featured,is_published,updated_at").eq("is_published",true).eq("is_featured",true).order("updated_at",{ascending:false}).limit(1).maybeSingle()
   ]);
   if(scheduleRes.error)console.warn("Broadcast schedule:",scheduleRes.error);
   renderUpcoming(scheduleRes.data||[]);
@@ -112,11 +113,18 @@ body{padding-top:0!important}
    $("chat-container").innerHTML='<iframe title="Tacoma Nights YouTube live chat" src="https://www.youtube.com/live_chat?v='+encodeURIComponent(id)+'&embed_domain='+encodeURIComponent(location.hostname)+'" loading="lazy"></iframe>';
    $("chat-foot").textContent="YouTube live chat · Keep the conversation welcoming.";
   }else{
-   $("broadcast-status").classList.remove("is-live");$("status-label").textContent="OFF AIR";
-   // Keep the original player iframe mounted so its playback state is not reset.
-   $("player-caption").textContent="Mission Control programming · Playing the currently published video or playlist. Update the selection in Mission Control’s Video & Playlist Library.";
+   // Mirror the current published ON AIR selection from Mission Control's library.
+   const selected=mediaRes.data;
+   if(selected){
+    $("broadcast-status").classList.add("is-live");$("status-label").textContent="● ON AIR";
+    $("player-caption").textContent=(selected.title||"Mission Control programming")+" · ON AIR from the Video & Playlist Library.";
+   }else{
+    $("broadcast-status").classList.remove("is-live");$("status-label").textContent="OFF AIR";
+    $("player-caption").textContent="Mission Control programming · No published item is currently marked ON AIR in the Video & Playlist Library.";
+   }
+   // A selected prerecorded video/playlist is programming, not a live YouTube chat.
    $("chat-container").innerHTML='<div class="chat-placeholder"><h3>YOUR VOICE BELONGS HERE.</h3><p>YouTube live chat will open here when a broadcast goes live. Until then, join the Tacoma Nights community.</p><a class="btn btn-ghost" href="community.html">OPEN COMMUNITY ↗</a></div>';
-   $("chat-foot").textContent="Chat becomes available when an active YouTube live broadcast is published.";
+   $("chat-foot").textContent="YouTube live chat becomes available during an active live broadcast.";
   }
  }
  const channel=sb.channel("tacoma-nights-broadcast-center")
