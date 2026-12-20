@@ -360,7 +360,7 @@ async function loadForecastDesk(){
  $("forecast-stats").innerHTML=[["Forecast assignments",assignments.length],["Triton assignments",assignments.filter(x=>triton&&x.assignee_id===triton.id).length],["Submissions received",uploads.length],["Awaiting review",uploads.filter(x=>["submitted","reviewing"].includes(x.status)).length]].map(cardStats).join("");
  $("forecast-episodes").innerHTML=assignments.map(a=>{
   const ep=episodeById[a.episode_id]||{};
-  return '<article class="item"><div style="flex:1;min-width:0"><b>'+esc(ep.episode_number||"Episode")+' · '+esc(ep.title||a.title)+'</b><p>'+esc(ep.topic||"No editorial brief yet")+'</p><p>Assigned to: '+esc(crewById[a.assignee_id]?.display_name||"Crew member")+' · Deadline: '+esc(date(a.due_at))+'</p><p>'+esc(a.instructions||"No assignment instructions.")+'</p><div class="actions"><span class="pill">'+esc(status(a.status))+'</span></div></div><div style="min-width:220px;max-width:300px;width:100%"><label>Assignment status</label><select data-forecast-assignment-status="'+esc(a.id)+'"><option value="assigned" '+(a.status==="assigned"?"selected":"")+'>Assigned</option><option value="in_progress" '+(a.status==="in_progress"?"selected":"")+'>In progress</option><option value="submitted" '+(a.status==="submitted"?"selected":"")+'>Submitted</option><option value="complete" '+(a.status==="complete"?"selected":"")+'>Complete</option><option value="cancelled" '+(a.status==="cancelled"?"selected":"")+'>Cancelled</option></select><button class="btn secondary" style="margin-top:8px" data-forecast-assignment-save="'+esc(a.id)+'">Save assignment</button></div></article>';
+  return '<article class="item"><div style="flex:1;min-width:0"><b>'+esc(ep.episode_number||"Episode")+' · '+esc(ep.title||a.title)+'</b><label>Episode title</label><input data-forecast-episode-title="'+esc(ep.id)+'" maxlength="180" value="'+esc(ep.title||"")+'"><label>Editorial brief</label><textarea data-forecast-episode-topic="'+esc(ep.id)+'" rows="3">'+esc(ep.topic||"")+'</textarea><label>Premiere date & time</label><input type="datetime-local" data-forecast-episode-premiere="'+esc(ep.id)+'" value="'+(ep.premiere_at?(()=>{const d=new Date(ep.premiere_at);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);})():"")+'"><label>Episode status</label><select data-forecast-episode-status="'+esc(ep.id)+'"><option value="idea" '+(ep.status==="idea"?"selected":"")+'>Idea</option><option value="planning" '+(ep.status==="planning"?"selected":"")+'>Planning</option><option value="pre_production" '+(ep.status==="pre_production"?"selected":"")+'>Pre-production</option><option value="in_production" '+(ep.status==="in_production"?"selected":"")+'>In production</option><option value="post_production" '+(ep.status==="post_production"?"selected":"")+'>Post-production</option><option value="scheduled" '+(ep.status==="scheduled"?"selected":"")+'>Scheduled</option><option value="published" '+(ep.status==="published"?"selected":"")+'>Published</option></select><button class="btn secondary" style="margin-top:8px" data-forecast-episode-save="'+esc(ep.id)+'">Save episode</button><p>Assigned to: '+esc(crewById[a.assignee_id]?.display_name||"Crew member")+' · Deadline: '+esc(date(a.due_at))+'</p><p>'+esc(a.instructions||"No assignment instructions.")+'</p></div><div style="min-width:220px;max-width:300px;width:100%"><label>Assignment status</label><select data-forecast-assignment-status="'+esc(a.id)+'"><option value="assigned" '+(a.status==="assigned"?"selected":"")+'>Assigned</option><option value="in_progress" '+(a.status==="in_progress"?"selected":"")+'>In progress</option><option value="submitted" '+(a.status==="submitted"?"selected":"")+'>Submitted</option><option value="complete" '+(a.status==="complete"?"selected":"")+'>Complete</option><option value="cancelled" '+(a.status==="cancelled"?"selected":"")+'>Cancelled</option></select><button class="btn secondary" style="margin-top:8px" data-forecast-assignment-save="'+esc(a.id)+'">Save assignment</button></div></article>';
  }).join("")||empty("No Forecast of the Week assignments yet. Create the first weekly episode and assignment above.");
  $("forecast-uploads").innerHTML=uploads.map(up=>{
   const assignment=assignmentById[up.assignment_id]||{},ep=episodeById[up.episode_id]||{},who=crewById[up.uploader_id]||{};
@@ -385,6 +385,21 @@ $("forecast-create-form").addEventListener("submit",async e=>{
  finally{submit.disabled=false;}
 });
 $("forecast-episodes").addEventListener("click",async e=>{
+ const episodeButton=e.target.closest("[data-forecast-episode-save]");
+ if(episodeButton){
+  if(!can("forecast_desk","update")||!can("episodes","update"))return;
+  const id=episodeButton.dataset.forecastEpisodeSave,root=$("forecast-episodes");
+  const title=root.querySelector('[data-forecast-episode-title="'+id+'"]').value.trim();
+  const topic=root.querySelector('[data-forecast-episode-topic="'+id+'"]').value.trim()||null;
+  const premiere=root.querySelector('[data-forecast-episode-premiere="'+id+'"]').value;
+  const statusValue=root.querySelector('[data-forecast-episode-status="'+id+'"]').value;
+  if(!title){alert("Episode title is required.");return;}
+  episodeButton.disabled=true;
+  const r=await sb.from("tn_production_episodes").update({title,topic,premiere_at:premiere?new Date(premiere).toISOString():null,status:statusValue,updated_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();
+  episodeButton.disabled=false;
+  if(r.error||!r.data){alert(r.error?.message||"Episode update was not saved.");return;}
+  await loadForecastDesk();return;
+ }
  const b=e.target.closest("[data-forecast-assignment-save]");if(!b)return;
  if(!can("forecast_desk","update")||!can("tools","update"))return;
  const id=b.dataset.forecastAssignmentSave,select=$("forecast-episodes").querySelector('[data-forecast-assignment-status="'+id+'"]');
