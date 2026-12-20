@@ -53,9 +53,21 @@ h1 em{font-style:normal;color:var(--ice)}
 .quote{margin-top:36px;padding:24px 22px;border-top:1px solid rgba(156,232,255,.55);border-bottom:1px solid rgba(156,232,255,.25);background:linear-gradient(110deg,rgba(3,17,28,.6),transparent)}
 .quote p{font-family:Georgia,serif;font-style:italic;font-size:23px;line-height:1.28;margin:0;color:#fff}
 .quote small{display:block;margin-top:14px;color:var(--ice);font-size:10px;font-weight:900;letter-spacing:.2em}
-.footer{position:absolute;left:48px;right:42px;bottom:42px;border-top:1px solid rgba(255,255,255,.28);padding-top:17px;display:flex;justify-content:space-between;gap:12px;color:#d4e4ec;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.footer{position:absolute;left:48px;right:42px;bottom:62px;border-top:1px solid rgba(255,255,255,.28);padding-top:17px;display:flex;justify-content:space-between;gap:12px;color:#d4e4ec;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .right .footer{left:42px;right:48px}
 .footer b{color:var(--ice)}
+ .topic-pill{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:9px 12px;border:1px solid rgba(156,232,255,.48);background:rgba(4,19,30,.62);color:#eafaff;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.topic-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ice);box-shadow:0 0 12px var(--ice);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.72)}}
+.wave{display:flex;align-items:center;gap:4px;height:28px;margin-top:22px}
+.wave i{display:block;width:3px;height:8px;background:var(--ice);border-radius:3px;opacity:.85;animation:wave 1s ease-in-out infinite alternate}
+.wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}.wave i:nth-child(4n){animation-delay:.6s}
+@keyframes wave{to{height:23px;opacity:.35}}
+.ticker{position:absolute;left:48px;right:42px;bottom:22px;overflow:hidden;border-top:1px solid rgba(156,232,255,.3);padding-top:10px;white-space:nowrap;color:#cce4ef;font-size:9px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.right .ticker{left:42px;right:48px}
+.ticker-track{display:inline-block;min-width:max-content;animation:marquee 28s linear infinite}
+.ticker-track span{padding-right:44px}
+@keyframes marquee{to{transform:translateX(-50%)}}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.08;z-index:4;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
@@ -71,13 +83,13 @@ h1 em{font-style:normal;color:var(--ice)}
    <img id="leftPhoto" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85" alt="Waterfront scenery" />
    <div class="photo-caption"><small id="leftEyebrow">YOUR COMMUNITY • YOUR VOICE</small><strong id="leftCaption">A closer look at the 253</strong></div>
   </div>
-  <div class="location-line" id="locationLine">Tacoma • Pierce County • South Sound</div>
-  <div class="footer"><span>Real people. Real perspectives.</span><b>253 / PNW</b></div>
+  <div class="location-line" id="locationLine">Tacoma • Pierce County • South Sound</div><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="footer"><span>Real people. Real perspectives.</span><b>253 / PNW</b></div><div class="ticker"><div class="ticker-track"><span>TACOMA</span><span>LAKEWOOD</span><span>PUYALLUP</span><span>UNIVERSITY PLACE</span><span>GIG HARBOR</span><span>FIFE</span><span>SPANAWAY</span><span>TACOMA</span><span>LAKEWOOD</span><span>PUYALLUP</span><span>UNIVERSITY PLACE</span><span>GIG HARBOR</span><span>FIFE</span><span>SPANAWAY</span></div></div>
  </section>
  <div class="center-space" aria-label="Transparent vertical video area"></div>
  <section class="panel right">
   <div class="topline"><div class="brand">THE PEOPLE'S <span>PERSPECTIVE</span></div><div class="live-tag">COMMUNITY VOICES</div></div>
-  <div class="story-label">Let's talk about it</div>
+  <div class="story-label">Let's talk about it</div><div class="topic-pill" id="topicPill">COMMUNITY • EVERYDAY LIFE</div>
   <h2>Your voice.<br>Your view.<br><span>Our 253.</span></h2>
   <p class="right-intro">Street-level conversations and community perspectives on what's happening, what matters, and what's next for the people who call this region home.</p>
   <div class="story-list">
@@ -87,7 +99,7 @@ h1 em{font-style:normal;color:var(--ice)}
    <div class="story"><div class="num">04 /</div><div><strong>What's Next for Us?</strong><small>Your perspective helps tell the Tacoma story.</small></div></div>
   </div>
   <div class="quote"><div class="question-index">QUESTION OF THE MOMENT</div><p id="promptText">“What is one thing you would change to make our community better?”</p><small id="promptLabel">THE PEOPLE'S PERSPECTIVE • TACOMA NIGHTS</small></div>
-  <div class="footer"><span>Speak up. Be heard.</span><b>The 253 has a voice.</b></div>
+  <div class="footer"><span>Speak up. Be heard.</span><b>The 253 has a voice.</b></div><div class="ticker"><div class="ticker-track"><span>YOUR VOICE</span><span>YOUR VIEW</span><span>YOUR COMMUNITY</span><span>REAL CONVERSATIONS</span><span>SHARED FUTURE</span><span>YOUR VOICE</span><span>YOUR VIEW</span><span>YOUR COMMUNITY</span><span>REAL CONVERSATIONS</span><span>SHARED FUTURE</span></div></div>
  </section>
  <div class="grain"></div>
 </main>
@@ -104,15 +116,16 @@ h1 em{font-style:normal;color:var(--ice)}
  ];
  let index=0;const photo=document.getElementById('leftPhoto');
  const questions=[
-  "What is one thing you would change to make our community better?",
-  "What makes you proud to call the 253 home?",
-  "What is a local place more people should know about?",
-  "What do you want the next generation to experience here?",
-  "Who in your neighborhood deserves a thank-you?"
+  {topic:"COMMUNITY • EVERYDAY LIFE",text:"What is one thing you would change to make our community better?"},
+  {topic:"253 PRIDE • LOCAL IDENTITY",text:"What makes you proud to call the 253 home?"},
+  {topic:"LOCAL DISCOVERY • SMALL BUSINESS",text:"What is a local place more people should know about?"},
+  {topic:"FUTURE • NEXT GENERATION",text:"What do you want the next generation to experience here?"},
+  {topic:"NEIGHBORS • EVERYDAY HEROES",text:"Who in your neighborhood deserves a thank-you?"},
+  {topic:"COMMUNITY • CONNECTION",text:"What brings people together in your neighborhood?"}
  ];
  let questionIndex=0;
  function nextSlide(){index=(index+1)%slides.length;const s=slides[index];photo.style.opacity='0';setTimeout(()=>{photo.src=s.src;document.getElementById('leftEyebrow').textContent=s.eyebrow;document.getElementById('leftCaption').textContent=s.caption;document.getElementById('locationLine').textContent=s.place;photo.style.opacity='1'},650)}
- function nextQuestion(){questionIndex=(questionIndex+1)%questions.length;const p=document.getElementById('promptText');if(!p)return;p.style.opacity='0';setTimeout(()=>{p.textContent='“'+questions[questionIndex]+'”';p.style.opacity='1'},400)}
+ function nextQuestion(){questionIndex=(questionIndex+1)%questions.length;const p=document.getElementById('promptText');if(!p)return;p.style.opacity='0';setTimeout(()=>{p.textContent='“'+questions[questionIndex].text+'”';document.getElementById('topicPill').textContent=questions[questionIndex].topic;p.style.opacity='1'},400)}
  const photoCard=document.querySelector('.photo-card');let progressStart=performance.now();
  function animateProgress(now){const elapsed=(now-progressStart)%9000;photoCard.style.setProperty('--progress',elapsed/9000);requestAnimationFrame(animateProgress)}
  requestAnimationFrame(animateProgress);
