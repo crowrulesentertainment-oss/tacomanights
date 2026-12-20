@@ -82,6 +82,31 @@ Deno.serve(async(req:Request)=>{
    if(legacy.error)return json({error:legacy.error.message},502);
    return json({signedUrl:legacy.data.signedUrl,expiresIn:900,storage:"tacoma-nights-legacy"});
   }
+  if(action==="delete-submission"){
+   const uploadId=String(body.upload_id||"");
+   if(!uploadId)return json({error:"A submission ID is required."},400);
+   const uploadRes=await sourceRequest("/rest/v1/tn_production_uploads?id=eq."+encodeURIComponent(uploadId)+"&select=id,uploader_id,storage_path",token);
+   if(!uploadRes.ok)return json({error:"Could not verify submission ownership."},403);
+   const rows=await uploadRes.json();
+   if(!rows?.length)return json({error:"Submission not found."},404);
+   const row=rows[0];
+   if(row.uploader_id!==user.id&&role!=="admin")return json({error:"You can only delete your own submissions."},403);
+   const deleteUrl=SOURCE_URL+"/rest/v1/tn_production_uploads?id=eq."+encodeURIComponent(uploadId)+(role==="admin"?"":"&uploader_id=eq."+encodeURIComponent(user.id));
+   const deleted=await fetch(deleteUrl,{method:"DELETE",headers:{apikey:SOURCE_ANON,Authorization:"Bearer "+token,Prefer:"return=representation"}});
+   if(!deleted.ok)return json({error:"Could not delete the submission record. "+(await deleted.text()).slice(0,300)},403);
+   const deletedRows=await deleted.json().catch(()=>[]);
+   if(!deletedRows?.length)return json({error:"The submission was not deleted. Check your account permissions."},403);
+   const path=String(row.storage_path||"");
+   if(path.startsWith("public-inbox/")){
+    const removed=await media.storage.from(BUCKET).remove([path]);
+    if(removed.error)return json({ok:true,warning:"Submission record deleted, but its stored media file could not be removed: "+removed.error.message});
+   }else if(path){
+    const sourceMedia=createClient(SOURCE_URL,SOURCE_ANON,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
+    const removed=await sourceMedia.storage.from("tn-production-private").remove([path]);
+    if(removed.error)return json({ok:true,warning:"Submission record deleted, but its legacy media file could not be removed: "+removed.error.message});
+   }
+   return json({ok:true});
+  }
   if(action==="delete-upload"){
    const path=String(body.path||"");
    if(!path.startsWith("public-inbox/"+user.id+"/"))return json({error:"Invalid cleanup path."},403);
