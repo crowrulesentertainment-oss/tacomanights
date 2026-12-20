@@ -38,6 +38,47 @@
 @media(max-width:900px){.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.forecast-grid{grid-template-columns:1fr}.forecast-day{min-height:0}}
 
+
+/* Forecast broadcast layout: weather desk panels framing Triton's portrait video */
+.forecast-broadcast{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.88fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:30px}
+.forecast-side{min-width:0;padding:24px 20px;background:linear-gradient(160deg,#142535,#0d1823 72%);border:1px solid #ffffff20;border-radius:12px;box-shadow:0 18px 50px #0003}
+.side-kicker{font-size:.65rem!important;letter-spacing:.18em;color:var(--sun)!important;font-weight:900;margin:0 0 10px!important}
+.forecast-side>h3{font-size:1.55rem;margin:0 0 10px;letter-spacing:-.035em}
+.side-intro{font-size:.85rem;line-height:1.65;margin:0 0 18px;color:#aebdca!important}
+.forecast-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px;max-height:640px;overflow:auto;padding-right:3px}
+.forecast-day{min-height:0;padding:14px 15px;border-radius:8px;background:#091521;border-color:#ffffff18}
+.forecast-day .symbol{font-size:1.5rem;margin:7px 0 2px}
+.forecast-day h3{font-size:.95rem;margin:0 0 6px}
+.forecast-day .temps{font-size:1.05rem}
+.forecast-day p{font-size:.76rem;line-height:1.5;margin:7px 0 0}
+.forecast-day p+p{padding-top:6px;border-top:1px solid #ffffff16}
+.forecast-video-column{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.video-heading{display:flex;align-items:center;gap:9px;min-height:38px;padding:0 4px 12px;color:#dce7ef;font-size:.66rem;font-weight:900;letter-spacing:.14em}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#75d5ee;box-shadow:0 0 14px #75d5ee;flex:none}
+.video-label{margin-left:auto;color:var(--sun);font-size:.58rem}
+.vertical-video-frame{position:relative;width:100%;aspect-ratio:9/16;max-height:720px;overflow:hidden;border:1px solid #75d5ee66;border-radius:13px;background:#03080d;box-shadow:0 22px 65px #0008}
+.vertical-video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#03080d}
+.video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:linear-gradient(180deg,#07111a55,#07111aeb),url('https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?auto=format&fit=crop&w=900&q=85') center/cover}
+.placeholder-mark{display:grid;place-items:center;width:66px;height:66px;border:1px solid var(--sun);border-radius:50%;color:var(--sun);font-size:1.25rem;font-weight:900}
+.video-placeholder strong{font-size:clamp(1.1rem,2vw,1.5rem);line-height:1.05;letter-spacing:.06em}
+.video-placeholder>span:not(.placeholder-mark){font-size:.68rem;letter-spacing:.18em;color:var(--sky);font-weight:900}
+.video-placeholder small{margin-top:22px;padding:9px 12px;border:1px solid #ffffff55;border-radius:3px;font-size:.58rem;letter-spacing:.13em;color:#e0e8ef}
+.video-caption{display:flex;flex-direction:column;gap:5px;padding:15px 4px;color:#e9f1f7}
+.video-caption strong{font-size:.72rem;letter-spacing:.15em;color:var(--sun)}
+.video-caption span{font-size:.82rem;color:#aebbc8}
+.watch-item{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:16px 0;border-top:1px solid #ffffff1c}
+.watch-item>span{color:var(--sky);font-size:.75rem;font-weight:900}
+.watch-item strong{font-size:.9rem}
+.watch-item p{font-size:.78rem;line-height:1.55;margin:5px 0 0;color:#aebbc8}
+.forecast-side .alerts-panel{margin-top:16px;padding:16px;background:#0a1520;border-color:#ffffff1c}
+.forecast-side .alerts-panel h3{font-size:.92rem;letter-spacing:.04em}
+.forecast-side .alert-item{font-size:.8rem}
+.forecast-side .alert-item p{font-size:.76rem}
+.forecast-side .weather-link{font-size:.67rem;line-height:1.5}
+.forecast-side .live-meta{font-size:.68rem;line-height:1.55}
+@media(max-width:1050px){.forecast-broadcast{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr)}.forecast-video-column{grid-column:2;grid-row:1 / span 2}.forecast-side-left{grid-column:1;grid-row:1}.forecast-side-right{grid-column:1;grid-row:2}.forecast-grid{max-height:420px}}
+@media(max-width:680px){.forecast-broadcast{grid-template-columns:1fr;gap:14px}.forecast-video-column,.forecast-side-left,.forecast-side-right{grid-column:1;grid-row:auto}.forecast-video-column{width:min(100%,390px);margin:0 auto}.vertical-video-frame{max-height:none}.forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:460px}.forecast-side{padding:20px 16px}.forecast-side-right .alerts-panel{margin-top:14px}}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas>
@@ -48,11 +89,32 @@
 
 <section class="live-weather" id="live-outlook" aria-labelledby="live-title">
  <div class="section-inner">
-  <div class="live-head"><div><p class="eyebrow">OFFICIAL LIVE DATA · NATIONAL WEATHER SERVICE</p><h2 id="live-title">THE LATEST OUTLOOK.</h2><p class="live-status" id="weather-status" role="status" aria-live="polite">Loading the latest Tacoma forecast…</p></div><button class="refresh-btn" id="refresh-weather" type="button">↻ REFRESH FORECAST</button></div>
-  <div id="forecast-grid" class="forecast-grid" aria-live="polite"><article class="forecast-day"><div class="day">TACOMA</div><p>Retrieving the latest official forecast…</p></article></div>
-  <div class="live-meta" id="weather-meta">Forecast location: Tacoma, Washington · Data supplied by the National Weather Service.</div>
-  <div class="alerts-panel" aria-labelledby="alerts-title"><h3 id="alerts-title">ACTIVE WEATHER ALERTS</h3><div id="alerts-content" class="alert-empty" role="status" aria-live="polite">Checking for active alerts for this location…</div></div>
-  <a class="weather-link" href="https://www.weather.gov/sew/" target="_blank" rel="noopener noreferrer">↗ NATIONAL WEATHER SERVICE · SEATTLE / SOUTH SOUND OFFICE</a>
+  <div class="live-head"><div><p class="eyebrow">THE TACOMA NIGHTS WEATHER DESK</p><h2 id="live-title">FORECAST OF THE WEEK.</h2><p class="live-status" id="weather-status" role="status" aria-live="polite">Loading the latest Tacoma forecast…</p></div><button class="refresh-btn" id="refresh-weather" type="button">↻ REFRESH FORECAST</button></div>
+  <div class="forecast-broadcast">
+   <aside class="forecast-side forecast-side-left" aria-label="South Sound forecast">
+    <p class="side-kicker">THE WEEK AHEAD</p><h3>South Sound outlook</h3>
+    <p class="side-intro">A quick day-by-day look at the conditions shaping Tacoma and Pierce County.</p>
+    <div id="forecast-grid" class="forecast-grid" aria-live="polite"><article class="forecast-day"><div class="day">TACOMA</div><p>Retrieving the latest official forecast…</p></article></div>
+    <div class="live-meta" id="weather-meta">Forecast location: Tacoma, Washington · Data supplied by the National Weather Service.</div>
+    <a class="weather-link" href="https://forecast.weather.gov/MapClick.php?lat=47.2529&amp;lon=-122.4443" target="_blank" rel="noopener noreferrer">OFFICIAL TACOMA FORECAST ↗</a>
+   </aside>
+   <section class="forecast-video-column" aria-label="Forecast of the Week video hosted by Triton Peterson">
+    <div class="video-heading"><span class="live-dot"></span><span>THIS WEEK'S FEATURE</span><span class="video-label">VERTICAL EDITION</span></div>
+    <div class="vertical-video-frame">
+     <video id="forecast-video" controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?auto=format&amp;fit=crop&amp;w=900&amp;q=85" aria-label="Forecast of the Week with Triton Peterson"></video>
+     <div class="video-placeholder" id="video-placeholder"><span class="placeholder-mark">TP</span><strong>FORECAST OF THE WEEK</strong><span>WITH TRITON PETERSON</span><small>THIS WEEK'S VIDEO WILL APPEAR HERE</small></div>
+    </div>
+    <div class="video-caption"><strong>TRITON PETERSON</strong><span>Your week. Your weather. Your South Sound.</span></div>
+   </section>
+   <aside class="forecast-side forecast-side-right" aria-label="Triton's forecast notes and weather alerts">
+    <p class="side-kicker">TRITON'S WEATHER DESK</p><h3>What to watch.</h3>
+    <div class="watch-item"><span>01</span><div><strong>The big picture</strong><p>What's changing in the regional weather pattern?</p></div></div>
+    <div class="watch-item"><span>02</span><div><strong>Day-to-day</strong><p>Conditions to keep in mind for school, work and getting around.</p></div></div>
+    <div class="watch-item"><span>03</span><div><strong>The weekend</strong><p>Plan ahead for local events and time outdoors.</p></div></div>
+    <div class="alerts-panel" aria-labelledby="alerts-title"><h3 id="alerts-title">ACTIVE WEATHER ALERTS</h3><div id="alerts-content" class="alert-empty" role="status" aria-live="polite">Checking for active alerts for this location…</div></div>
+    <a class="weather-link" href="https://www.weather.gov/sew/" target="_blank" rel="noopener noreferrer">NWS SEATTLE / SOUTH SOUND ↗</a>
+   </aside>
+  </div>
  </div>
 </section>
 
@@ -146,6 +208,15 @@
    refresh.disabled = false;
    refresh.textContent = '↻ REFRESH FORECAST';
   }
+ }
+ const video = document.getElementById('forecast-video');
+ const videoPlaceholder = document.getElementById('video-placeholder');
+ // Set data-video-src on #forecast-video when Triton's approved vertical MP4 is ready.
+ const configuredVideo = video.dataset.videoSrc || '';
+ if (configuredVideo) {
+  video.src = configuredVideo;
+  video.addEventListener('loadedmetadata', () => { videoPlaceholder.hidden = true; }, {once:true});
+  video.addEventListener('error', () => { videoPlaceholder.hidden = false; }, {once:true});
  }
  refresh.addEventListener('click', load);
  load();
