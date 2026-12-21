@@ -121,7 +121,7 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id), sb=window.TACOMA_SUPABASE;
 if(!sb){const status=$("auth-status");if(status)status.textContent="Supabase client did not load. Refresh and try again.";return;}
-let user=null,isAdmin=false,access={},cache={},activeEditor=null,shows=[],members=[];
+let user=null,isAdmin=false,access={},cache={},activeEditor=null,shows=[],members=[],mediaItems=[],mediaEditingId=null;
  let breakingTimer=null,breakingScanBusy=false,breakingLastScan=null;
 const pages=["overview","announcements","awards","shows","segments","episodes","media_library","calendar","contributors","submissions","community","partners","sections","newsroom","ticker","contact","approvals","forecast_desk","tools","settings"];
 const titles={overview:"Overview",announcements:"Member Announcements",awards:"Golden Crow Awards",admin:"Main Administrator",shows:"Show Management",segments:"Segment Studio",episodes:"Episode Studio",media_library:"Video & Playlist Library",calendar:"Programming Calendar",contributors:"Contributors & Remote Hosts",submissions:"Community Submissions",community:"Community Moderation",partners:"Community Partners",sections:"Website Sections",newsroom:"Newsroom Manager",ticker:"Home Ticker Manager",contact:"Contact Inbox",approvals:"Editorial & Approvals",forecast_desk:"Forecast Desk",tools:"Existing Production Tools",settings:"Settings & Access",navigation:"Navigation Menu Manager",access:"Role & Page Access"};
