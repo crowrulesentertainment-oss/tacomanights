@@ -245,7 +245,9 @@ h1 em{font-style:normal;color:var(--ice)}
  openingAudio.addEventListener('ended',endOpening);
  openingAudio.addEventListener('error',()=>{openingStatus.textContent='MUSIC UNAVAILABLE · VISUAL INTRO CONTINUES';opening.classList.add('needs-tap');openingFallbackTimer=setTimeout(endOpening,40000);});
  openingAudio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(openingAudio.duration))openingStatus.textContent='FULL INTRO · '+Math.ceil(openingAudio.duration)+' SECONDS';});
- window.addEventListener('pageshow',()=>startPeopleOpening());\n // Start once the document is ready as a fallback for embedded browser sources that miss pageshow.\n if(document.readyState==='complete'||document.readyState==='interactive')startPeopleOpening();else document.addEventListener('DOMContentLoaded',startPeopleOpening,{once:true});
+ window.addEventListener('pageshow',()=>startPeopleOpening());
+ // Start once the document is ready as a fallback for embedded browser sources that miss pageshow.
+ if(document.readyState==='complete'||document.readyState==='interactive')startPeopleOpening();else document.addEventListener('DOMContentLoaded',startPeopleOpening,{once:true});
 })();
 </script>
 </body>
