@@ -119,11 +119,54 @@
 .segment-host{border-radius:20px;padding:clamp(22px,3vw,38px)}
 .segment-cta{border-radius:22px;margin-inline:auto;width:min(100% - 40px,1240px)}
 @media(max-width:700px){.segment-hero{min-height:640px;padding-block:90px 72px}.segment-hero .wrap,.segment-intro,.segment-details-grid,.archive-heading,.segment-nav{width:calc(100% - 32px)}.segment-content{padding-block:54px}.coverage-grid{grid-template-columns:1fr}}
+
+/* Stadium-style scoreboard hero */
+.segment-hero:before{background:linear-gradient(90deg,#05070cf7 0%,#070b12e8 40%,#080b1280 75%,#080b1245 100%),linear-gradient(0deg,#08090d 0%,transparent 48%),url("https://images.pexels.com/photos/159515/american-football-field-player-sport-159515.jpeg?auto=compress&cs=tinysrgb&w=2200") center 42%/cover}
+.segment-hero:after{background:radial-gradient(ellipse at 78% 45%,#c52e4c40,transparent 48%),linear-gradient(90deg,transparent 38%,#a51f3930 100%)}
+.scoreboard-panel{align-self:center;width:min(100%,490px);margin:0 0 0 auto;padding:0;overflow:hidden;position:relative;border:1px solid #e6c17b70;border-radius:10px;background:linear-gradient(145deg,#111a25f5,#080c13f5);box-shadow:0 28px 85px #000b,0 0 35px #b52c4920;backdrop-filter:blur(16px);font-variant-numeric:tabular-nums}
+.scoreboard-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px);opacity:.35}
+.scoreboard-top{display:flex;align-items:center;gap:9px;padding:13px 18px;background:#b52c49;color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.16em}
+.scoreboard-live-dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff30;animation:scorePulse 1.8s infinite}
+.scoreboard-top-right{margin-left:auto;color:#ffe5bd}
+.scoreboard-top-right b{color:#fff}
+.scoreboard-heading{display:flex;justify-content:space-between;align-items:center;padding:23px 22px 17px;border-bottom:1px solid #ffffff20}
+.scoreboard-kicker{color:#e1bd78;font-size:.62rem;font-weight:900;letter-spacing:.2em}
+.scoreboard-heading h2{font:900 clamp(2.5rem,4vw,3.8rem)/.88 "Barlow Condensed",sans-serif;letter-spacing:.015em;margin:8px 0 0;color:#fff}
+.scoreboard-heading h2 em{font-style:normal;color:#e56a80}
+.scoreboard-stamp{width:54px;height:54px;display:grid;place-content:center;text-align:center;border:1px solid #d3b276;color:#f1d49d;font:900 1.35rem/.9 "Barlow Condensed";transform:skew(-5deg)}
+.scoreboard-stamp small{font-size:.62rem;letter-spacing:.18em;margin-top:5px}
+.scoreboard-columns{display:grid;grid-template-columns:1fr 65px 105px;gap:8px;padding:10px 18px;color:#9daab8;font-size:.55rem;font-weight:900;letter-spacing:.14em;background:#ffffff08}
+.scoreboard-columns span:not(:first-child){text-align:center}
+.scoreboard-row{display:grid;grid-template-columns:1fr 65px 105px;gap:8px;align-items:center;padding:15px 18px;border-top:1px solid #ffffff12}
+.scoreboard-row:nth-of-type(even){background:#ffffff05}
+.score-team{display:flex;align-items:center;gap:12px;min-width:0}
+.team-mark{flex:0 0 43px;height:38px;display:grid;place-items:center;background:linear-gradient(145deg,#26394c,#14202d);border:1px solid #6d8298;color:#fff;font:900 .82rem "Barlow Condensed";letter-spacing:.04em}
+.team-mark.pnw{background:linear-gradient(145deg,#7b263c,#321522);border-color:#bd6477}
+.team-mark.nat{background:linear-gradient(145deg,#9c7538,#47351d);border-color:#d3b276}
+.score-team span{display:block;min-width:0}
+.score-team strong{display:block;color:#fff;font:800 1.05rem "Barlow Condensed";letter-spacing:.06em}
+.score-team small{display:block;color:#9eabb8;font-size:.53rem;letter-spacing:.08em;margin-top:3px;white-space:normal}
+.score-region{text-align:center;color:#e1bd78;font-size:.62rem;font-weight:900;letter-spacing:.08em}
+.score-status{text-align:center;color:#cbd6df;font-size:.56rem;font-weight:900;letter-spacing:.07em}
+.scoreboard-bottom{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;background:#06090e;border-top:1px solid #ffffff20;color:#93a0ae;font-size:.5rem;font-weight:900;letter-spacing:.1em}
+.scoreboard-bottom i{color:#e56a80;font-style:normal}
+@keyframes scorePulse{50%{opacity:.45;box-shadow:0 0 0 7px #ffffff12}}
+@media(max-width:850px){.scoreboard-panel{margin:0;width:min(100%,560px)}}
+@media(max-width:560px){.scoreboard-panel{border-radius:8px}.scoreboard-heading{padding:19px 16px 15px}.scoreboard-columns,.scoreboard-row{grid-template-columns:minmax(0,1fr) 52px 88px;padding-inline:12px}.scoreboard-row{padding-block:13px}.team-mark{flex-basis:37px;height:34px}.score-team{gap:8px}.score-team strong{font-size:.94rem}.score-team small{font-size:.48rem}.score-status{font-size:.49rem}.scoreboard-bottom{padding:11px 12px;font-size:.43rem}}
+@media(prefers-reduced-motion:reduce){.scoreboard-live-dot{animation:none}}
 </style><link rel="stylesheet" href="../assets/css/platform.css">
 </head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><main id="main">
 <section class="segment-hero"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow">TACOMA NIGHTS · SEGMENT 04 · SPORTS</p><h1>THE WEEKLY <span>LINEUP.</span></h1><p class="lead">The teams. The matchups. The moments that get the 253 talking. Your weekly home for sports across Tacoma, the Pacific Northwest and beyond.</p><div class="meta">LOCAL SPORTS · PNW TEAMS · GAME-DAY TALK · FAN PERSPECTIVES</div><div class="hero-actions"><a class="btn btn-red" href="#sports-coverage">GET IN THE GAME ↗</a><a class="btn btn-outline" href="../community.html">SEND US A SPORTS STORY</a></div></div>
-<aside class="hero-sidecard"><div class="side-label">YOUR WEEKLY SPORTS DESK</div><h2>FROM THE 253 TO THE BIG STAGE.</h2><p>Local pride. Regional rivalries. National moments. One place to catch up, weigh in and keep the conversation going.</p><div class="side-foot">TACOMA, WASHINGTON <span style="color:#df6377">/</span> THE 253</div></aside>
+<aside class="scoreboard-panel" aria-label="The Weekly Lineup sports scoreboard">
+ <div class="scoreboard-top"><span class="scoreboard-live-dot"></span><span>THE WEEKLY LINEUP</span><span class="scoreboard-top-right">SPORTS DESK <b>·</b> 253</span></div>
+ <div class="scoreboard-heading"><div><span class="scoreboard-kicker">GAME DAY · EVERY DAY</span><h2>THE <em>SCOREBOARD</em></h2></div><div class="scoreboard-stamp">WL<br><small>04</small></div></div>
+ <div class="scoreboard-columns"><span>TEAM WATCH</span><span>REGION</span><span>STATUS</span></div>
+ <div class="scoreboard-row"><div class="score-team"><b class="team-mark">SEA</b><span><strong>SEATTLE</strong><small>SEAHAWKS · MARINERS · KRAKEN</small></span></div><span class="score-region">HOME</span><span class="score-status">ON THE RADAR</span></div>
+ <div class="scoreboard-row"><div class="score-team"><b class="team-mark pnw">253</b><span><strong>SOUTH SOUND</strong><small>TACOMA · PIERCE COUNTY</small></span></div><span class="score-region">LOCAL</span><span class="score-status">IN FOCUS</span></div>
+ <div class="scoreboard-row"><div class="score-team"><b class="team-mark nat">USA</b><span><strong>THE BIG STAGE</strong><small>NATIONAL SPORTS &amp; LEAGUES</small></span></div><span class="score-region">NATION</span><span class="score-status">TRACKING</span></div>
+ <div class="scoreboard-bottom"><span>LIVE SCORES NOT DISPLAYED</span><span>NEWS <i>·</i> MATCHUPS <i>·</i> REACTIONS</span></div>
+</aside>
 </div></section>
 <div class="sports-scoreline"><div><strong>THE 253</strong><span>LOCAL SPORTS &amp; ATHLETICS</span></div><div><strong>THE PNW</strong><span>REGIONAL TEAMS &amp; RIVALRIES</span></div><div><strong>THE BIG LEAGUES</strong><span>NATIONAL SPORTS STORYLINES</span></div></div>
 <section class="segment-content" id="sports-coverage"><div class="wrap segment-intro"><div class="intro-heading"><div><p class="eyebrow">THE GAME PLAN</p><h2>ONE LINEUP. EVERY LEVEL OF THE GAME.</h2></div><p class="intro-deck">The Weekly Lineup brings fans together around the teams, athletes and stories they care about—with a distinctly Tacoma and Pacific Northwest point of view.</p></div><div class="coverage-grid">
