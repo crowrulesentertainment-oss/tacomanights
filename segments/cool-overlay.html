@@ -7,14 +7,14 @@
 <meta name="description" content="Cool Perspective — a cinematic Tacoma Nights entertainment segment with JonCool123 in Vaughn, New Mexico.">
 <title>Cool Perspective | Tacoma Nights</title>
 <style>
-:root{--gold:#e6bd79;--copper:#bd7650;--red:#b83249;--ink:#090a0e;--paper:#f5f0e8;--muted:#c8c0b6;--panel:700px;--center:520px;--scale:1}
+:root{--gold:#e8c99a;--copper:#c88758;--red:#a94f32;--ink:#21150f;--paper:#f7ead8;--muted:#d8c1a8;--panel:700px;--center:520px;--scale:1}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--paper);font-family:Arial,Helvetica,sans-serif}
 body{display:grid;place-items:center}
-#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;overflow:hidden;background:#17100d;isolation:isolate}
-#stage:before{content:"";position:absolute;inset:0;z-index:0;background-image:linear-gradient(180deg,rgba(7,9,14,.22),rgba(7,9,14,.68)),linear-gradient(90deg,rgba(13,11,12,.42),rgba(22,15,12,.12) 48%,rgba(13,11,12,.42)),url('https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg');background-size:cover;background-position:center 48%;filter:saturate(.9) contrast(1.08)}
+#stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;overflow:hidden;background:linear-gradient(135deg,#6d452e 0%,#382519 48%,#795239 100%);isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;z-index:0;background-image:linear-gradient(180deg,rgba(38,22,12,.16),rgba(28,16,9,.62)),linear-gradient(90deg,rgba(42,25,14,.34),rgba(74,48,29,.08) 48%,rgba(42,25,14,.34)),url('https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg');background-size:cover;background-position:center 48%;filter:saturate(.9) contrast(1.08)}
 #stage:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.8%,rgba(8,10,15,.14) 39%,rgba(8,10,15,.3) 50%,rgba(8,10,15,.14) 61%,transparent 66.2%),radial-gradient(ellipse at 50% 48%,transparent 15%,rgba(5,6,10,.3) 100%)}
-.panel{position:absolute;inset:0 auto 0 auto;width:700px;overflow:hidden;background:#111218;isolation:isolate}
+.panel{position:absolute;inset:0 auto 0 auto;width:700px;overflow:hidden;background:linear-gradient(155deg,#49301f,#24170f 70%,#5b3b26);isolation:isolate}
 .panel.left{left:0}.panel.right{right:0}
 .photo-layer{position:absolute;inset:-2%;background-size:cover;background-position:center;filter:saturate(.82) contrast(1.12) brightness(.8) sepia(.09);transform:scale(1.035);transition:opacity 1.6s ease,transform 12s ease}
 .photo-layer.secondary{opacity:0}
@@ -22,7 +22,7 @@ body{display:grid;place-items:center}
 .left .photo-b{background-image:url('https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Santa_Fe_R.R._crosses_the_Southern_Pacific_R.R._at_Vaughn1a34744v.jpg');background-position:50% center}
 .right .photo-a{background-image:url('https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Santa_Fe_R.R._crosses_the_Southern_Pacific_R.R._at_Vaughn1a34744v.jpg');background-position:50% center}
 .right .photo-b{background-image:url('https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg');background-position:48% center}
-.panel:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(120deg,rgba(222,165,96,.17),transparent 42%),linear-gradient(180deg,rgba(5,6,10,.82),rgba(5,6,10,.15) 31%,rgba(5,6,10,.34) 56%,rgba(5,6,10,.96))}
+.panel:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(120deg,rgba(222,165,96,.17),transparent 42%),linear-gradient(180deg,rgba(32,20,13,.82),rgba(32,20,13,.12) 31%,rgba(32,20,13,.36) 56%,rgba(24,14,9,.94))}
 .panel:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.35;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.018) 4px)}
 .panel-inner{position:absolute;inset:0;padding:42px 43px 44px;display:flex;flex-direction:column;z-index:2}
 .brand-row{display:flex;align-items:center;justify-content:space-between;gap:15px}
@@ -35,11 +35,11 @@ body{display:grid;place-items:center}
 h1{font-size:79px;line-height:.86;letter-spacing:-4px;margin:20px 0 22px;font-weight:950;text-transform:uppercase;text-shadow:0 8px 32px #000}
 h1 span{display:block;color:var(--gold)}
 .lead{font-size:22px;line-height:1.48;color:#f0e8df;max-width:600px;margin:0}
-.host-block{margin-top:34px;padding:19px 21px;background:linear-gradient(100deg,rgba(8,9,13,.88),rgba(8,9,13,.48));border-left:4px solid var(--gold);max-width:600px}
+.host-block{margin-top:34px;padding:19px 21px;background:linear-gradient(100deg,rgba(40,25,16,.91),rgba(40,25,16,.54));border-left:4px solid var(--gold);max-width:600px}
 .host-block label{display:block;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:3px;margin-bottom:7px}
 .host-block strong{font-size:27px;letter-spacing:1.4px}
 .host-block small{display:block;margin-top:5px;color:#d2c9c0;font-size:14px;letter-spacing:.4px}
-.left-feature{margin-top:auto;padding:19px 20px;background:linear-gradient(110deg,rgba(8,9,13,.91),rgba(8,9,13,.48));border-top:1px solid #e6bd7970}
+.left-feature{margin-top:auto;padding:19px 20px;background:linear-gradient(110deg,rgba(40,25,16,.93),rgba(40,25,16,.55));border-top:1px solid #e6bd7970}
 .feature-label{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:3px}
 .feature-title{font-size:25px;font-weight:900;line-height:1.1;margin-top:8px;text-transform:uppercase}
 .feature-copy{font-size:14px;line-height:1.5;color:#d8d0c7;margin-top:7px}
@@ -56,11 +56,11 @@ h1 span{display:block;color:var(--gold)}
 .entertainment-label strong{font-size:11px;letter-spacing:3px;color:var(--gold)}
 .entertainment-label span{font-size:10px;color:#d1c6ba;letter-spacing:1.5px}
 .topic-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
-.topic{min-height:86px;padding:14px 15px;background:linear-gradient(125deg,rgba(8,9,13,.87),rgba(8,9,13,.48));border:1px solid #ffffff2b;position:relative;overflow:hidden}
+.topic{min-height:86px;padding:14px 15px;background:linear-gradient(125deg,rgba(48,30,18,.88),rgba(48,30,18,.52));border:1px solid #ffffff2b;position:relative;overflow:hidden}
 .topic:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--copper)}
 .topic b{display:block;font-size:10px;color:var(--gold);letter-spacing:2px;margin-bottom:8px}
 .topic strong{font-size:17px;letter-spacing:.8px;text-transform:uppercase}
-.spotlight{margin-top:auto;padding:19px 20px 17px;background:linear-gradient(105deg,rgba(9,10,14,.95),rgba(9,10,14,.62));border-left:4px solid var(--red);min-height:124px}
+.spotlight{margin-top:auto;padding:19px 20px 17px;background:linear-gradient(105deg,rgba(38,23,14,.95),rgba(38,23,14,.66));border-left:4px solid var(--red);min-height:124px}
 .spotlight-top{display:flex;justify-content:space-between;gap:10px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2.5px}
 #spotlightTitle{font-size:24px;line-height:1.12;font-weight:950;text-transform:uppercase;margin-top:9px}
 #spotlightCopy{font-size:13px;color:#d4ccc3;line-height:1.45;margin-top:6px}
@@ -74,13 +74,13 @@ h1 span{display:block;color:var(--gold)}
 .camera-corner{position:absolute;width:26px;height:26px;border:solid var(--gold);z-index:4;opacity:.82;pointer-events:none}
 .camera-corner.tl{left:715px;top:18px;border-width:2px 0 0 2px}.camera-corner.tr{left:1179px;top:18px;border-width:2px 2px 0 0}
 .camera-corner.bl{left:715px;bottom:18px;border-width:0 0 2px 2px}.camera-corner.br{left:1179px;bottom:18px;border-width:0 2px 2px 0}
-.camera-label{position:absolute;left:50%;transform:translateX(-50%);z-index:4;background:#090a0edb;border:1px solid #e6bd7966;padding:8px 13px;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px;white-space:nowrap;pointer-events:none}
+.camera-label{position:absolute;left:50%;transform:translateX(-50%);z-index:4;background:#382519e8;border:1px solid #e6bd7966;padding:8px 13px;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:2px;white-space:nowrap;pointer-events:none}
 .camera-label.top{top:18px}.camera-label.bottom{bottom:18px;color:#eee8df;border-color:#ffffff35}
 
 /* Cinematic segment opening — composed on the 1920×1080 broadcast stage */
-#intro-sequence{position:absolute;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(119,76,42,.42),rgba(5,6,10,.94) 66%),linear-gradient(110deg,rgba(8,9,13,.76),rgba(8,9,13,.9));opacity:0;visibility:hidden;pointer-events:none}
+#intro-sequence{position:absolute;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(198,139,83,.55),rgba(42,25,15,.96) 68%),linear-gradient(110deg,rgba(55,34,21,.82),rgba(31,19,12,.94));opacity:0;visibility:hidden;pointer-events:none}
 #intro-sequence.playing{visibility:visible;opacity:1;pointer-events:auto}
-#intro-sequence:before{content:"";position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 38%,rgba(230,189,121,.19) 49%,rgba(255,239,204,.08) 51%,transparent 62%);transform:translateX(-70%) skewX(-12deg);pointer-events:none}
+#intro-sequence:before{content:"";position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 38%,rgba(232,201,154,.24) 49%,rgba(255,239,204,.08) 51%,transparent 62%);transform:translateX(-70%) skewX(-12deg);pointer-events:none}
 #intro-sequence:after{content:"";position:absolute;inset:0;opacity:.2;background:repeating-linear-gradient(0deg,transparent 0 4px,rgba(255,255,255,.035) 5px);pointer-events:none}
 #intro-sequence.playing:before{animation:intro-sweep 2.2s .15s ease-out forwards}
 .intro-frame{position:absolute;inset:74px 110px;border-top:1px solid #e6bd7966;border-bottom:1px solid #e6bd7966;transform:scaleX(.15);opacity:0}
@@ -113,8 +113,8 @@ h1 span{display:block;color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.photo-layer{transition:none}}
 
 /* Song-synced cinematic title sequence */
-#intro-sequence{background:#07080c;isolation:isolate}
-#intro-sequence:before{z-index:2;inset:-15%;background:linear-gradient(105deg,transparent 34%,rgba(244,202,137,.28) 48%,rgba(255,244,222,.12) 50%,transparent 63%);opacity:.8}
+#intro-sequence{background:#2b1b12;isolation:isolate}
+#intro-sequence:before{z-index:2;inset:-15%;background:linear-gradient(105deg,transparent 34%,rgba(244,202,137,.34) 48%,rgba(255,244,222,.12) 50%,transparent 63%);opacity:.8}
 #intro-sequence:after{z-index:8;opacity:.24}
 .intro-scenery{position:absolute;inset:0;overflow:hidden;z-index:0}
 .intro-shot{position:absolute;inset:-5%;background-size:cover;background-position:center;opacity:0;transform:scale(1.14);filter:saturate(.82) contrast(1.12) brightness(.65);transition:opacity 1.5s ease,transform 8s ease}
@@ -122,9 +122,9 @@ h1 span{display:block;color:var(--gold)}
 .intro-shot.shot-vaughn{background-image:url('https://upload.wikimedia.org/wikipedia/commons/f/f2/Entering_Vaughn_from_the_west%2C_NM.jpg')}
 .intro-shot.shot-rail{background-image:url('https://upload.wikimedia.org/wikipedia/commons/c/ce/The_Santa_Fe_R.R._crosses_the_Southern_Pacific_R.R._at_Vaughn1a34744v.jpg')}
 .intro-shot.shot-highplains{background-image:linear-gradient(90deg,rgba(6,8,13,.25),rgba(6,8,13,.5)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85')}
-.intro-scenery:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,9,.56),rgba(4,5,9,.12) 48%,rgba(4,5,9,.56)),linear-gradient(0deg,rgba(4,5,9,.82),transparent 45%,rgba(4,5,9,.52));}
+.intro-scenery:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,25,14,.58),rgba(42,25,14,.12) 48%,rgba(42,25,14,.58)),linear-gradient(0deg,rgba(42,25,14,.82),transparent 45%,rgba(42,25,14,.52));}
 .intro-grain{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
-.intro-vignette{position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 240px 65px #030408}
+.intro-vignette{position:absolute;inset:0;z-index:1;box-shadow:inset 0 0 240px 65px #24150d}
 .intro-frame{z-index:4;inset:65px 105px}
 .intro-content{z-index:5}
 .intro-overline{font-size:14px;letter-spacing:10px}
@@ -163,10 +163,10 @@ h1 span{display:block;color:var(--gold)}
 @media(max-width:900px){.intro-title{font-size:120px}.intro-stamp{right:80px;top:110px}}
 
 #intro-sequence.playing .intro-location{animation:intro-rise .8s 4.1s ease forwards}
-.intro-audio-prompt{position:absolute;z-index:20;left:50%;bottom:105px;transform:translateX(-50%);display:none;padding:14px 24px;border:1px solid #e6bd79;background:#090a0eeF;color:#fff;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+.intro-audio-prompt{position:absolute;z-index:20;left:50%;bottom:105px;transform:translateX(-50%);display:none;padding:14px 24px;border:1px solid #e6bd79;background:#382519ef;color:#fff;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
 #intro-sequence.needs-gesture .intro-audio-prompt{display:block}
 .intro-progress{position:absolute;z-index:12;left:110px;right:110px;bottom:55px;height:3px;background:#ffffff35;transform-origin:left}
-.intro-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#b83249,#e6bd79);box-shadow:0 0 15px #e6bd79aa}
+.intro-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#a94f32,#e8c99a);box-shadow:0 0 15px #e6bd79aa}
 .intro-audio-state{position:absolute;z-index:12;right:112px;bottom:69px;font-size:9px;letter-spacing:3px;color:#eee2d0}
 #intro-sequence.playing .intro-progress-fill{transition:width .2s linear}
 @media(prefers-reduced-motion:reduce){.intro-shot{transition:none}}
