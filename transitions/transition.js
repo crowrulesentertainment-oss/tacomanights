@@ -7,7 +7,7 @@
   const progress = $("progress"), counter = $("counter"), soundToggle = $("soundToggle");
   const soundLabel = $("soundLabel"), skipButton = $("skip"), flash = $("flash");
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
-  const duration = clamp(Number(params.get("duration")) || 6, 6, 30);
+  const duration = clamp(Number(params.get("duration")) || 4, 3, 12);
   const title = params.get("next") || params.get("title") || "THE NEXT STORY";
   const tagline = params.get("tagline") || "Different voices. One city. Stories worth sharing.";
   const kicker = params.get("kicker") || "THE NIGHT CONTINUES";
@@ -29,8 +29,9 @@
   titleEl.replaceChildren();
   parts.forEach((part, i) => {
     if (i) titleEl.appendChild(document.createElement("br"));
-    const em = document.createElement("em"); em.textContent = part;
-    titleEl.appendChild(em);
+    const line = document.createElement(i === parts.length - 1 ? "em" : "span");
+    line.textContent = part;
+    titleEl.appendChild(line);
   });
   safeText(taglineEl, tagline);
   safeText(pretitleEl, kicker);
@@ -127,11 +128,11 @@
     startScreen.classList.add("hidden"); stage.classList.add("playing");
     startedAt = performance.now();
     cue(0);
-    window.setTimeout(() => cue(2.5), Math.min(2500, duration * 210));
-    window.setTimeout(() => cue(5.5), Math.min(5500, duration * 450));
-    window.setTimeout(() => cue(duration - 1.8), Math.max(1000, (duration - 1.8) * 1000));
-    sceneTimer = window.setTimeout(() => setScene("water"), Math.min(3400, duration * 250));
-    window.setTimeout(() => setScene("rain"), Math.min(7000, duration * 560));
+    window.setTimeout(() => cue(1.15), Math.min(1150, duration * 230));
+    window.setTimeout(() => cue(2.45), Math.min(2450, duration * 490));
+    window.setTimeout(() => cue(duration - .65), Math.max(650, (duration - .65) * 1000));
+    sceneTimer = window.setTimeout(() => setScene("water"), Math.min(1050, duration * .26 * 1000));
+    window.setTimeout(() => setScene("rain"), Math.min(2450, duration * .62 * 1000));
     raf = requestAnimationFrame(tick);
     try { window.parent.postMessage({ type: "tacoma-transition-started", title, duration }, location.origin); } catch (_) {}
   }
