@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07080c">
+<meta name="description" content="The cinematic closing credits of Tacoma Nights — one city, countless stories, one community.">
+<meta property="og:title" content="Tacoma Nights — The End Credits">
+<meta property="og:description" content="Every city has a story. Every person has a voice.">
+<title>The End Credits | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#07080c;--paper:#f7f5f2;--muted:#c4c7ce;--red:#c52d4b;--redhot:#f06b80;--gold:#d3b276;--line:#ffffff27}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font-family:"DM Sans",sans-serif}
+body{overflow:hidden}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.stage{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:#07080c}
+.scene-image{position:absolute;inset:-4%;z-index:-3;background-image:url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400");background-size:cover;background-position:center 48%;filter:saturate(.76) brightness(.55);transform:scale(1.04);transition:opacity 1.6s ease,filter 1.6s ease,transform 14s ease}
+.scene-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05060bf2 0%,#08090dc9 45%,#08090d55 100%),linear-gradient(0deg,#07080c 0%,transparent 52%,#07080c77 100%),radial-gradient(ellipse at 72% 48%,#a51f392c,transparent 48%)}
+.stage[data-scene="waterfront"] .scene-image{background-position:50% 60%;filter:saturate(.9) brightness(.53) hue-rotate(-5deg);transform:scale(1.1) translateX(-1%)}
+.stage[data-scene="bridge"] .scene-image{background-position:70% 50%;filter:saturate(.72) brightness(.48) contrast(1.1);transform:scale(1.13) translateY(-1%)}
+.stage[data-scene="rain"] .scene-image{background-position:35% 55%;filter:saturate(.58) brightness(.4) contrast(1.16);transform:scale(1.08) translateX(1%)}
+.stage[data-scene="final"] .scene-image{filter:saturate(.9) brightness(.58);transform:scale(1.02)}
+.grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");animation:grain .22s steps(2) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+.vignette{position:absolute;inset:0;z-index:-1;pointer-events:none;box-shadow:inset 0 0 180px 45px #000b}
+.topbar{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:24px clamp(18px,5vw,72px);border-bottom:1px solid #ffffff1b;background:linear-gradient(#05060b80,transparent)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:900 1.35rem/.9 "Barlow Condensed",sans-serif;letter-spacing:.07em}
+.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid #c9d0d8;border-radius:50%;color:#d5dbe2;font-size:1.1rem;box-shadow:0 0 24px #a51f3940}
+.brand small{display:block;margin-top:6px;color:var(--gold);font:800 .5rem "DM Sans",sans-serif;letter-spacing:.2em}
+.top-note{color:#d2d4da;font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.scene{position:absolute;inset:0;display:grid;place-items:center;padding:110px 24px 90px;text-align:center;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity 1.2s ease,transform 1.2s ease,visibility 1.2s}
+.scene.active{opacity:1;visibility:visible;transform:translateY(0)}
+.scene-inner{width:min(980px,100%);margin:auto}
+.kicker{margin:0 0 22px;color:var(--gold);font-size:.67rem;font-weight:900;letter-spacing:.28em;text-transform:uppercase}
+.kicker:before,.kicker:after{content:"";display:inline-block;width:30px;height:1px;margin:0 13px 4px;background:var(--redhot)}
+.hero-line{margin:0;font:900 clamp(3.6rem,11vw,9rem)/.82 "Barlow Condensed",sans-serif;letter-spacing:-.035em;text-transform:uppercase;text-shadow:0 10px 50px #000b}
+.hero-line span{display:block;color:var(--redhot)}
+.scene-copy{max-width:690px;margin:25px auto 0;color:#e2e3e6;font-size:clamp(.96rem,2vw,1.22rem);line-height:1.8;text-shadow:0 2px 18px #000}
+.big-quote{max-width:850px;margin:0 auto;font:700 clamp(2rem,5vw,4.5rem)/1.08 "Barlow Condensed",sans-serif;text-transform:uppercase;text-shadow:0 5px 35px #000}
+.big-quote em{color:var(--redhot);font-style:normal}
+.credits-scene{align-items:start;padding-top:110px;padding-bottom:85px}
+.credits-window{position:relative;width:min(780px,100%);height:calc(100svh - 200px);min-height:380px;overflow:hidden;mask-image:linear-gradient(transparent 0%,#000 12%,#000 84%,transparent 100%);-webkit-mask-image:linear-gradient(transparent 0%,#000 12%,#000 84%,transparent 100%)}
+.credits-roll{position:absolute;top:100%;left:0;right:0;padding:0 12px 20px;will-change:transform}
+.credit-block{margin:0 0 44px}
+.credit-label{margin:0 0 10px;color:var(--gold);font-size:.66rem;font-weight:900;letter-spacing:.28em;text-transform:uppercase}
+.credit-name{margin:0;color:#fff;font:800 clamp(1.8rem,4.5vw,3.1rem)/1.05 "Barlow Condensed",sans-serif;letter-spacing:.035em;text-transform:uppercase;text-shadow:0 4px 22px #000}
+.credit-detail{margin:8px 0 0;color:#c9cbd1;font-size:.9rem;line-height:1.6}
+.credit-rule{width:58px;height:2px;margin:22px auto 0;background:linear-gradient(90deg,transparent,var(--redhot),transparent)}
+.controls{position:absolute;z-index:20;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:17px clamp(16px,4vw,56px) 20px;background:linear-gradient(transparent,#05060be8)}
+.control-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:9px 14px;border:1px solid #ffffff55;background:#08090db8;color:#fff;cursor:pointer;font-size:.64rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.control-button:hover{border-color:var(--redhot);background:#a51f39}
+.control-button.primary{border-color:var(--redhot);background:var(--red)}
+.control-button:disabled{opacity:.45;cursor:not-allowed}
+.progress-wrap{flex:1;min-width:50px}
+.progress-track{height:2px;background:#ffffff35;overflow:hidden}
+.progress-fill{width:0;height:100%;background:var(--redhot);box-shadow:0 0 12px var(--redhot)}
+.progress-meta{display:flex;justify-content:space-between;margin-top:7px;color:#bfc2c9;font-size:.55rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.timecode{min-width:42px;color:#d7d9de;font-size:.65rem;font-variant-numeric:tabular-nums}
+.audio-status{position:absolute;right:clamp(16px,4vw,56px);top:88px;z-index:10;color:#d4d6db;font-size:.57rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.audio-status:before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 0;border-radius:50%;background:var(--redhot);box-shadow:0 0 10px var(--redhot)}
+.final-title{margin:0;font:900 clamp(3.5rem,12vw,10rem)/.8 "Barlow Condensed",sans-serif;letter-spacing:-.04em;text-transform:uppercase;text-shadow:0 10px 55px #000}
+.final-rule{width:min(430px,65%);height:2px;margin:26px auto;background:linear-gradient(90deg,transparent,var(--redhot),var(--gold),transparent)}
+.final-tag{margin:0;color:#f0e9df;font:700 clamp(1.15rem,3vw,2.1rem)/1.2 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.final-sub{margin:14px 0 0;color:#d0d2d8;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.end-credit{margin:48px 0 0;color:#c1c5ce;font-size:.57rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+.start-screen{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:linear-gradient(90deg,#05060be8,#08090d9c),url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400") center/cover;transition:opacity .8s ease,visibility .8s}
+.start-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.start-card{width:min(650px,100%);padding:clamp(26px,5vw,54px);border:1px solid #ffffff30;background:#08090dcc;box-shadow:0 30px 100px #0009;backdrop-filter:blur(14px);text-align:center}
+.start-card .kicker{margin-bottom:17px}
+.start-title{margin:0;font:900 clamp(3.4rem,10vw,7rem)/.82 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.start-title span{display:block;color:var(--redhot)}
+.start-copy{max-width:470px;margin:22px auto;color:#d1d3d9;font-size:.9rem;line-height:1.7}
+.start-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:25px}
+.start-hint{margin:17px 0 0;color:#aeb3bd;font-size:.65rem;line-height:1.6}
+.replay-prompt{position:absolute;inset:0;z-index:25;display:grid;place-items:center;padding:24px;background:#05060bb8;opacity:0;visibility:hidden;transition:.8s}
+.replay-prompt.show{opacity:1;visibility:visible}
+.replay-card{text-align:center}
+.replay-card h2{margin:0 0 17px;font:900 clamp(2.8rem,8vw,6rem)/.85 "Barlow Condensed",sans-serif;text-transform:uppercase}
+@media(max-width:620px){.topbar{padding:17px 16px}.top-note{display:none}.brand{font-size:1.2rem}.brand-mark{width:34px;height:34px}.audio-status{top:72px;font-size:.5rem}.scene{padding:95px 18px 90px}.credits-scene{padding-top:90px}.credits-window{height:calc(100svh - 180px);min-height:350px}.controls{gap:8px;padding:13px 12px 16px}.control-button{min-height:37px;padding:8px 10px;font-size:.55rem}.timecode{display:none}.progress-meta{font-size:.48rem}.start-actions{flex-direction:column}.start-actions button{width:100%}.kicker{font-size:.56rem;letter-spacing:.18em}.kicker:before,.kicker:after{width:17px;margin-left:7px;margin-right:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" data-scene="city" aria-label="Tacoma Nights cinematic ending credits">
+<div class="scene-image" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
+<header class="topbar"><a class="brand" href="home.html" aria-label="Tacoma Nights home"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><span class="top-note">A CrowRules Entertainment Production</span></header>
+<div class="audio-status" id="audioStatus">Soundtrack ready</div>
+<section class="scene active" data-start="0" data-end="12" data-bg="city" aria-label="Opening">
+<div class="scene-inner"><p class="kicker">The final moments</p><h1 class="hero-line">Every city has <span>a story.</span></h1><p class="scene-copy">Every person has a voice. And every voice deserves to be heard.</p></div>
+</section>
+<section class="scene" data-start="12" data-end="27" data-bg="waterfront" aria-label="The stories">
+<div class="scene-inner"><p class="kicker">The stories stay with us</p><p class="big-quote">Different lives. Different roads. <em>One place</em> we call home.</p><p class="scene-copy">From neighborhood conversations to the moments that bring us together — Tacoma is made of people.</p></div>
+</section>
+<section class="scene credits-scene" data-start="27" data-end="74" data-bg="bridge" aria-label="Production credits">
+<div class="credits-window"><div class="credits-roll" id="creditsRoll">
+<div class="credit-block"><p class="credit-label">Presented by</p><h2 class="credit-name">CrowRules Entertainment</h2><div class="credit-rule"></div></div>
+<div class="credit-block"><p class="credit-label">A community project by</p><h2 class="credit-name">Tacoma Nights</h2><p class="credit-detail">One city. Countless stories. One community.</p><div class="credit-rule"></div></div>
+<div class="credit-block"><p class="credit-label">Created and hosted by</p><h2 class="credit-name">Jonathan Riehle</h2><div class="credit-rule"></div></div>
+<div class="credit-block"><p class="credit-label">People's Perspective</p><h2 class="credit-name">Jonathan Riehle</h2><p class="credit-detail">Real voices. Real experiences. Our community.</p></div>
+<div class="credit-block"><p class="credit-label">Teenager Perspective</p><h2 class="credit-name">Triton Peterson</h2><p class="credit-detail">A younger generation's point of view.</p></div>
+<div class="credit-block"><p class="credit-label">Cool Perspective</p><h2 class="credit-name">JonCool123</h2><p class="credit-detail">A different perspective, connected through community.</p></div>
+<div class="credit-block"><p class="credit-label">Weekly Lineup</p><h2 class="credit-name">Kenneth WarnerShook</h2><p class="credit-detail">Sports, conversation and the stories behind the game.</p></div>
+<div class="credit-block"><p class="credit-label">With gratitude</p><h2 class="credit-name">Our members, guests & contributors</h2><p class="credit-detail">Thank you for showing up, sharing your voice and helping make this possible.</p></div>
+<div class="credit-block"><p class="credit-label">A special thank you</p><h2 class="credit-name">The people of Tacoma</h2><p class="credit-detail">For the stories, the spirit and the heart of the 253.</p><div class="credit-rule"></div></div>
+<div class="credit-block"><p class="credit-label">Filmed in</p><h2 class="credit-name">Tacoma, Washington</h2><p class="credit-detail">The 253 · Pacific Northwest</p></div>
+</div></div>
+</section>
+<section class="scene" data-start="74" data-end="88" data-bg="rain" aria-label="A message to the community">
+<div class="scene-inner"><p class="kicker">To everyone who was part of it</p><p class="big-quote">You are not just watching the story. <em>You are part of it.</em></p><p class="scene-copy">Thank you for every conversation, every contribution, every act of kindness and every new connection.</p></div>
+</section>
+<section class="scene" data-start="88" data-end="100" data-bg="final" aria-label="Final title">
+<div class="scene-inner"><p class="kicker">The journey continues</p><h2 class="final-title">TACOMA<br><span style="color:var(--redhot)">NIGHTS</span></h2><div class="final-rule"></div><p class="final-tag">One city. Countless stories.</p><p class="final-sub">And we're just getting started.</p><p class="end-credit">© 2026–2027 CrowRules Entertainment · Made with the 253 in mind</p></div>
+</section>
+<div class="start-screen" id="startScreen"><div class="start-card"><p class="kicker">Stay for the story</p><h1 class="start-title">The night <span>isn't over.</span></h1><p class="start-copy">A cinematic thank-you to the people, places and stories that make Tacoma Nights what it is. Settle in for the closing credits.</p><div class="start-actions"><button class="control-button primary" id="playButton" type="button">▶ Play the ending</button><button class="control-button" id="silentButton" type="button">Play without sound</button></div><p class="start-hint">Soundtrack playback may require a tap. You can pause, mute or skip at any time.</p></div></div>
+<div class="replay-prompt" id="replayPrompt"><div class="replay-card"><p class="kicker">Until next time</p><h2>Keep the story going.</h2><button class="control-button primary" id="replayButton" type="button">↻ Replay ending</button> <a class="control-button" href="home.html" style="text-decoration:none">Return to Tacoma Nights</a></div></div>
+<nav class="controls" aria-label="Ending controls"><button class="control-button" id="pauseButton" type="button" aria-label="Pause ending">Ⅱ Pause</button><button class="control-button" id="muteButton" type="button" aria-label="Mute soundtrack">♫ Sound on</button><div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-meta"><span id="sceneLabel">The final moments</span><span id="progressText">00%</span></div></div><span class="timecode" id="timecode">00:00</span><button class="control-button" id="skipButton" type="button">Skip »</button></nav>
+<audio id="soundtrack" preload="metadata" src="people.mp3"></audio>
+</main>
+<script>
+(()=> {
+const stage=document.getElementById('stage'),audio=document.getElementById('soundtrack'),start=document.getElementById('startScreen'),roll=document.getElementById('creditsRoll');
+const scenes=[...document.querySelectorAll('.scene')],progress=document.getElementById('progressFill'),progressText=document.getElementById('progressText'),timecode=document.getElementById('timecode'),sceneLabel=document.getElementById('sceneLabel'),audioStatus=document.getElementById('audioStatus');
+const playButton=document.getElementById('playButton'),silentButton=document.getElementById('silentButton'),pauseButton=document.getElementById('pauseButton'),muteButton=document.getElementById('muteButton'),skipButton=document.getElementById('skipButton'),replayButton=document.getElementById('replayButton'),replayPrompt=document.getElementById('replayPrompt');
+const labels=['The final moments','The stories stay with us','Production credits','A message to the community','The journey continues'];
+const fallbackDuration=100;let duration=fallbackDuration,elapsed=0,started=false,paused=false,muted=false,raf=0,last=0,finished=false;
+const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function setScene(index){scenes.forEach((s,i)=>s.classList.toggle('active',i===index));stage.dataset.scene=scenes[index].dataset.bg||'city';sceneLabel.textContent=labels[index]||'Tacoma Nights';}
+function render(t){elapsed=Math.max(0,Math.min(duration,t));let index=scenes.findIndex(s=>elapsed>=Number(s.dataset.start)&&elapsed<Number(s.dataset.end));if(index<0)index=scenes.length-1;setScene(index);const pct=elapsed/duration*100;progress.style.width=pct+'%';progressText.textContent=Math.round(pct)+'%';timecode.textContent=fmt(elapsed);const creditScene=scenes[2],a=Number(creditScene.dataset.start),b=Number(creditScene.dataset.end);if(index===2){const span=Math.max(1,b-a);const max=roll.scrollHeight+document.querySelector('.credits-window').clientHeight;const p=Math.max(0,Math.min(1,(elapsed-a)/span));roll.style.transform='translateY('+(-p*max)+'px)';}else if(index<2){roll.style.transform='translateY(0)';}if(elapsed>=duration)finish();}
+function finish(){if(finished)return;finished=true;paused=true;cancelAnimationFrame(raf);if(!audio.paused)audio.pause();pauseButton.textContent='▶ Play';replayPrompt.classList.add('show');}
+function frame(now){if(!started||paused||finished)return;if(!last)last=now;const delta=(now-last)/1000;last=now;if(!audio.paused&&!audio.ended&&Number.isFinite(audio.currentTime)){elapsed=audio.currentTime;duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:fallbackDuration;}else{elapsed+=delta;}render(elapsed);raf=requestAnimationFrame(frame);}
+async function begin(withSound){if(started&&finished){reset();}started=true;paused=false;finished=false;start.classList.add('hidden');replayPrompt.classList.remove('show');last=0;audio.muted=!withSound;muted=!withSound;muteButton.textContent=muted?'♫ Sound off':'♫ Sound on';if(withSound){try{await audio.play();audioStatus.textContent='Soundtrack playing';if(Number.isFinite(audio.duration)&&audio.duration>0)duration=audio.duration;}catch(e){audioStatus.textContent='Soundtrack unavailable · continuing silently';audio.pause();}}else{audio.pause();audioStatus.textContent='Playing without soundtrack';}if(!audio.paused&&Number.isFinite(audio.currentTime)){elapsed=audio.currentTime;}else{elapsed=0;}render(elapsed);last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);pauseButton.textContent='Ⅱ Pause';}
+function reset(){cancelAnimationFrame(raf);audio.pause();try{audio.currentTime=0;}catch(e){}elapsed=0;duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:fallbackDuration;finished=false;paused=false;render(0);}
+function togglePause(){if(!started||finished)return;if(paused){paused=false;last=0;if(!muted&&audio.src){audio.play().then(()=>audioStatus.textContent='Soundtrack playing').catch(()=>audioStatus.textContent='Playing without soundtrack');}raf=requestAnimationFrame(frame);pauseButton.textContent='Ⅱ Pause';}else{paused=true;cancelAnimationFrame(raf);audio.pause();pauseButton.textContent='▶ Play';}}
+playButton.addEventListener('click',()=>begin(true));silentButton.addEventListener('click',()=>begin(false));pauseButton.addEventListener('click',togglePause);
+muteButton.addEventListener('click',()=>{muted=!muted;audio.muted=muted;muteButton.textContent=muted?'♫ Sound off':'♫ Sound on';if(!muted&&started&&!paused&&audio.paused){audio.play().catch(()=>audioStatus.textContent='Soundtrack unavailable');}});
+skipButton.addEventListener('click',()=>{if(!started){begin(false);return;}render(duration);});
+replayButton.addEventListener('click',()=>{reset();begin(!muted);});
+audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0){duration=audio.duration;audioStatus.textContent='Soundtrack ready';}});
+audio.addEventListener('error',()=>{audioStatus.textContent='Soundtrack unavailable · silent playback ready';});
+audio.addEventListener('ended',()=>{if(started&&!finished){render(duration);}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!started)begin(true);else togglePause();}if(e.key==='Escape'&&started&&!finished){render(duration);}});
+render(0);
+})();
+</script>
+</body>
+</html>
