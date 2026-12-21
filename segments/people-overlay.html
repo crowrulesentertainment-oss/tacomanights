@@ -304,25 +304,48 @@ h1 em{font-style:normal;color:var(--ice)}
   try{await openingAudio.play();opening.classList.remove('needs-tap');}
   catch(e){opening.classList.add('needs-tap');openingStatus.textContent='TAP TO START THE MUSIC';}
  }
- openingPlay.addEventListener('click',async()=>{
+ openingPlay.addEventListener('click',async(event)=>{
+  event.preventDefault();
+  openingStarted=true;
+  if(!opening.classList.contains('active'))launchOpening();
   openingStatus.textContent='STARTING PEOPLE.MP3…';
+  openingPlay.textContent='⏳ STARTING…';
+  openingPlay.disabled=true;
   try{
-   if(!openingStarted){openingStarted=true;launchOpening();}
-   openingAudio.muted=false;
-   if(openingAudio.readyState===0)openingAudio.load();
-   await openingAudio.play();
+   openingAudio.muted=false;openingAudio.volume=1;
+   const attempt=openingAudio.play();
+   if(attempt&&typeof attempt.then==='function')await attempt;
    opening.classList.remove('needs-tap');
-  }catch(e){opening.classList.add('needs-tap');openingStatus.textContent='PLAYBACK BLOCKED OR FILE UNAVAILABLE · '+(e&&e.name?e.name:'CHECK AUDIO');}
+   openingPlay.textContent='▶ PLAY PEOPLE\'S PERSPECTIVE INTRO';
+  }catch(e){
+   opening.classList.add('needs-tap');
+   openingStatus.textContent='AUDIO DID NOT START · '+(e&&e.name?e.name:'TAP TO RETRY');
+   openingPlay.textContent='↻ RETRY PEOPLE\'S PERSPECTIVE INTRO';
+   openingPlay.disabled=false;
+  }
  });
  openingAudio.addEventListener('ended',endOpening);
- openingAudio.addEventListener('error',()=>{openingStatus.textContent='MUSIC FILE COULD NOT LOAD · CHECK PEOPLE.MP3';opening.classList.add('needs-tap');});
+ let audioFallbackTried=false;
+ openingAudio.addEventListener('error',()=>{
+  if(!audioFallbackTried){
+   audioFallbackTried=true;
+   openingStatus.textContent='RETRYING AUDIO SOURCE…';
+   openingAudio.src='https://raw.githubusercontent.com/crowrulesentertainment-oss/tacomanights/main/people.mp3';
+   openingAudio.load();
+  }else{
+   openingStatus.textContent='MUSIC FILE COULD NOT LOAD · CHECK PEOPLE.MP3';
+   opening.classList.add('needs-tap');
+   openingPlay.disabled=false;
+   openingPlay.textContent='↻ RETRY PEOPLE\'S PERSPECTIVE INTRO';
+  }
+ });
  openingAudio.addEventListener('loadedmetadata',()=>{
   if(Number.isFinite(openingAudio.duration)){
    openingStatus.textContent='FULL SONG · '+Math.ceil(openingAudio.duration)+' SECONDS';
    if(openingRunning)syncOpeningSceneTiming();
   }
  });
- openingAudio.addEventListener('playing',()=>{opening.classList.remove('needs-tap');opening.classList.add('playing');openingStatus.textContent='PEOPLE’S PERSPECTIVE · FULL SONG PLAYING';});
+ openingAudio.addEventListener('playing',()=>{opening.classList.remove('needs-tap');opening.classList.add('playing');openingStatus.textContent='PEOPLE’S PERSPECTIVE · FULL SONG PLAYING';openingPlay.disabled=false;openingPlay.textContent='▶ PLAY PEOPLE\'S PERSPECTIVE INTRO';});
  openingAudio.addEventListener('pause',()=>{if(!openingAudio.ended&&openingRunning){opening.classList.remove('playing');opening.classList.add('needs-tap');}});
  openingAudio.addEventListener('play',()=>{opening.classList.remove('needs-tap');});
  window.addEventListener('pageshow',()=>startPeopleOpening());
