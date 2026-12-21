@@ -302,10 +302,12 @@ async function loadOverview(){
  await Promise.allSettled([loadOpsHealth(),loadOpsActivity(),loadOverviewPageAnalytics(),loadOverviewMostActiveMember()]);
 }
 function pageDisplayName(path){
- const clean=String(path||"/").split("?")[0].replace(/\\/+$/,"")||"/";
- if(clean==="/")return "Home page";
- const file=clean.split("/").pop().replace(/\\.html?$/i,"").replace(/[-_]+/g," ");
- return file.split("/").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" · ");
+ const parts=String(path||"/").split("?")[0].split("/").filter(Boolean);
+ if(!parts.length)return "Home page";
+ let file=parts[parts.length-1];
+ const lower=file.toLowerCase();
+ if(lower.endsWith(".html"))file=file.slice(0,-5);else if(lower.endsWith(".htm"))file=file.slice(0,-4);
+ return file.replaceAll("-"," ").replaceAll("_"," ").split(" ").filter(Boolean).map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" ");
 }
 async function loadOverviewPageAnalytics(){
  const host=$("overview-pages-list"),status=$("overview-page-analytics-status");if(!host||!user)return;
