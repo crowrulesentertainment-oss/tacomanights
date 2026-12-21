@@ -139,7 +139,7 @@ h1 em{font-style:normal;color:var(--ice)}
   <div class="people-intro-progress"><i id="people-intro-progress-fill"></i></div>
   <button class="people-intro-play" id="people-intro-play" type="button">▶ PLAY PEOPLE'S PERSPECTIVE INTRO</button>
  </section>
- <audio id="people-intro-audio" preload="auto" src="https://crowrulesentertainment-oss.github.io/tacomanights/people.mp3"></audio>
+ <audio id="people-intro-audio" preload="auto" playsinline src="https://crowrulesentertainment-oss.github.io/tacomanights/people.mp3"></audio>
  <section class="panel left">
   <div class="topline"><div class="brand">TACOMA <span>NIGHTS</span></div><div class="live-tag">TACOMA • PIERCE COUNTY • 253</div></div>
   <div class="kicker">Tacoma Nights • Community conversations</div>
@@ -204,8 +204,16 @@ h1 em{font-style:normal;color:var(--ice)}
  const openingFill=document.getElementById('people-intro-progress-fill');
  const openingStatus=document.getElementById('people-intro-status');
  const openingScenes=[...document.querySelectorAll('.people-intro-scene')];
- let openingFrame=0,openingSceneTimer=0,openingRunning=false,openingEnding=false,openingFallbackTimer=0;
+ let openingFrame=0,openingSceneTimer=0,openingRunning=false,openingEnding=false,openingFallbackTimer=0,openingStarted=false;
  function setOpeningScene(n){openingScenes.forEach((el,i)=>el.classList.toggle('on',i===n));}
+ function syncOpeningSceneTiming(){
+  clearInterval(openingSceneTimer);
+  const duration=Number.isFinite(openingAudio.duration)&&openingAudio.duration>0?openingAudio.duration:0;
+  if(!duration)return;
+  const interval=duration*1000/openingScenes.length;
+  let scene=0;
+  openingSceneTimer=setInterval(()=>{scene=(scene+1)%openingScenes.length;setOpeningScene(scene);},interval);
+ }
  function openingProgress(){
   if(!openingRunning)return;
   const duration=Number.isFinite(openingAudio.duration)&&openingAudio.duration>0?openingAudio.duration:0;
@@ -224,13 +232,13 @@ h1 em{font-style:normal;color:var(--ice)}
   openingEnding=false;openingRunning=true;clearTimeout(openingFallbackTimer);opening.classList.remove('fade-out','needs-tap','active');
   void opening.offsetWidth;opening.classList.add('active');opening.setAttribute('aria-hidden','false');
   setOpeningScene(0);clearInterval(openingSceneTimer);
-  const duration=Number.isFinite(openingAudio.duration)&&openingAudio.duration>0?openingAudio.duration:40;
-  const interval=Math.max(3000,duration*1000/openingScenes.length);
-  let scene=0;openingSceneTimer=setInterval(()=>{scene=(scene+1)%openingScenes.length;setOpeningScene(scene);},interval);
-  openingStatus.textContent='EVERY VOICE MATTERS · EVERY STORY COUNTS';
+  syncOpeningSceneTiming();
+  openingStatus.textContent='LOADING THE PEOPLE’S PERSPECTIVE SOUNDTRACK…';
   cancelAnimationFrame(openingFrame);openingFrame=requestAnimationFrame(openingProgress);
  }
- async function startPeopleOpening(){
+ async function startPeopleOpening(forceRestart=false){
+  if(openingStarted&&!forceRestart&&!openingAudio.paused&&!openingAudio.ended)return;
+  openingStarted=true;
   openingRunning=false;openingEnding=false;clearInterval(openingSceneTimer);cancelAnimationFrame(openingFrame);
   openingAudio.pause();try{openingAudio.currentTime=0;}catch(e){}
   openingFill.style.width='0%';opening.classList.remove('active','fade-out','needs-tap');
@@ -243,9 +251,16 @@ h1 em{font-style:normal;color:var(--ice)}
   catch(e){openingStatus.textContent='AUDIO COULD NOT START · CHECK PEOPLE.MP3';}
  });
  openingAudio.addEventListener('ended',endOpening);
- openingAudio.addEventListener('error',()=>{openingStatus.textContent='MUSIC UNAVAILABLE · VISUAL INTRO CONTINUES';opening.classList.add('needs-tap');openingFallbackTimer=setTimeout(endOpening,40000);});
- openingAudio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(openingAudio.duration))openingStatus.textContent='FULL INTRO · '+Math.ceil(openingAudio.duration)+' SECONDS';});
- window.addEventListener('pageshow',()=>startPeopleOpening());
+ openingAudio.addEventListener('error',()=>{openingStatus.textContent='MUSIC FILE COULD NOT LOAD · CHECK PEOPLE.MP3';opening.classList.add('needs-tap');});
+ openingAudio.addEventListener('loadedmetadata',()=>{
+  if(Number.isFinite(openingAudio.duration)){
+   openingStatus.textContent='FULL SONG · '+Math.ceil(openingAudio.duration)+' SECONDS';
+   if(openingRunning)syncOpeningSceneTiming();
+  }
+ });
+ openingAudio.addEventListener('playing',()=>{opening.classList.remove('needs-tap');openingStatus.textContent='PEOPLE’S PERSPECTIVE · FULL SONG PLAYING';});
+ openingAudio.addEventListener('play',()=>{opening.classList.remove('needs-tap');});
+ window.addEventListener('pageshow',()=>startPeopleOpening(true));
  // Start once the document is ready as a fallback for embedded browser sources that miss pageshow.
  if(document.readyState==='complete'||document.readyState==='interactive')startPeopleOpening();else document.addEventListener('DOMContentLoaded',startPeopleOpening,{once:true});
 })();
