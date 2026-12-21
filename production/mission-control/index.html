@@ -330,9 +330,9 @@ $("gca-mc-finalize").addEventListener("click",async()=>{if(!isAdmin||!gcaMcYear(
 async function loadMemberManagement(){
  if(!isAdmin){$("members-admin-list").innerHTML=empty("Main Administrator access required.");return;}
  $("members-admin-list").innerHTML=empty("Loading registered member profiles…");
- const result=await sb.from("member_profiles").select("user_id,id,username,display_name,bio,avatar_url,location,interests,community_type,member_type,website_url,is_public,is_private,profile_visibility").order("display_name",{ascending:true}).limit(500);
+ const result=await sb.from("member_profiles").select("user_id,username,display_name,bio,avatar_url,location,interests,community_type,website_url,is_private,profile_visibility").order("display_name",{ascending:true}).limit(500);
  if(result.error)throw result.error;
- const all=result.data||[];
+ const all=(result.data||[]).map(p=>({...p,id:p.user_id,member_type:p.community_type,is_public:!p.is_private&&p.profile_visibility==="public"}));
  const q=($("members-admin-search").value||"").trim().toLowerCase(),visibility=$("members-admin-visibility").value,type=$("members-admin-type").value;
  const filtered=all.filter(x=>{
   const hay=[x.display_name,x.username,x.member_type,x.community_type,x.location,x.user_id].filter(Boolean).join(" ").toLowerCase();
@@ -342,7 +342,7 @@ async function loadMemberManagement(){
  $("members-admin-stats").innerHTML=[["Registered profiles",all.length],["Public directory",all.filter(x=>x.is_public===true).length],["Private profiles",all.filter(x=>x.is_public!==true).length],["Member types",new Set(all.map(x=>x.member_type||x.community_type||"member")).size]].map(cardStats).join("");
  $("members-admin-list").innerHTML=filtered.map(x=>{
   const label=x.display_name||x.username||"Community member",kind=x.member_type||x.community_type||"member",uid=x.user_id||x.id;
-  const visibilityAction='<button class="btn '+(x.is_public===true?"danger":"gold")+'" data-action="community-profile-visibility" data-id="'+esc(x.id||x.user_id)+'" data-value="'+(x.is_public===true?"false":"true")+'">'+(x.is_public===true?"Make private":"Make public")+'</button>';
+  const visibilityAction='<button class="btn '+(x.is_public===true?"danger":"gold")+'" data-action="community-profile-visibility" data-id="'+esc(x.user_id)+'" data-value="'+(x.is_public===true?"false":"true")+'">'+(x.is_public===true?"Make private":"Make public")+'</button>';
   return row(label+(x.username?" · @"+x.username:""),kind+" · "+(x.location||"Location not set")+" · "+(Array.isArray(x.interests)?x.interests.join(", "):x.interests||"No interests listed"),x.is_public===true?"public":"private",'<a class="btn secondary" href="../../member.html?id='+encodeURIComponent(uid)+'" target="_blank" rel="noopener noreferrer">View profile</a><button class="btn secondary" data-edit="communityProfiles" data-id="'+esc(uid)+'">Edit profile</button>'+visibilityAction);
  }).join("")||empty("No member profiles match these filters.");
  $("members-admin-status").textContent="Showing "+filtered.length+" of "+all.length+" registered profiles.";
