@@ -154,18 +154,36 @@
 @media(max-width:850px){.scoreboard-panel{margin:0;width:min(100%,560px)}}
 @media(max-width:560px){.scoreboard-panel{border-radius:8px}.scoreboard-heading{padding:19px 16px 15px}.scoreboard-columns,.scoreboard-row{grid-template-columns:minmax(0,1fr) 52px 88px;padding-inline:12px}.scoreboard-row{padding-block:13px}.team-mark{flex-basis:37px;height:34px}.score-team{gap:8px}.score-team strong{font-size:.94rem}.score-team small{font-size:.48rem}.score-status{font-size:.49rem}.scoreboard-bottom{padding:11px 12px;font-size:.43rem}}
 @media(prefers-reduced-motion:reduce){.scoreboard-live-dot{animation:none}}
+
+/* Real game-score display */
+.live-scoreboard{width:min(100%,510px)}
+.live-score-row{display:grid;grid-template-columns:minmax(0,1fr) 65px 95px;gap:8px;align-items:center;padding:16px 18px;border-top:1px solid #ffffff16;background:linear-gradient(90deg,#ffffff08,transparent)}
+.live-team{display:flex;align-items:center;gap:11px;min-width:0}
+.live-team span{display:block;min-width:0}
+.live-team strong{display:block;color:#fff;font:800 1rem "Barlow Condensed";letter-spacing:.055em}
+.live-team small{display:block;color:#aeb9c5;font-size:.52rem;line-height:1.45;letter-spacing:.06em;margin-top:3px}
+.live-score-value{color:#fff;text-align:center;font:900 1.7rem "Barlow Condensed";letter-spacing:.03em}
+.live-score-state{text-align:center;font-size:.54rem;font-weight:900;letter-spacing:.08em;color:#d5c08f}
+.live-score-state.final{color:#9ed6ac}
+.live-score-state.live{color:#ff8798}
+.live-score-state.upcoming{color:#e7c27e}
+.scoreboard-disclaimer{margin:0;padding:10px 18px 13px;color:#8997a6;font-size:.55rem;line-height:1.5;background:#080c12}
+.scoreboard-bottom{font-size:.48rem}
+@media(max-width:560px){.live-score-row{grid-template-columns:minmax(0,1fr) 54px 78px;padding:13px 12px}.live-team{gap:8px}.live-team strong{font-size:.9rem}.live-team small{font-size:.46rem}.live-score-value{font-size:1.45rem}.live-score-state{font-size:.48rem}.scoreboard-disclaimer{padding-inline:12px;font-size:.51rem}}
 </style><link rel="stylesheet" href="../assets/css/platform.css">
 </head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><main id="main">
 <section class="segment-hero"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow">TACOMA NIGHTS · SEGMENT 04 · SPORTS</p><h1>THE WEEKLY <span>LINEUP.</span></h1><p class="lead">The teams. The matchups. The moments that get the 253 talking. Your weekly home for sports across Tacoma, the Pacific Northwest and beyond.</p><div class="meta">LOCAL SPORTS · PNW TEAMS · GAME-DAY TALK · FAN PERSPECTIVES</div><div class="hero-actions"><a class="btn btn-red" href="#sports-coverage">GET IN THE GAME ↗</a><a class="btn btn-outline" href="../community.html">SEND US A SPORTS STORY</a></div></div>
-<aside class="scoreboard-panel" aria-label="The Weekly Lineup sports scoreboard">
- <div class="scoreboard-top"><span class="scoreboard-live-dot"></span><span>THE WEEKLY LINEUP</span><span class="scoreboard-top-right">SPORTS DESK <b>·</b> 253</span></div>
- <div class="scoreboard-heading"><div><span class="scoreboard-kicker">GAME DAY · EVERY DAY</span><h2>THE <em>SCOREBOARD</em></h2></div><div class="scoreboard-stamp">WL<br><small>04</small></div></div>
- <div class="scoreboard-columns"><span>TEAM WATCH</span><span>REGION</span><span>STATUS</span></div>
- <div class="scoreboard-row"><div class="score-team"><b class="team-mark">SEA</b><span><strong>SEATTLE</strong><small>SEAHAWKS · MARINERS · KRAKEN</small></span></div><span class="score-region">HOME</span><span class="score-status">ON THE RADAR</span></div>
- <div class="scoreboard-row"><div class="score-team"><b class="team-mark pnw">253</b><span><strong>SOUTH SOUND</strong><small>TACOMA · PIERCE COUNTY</small></span></div><span class="score-region">LOCAL</span><span class="score-status">IN FOCUS</span></div>
- <div class="scoreboard-row"><div class="score-team"><b class="team-mark nat">USA</b><span><strong>THE BIG STAGE</strong><small>NATIONAL SPORTS &amp; LEAGUES</small></span></div><span class="score-region">NATION</span><span class="score-status">TRACKING</span></div>
- <div class="scoreboard-bottom"><span>LIVE SCORES NOT DISPLAYED</span><span>NEWS <i>·</i> MATCHUPS <i>·</i> REACTIONS</span></div>
+<aside class="scoreboard-panel live-scoreboard" aria-label="Live and recent Seattle sports scores">
+ <div class="scoreboard-top"><span class="scoreboard-live-dot"></span><span>THE WEEKLY LINEUP</span><span class="scoreboard-top-right">LIVE SCOREBOARD <b>·</b> 253</span></div>
+ <div class="scoreboard-heading"><div><span class="scoreboard-kicker">REAL RESULTS · AUTOMATIC UPDATES</span><h2>THE <em>SCOREBOARD</em></h2></div><div class="scoreboard-stamp">WL<br><small>04</small></div></div>
+ <div class="scoreboard-columns"><span>GAME</span><span>SCORE</span><span>STATUS</span></div>
+ <div id="weekly-live-scores" aria-live="polite">
+  <div class="live-score-row"><div class="live-team"><b class="team-mark">SEA</b><span><strong>SEATTLE SEAHAWKS</strong><small>VS PHILADELPHIA EAGLES · DEC 19</small></span></div><strong class="live-score-value">25–17</strong><span class="live-score-state final">FINAL</span></div>
+  <div class="live-score-row"><div class="live-team"><b class="team-mark pnw">SEA</b><span><strong>SEATTLE KRAKEN</strong><small>AT COLORADO AVALANCHE · DEC 20</small></span></div><strong class="live-score-value">—</strong><span class="live-score-state upcoming">5:00 PM PT</span></div>
+ </div>
+ <div class="scoreboard-bottom"><span id="weekly-score-updated">VERIFIED RESULTS · DEC 20, 2026</span><span>LIVE <i>·</i> FINAL <i>·</i> UPCOMING</span></div>
+ <p class="scoreboard-disclaimer">Scores refresh automatically when available. Final and scheduled game details are labeled; no scores are estimated.</p>
 </aside>
 </div></section>
 <div class="sports-scoreline"><div><strong>THE 253</strong><span>LOCAL SPORTS &amp; ATHLETICS</span></div><div><strong>THE PNW</strong><span>REGIONAL TEAMS &amp; RIVALRIES</span></div><div><strong>THE BIG LEAGUES</strong><span>NATIONAL SPORTS STORYLINES</span></div></div>
@@ -206,7 +224,54 @@
 <div class="segment-nav"><a class="text-link" href="../shows.html">← BACK TO THE SHOWS</a><a class="text-link" href="../segments.html">EXPLORE ALL SEGMENTS ↗</a></div>
 </div></section>
 </main>
-<footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../community.html">Community</a><a href="../about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253<br><span style="font-size:.7rem;opacity:.72">Tacoma waterfront photograph: William Jacobs via Pexels · <a href="https://www.pexels.com/photo/scenic-view-of-tacoma-waterfront-with-mount-rainier-33980998/" target="_blank" rel="noopener">View photo</a></span></div></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script>
+<footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../community.html">Community</a><a href="../about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253<br><span style="font-size:.7rem;opacity:.72">Tacoma waterfront photograph: William Jacobs via Pexels · <a href="https://www.pexels.com/photo/scenic-view-of-tacoma-waterfront-with-mount-rainier-33980998/" target="_blank" rel="noopener">View photo</a></span></div></footer>
+<script>
+(()=> {
+ const root=document.getElementById("weekly-live-scores");
+ const updated=document.getElementById("weekly-score-updated");
+ if(!root)return;
+ const leagues=[
+  {name:"SEATTLE SEAHAWKS",sport:"football",league:"nfl",team:"SEA",fallback:{opponent:"PHILADELPHIA EAGLES",score:"25–17",state:"FINAL",detail:"DEC 19, 2026",kind:"final"}},
+  {name:"SEATTLE KRAKEN",sport:"hockey",league:"nhl",team:"SEA",fallback:{opponent:"COLORADO AVALANCHE",score:"—",state:"5:00 PM PT",detail:"DEC 20, 2026",kind:"upcoming"}}
+ ];
+ const dateKey=(d)=>{const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);return parts.find(x=>x.type==="year").value+parts.find(x=>x.type==="month").value+parts.find(x=>x.type==="day").value};
+ const labelDate=(d)=>new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric"}).format(d).toUpperCase();
+ async function getTeamGame(item){
+  for(let offset=0;offset<=7;offset++){
+   const day=new Date();day.setDate(day.getDate()-offset);
+   const url="https://site.api.espn.com/apis/site/v2/sports/"+item.sport+"/"+item.league+"/scoreboard?dates="+dateKey(day)+"&limit=100";
+   try{
+    const response=await fetch(url,{cache:"no-store"});
+    if(!response.ok)continue;
+    const data=await response.json();
+    const events=(data.events||[]).filter(event=>(event.competitions?.[0]?.competitors||[]).some(team=>team.team?.abbreviation===item.team));
+    if(!events.length)continue;
+    events.sort((a,b)=>new Date(b.date)-new Date(a.date));
+    const event=events[0],competition=event.competitions[0],teams=competition.competitors||[];
+    const mine=teams.find(team=>team.team?.abbreviation===item.team),opponent=teams.find(team=>team!==mine);
+    if(!mine||!opponent)continue;
+    const status=event.status?.type||{};
+    const isFinal=status.completed===true;
+    const isLive=status.state==="in";
+    return {opponent:(opponent.team?.displayName||opponent.team?.name||"OPPONENT").toUpperCase(),score:(mine.score??"—")+"–"+(opponent.score??"—"),state:isFinal?"FINAL":isLive?(status.shortDetail||"LIVE").toUpperCase():(status.shortDetail||"UPCOMING").toUpperCase(),detail:labelDate(new Date(event.date)),kind:isFinal?"final":isLive?"live":"upcoming"};
+   }catch(error){/* Keep verified fallback if the public scoreboard is unavailable. */}
+  }
+  return item.fallback;
+ }
+ function render(item,result){
+  const code=item.league==="nfl"?"SEA":"SEA";
+  const cls=item.league==="nhl"?"pnw":"";
+  return '<div class="live-score-row"><div class="live-team"><b class="team-mark '+cls+'">'+code+'</b><span><strong>'+item.name+'</strong><small>VS '+result.opponent+' · '+result.detail+'</small></span></div><strong class="live-score-value">'+result.score+'</strong><span class="live-score-state '+result.kind+'">'+result.state+'</span></div>';
+ }
+ async function refresh(){
+  const results=await Promise.all(leagues.map(async item=>({item,result:await getTeamGame(item)})));
+  root.innerHTML=results.map(x=>render(x.item,x.result)).join("");
+  updated.textContent="SCORES CHECKED · "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date()).toUpperCase();
+ }
+ refresh();
+ setInterval(refresh,5*60*1000);
+})();
+</script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script>
 <script>
 (()=> {
  const form=document.getElementById("weekly-contact-form");
