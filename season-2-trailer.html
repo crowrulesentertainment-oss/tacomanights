@@ -79,7 +79,8 @@ button:hover{border-color:#ef4058;background:rgba(201,35,59,.2)}
   {at:.68,k:'One region. Countless perspectives.',h:'The story\ncontinues.',s:'Across the 253 and the PNW — grounded here, connected everywhere.'},
   {at:.84,k:'A new chapter begins',h:'Season two\nis coming.',s:'The next chapter of Tacoma Nights starts January 15, 2027.'}
  ];
- let duration=0,started=false,raf=0,lastBeat=-1;\n const bridgeVideo=document.querySelector('#s4 video');
+ let duration=0,started=false,raf=0,lastBeat=-1;
+ const bridgeVideo=document.querySelector('#s4 video');
  const fmt=n=>{if(!isFinite(n))return'00:00';let m=Math.floor(n/60),s=Math.floor(n%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
  function activate(i){scenes.forEach((el,n)=>el.classList.toggle('active',n===i));if(bridgeVideo){if(i===3&&started){bridgeVideo.play().catch(()=>{});}else{bridgeVideo.pause();}}}
  function showBeat(i){if(i===lastBeat)return;lastBeat=i;const b=beats[i];activate(i);content.classList.remove('show');void content.offsetWidth;document.getElementById('kicker').textContent=b.k;document.getElementById('headline').innerHTML=b.h.replace(/\n/g,'<br>');document.getElementById('sub').textContent=b.s;requestAnimationFrame(()=>content.classList.add('show'));}
