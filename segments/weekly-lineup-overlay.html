@@ -151,6 +151,13 @@ body{background:
 .left{border-left:1px solid rgba(19,217,255,.18)}
 .right{border-right:1px solid rgba(165,255,25,.16)}
 .center{background:transparent!important}
+
+/* Left-panel clickable Soda Sports United destination. */
+.left .site-link{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;padding:17px 16px;position:relative;overflow:hidden;text-decoration:none;color:#fff;text-align:center;font-size:21px;font-weight:1000;letter-spacing:1.3px;border:2px solid var(--green);border-radius:8px;background:linear-gradient(105deg,rgba(1,10,24,.94),rgba(8,42,57,.88));box-shadow:0 0 20px rgba(140,255,0,.28),inset 0 0 18px rgba(8,202,255,.12);text-shadow:0 2px 8px #000;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.left .site-link:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 0 24px rgba(8,202,255,.42),inset 0 0 20px rgba(8,202,255,.18)}
+.left .site-link .site-mark{font-size:25px;color:var(--green);filter:drop-shadow(0 0 8px var(--green))}
+.left .site-link small{display:block;margin-top:5px;font-size:9px;letter-spacing:2.5px;color:#d9edff}
+@media(prefers-reduced-motion:reduce){.left .site-link{transition:none}}
 </style></head>
 <body>
 <div id="controls">
@@ -165,6 +172,7 @@ body{background:
   <h1 class="showtitle" id="leftTitle"><span class="the">THE</span><span class="weekly">WEEKLY</span><span class="lineup">LINEUP</span></h1>
   <div class="rule"></div>
   <div class="tagline" id="leftTag">BEYOND THE<br><span>SCOREBOARD</span></div>
+  <a class="site-link" href="https://sodasportsunited.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Soda Sports United website"><span class="site-mark" aria-hidden="true">✦</span><span>SODASPORTSUNITED.COM<small>VISIT THE OFFICIAL WEBSITE ↗</small></span><span class="site-mark" aria-hidden="true">✦</span></a>
   <div class="sport-chip"><span>Football</span><span>Baseball</span><span>Basketball</span><span>Hockey &amp; more</span></div>
   <div class="footer"><span>California · Pacific Northwest</span><b>253 SPORTS</b></div>
  </div></section>
