@@ -75,3 +75,15 @@ h1{font-size:clamp(4.8rem,14vw,11.5rem);letter-spacing:-.035em;text-shadow:0 8px
 @keyframes flashHit{0%{opacity:0}12%{opacity:.26}100%{opacity:0}}
 .grain{opacity:.12}
 @media(prefers-reduced-motion:reduce){.playing h1,.tagline{animation:none!important}}
+
+
+/* Scene-to-scene crossfades: each shot owns the frame exclusively. */
+.scene{transition:opacity .95s cubic-bezier(.22,.72,.18,1),transform 4s cubic-bezier(.16,.72,.2,1),filter .95s ease}
+.stage[data-scene="city"] .scene-city{opacity:1}
+.stage[data-scene="city"] .scene-water,.stage[data-scene="city"] .scene-rain{opacity:0}
+.stage[data-scene="water"] .scene-city,.stage[data-scene="water"] .scene-rain{opacity:0}
+.stage[data-scene="water"] .scene-water{opacity:1;transform:scale(1.025) translate3d(0,-1.2%,0);filter:saturate(.9) brightness(.48) contrast(1.08)}
+.stage[data-scene="rain"] .scene-city,.stage[data-scene="rain"] .scene-water{opacity:0}
+.stage[data-scene="rain"] .scene-rain{opacity:1;transform:scale(1.035) translate3d(-1%,.5%,0);filter:saturate(.7) brightness(.4) contrast(1.18)}
+.flash.hit{animation:flashHit .22s ease-out}
+@keyframes flashHit{0%{opacity:0}10%{opacity:.13}100%{opacity:0}}
