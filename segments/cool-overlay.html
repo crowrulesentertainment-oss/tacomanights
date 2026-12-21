@@ -285,11 +285,16 @@ h1 span{display:block;color:var(--gold)}
   raf=requestAnimationFrame(updateProgress);
  };
  const startAudio=async()=>{
-  try{await audio.play();begin();}
-  catch(e){intro.classList.add('playing','needs-gesture');intro.setAttribute('aria-hidden','false');audioState.textContent='TAP TO START THE MUSIC';}
+  // Every fresh page display (including a back/forward-cache restore) starts the intro from zero.
+  finishing=false;introActive=false;clearInterval(sceneTimer);cancelAnimationFrame(raf);
+  audio.pause();try{audio.currentTime=0;}catch(e){}
+  progress.style.width='0%';intro.classList.remove('playing','leaving','needs-gesture');
+  begin();
+  try{await audio.play();intro.classList.remove('needs-gesture');}
+  catch(e){intro.classList.add('needs-gesture');audioState.textContent='TAP TO START THE MUSIC';}
  };
  playButton.addEventListener('click',async()=>{
-  try{await audio.play();intro.classList.remove('needs-gesture');begin();}
+  try{await audio.play();intro.classList.remove('needs-gesture');}
   catch(e){audioState.textContent='AUDIO COULD NOT START · CHECK THE AUDIO FILE';}
  });
  audio.addEventListener('ended',finish);
@@ -308,7 +313,8 @@ h1 span{display:block;color:var(--gold)}
  paintSpotlight();
  spotTimer=setInterval(()=>{index=(index+1)%spotlights.length;paintSpotlight();},8500);
  sceneTimerMain=setInterval(()=>{document.querySelectorAll('.panel').forEach(rotatePanel);},18000);
- if(new URLSearchParams(location.search).has('intro'))startAudio();
+ // pageshow fires on every normal navigation and when the browser restores this page from cache.
+ window.addEventListener('pageshow',()=>startAudio());
 })();
 </script>
 </body>
