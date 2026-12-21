@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="A cinematic Tacoma Nights transition between stories and segments.">
+<title>Tacoma Nights | Segment Transition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="transition.css">
+</head>
+<body>
+<main class="stage" id="stage" data-scene="city" aria-label="Tacoma Nights cinematic segment transition">
+  <div class="scene scene-city"></div><div class="scene scene-water"></div><div class="scene scene-rain"></div>
+  <div class="haze"></div><div class="light-sweep"></div><div class="grain"></div><div class="vignette"></div>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="Tacoma Nights home"><span class="brand-mark">TN</span><span>TACOMA NIGHTS<small>ONE CITY. COUNTLESS STORIES.</small></span></a>
+    <span class="top-label">A CROW RULES TV PRODUCTION</span>
+  </header>
+  <section class="content" aria-live="polite">
+    <p class="eyebrow" id="eyebrow">THE 253 • WASHINGTON</p>
+    <div class="rule"><span></span><i></i><span></span></div>
+    <p class="pretitle" id="pretitle">THE NIGHT CONTINUES</p>
+    <h1 id="nextTitle">THE NEXT<br><em>STORY</em></h1>
+    <p class="tagline" id="tagline">Different voices. One city. Stories worth sharing.</p>
+    <div class="signature"><span class="signature-line"></span><span>TACOMA, WASHINGTON</span><span class="signature-line"></span></div>
+  </section>
+  <div class="bottomline"><span>REAL PEOPLE. REAL STORIES. REAL TACOMA.</span><span class="progress"><i id="progress"></i></span><span id="counter">01 / 12</span></div>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false"><span class="sound-dot"></span><span id="soundLabel">SOUND OFF</span></button>
+  <button class="skip" id="skip" type="button">SKIP TRANSITION <b>↗</b></button>
+  <section class="start-screen" id="startScreen">
+    <div class="start-card">
+      <span class="start-kicker">CROW RULES TV PRESENTS</span>
+      <div class="start-logo">TACOMA <b>NIGHTS</b></div>
+      <p>A new scene. A new perspective. The story keeps moving.</p>
+      <button id="start" type="button"><span>▶</span> PLAY TRANSITION</button>
+      <small>Sound is optional • Use headphones for the full experience</small>
+    </div>
+  </section>
+  <div class="flash" id="flash"></div>
+</main>
+<script src="transition.js"></script>
+</body>
+</html>
