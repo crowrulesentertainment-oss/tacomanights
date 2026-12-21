@@ -186,8 +186,8 @@ const duration=audio.duration||0,progress=duration?Math.min(1,audio.currentTime/
 if(timelineFill)timelineFill.style.transform=`scaleX(${progress})`;
 let index=0;for(let i=0;i<cues.length;i++){if(progress>=cues[i])index=i;}
 if(index!==active)scene(index);
-if(progress>=.285&&progress<.385){present.classList.add("show");copy.classList.remove("show");shot.classList.add("out");}else if(progress>=.385){present.classList.remove("show");}
-if(progress>=.995&&!finished){finished=true;end.classList.add("show");}
+if(progress>=.265&&progress<.345){present.classList.add("show");copy.classList.remove("show");shot.classList.add("out");}else if(progress>=.345){present.classList.remove("show");}
+if(progress>=.995&&!finished){finished=true;end.classList.remove("show");}
 if(!audio.ended)raf=requestAnimationFrame(frame);
 }
 async function start(){
@@ -199,6 +199,7 @@ brand.classList.remove("show");present.classList.remove("show");end.classList.re
 }
 audio.addEventListener("ended",()=>{playing=false;finished=true;cancelAnimationFrame(raf);clearTimeout(sceneTimer);if(timelineFill)timelineFill.style.transform="scaleX(1)";brand.classList.add("show");present.classList.remove("show");end.classList.remove("show");});
 audio.addEventListener("error",()=>{document.getElementById("musicState").textContent="Unable to load nights.mp3 — check the audio path.";});
+audio.addEventListener("loadedmetadata",()=>{document.getElementById("musicState").textContent=`Original Tacoma Nights theme · ${Math.floor(audio.duration/60)}:${String(Math.floor(audio.duration%60)).padStart(2,"0")}`;});
 audio.addEventListener("loadedmetadata",()=>{document.getElementById("musicState").textContent=`Original Tacoma Nights theme · ${Math.floor(audio.duration/60)}:${String(Math.floor(audio.duration%60)).padStart(2,"0")}`;});
 document.getElementById("startButton").addEventListener("click",start);
 document.getElementById("broadcast").addEventListener("click",e=>{if(!playing&&e.target!==document.getElementById("startButton"))start();});
