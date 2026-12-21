@@ -51,3 +51,27 @@ h1 em{font-style:normal;color:var(--hot);text-shadow:0 0 45px #c52d4b55}
 .stage.finished .content{animation:contentOut .8s ease forwards}@keyframes contentOut{to{opacity:0;filter:blur(7px);transform:translate(-50%,-53%)}}
 @media(max-width:620px){.top-label{display:none}.brand{font-size:1.05rem}.content{top:47%}.eyebrow,.pretitle{font-size:.53rem;letter-spacing:.2em}.signature{font-size:.48rem;letter-spacing:.15em}.bottomline{font-size:.46rem;gap:10px}.sound-toggle,.skip{bottom:68px;padding:9px}.start-card{padding:30px 22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* QUICK-CUT CINEMATIC PASS */
+.scene{transition:opacity .72s cubic-bezier(.2,.7,.1,1),transform 4.2s cubic-bezier(.16,.75,.22,1),filter .8s ease;filter:saturate(.9) brightness(.52) contrast(1.08)}
+.scene-city{transform:scale(1.16);background-position:center 46%}
+.stage.playing .scene-city{transform:scale(1.035) translate3d(-1.5%,1%,0)}
+.stage[data-scene="water"] .scene-water{transform:scale(1.035) translate3d(1%,-1.5%,0)}
+.stage[data-scene="rain"] .scene-rain{transform:scale(1.04) translate3d(-1%,.5%,0)}
+.vignette{background:linear-gradient(90deg,#05060bf2 0%,#08090dc4 45%,#08090d36 100%),linear-gradient(0deg,#07080c 0%,transparent 48%,#07080ca8 100%);box-shadow:inset 0 0 210px 55px #000d}
+.playing .light-sweep{animation:sweep .95s .35s cubic-bezier(.2,.7,.1,1) both}
+@keyframes sweep{0%{left:-45%;opacity:0}18%{opacity:1}100%{left:130%;opacity:0}}
+.playing .content{animation:contentIn .62s .22s cubic-bezier(.12,.82,.18,1) forwards}
+@keyframes contentIn{0%{opacity:0;transform:translate(-50%,-38%) scale(.96);filter:blur(12px)}65%{opacity:1}100%{opacity:1;transform:translate(-50%,-45%) scale(1);filter:blur(0)}}
+h1{font-size:clamp(4.8rem,14vw,11.5rem);letter-spacing:-.035em;text-shadow:0 8px 25px #000,0 0 70px #c52d4b30;animation:none}
+.playing h1{animation:titleImpact .72s .3s cubic-bezier(.12,.85,.2,1) both}
+@keyframes titleImpact{0%{opacity:0;transform:translateY(28px) scale(1.08);filter:blur(8px)}70%{opacity:1;transform:translateY(-2px) scale(.995);filter:blur(0)}100%{opacity:1;transform:none}}
+.tagline{animation:tagIn .55s .62s both}
+@keyframes tagIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.rule{margin:13px auto 17px}
+.signature{margin-top:24px}
+.flash.hit{animation:flashHit .34s ease-out}
+@keyframes flashHit{0%{opacity:0}12%{opacity:.26}100%{opacity:0}}
+.grain{opacity:.12}
+@media(prefers-reduced-motion:reduce){.playing h1,.tagline{animation:none!important}}
