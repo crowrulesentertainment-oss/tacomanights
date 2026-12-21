@@ -14,12 +14,14 @@ body{background:radial-gradient(ellipse at 50% 45%,#18202c 0,#080b12 55%,#030407
 .scene{position:absolute;inset:-3%;opacity:0;transform:scale(1.08);background-size:cover;background-position:center;transition:opacity 1.5s ease;will-change:transform,opacity}
 .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.18) 55%,rgba(0,0,0,.58)),linear-gradient(0deg,rgba(0,0,0,.86),transparent 58%,rgba(0,0,0,.24))}
 .scene.active{opacity:1}
-#s1{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=88')}
-#s2{background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&q=88')}
-#s3{background-image:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=88')}
-#s4{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=88')}
-#s5{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=88')}
-#s6{background-image:url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2400&q=88')}
+#s1{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Downtown_Tacoma_skyline_from_Pacific_Avenue_%26_32nd_Street_(2024).jpg?width=2400')}
+#s2{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Commencement_Bay,_Tacoma,_WA_-_2017-04-09_-_02.jpg?width=2400')}
+#s3{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Museum_of_Glass,_Tacoma_01.jpg?width=2000')}
+#s4{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma_Narrows_Bridge_and_Mount_Rainier,_2021.jpg?width=2400')}
+#s5{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma_Skyline_25.Feb_2017_08.jpg?width=2400')}
+#s6{background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma_skyline_from_Thea_Foss_Waterway.jpg?width=1600')}
+.scene-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s;filter:saturate(.86) contrast(1.12)}
+.scene.has-video video{opacity:.82}.scene.has-video:after{background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.12) 55%,rgba(0,0,0,.52)),linear-gradient(0deg,rgba(0,0,0,.86),transparent 58%,rgba(0,0,0,.2))}
 #grain{position:absolute;inset:-50%;z-index:4;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");animation:grain .22s steps(2) infinite}
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
 #vignette{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 180px 35px #000, inset 0 -100px 140px #000}
@@ -55,9 +57,9 @@ button:hover{border-color:#ef4058;background:rgba(201,35,59,.2)}
 </head>
 <body>
 <main id="stage" aria-label="Tacoma Nights Season 2 trailer">
- <div class="scene active" id="s1"></div><div class="scene" id="s2"></div><div class="scene" id="s3"></div><div class="scene" id="s4"></div><div class="scene" id="s5"></div><div class="scene" id="s6"></div>
+ <div class="scene active" id="s1"></div><div class="scene" id="s2"></div><div class="scene" id="s3"></div><div class="scene" id="s4"><video class="scene-video" muted playsinline loop preload="none" poster="https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma_Narrows_Bridge_and_Mount_Rainier,_2021.jpg?width=1800"><source src="https://videos.pexels.com/video-files/18388390/18388390-hd_1920_1080_30fps.mp4" type="video/mp4"></video></div><div class="scene" id="s5"></div><div class="scene" id="s6"></div>
  <div id="grain"></div><div id="vignette"></div>
- <div id="topline"><div class="mark"><span class="dot"></span><span>CrowRules Entertainment</span></div><span>Tacoma · 253 · Pacific Northwest</span></div>
+ <div id="topline"><div class="mark"><span class="dot"></span><span>CrowRules Entertainment</span></div><span>Tacoma · South Sound · 253 · Pacific Northwest</span></div>
  <section id="content"><div class="kicker" id="kicker"></div><div class="headline" id="headline"></div><div class="sub" id="sub"></div><div class="redline"></div></section>
  <div id="hint">A new season is coming</div>
  <section id="final"><div class="overline">The next chapter starts here</div><h1>TACOMA<br>NIGHTS</h1><div class="overline">Season Two</div><h2>JANUARY 15, 2027</h2><div class="rule"></div><p>Watch on CrowRules TV YouTube<br>and the Tacoma Nights website</p></section>
@@ -70,22 +72,22 @@ button:hover{border-color:#ef4058;background:rgba(201,35,59,.2)}
  const audio=document.getElementById('music'),start=document.getElementById('start'),begin=document.getElementById('begin'),content=document.getElementById('content'),final=document.getElementById('final'),controls=document.getElementById('controls'),bar=document.getElementById('bar'),time=document.getElementById('time'),pause=document.getElementById('pause'),replay=document.getElementById('replay');
  const scenes=[...document.querySelectorAll('.scene')];
  const beats=[
-  {at:0,k:'Tacoma, Washington',h:'The city\ncomes alive.',s:'Where the water meets the mountain, every street holds a story.'},
-  {at:.16,k:'The South Sound · The 253',h:'This is\nour home.',s:'From the waterfront to the neighborhoods — the spirit of Tacoma is everywhere.'},
-  {at:.32,k:'Real people. Real stories.',h:'Every voice\nmatters.',s:'The people. The perspectives. The moments that bring a community together.'},
-  {at:.49,k:'A community in motion',h:'More to see.\nMore to share.',s:'Local life, culture, sports, conversations and unexpected discoveries.'},
-  {at:.68,k:'One region. Countless perspectives.',h:'The story\ncontinues.',s:'Tacoma and the Pacific Northwest — seen through the people who live it.'},
+  {at:0,k:'Tacoma, Washington',h:'The city\ncomes alive.',s:'Pacific Avenue. Commencement Bay. Mount Rainier. This is Tacoma.'},
+  {at:.16,k:'The South Sound · The 253',h:'This is\nour home.',s:'From Ruston Way to the Narrows — the South Sound is our backdrop.'},
+  {at:.32,k:'Real people. Real stories.',h:'Every voice\nmatters.',s:'From the Museum District to the waterfront, our stories live here.'},
+  {at:.49,k:'A community in motion',h:'More to see.\nMore to share.',s:'A living region. A changing skyline. A community with its own rhythm.'},
+  {at:.68,k:'One region. Countless perspectives.',h:'The story\ncontinues.',s:'Across the 253 and the PNW — grounded here, connected everywhere.'},
   {at:.84,k:'A new chapter begins',h:'Season two\nis coming.',s:'The next chapter of Tacoma Nights starts January 15, 2027.'}
  ];
- let duration=0,started=false,raf=0,lastBeat=-1;
+ let duration=0,started=false,raf=0,lastBeat=-1;\n const bridgeVideo=document.querySelector('#s4 video');
  const fmt=n=>{if(!isFinite(n))return'00:00';let m=Math.floor(n/60),s=Math.floor(n%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
- function activate(i){scenes.forEach((el,n)=>el.classList.toggle('active',n===i));}
+ function activate(i){scenes.forEach((el,n)=>el.classList.toggle('active',n===i));if(bridgeVideo){if(i===3&&started){bridgeVideo.play().catch(()=>{});}else{bridgeVideo.pause();}}}
  function showBeat(i){if(i===lastBeat)return;lastBeat=i;const b=beats[i];activate(i);content.classList.remove('show');void content.offsetWidth;document.getElementById('kicker').textContent=b.k;document.getElementById('headline').innerHTML=b.h.replace(/\n/g,'<br>');document.getElementById('sub').textContent=b.s;requestAnimationFrame(()=>content.classList.add('show'));}
  function tick(){if(!started)return;const t=audio.currentTime||0,p=duration?t/duration:0;bar.style.width=Math.min(100,p*100)+'%';time.textContent=fmt(t)+' / '+fmt(duration);let idx=0;for(let i=0;i<beats.length;i++)if(p>=beats[i].at)idx=i;showBeat(idx);scenes.forEach((el,i)=>{if(el.classList.contains('active')){const drift=1.04+Math.min(.12,p*.12);el.style.transform='scale('+drift+') translate('+(-1.2*p)+'%, '+(0.6*p)+'%)';}});if(duration&&t>=duration-.08){finish();return;}raf=requestAnimationFrame(tick);}
- function finish(){started=false;cancelAnimationFrame(raf);content.classList.remove('show');final.classList.add('show');bar.style.width='100%';time.textContent=fmt(duration)+' / '+fmt(duration);pause.textContent='Play';}
+ function finish(){started=false;cancelAnimationFrame(raf);if(bridgeVideo)bridgeVideo.pause();content.classList.remove('show');final.classList.add('show');bar.style.width='100%';time.textContent=fmt(duration)+' / '+fmt(duration);pause.textContent='Play';}
  async function play(){try{await audio.play();}catch(e){start.querySelector('p:last-child').textContent='Tap Play trailer again to allow audio playback.';return;}started=true;start.style.display='none';controls.hidden=false;final.classList.remove('show');lastBeat=-1;tick();pause.textContent='Pause';}
  begin.addEventListener('click',play);
- pause.addEventListener('click',async()=>{if(audio.paused){await audio.play();started=true;pause.textContent='Pause';tick();}else{audio.pause();started=false;cancelAnimationFrame(raf);pause.textContent='Play';}});
+ pause.addEventListener('click',async()=>{if(audio.paused){await audio.play();started=true;pause.textContent='Pause';tick();}else{audio.pause();started=false;cancelAnimationFrame(raf);if(bridgeVideo)bridgeVideo.pause();pause.textContent='Play';}});
  replay.addEventListener('click',()=>{audio.pause();audio.currentTime=0;started=false;cancelAnimationFrame(raf);play();});
  audio.addEventListener('loadedmetadata',()=>{duration=audio.duration;time.textContent='00:00 / '+fmt(duration);});
  audio.addEventListener('durationchange',()=>{if(isFinite(audio.duration))duration=audio.duration;});
