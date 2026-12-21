@@ -7,7 +7,7 @@
   const progress = $("progress"), counter = $("counter"), soundToggle = $("soundToggle");
   const soundLabel = $("soundLabel"), skipButton = $("skip"), flash = $("flash");
   const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
-  const duration = clamp(Number(params.get("duration")) || 12, 6, 30);
+  const duration = clamp(Number(params.get("duration")) || 6, 6, 30);
   const title = params.get("next") || params.get("title") || "THE NEXT STORY";
   const tagline = params.get("tagline") || "Different voices. One city. Stories worth sharing.";
   const kicker = params.get("kicker") || "THE NIGHT CONTINUES";
