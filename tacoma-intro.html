@@ -187,6 +187,7 @@ if(timelineFill)timelineFill.style.transform=`scaleX(${progress})`;
 let index=0;for(let i=0;i<cues.length;i++){if(progress>=cues[i])index=i;}
 if(index!==active)scene(index);
 if(progress>=.265&&progress<.345){present.classList.add("show");copy.classList.remove("show");shot.classList.add("out");}else if(progress>=.345){present.classList.remove("show");}
+if(progress>=.91){brand.classList.add("show");copy.classList.remove("show");present.classList.remove("show");}
 if(progress>=.995&&!finished){finished=true;end.classList.remove("show");}
 if(!audio.ended)raf=requestAnimationFrame(frame);
 }
