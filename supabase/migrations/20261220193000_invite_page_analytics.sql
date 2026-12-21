@@ -79,3 +79,69 @@ end;
 $$;
 revoke all on function public.tn_get_invite_metrics() from public, anon;
 grant execute on function public.tn_get_invite_metrics() to authenticated;
+
+-- Extend invite analytics with selectable reporting windows and daily trend data.
+create or replace function public.tn_get_invite_metrics(p_days integer default 30)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_since timestamptz;
+  v_result jsonb;
+begin
+  if auth.uid() is null or not coalesce(public.tn_is_staff(), false) then
+    raise exception 'Production staff access required';
+  end if;
+  if p_days is not null and (p_days < 0 or p_days > 3650) then
+    raise exception 'Reporting window must be between 0 and 3650 days';
+  end if;
+  v_since := case when coalesce(p_days,0)=0 then null else now() - make_interval(days => p_days) end;
+
+  select jsonb_build_object(
+    'days',coalesce(p_days,0),
+    'unique_visitors',(
+      select count(distinct visitor_id) from public.tn_invite_page_views
+      where v_since is null or visited_at >= v_since
+    ),
+    'page_views',(
+      select count(*) from public.tn_invite_page_views
+      where v_since is null or visited_at >= v_since
+    ),
+    'signups',(
+      select count(*) from public.tn_invite_signups
+      where v_since is null or signed_up_at >= v_since
+    ),
+    'conversion_rate',case
+      when (select count(distinct visitor_id) from public.tn_invite_page_views where v_since is null or visited_at >= v_since)=0 then 0
+      else round(100.0 * (select count(*) from public.tn_invite_signups where v_since is null or signed_up_at >= v_since)
+        / (select count(distinct visitor_id) from public.tn_invite_page_views where v_since is null or visited_at >= v_since),1)
+    end,
+    'daily',coalesce((
+      select jsonb_agg(jsonb_build_object('day',d.day,'visitors',coalesce(v.visitors,0),'views',coalesce(v.views,0),'signups',coalesce(s.signups,0)) order by d.day)
+      from generate_series(
+        (current_date - (case when coalesce(p_days,30)=0 then 29 else least(coalesce(p_days,30)-1,89) end))::date,
+        current_date,
+        interval '1 day'
+      ) as d(day)
+      left join (
+        select visited_at::date as day,count(distinct visitor_id) as visitors,count(*) as views
+        from public.tn_invite_page_views
+        where visited_at >= current_date - (case when coalesce(p_days,30)=0 then 29 else least(coalesce(p_days,30)-1,89) end)
+        group by visited_at::date
+      ) v on v.day=d.day::date
+      left join (
+        select signed_up_at::date as day,count(*) as signups
+        from public.tn_invite_signups
+        where signed_up_at >= current_date - (case when coalesce(p_days,30)=0 then 29 else least(coalesce(p_days,30)-1,89) end)
+        group by signed_up_at::date
+      ) s on s.day=d.day::date
+    ),'[]'::jsonb)
+  ) into v_result;
+  return v_result;
+end;
+$$;
+revoke all on function public.tn_get_invite_metrics(integer) from public,anon;
+grant execute on function public.tn_get_invite_metrics(integer) to authenticated;
