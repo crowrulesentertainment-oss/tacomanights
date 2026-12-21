@@ -41,7 +41,7 @@ body{background:radial-gradient(ellipse at 50% 45%,#18202c 0,#080b12 55%,#030407
 #final h2{font-size:clamp(23px,4vw,48px);letter-spacing:.12em;color:#f04a60;margin:16px 0 28px}
 #final p{font-size:clamp(12px,1.6vw,18px);letter-spacing:.13em;line-height:1.9;text-transform:uppercase;color:#e7e8ed;margin:0}
 #final .rule{width:90px;height:2px;background:var(--red);margin:24px auto;box-shadow:0 0 22px var(--red)}
-#controls{position:absolute;z-index:10;left:5%;right:5%;bottom:5%;display:flex;align-items:center;gap:14px}
+#controls{display:none!important}
 button{border:1px solid rgba(255,255,255,.35);background:rgba(5,7,11,.66);color:white;padding:12px 18px;letter-spacing:.14em;text-transform:uppercase;font-size:10px;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
 button:hover{border-color:#ef4058;background:rgba(201,35,59,.2)}
 #start{position:absolute;z-index:20;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;background:linear-gradient(rgba(3,5,9,.54),rgba(3,5,9,.82)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=88') center/cover}
@@ -63,7 +63,7 @@ button:hover{border-color:#ef4058;background:rgba(201,35,59,.2)}
  <section id="content"><div class="kicker" id="kicker"></div><div class="headline" id="headline"></div><div class="sub" id="sub"></div><div class="redline"></div></section>
  <div id="hint">A new season is coming</div>
  <section id="final"><div class="overline">The next chapter starts here</div><h1>TACOMA<br>NIGHTS</h1><div class="overline">Season Two</div><h2>JANUARY 15, 2027</h2><div class="rule"></div><p>Watch on CrowRules TV YouTube<br>and the Tacoma Nights website</p></section>
- <div id="controls" hidden><button id="pause">Pause</button><button id="sound">Enable sound</button><div id="progress"><div id="bar"></div></div><div id="time">00:00 / 00:00</div><button id="replay">Replay</button></div>
+ <div id="controls" hidden aria-hidden="true"><button id="pause" tabindex="-1">Pause</button><button id="sound" tabindex="-1">Enable sound</button><div id="progress"><div id="bar"></div></div><div id="time">00:00 / 00:00</div><button id="replay" tabindex="-1">Replay</button></div>
  <div id="start"><div class="overline" style="letter-spacing:.4em;color:#f0a0aa;font-size:11px">Official Season 2 Trailer</div><h1>TACOMA<br>NIGHTS</h1><p>One city. Countless stories.<br>A new season begins January 15, 2027.</p><button id="begin">Play trailer</button><p style="font-size:9px;opacity:.65;letter-spacing:.12em">Sound on · Best experienced full screen</p></div>
  <audio id="music" preload="auto" playsinline><source src="https://crowrulesentertainment-oss.github.io/tacomanights/nights.mp3" type="audio/mpeg"></audio>
 </main>
