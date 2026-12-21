@@ -120,7 +120,7 @@ h1 em{font-style:normal;color:var(--ice)}
 </head>
 <body>
 <main id="stage" aria-label="The People's Perspective broadcast overlay">
- <section id="people-intro" aria-hidden="true" aria-label="People's Perspective opening sequence">
+ <section id="people-intro" class="active" aria-hidden="false" aria-label="People's Perspective opening sequence">
   <div class="people-intro-scenes" aria-hidden="true">
    <div class="people-intro-scene on"></div><div class="people-intro-scene"></div><div class="people-intro-scene"></div><div class="people-intro-scene"></div><div class="people-intro-scene"></div>
   </div>
@@ -204,7 +204,7 @@ h1 em{font-style:normal;color:var(--ice)}
  const openingFill=document.getElementById('people-intro-progress-fill');
  const openingStatus=document.getElementById('people-intro-status');
  const openingScenes=[...document.querySelectorAll('.people-intro-scene')];
- let openingFrame=0,openingSceneTimer=0,openingRunning=false,openingEnding=false,openingStartedAt=0;
+ let openingFrame=0,openingSceneTimer=0,openingRunning=false,openingEnding=false,openingFallbackTimer=0;
  function setOpeningScene(n){openingScenes.forEach((el,i)=>el.classList.toggle('on',i===n));}
  function openingProgress(){
   if(!openingRunning)return;
@@ -216,12 +216,12 @@ h1 em{font-style:normal;color:var(--ice)}
  }
  function endOpening(){
   if(openingEnding)return;openingEnding=true;openingRunning=false;
-  cancelAnimationFrame(openingFrame);clearInterval(openingSceneTimer);openingFill.style.width='100%';
+  cancelAnimationFrame(openingFrame);clearInterval(openingSceneTimer);clearTimeout(openingFallbackTimer);openingFill.style.width='100%';
   opening.classList.add('fade-out');opening.setAttribute('aria-hidden','true');
   setTimeout(()=>{opening.classList.remove('active','fade-out','needs-tap');openingFill.style.width='0%';openingEnding=false;},1400);
  }
  function launchOpening(){
-  openingEnding=false;openingRunning=true;opening.classList.remove('fade-out','needs-tap','active');
+  openingEnding=false;openingRunning=true;clearTimeout(openingFallbackTimer);opening.classList.remove('fade-out','needs-tap','active');
   void opening.offsetWidth;opening.classList.add('active');opening.setAttribute('aria-hidden','false');
   setOpeningScene(0);clearInterval(openingSceneTimer);
   const duration=Number.isFinite(openingAudio.duration)&&openingAudio.duration>0?openingAudio.duration:40;
@@ -243,9 +243,9 @@ h1 em{font-style:normal;color:var(--ice)}
   catch(e){openingStatus.textContent='AUDIO COULD NOT START · CHECK PEOPLE.MP3';}
  });
  openingAudio.addEventListener('ended',endOpening);
- openingAudio.addEventListener('error',()=>{openingStatus.textContent='INTRO AUDIO UNAVAILABLE · CHECK PEOPLE.MP3';});
+ openingAudio.addEventListener('error',()=>{openingStatus.textContent='MUSIC UNAVAILABLE · VISUAL INTRO CONTINUES';opening.classList.add('needs-tap');openingFallbackTimer=setTimeout(endOpening,40000);});
  openingAudio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(openingAudio.duration))openingStatus.textContent='FULL INTRO · '+Math.ceil(openingAudio.duration)+' SECONDS';});
- window.addEventListener('pageshow',()=>startPeopleOpening());
+ window.addEventListener('pageshow',()=>startPeopleOpening());\n // Start once the document is ready as a fallback for embedded browser sources that miss pageshow.\n if(document.readyState==='complete'||document.readyState==='interactive')startPeopleOpening();else document.addEventListener('DOMContentLoaded',startPeopleOpening,{once:true});
 })();
 </script>
 </body>
