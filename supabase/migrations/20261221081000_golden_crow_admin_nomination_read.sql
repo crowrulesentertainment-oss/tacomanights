@@ -1,0 +1,3 @@
+drop policy if exists golden_crow_admin_read_all_nominations on public.community_golden_crow_nominations;
+create policy golden_crow_admin_read_all_nominations on public.community_golden_crow_nominations
+ for select to authenticated using(public.tn_is_admin());
