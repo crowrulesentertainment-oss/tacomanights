@@ -98,12 +98,39 @@
 .data-disclaimer{margin-top:16px;padding:13px 16px;border:1px solid #ffffff18;border-radius:8px;color:#9eb2c0;font-size:.76rem;line-height:1.65}
 @media(max-width:760px){.weather-intelligence{grid-template-columns:1fr}.hourly-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:460px){.intel-panel{padding:18px 14px}.hourly-grid{gap:5px}.hour-card{padding:10px 4px}.hour-card .hour-icon{font-size:1.3rem}.hour-card strong{font-size:1rem}.week-at-glance{gap:6px}.glance-stat{padding:11px 8px}.glance-stat strong{font-size:1.1rem}}
+
+/* FULL-PAGE WEATHER ATMOSPHERE */
+.weather-fx-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:.68;mix-blend-mode:screen}
+.site-header,main,.site-foot{position:relative;z-index:5}
+main>section{isolation:isolate}
+.forecast-hero,.live-weather,.facts,.section,.host-section,.closing{transition:background-color 1.2s ease,filter 1.2s ease}
+body.weather-rain{--sky:#8ed8f0}
+body.weather-snow{--sky:#d9efff}
+body.weather-sun{--sky:#ffd58b}
+body.weather-storm{--sky:#a9b7d4}
+body.weather-cloud{--sky:#b8d0df}
+body.weather-rain .forecast-hero{background-image:linear-gradient(90deg,#06111bf2 0%,#07111ad9 48%,#07111a70 100%),linear-gradient(0deg,#08111b 0%,transparent 65%),url('https://images.unsplash.com/photo-1519692933481-e162a57d6721?auto=format&fit=crop&w=2200&q=85')}
+body.weather-snow .forecast-hero{background-image:linear-gradient(90deg,#07111bf2 0%,#07111ac9 48%,#07111a55 100%),linear-gradient(0deg,#08111b 0%,transparent 65%),url('https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=2200&q=85')}
+body.weather-sun .forecast-hero{background-image:linear-gradient(90deg,#07111bf2 0%,#07111abf 48%,#07111a35 100%),linear-gradient(0deg,#08111b 0%,transparent 65%),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85')}
+body.weather-storm .forecast-hero{background-image:linear-gradient(90deg,#050b16f5 0%,#091323df 48%,#08111a65 100%),linear-gradient(0deg,#08111b 0%,transparent 65%),url('https://images.unsplash.com/photo-1605727216801-e27ce1d0cc28?auto=format&fit=crop&w=2200&q=85')}
+body.weather-cloud .forecast-hero{background-image:linear-gradient(90deg,#07111bf2 0%,#07111acb 48%,#07111a55 100%),linear-gradient(0deg,#08111b 0%,transparent 65%),url('https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=2200&q=85')}
+.weather-condition-banner{display:flex;align-items:center;gap:12px;margin-top:16px;padding:11px 15px;width:max-content;max-width:100%;border:1px solid #ffffff30;border-radius:999px;background:#071522a8;backdrop-filter:blur(10px);color:#eaf7ff;font-size:.76rem;letter-spacing:.08em;font-weight:800}
+.weather-condition-banner .condition-dot{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 14px var(--sky);animation:weatherPulse 2s ease-in-out infinite}
+@keyframes weatherPulse{50%{opacity:.45;transform:scale(.72);box-shadow:0 0 3px var(--sky)}}
+.forecast-day .symbol{animation:weatherFloat 4s ease-in-out infinite;transform-origin:center}
+.forecast-day:nth-child(2n) .symbol{animation-delay:-1.4s}
+.forecast-day:nth-child(3n) .symbol{animation-delay:-2.6s}
+@keyframes weatherFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.live-weather:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:linear-gradient(115deg,transparent 15%,#75d5ee12 45%,transparent 75%);background-size:220% 100%;animation:weatherSheen 14s linear infinite}
+@keyframes weatherSheen{to{background-position:-220% 0}}
+@media(prefers-reduced-motion:reduce){.weather-fx-canvas{display:none}.forecast-day .symbol,.weather-condition-banner .condition-dot,.live-weather:before{animation:none!important}.forecast-day,.forecast-hero,.live-weather{transition:none}}
+
 </style>
 </head>
-<body><a class="skip-link" href="#main-content">Skip to content</a><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas>
+<body><a class="skip-link" href="#main-content">Skip to content</a><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><canvas id="weather-fx" class="weather-fx-canvas" aria-hidden="true"></canvas>
 <header class="site-header"><div class="wrap nav"><a class="brand" href="../index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="../index.html#shows">Shows</a><a href="../schedule.html">Schedule</a><a href="../segments.html">Segments</a><a href="../episodes.html">Episodes</a><a href="../community.html">Community</a><a href="../partners.html">Partners</a><a href="../about.html">About</a><a class="nav-cta" href="../community.html">Get involved ↗</a></nav></div></header>
 <main id="main-content">
-<section class="forecast-hero"><div class="hero-inner"><p class="eyebrow">TACOMA NIGHTS PRESENTS · THE WEEK AHEAD</p><p class="hero-location">TACOMA · PIERCE COUNTY · THE SOUTH SOUND</p><h1>FORECAST<br><em>OF THE WEEK.</em></h1><p class="hero-deck">A clear-eyed look at the weather shaping our week — from the first commute to the weekend plans. Know what may be ahead and make the most of the days in front of you.</p><div class="host"><span class="host-mark">TP</span><span><small>HOSTED BY</small><strong>Triton Peterson</strong></span></div><div class="actions"><a class="btn btn-primary" href="#live-outlook">VIEW THE LIVE 7-DAY FORECAST ↓</a><a class="btn btn-outline" href="../segments.html">ALL TACOMA NIGHTS SEGMENTS</a></div></div></section>
+<section class="forecast-hero"><div class="hero-inner"><p class="eyebrow">TACOMA NIGHTS PRESENTS · THE WEEK AHEAD</p><p class="hero-location">TACOMA · PIERCE COUNTY · THE SOUTH SOUND</p><h1>FORECAST<br><em>OF THE WEEK.</em></h1><p class="hero-deck">A clear-eyed look at the weather shaping our week — from the first commute to the weekend plans. Know what may be ahead and make the most of the days in front of you.</p><div class="host"><span class="host-mark">TP</span><span><small>HOSTED BY</small><strong>Triton Peterson</strong></span></div><div class="weather-condition-banner" id="weather-condition-banner"><span class="condition-dot"></span><span id="weather-condition-label">SOUTH SOUND WEATHER · LIVE CONDITIONS</span></div><div class="actions"><a class="btn btn-primary" href="#live-outlook">VIEW THE LIVE 7-DAY FORECAST ↓</a><a class="btn btn-outline" href="../segments.html">ALL TACOMA NIGHTS SEGMENTS</a></div></div></section>
 <section class="facts"><div><small>OUR COVERAGE</small><strong>South Sound</strong><span>Tacoma · Pierce County · 253</span></div><div><small>YOUR HOST</small><strong>Triton Peterson</strong><span>Forecast of the Week</span></div><div><small>THE MISSION</small><strong>Plan with confidence</strong><span>Weather · Conditions · Community</span></div></section>
 <section class="live-weather" id="live-outlook" aria-labelledby="live-title"><div class="section-inner">
  <div class="live-head"><div><p class="eyebrow">OFFICIAL LIVE DATA · NATIONAL WEATHER SERVICE</p><h2 id="live-title">THE LATEST OUTLOOK.</h2><p class="live-status" id="weather-status" role="status" aria-live="polite">Finding your location…</p></div><div class="actions"><button class="refresh-btn" id="locate-weather" type="button">◎ USE MY LOCATION</button><button class="refresh-btn" id="refresh-weather" type="button">↻ REFRESH FORECAST</button></div></div><form id="location-form" class="location-form" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px" role="search"><label for="location-query" class="eyebrow" style="align-self:center">FORECAST FOR</label><input id="location-query" name="location" type="search" placeholder="Enter city, state or ZIP code" autocomplete="postal-code" required style="flex:1;min-width:220px;padding:13px 15px;border-radius:5px;border:1px solid #ffffff45;background:#101d29;color:#fff;font:inherit"><button class="refresh-btn" type="submit">FIND WEATHER</button></form>
@@ -127,6 +154,24 @@
 <script>
 (() => {
  const headers={Accept:'application/geo+json'};
+ const fxCanvas=document.getElementById('weather-fx'),fxCtx=fxCanvas?.getContext('2d'),conditionLabel=document.getElementById('weather-condition-label');
+ let fxMode='cloud',fxParticles=[],fxWidth=0,fxHeight=0,fxFrame=0,fxLast=0;
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resizeWeatherFx(){if(!fxCanvas||!fxCtx)return;const dpr=Math.min(devicePixelRatio||1,2);fxWidth=innerWidth;fxHeight=innerHeight;fxCanvas.width=Math.round(fxWidth*dpr);fxCanvas.height=Math.round(fxHeight*dpr);fxCanvas.style.width=fxWidth+'px';fxCanvas.style.height=fxHeight+'px';fxCtx.setTransform(dpr,0,0,dpr,0,0);seedWeatherFx();}
+ function seedWeatherFx(){const count=fxMode==='rain'?Math.min(180,Math.round(fxWidth/5)):fxMode==='snow'?Math.min(95,Math.round(fxWidth/10)):fxMode==='storm'?Math.min(210,Math.round(fxWidth/4)):fxMode==='sun'?Math.min(65,Math.round(fxWidth/14)):Math.min(38,Math.round(fxWidth/24));fxParticles=Array.from({length:count},()=>({x:Math.random()*fxWidth,y:Math.random()*fxHeight,z:.35+Math.random()*.9,v:.7+Math.random()*2.2,r:1+Math.random()*2.2,w:Math.random()*Math.PI*2}));}
+ function setWeatherAtmosphere(text){const t=(text||'').toLowerCase();fxMode=/thunder|storm|lightning/.test(t)?'storm':/snow|flurr|sleet|ice/.test(t)?'snow':/rain|shower|drizzle/.test(t)?'rain':/sunny|clear/.test(t)?'sun':/cloud|overcast|fog|mist/.test(t)?'cloud':'cloud';document.body.classList.remove('weather-rain','weather-snow','weather-sun','weather-storm','weather-cloud');document.body.classList.add('weather-'+fxMode);if(conditionLabel)conditionLabel.textContent=(text||'South Sound conditions').toUpperCase()+' · LIVE WEATHER';seedWeatherFx();}
+ function drawWeatherFx(now){if(!fxCtx||reducedMotion)return;const dt=Math.min((now-fxLast)/16.67||1,2);fxLast=now;fxCtx.clearRect(0,0,fxWidth,fxHeight);
+  if(fxMode==='storm'&&Math.random()<.008){fxCtx.fillStyle='rgba(190,220,255,.12)';fxCtx.fillRect(0,0,fxWidth,fxHeight);}
+  for(const p of fxParticles){p.w+=.012*dt;
+   if(fxMode==='rain'||fxMode==='storm'){const len=(fxMode==='storm'?18:12)*p.z;fxCtx.strokeStyle=fxMode==='storm'?'rgba(180,215,245,.38)':'rgba(151,211,239,.32)';fxCtx.lineWidth=p.z;fxCtx.beginPath();fxCtx.moveTo(p.x,p.y);fxCtx.lineTo(p.x-4*p.z,p.y+len);fxCtx.stroke();p.x-=1.8*p.z*dt;p.y+=(8+p.v*3)*p.z*dt;}
+   else if(fxMode==='snow'){fxCtx.fillStyle='rgba(240,249,255,'+(.3+p.z*.45)+')';fxCtx.beginPath();fxCtx.arc(p.x,p.y,p.r*p.z,0,Math.PI*2);fxCtx.fill();p.x+=Math.sin(p.w)*.8*p.z*dt;p.y+=(.6+p.v*.65)*p.z*dt;}
+   else if(fxMode==='sun'){fxCtx.fillStyle='rgba(255,211,132,'+(.12+p.z*.2)+')';fxCtx.beginPath();fxCtx.arc(p.x,p.y,p.r*2.2*p.z,0,Math.PI*2);fxCtx.fill();p.x+=Math.sin(p.w)*.28*dt;p.y-=.22*p.z*dt;}
+   else{fxCtx.fillStyle='rgba(195,220,236,.16)';fxCtx.beginPath();fxCtx.arc(p.x,p.y,p.r*2.5*p.z,0,Math.PI*2);fxCtx.fill();p.x+=.25*p.z*dt;p.y+=.12*p.z*dt;}
+   if(p.y>fxHeight+25){p.y=-20;p.x=Math.random()*fxWidth;}if(p.y< -25){p.y=fxHeight+20;p.x=Math.random()*fxWidth;}if(p.x>fxWidth+20)p.x=-20;if(p.x< -20)p.x=fxWidth+20;
+  }fxFrame=requestAnimationFrame(drawWeatherFx);
+ }
+ if(fxCanvas&&fxCtx&&!reducedMotion){resizeWeatherFx();addEventListener('resize',resizeWeatherFx,{passive:true});fxFrame=requestAnimationFrame(drawWeatherFx);}
+
  const grid=document.getElementById('forecast-grid'),hourlyGrid=document.getElementById('hourly-grid'),weekGlance=document.getElementById('week-at-glance'),status=document.getElementById('weather-status'),meta=document.getElementById('weather-meta'),alerts=document.getElementById('alerts-content'),refresh=document.getElementById('refresh-weather'),locate=document.getElementById('locate-weather'),form=document.getElementById('location-form'),query=document.getElementById('location-query'),alertTitle=document.getElementById('alerts-title');
  let loading=false,current={lat:47.2529,lon:-122.4443,name:'Tacoma, Washington'},autoRefresh;
  const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -142,6 +187,7 @@
    const periods=forecast.properties.periods||[];if(!periods.length)throw new Error('No forecast periods were returned.');
    const grouped=new Map();periods.forEach(x=>{const key=dateKey(x.startTime,tz);if(!grouped.has(key))grouped.set(key,{date:x.startTime,periods:[]});grouped.get(key).periods.push(x);});
    const days=[...grouped.values()].slice(0,7);
+   setWeatherAtmosphere(periods[0]?.shortForecast||days[0]?.periods?.[0]?.shortForecast||'Cloudy conditions');
    grid.innerHTML=days.map((day,index)=>{const d=day.periods.find(x=>x.isDaytime)||day.periods[0],n=day.periods.find(x=>!x.isDaytime),hi=day.periods.filter(x=>x.isDaytime&&Number.isFinite(x.temperature)).map(x=>x.temperature).sort((a,b)=>b-a)[0],lo=day.periods.filter(x=>!x.isDaytime&&Number.isFinite(x.temperature)).map(x=>x.temperature).sort((a,b)=>a-b)[0],pop=Math.max(...day.periods.map(x=>x.probabilityOfPrecipitation?.value??0)),wind=d.windSpeed||'—',humidity=d.relativeHumidity?.value;return '<article class="forecast-day"><div class="day">'+(index===0?'TODAY · ':'')+safe(dateLabel(day.date,tz))+'</div><div class="symbol" aria-hidden="true">'+iconFor(d.shortForecast)+'</div><h3>'+safe(d.shortForecast||'Forecast')+'</h3><div class="temps">'+(hi??'—')+'° <small>HIGH</small></div><p>Night low: <strong>'+(lo??'—')+'°F</strong></p><div class="day-metrics"><div class="day-metric">RAIN CHANCE<strong>'+pop+'%</strong></div><div class="day-metric">WIND<strong>'+safe(wind)+' '+safe(d.windDirection||'')+'</strong></div><div class="day-metric">HUMIDITY<strong>'+(humidity==null?'—':Math.round(humidity)+'%')+'</strong></div><div class="day-metric">NIGHT<strong>'+safe(n?.shortForecast||'—')+'</strong></div></div><p>'+safe(d.detailedForecast||d.shortForecast||'See official forecast.')+'</p></article>';}).join('');
    const nextHours=(hourly.properties.periods||[]).slice(0,10);
    hourlyGrid.innerHTML=nextHours.length?nextHours.map(h=>'<article class="hour-card"><time>'+safe(new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric'}).format(new Date(h.startTime)))+'</time><div class="hour-icon" aria-hidden="true">'+iconFor(h.shortForecast)+'</div><strong>'+h.temperature+'°</strong><small>'+safe(h.shortForecast||'')+'<br>Rain '+(h.probabilityOfPrecipitation?.value??'—')+'%</small></article>').join(''):'<p class="alert-empty">Hourly forecast unavailable for this location.</p>';
