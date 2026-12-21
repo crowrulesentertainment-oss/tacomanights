@@ -70,10 +70,76 @@ h1 em{font-style:normal;color:var(--ice)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .grain{position:absolute;inset:0;pointer-events:none;opacity:.08;z-index:4;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* PEOPLE'S PERSPECTIVE — full-song cinematic opening */
+#people-intro{position:absolute;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:#030a11;color:#fff;opacity:0;visibility:hidden;pointer-events:none}
+#people-intro.active{opacity:1;visibility:visible;pointer-events:auto}
+#people-intro.fade-out{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.35s ease,visibility 0s 1.35s}
+.people-intro-scenes{position:absolute;inset:0;overflow:hidden;background:#071521}
+.people-intro-scene{position:absolute;inset:-5%;background-size:cover;background-position:center;opacity:0;transform:scale(1.13);filter:saturate(.82) contrast(1.08) brightness(.62);transition:opacity 1.8s ease,transform 8s ease}
+.people-intro-scene.on{opacity:1;transform:scale(1.02)}
+.people-intro-scene:nth-child(1){background-image:url("https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2200&q=85")}
+.people-intro-scene:nth-child(2){background-image:url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2200&q=85")}
+.people-intro-scene:nth-child(3){background-image:url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=85")}
+.people-intro-scene:nth-child(4){background-image:url("https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=2200&q=85")}
+.people-intro-scene:nth-child(5){background-image:url("https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2200&q=85")}
+.people-intro-scenes:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,8,14,.7),rgba(2,8,14,.16) 50%,rgba(2,8,14,.7)),linear-gradient(0deg,rgba(2,8,14,.88),transparent 48%,rgba(2,8,14,.38))}
+.people-intro-vignette{position:absolute;inset:0;box-shadow:inset 0 0 220px 65px #02060b;z-index:1;pointer-events:none}
+.people-intro-frame{position:absolute;inset:76px 105px;border-top:1px solid #9ce8ff88;border-bottom:1px solid #9ce8ff88;z-index:3;opacity:0;transform:scaleX(.2)}
+#people-intro.active .people-intro-frame{animation:people-frame-in 1.1s .15s ease forwards}
+.people-intro-content{position:relative;z-index:4;width:1500px;text-align:center;padding:35px}
+.people-intro-kicker{display:inline-block;padding:12px 25px;border:1px solid #9ce8ff88;background:#06152199;color:#b8f0ff;font-size:15px;font-weight:900;letter-spacing:8px;opacity:0;transform:translateY(18px)}
+.people-intro-title{font-size:145px;line-height:.84;letter-spacing:-8px;font-weight:950;text-transform:uppercase;margin:40px 0 28px;text-shadow:0 12px 65px #000;opacity:0;transform:translateY(32px) scale(.94);clip-path:inset(0 0 100% 0)}
+.people-intro-title span{display:block;color:#9ce8ff}
+.people-intro-rule{width:0;height:3px;margin:0 auto;background:linear-gradient(90deg,#45c9ee,#fff,#45c9ee);box-shadow:0 0 25px #45c9ee}
+.people-intro-sub{display:inline-block;margin-top:24px;padding:13px 24px;border-top:1px solid #9ce8ff99;border-bottom:1px solid #9ce8ff99;color:#f3fbff;font-size:22px;font-weight:900;letter-spacing:7px;opacity:0;transform:translateY(14px)}
+.people-intro-host{margin-top:36px;color:#c8e9f5;font-size:14px;font-weight:800;letter-spacing:5px;opacity:0;transform:translateY(12px)}
+.people-intro-final{margin-top:18px;color:#9ce8ff;font-size:12px;letter-spacing:5px;opacity:0;transform:translateY(12px)}
+#people-intro.active .people-intro-kicker{animation:people-rise .8s .35s ease forwards}
+#people-intro.active .people-intro-title{animation:people-title-in 1.25s 1.05s cubic-bezier(.2,.8,.2,1) forwards}
+#people-intro.active .people-intro-rule{animation:people-rule .75s 2.05s ease forwards}
+#people-intro.active .people-intro-sub{animation:people-rise .8s 2.35s ease forwards}
+#people-intro.active .people-intro-host{animation:people-rise .8s 3.05s ease forwards}
+#people-intro.active .people-intro-final{animation:people-rise .8s 3.75s ease forwards}
+.people-intro-side{position:absolute;z-index:4;top:50%;color:#d9f5ff;font-size:12px;letter-spacing:5px;font-weight:900;writing-mode:vertical-rl;opacity:.0}
+.people-intro-side.left{left:48px;transform:translateY(-50%) rotate(180deg)}
+.people-intro-side.right{right:48px;transform:translateY(-50%)}
+#people-intro.active .people-intro-side{animation:people-rise .9s 2.8s ease forwards}
+.people-intro-progress{position:absolute;z-index:6;left:105px;right:105px;bottom:54px;height:3px;background:#ffffff35}
+.people-intro-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#45c9ee,#fff);box-shadow:0 0 15px #45c9ee}
+.people-intro-status{position:absolute;z-index:6;right:108px;bottom:68px;color:#d8f4ff;font-size:9px;letter-spacing:3px}
+.people-intro-play{display:none;position:absolute;z-index:10;left:50%;bottom:100px;transform:translateX(-50%);padding:15px 24px;border:1px solid #9ce8ff;background:#061521ee;color:#fff;font-weight:900;letter-spacing:2px;cursor:pointer}
+#people-intro.needs-tap .people-intro-play{display:block}
+@keyframes people-rise{to{opacity:1;transform:translateY(0)}}
+@keyframes people-title-in{to{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0)}}
+@keyframes people-rule{to{width:180px}}
+@keyframes people-frame-in{to{opacity:1;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#people-intro.active *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;clip-path:none!important}}
+
 </style>
 </head>
 <body>
 <main id="stage" aria-label="The People's Perspective broadcast overlay">
+ <section id="people-intro" aria-hidden="true" aria-label="People's Perspective opening sequence">
+  <div class="people-intro-scenes" aria-hidden="true">
+   <div class="people-intro-scene on"></div><div class="people-intro-scene"></div><div class="people-intro-scene"></div><div class="people-intro-scene"></div><div class="people-intro-scene"></div>
+  </div>
+  <div class="people-intro-vignette"></div><div class="people-intro-frame"></div>
+  <div class="people-intro-side left">EVERY PERSON · EVERY STORY · EVERY VOICE</div>
+  <div class="people-intro-side right">TACOMA · PIERCE COUNTY · THE 253</div>
+  <div class="people-intro-content">
+   <div class="people-intro-kicker">TACOMA NIGHTS PRESENTS · A COMMUNITY ORIGINAL</div>
+   <div class="people-intro-title">PEOPLE'S <span>PERSPECTIVE</span></div>
+   <div class="people-intro-rule"></div>
+   <div class="people-intro-sub">REAL PEOPLE. REAL STORIES. REAL PERSPECTIVES.</div>
+   <div class="people-intro-host">HOSTED BY JONATHAN RIEHLE</div>
+   <div class="people-intro-final">EVERY VOICE MATTERS · EVERY STORY COUNTS</div>
+  </div>
+  <div class="people-intro-status" id="people-intro-status">EVERY VOICE MATTERS · EVERY STORY COUNTS</div>
+  <div class="people-intro-progress"><i id="people-intro-progress-fill"></i></div>
+  <button class="people-intro-play" id="people-intro-play" type="button">▶ PLAY PEOPLE'S PERSPECTIVE INTRO</button>
+ </section>
+ <audio id="people-intro-audio" preload="auto" src="https://crowrulesentertainment-oss.github.io/tacomanights/people.mp3"></audio>
  <section class="panel left">
   <div class="topline"><div class="brand">TACOMA <span>NIGHTS</span></div><div class="live-tag">TACOMA • PIERCE COUNTY • 253</div></div>
   <div class="kicker">Tacoma Nights • Community conversations</div>
@@ -130,6 +196,56 @@ h1 em{font-style:normal;color:var(--ice)}
  function animateProgress(now){const elapsed=(now-progressStart)%9000;photoCard.style.setProperty('--progress',elapsed/9000);requestAnimationFrame(animateProgress)}
  requestAnimationFrame(animateProgress);
  setInterval(nextSlide,9000);setInterval(nextQuestion,7500);
+
+ // Full-song opening: audio duration controls the sequence; ended event closes it.
+ const opening=document.getElementById('people-intro');
+ const openingAudio=document.getElementById('people-intro-audio');
+ const openingPlay=document.getElementById('people-intro-play');
+ const openingFill=document.getElementById('people-intro-progress-fill');
+ const openingStatus=document.getElementById('people-intro-status');
+ const openingScenes=[...document.querySelectorAll('.people-intro-scene')];
+ let openingFrame=0,openingSceneTimer=0,openingRunning=false,openingEnding=false,openingStartedAt=0;
+ function setOpeningScene(n){openingScenes.forEach((el,i)=>el.classList.toggle('on',i===n));}
+ function openingProgress(){
+  if(!openingRunning)return;
+  const duration=Number.isFinite(openingAudio.duration)&&openingAudio.duration>0?openingAudio.duration:0;
+  const current=Number.isFinite(openingAudio.currentTime)?openingAudio.currentTime:0;
+  openingFill.style.width=(duration?Math.min(100,current/duration*100):0)+'%';
+  if(duration)openingStatus.textContent='PEOPLE’S PERSPECTIVE · '+Math.floor(current)+' / '+Math.ceil(duration)+' SEC';
+  openingFrame=requestAnimationFrame(openingProgress);
+ }
+ function endOpening(){
+  if(openingEnding)return;openingEnding=true;openingRunning=false;
+  cancelAnimationFrame(openingFrame);clearInterval(openingSceneTimer);openingFill.style.width='100%';
+  opening.classList.add('fade-out');opening.setAttribute('aria-hidden','true');
+  setTimeout(()=>{opening.classList.remove('active','fade-out','needs-tap');openingFill.style.width='0%';openingEnding=false;},1400);
+ }
+ function launchOpening(){
+  openingEnding=false;openingRunning=true;opening.classList.remove('fade-out','needs-tap','active');
+  void opening.offsetWidth;opening.classList.add('active');opening.setAttribute('aria-hidden','false');
+  setOpeningScene(0);clearInterval(openingSceneTimer);
+  const duration=Number.isFinite(openingAudio.duration)&&openingAudio.duration>0?openingAudio.duration:40;
+  const interval=Math.max(3000,duration*1000/openingScenes.length);
+  let scene=0;openingSceneTimer=setInterval(()=>{scene=(scene+1)%openingScenes.length;setOpeningScene(scene);},interval);
+  openingStatus.textContent='EVERY VOICE MATTERS · EVERY STORY COUNTS';
+  cancelAnimationFrame(openingFrame);openingFrame=requestAnimationFrame(openingProgress);
+ }
+ async function startPeopleOpening(){
+  openingRunning=false;openingEnding=false;clearInterval(openingSceneTimer);cancelAnimationFrame(openingFrame);
+  openingAudio.pause();try{openingAudio.currentTime=0;}catch(e){}
+  openingFill.style.width='0%';opening.classList.remove('active','fade-out','needs-tap');
+  launchOpening();
+  try{await openingAudio.play();opening.classList.remove('needs-tap');}
+  catch(e){opening.classList.add('needs-tap');openingStatus.textContent='TAP TO START THE MUSIC';}
+ }
+ openingPlay.addEventListener('click',async()=>{
+  try{await openingAudio.play();opening.classList.remove('needs-tap');}
+  catch(e){openingStatus.textContent='AUDIO COULD NOT START · CHECK PEOPLE.MP3';}
+ });
+ openingAudio.addEventListener('ended',endOpening);
+ openingAudio.addEventListener('error',()=>{openingStatus.textContent='INTRO AUDIO UNAVAILABLE · CHECK PEOPLE.MP3';});
+ openingAudio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(openingAudio.duration))openingStatus.textContent='FULL INTRO · '+Math.ceil(openingAudio.duration)+' SECONDS';});
+ window.addEventListener('pageshow',()=>startPeopleOpening());
 })();
 </script>
 </body>
