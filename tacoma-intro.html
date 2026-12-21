@@ -38,7 +38,14 @@ h1 span{display:block;color:var(--red2)}
 .brand-title span{display:block;color:var(--red2)}
 .brand-rule{width:min(440px,48vw);height:2px;margin:34px auto 22px;background:linear-gradient(90deg,transparent,var(--red2),var(--gold),transparent);box-shadow:0 0 24px #c52d4b88}
 .brand-tag{color:#f0ece6;font-size:clamp(10px,1vw,16px);font-weight:700;letter-spacing:.38em;text-transform:uppercase}
-#presentCard{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at center,#1a1016 0%,#030407 68%);opacity:0;pointer-events:none;transition:opacity .7s ease}\n#presentCard.show{opacity:1}\n.present-eyebrow{color:var(--gold);font-size:clamp(9px,.8vw,13px);font-weight:800;letter-spacing:.55em;text-transform:uppercase}\n.present-name{margin:24px 0 0;font:900 clamp(58px,10vw,150px)/.78 "Barlow Condensed",sans-serif;letter-spacing:-.04em;text-transform:uppercase;text-shadow:0 0 65px #c52d4b55}\n.present-name span{display:block;color:var(--red2)}\n.present-divider{width:min(470px,52vw);height:2px;margin:35px auto 20px;background:linear-gradient(90deg,transparent,var(--red2),var(--gold),transparent);box-shadow:0 0 24px #c52d4b88}\n.present-caption{color:#fff;font-size:clamp(10px,1vw,15px);font-weight:700;letter-spacing:.65em;text-transform:uppercase}\n#endFade{position:absolute;inset:0;z-index:7;background:#020306;opacity:0;pointer-events:none}
+#presentCard{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at center,#1a1016 0%,#030407 68%);opacity:0;pointer-events:none;transition:opacity .7s ease}
+#presentCard.show{opacity:1}
+.present-eyebrow{color:var(--gold);font-size:clamp(9px,.8vw,13px);font-weight:800;letter-spacing:.55em;text-transform:uppercase}
+.present-name{margin:24px 0 0;font:900 clamp(58px,10vw,150px)/.78 "Barlow Condensed",sans-serif;letter-spacing:-.04em;text-transform:uppercase;text-shadow:0 0 65px #c52d4b55}
+.present-name span{display:block;color:var(--red2)}
+.present-divider{width:min(470px,52vw);height:2px;margin:35px auto 20px;background:linear-gradient(90deg,transparent,var(--red2),var(--gold),transparent);box-shadow:0 0 24px #c52d4b88}
+.present-caption{color:#fff;font-size:clamp(10px,1vw,15px);font-weight:700;letter-spacing:.65em;text-transform:uppercase}
+#endFade{position:absolute;inset:0;z-index:7;background:#020306;opacity:0;pointer-events:none}
 #endFade.show{animation:fadeEnd 2.2s ease forwards}
 #soundHint{position:absolute;z-index:12;right:clamp(20px,4vw,60px);bottom:clamp(28px,7vh,80px);color:#ffffff88;font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity 1s}
 #broadcast:hover #soundHint{opacity:.65}
@@ -66,7 +73,9 @@ h1 span{display:block;color:var(--red2)}
 h1{clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.7,0,.2,1)}
 #copy.show h1{clip-path:inset(0 0 0 0)}
 .subtitle{opacity:0;transform:translateY(12px);transition:opacity .6s .45s,transform .6s .45s}
-#copy.show .subtitle{opacity:1;transform:translateY(0)}\n#photoCredit{margin-top:58px;color:#ffffff8c;font-size:8px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity .5s .55s}\n#copy.show #photoCredit{opacity:1}
+#copy.show .subtitle{opacity:1;transform:translateY(0)}
+#photoCredit{margin-top:58px;color:#ffffff8c;font-size:8px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:opacity .5s .55s}
+#copy.show #photoCredit{opacity:1}
 @keyframes lightSweep{to{transform:translateX(120%)}}
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes brandOrbit{to{transform:rotate(-360deg)}}
@@ -83,7 +92,11 @@ h1{clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.7,0,.2,1)
 #musicState{position:absolute;z-index:13;left:clamp(24px,5vw,72px);bottom:clamp(28px,7vh,80px);color:#ffffff9c;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
 @keyframes pulseStart{50%{box-shadow:0 0 32px #c52d4b55;border-color:#f07888}}
 
-/* THEATRICAL CUT — widescreen optics, deep blacks, filmic movement */\n#timeline{position:absolute;z-index:14;left:clamp(24px,5vw,72px);right:clamp(24px,5vw,72px);bottom:clamp(20px,4.8vh,58px);height:2px;background:#ffffff25;overflow:hidden}\n#timelineFill{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--red2),var(--gold));box-shadow:0 0 12px #f0788888;transform:scaleX(0);transform-origin:left center;will-change:transform}\n#timeline:after{content:"";position:absolute;inset:-5px 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);opacity:.5;pointer-events:none}\n@media(prefers-reduced-motion:reduce){#timelineFill{transition:none}}
+/* THEATRICAL CUT — widescreen optics, deep blacks, filmic movement */
+#timeline{position:absolute;z-index:14;left:clamp(24px,5vw,72px);right:clamp(24px,5vw,72px);bottom:clamp(20px,4.8vh,58px);height:2px;background:#ffffff25;overflow:hidden}
+#timelineFill{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--red2),var(--gold));box-shadow:0 0 12px #f0788888;transform:scaleX(0);transform-origin:left center;will-change:transform}
+#timeline:after{content:"";position:absolute;inset:-5px 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);opacity:.5;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#timelineFill{transition:none}}
 #broadcast{background:#000}
 #shot{inset:-7%;filter:saturate(.72) contrast(1.18) brightness(.82);transform:scale(1.13);transition:filter 1.4s ease}
 #shot.enter{animation:theatricalPush var(--duration,7s) cubic-bezier(.12,.55,.2,1) both}
@@ -102,7 +115,9 @@ h1{font-size:clamp(72px,12.2vw,196px);line-height:.72;letter-spacing:-.045em;tex
 #ambient:after{width:48vw;height:48vw;left:-30vw;bottom:-32vw;border-color:#c52d4b18}
 #flare{background:linear-gradient(180deg,transparent 49.6%,rgba(255,224,177,.42) 50%,rgba(255,255,255,.1) 50.12%,transparent 50.7%);opacity:0;transition:opacity .35s}
 #flare.on{opacity:1}
-#presentCard:before{content:"";position:absolute;width:min(76vw,900px);aspect-ratio:1;border:1px solid #d9bd8620;border-radius:50%;box-shadow:0 0 0 5vw #d9bd8605,0 0 0 12vw #d9bd8603}\n.present-eyebrow,.present-name,.present-divider,.present-caption{position:relative;z-index:1}\n#brandReveal{background:radial-gradient(ellipse at center,#151016 0%,#050406 48%,#000 100%)}
+#presentCard:before{content:"";position:absolute;width:min(76vw,900px);aspect-ratio:1;border:1px solid #d9bd8620;border-radius:50%;box-shadow:0 0 0 5vw #d9bd8605,0 0 0 12vw #d9bd8603}
+.present-eyebrow,.present-name,.present-divider,.present-caption{position:relative;z-index:1}
+#brandReveal{background:radial-gradient(ellipse at center,#151016 0%,#050406 48%,#000 100%)}
 .brand-overline{letter-spacing:.62em;font-size:clamp(9px,.72vw,12px)}
 .brand-title{font-size:clamp(100px,20vw,330px);line-height:.68;letter-spacing:-.055em;text-shadow:0 0 100px #c52d4b50,0 16px 80px #000}
 .brand-rule{width:min(580px,58vw);height:1px;margin:42px auto 26px}
@@ -142,13 +157,15 @@ const shots=[
 {image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90",kicker:"The week ahead",title:"FORECAST",accent:"OF THE WEEK.",subtitle:"The latest outlook · Wherever you are"},
 {image:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2400&q=90",kicker:"The games. The moments. The conversation.",title:"THE WEEKLY",accent:"LINEUP.",subtitle:"Soda & Sports United"}
 ];
-// Scene cues are normalized to the actual track duration, so the full opening always follows the song.\nconst cues=[0,.085,.17,.355,.465,.575,.685,.795];
+// Scene cues are normalized to the actual track duration, so the full opening always follows the song.
+const cues=[0,.085,.17,.355,.465,.575,.685,.795];
 const audio=document.getElementById("themeAudio"),slate=document.getElementById("startSlate");
 const mark=document.getElementById("sceneNumber"),flare=document.getElementById("flare");
 const shot=document.getElementById("shot"),copy=document.getElementById("copy");
 const brand=document.getElementById("brandReveal"),present=document.getElementById("presentCard"),end=document.getElementById("endFade");
 const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle"),photoCredit=document.getElementById("photoCredit");
-let active=-1,playing=false,finished=false,raf=0,sceneTimer=0;\nconst timelineFill=document.getElementById("timelineFill");
+let active=-1,playing=false,finished=false,raf=0,sceneTimer=0;
+const timelineFill=document.getElementById("timelineFill");
 function scene(index){
 if(index===active||index<0||index>=shots.length)return;
 active=index;const s=shots[index];clearTimeout(sceneTimer);copy.classList.remove("show");shot.classList.add("out");flare.classList.add("on");
@@ -156,7 +173,8 @@ mark.textContent=String(index+1).padStart(2,"0")+" / 08";
 sceneTimer=setTimeout(()=>{
 if(!playing||active!==index)return;
 shot.style.backgroundImage='url("'+s.image+'")';shot.classList.remove("out");
-const nextCue=cues[index+1]??.91;\nshot.style.setProperty("--duration",Math.max(3,Math.min(14,audio.duration*(nextCue-cues[index]))*.92)+"s");
+const nextCue=cues[index+1]??.91;
+shot.style.setProperty("--duration",Math.max(3,Math.min(14,audio.duration*(nextCue-cues[index]))*.92)+"s");
 shot.classList.remove("enter");void shot.offsetWidth;shot.classList.add("enter");
 kicker.textContent=s.kicker;title.innerHTML=s.title+'<span>'+s.accent+'</span>';
 subtitle.textContent=s.subtitle;photoCredit.textContent=s.credit||"";copy.classList.add("show");setTimeout(()=>flare.classList.remove("on"),420);
@@ -164,7 +182,8 @@ subtitle.textContent=s.subtitle;photoCredit.textContent=s.credit||"";copy.classL
 }
 function frame(){
 if(!playing)return;
-const duration=audio.duration||0,progress=duration?Math.min(1,audio.currentTime/duration):0;\nif(timelineFill)timelineFill.style.transform=`scaleX(${progress})`;
+const duration=audio.duration||0,progress=duration?Math.min(1,audio.currentTime/duration):0;
+if(timelineFill)timelineFill.style.transform=`scaleX(${progress})`;
 let index=0;for(let i=0;i<cues.length;i++){if(progress>=cues[i])index=i;}
 if(index!==active)scene(index);
 if(progress>=.285&&progress<.385){present.classList.add("show");copy.classList.remove("show");shot.classList.add("out");}else if(progress>=.385){present.classList.remove("show");}
@@ -179,7 +198,8 @@ playing=true;slate.classList.add("hide");active=-1;finished=false;clearTimeout(s
 brand.classList.remove("show");present.classList.remove("show");end.classList.remove("show");cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
 }
 audio.addEventListener("ended",()=>{playing=false;finished=true;cancelAnimationFrame(raf);clearTimeout(sceneTimer);if(timelineFill)timelineFill.style.transform="scaleX(1)";brand.classList.add("show");present.classList.remove("show");end.classList.remove("show");});
-audio.addEventListener("error",()=>{document.getElementById("musicState").textContent="Unable to load nights.mp3 — check the audio path.";});\naudio.addEventListener("loadedmetadata",()=>{document.getElementById("musicState").textContent=`Original Tacoma Nights theme · ${Math.floor(audio.duration/60)}:${String(Math.floor(audio.duration%60)).padStart(2,"0")}`;});
+audio.addEventListener("error",()=>{document.getElementById("musicState").textContent="Unable to load nights.mp3 — check the audio path.";});
+audio.addEventListener("loadedmetadata",()=>{document.getElementById("musicState").textContent=`Original Tacoma Nights theme · ${Math.floor(audio.duration/60)}:${String(Math.floor(audio.duration%60)).padStart(2,"0")}`;});
 document.getElementById("startButton").addEventListener("click",start);
 document.getElementById("broadcast").addEventListener("click",e=>{if(!playing&&e.target!==document.getElementById("startButton"))start();});
 document.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!playing){e.preventDefault();start();}});
