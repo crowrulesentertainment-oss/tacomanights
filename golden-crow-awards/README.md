@@ -15,7 +15,6 @@ Home, About, Nominations, Voting, Award Show, Judges, Categories, Rules & Eligib
 ## Image sources
 - Tacoma waterfront with Mount Rainier: William Jacobs, Pexels photo 33980998.
 - Raven portrait: Jim Wilce, Pexels photo 15295166.
-- Additional Tacoma waterfront / city imagery: Visit Pierce County and Marriott Tacoma Downtown image assets.
 
 ## Supabase integration
 The existing Tacoma Nights Supabase project already has community_golden_crow_* tables and related Mission Control workflows. This public-site build does not alter the database. Public nomination submission requires an explicit guest-submission policy and an RLS-safe backend path; do not bypass the existing member-only nomination insert policy. Never expose service-role or secret keys in public browser code.
