@@ -116,6 +116,30 @@ h1 em{font-style:normal;color:var(--ice)}
 @keyframes people-frame-in{to{opacity:1;transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){#people-intro.active *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;clip-path:none!important}}
 
+
+/* ENHANCED PEOPLE'S PERSPECTIVE EXPERIENCE */
+:root{--ice:#a9edff;--cyan:#43c9f0;--gold:#f1d59a}
+.topline{padding-bottom:23px}.live-tag{box-shadow:0 0 22px #45c9ee18}
+.photo-card{border-color:#b5efff88}.photo-card img{transform:scale(1.015);transition:opacity .8s ease,transform 7s ease}.photo-card:hover img{transform:scale(1.09)}
+.story{position:relative;overflow:hidden;min-height:76px;border-left-width:3px;transition:transform .35s,border-color .35s,background .35s,opacity .35s}
+.story:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#9ce8ff0b,transparent 70%);pointer-events:none}
+.story-list{gap:10px}.quote{position:relative;overflow:hidden}
+.quote:after{content:"“";position:absolute;right:15px;top:-28px;color:#9ce8ff18;font:180px Georgia,serif;pointer-events:none}
+.people-intro-kicker{backdrop-filter:blur(8px)}
+.people-intro-play{border-radius:2px;box-shadow:0 0 30px #45c9ee30;transition:background .2s,transform .2s}
+.people-intro-play:hover{background:#0b2a3e;transform:translateX(-50%) translateY(-3px)}
+.people-intro-play:focus-visible{outline:3px solid white;outline-offset:5px}
+.people-intro-status{padding:8px 12px;background:#061521aa;border:1px solid #9ce8ff55}
+.people-intro-progress{overflow:hidden}.people-intro-progress i{transition:width .2s linear}
+.people-intro-soundline{position:absolute;z-index:4;left:50%;bottom:105px;transform:translateX(-50%);display:flex;gap:5px;align-items:center;height:20px;opacity:.7}
+.people-intro-soundline i{display:block;width:3px;height:5px;background:#a9edff;animation:people-audio-wave .7s ease-in-out infinite alternate}
+.people-intro-soundline i:nth-child(3n){animation-delay:.2s}.people-intro-soundline i:nth-child(2n){animation-delay:.1s}
+#people-intro.playing .people-intro-soundline{opacity:1}
+@keyframes people-audio-wave{to{height:19px;opacity:.4}}
+.story.is-changing{opacity:.2;transform:translateY(5px)}
+@media(max-width:900px){.people-intro-title{font-size:clamp(54px,9vw,145px);letter-spacing:-.04em}.people-intro-content{width:100%;padding:5vw}.people-intro-sub{font-size:clamp(11px,1.5vw,22px);letter-spacing:2px}.people-intro-frame{inset:5vw}}
+@media(prefers-reduced-motion:reduce){.people-intro-soundline i{animation:none!important;height:5px!important}}
+
 </style>
 </head>
 <body>
@@ -136,6 +160,7 @@ h1 em{font-style:normal;color:var(--ice)}
    <div class="people-intro-final">EVERY VOICE MATTERS · EVERY STORY COUNTS</div>
   </div>
   <div class="people-intro-status" id="people-intro-status">EVERY VOICE MATTERS · EVERY STORY COUNTS</div>
+  <div class="people-intro-soundline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="people-intro-progress"><i id="people-intro-progress-fill"></i></div>
   <button class="people-intro-play" id="people-intro-play" type="button">▶ PLAY PEOPLE'S PERSPECTIVE INTRO</button>
  </section>
@@ -158,10 +183,10 @@ h1 em{font-style:normal;color:var(--ice)}
   <div class="story-label">Let's talk about it</div><div class="topic-pill" id="topicPill">COMMUNITY • EVERYDAY LIFE</div>
   <h2>Your voice.<br>Your view.<br><span>Our 253.</span></h2>
   <p class="right-intro">Street-level conversations and community perspectives on what's happening, what matters, and what's next for the people who call this region home.</p>
-  <div class="story-list">
+  <div class="story-list" id="storyList" aria-live="polite">
    <div class="story"><div class="num">01 /</div><div><strong>What's On Your Mind?</strong><small>Hear directly from people across the 253.</small></div></div>
-   <div class="story"><div class="num">02 /</div><div><strong>Community Conversations</strong><smallDifferent experiences. Honest points of view.</small></div></div>
-   <div class="story"><div class="num">03 /</div><div><strong>What's Changing?</strong><small>Local issues, hopes, and ideas for the future.</small></div></div>
+   <div class="story"><div class="num">02 /</div><div><strong>Community Conversations</strong><small>Different experiences. Honest points of view.</small></div></div>
+   <div class="story"><div class="num">03 /</div><div><strong>Local Life &amp; Change</strong><small>Issues, hopes, and ideas shaping our region.</small></div></div>
    <div class="story"><div class="num">04 /</div><div><strong>What's Next for Us?</strong><small>Your perspective helps tell the Tacoma story.</small></div></div>
   </div>
   <div class="quote"><div class="question-index">QUESTION OF THE MOMENT</div><p id="promptText">“What is one thing you would change to make our community better?”</p><small id="promptLabel">THE PEOPLE'S PERSPECTIVE • TACOMA NIGHTS</small></div>
@@ -187,9 +212,32 @@ h1 em{font-style:normal;color:var(--ice)}
   {topic:"LOCAL DISCOVERY • SMALL BUSINESS",text:"What is a local place more people should know about?"},
   {topic:"FUTURE • NEXT GENERATION",text:"What do you want the next generation to experience here?"},
   {topic:"NEIGHBORS • EVERYDAY HEROES",text:"Who in your neighborhood deserves a thank-you?"},
-  {topic:"COMMUNITY • CONNECTION",text:"What brings people together in your neighborhood?"}
+  {topic:"COMMUNITY • CONNECTION",text:"What brings people together in your neighborhood?"},
+  {topic:"TACOMA • CHANGE & GROWTH",text:"What is changing in Tacoma that people should be talking about?"},
+  {topic:"SOUTH SOUND • LOCAL FAVORITES",text:"Where do you go when you want to show someone the best of this area?"},
+  {topic:"SAFETY • BELONGING",text:"What helps you feel welcome and connected where you live?"},
+  {topic:"WORK • OPPORTUNITY",text:"What would create more opportunity for people in our community?"},
+  {topic:"CULTURE • IDENTITY",text:"What makes this region different from anywhere else?"},
+  {topic:"HOPE • THE ROAD AHEAD",text:"What is one thing you hope we accomplish together?"}
  ];
  let questionIndex=0;
+ const storySets=[
+  [{t:"What's On Your Mind?",d:"Hear directly from people across the 253."},{t:"Community Conversations",d:"Different experiences. Honest points of view."},{t:"Local Life & Change",d:"Issues, hopes, and ideas shaping our region."},{t:"What's Next for Us?",d:"Your perspective helps tell the Tacoma story."}],
+  [{t:"People Behind the Places",d:"Meet the neighbors who make a community."},{t:"Small Business & Main Streets",d:"Local places, local ideas, local impact."},{t:"The Next Generation",d:"What young people want the future to hold."},{t:"The Things We Share",d:"Common ground across different viewpoints."}],
+  [{t:"Everyday Challenges",d:"Real experiences deserve room to be heard."},{t:"Local Pride & Identity",d:"What makes the 253 feel like home?"},{t:"Ideas for Better Blocks",d:"Small changes can make a real difference."},{t:"Hope for Tomorrow",d:"A stronger future starts with listening."}]
+ ];
+ let storySetIndex=0;
+ function rotateStorySet(){
+  const list=document.getElementById('storyList');if(!list)return;
+  storySetIndex=(storySetIndex+1)%storySets.length;
+  list.querySelectorAll('.story').forEach(el=>el.classList.add('is-changing'));
+  setTimeout(()=>{
+   list.innerHTML=storySets[storySetIndex].map((s,i)=>'<div class="story"><div class="num">0'+(i+1)+' /</div><div><strong>'+s.t+'</strong><small>'+s.d+'</small></div></div>').join('');
+   list.querySelectorAll('.story').forEach(el=>el.classList.remove('is-changing'));
+  },350);
+ }
+ setInterval(rotateStorySet,14000);
+
  function nextSlide(){index=(index+1)%slides.length;const s=slides[index];photo.style.opacity='0';setTimeout(()=>{photo.src=s.src;document.getElementById('leftEyebrow').textContent=s.eyebrow;document.getElementById('leftCaption').textContent=s.caption;document.getElementById('locationLine').textContent=s.place;photo.style.opacity='1'},650)}
  function nextQuestion(){questionIndex=(questionIndex+1)%questions.length;const p=document.getElementById('promptText');if(!p)return;p.style.opacity='0';setTimeout(()=>{p.textContent='“'+questions[questionIndex].text+'”';document.getElementById('topicPill').textContent=questions[questionIndex].topic;p.style.opacity='1'},400)}
  const photoCard=document.querySelector('.photo-card');let progressStart=performance.now();
