@@ -35,12 +35,20 @@ h1 span{display:block;color:var(--red2)}
 .number{display:block;font:800 clamp(2.8rem,7vw,5.4rem)/.95 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--white)}
 .label{display:block;margin-top:10px;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
 .timezone{margin:17px 0 0;color:#aeb5bf;font-size:.64rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.early-access{width:min(690px,100%);margin:35px auto 0;padding:22px;background:linear-gradient(145deg,#171a23ed,#090b11ed);border:1px solid #d3b27677;box-shadow:0 18px 55px #0008;backdrop-filter:blur(12px)}
+.early-access .access-label{margin:0 0 7px;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.early-access h2{margin:0;color:#fff;font:800 clamp(1.8rem,4vw,2.5rem)/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.early-access p:not(.access-label){margin:9px auto 17px;color:#c1c5ce;font-size:.82rem;line-height:1.65}
+.access-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.access-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:12px 17px;border:1px solid var(--red2);background:var(--red);color:white;text-decoration:none;font-size:.65rem;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
+.access-actions a.secondary{background:#08090d;border-color:#ffffff70}
+.access-note{margin:13px 0 0!important;color:#929aa6!important;font-size:.67rem!important}
 .arrived{display:none;margin:44px 0 0;color:var(--gold);font:800 clamp(2.4rem,6vw,4.5rem)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:15px;margin-top:39px;min-height:52px;padding:15px 24px;background:var(--red);border:1px solid var(--red2);color:white;text-decoration:none;font-size:.69rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;transition:.2s}
 .cta:hover{transform:translateY(-3px);background:#d43b59;box-shadow:0 12px 35px #a51f3955}
 footer{width:min(1240px,calc(100% - 48px));margin:0 auto;padding:20px 0 25px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:#aeb5bf;font-size:.63rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 footer strong{color:var(--gold)}
-@media(max-width:600px){header{width:calc(100% - 30px);padding:19px 0}.header-note{display:none}.brand{font-size:1.25rem}.mark{width:38px;height:38px}main{padding:65px 0}.eyebrow{font-size:.58rem;letter-spacing:.16em}.eyebrow:before,.eyebrow:after{width:19px}.countdown{gap:7px;margin-top:38px}.unit{padding:18px 5px 15px}.number{font-size:clamp(2.45rem,12vw,4rem)}.label{font-size:.52rem;letter-spacing:.12em}.support{max-width:300px;line-height:1.7}footer{width:calc(100% - 30px);flex-direction:column;text-align:center;line-height:1.7}}
+@media(max-width:600px){.early-access{padding:19px 15px}.access-actions{flex-direction:column}.access-actions a{width:100%}header{width:calc(100% - 30px);padding:19px 0}.header-note{display:none}.brand{font-size:1.25rem}.mark{width:38px;height:38px}main{padding:65px 0}.eyebrow{font-size:.58rem;letter-spacing:.16em}.eyebrow:before,.eyebrow:after{width:19px}.countdown{gap:7px;margin-top:38px}.unit{padding:18px 5px 15px}.number{font-size:clamp(2.45rem,12vw,4rem)}.label{font-size:.52rem;letter-spacing:.12em}.support{max-width:300px;line-height:1.7}footer{width:calc(100% - 30px);flex-direction:column;text-align:center;line-height:1.7}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -62,6 +70,13 @@ footer strong{color:var(--gold)}
 <div class="unit"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
 </div>
 <p class="timezone">Counting down to January 1, 2027 · 12:00 AM Pacific Time</p>
+<section class="early-access" aria-labelledby="early-access-title">
+<p class="access-label">253 Early Access · Member benefit</p>
+<h2 id="early-access-title">The countdown is for launch. Your access can start now.</h2>
+<p>Already a Tacoma Nights member? Sign in to enter the site before the public launch. New here? Create your free account and get early access as soon as your account is active.</p>
+<div class="access-actions"><a href="membership.html?next=home.html">Member sign in ↗</a><a class="secondary" href="membership.html?mode=signup&amp;next=home.html">Become a member ↗</a></div>
+<p class="access-note">The site is still being built. Some areas may be marked Coming Soon or Under Construction.</p>
+</section>
 <p class="arrived" id="arrived" role="status">Welcome to 2027. Let's make it count.</p>
 
 </main>
@@ -69,6 +84,11 @@ footer strong{color:var(--gold)}
 </div>
 <script>
 (()=>{const target=new Date('2027-01-01T00:00:00-08:00').getTime();const ids=['days','hours','minutes','seconds'];const pad=n=>String(n).padStart(2,'0');function tick(){let left=Math.max(0,target-Date.now());const total=Math.floor(left/1000);const values=[Math.floor(total/86400),Math.floor(total%86400/3600),Math.floor(total%3600/60),total%60];ids.forEach((id,i)=>{document.getElementById(id).textContent=pad(values[i])});if(left===0){document.getElementById('arrived').style.display='block';document.querySelector('.timezone').textContent='The new year has arrived · Pacific Time';}}tick();setInterval(tick,1000);document.getElementById('year').textContent=new Date().getFullYear();})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script>
+(()=>{const client=window.TACOMA_SUPABASE;if(!client)return;client.auth.getSession().then(({data,error})=>{if(!error&&data.session){location.replace("home.html");}}).catch(()=>{});})();
 </script>
 
 </body>
