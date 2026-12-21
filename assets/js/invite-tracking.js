@@ -23,9 +23,26 @@
   const id = visitorId();
   const client = window.TACOMA_SUPABASE;
   if (id && client) {
-    client.rpc("tn_track_invite_visit",{p_visitor_id:id})
-      .then(({error})=>{if(error)console.warn("Invite analytics could not record this visit:",error.message);})
-      .catch(error=>console.warn("Invite analytics unavailable:",error));
+    const params = new URLSearchParams(location.search);
+    const clean = (value, max=120) => String(value||"").replace(/[<>\u0000-\u001f]/g,"").trim().slice(0,max) || null;
+    let referrerDomain = null;
+    try { if (document.referrer) referrerDomain = new URL(document.referrer).hostname.replace(/^www\./i,"").toLowerCase(); } catch (_) {}
+    const socialHosts = ["facebook.com","instagram.com","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","linkedin.com","reddit.com","threads.net","pinterest.com"];
+    const isSocial = referrerDomain && socialHosts.some(host => referrerDomain === host || referrerDomain.endsWith("."+host));
+    const source = clean(params.get("utm_source"),80) || referrerDomain || "direct";
+    const medium = clean(params.get("utm_medium"),80) || (source === "direct" ? "direct" : isSocial ? "organic_social" : "referral");
+    const campaign = clean(params.get("utm_campaign"),120);
+    const attribution = {
+      p_visitor_id:id,
+      p_source_label:source.toLowerCase(),
+      p_channel:medium.toLowerCase(),
+      p_medium:medium.toLowerCase(),
+      p_campaign:campaign,
+      p_referrer_domain:referrerDomain
+    };
+    client.rpc("tn_track_invite_attribution",attribution)
+      .then(({error})=>{if(error)console.warn("Invite source attribution could not be recorded:",error.message);})
+      .catch(error=>console.warn("Invite source attribution unavailable:",error));
 
     // Live presence heartbeat: count this browser as active on invite.html for five minutes.
     const heartbeat = () => client.rpc("tn_track_site_visit",{
