@@ -204,6 +204,12 @@
       }).then(({error})=>{if(error)console.warn('Tacoma Nights visitor heartbeat:',error.message);})
         .catch(error=>console.warn('Tacoma Nights visitor heartbeat:',error));
       await heartbeat();
+      // Record one page view per full page load; heartbeat calls do not inflate view totals.
+      db.rpc('tn_record_site_page_view', {
+        p_visitor_id: visitorId,
+        p_page_path: location.pathname.slice(0,240)
+      }).then(({error})=>{if(error)console.warn('Tacoma Nights page analytics:',error.message);})
+        .catch(error=>console.warn('Tacoma Nights page analytics:',error));
       window.setInterval(heartbeat,60000);
       document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat();});
     } catch(error) {
