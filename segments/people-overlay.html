@@ -109,7 +109,7 @@ h1 em{font-style:normal;color:var(--ice)}
 .people-intro-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#45c9ee,#fff);box-shadow:0 0 15px #45c9ee}
 .people-intro-status{position:absolute;z-index:6;right:108px;bottom:68px;color:#d8f4ff;font-size:9px;letter-spacing:3px}
 .people-intro-play{display:none;position:absolute;z-index:10;left:50%;bottom:100px;transform:translateX(-50%);padding:15px 24px;border:1px solid #9ce8ff;background:#061521ee;color:#fff;font-weight:900;letter-spacing:2px;cursor:pointer}
-#people-intro.needs-tap .people-intro-play{display:block}
+#people-intro .people-intro-play{display:block}#people-intro.playing .people-intro-play{display:none}
 @keyframes people-rise{to{opacity:1;transform:translateY(0)}}
 @keyframes people-title-in{to{opacity:1;transform:translateY(0) scale(1);clip-path:inset(0)}}
 @keyframes people-rule{to{width:180px}}
@@ -237,18 +237,25 @@ h1 em{font-style:normal;color:var(--ice)}
   cancelAnimationFrame(openingFrame);openingFrame=requestAnimationFrame(openingProgress);
  }
  async function startPeopleOpening(forceRestart=false){
-  if(openingStarted&&!forceRestart&&!openingAudio.paused&&!openingAudio.ended)return;
+  if(openingStarted&&!forceRestart)return;
   openingStarted=true;
   openingRunning=false;openingEnding=false;clearInterval(openingSceneTimer);cancelAnimationFrame(openingFrame);
   openingAudio.pause();try{openingAudio.currentTime=0;}catch(e){}
-  openingFill.style.width='0%';opening.classList.remove('active','fade-out','needs-tap');
+  openingAudio.load();
+  openingFill.style.width='0%';opening.classList.remove('active','fade-out','needs-tap','playing');
   launchOpening();
   try{await openingAudio.play();opening.classList.remove('needs-tap');}
   catch(e){opening.classList.add('needs-tap');openingStatus.textContent='TAP TO START THE MUSIC';}
  }
  openingPlay.addEventListener('click',async()=>{
-  try{await openingAudio.play();opening.classList.remove('needs-tap');}
-  catch(e){openingStatus.textContent='AUDIO COULD NOT START · CHECK PEOPLE.MP3';}
+  openingStatus.textContent='STARTING PEOPLE.MP3…';
+  try{
+   if(!openingStarted){openingStarted=true;launchOpening();}
+   openingAudio.muted=false;
+   if(openingAudio.readyState===0)openingAudio.load();
+   await openingAudio.play();
+   opening.classList.remove('needs-tap');
+  }catch(e){opening.classList.add('needs-tap');openingStatus.textContent='PLAYBACK BLOCKED OR FILE UNAVAILABLE · '+(e&&e.name?e.name:'CHECK AUDIO');}
  });
  openingAudio.addEventListener('ended',endOpening);
  openingAudio.addEventListener('error',()=>{openingStatus.textContent='MUSIC FILE COULD NOT LOAD · CHECK PEOPLE.MP3';opening.classList.add('needs-tap');});
@@ -258,11 +265,12 @@ h1 em{font-style:normal;color:var(--ice)}
    if(openingRunning)syncOpeningSceneTiming();
   }
  });
- openingAudio.addEventListener('playing',()=>{opening.classList.remove('needs-tap');openingStatus.textContent='PEOPLE’S PERSPECTIVE · FULL SONG PLAYING';});
+ openingAudio.addEventListener('playing',()=>{opening.classList.remove('needs-tap');opening.classList.add('playing');openingStatus.textContent='PEOPLE’S PERSPECTIVE · FULL SONG PLAYING';});
+ openingAudio.addEventListener('pause',()=>{if(!openingAudio.ended&&openingRunning){opening.classList.remove('playing');opening.classList.add('needs-tap');}});
  openingAudio.addEventListener('play',()=>{opening.classList.remove('needs-tap');});
- window.addEventListener('pageshow',()=>startPeopleOpening(true));
+ window.addEventListener('pageshow',()=>startPeopleOpening());
  // Start once the document is ready as a fallback for embedded browser sources that miss pageshow.
- if(document.readyState==='complete'||document.readyState==='interactive')startPeopleOpening();else document.addEventListener('DOMContentLoaded',startPeopleOpening,{once:true});
+ if(document.readyState==='complete'||document.readyState==='interactive')startPeopleOpening();else document.addEventListener('DOMContentLoaded',()=>startPeopleOpening(),{once:true});
 })();
 </script>
 </body>
