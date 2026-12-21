@@ -8,7 +8,7 @@
 <style>
 :root{--cyan:#9cecff;--blue:#43c9ef;--white:#f5fbff;--muted:#c5d5df;--dark:#06121d}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}\n#intro{display:none!important}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;display:grid;grid-template-columns:656px 608px 656px;overflow:hidden;background:transparent}
 .panel{position:relative;height:1080px;overflow:hidden;padding:54px 46px;background:linear-gradient(160deg,rgba(4,18,29,.94),rgba(5,13,23,.82));opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
 .panel:before{content:"";position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:.27;transform:scale(1.04);animation:drift 28s ease-in-out infinite alternate}
@@ -84,7 +84,7 @@ h1 span,.right h2 span{color:var(--cyan)}
 </style>
 </head>
 <body>
-<main id="stage">
+<main id="stage" class="revealed">
  <section class="panel left">
   <div class="brandline">TACOMA <span>NIGHTS</span><span class="tag">THE 253</span></div>
   <div class="eyebrow">COMMUNITY CONVERSATIONS</div>
@@ -111,46 +111,13 @@ h1 span,.right h2 span{color:var(--cyan)}
   <div class="foot"><span>Speak up. Be heard.</span><b>The 253 has a voice.</b></div>
   <div class="ticker"><span>YOUR VOICE</span><span>YOUR VIEW</span><span>YOUR COMMUNITY</span><span>REAL CONVERSATIONS</span></div>
  </section>
- <section id="intro" aria-label="People's Perspective opening">
-  <div class="scene active"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
-  <div class="frame"></div>
-  <div class="intro-content">
-   <div class="kicker">TACOMA NIGHTS PRESENTS · A COMMUNITY ORIGINAL</div>
-   <div class="hero">PEOPLE'S <span>PERSPECTIVE</span></div>
-   <div class="rule"></div>
-   <div class="subtitle">REAL PEOPLE. REAL STORIES. REAL PERSPECTIVES.</div>
-   <div class="host">HOSTED BY JONATHAN RIEHLE</div>
-  </div>
-  <div class="play-wrap"><button id="play" type="button">▶ PLAY PEOPLE'S PERSPECTIVE INTRO</button><div id="status" role="status">PRESS PLAY TO BEGIN THE FULL CINEMATIC INTRO</div></div>
-  <div class="progress"><div id="fill"></div></div>
- </section>
- <audio id="music" preload="auto" playsinline src="https://crowrulesentertainment-oss.github.io/tacomanights/people.mp3"></audio>
 </main>
 <script>
 (()=>{
- const stage=document.getElementById('stage'),intro=document.getElementById('intro'),audio=document.getElementById('music'),play=document.getElementById('play'),status=document.getElementById('status'),fill=document.getElementById('fill'),scenes=[...document.querySelectorAll('.scene')];
- const resize=()=>stage.style.setProperty('--scale',Math.min(innerWidth/1920,innerHeight/1080));addEventListener('resize',resize);resize();
- let sceneTimer=0,raf=0,started=false,sourceFallback=false,finished=false;
- function sceneLoop(){clearInterval(sceneTimer);const d=audio.duration;if(Number.isFinite(d)&&d>0){let n=0;sceneTimer=setInterval(()=>{n=(n+1)%scenes.length;scenes.forEach((s,i)=>s.classList.toggle('active',i===n));},d*1000/scenes.length)}}
- function progress(){if(!started||finished)return;const d=audio.duration;fill.style.width=Number.isFinite(d)&&d>0?Math.min(100,audio.currentTime/d*100)+'%':'0%';requestAnimationFrame(progress)}
- function finish(){if(finished)return;finished=true;started=false;clearInterval(sceneTimer);cancelAnimationFrame(raf);fill.style.width='100%';intro.classList.add('finished');setTimeout(()=>stage.classList.add('revealed'),1400)}
- function start(){if(finished)return;started=true;intro.classList.add('started');status.textContent='PEOPLE’S PERSPECTIVE · THE INTRO IS PLAYING';play.textContent='♪ INTRO PLAYING';play.disabled=true;sceneLoop();raf=requestAnimationFrame(progress)}
- play.addEventListener('click',()=>{
-  if(finished)return;
-  status.textContent='CONNECTING TO PEOPLE.MP3…';
-  // Call play immediately inside the trusted click gesture.
-  const promise=audio.play();
-  if(promise&&typeof promise.then==='function')promise.then(start).catch(err=>{play.disabled=false;play.textContent='↻ TRY PLAYING AGAIN';status.textContent='PLAYBACK COULD NOT START · '+(err&&err.name?err.name:'PLEASE RETRY');});
-  else start();
- });
- audio.addEventListener('loadedmetadata',sceneLoop);
- audio.addEventListener('playing',()=>{if(!started)start()});
- audio.addEventListener('ended',finish);
- audio.addEventListener('error',()=>{
-  if(!sourceFallback){sourceFallback=true;audio.src='https://raw.githubusercontent.com/crowrulesentertainment-oss/tacomanights/main/people.mp3';audio.load();status.textContent='RECONNECTING TO THE SOUNDTRACK…';}
-  else{play.disabled=false;play.textContent='↻ RETRY SOUNDTRACK';status.textContent='SOUNDTRACK COULD NOT LOAD · CHECK PEOPLE.MP3';}
- });
- audio.addEventListener('pause',()=>{if(started&&!audio.ended){started=false;cancelAnimationFrame(raf);play.disabled=false;play.textContent='▶ RESUME INTRO';status.textContent='INTRO PAUSED · PRESS RESUME';}});
+ const stage=document.getElementById('stage');
+ const resize=()=>stage.style.setProperty('--scale',Math.min(innerWidth/1920,innerHeight/1080));
+ addEventListener('resize',resize);
+ resize();
 })();
 </script>
 </body>
