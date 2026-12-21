@@ -23,6 +23,45 @@
 .hero-controls{position:absolute;z-index:5;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:17px;padding:9px 13px;background:rgba(4,5,9,.65);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px)}
 .hero-arrow{width:34px;height:34px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:1.1rem;cursor:pointer}.hero-arrow:hover{background:#bd263b}.hero-dots{display:flex;gap:8px}.hero-dot{width:24px;height:5px;padding:0;border:0;background:rgba(255,255,255,.35);cursor:pointer}.hero-dot.is-active{background:#e34a5e}.hero-count{font-size:.66rem;font-weight:800;letter-spacing:.13em;color:#ddd;font-variant-numeric:tabular-nums}
 @media(max-width:700px){.segments-hero,.hero-slides,.hero-slide.is-active{min-height:620px}.hero-slide .wrap{width:calc(100% - 36px);padding-top:55px;padding-bottom:120px}.hero-controls{bottom:18px}.host-slide{background-position:62% center}.hero-slide h1{font-size:clamp(3rem,13vw,5rem)}}
+
+/* Hero fit refinement: keep both rotating panels inside the viewport at every breakpoint. */
+.segments-hero{width:100%;min-height:0;overflow:hidden;box-sizing:border-box}
+.hero-slides{width:100%;min-height:clamp(590px,58vw,740px);height:auto;overflow:hidden;box-sizing:border-box}
+.hero-slide{box-sizing:border-box;width:100%;min-height:clamp(590px,58vw,740px);height:auto;padding:0 0 78px;align-items:center;background-size:cover;background-position:center}
+.hero-slide.is-active{min-height:clamp(590px,58vw,740px);height:auto}
+.hero-slide .wrap{box-sizing:border-box;width:min(1120px,calc(100% - 64px));max-width:1120px;margin:0 auto;padding:clamp(58px,7vw,88px) 0 36px}
+.hero-slide .breadcrumb{max-width:100%;overflow-wrap:anywhere}
+.hero-slide .eyebrow{margin:14px 0 0}
+.hero-slide h1{max-width:900px;width:100%;font-size:clamp(3.1rem,7.3vw,6.7rem);line-height:.88;letter-spacing:-.025em;overflow-wrap:normal;text-wrap:balance;margin:18px 0 20px}
+.hero-slide .hero-copy{max-width:700px;width:100%;font-size:clamp(.96rem,1.35vw,1.08rem);line-height:1.65;margin:0}
+.hero-slide .hero-meta{max-width:700px;margin-top:22px}
+.hero-slide .hero-action{max-width:100%;box-sizing:border-box;flex-wrap:wrap;line-height:1.35}
+.host-slide:after{right:4vw;top:9%;max-width:40%;white-space:nowrap}
+.hero-controls{bottom:18px}
+@media(max-width:700px){
+ .hero-slides{min-height:0}
+ .hero-slide,.hero-slide.is-active{min-height:0;height:auto;padding:0 0 82px;align-items:stretch}
+ .hero-slide .wrap{width:calc(100% - 38px);padding:48px 0 28px}
+ .hero-slide h1{font-size:clamp(2.85rem,12.5vw,4.8rem);line-height:.9;margin:17px 0}
+ .hero-slide .hero-copy{font-size:.96rem;line-height:1.58}
+ .hero-slide .hero-meta{margin-top:18px}
+ .hero-slide .hero-meta span{font-size:.56rem;padding:7px 8px}
+ .hero-slide .hero-action{margin-top:20px;padding:13px 15px;font-size:.68rem}
+ .host-slide:after{top:auto;bottom:88px;right:14px;font-size:clamp(4rem,20vw,7rem)}
+ .hero-controls{bottom:13px;gap:11px;padding:7px 10px}
+}
+@media(min-width:701px) and (max-width:980px){
+ .hero-slides,.hero-slide,.hero-slide.is-active{min-height:640px}
+ .hero-slide .wrap{width:calc(100% - 56px);padding-top:70px}
+ .hero-slide h1{font-size:clamp(4rem,8vw,6rem)}
+}
+@media(max-width:380px){
+ .hero-slide .wrap{width:calc(100% - 30px)}
+ .hero-slide h1{font-size:2.7rem}
+ .hero-controls{gap:8px}
+ .hero-count{font-size:.58rem}
+}
+
 @media(prefers-reduced-motion:reduce){.hero-slide,.hero-slide .hero-action{transition:none}}
 </style><script>
 document.addEventListener('DOMContentLoaded',()=>{
