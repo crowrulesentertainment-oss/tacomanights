@@ -30,6 +30,39 @@
     link.append(label, message);
     return link;
   };
+  let tickerItems = [];
+  let tickerResizeObserver = null;
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function renderTicker(items) {
+    if (!track || !ticker) return;
+    track.replaceChildren();
+    items.forEach(item => track.append(createTickerNode(item)));
+    if (!items.length) { ticker.hidden = true; return; }
+    ticker.hidden = false;
+    // Build a full-width sequence before duplicating it. This prevents blank gaps
+    // on wide monitors when only a few announcements are active.
+    if (!reducedMotion) {
+      const originals = Array.from(track.children);
+      let copies = 0;
+      while (track.scrollWidth < ticker.clientWidth * 1.15 && copies < 10) {
+        originals.forEach(node => track.append(node.cloneNode(true)));
+        copies++;
+      }
+      const seamlessSet = Array.from(track.children);
+      seamlessSet.forEach(node => {
+        const clone = node.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelectorAll("a,button,[tabindex]").forEach(el => el.setAttribute("tabindex", "-1"));
+        track.append(clone);
+      });
+      const loopDistance = track.scrollWidth / 2;
+      // A consistent pixel-per-second rate makes short and long tickers feel equally smooth.
+      const duration = Math.max(22, loopDistance / 48);
+      track.style.setProperty("--ticker-duration", duration.toFixed(2) + "s");
+    } else {
+      track.style.removeProperty("--ticker-duration");
+    }
+  }
   async function loadTicker() {
     if (!track) return;
     const now = new Date().toISOString();
@@ -40,27 +73,25 @@
       .or("ends_at.is.null,ends_at.gt." + now)
       .order("sort_order", { ascending: true })
       .limit(40);
-    track.replaceChildren();
     if (error) {
       console.error("Tacoma Nights ticker could not load:", error.message);
       if (ticker) ticker.hidden = true;
       return;
     }
-    if (!data || !data.length) {
-      if (ticker) ticker.hidden = true;
-      return;
+    tickerItems = data || [];
+    renderTicker(tickerItems);
+    if (!tickerResizeObserver && "ResizeObserver" in window && ticker) {
+      tickerResizeObserver = new ResizeObserver(() => {
+        if (!ticker.hidden && tickerItems.length) renderTicker(tickerItems);
+      });
+      tickerResizeObserver.observe(ticker);
     }
-    data.forEach(item => track.append(createTickerNode(item)));
-    // Repeat the same aligned items to create a seamless continuous marquee.
-    Array.from(track.children).forEach(node => {
-      const clone = node.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      track.append(clone);
-    });
-    if (ticker) {
-      ticker.dataset.managed = "true";
-      ticker.hidden = false;
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (!ticker.hidden && tickerItems.length) renderTicker(tickerItems);
+      }).catch(() => {});
     }
+    if (ticker) ticker.dataset.managed = "true";
   }
   loadTicker();
 
