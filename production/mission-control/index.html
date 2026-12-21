@@ -204,7 +204,7 @@ const announcementNetworkLinks=[
  {name:"Tacoma Community Hub",url:"https://crowrulesentertainment-oss.github.io/tacoma/",description:"Community resources and connections"},
  {name:"CrowRules Podcasting",url:"https://crowrulesentertainment-oss.github.io/podcasting/",description:"Podcast creator and listener community"}
 ];
-function announcementNetworkText(){return "\\n\\nEXPLORE THE CROWRULES NETWORK\\n"+announcementNetworkLinks.map(x=>x.name+" — "+x.description+"\\n"+x.url).join("\\n\\n");}
+function announcementNetworkText(){return "\n\nEXPLORE THE CROWRULES NETWORK\n"+announcementNetworkLinks.map(x=>x.name+" — "+x.description+"\n"+x.url).join("\n\n");}
 function annPreviewMarkup(){
  const t=announcementTemplates[$("ann-template")?.value]||announcementTemplates["tacoma-after-dark"],subject=$("ann-subject")?.value.trim()||"Your Tacoma Nights update",body=$("ann-body")?.value.trim()||"Your announcement will appear here. Share community news, upcoming episodes, local stories and updates from across the 253.",pre=$("ann-preheader")?.value.trim()||"Real people. Honest conversations. A closer look at the 253.",label=$("ann-cta-label")?.value.trim(),url=$("ann-cta-url")?.value.trim();
  const safeUrl=/^https:\/\//i.test(url)?url:"";
