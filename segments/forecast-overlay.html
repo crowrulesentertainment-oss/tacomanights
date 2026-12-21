@@ -447,18 +447,22 @@ $('coverageStart').addEventListener('change',()=>{if(productionMode!=='playback'
 $('coverageEnd').addEventListener('change',()=>{if(productionMode!=='playback')$('weekRange').textContent=coverageLabel(dateInput('coverageStart'),dateInput('coverageEnd'))});
 $('mode').addEventListener('change',e=>{const mode=e.target.value;if(mode==='record'){document.body.className='record';setProductionMode('record');$('notice').style.display='block';return}if(mode==='playback'){loadSnapshot();$('notice').style.display='block';return}document.body.className=mode;setProductionMode('live');$('notice').style.display=mode==='preview'?'block':'none'});
 function finishForecastIntro(){const opening=$('opening');if(opening){opening.classList.add('finished');opening.setAttribute('aria-hidden','true')}const play=$('forecast-intro-play');if(play)play.classList.remove('visible')}
-function startForecastIntro(){const audio=$('forecast-intro-audio'),play=$('forecast-intro-play'),message=$('openingMessage');if(!audio)return;
+function startForecastIntro(){const audio=$('forecast-intro-audio'),play=$('forecast-intro-play'),message=$('openingMessage'),opening=$('opening');if(!audio)return;
+ // Reset the full intro on every fresh page load and when the browser restores this page from its back-forward cache.
+ if(opening){opening.classList.remove('finished');opening.removeAttribute('aria-hidden')}
+ if(play){play.classList.remove('visible');play.textContent='▶ PLAY FORECAST INTRO'}
+ audio.pause();try{audio.currentTime=0}catch(e){}
  const messages=['YOUR WEEK. YOUR WEATHER. YOUR SOUTH SOUND.','FROM TACOMA TO THE SOUTH SOUND — WE HAVE YOU COVERED.','SEVEN DAYS. ONE LOCAL OUTLOOK.','RAIN OR SHINE, STAY AHEAD OF THE FORECAST.','LIVE CONDITIONS. LOCAL PERSPECTIVE.','KNOW WHAT IS COMING. PLAN WHAT IS NEXT.','YOUR COMMUNITY. YOUR FORECAST.'];
  let lastMessage=-1;
- const syncMessage=()=>{if(!message||!Number.isFinite(audio.duration)||audio.duration<=0)return;const index=Math.min(messages.length-1,Math.floor((audio.currentTime/ audio.duration)*messages.length));if(index!==lastMessage){lastMessage=index;message.classList.remove('message-change');void message.offsetWidth;message.textContent=messages[index];message.classList.add('message-change')}};
- audio.addEventListener('timeupdate',syncMessage);
- audio.addEventListener('ended',finishForecastIntro,{once:true});
- audio.addEventListener('error',()=>{if(play){play.textContent='INTRO AUDIO UNAVAILABLE';play.classList.add('visible')}},{once:true});
+ const syncMessage=()=>{if(!message||!Number.isFinite(audio.duration)||audio.duration<=0)return;const index=Math.min(messages.length-1,Math.floor((audio.currentTime/audio.duration)*messages.length));if(index!==lastMessage){lastMessage=index;message.classList.remove('message-change');void message.offsetWidth;message.textContent=messages[index];message.classList.add('message-change')}};
+ audio.ontimeupdate=syncMessage;
+ audio.onended=finishForecastIntro;
+ audio.onerror=()=>{if(play){play.textContent='INTRO AUDIO UNAVAILABLE';play.classList.add('visible')}};
  const attempt=audio.play();
  if(attempt&&typeof attempt.then==='function')attempt.then(()=>{if(play)play.classList.remove('visible');syncMessage()}).catch(()=>{if(play){play.textContent='▶ PLAY FORECAST INTRO';play.classList.add('visible')}});
- if(play)play.addEventListener('click',()=>{audio.play().then(()=>{play.classList.remove('visible');syncMessage()}).catch(()=>{play.textContent='AUDIO COULD NOT START'})});
+ if(play)play.onclick=()=>{audio.play().then(()=>{play.classList.remove('visible');syncMessage()}).catch(()=>{play.textContent='AUDIO COULD NOT START'})};
 }
-startForecastIntro();initWeatherMap();loadRadar();radarRefreshTimer=setInterval(()=>{if(productionMode!=='playback')loadRadar()},10*60*1000);
+startForecastIntro();window.addEventListener('pageshow',event=>{if(event.persisted)startForecastIntro()});initWeatherMap();loadRadar();radarRefreshTimer=setInterval(()=>{if(productionMode!=='playback')loadRadar()},10*60*1000);
 if(new URLSearchParams(location.search).get('mode')==='preview'){document.body.className='preview';$('mode').value='preview';$('notice').style.display='block'}
 $('sceneA').style.backgroundImage='url("'+scenes.cloud+'")';$('sceneB').style.backgroundImage='url("'+scenes.cloud+'")';useGeo();setInterval(()=>{if(productionMode==='live')loadWeather(activeLocation)},5*60*1000);
 })();
