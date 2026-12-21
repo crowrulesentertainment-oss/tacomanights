@@ -65,7 +65,7 @@ button:hover{border-color:#ef4058;background:rgba(201,35,59,.2)}
  <section id="final"><div class="overline">The next chapter starts here</div><h1>TACOMA<br>NIGHTS</h1><div class="overline">Season Two</div><h2>JANUARY 15, 2027</h2><div class="rule"></div><p>Watch on CrowRules TV YouTube<br>and the Tacoma Nights website</p></section>
  <div id="controls" hidden><button id="pause">Pause</button><div id="progress"><div id="bar"></div></div><div id="time">00:00 / 00:00</div><button id="replay">Replay</button></div>
  <div id="start"><div class="overline" style="letter-spacing:.4em;color:#f0a0aa;font-size:11px">Official Season 2 Trailer</div><h1>TACOMA<br>NIGHTS</h1><p>One city. Countless stories.<br>A new season begins January 15, 2027.</p><button id="begin">Play trailer</button><p style="font-size:9px;opacity:.65;letter-spacing:.12em">Sound on · Best experienced full screen</p></div>
- <audio id="music" preload="auto" src="nights.mp3"></audio>
+ <audio id="music" preload="auto" playsinline><source src="https://crowrulesentertainment-oss.github.io/tacomanights/nights.mp3" type="audio/mpeg"></audio>
 </main>
 <script>
 (()=>{
@@ -81,19 +81,21 @@ button:hover{border-color:#ef4058;background:rgba(201,35,59,.2)}
  ];
  let duration=0,started=false,raf=0,lastBeat=-1;
  const bridgeVideo=document.querySelector('#s4 video');
+ if(bridgeVideo)document.getElementById('s4').classList.add('has-video');
  const fmt=n=>{if(!isFinite(n))return'00:00';let m=Math.floor(n/60),s=Math.floor(n%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
  function activate(i){scenes.forEach((el,n)=>el.classList.toggle('active',n===i));if(bridgeVideo){if(i===3&&started){bridgeVideo.play().catch(()=>{});}else{bridgeVideo.pause();}}}
  function showBeat(i){if(i===lastBeat)return;lastBeat=i;const b=beats[i];activate(i);content.classList.remove('show');void content.offsetWidth;document.getElementById('kicker').textContent=b.k;document.getElementById('headline').innerHTML=b.h.replace(/\n/g,'<br>');document.getElementById('sub').textContent=b.s;requestAnimationFrame(()=>content.classList.add('show'));}
  function tick(){if(!started)return;const t=audio.currentTime||0,p=duration?t/duration:0;bar.style.width=Math.min(100,p*100)+'%';time.textContent=fmt(t)+' / '+fmt(duration);let idx=0;for(let i=0;i<beats.length;i++)if(p>=beats[i].at)idx=i;showBeat(idx);scenes.forEach((el,i)=>{if(el.classList.contains('active')){const drift=1.04+Math.min(.12,p*.12);el.style.transform='scale('+drift+') translate('+(-1.2*p)+'%, '+(0.6*p)+'%)';}});if(duration&&t>=duration-.08){finish();return;}raf=requestAnimationFrame(tick);}
  function finish(){started=false;cancelAnimationFrame(raf);if(bridgeVideo)bridgeVideo.pause();content.classList.remove('show');final.classList.add('show');bar.style.width='100%';time.textContent=fmt(duration)+' / '+fmt(duration);pause.textContent='Play';}
- async function play(){try{await audio.play();}catch(e){start.querySelector('p:last-child').textContent='Tap Play trailer again to allow audio playback.';return;}started=true;start.style.display='none';controls.hidden=false;final.classList.remove('show');lastBeat=-1;tick();pause.textContent='Pause';}
+ async function play(){begin.disabled=true;begin.textContent='Loading trailer…';try{if(audio.readyState===0)audio.load();await audio.play();}catch(e){begin.disabled=false;begin.textContent='Try playing trailer again';start.querySelector('p:last-child').textContent='Playback could not start ('+(e&&e.name?e.name:'audio error')+'). Check browser sound permissions, then try again.';return;}started=true;start.style.display='none';controls.hidden=false;final.classList.remove('show');lastBeat=-1;tick();pause.textContent='Pause';}
  begin.addEventListener('click',play);
  pause.addEventListener('click',async()=>{if(audio.paused){await audio.play();started=true;pause.textContent='Pause';tick();}else{audio.pause();started=false;cancelAnimationFrame(raf);if(bridgeVideo)bridgeVideo.pause();pause.textContent='Play';}});
  replay.addEventListener('click',()=>{audio.pause();audio.currentTime=0;started=false;cancelAnimationFrame(raf);play();});
  audio.addEventListener('loadedmetadata',()=>{duration=audio.duration;time.textContent='00:00 / '+fmt(duration);});
+ audio.addEventListener('canplay',()=>{if(!started){begin.disabled=false;begin.textContent='Play trailer';}});
  audio.addEventListener('durationchange',()=>{if(isFinite(audio.duration))duration=audio.duration;});
  audio.addEventListener('ended',finish);
- audio.addEventListener('error',()=>{begin.textContent='Audio unavailable — retry';start.querySelector('p:last-child').textContent='Check that nights.mp3 is in the Tacoma Nights website root.';});
+ audio.addEventListener('error',()=>{begin.disabled=false;begin.textContent='Audio unavailable — retry';start.querySelector('p:last-child').textContent='The trailer audio could not be loaded. Refresh the page and try again.';});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!audio.paused){audio.pause();started=false;cancelAnimationFrame(raf);pause.textContent='Play';}});
 })();
 </script>
