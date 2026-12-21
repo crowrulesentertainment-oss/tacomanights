@@ -8,8 +8,8 @@
 <style>
 :root{--cyan:#9cecff;--blue:#43c9ef;--white:#f5fbff;--muted:#c5d5df;--dark:#06121d}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--white);font-family:Arial,Helvetica,sans-serif}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;display:grid;grid-template-columns:656px 608px 656px;overflow:hidden;background:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b12;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;display:grid;grid-template-columns:656px 608px 656px;overflow:hidden;background:linear-gradient(135deg,#07111d 0%,#03070d 48%,#091725 100%)}
 .panel{position:relative;height:1080px;overflow:hidden;padding:54px 46px;background:linear-gradient(160deg,rgba(4,18,29,.94),rgba(5,13,23,.82));opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
 .panel:before{content:"";position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:.27;transform:scale(1.04);animation:drift 28s ease-in-out infinite alternate}
 .left:before{background-image:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85')}
@@ -18,7 +18,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent
 .panel>*{position:relative;z-index:1}
 #stage.revealed .panel{opacity:1;visibility:visible;transition:opacity 1.2s ease;animation:panelIn 1.4s ease both}
 #stage.revealed .right{animation-delay:.16s}
-.center-space{height:1080px;background:transparent;opacity:0;visibility:hidden;transition:opacity 1.2s ease}
+.center-space{height:1080px;background:radial-gradient(ellipse at 50% 42%,#142536 0%,#091522 42%,#03070d 100%);box-shadow:inset 0 0 90px #000b;opacity:0;visibility:hidden;transition:opacity 1.2s ease}
 #stage.revealed .center-space{opacity:1;visibility:visible}
 @keyframes drift{to{transform:scale(1.13) translateX(1.5%)}}
 @keyframes panelIn{from{transform:translateY(16px);filter:brightness(.6)}to{transform:translateY(0);filter:brightness(1)}}
