@@ -71,12 +71,6 @@ h1 span,.right h2 span{color:var(--cyan)}
 @keyframes rise{to{opacity:1;transform:translateY(0)}}
 @keyframes titleIn{to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
 @keyframes ruleIn{to{width:190px}}
-.play-wrap{position:absolute;z-index:5;bottom:105px;left:50%;transform:translateX(-50%);text-align:center;width:600px;transition:opacity .45s ease,visibility .45s ease}
-#intro.started .play-wrap{opacity:0;visibility:hidden;pointer-events:none}
-#play{padding:17px 30px;border:1px solid var(--cyan);background:#061522ee;color:white;font-size:13px;font-weight:900;letter-spacing:3px;cursor:pointer;box-shadow:0 0 35px #43c9ef33}
-#play:hover{background:#103047}
-#play:focus-visible{outline:3px solid white;outline-offset:5px}
-#play:disabled{opacity:.65;cursor:wait}
 #status{margin-top:14px;color:#d8f5ff;font-size:10px;letter-spacing:3px;text-shadow:0 2px 8px #000}
 .progress{position:absolute;z-index:6;left:100px;right:100px;bottom:48px;height:3px;background:#ffffff44}
 #fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),white);box-shadow:0 0 14px var(--blue)}
@@ -122,36 +116,32 @@ h1 span,.right h2 span{color:var(--cyan)}
    <div class="subtitle">REAL PEOPLE. REAL STORIES. REAL PERSPECTIVES.</div>
    <div class="host">HOSTED BY JONATHAN RIEHLE</div>
   </div>
-  <div class="play-wrap"><button id="play" type="button">▶ PLAY PEOPLE'S PERSPECTIVE INTRO</button><div id="status" role="status">PRESS PLAY TO BEGIN THE FULL CINEMATIC INTRO</div></div>
+  <div id="status" role="status" aria-live="polite">THE PEOPLE’S PERSPECTIVE</div>
   <div class="progress"><div id="fill"></div></div>
  </section>
  <audio id="music" preload="auto" playsinline src="https://crowrulesentertainment-oss.github.io/tacomanights/people.mp3"></audio>
 </main>
 <script>
 (()=>{
- const stage=document.getElementById('stage'),intro=document.getElementById('intro'),audio=document.getElementById('music'),play=document.getElementById('play'),status=document.getElementById('status'),fill=document.getElementById('fill'),scenes=[...document.querySelectorAll('.scene')];
+ const stage=document.getElementById('stage'),intro=document.getElementById('intro'),audio=document.getElementById('music'),status=document.getElementById('status'),fill=document.getElementById('fill'),scenes=[...document.querySelectorAll('.scene')];
  const resize=()=>stage.style.setProperty('--scale',Math.min(innerWidth/1920,innerHeight/1080));addEventListener('resize',resize);resize();
- let sceneTimer=0,raf=0,started=false,sourceFallback=false,finished=false;
+ let sceneTimer=0,raf=0,started=false,finished=false,audioStarted=false;
  function sceneLoop(){clearInterval(sceneTimer);const d=audio.duration;if(Number.isFinite(d)&&d>0){let n=0;sceneTimer=setInterval(()=>{n=(n+1)%scenes.length;scenes.forEach((s,i)=>s.classList.toggle('active',i===n));},d*1000/scenes.length)}}
- function progress(){if(!started||finished)return;const d=audio.duration;fill.style.width=Number.isFinite(d)&&d>0?Math.min(100,audio.currentTime/d*100)+'%':'0%';requestAnimationFrame(progress)}
+ function progress(){if(!started||finished)return;const d=audio.duration;fill.style.width=Number.isFinite(d)&&d>0?Math.min(100,audio.currentTime/d*100)+'%':'0%';raf=requestAnimationFrame(progress)}
  function finish(){if(finished)return;finished=true;started=false;clearInterval(sceneTimer);cancelAnimationFrame(raf);fill.style.width='100%';intro.classList.add('finished');setTimeout(()=>stage.classList.add('revealed'),1400)}
- function start(){if(finished)return;started=true;intro.classList.add('started');status.textContent='PEOPLE’S PERSPECTIVE · THE INTRO IS PLAYING';play.textContent='♪ INTRO PLAYING';play.disabled=true;sceneLoop();raf=requestAnimationFrame(progress)}
- play.addEventListener('click',()=>{
-  if(finished)return;
-  status.textContent='CONNECTING TO PEOPLE.MP3…';
-  // Call play immediately inside the trusted click gesture.
-  const promise=audio.play();
-  if(promise&&typeof promise.then==='function')promise.then(start).catch(err=>{play.disabled=false;play.textContent='↻ TRY PLAYING AGAIN';status.textContent='PLAYBACK COULD NOT START · '+(err&&err.name?err.name:'PLEASE RETRY');});
-  else start();
- });
+ function beginVisual(){if(started||finished)return;started=true;intro.classList.add('started');raf=requestAnimationFrame(progress)}
+ function playAudio(){if(audioStarted||finished)return;const p=audio.play();if(p&&typeof p.then==='function')p.then(()=>{audioStarted=true;status.textContent='TACOMA NIGHTS · THE PEOPLE’S PERSPECTIVE';sceneLoop();}).catch(()=>{status.textContent='SOUND WILL START WHEN YOU INTERACT WITH THE PAGE';});else{audioStarted=true;sceneLoop()}}
+ function unlockAudio(){if(audioStarted||finished)return;playAudio();if(audioStarted){removeEventListener('pointerdown',unlockAudio);removeEventListener('keydown',unlockAudio);removeEventListener('touchstart',unlockAudio)}}
+ beginVisual();
+ playAudio();
+ addEventListener('pointerdown',unlockAudio,{passive:true});
+ addEventListener('keydown',unlockAudio);
+ addEventListener('touchstart',unlockAudio,{passive:true});
  audio.addEventListener('loadedmetadata',sceneLoop);
- audio.addEventListener('playing',()=>{if(!started)start()});
+ audio.addEventListener('playing',()=>{audioStarted=true;sceneLoop()});
  audio.addEventListener('ended',finish);
- audio.addEventListener('error',()=>{
-  if(!sourceFallback){sourceFallback=true;audio.src='https://raw.githubusercontent.com/crowrulesentertainment-oss/tacomanights/main/people.mp3';audio.load();status.textContent='RECONNECTING TO THE SOUNDTRACK…';}
-  else{play.disabled=false;play.textContent='↻ RETRY SOUNDTRACK';status.textContent='SOUNDTRACK COULD NOT LOAD · CHECK PEOPLE.MP3';}
- });
- audio.addEventListener('pause',()=>{if(started&&!audio.ended){started=false;cancelAnimationFrame(raf);play.disabled=false;play.textContent='▶ RESUME INTRO';status.textContent='INTRO PAUSED · PRESS RESUME';}});
+ audio.addEventListener('error',()=>{status.textContent='RECONNECTING TO THE SOUNDTRACK…';if(!audio.dataset.fallback){audio.dataset.fallback='1';audio.src='https://raw.githubusercontent.com/crowrulesentertainment-oss/tacomanights/main/people.mp3';audio.load();playAudio();}else status.textContent='SOUNDTRACK UNAVAILABLE';});
+ audio.addEventListener('pause',()=>{if(started&&!audio.ended&&audioStarted){audioStarted=false;status.textContent='SOUND WILL RESUME WHEN YOU INTERACT WITH THE PAGE';}});
 })();
 </script>
 </body>
