@@ -126,35 +126,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 <div class="replay-prompt" id="replayPrompt"><div class="replay-card"><p class="kicker">Until next time</p><h2>Keep the story going.</h2><button class="control-button primary" id="replayButton" type="button">↻ Replay ending</button> <a class="control-button" href="home.html" style="text-decoration:none">Return to Tacoma Nights</a></div></div>
 <nav class="controls" aria-label="Ending controls"><button class="control-button" id="pauseButton" type="button" aria-label="Pause ending">Ⅱ Pause</button><button class="control-button" id="muteButton" type="button" aria-label="Mute soundtrack">♫ Sound on</button><div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-meta"><span id="sceneLabel">The final moments</span><span id="progressText">00%</span></div></div><span class="timecode" id="timecode">00:00</span><button class="control-button" id="skipButton" type="button">Skip »</button></nav>
 <audio id="soundtrack" preload="metadata" src="tacomaending.mp3"></audio>
-<audio id="soundtrack2" preload="metadata" src="tacomaending2.mp3"></audio>
 </main>
 <script>
 (()=>{
-const stage=document.getElementById('stage'),a1=document.getElementById('soundtrack'),a2=document.getElementById('soundtrack2'),start=document.getElementById('startScreen'),roll=document.getElementById('creditsRoll');
+const stage=document.getElementById('stage'),audio=document.getElementById('soundtrack'),start=document.getElementById('startScreen'),roll=document.getElementById('creditsRoll');
 const scenes=[...document.querySelectorAll('.scene')],progress=document.getElementById('progressFill'),progressText=document.getElementById('progressText'),timecode=document.getElementById('timecode'),sceneLabel=document.getElementById('sceneLabel'),status=document.getElementById('audioStatus');
 const pauseBtn=document.getElementById('pauseButton'),muteBtn=document.getElementById('muteButton'),skipBtn=document.getElementById('skipButton'),replayBtn=document.getElementById('replayButton'),replay=document.getElementById('replayPrompt');
 const labels=['The final moments','The stories stay with us','Production credits','A message to the community','The journey continues'],cuts=[0,12,27,74,88,100];
-let d1=0,d2=0,total=100,t=0,track=0,started=false,paused=false,muted=false,silent=false,done=false,raf=0,last=0;
+let total=100,t=0,started=false,paused=false,muted=false,silent=false,done=false,raf=0,last=0;
 const fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
-function durations(){if(d1>0&&d2>0){total=d1+d2;scenes.forEach((s,i)=>{s.dataset.start=total*cuts[i]/100;s.dataset.end=total*cuts[i+1]/100;});}}
+function duration(){if(Number.isFinite(audio.duration)&&audio.duration>0){total=audio.duration;scenes.forEach((s,i)=>{s.dataset.start=total*cuts[i]/100;s.dataset.end=total*cuts[i+1]/100;});}}
 function scene(i){scenes.forEach((s,n)=>s.classList.toggle('active',i===n));stage.dataset.scene=scenes[i].dataset.bg||'city';sceneLabel.textContent=labels[i];}
-function finish(){if(done)return;done=true;paused=true;cancelAnimationFrame(raf);a1.pause();a2.pause();pauseBtn.textContent='▶ Play';replay.classList.add('show');}
+function finish(){if(done)return;done=true;paused=true;cancelAnimationFrame(raf);audio.pause();pauseBtn.textContent='▶ Play';replay.classList.add('show');}
 function draw(v){t=Math.max(0,Math.min(total,v));let i=scenes.findIndex(s=>t>=+s.dataset.start&&t<+s.dataset.end);if(i<0)i=scenes.length-1;scene(i);progress.style.width=(t/total*100)+'%';progressText.textContent=Math.round(t/total*100)+'%';timecode.textContent=fmt(t);if(i===2){let p=(t-+scenes[2].dataset.start)/Math.max(1,+scenes[2].dataset.end-+scenes[2].dataset.start),max=roll.scrollHeight+document.querySelector('.credits-window').clientHeight;roll.style.transform='translateY('+(-Math.max(0,Math.min(1,p))*max)+'px)';const blocks=[...roll.querySelectorAll('.credit-block')],target=Math.min(blocks.length-1,Math.floor(p*blocks.length));blocks.forEach((b,n)=>b.classList.toggle('current',n===target));}else if(i<2){roll.style.transform='translateY(0)';roll.querySelectorAll('.credit-block').forEach(b=>b.classList.remove('current'));}if(t>=total)finish();}
-function active(){return track===0?a1:a2;}
-async function playTrack(n){track=n;try{active().muted=muted;await active().play();status.textContent=n===0?'Soundtrack 1 of 2':'Soundtrack 2 of 2';return true;}catch(e){silent=true;status.textContent='Audio unavailable · credits continue silently';return false;}}
-function tick(now){if(!started||paused||done)return;if(!last)last=now;let dt=(now-last)/1000;last=now;let a=active();t=silent?t+dt:(track===0?0:d1)+a.currentTime;draw(t);if(!done)raf=requestAnimationFrame(tick);}
-async function begin(withAudio){reset();started=true;paused=false;silent=!withAudio;muted=!withAudio;start.classList.add('hidden');replay.classList.remove('show');if(withAudio)await playTrack(0);else status.textContent='Playing silently · both tracks timed';last=0;raf=requestAnimationFrame(tick);pauseBtn.textContent='Ⅱ Pause';muteBtn.textContent=muted?'♫ Sound off':'♫ Sound on';}
-function reset(){cancelAnimationFrame(raf);a1.pause();a2.pause();try{a1.currentTime=0;a2.currentTime=0;}catch(e){}t=0;track=0;done=false;paused=false;draw(0);}
-async function togglePause(){if(!started||done)return;if(paused){paused=false;last=0;if(!silent)await playTrack(track);raf=requestAnimationFrame(tick);pauseBtn.textContent='Ⅱ Pause';}else{paused=true;cancelAnimationFrame(raf);a1.pause();a2.pause();pauseBtn.textContent='▶ Play';}}
+async function play(){try{audio.muted=muted;await audio.play();status.textContent='Tacoma Nights closing soundtrack';return true;}catch(e){silent=true;status.textContent='Audio unavailable · credits continue silently';return false;}}
+function tick(now){if(!started||paused||done)return;if(!last)last=now;let dt=(now-last)/1000;last=now;t=silent?t+dt:audio.currentTime;draw(t);if(!done)raf=requestAnimationFrame(tick);}
+async function begin(withAudio){reset();started=true;paused=false;silent=!withAudio;muted=!withAudio;start.classList.add('hidden');replay.classList.remove('show');if(withAudio)await play();else status.textContent='Playing silently · timed to the closing sequence';last=0;raf=requestAnimationFrame(tick);pauseBtn.textContent='Ⅱ Pause';muteBtn.textContent=muted?'♫ Sound off':'♫ Sound on';}
+function reset(){cancelAnimationFrame(raf);audio.pause();try{audio.currentTime=0;}catch(e){}t=0;done=false;paused=false;draw(0);}
+async function togglePause(){if(!started||done)return;if(paused){paused=false;last=0;if(!silent)await play();raf=requestAnimationFrame(tick);pauseBtn.textContent='Ⅱ Pause';}else{paused=true;cancelAnimationFrame(raf);audio.pause();pauseBtn.textContent='▶ Play';}}
 document.getElementById('playButton').addEventListener('click',()=>begin(true));document.getElementById('silentButton').addEventListener('click',()=>begin(false));pauseBtn.addEventListener('click',togglePause);
-muteBtn.addEventListener('click',()=>{muted=!muted;a1.muted=muted;a2.muted=muted;muteBtn.textContent=muted?'♫ Sound off':'♫ Sound on';});
+muteBtn.addEventListener('click',()=>{muted=!muted;audio.muted=muted;muteBtn.textContent=muted?'♫ Sound off':'♫ Sound on';});
 skipBtn.addEventListener('click',()=>{if(!started)begin(false);else draw(total);});replayBtn.addEventListener('click',()=>begin(!muted));
-a1.addEventListener('loadedmetadata',()=>{if(Number.isFinite(a1.duration)){d1=a1.duration;durations();}});a2.addEventListener('loadedmetadata',()=>{if(Number.isFinite(a2.duration)){d2=a2.duration;durations();}});
-a1.addEventListener('ended',async()=>{if(!started||paused||done)return;d1=a1.duration;durations();if(!silent)await playTrack(1);else track=1;last=0;});
-a1.addEventListener('error',()=>{if(started&&!paused){if(!silent)playTrack(1);else track=1;}});a2.addEventListener('error',()=>{status.textContent='Second track unavailable · continuing silently';});
-a2.addEventListener('ended',()=>{if(started&&!done)draw(total);});
+audio.addEventListener('loadedmetadata',duration);audio.addEventListener('durationchange',duration);audio.addEventListener('ended',()=>{if(started&&!done)draw(total);});
+audio.addEventListener('error',()=>{if(started&&!paused){silent=true;status.textContent='Audio unavailable · credits continue silently';last=0;}});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!started)begin(true);else togglePause();}if(e.key==='Escape'&&started&&!done)draw(total);});
-a1.load();a2.load();draw(0);
+audio.load();draw(0);
 })();
 </script>
 </body>
