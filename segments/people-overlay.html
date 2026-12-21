@@ -140,6 +140,15 @@ h1 em{font-style:normal;color:var(--ice)}
 @media(max-width:900px){.people-intro-title{font-size:clamp(54px,9vw,145px);letter-spacing:-.04em}.people-intro-content{width:100%;padding:5vw}.people-intro-sub{font-size:clamp(11px,1.5vw,22px);letter-spacing:2px}.people-intro-frame{inset:5vw}}
 @media(prefers-reduced-motion:reduce){.people-intro-soundline i{animation:none!important;height:5px!important}}
 
+
+/* Reveal the broadcast frame only after the full-song intro has finished. */
+#stage .panel,#stage .center-space,#stage .grain{opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
+#stage.overlay-revealed .panel,#stage.overlay-revealed .center-space,#stage.overlay-revealed .grain{opacity:1;visibility:visible;transition:opacity 1.1s ease,visibility 0s}
+#stage.overlay-revealed .panel{animation:overlay-arrive 1.15s ease both}
+#stage.overlay-revealed .right{animation-delay:.12s}
+@keyframes overlay-arrive{from{filter:brightness(.55);transform:translateY(10px)}to{filter:brightness(1);transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#stage .panel,#stage .center-space,#stage .grain{transition:none!important}#stage.overlay-revealed .panel{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -274,7 +283,7 @@ h1 em{font-style:normal;color:var(--ice)}
   if(openingEnding)return;openingEnding=true;openingRunning=false;
   cancelAnimationFrame(openingFrame);clearInterval(openingSceneTimer);clearTimeout(openingFallbackTimer);openingFill.style.width='100%';
   opening.classList.add('fade-out');opening.setAttribute('aria-hidden','true');
-  setTimeout(()=>{opening.classList.remove('active','fade-out','needs-tap');openingFill.style.width='0%';openingEnding=false;},1400);
+  setTimeout(()=>{opening.classList.remove('active','fade-out','needs-tap');openingFill.style.width='0%';stage.classList.add('overlay-revealed');openingEnding=false;},1400);
  }
  function launchOpening(){
   openingEnding=false;openingRunning=true;clearTimeout(openingFallbackTimer);opening.classList.remove('fade-out','needs-tap','active');
