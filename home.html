@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090d">
+<meta name="theme-color" content="#0b1118">
 <meta name="description" content="Tacoma Nights — community television rooted in Tacoma, Pierce County and the South Sound. Real people. Local stories. Different perspectives.">
 <meta property="og:title" content="Tacoma Nights | Your 253, Your Stories">
 <meta property="og:description" content="Your city. Your stories. Your world. Community television from the 253.">
@@ -480,6 +480,76 @@
 @media(max-width:780px){.weather-shell{width:calc(100% - 36px)}.weather-top{display:block}.weather-live{width:max-content;margin-top:12px}.weather-main{grid-template-columns:1fr 1fr}.weather-current{padding:18px;min-height:190px}.weather-details{gap:8px}.weather-detail{min-height:88px;padding:12px}.weather-forecast article{display:grid;grid-template-columns:1fr auto}.weather-forecast article small{grid-column:1/-1;text-align:left}}
 @media(max-width:560px){.hero-rotator:has(.slide-weather.is-active){height:850px;min-height:850px;max-height:850px}.slide-weather{padding:28px 0 116px}.weather-shell{width:calc(100% - 30px)}.weather-top h2{font-size:3.35rem}.weather-subtitle{font-size:.72rem}.weather-main{grid-template-columns:1fr;gap:9px}.weather-current{min-height:175px;grid-template-columns:100px 1fr;padding:17px 20px}.weather-icon{font-size:4.5rem}.weather-temp{font-size:5.5rem}.weather-details{grid-template-columns:1fr 1fr}.weather-detail{min-height:70px;padding:11px 13px}.weather-detail strong{font-size:1.45rem;margin-top:5px}.weather-forecast{gap:6px;margin-top:9px}.weather-forecast article{padding:10px 9px;gap:3px}.weather-forecast article span{font-size:.5rem}.weather-forecast article strong{font-size:1.05rem}.weather-forecast article small{font-size:.54rem}.weather-bottom{font-size:.5rem;line-height:1.5}}
 @media(max-height:760px) and (min-width:781px){.hero-rotator:has(.slide-weather.is-active){height:610px;min-height:610px;max-height:610px}.slide-weather{padding:18px 0 85px}.weather-current{min-height:180px}.weather-detail{min-height:80px}}
+
+/* TACOMA NIGHTS HOME — cohesive visual polish + responsive/accessibility fixes */
+:root{
+ --bg:#090e14;--surface:#111923;--surface2:#182331;--red:#a92340;--hot:#e45a73;
+ --gold:#d7b77b;--white:#f5f7f8;--muted:#b2bdc9;--line:#ffffff20;
+ --max:1320px;
+}
+body{background:var(--bg);color:var(--white)}
+::selection{background:#a92340;color:#fff}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.site-header{background:rgba(7,12,18,.94);border-bottom-color:#d7b77b38}
+.site-header .brand-mark{border-color:#d7b77b80;background:linear-gradient(145deg,#a9234055,#172331)}
+.site-header .nav-links .nav-cta{background:linear-gradient(120deg,#a92340,#701b31);border-color:#e45a73}
+.hero{background:#080d13}
+#heroRotator{height:720px!important;min-height:720px!important;max-height:720px!important}
+#heroRotator>.hero-slide,#heroRotator>.hero-slide.is-active,#heroRotator>.hero-slide.is-leaving{
+ height:720px!important;min-height:720px!important;max-height:720px!important;
+ padding:44px 0 108px!important;
+}
+#heroRotator>.slide-intro:before,#heroRotator>.slide-host:before{
+ filter:saturate(.72) contrast(1.1)!important;
+}
+#heroRotator>.slide-intro:after,#heroRotator>.slide-host:after{
+ background:linear-gradient(90deg,#050a10f5 0%,#08111bdc 43%,#08111b65 100%),linear-gradient(0deg,#080d13 0%,transparent 40%,#080d1340 100%)!important;
+}
+#heroRotator>.hero-slide h1{letter-spacing:-.035em;text-wrap:balance}
+#heroRotator>.hero-slide .eyebrow{border-color:#d7b77b66}
+#heroRotator>.hero-slide .btn{border-radius:3px}
+.hero-controls{background:#09111beF;border-color:#d7b77b66}
+.hero-dot.is-active{background:linear-gradient(90deg,var(--hot),var(--gold))}
+.hero-progress span{background:linear-gradient(90deg,var(--red),var(--hot),var(--gold))}
+.hero .ticker{background:#101923;border-top-color:#d7b77b66}
+.section{padding-block:clamp(62px,7vw,92px)}
+.landmark-section{padding-top:clamp(58px,6vw,78px);background:linear-gradient(180deg,#0d151f,#111923)}
+.landmark-card,.show-card,.schedule-card,.segment-card,.community-card{border-color:#ffffff20}
+.landmark-card img{filter:saturate(.78) contrast(1.08)}
+.show-card:before{filter:saturate(.7) contrast(1.1)}
+.show-card,.schedule-card,.segment-card,.community-card{box-shadow:0 12px 34px #0002}
+.show-card:hover,.schedule-card:hover{border-color:#d7b77b70}
+.segment-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.segment-card{min-height:260px;padding:21px;background:linear-gradient(145deg,#172330,#0d141d)}
+.segment-card h3{font-size:1.72rem}
+.segment-card p{line-height:1.65}
+.schedule-card{background:linear-gradient(145deg,#192633,#101923)}
+.region{background:linear-gradient(110deg,#101b27,#1a1720)}
+.community-card{background:linear-gradient(145deg,#172330,#0d141d)}
+.partner-band{background:linear-gradient(110deg,#17151d,#10202b);border-color:#d7b77b55}
+.site-footer{background:#070b10}
+.footer-bottom{border-color:#ffffff20}
+@media(max-width:1050px){.segment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){
+ #heroRotator{height:760px!important;min-height:760px!important;max-height:760px!important}
+ #heroRotator>.hero-slide,#heroRotator>.hero-slide.is-active,#heroRotator>.hero-slide.is-leaving{height:760px!important;min-height:760px!important;max-height:760px!important;padding:38px 0 110px!important}
+ .segment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-foot{bottom:58px!important}
+}
+@media(max-width:560px){
+ #heroRotator{height:850px!important;min-height:850px!important;max-height:850px!important}
+ #heroRotator>.hero-slide,#heroRotator>.hero-slide.is-active,#heroRotator>.hero-slide.is-leaving{height:850px!important;min-height:850px!important;max-height:850px!important;padding:30px 0 108px!important}
+ .segment-grid{grid-template-columns:1fr}
+ .segment-card{min-height:0}
+ .landmark-section{padding-bottom:30px}
+ .show-card{min-height:400px}
+ .footer-grid{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-slide.is-active,.hero-slide.is-active:before,.hero-slide.is-active .hero-copy-inner{animation:none!important}
+ .weather-effects,.weather-effects *{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -580,11 +650,11 @@
 <article class="schedule-card reveal"><p class="eyebrow">FRIDAY NIGHT · FLAGSHIP</p><h3>TACOMA NIGHTS</h3><div class="schedule-time">7:00 PM</div><p>Weekly community programming. Season premiere Friday, January 15, 2027.</p><a class="btn" href="schedule.html">Full schedule ↗</a></article>
 <article class="schedule-card reveal"><p class="eyebrow">SATURDAY AFTERNOON</p><h3>BACK DECK LIVE</h3><div class="schedule-time">3:00 PM</div><p>Relaxed live conversations and community connections. Check announcements for special programming.</p><a class="btn ghost" href="schedule.html">Full schedule ↗</a></article>
 </div><p class="schedule-foot">Programming dates and times may change. Check the official schedule and announcements before each broadcast.</p></div></section>
-<section class="section dark" id="segments" aria-labelledby="segments-title"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Five recurring features</p><h2 id="segments-title">FIVE PERSPECTIVES.<br>COUNTLESS STORIES.</h2></div><p>Four distinct perspectives plus a dedicated local weather feature—five ways to explore the people, ideas, culture, events and changing conditions shaping life across Tacoma, Pierce County and the South Sound.</p></div><div class="segment-grid">
+<section class="section dark" id="segments" aria-labelledby="segments-title"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Five recurring features</p><h2 id="segments-title">FIVE PERSPECTIVES.<br>COUNTLESS STORIES.</h2></div><p>Five distinct features bring community voices, youth perspectives, culture, sports and local weather into the conversation across Tacoma, Pierce County and the South Sound.</p></div><div class="segment-grid">
 <a class="segment-card reveal" href="segments/peoples-perspective.html" aria-label="Explore The People's Perspective"><span class="num">SEGMENT 01 · COMMUNITY VOICES</span><h3>THE PEOPLE'S PERSPECTIVE</h3><p>Real people. Real opinions. Street interviews, local experiences and community voices across the 253.</p><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
 <a class="segment-card reveal" href="segments/teenager-perspective.html" aria-label="Explore The Teenager Perspective"><span class="num">SEGMENT 02 · YOUTH VOICES</span><h3>THE TEENAGER PERSPECTIVE</h3><p>A platform for young voices discussing school, friendships, technology, culture and the future.</p><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
 <a class="segment-card reveal" href="segments/cool-perspective.html" aria-label="Explore The Cool Perspective"><span class="num">SEGMENT 03 · CULTURE & ENTERTAINMENT</span><h3>THE COOL PERSPECTIVE</h3><p>A fresh, entertaining look at trends, creativity, pop culture, music and what's happening around us.</p><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
-<a class="segment-card reveal" href="segments/weekly-lineup.html" aria-label="Explore The Weekly Lineup"><span class="num">SEGMENT 04 · LOCAL HAPPENINGS</span><h3>THE WEEKLY LINEUP</h3><p>Your look at local events, activities, announcements, happenings and things to do around the 253.</p><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
+<a class="segment-card reveal" href="segments/weekly-lineup.html" aria-label="Explore The Weekly Lineup"><span class="num">SEGMENT 04 · LOCAL HAPPENINGS</span><h3>THE WEEKLY LINEUP</h3><p>Your weekly sports rundown: scores, matchups, Seattle teams and the stories shaping the local sports conversation.</p><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
 <a class="segment-card reveal" href="./segments/forecast-of-the-week.html" aria-label="Explore Forecast of the Week"><span class="num">SEGMENT 05 · WEATHER</span><h3>FORECAST OF THE WEEK</h3><p>Your look ahead at local weather, changing conditions and the weekly outlook for Tacoma, Pierce County and the South Sound.</p><span class="segment-link">EXPLORE THE FORECAST ↗</span></a>
 </div></div></section>
 <section class="section region" id="region"><div class="wrap region-grid"><div class="reveal"><p class="eyebrow">Our home. Our community.</p><h2>THE 253 IS BIGGER THAN ONE CITY.</h2><p>We want to discover the people, places, neighborhoods and experiences that make the South Sound special. Tacoma is our home base; Pierce County and the wider South Sound are part of our story.</p><p>Our editorial promise: the 253 is our primary focus. We welcome stories from beyond the region when they connect to our community or broaden the conversation.</p></div><div class="region-panel reveal"><strong>253</strong><p>TACOMA · PIERCE COUNTY · SOUTH SOUND</p><div class="region-points"><div><b>LOCAL</b><span>Our home base</span></div><div><b>OPEN</b><span>Every voice matters</span></div><div><b>GLOBAL</b><span>Our wider audience</span></div></div></div></div></section>
@@ -599,7 +669,7 @@
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
 <div class="footer-brand"><a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Five recurring features. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div>
 <div><h4>The Shows</h4><a href="shows.html#show-tacoma-nights">Tacoma Nights</a><a href="shows.html#show-back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Programming schedule</a></div>
-<div><h4>Explore</h4><a href="newsroom.html">Newsroom & breaking news</a><a href="segments.html">Four segments</a><a href="community.html">Community</a><a href="crew.html">Meet the Crew</a><a href="partners.html">Community partners</a><a href="about.html">About Tacoma Nights</a><a href="production/remote-host/">Become a remote host</a></div>
+<div><h4>Explore</h4><a href="newsroom.html">Newsroom & breaking news</a><a href="segments.html">Five segments</a><a href="community.html">Community</a><a href="crew.html">Meet the Crew</a><a href="partners.html">Community partners</a><a href="about.html">About Tacoma Nights</a><a href="production/remote-host/">Become a remote host</a></div>
 <div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener noreferrer">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact us</a></div>
 </div><div class="footer-bottom"><span>© <span id="year">2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · ONE COMMUNITY, MANY VOICES.</span></div></div></footer>
 <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top" hidden>↑</button>
