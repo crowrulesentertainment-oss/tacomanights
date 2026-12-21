@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07090e">
+<meta name="description" content="Tacoma Nights Season 2 begins January 15, 2027. Watch on CrowRules TV YouTube and the Tacoma Nights website.">
+<title>Tacoma Nights — Season 2 Official Trailer</title>
+<style>
+:root{--red:#c9233b;--white:#f5f5f7;--muted:#b9bdc8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#05070b;color:var(--white);font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 45%,#18202c 0,#080b12 55%,#030407 100%)}
+#stage{position:relative;width:100%;height:100%;min-height:420px;overflow:hidden;isolation:isolate;background:#06080d}
+.scene{position:absolute;inset:-3%;opacity:0;transform:scale(1.08);background-size:cover;background-position:center;transition:opacity 1.5s ease;will-change:transform,opacity}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.18) 55%,rgba(0,0,0,.58)),linear-gradient(0deg,rgba(0,0,0,.86),transparent 58%,rgba(0,0,0,.24))}
+.scene.active{opacity:1}
+#s1{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=88')}
+#s2{background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2400&q=88')}
+#s3{background-image:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2400&q=88')}
+#s4{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=88')}
+#s5{background-image:url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=88')}
+#s6{background-image:url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2400&q=88')}
+#grain{position:absolute;inset:-50%;z-index:4;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");animation:grain .22s steps(2) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(2%,-1%)}50%{transform:translate(-1%,2%)}75%{transform:translate(1%,1%)}100%{transform:translate(-2%,-1%)}}
+#vignette{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 180px 35px #000, inset 0 -100px 140px #000}
+#topline{position:absolute;z-index:7;top:5%;left:6%;right:6%;display:flex;justify-content:space-between;align-items:center;font-size:clamp(9px,1vw,12px);letter-spacing:.27em;text-transform:uppercase;color:#e2e4e9}
+.mark{display:flex;align-items:center;gap:10px}.dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 18px var(--red)}
+#content{position:absolute;z-index:6;left:8%;right:8%;top:50%;transform:translateY(-42%);max-width:1000px}
+.kicker{font-size:clamp(10px,1.3vw,14px);letter-spacing:.42em;text-transform:uppercase;color:#f0a0aa;margin-bottom:20px;opacity:0;transform:translateY(18px);transition:all 1s ease}
+.headline{font-size:clamp(42px,8.7vw,112px);line-height:.88;font-weight:900;letter-spacing:-.065em;text-transform:uppercase;text-shadow:0 12px 50px #000;max-width:1000px;opacity:0;transform:translateY(35px);transition:all 1.1s cubic-bezier(.2,.75,.2,1)}
+.sub{font-size:clamp(13px,1.7vw,20px);letter-spacing:.12em;text-transform:uppercase;color:#e0e2e8;margin-top:25px;max-width:680px;line-height:1.55;opacity:0;transform:translateY(20px);transition:all 1s .2s ease}
+#content.show .kicker,#content.show .headline,#content.show .sub{opacity:1;transform:translateY(0)}
+.redline{height:2px;width:0;background:var(--red);margin-top:25px;box-shadow:0 0 20px var(--red);transition:width 1.2s .3s ease}
+#content.show .redline{width:min(180px,35vw)}
+#final{position:absolute;z-index:8;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7%;background:radial-gradient(ellipse at center,rgba(35,9,16,.82),rgba(3,4,7,.97) 68%);opacity:0;visibility:hidden;transition:opacity 1.5s}
+#final.show{opacity:1;visibility:visible}
+#final .overline{font-size:clamp(10px,1.4vw,15px);letter-spacing:.45em;color:#f0a0aa;text-transform:uppercase}
+#final h1{font-size:clamp(44px,10vw,128px);line-height:.86;letter-spacing:-.07em;margin:22px 0 12px;font-weight:950;text-shadow:0 0 60px rgba(201,35,59,.3)}
+#final h2{font-size:clamp(23px,4vw,48px);letter-spacing:.12em;color:#f04a60;margin:16px 0 28px}
+#final p{font-size:clamp(12px,1.6vw,18px);letter-spacing:.13em;line-height:1.9;text-transform:uppercase;color:#e7e8ed;margin:0}
+#final .rule{width:90px;height:2px;background:var(--red);margin:24px auto;box-shadow:0 0 22px var(--red)}
+#controls{position:absolute;z-index:10;left:5%;right:5%;bottom:5%;display:flex;align-items:center;gap:14px}
+button{border:1px solid rgba(255,255,255,.35);background:rgba(5,7,11,.66);color:white;padding:12px 18px;letter-spacing:.14em;text-transform:uppercase;font-size:10px;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
+button:hover{border-color:#ef4058;background:rgba(201,35,59,.2)}
+#start{position:absolute;z-index:20;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;background:linear-gradient(rgba(3,5,9,.54),rgba(3,5,9,.82)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=88') center/cover}
+#start h1{font-size:clamp(36px,8vw,88px);letter-spacing:-.06em;line-height:.9;margin:0 0 15px;text-transform:uppercase}
+#start p{letter-spacing:.24em;text-transform:uppercase;color:#d5d7df;font-size:clamp(10px,1.3vw,14px);line-height:1.8}
+#start button{margin-top:24px;padding:16px 25px;border-color:var(--red);background:var(--red);font-weight:bold;letter-spacing:.2em}
+#progress{height:2px;flex:1;background:rgba(255,255,255,.2);overflow:hidden}#bar{height:100%;width:0;background:var(--red);box-shadow:0 0 12px var(--red)}
+#time{font-variant-numeric:tabular-nums;font-size:10px;letter-spacing:.12em;color:#d7d9df;min-width:85px;text-align:right}
+#hint{position:absolute;z-index:7;bottom:10%;left:6%;font-size:9px;letter-spacing:.24em;color:rgba(255,255,255,.55);text-transform:uppercase}
+@media(max-width:600px){#topline{top:3%;left:5%;right:5%}#content{left:7%;right:7%}#controls{bottom:3%;gap:8px}button{padding:10px 12px;font-size:9px}#hint{bottom:12%;left:7%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Tacoma Nights Season 2 trailer">
+ <div class="scene active" id="s1"></div><div class="scene" id="s2"></div><div class="scene" id="s3"></div><div class="scene" id="s4"></div><div class="scene" id="s5"></div><div class="scene" id="s6"></div>
+ <div id="grain"></div><div id="vignette"></div>
+ <div id="topline"><div class="mark"><span class="dot"></span><span>CrowRules Entertainment</span></div><span>Tacoma · 253 · Pacific Northwest</span></div>
+ <section id="content"><div class="kicker" id="kicker"></div><div class="headline" id="headline"></div><div class="sub" id="sub"></div><div class="redline"></div></section>
+ <div id="hint">A new season is coming</div>
+ <section id="final"><div class="overline">The next chapter starts here</div><h1>TACOMA<br>NIGHTS</h1><div class="overline">Season Two</div><h2>JANUARY 15, 2027</h2><div class="rule"></div><p>Watch on CrowRules TV YouTube<br>and the Tacoma Nights website</p></section>
+ <div id="controls" hidden><button id="pause">Pause</button><div id="progress"><div id="bar"></div></div><div id="time">00:00 / 00:00</div><button id="replay">Replay</button></div>
+ <div id="start"><div class="overline" style="letter-spacing:.4em;color:#f0a0aa;font-size:11px">Official Season 2 Trailer</div><h1>TACOMA<br>NIGHTS</h1><p>One city. Countless stories.<br>A new season begins January 15, 2027.</p><button id="begin">Play trailer</button><p style="font-size:9px;opacity:.65;letter-spacing:.12em">Sound on · Best experienced full screen</p></div>
+ <audio id="music" preload="auto" src="nights.mp3"></audio>
+</main>
+<script>
+(()=>{
+ const audio=document.getElementById('music'),start=document.getElementById('start'),begin=document.getElementById('begin'),content=document.getElementById('content'),final=document.getElementById('final'),controls=document.getElementById('controls'),bar=document.getElementById('bar'),time=document.getElementById('time'),pause=document.getElementById('pause'),replay=document.getElementById('replay');
+ const scenes=[...document.querySelectorAll('.scene')];
+ const beats=[
+  {at:0,k:'Tacoma, Washington',h:'The city\ncomes alive.',s:'Where the water meets the mountain, every street holds a story.'},
+  {at:.16,k:'The South Sound · The 253',h:'This is\nour home.',s:'From the waterfront to the neighborhoods — the spirit of Tacoma is everywhere.'},
+  {at:.32,k:'Real people. Real stories.',h:'Every voice\nmatters.',s:'The people. The perspectives. The moments that bring a community together.'},
+  {at:.49,k:'A community in motion',h:'More to see.\nMore to share.',s:'Local life, culture, sports, conversations and unexpected discoveries.'},
+  {at:.68,k:'One region. Countless perspectives.',h:'The story\ncontinues.',s:'Tacoma and the Pacific Northwest — seen through the people who live it.'},
+  {at:.84,k:'A new chapter begins',h:'Season two\nis coming.',s:'The next chapter of Tacoma Nights starts January 15, 2027.'}
+ ];
+ let duration=0,started=false,raf=0,lastBeat=-1;
+ const fmt=n=>{if(!isFinite(n))return'00:00';let m=Math.floor(n/60),s=Math.floor(n%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
+ function activate(i){scenes.forEach((el,n)=>el.classList.toggle('active',n===i));}
+ function showBeat(i){if(i===lastBeat)return;lastBeat=i;const b=beats[i];activate(i);content.classList.remove('show');void content.offsetWidth;document.getElementById('kicker').textContent=b.k;document.getElementById('headline').innerHTML=b.h.replace(/\n/g,'<br>');document.getElementById('sub').textContent=b.s;requestAnimationFrame(()=>content.classList.add('show'));}
+ function tick(){if(!started)return;const t=audio.currentTime||0,p=duration?t/duration:0;bar.style.width=Math.min(100,p*100)+'%';time.textContent=fmt(t)+' / '+fmt(duration);let idx=0;for(let i=0;i<beats.length;i++)if(p>=beats[i].at)idx=i;showBeat(idx);scenes.forEach((el,i)=>{if(el.classList.contains('active')){const drift=1.04+Math.min(.12,p*.12);el.style.transform='scale('+drift+') translate('+(-1.2*p)+'%, '+(0.6*p)+'%)';}});if(duration&&t>=duration-.08){finish();return;}raf=requestAnimationFrame(tick);}
+ function finish(){started=false;cancelAnimationFrame(raf);content.classList.remove('show');final.classList.add('show');bar.style.width='100%';time.textContent=fmt(duration)+' / '+fmt(duration);pause.textContent='Play';}
+ async function play(){try{await audio.play();}catch(e){start.querySelector('p:last-child').textContent='Tap Play trailer again to allow audio playback.';return;}started=true;start.style.display='none';controls.hidden=false;final.classList.remove('show');lastBeat=-1;tick();pause.textContent='Pause';}
+ begin.addEventListener('click',play);
+ pause.addEventListener('click',async()=>{if(audio.paused){await audio.play();started=true;pause.textContent='Pause';tick();}else{audio.pause();started=false;cancelAnimationFrame(raf);pause.textContent='Play';}});
+ replay.addEventListener('click',()=>{audio.pause();audio.currentTime=0;started=false;cancelAnimationFrame(raf);play();});
+ audio.addEventListener('loadedmetadata',()=>{duration=audio.duration;time.textContent='00:00 / '+fmt(duration);});
+ audio.addEventListener('durationchange',()=>{if(isFinite(audio.duration))duration=audio.duration;});
+ audio.addEventListener('ended',finish);
+ audio.addEventListener('error',()=>{begin.textContent='Audio unavailable — retry';start.querySelector('p:last-child').textContent='Check that nights.mp3 is in the Tacoma Nights website root.';});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!audio.paused){audio.pause();started=false;cancelAnimationFrame(raf);pause.textContent='Play';}});
+})();
+</script>
+</body>
+</html>
