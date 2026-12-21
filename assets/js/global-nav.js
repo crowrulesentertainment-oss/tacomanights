@@ -192,6 +192,8 @@
     try {
       const db = window.TACOMA_SUPABASE || await loadSupabase();
       if (!db) return;
+      // Resolve the persisted auth session before recording this page view so the RPC can safely attribute auth.uid().
+      await db.auth.getSession();
       const storageKey = 'tn_live_visitor_id_v1';
       let visitorId = localStorage.getItem(storageKey);
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitorId || '')) {
