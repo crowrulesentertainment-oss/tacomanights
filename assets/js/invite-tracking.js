@@ -22,7 +22,20 @@
   }
   const id = visitorId();
   const client = window.TACOMA_SUPABASE;
-  if (id && client) client.rpc("tn_track_invite_visit",{p_visitor_id:id})
-    .then(({error})=>{if(error)console.warn("Invite analytics could not record this visit:",error.message);})
-    .catch(error=>console.warn("Invite analytics unavailable:",error));
+  if (id && client) {
+    client.rpc("tn_track_invite_visit",{p_visitor_id:id})
+      .then(({error})=>{if(error)console.warn("Invite analytics could not record this visit:",error.message);})
+      .catch(error=>console.warn("Invite analytics unavailable:",error));
+
+    // Live presence heartbeat: count this browser as active on invite.html for five minutes.
+    const heartbeat = () => client.rpc("tn_track_site_visit",{
+      p_visitor_id:id,
+      p_page_path:location.pathname.slice(0,240)
+    }).then(({error})=>{
+      if(error)console.warn("Invite live visitor heartbeat failed:",error.message);
+    }).catch(error=>console.warn("Invite live visitor heartbeat unavailable:",error));
+    heartbeat();
+    window.setInterval(heartbeat,60000);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)heartbeat();});
+  }
 })();
