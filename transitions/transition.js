@@ -66,6 +66,7 @@
         master.gain.value = .7; master.connect(audioContext.destination);
       }
       await audioContext.resume();
+      master.gain.setTargetAtTime(.7, audioContext.currentTime, .08);
       soundOn = true; soundToggle.setAttribute("aria-pressed", "true"); safeText(soundLabel, "SOUND ON");
       if (!ambience) ambience = noiseBed();
       const now = audioContext.currentTime;
@@ -126,6 +127,9 @@
     startScreen.classList.add("hidden"); stage.classList.add("playing");
     startedAt = performance.now();
     cue(0);
+    window.setTimeout(() => cue(2.5), Math.min(2500, duration * 210));
+    window.setTimeout(() => cue(5.5), Math.min(5500, duration * 450));
+    window.setTimeout(() => cue(duration - 1.8), Math.max(1000, (duration - 1.8) * 1000));
     sceneTimer = window.setTimeout(() => setScene("water"), Math.min(3400, duration * 250));
     window.setTimeout(() => setScene("rain"), Math.min(7000, duration * 560));
     raf = requestAnimationFrame(tick);
