@@ -283,11 +283,6 @@ async function loadOverview(){
  $("overview-attention").innerHTML=[...a.filter(x=>["pending","in_review"].includes(x.status)).slice(0,4).map(x=>row(x.title,x.submitter_name+" · "+x.submission_type,x.status)),...p.filter(x=>["received","reviewing","needs_info"].includes(x.status)).slice(0,4).map(x=>row(x.organization_name,x.contact_name,x.status))].join("")||empty("Nothing is waiting for review.");
  await loadOverviewLiveStats();
 }
-let overviewLiveTimer=null;
-function startOverviewLiveRefresh(){
- if(overviewLiveTimer)clearInterval(overviewLiveTimer);
- overviewLiveTimer=setInterval(()=>{if(user&&document.querySelector(".view.active")?.id==="view-overview")loadOverviewLiveStats().catch(()=>{});},60000);
-}
 let overviewMemberRows=[],overviewOptInRows=[];
 function renderOverviewMemberLists(){
  const mq=($("overview-member-search")?.value||"").trim().toLowerCase();
