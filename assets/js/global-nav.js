@@ -185,4 +185,29 @@
     } catch(error) { console.warn('Tacoma Nights navigation fallback active:',error); }
   }
   loadPublicNavigation();
+
+  // Privacy-minimal live visitor heartbeat: random browser ID, page path and timestamp only.
+  // No IP address, name, email or full browsing history is collected.
+  (async function startVisitorHeartbeat(){
+    try {
+      const db = window.TACOMA_SUPABASE || await loadSupabase();
+      if (!db) return;
+      const storageKey = 'tn_live_visitor_id_v1';
+      let visitorId = localStorage.getItem(storageKey);
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitorId || '')) {
+        visitorId = (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);}));
+        localStorage.setItem(storageKey, visitorId);
+      }
+      const heartbeat = () => db.rpc('tn_track_site_visit', {
+        p_visitor_id: visitorId,
+        p_page_path: location.pathname.slice(0,240)
+      }).then(({error})=>{if(error)console.warn('Tacoma Nights visitor heartbeat:',error.message);})
+        .catch(error=>console.warn('Tacoma Nights visitor heartbeat:',error));
+      await heartbeat();
+      window.setInterval(heartbeat,60000);
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat();});
+    } catch(error) {
+      console.warn('Tacoma Nights visitor tracking unavailable:',error);
+    }
+  })();
 })();
