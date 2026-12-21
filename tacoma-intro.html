@@ -83,7 +83,7 @@ h1{clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.7,0,.2,1)
 #musicState{position:absolute;z-index:13;left:clamp(24px,5vw,72px);bottom:clamp(28px,7vh,80px);color:#ffffff9c;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
 @keyframes pulseStart{50%{box-shadow:0 0 32px #c52d4b55;border-color:#f07888}}
 
-/* THEATRICAL CUT — widescreen optics, deep blacks, filmic movement */
+/* THEATRICAL CUT — widescreen optics, deep blacks, filmic movement */\n#timeline{position:absolute;z-index:14;left:clamp(24px,5vw,72px);right:clamp(24px,5vw,72px);bottom:clamp(20px,4.8vh,58px);height:2px;background:#ffffff25;overflow:hidden}\n#timelineFill{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--red2),var(--gold));box-shadow:0 0 12px #f0788888;transform:scaleX(0);transform-origin:left center;will-change:transform}\n#timeline:after{content:"";position:absolute;inset:-5px 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);opacity:.5;pointer-events:none}\n@media(prefers-reduced-motion:reduce){#timelineFill{transition:none}}
 #broadcast{background:#000}
 #shot{inset:-7%;filter:saturate(.72) contrast(1.18) brightness(.82);transform:scale(1.13);transition:filter 1.4s ease}
 #shot.enter{animation:theatricalPush var(--duration,7s) cubic-bezier(.12,.55,.2,1) both}
@@ -123,7 +123,7 @@ h1{font-size:clamp(72px,12.2vw,196px);line-height:.72;letter-spacing:-.045em;tex
 <div id="broadcast" aria-label="Tacoma Nights television show opening">
 <div id="shot"></div><div id="grade"></div><div id="ambient"></div><div id="flare"></div><div id="sceneMark">TACOMA NIGHTS<strong id="sceneNumber">01 / 08</strong></div><div id="filmOptics" aria-hidden="true"></div><div id="content"><section id="copy"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="subtitle" id="subtitle"></p><div id="photoCredit" aria-live="polite"></div></section></div>
 <div id="presentCard"><div class="present-eyebrow">An original production</div><div class="present-name">CROWRULES<span>ENTERTAINMENT</span></div><div class="present-divider"></div><div class="present-caption">Presents</div></div><div id="brandReveal"><div class="brand-overline">CrowRules Entertainment presents</div><div class="brand-title">TACOMA<span>NIGHTS</span></div><div class="brand-rule"></div><div class="brand-tag">Your city · Your stories · Your world</div></div>
-<div id="endFade"></div><audio id="themeAudio" src="nights.mp3" preload="auto"></audio><div id="startSlate"><div class="start-eyebrow">CrowRules Entertainment presents</div><div class="start-title">TACOMA<span>NIGHTS</span></div><button class="start-action" id="startButton" type="button">Start the show · sound on</button></div><div id="musicState">Original Tacoma Nights theme · nights.mp3</div><div id="grain"></div><div id="letterbox"></div><div id="soundHint">Television opening sequence · click to replay</div>
+<div id="endFade"></div><div id="timeline" aria-hidden="true"><span id="timelineFill"></span></div><audio id="themeAudio" src="nights.mp3" preload="auto"></audio><div id="startSlate"><div class="start-eyebrow">CrowRules Entertainment presents</div><div class="start-title">TACOMA<span>NIGHTS</span></div><button class="start-action" id="startButton" type="button">Start the show · sound on</button></div><div id="musicState">Original Tacoma Nights theme · nights.mp3</div><div id="grain"></div><div id="letterbox"></div><div id="soundHint">Television opening sequence · click to replay</div>
 </div>
 <script>
 (()=>{
@@ -142,13 +142,13 @@ const shots=[
 {image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=90",kicker:"The week ahead",title:"FORECAST",accent:"OF THE WEEK.",subtitle:"The latest outlook · Wherever you are"},
 {image:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=2400&q=90",kicker:"The games. The moments. The conversation.",title:"THE WEEKLY",accent:"LINEUP.",subtitle:"Soda & Sports United"}
 ];
-const cues=[0,.075,.15,.39,.51,.63,.75,.87];
+// Scene cues are normalized to the actual track duration, so the full opening always follows the song.\nconst cues=[0,.085,.17,.355,.465,.575,.685,.795];
 const audio=document.getElementById("themeAudio"),slate=document.getElementById("startSlate");
 const mark=document.getElementById("sceneNumber"),flare=document.getElementById("flare");
 const shot=document.getElementById("shot"),copy=document.getElementById("copy");
 const brand=document.getElementById("brandReveal"),present=document.getElementById("presentCard"),end=document.getElementById("endFade");
 const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle"),photoCredit=document.getElementById("photoCredit");
-let active=-1,playing=false,finished=false,raf=0,sceneTimer=0;
+let active=-1,playing=false,finished=false,raf=0,sceneTimer=0;\nconst timelineFill=document.getElementById("timelineFill");
 function scene(index){
 if(index===active||index<0||index>=shots.length)return;
 active=index;const s=shots[index];clearTimeout(sceneTimer);copy.classList.remove("show");shot.classList.add("out");flare.classList.add("on");
@@ -156,15 +156,15 @@ mark.textContent=String(index+1).padStart(2,"0")+" / 08";
 sceneTimer=setTimeout(()=>{
 if(!playing||active!==index)return;
 shot.style.backgroundImage='url("'+s.image+'")';shot.classList.remove("out");
-shot.style.setProperty("--duration",Math.max(3,audio.duration*(index===7?.12:.17))+"s");
+const nextCue=cues[index+1]??.91;\nshot.style.setProperty("--duration",Math.max(3,Math.min(14,audio.duration*(nextCue-cues[index]))*.92)+"s");
 shot.classList.remove("enter");void shot.offsetWidth;shot.classList.add("enter");
 kicker.textContent=s.kicker;title.innerHTML=s.title+'<span>'+s.accent+'</span>';
 subtitle.textContent=s.subtitle;photoCredit.textContent=s.credit||"";copy.classList.add("show");setTimeout(()=>flare.classList.remove("on"),420);
-},520);
+},360);
 }
 function frame(){
 if(!playing)return;
-const duration=audio.duration||0,progress=duration?audio.currentTime/duration:0;
+const duration=audio.duration||0,progress=duration?Math.min(1,audio.currentTime/duration):0;\nif(timelineFill)timelineFill.style.transform=`scaleX(${progress})`;
 let index=0;for(let i=0;i<cues.length;i++){if(progress>=cues[i])index=i;}
 if(index!==active)scene(index);
 if(progress>=.285&&progress<.385){present.classList.add("show");copy.classList.remove("show");shot.classList.add("out");}else if(progress>=.385){present.classList.remove("show");}
@@ -178,8 +178,8 @@ catch(e){document.getElementById("musicState").textContent="Tap start again when
 playing=true;slate.classList.add("hide");active=-1;finished=false;clearTimeout(sceneTimer);
 brand.classList.remove("show");present.classList.remove("show");end.classList.remove("show");cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
 }
-audio.addEventListener("ended",()=>{playing=false;finished=true;cancelAnimationFrame(raf);clearTimeout(sceneTimer);brand.classList.add("show");end.classList.add("show");});
-audio.addEventListener("error",()=>{document.getElementById("musicState").textContent="Unable to load nights.mp3 — check the audio path.";});
+audio.addEventListener("ended",()=>{playing=false;finished=true;cancelAnimationFrame(raf);clearTimeout(sceneTimer);if(timelineFill)timelineFill.style.transform="scaleX(1)";brand.classList.add("show");present.classList.remove("show");end.classList.remove("show");});
+audio.addEventListener("error",()=>{document.getElementById("musicState").textContent="Unable to load nights.mp3 — check the audio path.";});\naudio.addEventListener("loadedmetadata",()=>{document.getElementById("musicState").textContent=`Original Tacoma Nights theme · ${Math.floor(audio.duration/60)}:${String(Math.floor(audio.duration%60)).padStart(2,"0")}`;});
 document.getElementById("startButton").addEventListener("click",start);
 document.getElementById("broadcast").addEventListener("click",e=>{if(!playing&&e.target!==document.getElementById("startButton"))start();});
 document.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!playing){e.preventDefault();start();}});
