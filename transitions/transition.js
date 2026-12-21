@@ -15,7 +15,7 @@
   const autoSound = params.get("sound") !== "0";
   const redirect = params.get("redirect");
   let audioContext = null, master = null, soundOn = false, started = false, finished = false;
-  let startedAt = 0, raf = 0, sceneTimer = 0;
+  let startedAt = 0, raf = 0, sceneTimer = 0, finalSceneTimer = 0;
 
   function safeText(el, value) { el.textContent = value; }
   function formatTitle(value) {
@@ -99,7 +99,7 @@
   }
   function finish() {
     if (finished) return;
-    finished = true; cancelAnimationFrame(raf); clearTimeout(sceneTimer);
+    finished = true; cancelAnimationFrame(raf); clearTimeout(sceneTimer); clearTimeout(finalSceneTimer);
     stage.classList.add("finished");
     if (master && audioContext) master.gain.setTargetAtTime(.0001, audioContext.currentTime, .18);
     setTimeout(() => {
@@ -131,8 +131,9 @@
     window.setTimeout(() => cue(1.15), Math.min(1150, duration * 230));
     window.setTimeout(() => cue(2.45), Math.min(2450, duration * 490));
     window.setTimeout(() => cue(duration - .65), Math.max(650, (duration - .65) * 1000));
-    sceneTimer = window.setTimeout(() => setScene("water"), Math.min(1050, duration * .26 * 1000));
-    window.setTimeout(() => setScene("rain"), Math.min(2450, duration * .62 * 1000));
+    // Three distinct Tacoma shots, crossfaded in sequence across the transition.
+    sceneTimer = window.setTimeout(() => setScene("water"), duration * 0.28 * 1000);
+    finalSceneTimer = window.setTimeout(() => setScene("rain"), duration * 0.64 * 1000);
     raf = requestAnimationFrame(tick);
     try { window.parent.postMessage({ type: "tacoma-transition-started", title, duration }, location.origin); } catch (_) {}
   }
@@ -148,5 +149,5 @@
     // Autoplay may be blocked by browser policy; visual transition still starts.
     begin();
   }
-  window.addEventListener("pagehide", () => { cancelAnimationFrame(raf); clearTimeout(sceneTimer); if (audioContext) audioContext.close(); });
+  window.addEventListener("pagehide", () => { cancelAnimationFrame(raf); clearTimeout(sceneTimer); clearTimeout(finalSceneTimer); if (audioContext) audioContext.close(); });
 })();
