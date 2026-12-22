@@ -7,7 +7,7 @@ const baseDurations=[8,8,11,15,10,8];let durations=[...baseDurations],total=60;
 const playButton=$('playButton'),playText=$('playText'),progress=$('progressFill'),track=$('progressTrack');
 const timeLabel=$('timeLabel'),sceneLabel=$('sceneLabel'),hint=$('controlHint');
 const music=$('trailerMusic');
-let elapsed=0,playing=false,raf=0,last=0,musicOn=true,controlsTimer=0;
+let elapsed=0,playing=false,raf=0,last=0,musicOn=false,controlsTimer=0;
 const premiereEl=$('premiere');
 function showControls(){premiereEl.classList.remove('controls-hidden');clearTimeout(controlsTimer);if(playing)controlsTimer=setTimeout(()=>premiereEl.classList.add('controls-hidden'),2400)}
 function hideControls(){clearTimeout(controlsTimer);premiereEl.classList.remove('controls-hidden')}
@@ -31,7 +31,7 @@ function render(t){
 function finish(){playing=false;hideControls();cancelAnimationFrame(raf);music.pause();music.currentTime=Math.min(total,music.duration||total);elapsed=total;progress.style.width='100%';track.setAttribute('aria-valuenow','60');playText.textContent='PLAY AGAIN';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Season Two. The conversations continue. Replay whenever you like.';last=0}
 function tick(now){if(!playing)return;if(!last)last=now;const delta=Math.min((now-last)/1000,.25);last=now;const audioClock=music&&musicOn&&!music.paused&&!music.ended&&Number.isFinite(music.currentTime);render(audioClock?music.currentTime:elapsed+delta);if(playing)raf=requestAnimationFrame(tick)}
 function syncMusic(){if(!music||!musicOn)return;try{music.currentTime=Math.min(elapsed,music.duration||elapsed)}catch(e){}music.play().catch(()=>{hint.textContent='Press start again if your browser blocked trailer music.'})}
-function start(){if(music&&Number.isFinite(music.duration)&&music.duration>0)setSongLength();if(elapsed>=total){elapsed=0;render(0)}playing=true;showControls();last=0;playText.textContent='PAUSE';playButton.querySelector('[aria-hidden="true"]').textContent='Ⅱ';hint.textContent='The season announcement and trailer music are playing together.';syncMusic();raf=requestAnimationFrame(tick)}
+function start(){if(music&&Number.isFinite(music.duration)&&music.duration>0)setSongLength();if(elapsed>=total){elapsed=0;render(0)}playing=true;showControls();last=0;playText.textContent='PAUSE';playButton.querySelector('[aria-hidden="true"]').textContent='Ⅱ';hint.textContent=musicOn?'The season announcement and trailer music are playing together.':'The season announcement is playing. Turn music on whenever you like.';syncMusic();raf=requestAnimationFrame(tick)}
 function pause(){playing=false;hideControls();cancelAnimationFrame(raf);if(music)music.pause();playText.textContent='RESUME';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Trailer paused. Pick up right where you left off.';last=0}
 function jump(seconds,autoplay=playing){cancelAnimationFrame(raf);playing=false;hideControls();if(music)music.pause();elapsed=seconds;render(elapsed);if(autoplay)start();else{if(music&&musicOn){try{music.currentTime=Math.min(elapsed,music.duration||elapsed)}catch(e){}}playText.textContent=elapsed>=total?'PLAY AGAIN':'RESUME';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Chapter selected. Press play when you are ready.'}}
 playButton.addEventListener('click',()=>playing?pause():start());
@@ -56,9 +56,10 @@ if(music){music.volume=.88;music.addEventListener('loadedmetadata',setSongLength
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
 document.addEventListener('keydown',event=>{if(event.target.closest('button,a,input,textarea,select,[role="slider"]'))return;if(event.code==='Space'){event.preventDefault();playing?pause():start()}if(event.key.toLowerCase()==='r')jump(0,true)});
 render(0);
-// Automatically begin the cinematic trailer as soon as the page is ready.
-// Browsers may block unmuted autoplay; the visual trailer still starts regardless.
-start();
+// Wait for the visitor to start playback. This avoids unexpected audio and
+// prevents the browser from hiding a blocked autoplay behind an inaccessible player.
+hint.textContent='Press START TRAILER to begin. Music is optional and starts only when you turn it on.';
+render(0);
 const premiere=new Date('2027-01-16T15:00:00-08:00').getTime();
 function countdown(){let left=Math.max(0,premiere-Date.now());const vals=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));if(left===0){document.querySelector('.countdown').setAttribute('aria-label','The planned Season 2 return date has arrived. Check the schedule for updates.');}}
 countdown();setInterval(countdown,1000);
