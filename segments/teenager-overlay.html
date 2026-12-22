@@ -322,22 +322,7 @@ body.intro-active #introProgress{animation:intro-progress 40s linear forwards}
  <div class="center-tag top">TEENAGER PERSPECTIVE · TACOMA NIGHTS</div>
  <div class="center-tag bottom">YOUNG VOICES · REAL EXPERIENCES · THE 253</div>
 
- <section id="cinematicIntro" aria-label="40-second Lakewood cinematic introduction">
-  <audio id="teenIntroAudio" src="https://crowrulesentertainment-oss.github.io/tacomanights/teenintro.mp3" preload="auto" playsinline></audio>
-  <img id="introPhotoA" class="intro-photo" src="https://cityoflakewood.us/wp-content/uploads/2018/09/IMG_2725-974x649.jpg" alt="">
-  <img id="introPhotoB" class="intro-photo" src="https://cityoflakewood.us/wp-content/uploads/2024/06/DSC09882.jpg" alt="">
-  <div class="intro-letterbox top"></div><div class="intro-letterbox bottom"></div>
-  <div class="intro-copy">
-   <div class="intro-beat active" data-beat="0"><div class="intro-kicker">Pierce County · Washington</div><div class="intro-headline">Lakewood.<br><em>Our Story.</em></div><div class="intro-sub">A South Sound community. A thousand different perspectives.</div><div class="intro-rule"></div></div>
-   <div class="intro-beat" data-beat="1"><div class="intro-kicker">One region. Many voices.</div><div class="intro-headline">This is<br><em>Tacoma Nights.</em></div><div class="intro-sub">Real places · Real people · Real conversations</div><div class="intro-rule"></div></div>
-   <div class="intro-beat" data-beat="2"><div class="intro-kicker">The next generation has a story to tell</div><div class="intro-headline">A new year.<br><em>A new perspective.</em></div><div class="intro-sub">Young voices deserve to be heard.</div><div class="intro-rule"></div></div>
-   <div class="intro-beat" data-beat="3"><div class="intro-kicker">Tacoma Nights presents</div><div class="intro-headline">The<br><em>Teenager</em><br>Perspective</div><div class="intro-sub">Young voices · Real experiences · The 253</div><div class="intro-rule"></div></div>
-   <div class="intro-beat" data-beat="4"><div class="intro-kicker">Your host · Lakewood, Washington</div><div class="intro-headline">Triton<br><em>Peterson.</em></div><div class="intro-sub">A local voice. A fresh point of view.</div><div class="intro-rule"></div></div>
-   <div class="intro-beat" data-beat="5"><div class="intro-kicker">Tonight's conversation</div><div class="intro-headline">A new year.<br><em>A new chapter.</em></div><div class="intro-sub">What's next for us?</div><div class="intro-rule"></div></div>
-  </div>
-  <div class="intro-location">LAKEWOOD, WASHINGTON <strong>·</strong> THE 253 <strong>·</strong> TACOMA NIGHTS</div>
-  <div id="introProgress"></div>
- </section>
+
 
 </main>
 <script>
@@ -359,52 +344,12 @@ body.intro-active #introProgress{animation:intro-progress 40s linear forwards}
   closing:{title:'The story<br><em>continues</em><br>with you.',sub:'Thanks for being part of the conversation. Keep listening, keep learning, keep speaking up.',topicLabel:'Take it with you',topic:'Your perspective matters.',right:'Young voices.<br><span>Lasting impact.</span>',intro:'The Teenager Perspective is part of the Tacoma Nights story — a place for the next generation to be heard.'}
  };
  const requested=new URLSearchParams(window.location.search).get('scene');
- const isIntro=requested==='intro';
  const data=Object.prototype.hasOwnProperty.call(scenes,requested)?scenes[requested]:scenes.opening;
  const set=(id,value)=>{const node=document.getElementById(id);if(node)node.innerHTML=value;};
  set('mainTitle',data.title);set('mainSub',data.sub);set('topicLabel',data.topicLabel);
  set('topicTitle',data.topic);set('rightTitle',data.right);set('rightIntro',data.intro);
  // Preload the two Lakewood photographs so the first frame is less likely to flash blank.
  ['https://cityoflakewood.us/wp-content/uploads/2018/09/IMG_2725-974x649.jpg','https://cityoflakewood.us/wp-content/uploads/2024/06/DSC09882.jpg'].forEach(src=>{const img=new Image();img.decoding='async';img.src=src;});
- if(isIntro){
-  document.body.classList.add('intro-active');
-  // Start the supplied 40-second theme when the intro scene opens.
-  const introAudio=document.getElementById('teenIntroAudio');
-  if(introAudio){
-   introAudio.currentTime=0;
-   const startIntroAudio=()=>{
-    const attempt=introAudio.play();
-    if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});
-   };
-   startIntroAudio();
-   // Browsers may block audible autoplay until the first user gesture.
-   const unlockAudio=()=>{
-    if(introAudio.paused)startIntroAudio();
-    window.removeEventListener('pointerdown',unlockAudio);
-    window.removeEventListener('keydown',unlockAudio);
-   };
-   window.addEventListener('pointerdown',unlockAudio,{once:true});
-   window.addEventListener('keydown',unlockAudio,{once:true});
-  }
-  const beats=[...document.querySelectorAll('.intro-beat')];
-  const photoA=document.getElementById('introPhotoA'),photoB=document.getElementById('introPhotoB');
-  const photoUrls=[photoA.src,photoB.src];
-  let current=0;
-  const showBeat=(index)=>{
-   beats.forEach((beat,i)=>beat.classList.toggle('active',i===index));
-   const useSecond=index%2===1;
-   photoA.style.opacity=useSecond?'0':'1';
-   photoB.style.opacity=useSecond?'1':'0';
-  };
-  showBeat(0);
-  const schedule=[6500,13000,20000,27000,34000];
-  schedule.forEach((at,index)=>window.setTimeout(()=>showBeat(index+1),at));
-  window.setTimeout(()=>{
-   document.body.classList.remove('intro-active');
-   const url=new URL(window.location.href);url.searchParams.set('scene','opening');
-   window.history.replaceState({},'',url);
-  },40000);
- }
 })();
 </script>
 </body>
