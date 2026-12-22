@@ -92,3 +92,6 @@
 .info-card.feature-card{background:linear-gradient(145deg,#3a1b27,#171117)}
 .crtv-integration{background:linear-gradient(180deg,#120d12,#08090d)}
 .site-footer{background:#08090d}
+
+/* Hands-free Tacoma Nights trailer: hide all player and chapter UI. */
+.trailer-controls,.chapter-nav{display:none!important}
