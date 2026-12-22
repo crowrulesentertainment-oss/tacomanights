@@ -34,7 +34,7 @@ main{max-width:1280px;margin:auto;padding:48px clamp(16px,4vw,56px) 80px}.eyebro
 const sb=window.TACOMA_SUPABASE,$=id=>document.getElementById(id);let episodes=[];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>v?new Date(v).toLocaleDateString("en-US",{timeZone:"America/Los_Angeles",month:"long",day:"numeric",year:"numeric"}):"Published archive";
-function seasonOf(number,seasonNumber){const assigned=Number(seasonNumber);if(Number.isFinite(assigned)&&assigned>0)return assigned;const raw=String(number||"").trim();const explicit=raw.match(/(?:S|Season\\s*)(\\d+)/i);if(explicit)return Number(explicit[1]);const annual=raw.match(/^2027[-\\s#]*(\\d+)$/i);if(annual){const n=Number(annual[1]);if(n>=1&&n<=25)return 2;if(n>=26&&n<=50)return 3;}return null;}
+function seasonOf(number,seasonNumber){const assigned=Number(seasonNumber);if(Number.isFinite(assigned)&&assigned>0)return assigned;const raw=String(number||"").trim();const explicit=raw.match(/(?:S|Season\s*)(\d+)/i);if(explicit)return Number(explicit[1]);const annual=raw.match(/^2027[-\s#]*(\d+)$/i);if(annual){const n=Number(annual[1]);if(n>=1&&n<=25)return 2;if(n>=26&&n<=50)return 3;}return null;}
 function render(){
  const query=$("search").value.trim().toLowerCase(),season=$("season").value;
  const filtered=episodes.filter(e=>(!season||String(seasonOf(e.episode_number,e.season_number))===season)&&(!query||[e.episode_number,e.title,e.topic].some(v=>String(v||"").toLowerCase().includes(query))));
