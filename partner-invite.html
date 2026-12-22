@@ -70,16 +70,26 @@ body{background:#08090d}
 .application-field textarea{min-height:116px;resize:vertical}
 .application-field input::placeholder,.application-field textarea::placeholder{color:#82838d}
 .application-help{color:#9f9aa4;font-size:.78rem;line-height:1.5}
-.application-interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding:15px;background:#090c12;border:1px solid #ffffff24;border-radius:5px}
-.application-check{display:flex;align-items:flex-start;gap:10px;color:#d5d0d8;font-size:.88rem;line-height:1.5}
-.application-check input{margin-top:3px;accent-color:#c51f3a}
+.application-interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;border:0;background:transparent}
+.application-interests .application-check{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:13px 15px;margin:0;background:linear-gradient(145deg,#151820,#0d1016);border:1px solid rgba(255,255,255,.13);border-radius:8px;color:#d9d6dd;font-size:.9rem;line-height:1.4;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.application-interests .application-check:hover{border-color:rgba(211,68,97,.65);background:linear-gradient(145deg,#211820,#11131a);transform:translateY(-1px)}
+.application-interests .application-check:has(input:checked){border-color:#d34461;background:linear-gradient(145deg,rgba(145,27,54,.28),rgba(20,18,25,.98));color:#fff;box-shadow:inset 3px 0 #d34461}
+.application-interests .application-check input{appearance:none;flex:0 0 19px;width:19px;height:19px;margin:0;border:1.5px solid #777985;border-radius:5px;background:#090c12;display:grid;place-content:center;cursor:pointer}
+.application-interests .application-check input:before{content:"";width:9px;height:5px;border:2px solid white;border-top:0;border-right:0;transform:rotate(-45deg) scale(0);transition:transform .12s ease}
+.application-interests .application-check input:checked{background:#bd2948;border-color:#e15b75}
+.application-interests .application-check input:checked:before{transform:rotate(-45deg) scale(1)}
+.application-interests .application-check input:focus-visible{outline:3px solid rgba(227,76,105,.45);outline-offset:3px}
+.application-interests .application-check:has(input:checked):after{content:"Selected";margin-left:auto;color:#f0a8b7;font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.application-interest-group{display:grid;gap:12px;padding:18px;background:rgba(5,7,11,.38);border:1px solid rgba(255,255,255,.1);border-radius:10px}
+.application-interest-title{color:#f1edf1;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.application-interest-help{color:#a9a4ae;font-size:.8rem;line-height:1.55}
 .application-consent{display:grid;gap:13px;margin-top:22px;padding:18px;background:#ffffff08;border:1px solid #ffffff20;border-radius:6px}
 .application-submit{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .application-submit button{cursor:pointer}
 .application-status{min-height:24px;margin:16px 0 0;color:#d8c7ce;line-height:1.6}
 .application-status.success{color:#a8e0bd}.application-status.error{color:#ff9aa8}
 .application-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
-@media(max-width:650px){.application-grid{grid-template-columns:1fr}.application-field.full{grid-column:auto}.application-interests{grid-template-columns:1fr}.application-shell{padding:22px}}
+@media(max-width:650px){.application-grid{grid-template-columns:1fr}.application-field.full{grid-column:auto}.application-interests{grid-template-columns:1fr;gap:9px}.application-interest-group{padding:14px}.application-shell{padding:22px}}
 
 </style>
 </head>
@@ -147,15 +157,19 @@ body{background:#08090d}
           <div class="application-field"><label for="pa-website">Website or social link</label><input id="pa-website" name="website_url" type="url" maxlength="500" placeholder="https://"></div>
           <div class="application-field full"><label for="pa-community">Who or what community do you serve?</label><input id="pa-community" name="community_served" maxlength="500" placeholder="Neighborhoods, audiences, causes or communities"></div>
           <div class="application-field full"><label for="pa-mission">Tell us about your organization</label><textarea id="pa-mission" name="mission" maxlength="2000" placeholder="What do you do? What should people know about your work?"></textarea></div>
-          <div class="application-field full"><span class="application-label">What kinds of collaboration interest you?</span><div class="application-interests" id="pa-interests">
-            <label class="application-check"><input type="checkbox" value="community_stories"> Community stories and interviews</label>
-            <label class="application-check"><input type="checkbox" value="event_awareness"> Local event awareness</label>
-            <label class="application-check"><input type="checkbox" value="community_resources"> Sharing community resources</label>
-            <label class="application-check"><input type="checkbox" value="volunteer_outreach"> Volunteer and community outreach</label>
-            <label class="application-check"><input type="checkbox" value="youth_education"> Youth and education initiatives</label>
-            <label class="application-check"><input type="checkbox" value="creative_projects"> Creative projects and collaboration</label>
-            <label class="application-check"><input type="checkbox" value="other"> Other ideas / open to discussion</label>
-          </div><span class="application-help">Select any that interest you. You can explain your ideas below.</span></div>
+          <fieldset class="application-field full application-interest-group" style="min-width:0">
+            <legend class="application-interest-title">What kinds of collaboration interest you?</legend>
+            <div class="application-interests" id="pa-interests">
+              <label class="application-check"><input type="checkbox" value="community_stories"><span>Community stories and interviews</span></label>
+              <label class="application-check"><input type="checkbox" value="event_awareness"><span>Local event awareness</span></label>
+              <label class="application-check"><input type="checkbox" value="community_resources"><span>Sharing community resources</span></label>
+              <label class="application-check"><input type="checkbox" value="volunteer_outreach"><span>Volunteer and community outreach</span></label>
+              <label class="application-check"><input type="checkbox" value="youth_education"><span>Youth and education initiatives</span></label>
+              <label class="application-check"><input type="checkbox" value="creative_projects"><span>Creative projects and collaboration</span></label>
+              <label class="application-check"><input type="checkbox" value="other"><span>Other ideas / open to discussion</span></label>
+            </div>
+            <span class="application-interest-help">Choose all that apply. Your selections will be included with your application.</span>
+          </fieldset>
           <div class="application-field full"><label for="pa-goals">What would you hope to build together?</label><textarea id="pa-goals" name="partnership_goals" maxlength="2000" placeholder="Share an idea, a goal or simply what you would like to explore."></textarea></div>
           <div class="application-field application-trap" aria-hidden="true"><label for="pa-company">Leave this field blank</label><input id="pa-company" name="company_website" tabindex="-1" autocomplete="off"></div>
         </div>
