@@ -196,7 +196,10 @@ body.preview #forecast-intro-play.visible,body.record #forecast-intro-play.visib
 html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#06111c!important}
 #stage{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;min-width:0!important;min-height:0!important;transform:none!important;aspect-ratio:auto!important;overflow:visible!important}
 #stage>*{display:none!important}
-#stage>#opening{display:grid!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:999!important;opacity:1;visibility:visible}
+#stage>#opening{display:grid!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:999!important;opacity:1!important;visibility:visible!important;animation:none!important;pointer-events:none!important}
+#stage>#opening.finished{opacity:0!important;visibility:hidden!important}
+#stage>#opening .opening-content{animation:openingReveal 1.2s cubic-bezier(.2,.8,.2,1) .35s both!important}
+#stage>#opening .opening-sky{animation:openingPan 7s ease-out both!important}
 #stage>#forecast-intro-audio{display:none!important}
 #stage>#forecast-intro-play{display:none!important}
 #stage>#forecast-intro-play.visible{display:block!important;z-index:1000!important}
