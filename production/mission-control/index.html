@@ -89,8 +89,8 @@
 
 <section class="view" id="view-calendar"><div class="head"><div><span class="eyebrow">SCHEDULING</span><h1>Programming Calendar</h1><p>Recording sessions, reviews, premieres, live broadcasts and meetings.</p></div><button class="btn" data-create="calendar">+ Add event</button></div><div id="calendar-list" class="list"></div></section>
 <section class="view" id="view-event_discovery">
- <div class="head"><div><span class="eyebrow">PUBLIC WEBSITE · EVENTS AROUND THE 253</span><h1>Events Discovery</h1><p>Research upcoming events across Tacoma and Pierce County, verify the organizer's details, and send selected listings to the Tacoma Nights event review queue.</p></div><div class="actions"><a class="btn secondary" href="../../events.html" target="_blank" rel="noopener noreferrer">↗ Open public events page</a><a class="btn gold" href="../../events-admin.html" target="_blank" rel="noopener noreferrer">Review submitted events ↗</a></div></div>
- <div class="notice">Search opens current public event listings in a new tab. Review the original organizer page for date, location, admission and cancellation updates before adding an event. New entries are submitted as <b>pending review</b> and are not published automatically.</div>
+ <div class="head"><div><span class="eyebrow">PUBLIC WEBSITE · EVENTS AROUND THE 253</span><h1>Events Discovery</h1><p>Research upcoming events across Tacoma and Pierce County, verify the organizer's details, then add them to the public calendar or send them for review.</p></div><div class="actions"><a class="btn secondary" href="../../events.html" target="_blank" rel="noopener noreferrer">↗ Open public events page</a><a class="btn gold" href="../../events-admin.html" target="_blank" rel="noopener noreferrer">Review submitted events ↗</a></div></div>
+ <div class="notice">Search opens current public event listings in a new tab. After verifying the organizer's page, enter the details below. The Main Administrator can publish directly to the public calendar; other authorized staff can send events to review.</div>
  <div class="card" style="margin-bottom:14px;border-color:#754052">
   <div class="head" style="margin-bottom:8px"><div><span class="eyebrow">LOCAL EVENT SEARCH</span><h2>Find events in the 253</h2><p>Search across Tacoma, Lakewood, Puyallup, Gig Harbor, University Place, Fife, Steilacoom, Spanaway and other Pierce County communities.</p></div><span class="pill gold">TACOMA · PIERCE COUNTY</span></div>
   <form id="event-discovery-search" class="formgrid">
@@ -110,7 +110,7 @@
  </div>
  <div class="grid two">
   <div class="card">
-   <div class="head"><div><span class="eyebrow">ADD TO CALENDAR WORKFLOW</span><h2>Add a researched event</h2><p>Enter information from the event organizer's official page. The listing will be sent for review before appearing publicly.</p></div></div>
+   <div class="head"><div><span class="eyebrow">ADD TO CALENDAR WORKFLOW</span><h2>Add a researched event</h2><p>Enter information from the event organizer's official page. The Main Administrator can publish immediately; otherwise the event enters the review queue.</p></div></div>
    <form id="event-discovery-form">
     <div class="formgrid">
      <div class="full"><label for="ed-title">Event name *</label><input id="ed-title" name="event_name" required maxlength="120" placeholder="Official event title"></div>
@@ -124,13 +124,14 @@
      <div><label for="ed-cost">Admission / cost</label><input id="ed-cost" name="cost" maxlength="80" placeholder="Free, $10, donation…"></div>
      <div><label for="ed-url">Official event URL</label><input id="ed-url" name="event_url" type="url" maxlength="500" placeholder="https://organizer-event-page…"></div>
      <div class="full"><label for="ed-details">Event description / details *</label><textarea id="ed-details" name="details" required maxlength="1800" placeholder="Describe the event, who it is for, registration details and anything attendees should know."></textarea></div>
-     <div class="full"><label style="display:flex;align-items:flex-start;gap:9px;color:var(--text);font-size:12px;letter-spacing:0;text-transform:none"><input id="ed-verified" type="checkbox" required style="width:auto;margin-top:2px"> I verified the date, location and details against a public organizer or official event listing. I understand this event will enter the review queue and will not publish automatically. *</label></div>
+     <div class="full"><label style="display:flex;align-items:flex-start;gap:9px;color:var(--text);font-size:12px;letter-spacing:0;text-transform:none"><input id="ed-verified" type="checkbox" required style="width:auto;margin-top:2px"> I verified the date, location and details against a public organizer or official event listing. *</label></div>
     </div>
-    <div class="actions" style="margin-top:14px"><button class="btn" id="event-discovery-submit" type="submit">＋ Add event to review queue</button><button class="btn secondary" id="event-discovery-reset" type="reset">Clear form</button></div>
+    <label id="ed-publish-option" class="notice hidden" style="display:flex;align-items:flex-start;gap:10px"><input id="ed-publish-now" type="checkbox" style="width:auto;margin-top:2px"> <span><b>Publish directly to the public Events page</b><br><small>Available to the Main Administrator only. This skips the review queue, so use it only after checking the official event source and confirming there is no duplicate.</small></span></label>
+    <div class="actions" style="margin-top:14px"><button class="btn" id="event-discovery-submit" type="submit">＋ Add event to Events page / review</button><button class="btn secondary" id="event-discovery-reset" type="reset">Clear form</button></div>
     <div id="event-discovery-form-status" class="statusline" role="status"></div>
    </form>
   </div>
-  <aside class="card"><span class="eyebrow">EDITORIAL CHECKLIST</span><h2>Before you add an event</h2><ul style="padding-left:19px;color:var(--muted);font-size:12px;line-height:1.9"><li>Confirm the event is in Tacoma or Pierce County.</li><li>Use the organizer's own event page where possible—not just a search result snippet.</li><li>Verify the exact date, time, venue and city.</li><li>Check whether admission is free, ticketed or registration-only.</li><li>Include an official URL so the Events team can verify it again.</li><li>Check for duplicates already on the public calendar.</li></ul><div class="notice">Submitted events are saved as pending. Open the <a href="../../events-admin.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline">Events Review workspace ↗</a> to approve or reject submissions. Only approved events appear on the public calendar.</div><p class="footnote">The search tool opens live external search results. It does not scrape third-party websites or import unverified listings automatically.</p></aside>
+  <aside class="card"><span class="eyebrow">EDITORIAL CHECKLIST</span><h2>Before you add an event</h2><ul style="padding-left:19px;color:var(--muted);font-size:12px;line-height:1.9"><li>Confirm the event is in Tacoma or Pierce County.</li><li>Use the organizer's own event page where possible—not just a search result snippet.</li><li>Verify the exact date, time, venue and city.</li><li>Check whether admission is free, ticketed or registration-only.</li><li>Include an official URL so the Events team can verify it again.</li><li>Check for duplicates already on the public calendar.</li></ul><div class="notice">Events published directly by the Main Administrator appear on the public calendar immediately. Other submissions remain pending until approved in the <a href="../../events-admin.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline">Events Review workspace ↗</a>.</div><p class="footnote">The search tool opens live external search results. It does not scrape third-party websites or import unverified listings automatically.</p></aside>
  </div>
 </section>
 <section class="view" id="view-contributors"><div class="head"><div><span class="eyebrow">PEOPLE</span><h1>Contributors & Remote Hosts</h1><p>Review Remote Host applications and manage production profiles.</p></div></div><div class="grid stats" id="remote-stats"></div><div class="card"><h2>Remote Host Applications</h2><div class="toolbar"><input id="app-search" placeholder="Search applications"><select id="app-filter"><option value="">All statuses</option><option>pending</option><option>in_review</option><option>approved</option><option>rejected</option></select></div><div id="applications-list" class="list"></div></div><div class="card" style="margin-top:14px"><h2>Remote Host Members</h2><div class="toolbar"><input id="member-search" placeholder="Search members"><select id="member-filter"><option value="">All roles</option><option>pending</option><option>crew</option><option>producer</option><option>admin</option><option>suspended</option></select></div><div id="members-list" class="list"></div></div></section>
@@ -977,8 +978,11 @@ $("event-discovery-form")?.addEventListener("submit",async e=>{
  if(eventUrl){try{const u=new URL(eventUrl);if(!["http:","https:"].includes(u.protocol))throw new Error();}catch(_){msg("event-discovery-form-status","Enter a valid official event URL beginning with https:// or http://.");return;}}
  const start=get("ed-start"),end=get("ed-end");
  if(end&&end<start){msg("event-discovery-form-status","The event end date cannot be earlier than the start date.");return;}
+ const publishNow=!!(isAdmin&&$("ed-publish-now")?.checked);
+ const submissionId=crypto.randomUUID();
  const payload={
-  event_name:get("ed-title"),category:get("ed-category"),area:get("ed-area"),
+  id:submissionId,
+  event_name:get("ed-title"),category:get("ed-category"),
   start_date:start,end_date:end||null,start_time:get("ed-start-time")||null,end_time:get("ed-end-time")||null,
   venue:get("ed-venue"),cost:get("ed-cost")||null,event_url:eventUrl||null,details:get("ed-details"),
   submitter_name:user.email||"Tacoma Nights Mission Control",submitter_email:user.email,
@@ -989,8 +993,13 @@ $("event-discovery-form")?.addEventListener("submit",async e=>{
  try{
   const {error}=await sb.from("tn_event_submissions").insert(payload);
   if(error)throw error;
+  if(publishNow){
+   const {error:publishError}=await sb.rpc("tn_review_event_submission",{p_submission_id:submissionId,p_decision:"approve",p_admin_note:"Published directly from Mission Control after source verification."});
+   if(publishError){form.reset();msg("event-discovery-form-status","The event was saved to the review queue, but direct publishing did not complete: "+publishError.message+" Open Events Review to approve it.");return;}
+  }
   form.reset();
-  msg("event-discovery-form-status","Event added successfully to the pending review queue. It will not appear publicly until approved. Open Events Review to publish it after final verification.");
+  if($("ed-publish-now"))$("ed-publish-now").checked=false;
+  msg("event-discovery-form-status",publishNow?"Event published successfully. It is now available on the public Tacoma Nights Events page.":"Event added successfully to the pending review queue. It will appear publicly after approval. Open Events Review to publish it.");
   const link=document.createElement("a");link.href="../../events-admin.html";link.target="_blank";link.rel="noopener noreferrer";link.textContent=" Open Events Review ↗";link.style.color="var(--gold)";$("event-discovery-form-status").appendChild(link);
  }catch(err){
   console.error("Mission Control event submission:",err);
