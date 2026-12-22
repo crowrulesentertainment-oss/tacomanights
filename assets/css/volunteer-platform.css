@@ -233,3 +233,16 @@ body{min-height:100vh;background:#08090d;color:#f7f6f3;font-family:"DM Sans",Ari
  .vp-hours-stats .vp-partner-stat span{font-size:9px}
  .vp-discovery>.vp-grid{grid-template-columns:1fr}
 }
+
+/* Volunteer Center guided experience */
+.vp-volunteer-guide{border-color:#d3b27655;background:linear-gradient(135deg,#251923,#11141d 72%)}
+.vp-volunteer-guide>p{max-width:850px}
+.vp-volunteer-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.vp-volunteer-steps article{padding:16px;border:1px solid var(--vp-line);border-radius:12px;background:#080a10a8;display:grid;gap:5px}
+.vp-volunteer-steps article>span{font:900 24px/1 "Barlow Condensed",Arial,sans-serif;color:var(--vp-gold)}
+.vp-volunteer-steps article strong{font-size:15px}
+.vp-volunteer-steps article p{margin:0;color:var(--vp-muted);font-size:13px}
+.vp-optional-hours{margin-top:18px;border:1px solid #d3b27655;border-radius:12px;padding:14px;background:#090b1180}
+.vp-optional-hours summary{cursor:pointer;font-weight:800;color:var(--vp-gold)}
+.vp-optional-hours[open] summary{margin-bottom:10px}
+@media(max-width:700px){.vp-volunteer-steps{grid-template-columns:1fr}}
