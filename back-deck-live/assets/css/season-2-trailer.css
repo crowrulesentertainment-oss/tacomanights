@@ -16,3 +16,49 @@
 @media(max-width:850px){.top-links{gap:13px}.top-links a{font-size:.62rem}.info-grid{grid-template-columns:1fr 1fr}.info-card.feature-card{grid-column:1/-1}.countdown-section{grid-template-columns:1fr}.action-grid{grid-template-columns:1fr 1fr}.scene{background-position:center}.premiere-topline{top:95px}}
 @media(max-width:600px){.topbar{padding:15px 18px}.brand{font-size:1rem}.brand small{font-size:.43rem}.brand-mark{width:32px;height:32px}.top-links{gap:10px}.top-links a{font-size:.53rem}.top-links a:last-child{display:none}.premiere{height:88svh;min-height:690px}.scene{padding:125px 22px 210px;background-position:58% center}.scene-six{padding:120px 18px 205px}.scene-line{font-size:clamp(2.8rem,13vw,4.8rem)}.final-title h1{font-size:clamp(3.7rem,17vw,6.5rem)}.season-word{font-size:1.55rem;letter-spacing:.2em}.final-tagline{font-size:.61rem;letter-spacing:.18em}.production-credit{font-size:.48rem;line-height:1.8}.premiere-topline{top:85px;left:22px;font-size:.48rem;letter-spacing:.1em}.corner-mark{top:84px;right:20px}.trailer-controls{padding:19px 17px 17px}.control-row{align-items:flex-start;flex-direction:column}.control-group{width:100%;justify-content:flex-start;flex-wrap:wrap}.control-button{font-size:.54rem;padding:8px 9px}.control-button span{display:inline}.secondary-controls{justify-content:flex-end}.control-hint{font-size:.58rem}.section-wrap{width:calc(100% - 36px)}.season-info,.next-steps{padding-top:70px;padding-bottom:70px}.section-heading h2{font-size:3.5rem}.info-grid{grid-template-columns:1fr}.info-card.feature-card{grid-column:auto}.info-card{min-height:0}.countdown-section{padding:55px 18px;gap:22px}.countdown{gap:5px}.countdown>div{padding:15px 4px}.countdown strong{font-size:2.1rem}.countdown span{font-size:.45rem}.action-grid{grid-template-columns:1fr}.action-card{min-height:135px}.site-footer{flex-direction:column;text-align:center;font-size:.52rem}.closing-line{margin-top:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.scene{transform:none}}
+
+
+/* CROWRULES Season Two polish */
+:root{--gold:#e0c18a;--crimson:#a9364d;--max:1240px}
+.topbar{position:absolute;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:linear-gradient(180deg,#050907ed,#05090780 78%,transparent)}
+.brand{letter-spacing:.1em}.brand-mark{box-shadow:0 0 24px #d5b47a25}
+.premiere{min-height:720px}
+.scene{background-color:#172018}
+.scene:before{background:linear-gradient(90deg,#07100df2 0%,#08100dc4 42%,#08100d35 100%),linear-gradient(0deg,#08100e 0%,transparent 72%)}
+.scene-two:before,.scene-four:before{background:linear-gradient(90deg,#07100de8 0%,#08100d8a 48%,#08100d20 100%),linear-gradient(0deg,#08100e 0%,transparent 65%)}
+.scene-six:before{background:linear-gradient(90deg,#050907dc,#08100d65,#050907dc),linear-gradient(0deg,#08100e 0%,transparent 48%,#08100d99 100%)}
+.scene-copy{max-width:900px}
+.scene-line{text-wrap:balance;letter-spacing:-.025em}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:27px;height:1px;background:var(--gold);display:inline-block}
+.final-title h1{letter-spacing:-.055em}
+.final-title h1 span{color:#e5c68f;text-shadow:0 0 42px #d5b47a2e}
+.production-credit{display:inline-block;padding:10px 14px;border:1px solid #ffffff45;background:#07100d88;backdrop-filter:blur(8px)}
+.corner-mark{font-size:.72rem;letter-spacing:.19em}
+.corner-mark span{color:#d8c39d}
+.chapter-nav{position:absolute;z-index:9;right:max(24px,calc((100vw - var(--max))/2));bottom:155px;display:flex;gap:7px}
+.chapter-dot{width:32px;height:28px;padding:0;border:1px solid #ffffff45;background:#07100d99;color:#d7d8d0;font:800 .57rem "DM Sans",sans-serif;cursor:pointer;transition:all .2s}
+.chapter-dot:hover,.chapter-dot:focus-visible{border-color:var(--gold);color:#fff;outline:2px solid transparent}
+.chapter-dot.is-current{width:43px;background:var(--gold);border-color:var(--gold);color:#10130f}
+.progress-track{cursor:pointer;touch-action:pan-y}
+.progress-track:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.control-button{border-radius:2px}
+.primary-control{box-shadow:0 5px 24px #a33a4e35}
+.control-hint{min-height:1em}
+.info-card,.action-card{border-radius:3px;transition:transform .25s,border-color .25s,background .25s}
+.info-card:hover{border-color:#d5b47a65;transform:translateY(-3px)}
+.action-card:hover{background:linear-gradient(145deg,#26352a,#121a15)}
+.countdown>div{border-radius:2px}
+.countdown strong{font-variant-numeric:tabular-nums}
+.site-footer{background:#080d0a}
+@media(max-width:850px){.chapter-nav{right:24px;bottom:164px}.corner-mark{top:96px}}
+@media(max-width:600px){
+ .premiere{height:92svh;min-height:710px}
+ .chapter-nav{left:18px;right:18px;bottom:170px;justify-content:center;gap:6px}
+ .chapter-dot{flex:1;max-width:42px;height:26px}
+ .corner-mark{top:85px;font-size:.61rem}
+ .scene-six{background-position:58% center}
+ .control-row{gap:8px}
+ .secondary-controls{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.info-card:hover,.action-card:hover{transform:none}}
