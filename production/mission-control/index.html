@@ -973,7 +973,7 @@ async function refreshEventImportCandidates(){
  if(r.error)throw r.error;
  eventImportCandidates=r.data||[];
  $("event-import-count").textContent=eventImportCandidates.length+" awaiting review";
- if(!eventImportCandidates.length){list.innerHTML=empty("No imported candidates are waiting. The next daily discovery run will add new finds here.");return;}
+ if(!eventImportCandidates.length){list.innerHTML=empty("No imported candidates are waiting. Daily discovery is not scheduled yet; enable the scheduled task to begin filling this queue.");return;}
  list.innerHTML=eventImportCandidates.map(x=>{
   const d=x.start_date?new Date(x.start_date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"Date to verify";
   const end=x.end_date&&x.end_date!==x.start_date?" – "+new Date(x.end_date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"";
