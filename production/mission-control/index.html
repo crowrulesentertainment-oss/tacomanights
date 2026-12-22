@@ -91,6 +91,12 @@
 <section class="view" id="view-event_discovery">
  <div class="head"><div><span class="eyebrow">PUBLIC WEBSITE · EVENTS AROUND THE 253</span><h1>Events Discovery</h1><p>Research upcoming events across Tacoma and Pierce County, verify the organizer's details, then add them to the public calendar or send them for review.</p></div><div class="actions"><a class="btn secondary" href="../../events.html" target="_blank" rel="noopener noreferrer">↗ Open public events page</a><a class="btn gold" href="../../events-admin.html" target="_blank" rel="noopener noreferrer">Review submitted events ↗</a></div></div>
  <div class="notice">Search opens current public event listings in a new tab. After verifying the organizer's page, enter the details below. The Main Administrator can publish directly to the public calendar; other authorized staff can send events to review.</div>
+ <div class="card" id="event-import-panel" style="margin:14px 0;border-color:#80503a">
+  <div class="head"><div><span class="eyebrow">AUTOMATIC EVENT IMPORTER</span><h2>Discovered event candidates</h2><p>Daily research adds upcoming Tacoma and Pierce County events here. Review the source, then send an event to the approval queue or publish it.</p></div><div class="actions"><span class="pill gold" id="event-import-count">Loading…</span><button class="btn secondary" id="event-import-refresh" type="button">↻ Refresh candidates</button></div></div>
+  <div class="notice">Imported listings are never published automatically. Each candidate must be reviewed by an authorized Mission Control staff member. Duplicate source links are blocked by the database.</div>
+  <div id="event-import-list" class="list"><div class="empty">Loading imported event candidates…</div></div>
+  <div id="event-import-status" class="statusline" role="status"></div>
+ </div>
  <div class="card" style="margin-bottom:14px;border-color:#754052">
   <div class="head" style="margin-bottom:8px"><div><span class="eyebrow">LOCAL EVENT SEARCH</span><h2>Find events in the 253</h2><p>Search across Tacoma, Lakewood, Puyallup, Gig Harbor, University Place, Fife, Steilacoom, Spanaway and other Pierce County communities.</p></div><span class="pill gold">TACOMA · PIERCE COUNTY</span></div>
   <form id="event-discovery-search" class="formgrid">
@@ -956,7 +962,43 @@ function loadEventDiscovery(){
  const statusEl=$("event-discovery-search-status");
  if(statusEl)statusEl.textContent="Ready to search public event calendars and add verified events to the public page or review queue.";
  const direct=$("ed-publish-option");if(direct)direct.classList.toggle("hidden",!isAdmin);
+ refreshEventImportCandidates().catch(err=>msg("event-import-status","Could not load imported candidates: "+err.message));
 }
+let eventImportCandidates=[];
+async function refreshEventImportCandidates(){
+ const list=$("event-import-list");if(!list)return;
+ if(!can("event_discovery","view")){list.innerHTML=empty("Your account cannot view imported event candidates.");return;}
+ list.innerHTML='<div class="empty">Loading imported event candidates…</div>';
+ const r=await sb.from("tn_event_import_candidates").select("*").eq("status","pending").order("start_date",{ascending:true}).limit(75);
+ if(r.error)throw r.error;
+ eventImportCandidates=r.data||[];
+ $("event-import-count").textContent=eventImportCandidates.length+" awaiting review";
+ if(!eventImportCandidates.length){list.innerHTML=empty("No imported candidates are waiting. The next daily discovery run will add new finds here.");return;}
+ list.innerHTML=eventImportCandidates.map(x=>{
+  const d=x.start_date?new Date(x.start_date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"Date to verify";
+  const end=x.end_date&&x.end_date!==x.start_date?" – "+new Date(x.end_date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"";
+  const time=x.start_time?String(x.start_time).slice(0,5):"Time not listed";
+  return '<article class="item"><div style="min-width:0;flex:1"><div class="actions"><span class="pill gold">'+esc(x.source_name)+'</span><span class="pill">'+esc(x.category||"Community")+'</span></div><h3 style="margin-top:8px">'+esc(x.event_name)+'</h3><p>'+esc(d+end+' · '+time+' · '+(x.area||"Pierce County"))+'</p><p><b>'+esc(x.venue||"Venue not listed")+'</b>'+(x.cost?' · '+esc(x.cost):"")+'</p><p>'+esc(x.details||"No description supplied.")+'</p><div class="actions"><a class="btn secondary" href="'+esc(x.source_url)+'" target="_blank" rel="noopener noreferrer">Verify official source ↗</a><small style="color:var(--muted)">Discovered '+esc(new Date(x.imported_at).toLocaleDateString())+'</small></div></div><div class="actions"><button class="btn gold" type="button" data-event-import-action="approve" data-id="'+esc(x.id)+'">Approve & publish</button><button class="btn secondary" type="button" data-event-import-action="queue" data-id="'+esc(x.id)+'">Send to review</button><button class="btn danger" type="button" data-event-import-action="dismiss" data-id="'+esc(x.id)+'">Dismiss</button></div></article>';
+ }).join("");
+ msg("event-import-status","Candidates are private to authorized staff until reviewed.");
+}
+$("event-import-refresh")?.addEventListener("click",()=>refreshEventImportCandidates().catch(err=>msg("event-import-status","Refresh failed: "+err.message)));
+$("event-import-list")?.addEventListener("click",async e=>{
+ const b=e.target.closest("[data-event-import-action]");if(!b)return;
+ if(!user||!can("event_discovery","update")){msg("event-import-status","Your role cannot review imported candidates.");return;}
+ const item=eventImportCandidates.find(x=>x.id===b.dataset.id);if(!item)return;
+ const decision=b.dataset.eventImportAction;
+ if(decision==="approve"&&!confirm('Publish "'+item.event_name+'" to the public Events page now? Verify the source, date and venue first.'))return;
+ if(decision==="dismiss"&&!confirm('Dismiss "'+item.event_name+'" and remove it from the pending list?'))return;
+ b.disabled=true;msg("event-import-status",decision==="approve"?"Publishing approved event…":decision==="queue"?"Sending event to the review queue…":"Dismissing candidate…");
+ try{
+  const note=decision==="approve"?"Approved and published from Automatic Event Importer after staff source review.":null;
+  const {data,error}=await sb.rpc("tn_review_event_import_candidate",{p_candidate_id:item.id,p_decision:decision,p_admin_note:note});
+  if(error)throw error;
+  msg("event-import-status",decision==="approve"?"Event approved and published to the public Events page.":decision==="queue"?"Event moved to Events Review for final publication.":"Candidate dismissed.");
+  await refreshEventImportCandidates();
+ }catch(err){msg("event-import-status","Review action failed: "+(err.message||String(err)));b.disabled=false;}
+});
 $("event-discovery-search")?.addEventListener("submit",e=>{
  e.preventDefault();
  const q=$("event-discovery-query").value.trim(),area=$("event-discovery-area").value,source=$("event-discovery-source").value,period=$("event-discovery-period").value;
