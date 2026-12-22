@@ -55,6 +55,32 @@ body{background:#08090d}
 .photo-credit{font-size:.74rem;color:#96919b;margin:14px 0 0}
 .photo-credit a{color:#c9aab2;text-decoration:underline}
 @media(max-width:760px){.subhero{min-height:650px;background-position:58% center}.subhero:before{background:linear-gradient(90deg,rgba(5,7,11,.88),rgba(5,7,11,.48)),linear-gradient(0deg,#08090d 0%,transparent 75%)}.subhero .wrap{padding-top:110px;padding-bottom:62px}.partner-photo-band{grid-template-columns:1fr}.partner-photo{min-height:210px}.partnership-principle{grid-template-columns:1fr;padding:25px}.feature-card{min-height:0}}
+
+/* Partner application */
+.application-section{padding:84px 0;background:linear-gradient(180deg,#0b0c11,#151018 55%,#090a0e);border-top:1px solid rgba(255,255,255,.08)}
+.application-shell{max-width:980px;margin:0 auto;padding:clamp(24px,5vw,52px);background:linear-gradient(145deg,rgba(28,25,31,.98),rgba(12,14,19,.98));border:1px solid rgba(211,68,97,.35);border-radius:16px;box-shadow:0 24px 65px #0007}
+.application-shell h2{font:900 clamp(2.7rem,6vw,5rem)/.9 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:12px 0 16px;color:#fff}
+.application-intro{max-width:760px;color:#c9c4cc;line-height:1.8}
+.application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.application-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.application-field.full{grid-column:1/-1}
+.application-field label,.application-label{color:#f1edf1;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.application-field input,.application-field select,.application-field textarea{width:100%;box-sizing:border-box;background:#090c12;border:1px solid #ffffff30;border-radius:5px;padding:14px 15px;color:#fff;font:500 15px "DM Sans",sans-serif;outline:none}
+.application-field input:focus,.application-field select:focus,.application-field textarea:focus{border-color:#d34461;box-shadow:0 0 0 3px #d3446128}
+.application-field textarea{min-height:116px;resize:vertical}
+.application-field input::placeholder,.application-field textarea::placeholder{color:#82838d}
+.application-help{color:#9f9aa4;font-size:.78rem;line-height:1.5}
+.application-interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;padding:15px;background:#090c12;border:1px solid #ffffff24;border-radius:5px}
+.application-check{display:flex;align-items:flex-start;gap:10px;color:#d5d0d8;font-size:.88rem;line-height:1.5}
+.application-check input{margin-top:3px;accent-color:#c51f3a}
+.application-consent{display:grid;gap:13px;margin-top:22px;padding:18px;background:#ffffff08;border:1px solid #ffffff20;border-radius:6px}
+.application-submit{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.application-submit button{cursor:pointer}
+.application-status{min-height:24px;margin:16px 0 0;color:#d8c7ce;line-height:1.6}
+.application-status.success{color:#a8e0bd}.application-status.error{color:#ff9aa8}
+.application-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:650px){.application-grid{grid-template-columns:1fr}.application-field.full{grid-column:auto}.application-interests{grid-template-columns:1fr}.application-shell{padding:22px}}
+
 </style>
 </head>
 <body>
@@ -98,12 +124,52 @@ body{background:#08090d}
 </div></section>
 <section class="content"><div class="wrap">
 <div class="cta-panel"><p class="eyebrow">Your community. Your voice.</p><h2>Would you be open to a conversation?</h2><p>If this sounds interesting, tell us a little about yourself or your organization. We would be glad to hear your ideas and see whether there is a natural way to work together.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Community%20Partnership">Start a conversation ↗</a><a class="btn btn-secondary" href="partners.html#application">Explore the Community Partners Network ↗</a></div>
+<div class="hero-actions"><a class="btn btn-primary" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Community%20Partnership">Start a conversation ↗</a><a class="btn btn-secondary" href="#application">Apply to become a partner ↗</a></div>
 <div class="hero-actions share-actions"><button class="btn btn-secondary" type="button" id="copyLink">Copy invitation link</button><a class="btn btn-secondary" id="emailInvite" href="#">Email this invitation</a><a class="btn btn-secondary" id="shareInvite" href="#" target="_blank" rel="noopener">Share</a></div>
 <p class="muted" id="shareStatus" role="status" aria-live="polite">Share this page with a business, organization, creator or neighbor you would like to connect with.</p>
 </div>
 <p class="fine-print">Tacoma Nights is a CrowRules Entertainment community project. The network is being developed around voluntary collaboration and respectful community relationships. Submitting an interest form does not create a formal partnership or guarantee selection for a feature or event.</p>
 </div></section>
+
+<section class="application-section" id="application">
+  <div class="wrap">
+    <div class="application-shell">
+      <p class="eyebrow">Take the next step · The 253</p>
+      <h2>Apply to become a Tacoma Nights partner.</h2>
+      <p class="application-intro">Tell us about your organization and the kind of community connection you have in mind. This free application helps our team understand your work and review whether a Tacoma Nights partnership is a good fit. Submitting this form does not create a formal partnership or guarantee approval, promotion or coverage.</p>
+      <form id="partnerApplicationForm" novalidate>
+        <div class="application-grid">
+          <div class="application-field"><label for="pa-org">Organization / business name *</label><input id="pa-org" name="organization_name" maxlength="160" autocomplete="organization" required placeholder="Your organization name"></div>
+          <div class="application-field"><label for="pa-category">Organization type *</label><select id="pa-category" name="category" required><option value="">Choose a category</option><option value="business">Local business</option><option value="nonprofit">Nonprofit</option><option value="community">Community group / organization</option><option value="creator">Artist / creator / media</option><option value="education">Education / youth organization</option><option value="other">Other</option></select></div>
+          <div class="application-field"><label for="pa-contact">Your name *</label><input id="pa-contact" name="contact_name" maxlength="120" autocomplete="name" required placeholder="First and last name"></div>
+          <div class="application-field"><label for="pa-email">Email address *</label><input id="pa-email" name="contact_email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"></div>
+          <div class="application-field"><label for="pa-phone">Phone number</label><input id="pa-phone" name="contact_phone" type="tel" maxlength="40" autocomplete="tel" placeholder="Optional"></div>
+          <div class="application-field"><label for="pa-website">Website or social link</label><input id="pa-website" name="website_url" type="url" maxlength="500" placeholder="https://"></div>
+          <div class="application-field full"><label for="pa-community">Who or what community do you serve?</label><input id="pa-community" name="community_served" maxlength="500" placeholder="Neighborhoods, audiences, causes or communities"></div>
+          <div class="application-field full"><label for="pa-mission">Tell us about your organization</label><textarea id="pa-mission" name="mission" maxlength="2000" placeholder="What do you do? What should people know about your work?"></textarea></div>
+          <div class="application-field full"><span class="application-label">What kinds of collaboration interest you?</span><div class="application-interests" id="pa-interests">
+            <label class="application-check"><input type="checkbox" value="community_stories"> Community stories and interviews</label>
+            <label class="application-check"><input type="checkbox" value="event_awareness"> Local event awareness</label>
+            <label class="application-check"><input type="checkbox" value="community_resources"> Sharing community resources</label>
+            <label class="application-check"><input type="checkbox" value="volunteer_outreach"> Volunteer and community outreach</label>
+            <label class="application-check"><input type="checkbox" value="youth_education"> Youth and education initiatives</label>
+            <label class="application-check"><input type="checkbox" value="creative_projects"> Creative projects and collaboration</label>
+            <label class="application-check"><input type="checkbox" value="other"> Other ideas / open to discussion</label>
+          </div><span class="application-help">Select any that interest you. You can explain your ideas below.</span></div>
+          <div class="application-field full"><label for="pa-goals">What would you hope to build together?</label><textarea id="pa-goals" name="partnership_goals" maxlength="2000" placeholder="Share an idea, a goal or simply what you would like to explore."></textarea></div>
+          <div class="application-field application-trap" aria-hidden="true"><label for="pa-company">Leave this field blank</label><input id="pa-company" name="company_website" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <div class="application-consent">
+          <label class="application-check"><input id="pa-understand" type="checkbox" required> I understand this is a free, voluntary application for review. It is not a paid sponsorship request, does not guarantee approval or promotion, and does not create a formal partnership. *</label>
+          <label class="application-check"><input id="pa-listing" type="checkbox"> If approved, I would like our organization considered for a public listing in the Tacoma Nights partner directory.</label>
+        </div>
+        <div class="application-submit"><button class="btn btn-primary" id="pa-submit" type="submit">Submit partner application ↗</button><span class="application-help">Required fields are marked with an asterisk.</span></div>
+        <p class="application-status" id="pa-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
   <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div>
@@ -111,12 +177,49 @@ body{background:#08090d}
   <div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Community impact</a><a href="about.html">About</a></div>
   <div><h4>Connect</h4><a href="partner-portal.html">Partner Portal</a><a href="partner-volunteer-operations.html">Volunteer Operations</a><a href="partner-invite.html">Partner Invitation</a><a href="contact.html">Contact</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a></div>
 </div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · COMMUNITY PARTNERS</span></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/v3.js" defer></script>
 
 <script src="assets/js/platform-shell.js" defer></script>
 <script>
 (()=>{const url=location.href.split("#")[0],subject="An invitation to connect with Tacoma Nights",body="I wanted to share this invitation from Tacoma Nights. They are building a free, voluntary Community Partners Network to connect local businesses, organizations, creators and neighbors through mutual community collaboration. It is not a sponsorship or advertising request.\n\nTake a look: "+url;const email=document.getElementById("emailInvite"),share=document.getElementById("shareInvite"),copy=document.getElementById("copyLink"),status=document.getElementById("shareStatus");email.href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);share.href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url);copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(url);status.textContent="Invitation link copied. You can paste it into a message, email or social post.";}catch(e){status.textContent="Copy is unavailable in this browser. Copy the page address from your browser bar.";}});})();
 </script>
+
+<script>
+(()=>{"use strict";
+const form=document.getElementById("partnerApplicationForm"),status=document.getElementById("pa-status"),submit=document.getElementById("pa-submit"),db=window.TACOMA_SUPABASE;
+if(!form)return;
+const say=(message,type="")=>{status.textContent=message;status.className="application-status"+(type?" "+type:"");};
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!form.reportValidity())return;
+ const interests=[...form.querySelectorAll("#pa-interests input:checked")].map(x=>x.value);
+ if(!interests.length){say("Please select at least one collaboration interest, or choose “Other ideas / open to discussion”.","error");return;}
+ if(form.elements.company_website.value){say("We couldn't submit this application. Please try again.","error");return;}
+ if(!db){say("The application service is temporarily unavailable. Please email crowrulesentertainment@gmail.com instead.","error");return;}
+ const value=id=>{const v=document.getElementById(id).value.trim();return v||null;};
+ const website=value("pa-website");
+ if(website){try{const u=new URL(website);if(!["http:","https:"].includes(u.protocol))throw new Error("url");}catch{say("Please enter a valid website address beginning with https:// or http://.","error");return;}}
+ const payload={
+  organization_name:value("pa-org"),category:value("pa-category"),contact_name:value("pa-contact"),
+  contact_email:value("pa-email").toLowerCase(),contact_phone:value("pa-phone"),website_url:website,
+  community_served:value("pa-community"),mission:value("pa-mission"),interests,
+  partnership_goals:value("pa-goals"),public_listing_requested:document.getElementById("pa-listing").checked
+ };
+ submit.disabled=true;submit.textContent="Submitting…";say("Sending your application securely…");
+ try{
+  const {error}=await db.from("tn_community_partner_applications").insert(payload);
+  if(error)throw error;
+  form.reset();say("Thank you! Your partner application has been received for review. Our team will follow up using the email address you provided.","success");
+ }catch(error){
+  console.error("Partner application submission:",error);
+  say("We couldn't submit your application right now. Please try again in a moment or email crowrulesentertainment@gmail.com.","error");
+ }finally{submit.disabled=false;submit.textContent="Submit partner application ↗";}
+});
+})();
+</script>
+
 <script src="assets/js/global-nav.js?v=20261219-2" defer></script>
 </body>
 </html>
