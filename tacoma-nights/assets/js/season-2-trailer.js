@@ -80,9 +80,7 @@ document.addEventListener('fullscreenchange',()=>{const active=!!document.fullsc
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
 document.addEventListener('keydown',event=>{if(event.target.closest('button,a,input,textarea,select,[role="slider"]'))return;if(event.code==='Space'){event.preventDefault();playing?pause():start()}if(event.key.toLowerCase()==='r')jump(0,true)});
 render(0);if(music.readyState>=1&&Number.isFinite(music.duration))setDuration(music.duration);
-// Start the full-screen trailer automatically. Audio autoplay may be restricted by the browser,
-// but the visual sequence continues and follows the soundtrack whenever audio is permitted.
-start();
+// Wait for an intentional visitor action before starting audio or motion.
 const premiere=new Date('2027-01-15T19:00:00-08:00').getTime();
 function countdown(){let left=Math.max(0,premiere-Date.now());const vals=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));if(left===0)document.querySelector('.countdown').setAttribute('aria-label','The planned Season 2 return date has arrived. Check the schedule for updates.')}
 countdown();setInterval(countdown,1000);
