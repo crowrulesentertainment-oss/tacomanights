@@ -80,3 +80,10 @@
 /* Keep the return countdown visibly separate, below the complete trailer player. */
 .countdown-section{position:relative;z-index:1;clear:both;margin-top:42px;}
 @media(max-width:600px){.countdown-section{margin-top:28px}}
+
+
+/* Fade the trailer control panel away during playback; reveal it on pointer movement or keyboard focus. */
+.trailer-controls{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .7s ease}
+.premiere.controls-hidden .trailer-controls{opacity:0;transform:translateY(14px);pointer-events:none}
+.premiere.controls-hidden .trailer-controls:focus-within{opacity:1;transform:translateY(0);pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.trailer-controls{transition:none}}
