@@ -148,13 +148,7 @@ body.preview #weatherMap{opacity:.94}
 .left .sunline{position:absolute;left:28px;right:28px;bottom:269px;min-height:22px}
 
 /* Song-synchronized forecast intro: JavaScript closes the opening only when the track ends. */
-#opening{animation:none!important;opacity:1;visibility:visible;transition:opacity .9s ease}
-#opening.finished{opacity:0;visibility:hidden}
-#forecast-intro-play{position:absolute;z-index:30;left:50%;top:calc(50% + 190px);transform:translateX(-50%);display:none;padding:13px 20px;background:rgba(5,18,30,.94);border:1px solid var(--gold);color:var(--gold);font-weight:900;letter-spacing:.16em;cursor:pointer;box-shadow:0 0 28px #0009}
-#forecast-intro-play.visible{display:block}
-body.broadcast #forecast-intro-play{display:none}
-body.preview #forecast-intro-play.visible,body.record #forecast-intro-play.visible,body.playback #forecast-intro-play.visible{display:block}
-@media(prefers-reduced-motion:reduce){#opening{transition:none}}
+
 /* Expanded cinematic intro: layered atmosphere, moving cloud banks, radar sweep and broadcast typography. */
 #opening{isolation:isolate}
 .opening-sky{transform-origin:center;animation:forecastSkyDrift 22s ease-in-out infinite alternate!important;filter:saturate(.95) contrast(1.08)}
@@ -192,15 +186,12 @@ body.preview #forecast-intro-play.visible,body.record #forecast-intro-play.visib
    edge may draw a horizontal line across the host video. */
 .opening-horizon{border-top:0!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 
-#opening,#forecast-intro-play{display:none!important}
+
 </style>
 </head>
 <body class="broadcast">
 <div id="stage">
   <div id="scenery"><div class="scene active" id="sceneA"></div><div class="scene" id="sceneB"></div></div><div class="vignette"></div>
-  <div id="opening" aria-hidden="true"><div class="opening-sky"></div><div class="opening-cloud cloud-one"></div><div class="opening-cloud cloud-two"></div><div class="opening-horizon"></div><div class="opening-radar"></div><div class="opening-particles"></div><div class="opening-content"><div class="opening-mark">✦</div><div class="opening-kicker">CROWRULES ENTERTAINMENT PRESENTS</div><div class="opening-title">FORECAST<br><em>OF THE WEEK</em></div><div class="opening-rule"></div><div class="opening-sub">TACOMA NIGHTS · THE SOUTH SOUND WEATHER REPORT</div><div class="opening-message" id="openingMessage">YOUR WEEK. YOUR WEATHER. YOUR SOUTH SOUND.</div><div class="opening-message-meta">LOCAL CONDITIONS · SEVEN-DAY OUTLOOK · CRTV WEATHER DESK</div></div><div class="opening-flash"></div><div class="opening-corner opening-corner-left">CRTV / WEATHER NETWORK</div><div class="opening-corner opening-corner-right">SOUTH SOUND · WASHINGTON</div></div>
-  <audio id="forecast-intro-audio" preload="auto" src="https://crowrulesentertainment-oss.github.io/tacomanights/forecast.mp3"></audio>
-  <button id="forecast-intro-play" type="button" aria-label="Play forecast intro">▶ PLAY FORECAST INTRO</button>
   <header class="topbar">
     <div class="brand"><div class="brandmark">✦</div><div>TACOMA NIGHTS<small>FORECAST OF THE WEEK</small></div></div>
     <div class="topright">THE SOUTH SOUND WEATHER REPORT<strong>CRTV WEATHER DESK</strong></div>
