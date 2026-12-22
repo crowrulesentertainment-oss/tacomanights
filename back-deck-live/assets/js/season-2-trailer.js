@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const scenes=[...document.querySelectorAll('.scene')];
 const chapters=[...document.querySelectorAll('.chapter-dot')];
 const labels=['01 / THE SETTING','02 / THE RAVEN','03 / THE GATHERING','04 / THE CONVERSATIONS','05 / THE NEXT CHAPTER','06 / SEASON TWO'];
-const durations=[8,8,11,15,10,8],total=durations.reduce((a,b)=>a+b,0);
+const baseDurations=[8,8,11,15,10,8];let durations=[...baseDurations],total=60;
 const playButton=$('playButton'),playText=$('playText'),progress=$('progressFill'),track=$('progressTrack');
 const timeLabel=$('timeLabel'),sceneLabel=$('sceneLabel'),hint=$('controlHint');
 const music=$('trailerMusic');
@@ -16,30 +16,31 @@ premiereEl.addEventListener('pointerdown',()=>{if(playing)showControls()});
 premiereEl.addEventListener('focusin',hideControls);
 premiereEl.addEventListener('focusout',()=>{if(playing)showControls()});
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function fmt(n){return '00:'+String(Math.floor(n)).padStart(2,'0')}
+function fmt(n){const s=Math.floor(n);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function setSongLength(){if(!music||!Number.isFinite(music.duration)||music.duration<=0)return;total=music.duration;const scale=total/60;durations=baseDurations.map(v=>v*scale);track.setAttribute('aria-valuemax',String(Math.ceil(total)));render(elapsed);}
 function sceneAt(t){let edge=0;for(let i=0;i<durations.length;i++){edge+=durations[i];if(t<edge)return i}return durations.length-1}
 function render(t){
  elapsed=Math.min(total,Math.max(0,t));
  const idx=sceneAt(elapsed);
  scenes.forEach((scene,i)=>{const active=i===idx;scene.classList.toggle('is-active',active);scene.setAttribute('aria-hidden',String(!active))});
  chapters.forEach((button,i)=>{const active=i===idx;button.classList.toggle('is-current',active);button.setAttribute('aria-pressed',String(active))});
- sceneLabel.textContent=labels[idx];timeLabel.textContent=fmt(elapsed)+' / 01:00';
+ sceneLabel.textContent=labels[idx];timeLabel.textContent=fmt(elapsed)+' / '+fmt(total);
  progress.style.width=(elapsed/total*100)+'%';track.setAttribute('aria-valuenow',String(Math.floor(elapsed)));
  if(elapsed>=total&&playing)finish();
 }
 function finish(){playing=false;hideControls();cancelAnimationFrame(raf);music.pause();music.currentTime=Math.min(total,music.duration||total);elapsed=total;progress.style.width='100%';track.setAttribute('aria-valuenow','60');playText.textContent='PLAY AGAIN';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Season Two. The conversations continue. Replay whenever you like.';last=0}
-function tick(now){if(!playing)return;if(!last)last=now;const delta=Math.min((now-last)/1000,.25);last=now;render(elapsed+delta);if(playing)raf=requestAnimationFrame(tick)}
+function tick(now){if(!playing)return;if(!last)last=now;const delta=Math.min((now-last)/1000,.25);last=now;const audioClock=music&&musicOn&&!music.paused&&!music.ended&&Number.isFinite(music.currentTime);render(audioClock?music.currentTime:elapsed+delta);if(playing)raf=requestAnimationFrame(tick)}
 function syncMusic(){if(!music||!musicOn)return;try{music.currentTime=Math.min(elapsed,music.duration||elapsed)}catch(e){}music.play().catch(()=>{hint.textContent='Press start again if your browser blocked trailer music.'})}
-function start(){if(elapsed>=total){elapsed=0;render(0)}playing=true;showControls();last=0;playText.textContent='PAUSE';playButton.querySelector('[aria-hidden="true"]').textContent='Ⅱ';hint.textContent='The season announcement and trailer music are playing together.';syncMusic();raf=requestAnimationFrame(tick)}
+function start(){if(music&&Number.isFinite(music.duration)&&music.duration>0)setSongLength();if(elapsed>=total){elapsed=0;render(0)}playing=true;showControls();last=0;playText.textContent='PAUSE';playButton.querySelector('[aria-hidden="true"]').textContent='Ⅱ';hint.textContent='The season announcement and trailer music are playing together.';syncMusic();raf=requestAnimationFrame(tick)}
 function pause(){playing=false;hideControls();cancelAnimationFrame(raf);if(music)music.pause();playText.textContent='RESUME';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Trailer paused. Pick up right where you left off.';last=0}
 function jump(seconds,autoplay=playing){cancelAnimationFrame(raf);playing=false;hideControls();if(music)music.pause();elapsed=seconds;render(elapsed);if(autoplay)start();else{if(music&&musicOn){try{music.currentTime=Math.min(elapsed,music.duration||elapsed)}catch(e){}}playText.textContent=elapsed>=total?'PLAY AGAIN':'RESUME';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Chapter selected. Press play when you are ready.'}}
 playButton.addEventListener('click',()=>playing?pause():start());
 $('replayButton').addEventListener('click',()=>jump(0,true));
-$('skipButton').addEventListener('click',()=>jump(52,false));
-chapters.forEach(button=>button.addEventListener('click',()=>jump(Number(button.dataset.jump),true)));
+$('skipButton').addEventListener('click',()=>jump(total*(52/60),false));
+chapters.forEach(button=>button.addEventListener('click',()=>jump(Number(button.dataset.jump)*(total/60),true)));
 track.addEventListener('click',event=>{const rect=track.getBoundingClientRect();jump(Math.round(Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width))*total),true)});
 track.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();jump(Math.max(0,Math.min(total,elapsed+(event.key==='ArrowRight'?5:-5))),true)}});
-track.setAttribute('tabindex','0');track.setAttribute('role','slider');track.setAttribute('aria-valuetext','Trailer position');
+track.setAttribute('tabindex','0');track.setAttribute('role','slider');track.setAttribute('aria-valuetext','Trailer position');track.setAttribute('aria-valuemax',String(total));
 $('fullscreenButton').addEventListener('click',async()=>{const el=$('premiere');try{if(!document.fullscreenElement)await el.requestFullscreen();else await document.exitFullscreen()}catch(error){hint.textContent='Full screen is not available in this browser.'}});
 document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;$('fullscreenButton').setAttribute('aria-label',active?'Exit full screen':'Enter full screen');$('fullscreenButton').querySelector('span').textContent=active?'EXIT FULL SCREEN':'FULL SCREEN'});
 $('soundButton').addEventListener('click',()=>{musicOn=!musicOn;
@@ -51,7 +52,7 @@ $('soundButton').addEventListener('click',()=>{musicOn=!musicOn;
  if(!musicOn)hint.textContent='Trailer music is muted. The trailer visuals will continue.';
  else if(playing)hint.textContent='Trailer music is back on and synchronized.';
 });
-if(music){music.volume=.88;music.addEventListener('error',()=>{hint.textContent='Trailer music could not be loaded. Check the MP3 file path.'});}
+if(music){music.volume=.88;music.addEventListener('loadedmetadata',setSongLength);music.addEventListener('durationchange',setSongLength);music.addEventListener('ended',()=>{if(playing)finish()});music.addEventListener('error',()=>{hint.textContent='Trailer music could not be loaded. Check the MP3 file path.'});}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
 document.addEventListener('keydown',event=>{if(event.target.closest('button,a,input,textarea,select,[role="slider"]'))return;if(event.code==='Space'){event.preventDefault();playing?pause():start()}if(event.key.toLowerCase()==='r')jump(0,true)});
 render(0);
