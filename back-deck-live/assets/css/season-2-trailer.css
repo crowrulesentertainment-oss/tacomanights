@@ -173,3 +173,10 @@
 .crtv-fallback-actions button:hover{filter:brightness(1.12)}
 .crtv-embed-status{min-height:1.5em;margin:12px 0 0;color:#d7c49e;font-size:.68rem;line-height:1.6}
 @media(max-width:700px){.crtv-embed-shell{height:clamp(560px,150vw,760px);min-height:560px}.crtv-fallback{padding:15px}.crtv-fallback-actions{flex-direction:column}.crtv-fallback-actions button{width:100%}}
+
+.crtv-recovery-controls{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:9px;margin-top:14px}
+.crtv-recovery-controls button,.crtv-recovery-controls a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 14px;border:1px solid #d5b47a88;background:#d5b47a;color:#10130f;text-decoration:none;font-size:.6rem;font-weight:900;letter-spacing:.1em;cursor:pointer}
+.crtv-recovery-controls button+button{background:transparent;color:#f3eadb;border-color:#ffffff55}
+.crtv-recovery-controls a{background:transparent;color:#e3c995;border-color:#d5b47a55}
+.crtv-recovery-controls button:hover,.crtv-recovery-controls a:hover{filter:brightness(1.15)}
+@media(max-width:600px){.crtv-recovery-controls{align-items:stretch;flex-direction:column}.crtv-recovery-controls>*{width:100%}}
