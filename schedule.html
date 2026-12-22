@@ -20,15 +20,16 @@
 @media(max-width:760px){.show-grid,.countdown-grid{grid-template-columns:1fr}.schedule-section-heading{align-items:start;flex-direction:column}.episode-plan{grid-template-columns:1fr}.schedule-hero:before{right:-5vw;top:8px}.show-card{min-height:0}}@media(max-width:390px){.countdown-units{gap:5px}.countdown-unit{padding:10px 2px}.countdown-unit span{font-size:.56rem}.episode-plan li{grid-template-columns:50px 1fr auto;gap:7px}.episode-date{font-size:.76rem}.episode-time{font-size:.66rem}}
 
 /* Side-by-side show roadmaps, stacking cleanly on smaller screens. */
-.roadmaps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start;margin-top:8px}
-.roadmap-column{min-width:0;padding:clamp(14px,2vw,22px);border:1px solid rgba(255,255,255,.11);border-radius:20px;background:rgba(255,255,255,.018)}
+.roadmaps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch;margin-top:8px}
+.roadmap-column,.roadmaps-grid>.backdeck-roadmap{min-width:0;min-height:100%;height:100%;box-sizing:border-box;padding:clamp(14px,2vw,22px);border:1px solid rgba(255,255,255,.11);border-radius:20px;background:rgba(255,255,255,.018);display:flex;flex-direction:column}
 .roadmap-column>.season-roadmap{margin:0}
 .roadmap-column .season-roadmap>h2{font-size:clamp(1.9rem,3vw,2.65rem);line-height:.98}
 .roadmap-column .roadmap-intro{font-size:.88rem;line-height:1.55}
-.roadmap-column .season-panel{margin:14px 0;padding:clamp(14px,1.8vw,22px)}
-.roadmap-column .episode-plan{grid-template-columns:1fr;gap:0}
-.roadmap-column .hiatus-panel{margin:14px 0;padding:clamp(16px,2vw,22px)}
-@media(max-width:900px){.roadmaps-grid{grid-template-columns:1fr;gap:16px}}
+.roadmap-column .season-panel,.roadmaps-grid>.backdeck-roadmap .season-panel{margin:14px 0;padding:clamp(14px,1.8vw,22px)}
+.roadmap-column .episode-plan,.roadmaps-grid>.backdeck-roadmap .episode-plan{grid-template-columns:1fr;gap:0}
+.roadmap-column .hiatus-panel,.roadmaps-grid>.backdeck-roadmap .hiatus-panel{margin:14px 0;padding:clamp(16px,2vw,22px)}
+.roadmaps-grid>.backdeck-roadmap{margin:0}
+@media(max-width:900px){.roadmaps-grid{grid-template-columns:1fr;gap:16px}.roadmap-column,.roadmaps-grid>.backdeck-roadmap{height:auto;min-height:0}}
 
 </style>
 </head>
