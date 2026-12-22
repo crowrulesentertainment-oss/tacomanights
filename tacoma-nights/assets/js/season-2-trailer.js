@@ -3,32 +3,32 @@ const $=id=>document.getElementById(id);
 const scenes=[...document.querySelectorAll('.scene')];
 const chapters=[...document.querySelectorAll('.chapter-dot')];
 const labels=['01 / THE CITY','02 / THE MOUNTAIN','03 / THE PEOPLE','04 / THE STORIES','05 / THE FUTURE','06 / SEASON TWO'];
-const durations=[8,8,11,15,10,8],total=durations.reduce((a,b)=>a+b,0);
+const durations=[11,11,15,21,14,13],total=durations.reduce((a,b)=>a+b,0);
 const playButton=$('playButton'),playText=$('playText'),progress=$('progressFill'),track=$('progressTrack');
 const timeLabel=$('timeLabel'),sceneLabel=$('sceneLabel'),hint=$('controlHint');
-const music=null;
+const music=null; // Soundtrack is provided by the embedded Suno player below the trailer.
 let elapsed=0,playing=false,raf=0,last=0,musicOn=true;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function fmt(n){return '00:'+String(Math.floor(n)).padStart(2,'0')}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0')}
 function sceneAt(t){let edge=0;for(let i=0;i<durations.length;i++){edge+=durations[i];if(t<edge)return i}return durations.length-1}
 function render(t){
  elapsed=Math.min(total,Math.max(0,t));
  const idx=sceneAt(elapsed);
  scenes.forEach((scene,i)=>{const active=i===idx;scene.classList.toggle('is-active',active);scene.setAttribute('aria-hidden',String(!active))});
  chapters.forEach((button,i)=>{const active=i===idx;button.classList.toggle('is-current',active);button.setAttribute('aria-pressed',String(active))});
- sceneLabel.textContent=labels[idx];timeLabel.textContent=fmt(elapsed)+' / 01:00';
+ sceneLabel.textContent=labels[idx];timeLabel.textContent=fmt(elapsed)+' / 01:25';
  progress.style.width=(elapsed/total*100)+'%';track.setAttribute('aria-valuenow',String(Math.floor(elapsed)));
  if(elapsed>=total&&playing)finish();
 }
-function finish(){playing=false;cancelAnimationFrame(raf);if(music){music.pause();music.currentTime=Math.min(total,music.duration||total);}elapsed=total;progress.style.width='100%';track.setAttribute('aria-valuenow','60');playText.textContent='PLAY AGAIN';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Season Two. Your city. Your stories. Replay whenever you like.';last=0}
+function finish(){playing=false;cancelAnimationFrame(raf);if(music){music.pause();music.currentTime=Math.min(total,music.duration||total);}elapsed=total;progress.style.width='100%';track.setAttribute('aria-valuenow','85');playText.textContent='PLAY AGAIN';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Season Two. Your city. Your stories. Replay whenever you like.';last=0}
 function tick(now){if(!playing)return;if(!last)last=now;const delta=Math.min((now-last)/1000,.25);last=now;render(elapsed+delta);if(playing)raf=requestAnimationFrame(tick)}
 function syncMusic(){if(!music||!musicOn)return;try{music.currentTime=Math.min(elapsed,music.duration||elapsed)}catch(e){}music.play().catch(()=>{hint.textContent='Press start again if your browser blocked trailer music.'})}
-function start(){if(elapsed>=total){elapsed=0;render(0)}playing=true;last=0;playText.textContent='PAUSE';playButton.querySelector('[aria-hidden="true"]').textContent='Ⅱ';hint.textContent='The 60-second Tacoma Nights season announcement is playing.';syncMusic();raf=requestAnimationFrame(tick)}
+function start(){if(elapsed>=total){elapsed=0;render(0)}playing=true;last=0;playText.textContent='PAUSE';playButton.querySelector('[aria-hidden="true"]').textContent='Ⅱ';hint.textContent='The 85-second Tacoma Nights season announcement is playing. Play the featured Suno soundtrack below.';syncMusic();raf=requestAnimationFrame(tick)}
 function pause(){playing=false;cancelAnimationFrame(raf);if(music)music.pause();playText.textContent='RESUME';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Trailer paused. Pick up right where you left off.';last=0}
 function jump(seconds,autoplay=playing){cancelAnimationFrame(raf);playing=false;if(music)music.pause();elapsed=seconds;render(elapsed);if(autoplay)start();else{if(music&&musicOn){try{music.currentTime=Math.min(elapsed,music.duration||elapsed)}catch(e){}}playText.textContent=elapsed>=total?'PLAY AGAIN':'RESUME';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Chapter selected. Press play when you are ready.'}}
 playButton.addEventListener('click',()=>playing?pause():start());
 $('replayButton').addEventListener('click',()=>jump(0,true));
-$('skipButton').addEventListener('click',()=>jump(52,false));
+$('skipButton').addEventListener('click',()=>jump(72,false));
 chapters.forEach(button=>button.addEventListener('click',()=>jump(Number(button.dataset.jump),true)));
 track.addEventListener('click',event=>{const rect=track.getBoundingClientRect();jump(Math.round(Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width))*total),true)});
 track.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();jump(Math.max(0,Math.min(total,elapsed+(event.key==='ArrowRight'?5:-5))),true)}});
