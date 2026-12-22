@@ -4,45 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090d">
-<meta name="description" content="Discover Tacoma Nights: the flagship community show from Tacoma, Washington. Watch live broadcasts, explore episode archives, view the schedule and get involved.">
-<title>About Tacoma Nights | Tacoma Nights</title>
+<meta name="description" content="Discover the story, history, purpose and future vision of Tacoma Nights, a community media project from CrowRules Entertainment rooted in Tacoma and the South Sound.">
+<meta property="og:title" content="About Tacoma Nights | CrowRules Entertainment">
+<meta property="og:description" content="Why Tacoma Nights exists, how it has grown, and the bigger creative vision behind it.">
+<title>About Tacoma Nights | CrowRules Entertainment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/v3.css">
 <link rel="stylesheet" href="assets/css/platform.css">
 <style>
-.show-hero{min-height:560px;display:flex;align-items:flex-end;position:relative;isolation:isolate;overflow:hidden;padding:130px max(26px,calc((100vw - var(--max))/2)) 76px;background:#08090d url('https://images.unsplash.com/photo-1713598034273-88e7130ff757?auto=format&fit=crop&w=2400&q=88') center/cover no-repeat}
-.show-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06070cf2 0%,#08090dc9 48%,#08090d30 100%),linear-gradient(0deg,#08090d 0%,transparent 65%)}
-.show-hero-copy{max-width:820px}.show-hero h1{font:900 clamp(76px,12vw,148px)/.78 'Barlow Condensed',sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:18px 0 24px}.show-hero h1 span{color:#e18a99}
-.show-hero-copy>p:not(.eyebrow){max-width:660px;color:#d5d8de;font-size:clamp(16px,1.6vw,20px);line-height:1.8}
-.show-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.show-section{padding:78px max(26px,calc((100vw - var(--max))/2))}
-.show-section.alt{background:linear-gradient(180deg,#11141b,#0a0c11);border-block:1px solid var(--line)}
-.show-section h2{font:900 clamp(42px,6vw,72px)/.9 'Barlow Condensed';text-transform:uppercase;margin:12px 0 20px}
-.show-lead{max-width:780px;color:var(--muted);font-size:16px;line-height:1.9}
-.show-link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
-.show-link-card{display:flex;flex-direction:column;min-height:230px;padding:25px;background:linear-gradient(145deg,#1a1e27,#101218);border:1px solid var(--line);text-decoration:none;color:var(--white);transition:transform .2s,border-color .2s}
-.show-link-card:hover{transform:translateY(-4px);border-color:#d98a99}
-.show-link-card .number{font:700 13px 'Barlow Condensed';letter-spacing:.2em;color:#e18a99}
-.show-link-card h3{font:800 34px/1 'Barlow Condensed';text-transform:uppercase;margin:22px 0 10px}
-.show-link-card p{color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 22px}
-.show-link-card b{margin-top:auto;color:#f0a0ac;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-.show-details{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.show-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.show-fact{padding:20px;border:1px solid var(--line);background:#ffffff08}
-.show-fact strong{display:block;font:800 30px 'Barlow Condensed';text-transform:uppercase;color:#f3e9e4}
-.show-fact span{font-size:11px;color:var(--muted);line-height:1.6}
-.show-segments{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ffffff20;border:1px solid #ffffff20;margin-top:28px}
-.show-segments article{padding:22px;background:#11141b}
-.show-segments b{font:800 26px 'Barlow Condensed';color:#e18a99}
-.show-segments h3{font:800 24px 'Barlow Condensed';text-transform:uppercase;margin:12px 0 8px}
-.show-segments p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
-.show-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;border:1px solid var(--line);background:linear-gradient(110deg,#32131e,#14151c 72%)}
-.show-cta h2{margin:0 0 8px}.show-cta p{margin:0;color:#c9cdd4;line-height:1.7}
-@media(max-width:850px){.show-link-grid{grid-template-columns:1fr 1fr}.show-details{grid-template-columns:1fr;gap:28px}.show-segments{grid-template-columns:1fr 1fr}.show-section{padding:65px 26px}}
-@media(max-width:560px){.show-hero{min-height:470px;padding:110px 20px 58px;background-position:58% center}.show-hero h1{font-size:clamp(68px,18vw,96px)}.show-section{padding:58px 20px}.show-link-grid,.show-facts,.show-segments{grid-template-columns:1fr}.show-link-card{min-height:190px}.show-cta{align-items:flex-start;flex-direction:column;padding:23px}}
-@media(prefers-reduced-motion:reduce){.show-link-card{transition:none}}
+:root{--story-red:#b8324d;--story-gold:#d7b77c;--story-muted:#b8bdc8}
+.story-hero{min-height:660px;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:130px max(24px,calc((100vw - var(--max))/2)) 90px;background:#08090d url('https://images.unsplash.com/photo-1713598034273-88e7130ff757?auto=format&fit=crop&w=2400&q=88') center/cover no-repeat}
+.story-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#07090ff5 0%,#080a10d9 48%,#08090d45 100%),linear-gradient(0deg,#08090d 0%,transparent 60%)}
+.story-hero-copy{max-width:900px}.story-kicker,.story-label{color:var(--story-gold);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.story-hero h1{font:900 clamp(76px,12vw,150px)/.78 'Barlow Condensed',sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:22px 0 28px}.story-hero h1 span{color:#e18a99}
+.story-hero-copy>p:not(.story-kicker){max-width:720px;color:#e0e2e8;font-size:clamp(17px,1.8vw,21px);line-height:1.85}
+.story-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.story-section{padding:88px max(24px,calc((100vw - var(--max))/2))}
+.story-section.dark{background:linear-gradient(180deg,#11141b,#090b10);border-block:1px solid var(--line)}
+.story-heading{max-width:850px;margin-bottom:34px}.story-heading h2{font:900 clamp(44px,6vw,76px)/.9 'Barlow Condensed';text-transform:uppercase;margin:13px 0 18px}.story-heading h2 em{color:#e18a99;font-style:normal}.story-lead{max-width:820px;color:#c7cbd4;font-size:16px;line-height:1.95}
+.story-split{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.story-quote{padding:34px;border-left:3px solid var(--story-red);background:linear-gradient(120deg,#ffffff0b,#ffffff03)}
+.story-quote blockquote{margin:0;font:700 clamp(27px,3vw,39px)/1.15 'Barlow Condensed';text-transform:uppercase;color:#fff}
+.story-quote p{margin:18px 0 0;color:var(--story-muted);font-size:12px;line-height:1.8}
+.story-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.story-principle{padding:24px;border:1px solid var(--line);background:#ffffff06}.story-principle b{font:800 14px 'Barlow Condensed';letter-spacing:.16em;color:var(--story-gold)}.story-principle h3{font:800 27px 'Barlow Condensed';text-transform:uppercase;margin:16px 0 9px}.story-principle p{color:var(--story-muted);font-size:13px;line-height:1.8;margin:0}
+.story-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ffffff22;border:1px solid #ffffff22;margin-top:36px}
+.story-era{padding:25px;background:#11141b;min-height:245px}.story-era .era-no{font:800 13px 'Barlow Condensed';letter-spacing:.17em;color:#e18a99}.story-era h3{font:800 29px/1 'Barlow Condensed';text-transform:uppercase;margin:18px 0 12px}.story-era p{font-size:13px;color:var(--story-muted);line-height:1.8;margin:0}
+.story-segments{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.story-segment{padding:22px;border:1px solid var(--line);background:#ffffff06}.story-segment .segment-no{font:800 13px 'Barlow Condensed';color:#e18a99}.story-segment h3{font:800 25px 'Barlow Condensed';text-transform:uppercase;margin:12px 0 8px}.story-segment p{font-size:12px;color:var(--story-muted);line-height:1.75;margin:0}
+.story-company{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center;padding:36px;border:1px solid #ffffff22;background:linear-gradient(115deg,#29131c,#141821 72%)}
+.story-company h2{font:900 clamp(42px,5vw,65px)/.9 'Barlow Condensed';text-transform:uppercase;margin:12px 0 16px}.story-company h2 span{color:#e18a99}.story-company p{color:#c9cdd5;font-size:14px;line-height:1.9}
+.story-portfolio{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.story-portfolio a{display:block;padding:17px;border:1px solid #ffffff22;color:#fff;text-decoration:none;background:#ffffff07}.story-portfolio a:hover{border-color:var(--story-gold)}.story-portfolio b{display:block;font:800 22px 'Barlow Condensed';text-transform:uppercase}.story-portfolio span{display:block;margin-top:6px;color:var(--story-muted);font-size:11px;line-height:1.6}
+.story-vision-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}.story-vision-list div{padding:18px;border:1px solid var(--line);background:#ffffff06}.story-vision-list b{display:block;color:#f0d6a6;font-size:13px}.story-vision-list span{display:block;margin-top:6px;color:var(--story-muted);font-size:12px;line-height:1.7}
+.story-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:32px;border:1px solid var(--line);background:linear-gradient(110deg,#32131e,#14151c 72%)}
+.story-cta h2{font:900 clamp(38px,5vw,58px)/.9 'Barlow Condensed';text-transform:uppercase;margin:10px 0}.story-cta p{max-width:690px;color:#c9cdd4;line-height:1.8}
+@media(max-width:900px){.story-split,.story-company{grid-template-columns:1fr}.story-timeline{grid-template-columns:1fr 1fr}.story-segments{grid-template-columns:1fr 1fr}.story-section{padding:70px 24px}}
+@media(max-width:560px){.story-hero{min-height:550px;padding:115px 20px 65px;background-position:58% center}.story-hero h1{font-size:clamp(68px,18vw,100px)}.story-section{padding:58px 20px}.story-principles,.story-timeline,.story-segments,.story-portfolio,.story-vision-list{grid-template-columns:1fr}.story-era{min-height:0}.story-company{padding:24px}.story-cta{align-items:flex-start;flex-direction:column;padding:24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -50,73 +51,61 @@
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
-<nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html">About</a><a class="nav-cta" href="community.html">Get involved ↗</a></nav>
+<nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html" aria-current="page">About</a><a class="nav-cta" href="community.html">Get involved ↗</a></nav>
 </div></header>
 <main>
-<section class="show-hero"><div class="show-hero-copy"><p class="eyebrow">THE FLAGSHIP COMMUNITY SHOW · TACOMA, WASHINGTON</p><h1>TACOMA<br><span>NIGHTS.</span></h1><p>Your city. Your stories. Your world. Tacoma Nights brings people, perspectives, local happenings and conversations from Tacoma, Pierce County and the South Sound to the screen.</p><div class="show-actions"><a class="btn" href="live.html">Go to the Live page ↗</a><a class="btn btn-ghost" href="episodes.html">Explore the archives ↗</a></div></div></section>
-<section class="show-section"><div class="show-details"><div><p class="eyebrow">More than a show</p><h2>THE 253 IS FULL OF STORIES.</h2><p class="show-lead">Tacoma Nights is a community-focused television series built around the people and places that make this region what it is. From street-level perspectives and youth voices to culture, entertainment, sports and everyday life, the goal is to make room for stories worth sharing—and the people who want to tell them.</p><p class="show-lead">The conversation starts in Tacoma and reaches across Pierce County and the South Sound, while staying open to ideas and perspectives from beyond our backyard.</p></div><div class="show-facts"><div class="show-fact"><strong>Local first</strong><span>Rooted in Tacoma and the 253.</span></div><div class="show-fact"><strong>People led</strong><span>Real voices and different points of view.</span></div><div class="show-fact"><strong>Fridays</strong><span>Planned regular show night.</span></div><div class="show-fact"><strong>7:00 PM</strong><span>Pacific Time · check announcements for updates.</span></div></div></div></section>
-<section class="show-section alt"><p class="eyebrow">Your Tacoma Nights destination</p><h2>WATCH. REVISIT. TAKE PART.</h2><p class="show-lead">Everything you need to follow the show, catch up on past episodes, and get involved in what comes next.</p>
-<div class="show-link-grid">
-<a class="show-link-card" href="live.html"><span class="number">01 / WATCH</span><h3>Live Broadcast</h3><p>Visit the broadcast center for the featured player, live status, premiere information and community chat when available.</p><b>Open the Live page ↗</b></a>
-<a class="show-link-card" href="episodes.html"><span class="number">02 / CATCH UP</span><h3>Episode Archives</h3><p>Revisit published episodes and browse the Tacoma Nights collection, including the Season 1 playlist.</p><b>Browse the archives ↗</b></a>
-<a class="show-link-card" href="schedule.html"><span class="number">03 / PLAN AHEAD</span><h3>Show Schedule</h3><p>See the planned broadcast schedule and keep an eye out for date, time and programming announcements.</p><b>View the schedule ↗</b></a>
-<a class="show-link-card" href="segments.html"><span class="number">04 / EXPLORE</span><h3>Our Segments</h3><p>Meet the different perspectives and recurring features that make up the Tacoma Nights lineup.</p><b>Explore the segments ↗</b></a>
-<a class="show-link-card" href="community.html"><span class="number">05 / PARTICIPATE</span><h3>Community</h3><p>Share an idea, suggest a story, connect with the project and find ways to take part.</p><b>Join the community ↗</b></a>
-<a class="show-link-card" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener"><span class="number">06 / FOLLOW</span><h3>CrowRules TV</h3><p>Visit the CrowRules TV YouTube channel for video updates and published programming.</p><b>Visit YouTube ↗</b></a>
+<section class="story-hero"><div class="story-hero-copy"><p class="story-kicker">A COMMUNITY MEDIA PROJECT · ROOTED IN THE 253</p><h1>TACOMA<br><span>NIGHTS.</span></h1><p>A local show with a bigger purpose: create a place where people, neighborhoods, ideas and perspectives from Tacoma and the South Sound can be seen, heard and connected.</p><div class="story-actions"><a class="btn" href="episodes.html">Explore the episodes ↗</a><a class="btn btn-ghost" href="https://crowrulesentertainment-oss.github.io/crowrulesentertainment/corporate-2027/index.html">Discover CrowRules Entertainment ↗</a></div></div></section>
+
+<section class="story-section"><div class="story-split"><div><p class="story-label">01 / WHAT IS TACOMA NIGHTS?</p><div class="story-heading"><h2>MORE THAN A <em>TELEVISION SHOW.</em></h2><p class="story-lead">Tacoma Nights is a community-centered media project created to tell stories from Tacoma, Pierce County and the wider South Sound. It brings together conversations, local perspectives, culture, sports, youth voices, entertainment and everyday experiences.</p><p class="story-lead">The goal is not to tell the community what it should think. It is to make room for people to share what they see, what they care about, what they are building and what they hope will happen next.</p></div></div><div class="story-quote"><blockquote>“Your city. Your stories. Your world.”</blockquote><p>That is the idea at the heart of Tacoma Nights: local stories deserve care, curiosity and a platform — whether they come from a familiar neighborhood, a new voice or someone who has never been on camera before.</p></div></div>
+<div class="story-principles"><article class="story-principle"><b>01 / LOCAL ROOTS</b><h3>Start here.</h3><p>Tacoma and the 253 are the home base. The South Sound gives the show its community, character and sense of place.</p></article><article class="story-principle"><b>02 / MANY PERSPECTIVES</b><h3>Make room.</h3><p>Different ages, interests, backgrounds and experiences can help tell a fuller story of the place we share.</p></article><article class="story-principle"><b>03 / OPEN HORIZONS</b><h3>Grow outward.</h3><p>Local storytelling can connect with wider conversations, new collaborators and audiences beyond the region.</p></article></div></section>
+
+<section class="story-section dark"><div class="story-heading"><p class="story-label">02 / THE HISTORY</p><h2>HOW THE STORY <em>HAS GROWN.</em></h2><p class="story-lead">Tacoma Nights has been developing as a community-first project: starting with the idea of giving local voices a place to be heard, then building the programming, people and digital home to support that idea. This is an evolving history, not a claim that every future plan is already in place.</p></div>
+<div class="story-timeline">
+<article class="story-era"><span class="era-no">CHAPTER 01 / THE IDEA</span><h3>A local platform takes shape</h3><p>The project begins with a simple belief: the Tacoma area has stories worth sharing, and a community show can help bring those stories into the open.</p></article>
+<article class="story-era"><span class="era-no">CHAPTER 02 / THE FIRST SEASON</span><h3>Finding the format</h3><p>The first season establishes Tacoma Nights as a recurring show and creates the foundation for an archive, a schedule and a growing community around the programming.</p></article>
+<article class="story-era"><span class="era-no">CHAPTER 03 / MORE VOICES</span><h3>Building the segments</h3><p>Distinct recurring perspectives take shape: People’s Perspective, Teenager Perspective, Cool Perspective and Weekly Lineup — each with its own point of view.</p></article>
+<article class="story-era"><span class="era-no">CHAPTER 04 / THE NEXT CHAPTER</span><h3>Growing the platform</h3><p>The 2027 roadmap expands the experience with Season 2, a stronger digital home, community participation and the companion live format, Back Deck Live.</p></article>
+</div>
+<p class="story-lead" style="margin-top:22px;font-size:12px">The timeline describes the project's development in broad chapters. It does not imply that every planned feature, partnership or production goal has already been completed.</p></section>
+
+<section class="story-section"><div class="story-heading"><p class="story-label">03 / WHY TACOMA NIGHTS?</p><h2>BECAUSE THE <em>STORIES ARE ALREADY HERE.</em></h2><p class="story-lead">A region is more than its headlines, landmarks or statistics. It is the people who show up for one another, the young people imagining what comes next, the local businesses taking a chance, the artists making something new, the fans following their teams and the neighbors who make a place feel like home.</p><p class="story-lead">Tacoma Nights is intended to help those stories travel. It can offer a welcoming starting point for conversations that might otherwise go unheard, connect viewers with people and projects in their own region, and create a record of community life as it changes.</p></div>
+<div class="story-principles"><article class="story-principle"><b>WHY IT MATTERS</b><h3>Visibility</h3><p>Local people and community efforts deserve opportunities to be recognized without needing a huge platform first.</p></article><article class="story-principle"><b>WHY IT MATTERS</b><h3>Connection</h3><p>Good conversations can help people discover shared interests, useful resources and ways to participate.</p></article><article class="story-principle"><b>WHY IT MATTERS</b><h3>Opportunity</h3><p>A community media project can be a place to learn, contribute, develop skills and try creative ideas.</p></article></div></section>
+
+<section class="story-section dark"><div class="story-heading"><p class="story-label">04 / THE SHOW, THE PEOPLE, THE PERSPECTIVES</p><h2>ONE COMMUNITY. <em>MANY ANGLES.</em></h2><p class="story-lead">The segment format gives the show room to explore different subjects while staying connected by a shared interest in people and the region.</p></div>
+<div class="story-segments">
+<article class="story-segment"><span class="segment-no">01</span><h3>People’s Perspective</h3><p>Street-level conversations and community voices from Tacoma, Pierce County and the South Sound.</p></article>
+<article class="story-segment"><span class="segment-no">02</span><h3>Teenager Perspective</h3><p>A space for young people to share their ideas, questions, experiences and outlook.</p></article>
+<article class="story-segment"><span class="segment-no">03</span><h3>Cool Perspective</h3><p>A distinct lens on interesting people, culture, entertainment and everyday life.</p></article>
+<article class="story-segment"><span class="segment-no">04</span><h3>Weekly Lineup</h3><p>Sports conversations, weekly highlights and the stories fans are following.</p></article>
+</div><div class="story-actions"><a class="btn btn-ghost" href="segments.html">Explore all segments ↗</a><a class="btn btn-ghost" href="episodes.html">Watch the archive ↗</a></div></section>
+
+<section class="story-section"><div class="story-heading"><p class="story-label">05 / THE BIGGER VISION</p><h2>WHAT I HOPE TO <em>ACCOMPLISH.</em></h2><p class="story-lead">My goal is to build Tacoma Nights into a sustainable, welcoming community media platform — one that gives people a reason to tune in, a way to participate and a place to find stories that reflect the region. I want the project to grow through consistency, collaboration, trust and the contributions of people who care about the communities they represent.</p><p class="story-lead">I also want Tacoma Nights to become part of something larger: an independent media and entertainment company with multiple creative projects, each with its own identity, audience and purpose, connected by a shared commitment to storytelling.</p></div>
+<div class="story-vision-list">
+<div><b>Build a reliable local platform</b><span>Publish consistently, maintain a useful episode archive and make the schedule and viewing experience easy to follow.</span></div>
+<div><b>Open the door to community voices</b><span>Invite residents, young people, creators, organizations and local businesses to contribute ideas and perspectives.</span></div>
+<div><b>Create meaningful opportunities</b><span>Develop volunteer-first ways to learn, participate and gain practical media and production experience, with future paid opportunities as the company becomes sustainable.</span></div>
+<div><b>Grow responsibly</b><span>Build trust, transparent partnerships, good production habits and a realistic foundation before expanding faster.</span></div>
+<div><b>Reach beyond the 253</b><span>Keep Tacoma and the South Sound at the heart of the project while sharing regional stories with broader audiences.</span></div>
+<div><b>Make room for what comes next</b><span>Use what we learn from each season to improve the show, explore new formats and develop future productions.</span></div>
 </div></section>
-<section class="show-section"><p class="eyebrow">Four ways to see the story</p><h2>DIFFERENT VOICES.<br>ONE COMMUNITY.</h2><p class="show-lead">The Tacoma Nights segment lineup creates space for different generations, interests and experiences to be part of the wider conversation.</p>
-<div class="show-segments">
-<article><b>01</b><h3>People’s Perspective</h3><p>Street-level conversations and community voices from Pierce County.</p></article>
-<article><b>02</b><h3>Teenager Perspective</h3><p>A platform for young people to share what matters to their generation.</p></article>
-<article><b>03</b><h3>Cool Perspective</h3><p>An open look at interesting people, ideas, culture and everyday life.</p></article>
-<article><b>04</b><h3>Weekly Lineup</h3><p>A look at sports, events and topics worth following.</p></article>
-</div><div style="margin-top:24px"><a class="btn btn-ghost" href="segments.html">Meet the segment hosts ↗</a></div></section>
-<section class="show-section" id="subscriber-goal"><div class="show-cta" style="background:linear-gradient(110deg,#24121a,#151821 72%);align-items:center"><div style="flex:1"><p class="eyebrow">Help the community channel grow</p><h2>THE ROAD TO 1,000.</h2><p>Our CrowRules TV YouTube subscriber goal is <strong style="color:#fff">1,000 subscribers</strong>. Subscribe, share the channel, and invite someone who loves community stories to join the journey.</p><div style="margin-top:18px;max-width:540px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e7cbd1"><span>Current subscribers</span><strong id="crowrulesSubscriberCount" aria-live="polite">Loading live count…</strong></div><div id="crowrulesSubscriberProgress" style="height:10px;background:#ffffff20;border-radius:99px;margin-top:9px;overflow:hidden" role="progressbar" aria-label="CrowRules TV subscriber goal progress" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0"><div id="crowrulesSubscriberBar" style="height:100%;width:0%;background:linear-gradient(90deg,#a92d49,#ef9eaa);border-radius:99px;transition:width .5s ease"></div></div><p id="crowrulesSubscriberStatus" style="font-size:12px;color:#e7cbd1;margin:9px 0 0">Connecting to YouTube…</p><p style="font-size:11px;color:#b9bbc4;margin:7px 0 0">Public YouTube subscriber totals may be rounded. Automatically refreshes every 5 minutes.</p></div></div><a class="btn" href="https://www.youtube.com/@CrowRules_TV?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to CrowRules TV ↗</a></div></section>
-<section class="show-section alt"><div class="show-cta"><div><p class="eyebrow">The next story could be yours</p><h2>BE PART OF TACOMA NIGHTS.</h2><p>Have a story idea, a community perspective or a topic you think deserves a conversation?</p></div><a class="btn" href="community.html">Get involved ↗</a></div></section>
+
+<section class="story-section dark"><div class="story-company"><div><p class="story-label">06 / THE MEDIA COMPANY BEHIND THE SHOW</p><h2>ONE COMPANY.<br><span>ONE UNIVERSE.</span></h2><p><strong style="color:#fff">CrowRules Entertainment</strong> is the larger independent entertainment venture I am working to build. Tacoma Nights is one part of that developing creative universe — a regional media project with its own audience and mission, connected to a wider vision for original programming, creator platforms, production and storytelling.</p><p>The ambition is to grow thoughtfully: establish strong foundations, develop projects one step at a time, build mutually beneficial relationships and create a company that can support more ambitious work over time. The company and its divisions are in development; this is a long-term direction, not a claim that every division is fully operational today.</p><a class="btn" href="https://crowrulesentertainment-oss.github.io/crowrulesentertainment/corporate-2027/index.html">Explore CrowRules Entertainment ↗</a></div>
+<div><p class="story-label">A CONNECTED CREATIVE PORTFOLIO</p><div class="story-portfolio">
+<a href="https://crowrulesentertainment-oss.github.io/tacomanights/index.html"><b>Tacoma Nights</b><span>Regional stories, community perspectives and programming from the 253.</span></a>
+<a href="https://crowrulesentertainment-oss.github.io/tacomanights/schedule.html"><b>Back Deck Live</b><span>A companion live conversation format and another way to bring people together.</span></a>
+<a href="https://crowrulesentertainment-oss.github.io/crowrulesentertainment/"><b>CrowRules Podcasting</b><span>A creator-focused home for independent audio and podcast projects.</span></a>
+<a href="https://crowrulesentertainment-oss.github.io/crowrulesentertainment/corporate-2027/index.html"><b>Productions & future projects</b><span>A wider path toward original media, studios and new storytelling formats.</span></a>
+</div></div></div></section>
+
+<section class="story-section"><div class="story-cta"><div><p class="story-label">07 / HELP SHAPE WHAT COMES NEXT</p><h2>THE NEXT CHAPTER IS A COMMUNITY EFFORT.</h2><p>Have a story, an idea, a skill to share or a local organization doing meaningful work? Tacoma Nights is growing one conversation and one connection at a time.</p></div><div class="story-actions"><a class="btn" href="community.html">Get involved ↗</a><a class="btn btn-ghost" href="volunteer-center.html">Volunteer center ↗</a></div></div></section>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
-<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div>
-<div><h4>Tacoma Nights</h4><a href="live.html">Live broadcast</a><a href="episodes.html">Episode archives</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a></div>
-<div><h4>Explore</h4><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="about.html">About the project</a><a href="shows.html">All shows</a></div>
-<div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div>
+<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>A community media project from Tacoma, Washington. Presented by CrowRules Entertainment.</p></div>
+<div><h4>Tacoma Nights</h4><a href="index.html">Home</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a></div>
+<div><h4>Community</h4><a href="community.html">Community hub</a><a href="volunteer-center.html">Volunteer center</a><a href="partners.html">Partners</a></div>
+<div><h4>CrowRules</h4><a href="https://crowrulesentertainment-oss.github.io/crowrulesentertainment/corporate-2027/index.html">CrowRules Entertainment ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div>
 </div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · YOUR CITY · YOUR STORIES · YOUR WORLD</span></div></div></footer>
 <script src="assets/js/v3.js" defer></script>
 <script src="assets/js/platform-shell.js" defer></script>
-<script src="assets/js/global-nav.js?v=20261219-9" defer></script>
-<script>
-(()=>{
-  const endpoint="https://tmcdmxolvsawgfnqirmy.supabase.co/functions/v1/crowrules-tv-subscriber-count";
-  const goal=1000;
-  const countEl=document.getElementById("crowrulesSubscriberCount");
-  const barEl=document.getElementById("crowrulesSubscriberBar");
-  const progressEl=document.getElementById("crowrulesSubscriberProgress");
-  const statusEl=document.getElementById("crowrulesSubscriberStatus");
-  if(!countEl||!barEl||!progressEl||!statusEl)return;
-  const numberFormat=new Intl.NumberFormat("en-US");
-  async function refreshCount(){
-    try{
-      const response=await fetch(endpoint,{headers:{accept:"application/json"},cache:"no-store"});
-      if(!response.ok)throw new Error("Subscriber service returned "+response.status);
-      const data=await response.json();
-      if(data.hidden===true){countEl.textContent="Hidden by YouTube";barEl.style.width="0%";progressEl.setAttribute("aria-valuenow","0");statusEl.textContent="YouTube is not currently displaying a public subscriber total.";return;}
-      const raw=data.subscriberCount??data.subscribers??data.subscriber_count;
-      const count=Number(raw);
-      if(!Number.isFinite(count)||count<0)throw new Error("No public subscriber count was returned.");
-      const safeCount=Math.floor(count);
-      const percent=Math.min(100,(safeCount/goal)*100);
-      countEl.textContent=numberFormat.format(safeCount)+" / "+numberFormat.format(goal);
-      barEl.style.width=percent+"%";
-      progressEl.setAttribute("aria-valuenow",String(Math.min(goal,safeCount)));
-      const remaining=Math.max(0,goal-safeCount);
-      statusEl.innerHTML="<strong>"+percent.toFixed(1)+"% complete</strong> · "+(remaining?numberFormat.format(remaining)+" subscribers to go":"Goal reached!");
-    }catch(error){
-      countEl.textContent="Temporarily unavailable";
-      statusEl.textContent="Could not refresh the YouTube count. Retrying automatically in 5 minutes.";
-      console.warn("CrowRules TV subscriber count:",error);
-    }
-  }
-  refreshCount();
-  window.setInterval(refreshCount,300000);
-})();
-</script>
+<script src="assets/js/global-nav.js?v=20261222-story" defer></script>
 </body></html>
