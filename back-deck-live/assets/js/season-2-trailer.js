@@ -55,6 +55,9 @@ if(music){music.volume=.88;music.addEventListener('error',()=>{hint.textContent=
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
 document.addEventListener('keydown',event=>{if(event.target.closest('button,a,input,textarea,select,[role="slider"]'))return;if(event.code==='Space'){event.preventDefault();playing?pause():start()}if(event.key.toLowerCase()==='r')jump(0,true)});
 render(0);
+// Automatically begin the cinematic trailer as soon as the page is ready.
+// Browsers may block unmuted autoplay; the visual trailer still starts regardless.
+start();
 const premiere=new Date('2027-01-16T15:00:00-08:00').getTime();
 function countdown(){let left=Math.max(0,premiere-Date.now());const vals=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));if(left===0){document.querySelector('.countdown').setAttribute('aria-label','The planned Season 2 return date has arrived. Check the schedule for updates.');}}
 countdown();setInterval(countdown,1000);
