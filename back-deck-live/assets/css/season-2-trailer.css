@@ -62,3 +62,17 @@
  .secondary-controls{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.info-card:hover,.action-card:hover{transform:none}}
+
+/* CrowRules TV channel integration */
+.crtv-integration{padding-top:clamp(54px,7vw,92px);padding-bottom:clamp(54px,7vw,92px);border-top:1px solid #ffffff18;background:linear-gradient(180deg,#0d1511,#080d0a)}
+.crtv-integration-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:26px}
+.crtv-integration-heading>div{max-width:780px}
+.crtv-integration-heading h2{margin:0 0 14px;font:900 clamp(2.3rem,5.8vw,5rem)/.88 "Barlow Condensed",sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+.crtv-integration-heading h2 span{display:block;color:var(--gold)}
+.crtv-integration-heading p:not(.eyebrow){margin:0;color:var(--muted);font-size:.96rem;line-height:1.8}
+.crtv-open-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border:1px solid #d5b47a88;background:#d5b47a;color:#10130f;text-decoration:none;font-size:.67rem;font-weight:900;letter-spacing:.14em;transition:transform .2s,background .2s}
+.crtv-open-link:hover{transform:translateY(-2px);background:#e5c68f}
+.crtv-embed-shell{position:relative;width:100%;height:clamp(650px,75vw,940px);overflow:hidden;border:1px solid #d5b47a55;background:#050806;box-shadow:0 24px 70px #0008}
+.crtv-embed-shell iframe{display:block;width:100%;height:100%;border:0;background:#080a0d}
+.crtv-embed-note{margin:12px 0 0;color:#9da79e;font-size:.68rem;letter-spacing:.06em;line-height:1.6}
+@media(max-width:700px){.crtv-integration-heading{align-items:flex-start;flex-direction:column}.crtv-open-link{width:100%}.crtv-embed-shell{height:760px}}
