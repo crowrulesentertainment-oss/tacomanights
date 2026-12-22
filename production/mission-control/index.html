@@ -978,7 +978,7 @@ async function refreshEventImportCandidates(){
   const d=x.start_date?new Date(x.start_date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"Date to verify";
   const end=x.end_date&&x.end_date!==x.start_date?" – "+new Date(x.end_date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"";
   const time=x.start_time?String(x.start_time).slice(0,5):"Time not listed";
-  return '<article class="item"><div style="min-width:0;flex:1"><div class="actions"><span class="pill gold">'+esc(x.source_name)+'</span><span class="pill">'+esc(x.category||"Community")+'</span></div><h3 style="margin-top:8px">'+esc(x.event_name)+'</h3><p>'+esc(d+end+' · '+time+' · '+(x.area||"Pierce County"))+'</p><p><b>'+esc(x.venue||"Venue not listed")+'</b>'+(x.cost?' · '+esc(x.cost):"")+'</p><p>'+esc(x.details||"No description supplied.")+'</p><div class="actions"><a class="btn secondary" href="'+esc(x.source_url)+'" target="_blank" rel="noopener noreferrer">Verify official source ↗</a><small style="color:var(--muted)">Discovered '+esc(new Date(x.imported_at).toLocaleDateString())+'</small></div></div><div class="actions"><button class="btn gold" type="button" data-event-import-action="approve" data-id="'+esc(x.id)+'">Approve & publish</button><button class="btn secondary" type="button" data-event-import-action="queue" data-id="'+esc(x.id)+'">Send to review</button><button class="btn danger" type="button" data-event-import-action="dismiss" data-id="'+esc(x.id)+'">Dismiss</button></div></article>';
+  return '<article class="item"><div style="min-width:0;flex:1"><div class="actions"><span class="pill gold">'+esc(x.source_name)+'</span><span class="pill">'+esc(x.category||"Community")+'</span></div><h3 style="margin-top:8px">'+esc(x.event_name)+'</h3><p>'+esc(d+end+' · '+time+' · '+(x.area||"Pierce County"))+'</p><p><b>'+esc(x.venue||"Venue not listed")+'</b>'+(x.cost?' · '+esc(x.cost):"")+'</p><p>'+esc(x.details||"No description supplied.")+'</p><div class="actions"><a class="btn secondary" href="'+esc(x.source_url)+'" target="_blank" rel="noopener noreferrer">Verify official source ↗</a><small style="color:var(--muted)">Discovered '+esc(new Date(x.imported_at).toLocaleDateString())+'</small></div></div><div class="actions"><button class="btn secondary" type="button" data-event-import-action="prefill" data-id="'+esc(x.id)+'">＋ Add to calendar form</button><button class="btn gold" type="button" data-event-import-action="approve" data-id="'+esc(x.id)+'">Approve & publish</button><button class="btn secondary" type="button" data-event-import-action="queue" data-id="'+esc(x.id)+'">Send to review</button><button class="btn danger" type="button" data-event-import-action="dismiss" data-id="'+esc(x.id)+'">Dismiss</button></div></article>';
  }).join("");
  msg("event-import-status","Candidates are private to authorized staff until reviewed.");
 }
@@ -988,6 +988,16 @@ $("event-import-list")?.addEventListener("click",async e=>{
  if(!user||!can("event_discovery","update")){msg("event-import-status","Your role cannot review imported candidates.");return;}
  const item=eventImportCandidates.find(x=>x.id===b.dataset.id);if(!item)return;
  const decision=b.dataset.eventImportAction;
+ if(decision==="prefill"){
+  const fields={"ed-title":item.event_name,"ed-category":item.category||"Community","ed-area":item.area||"Other Pierce County","ed-start":item.start_date||"","ed-end":item.end_date||"","ed-start-time":item.start_time?String(item.start_time).slice(0,5):"","ed-end-time":item.end_time?String(item.end_time).slice(0,5):"","ed-venue":item.venue||"","ed-cost":item.cost||"","ed-url":item.source_url||"","ed-details":item.details||""};
+  Object.entries(fields).forEach(([id,value])=>{const el=$(id);if(el)el.value=value;});
+  $("ed-verified").checked=false;
+  $("ed-publish-now").checked=false;
+  msg("event-discovery-form-status","Candidate details copied into the Add to Calendar form. Verify the official source, complete missing details and check the verification box before submitting.");
+  $("event-discovery-form").scrollIntoView({behavior:"smooth",block:"start"});
+  $("ed-title").focus({preventScroll:true});
+  return;
+ }
  if(decision==="approve"&&!confirm('Publish "'+item.event_name+'" to the public Events page now? Verify the source, date and venue first.'))return;
  if(decision==="dismiss"&&!confirm('Dismiss "'+item.event_name+'" and remove it from the pending list?'))return;
  b.disabled=true;msg("event-import-status",decision==="approve"?"Publishing approved event…":decision==="queue"?"Sending event to the review queue…":"Dismissing candidate…");
