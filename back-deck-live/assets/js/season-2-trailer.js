@@ -60,6 +60,47 @@ render(0);
 // prevents the browser from hiding a blocked autoplay behind an inaccessible player.
 hint.textContent='Press START TRAILER to begin. Music is optional and starts only when you turn it on.';
 render(0);
+// CrowRules TV resilient embed: the standalone channel is primary, while
+// the public Back Deck Live playlist remains available as an independent fallback.
+const crtvChannelUrl='https://crowrulesentertainment-oss.github.io/crowrulestv/channel.html?id=back-deck-live';
+const crtvPlaylistUrl='https://www.youtube-nocookie.com/embed/videoseries?list=PLKfh6Jm08P-c&rel=0';
+const crtvFrame=$('crtvChannelFrame'),crtvPlaylist=$('crtvPlaylistFrame');
+const crtvFallback=$('crtvFallback'),crtvStatus=$('crtvEmbedStatus');
+let crtvWatchdog=0;
+function crtvShowFallback(message){
+ if(crtvFallback)crtvFallback.hidden=false;
+ if($('crtvFallbackMessage'))$('crtvFallbackMessage').textContent=message||'The CrowRules TV channel did not finish loading. You can still watch the Back Deck Live episode playlist here.';
+ if(crtvStatus)crtvStatus.textContent='CrowRules TV is taking longer than expected. The direct episode playlist is ready below.';
+}
+function crtvUsePlaylist(){
+ if(!crtvPlaylist||!crtvFrame)return;
+ clearTimeout(crtvWatchdog);
+ crtvFrame.hidden=true;
+ crtvFallback.hidden=true;
+ crtvPlaylist.hidden=false;
+ if(!crtvPlaylist.src||crtvPlaylist.src==='about:blank')crtvPlaylist.src=crtvPlaylistUrl;
+ if(crtvStatus)crtvStatus.textContent='Playing the Back Deck Live episode playlist directly from YouTube.';
+}
+function crtvRetry(){
+ if(!crtvFrame)return;
+ clearTimeout(crtvWatchdog);
+ if(crtvPlaylist){crtvPlaylist.hidden=true;crtvPlaylist.src='about:blank';}
+ crtvFrame.hidden=false;
+ if(crtvFallback)crtvFallback.hidden=true;
+ if(crtvStatus)crtvStatus.textContent='Reconnecting to CrowRules TV…';
+ crtvFrame.src=crtvChannelUrl+'&refresh='+Date.now();
+ crtvWatchdog=setTimeout(()=>crtvShowFallback(),18000);
+}
+if(crtvFrame){
+ crtvFrame.addEventListener('load',()=>{
+   clearTimeout(crtvWatchdog);
+   if(crtvStatus)crtvStatus.textContent='CrowRules TV channel page loaded. If the player is blank, use the direct episode playlist below.';
+ });
+ crtvFrame.addEventListener('error',()=>crtvShowFallback('CrowRules TV could not be reached from this page. The direct Back Deck Live episode playlist is available instead.'));
+ crtvWatchdog=setTimeout(()=>crtvShowFallback(),18000);
+}
+['crtvUsePlaylist','crtvQuickPlaylist'].forEach(id=>$(id)?.addEventListener('click',crtvUsePlaylist));
+['crtvRetry','crtvQuickRetry'].forEach(id=>$(id)?.addEventListener('click',crtvRetry));
 const premiere=new Date('2027-01-16T15:00:00-08:00').getTime();
 const liveUrl='https://www.youtube.com/playlist?list=PLKfh6Jm08P-c';
 function countdown(){
