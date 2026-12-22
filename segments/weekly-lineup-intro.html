@@ -114,15 +114,8 @@ body{background:radial-gradient(ellipse at 50% 45%,#08182a 0%,#030812 48%,#01020
   ended=true;cancelAnimationFrame(raf);progress.style.width='100%';
   kicker.textContent='Soda & Sports United';headline.innerHTML='THE WEEKLY<br><span class="accent">LINEUP.</span>';subline.textContent='Now let’s get into the game.';
   content.classList.add('show');
-  // Give the final title reveal its moment, fade out, then load the live overlay
-  // in this same browser source so the broadcast transitions automatically.
-  setTimeout(()=>{
-   root.style.opacity='0';
-   setTimeout(()=>{
-    document.dispatchEvent(new Event('weeklylineup:intro-ended'));
-    window.location.replace('https://crowrulesentertainment-oss.github.io/tacomanights/segments/weekly-lineup-overlay.html');
-   },1400);
-  },850);
+  // The intro is a standalone browser source. The overlay is loaded separately
+  // from segments/weekly-lineup-overlay.html when the producer switches sources.
  });
  audio.addEventListener('error',()=>{document.getElementById('startButton').textContent='Audio unavailable — retry';start.classList.remove('hidden')});
  document.getElementById('startButton').addEventListener('click',play);
