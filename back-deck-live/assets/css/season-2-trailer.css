@@ -103,3 +103,17 @@
  background:linear-gradient(90deg,#0509079c,#08100d38,#0509079c),linear-gradient(0deg,#08100d7a 0%,transparent 43%,#08100d50 100%);
 }
 .vignette{box-shadow:inset 0 0 110px #0004}
+
+
+/* Season 2 trailer usability repair: keep playback controls available. */
+.trailer-controls{display:block!important;opacity:1;transform:none;pointer-events:auto}
+.chapter-nav{display:flex!important}
+.premiere.controls-hidden .trailer-controls{opacity:1;transform:none;pointer-events:auto}
+.premiere{isolation:isolate}
+.trailer-controls{z-index:12}
+.chapter-nav{z-index:13}
+.progress-track{cursor:pointer}
+@media(max-width:600px){
+  .trailer-controls{padding-bottom:max(17px,env(safe-area-inset-bottom))}
+  .chapter-nav{bottom:185px}
+}
