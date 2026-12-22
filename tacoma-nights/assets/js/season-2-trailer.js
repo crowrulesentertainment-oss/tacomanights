@@ -33,10 +33,12 @@ function finish(){
  playButton.querySelector('[aria-hidden="true"]').textContent='▶';
  hint.textContent='Season Two. Your city. Your stories. Replay whenever you like.';last=0;
 }
-function tick(){
+function tick(now){
  if(!playing)return;
- const t=Number.isFinite(music.currentTime)?music.currentTime:elapsed;
- render(t);
+ if(!last)last=now;
+ const delta=Math.min((now-last)/1000,.25);last=now;
+ const audioIsRunning=music&&!music.paused&&!music.ended&&Number.isFinite(music.currentTime);
+ render(audioIsRunning?music.currentTime:elapsed+delta);
  if(playing)raf=requestAnimationFrame(tick);
 }
 function start(){
@@ -45,12 +47,13 @@ function start(){
  playing=true;playText.textContent='PAUSE';
  playButton.querySelector('[aria-hidden="true"]').textContent='Ⅱ';
  hint.textContent='Tacoma Nights Season 2 trailer and nights.mp3 are playing together.';
+ last=0;
  const p=music.play();
- if(p&&p.catch)p.catch(()=>{playing=false;playText.textContent='START TRAILER';hint.textContent='Your browser blocked audio playback. Press start to try again.'});
+ if(p&&p.catch)p.catch(()=>{hint.textContent='The trailer visuals are playing. Your browser requires a visitor interaction before it will allow soundtrack audio.'});
  cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
 }
 function pause(){
- playing=false;cancelAnimationFrame(raf);music.pause();playText.textContent='RESUME';
+ playing=false;last=0;cancelAnimationFrame(raf);music.pause();playText.textContent='RESUME';
  playButton.querySelector('[aria-hidden="true"]').textContent='▶';
  hint.textContent='Trailer paused. Pick up right where you left off.';last=0;
 }
@@ -77,6 +80,9 @@ document.addEventListener('fullscreenchange',()=>{const active=!!document.fullsc
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pause()});
 document.addEventListener('keydown',event=>{if(event.target.closest('button,a,input,textarea,select,[role="slider"]'))return;if(event.code==='Space'){event.preventDefault();playing?pause():start()}if(event.key.toLowerCase()==='r')jump(0,true)});
 render(0);if(music.readyState>=1&&Number.isFinite(music.duration))setDuration(music.duration);
+// Start the full-screen trailer automatically. Audio autoplay may be restricted by the browser,
+// but the visual sequence continues and follows the soundtrack whenever audio is permitted.
+start();
 const premiere=new Date('2027-01-15T19:00:00-08:00').getTime();
 function countdown(){let left=Math.max(0,premiere-Date.now());const vals=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));if(left===0)document.querySelector('.countdown').setAttribute('aria-label','The planned Season 2 return date has arrived. Check the schedule for updates.')}
 countdown();setInterval(countdown,1000);
