@@ -95,3 +95,62 @@
 
 /* Hands-free Tacoma Nights trailer: hide all player and chapter UI. */
 .trailer-controls,.chapter-nav{display:none!important}
+
+
+/* Brighter trailer grade: lift the photography while keeping copy crisp and readable. */
+.scene{
+  background-color:#26302d;
+  background-blend-mode:normal;
+}
+.scene:before{
+  background:
+    linear-gradient(90deg,#08090d9c 0%,#08090d52 43%,#08090d08 100%),
+    linear-gradient(0deg,#08090d8a 0%,transparent 62%);
+}
+.scene-two:before,.scene-four:before{
+  background:
+    linear-gradient(90deg,#08090d8a 0%,#08090d42 48%,#08090d05 100%),
+    linear-gradient(0deg,#08090d75 0%,transparent 62%);
+}
+.scene-six:before{
+  background:
+    linear-gradient(90deg,#08090d9c,#08090d38,#08090d9c),
+    linear-gradient(0deg,#08090d7a 0%,transparent 48%,#08090d66 100%);
+}
+.scene-one,.scene-two,.scene-three,.scene-four,.scene-five,.scene-six{
+  background-color:#29332f;
+  background-blend-mode:screen;
+}
+.scene-copy,.final-title{
+  filter:drop-shadow(0 4px 22px #000c);
+}
+.scene-line{
+  color:#fff;
+  text-shadow:0 3px 9px #000,0 8px 32px #000d;
+}
+.eyebrow{
+  color:#ffe2a8;
+  text-shadow:0 2px 9px #000d;
+}
+.topic-chips span{
+  color:#fff;
+  border-color:#fff9;
+  background:#08090dcc;
+  box-shadow:0 2px 14px #0007;
+}
+.final-title h1{
+  color:#fff;
+  text-shadow:0 5px 18px #000,0 10px 48px #000e;
+}
+.final-title h1 span{color:#ffe0a0}
+.season-word,.final-tagline{color:#fff;text-shadow:0 2px 12px #000}
+.production-credit{
+  color:#fff;
+  border-color:#ffffff70;
+  background:#08090dbd;
+}
+.premiere-topline,.corner-mark{
+  color:#fff;
+  text-shadow:0 2px 10px #000;
+}
+.vignette{box-shadow:inset 0 0 110px #0005}
