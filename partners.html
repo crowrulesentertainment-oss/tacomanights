@@ -1,21 +1,132 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><meta name="description" content="Connect your local business, nonprofit or community organization with Tacoma Nights through a mutual, community-first collaboration."><title>Community Partners | Tacoma Nights</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/v3.css"><link rel="stylesheet" href="assets/css/platform.css">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<meta name="description" content="Build community with Tacoma Nights. Explore collaborative partnerships for Tacoma, Pierce County and the South Sound.">
+<title>Community Partnerships | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v3.css">
+<link rel="stylesheet" href="assets/css/platform.css">
 <style>
-.partner-era-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 18%,rgba(197,31,58,.24),transparent 42%),linear-gradient(118deg,#090b11 0%,#151923 58%,#090b11 100%);border-bottom:1px solid rgba(211,178,118,.24)}
-.partner-era-hero:after{content:"253";position:absolute;right:3vw;bottom:-.32em;font:900 clamp(150px,28vw,360px)/.8 "Barlow Condensed",sans-serif;color:rgba(255,255,255,.035);pointer-events:none}
-.partner-era-hero .wrap{position:relative;z-index:1;padding-top:76px;padding-bottom:82px}
-.partner-era-kicker{display:inline-flex;align-items:center;gap:10px;color:#d7b779;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-.partner-era-kicker:before{content:"";width:28px;height:2px;background:#c51f3a}
-.partner-era-hero h1{max-width:900px;font-size:clamp(54px,8vw,100px);line-height:.88;letter-spacing:-.025em;margin:18px 0 24px;text-transform:uppercase}
-.partner-era-hero h1 span{display:block;color:#d7b779}
-.partner-era-hero .partner-era-copy{max-width:700px;font-size:clamp(17px,2vw,21px);line-height:1.65;color:#d0d5dd}
-.partner-era-hero .partner-era-subcopy{max-width:650px;color:#aeb6c3;font-size:14px;line-height:1.7;margin-top:14px}
-.partner-era-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.partner-era-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
-.partner-era-actions .partner-era-primary{background:#c51f3a;color:#fff;border:1px solid #e34b60}
-.partner-era-actions .partner-era-secondary{color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
-@media(max-width:600px){.partner-era-hero .wrap{padding-top:52px;padding-bottom:58px}.partner-era-actions{display:grid}.partner-era-actions a{width:100%;box-sizing:border-box}}
+:root{--partner-ink:#080a0f;--partner-panel:#111722;--partner-line:rgba(255,255,255,.12);--partner-gold:#d7b779;--partner-red:#c51f3a;--partner-muted:#aeb8c6}
+body{background:#090c12}
+.partner-page{overflow:hidden}
+.partner-hero{position:relative;isolation:isolate;min-height:590px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(5,8,13,.97) 0%,rgba(5,8,13,.86) 43%,rgba(5,8,13,.45) 100%),linear-gradient(145deg,#1b2634 0%,#101722 48%,#080a10 100%);border-bottom:1px solid rgba(215,183,121,.3)}
+.partner-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 34%,rgba(197,31,58,.28),transparent 33%),linear-gradient(130deg,transparent 45%,rgba(215,183,121,.09) 45.2%,transparent 45.5%),repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.018) 91px 92px)}
+.partner-hero:after{content:"253";position:absolute;z-index:-1;right:2vw;bottom:-.23em;font:900 clamp(190px,34vw,470px)/.8 "Barlow Condensed",sans-serif;color:rgba(255,255,255,.035);letter-spacing:-.06em}
+.partner-hero-inner{width:min(1180px,calc(100% - 44px));margin:0 auto;padding:84px 0 92px}
+.partner-breadcrumb{font-size:12px;color:#aeb8c6;letter-spacing:.1em;text-transform:uppercase;margin:0 0 34px}
+.partner-kicker,.section-kicker{display:flex;align-items:center;gap:11px;color:var(--partner-gold);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.partner-kicker:before,.section-kicker:before{content:"";width:30px;height:2px;background:var(--partner-red)}
+.partner-hero h1{max-width:900px;margin:22px 0;font:900 clamp(58px,8vw,108px)/.88 "Barlow Condensed",sans-serif;letter-spacing:-.025em;text-transform:uppercase;color:#fff}
+.partner-hero h1 span{display:block;color:var(--partner-gold)}
+.partner-lede{max-width:690px;color:#e0e5ec;font-size:clamp(17px,2vw,21px);line-height:1.7;margin:0}
+.partner-support{max-width:650px;color:#aeb8c6;font-size:14px;line-height:1.8;margin:15px 0 0}
+.partner-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.partner-btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:0 23px;text-decoration:none!important;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;transition:transform .2s,background .2s,border-color .2s}
+.partner-btn:hover{transform:translateY(-2px)}
+.partner-btn-primary{background:var(--partner-red);border:1px solid #e24a61;color:white!important;box-shadow:0 12px 30px rgba(197,31,58,.22)}
+.partner-btn-secondary{border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.045);color:white!important}
+.partner-proof{background:#0d121a;border-bottom:1px solid var(--partner-line)}
+.partner-proof-inner{width:min(1180px,calc(100% - 44px));margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.partner-proof-item{padding:24px 28px;border-right:1px solid var(--partner-line)}
+.partner-proof-item:first-child{padding-left:0}.partner-proof-item:last-child{border:0}
+.partner-proof-item strong{display:block;color:#fff;font:800 20px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.partner-proof-item span{display:block;color:var(--partner-muted);font-size:12px;line-height:1.5;margin-top:5px}
+.partner-section{padding:86px 0}
+.partner-wrap{width:min(1180px,calc(100% - 44px));margin:auto}
+.partner-intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}
+.partner-section h2{font:800 clamp(36px,5vw,58px)/.98 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;margin:15px 0 20px}
+.partner-section p{color:var(--partner-muted);line-height:1.8}
+.partner-region-card{position:relative;overflow:hidden;min-height:290px;padding:34px;background:linear-gradient(145deg,#1b2532,#10151e 65%,#151018);border:1px solid rgba(215,183,121,.3);display:flex;flex-direction:column;justify-content:flex-end}
+.partner-region-card:before{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(215,183,121,.2);border-radius:50%;right:-80px;top:-100px;box-shadow:0 0 0 28px rgba(215,183,121,.025),0 0 0 58px rgba(215,183,121,.02)}
+.partner-region-card .region-number{font:900 130px/.8 "Barlow Condensed",sans-serif;color:var(--partner-gold);letter-spacing:-.05em}
+.partner-region-card strong{font-size:12px;letter-spacing:.17em;color:#fff;text-transform:uppercase;margin-top:18px}
+.partner-region-card p{font-size:13px;margin:8px 0 0;max-width:290px}
+.partner-divider{height:1px;background:linear-gradient(90deg,var(--partner-red),rgba(255,255,255,.08),transparent);margin:0 0 32px}
+.partner-benefits{padding-top:0}
+.partner-benefit-heading{max-width:720px;margin-bottom:30px}
+.partner-benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.partner-benefit{padding:28px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--partner-line);min-height:190px}
+.partner-benefit .number{font:800 13px "DM Sans",sans-serif;color:var(--partner-gold);letter-spacing:.14em}
+.partner-benefit h3{font:800 25px "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;margin:22px 0 9px}
+.partner-benefit p{font-size:13px;margin:0}
+.partner-process{background:#0e141d;border-top:1px solid var(--partner-line);border-bottom:1px solid var(--partner-line)}
+.partner-process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.partner-step{border-top:2px solid var(--partner-red);padding-top:20px}
+.partner-step span{font:800 12px "DM Sans",sans-serif;color:var(--partner-gold);letter-spacing:.15em}
+.partner-step h3{font:800 24px "Barlow Condensed",sans-serif;color:#fff;text-transform:uppercase;margin:12px 0 7px}
+.partner-step p{font-size:13px;margin:0}
+.partner-notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.partner-note{padding:22px 24px;border:1px solid var(--partner-line);background:rgba(255,255,255,.025);font-size:13px;line-height:1.7;color:var(--partner-muted)}
+.partner-note strong{color:#fff}
+.partner-note a{color:var(--partner-gold)}
+.partner-final{padding:70px 0;background:radial-gradient(ellipse at 85% 50%,rgba(197,31,58,.18),transparent 38%),#111722;border-top:1px solid rgba(215,183,121,.25)}
+.partner-final-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.partner-final h2{font:800 clamp(38px,5vw,60px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;color:white;margin:12px 0}
+.partner-final p{max-width:650px;margin:0}
+@media(max-width:800px){.partner-intro-grid{grid-template-columns:1fr;gap:28px}.partner-benefit-grid,.partner-process-grid{grid-template-columns:1fr}.partner-notes{grid-template-columns:1fr}.partner-final-inner{display:block}.partner-final .partner-actions{margin-top:24px}.partner-proof-inner{grid-template-columns:1fr}.partner-proof-item,.partner-proof-item:first-child{padding:18px 0;border-right:0;border-bottom:1px solid var(--partner-line)}.partner-proof-item:last-child{border-bottom:0}}
+@media(max-width:600px){.partner-hero{min-height:0}.partner-hero-inner{padding:56px 0 64px}.partner-hero h1{font-size:clamp(54px,16vw,78px)}.partner-actions{display:grid}.partner-btn{width:100%;box-sizing:border-box}.partner-section{padding:62px 0}.partner-region-card{min-height:240px}.partner-region-card .region-number{font-size:108px}}
 </style>
-</head><body><div class="topline" id="topline"></div><header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Impact</a><a href="volunteer-center.html">Volunteer Center</a><a href="service-marketplace.html">Service Marketplace</a><a href="about.html">About</a><a class="nav-cta" href="community.html">Get involved ↗</a></nav></div></header><main><section class="subhero partner-era-hero"><div class="wrap"><p class="breadcrumb">Tacoma Nights / Community Partners</p><p class="partner-era-kicker">THE NEXT CHAPTER STARTS TOGETHER · THE 253</p><h1>Come Be a Part of <span>the New Era</span> of Tacoma Nights.</h1><p class="partner-era-copy">Help build something special. Join a growing community of local businesses, nonprofits and organizations working together to share stories, strengthen connections and make a positive impact across Tacoma and the South Sound.</p><p class="partner-era-subcopy">This is more than a logo on a page. It’s an opportunity to be part of what comes next — built on collaboration, community and shared purpose.</p><div class="partner-era-actions"><a class="partner-era-primary" href="#application">Become a Community Partner&nbsp; ↗</a><a class="partner-era-secondary" href="partner-portal.html">Explore Our Partner Directory&nbsp; →</a></div></div></section>
-<section class="content"><div class="wrap"><div class="intro-grid"><div><p class="eyebrow">A different kind of partnership</p><h2>LET'S HELP EACH OTHER GROW.</h2><p style="color:var(--muted)">We are building relationships with Tacoma and South Sound organizations that want to help tell local stories, share useful information and strengthen community connections.</p><p style="color:var(--muted)">Our approach is collaborative and mutual. We are not approaching local organizations with a traditional sponsorship demand. We want to learn what matters to you and explore ways to support one another.</p><a class="btn" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Community%20Partnership">Start a conversation ↗</a></div><div class="region-panel"><p class="eyebrow">Community-first collaboration</p><strong>253</strong><p>LOCAL BUSINESSES · NONPROFITS · ORGANIZATIONS</p></div></div><div class="info-grid" style="margin-top:45px"><article class="info-card"><h3>Community visibility</h3><p>Share community programs, events, services and positive local stories.</p></article><article class="info-card"><h3>Shared storytelling</h3><p>Help introduce audiences to the people and work making a difference locally.</p></article><article class="info-card"><h3>Mutual connection</h3><p>Build relationships that benefit both the partner and the wider community.</p></article></div><div class="notice">CrowRules Entertainment is an early-stage project. We are building toward formal business licensing and copyright administration. Partnership discussions are exploratory and do not imply a paid sponsorship agreement.</div><div class="notice" style="margin-top:28px"><strong>See what local collaboration can accomplish.</strong> Explore published projects, regional outcomes and annual reports in the <a class="text-link" href="community-impact.html">Community Impact Center ↗</a></div><div class="notice" style="margin-top:18px"><strong>Already a partner?</strong> Sign in to manage your organization, coordinate projects and recruit volunteers. <a class="text-link" href="partner-portal.html">Open the Community Partner Portal ↗</a></div></div></section></main><footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div><div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div><div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Community impact</a><a href="about.html">About</a></div><div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div></div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · VERSION 3.0</span></div></div></footer><script src="assets/js/v3.js" defer></script><script src="assets/js/platform-shell.js" defer></script>
-<script src="assets/js/global-nav.js?v=20261219-4" defer></script>
+</head>
+<body>
+<div class="topline" id="topline"></div>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
+<nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+<a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html" aria-current="page">Partners</a><a href="community-impact.html">Impact</a><a href="volunteer-center.html">Volunteer Center</a><a href="service-marketplace.html">Service Marketplace</a><a href="about.html">About</a><a class="nav-cta" href="community.html">Get involved ↗</a>
+</nav></div></header>
+<main class="partner-page">
+<section class="partner-hero"><div class="partner-hero-inner">
+<p class="partner-breadcrumb">Tacoma Nights <span aria-hidden="true">/</span> Community Partnerships</p>
+<p class="partner-kicker">THE NEXT CHAPTER STARTS TOGETHER · THE 253</p>
+<h1>Be Part of <span>Something Special.</span></h1>
+<p class="partner-lede">Come be a part of the new era of Tacoma Nights. Help build something special with the people, businesses and organizations that make the South Sound a community worth celebrating.</p>
+<p class="partner-support">We believe the strongest local stories are built together. Let’s create meaningful connections, spotlight good work and help our region move forward.</p>
+<div class="partner-actions"><a class="partner-btn partner-btn-primary" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Community%20Partnership">Start a partnership conversation&nbsp; ↗</a><a class="partner-btn partner-btn-secondary" href="partner-portal.html">Explore the partner directory&nbsp; →</a></div>
+</div></section>
+<section class="partner-proof"><div class="partner-proof-inner">
+<div class="partner-proof-item"><strong>Rooted in the 253</strong><span>Focused on Tacoma, Pierce County and the South Sound.</span></div>
+<div class="partner-proof-item"><strong>Built through collaboration</strong><span>Relationships before transactions. Shared purpose before promotion.</span></div>
+<div class="partner-proof-item"><strong>Community comes first</strong><span>Local voices, useful information and stories that bring people together.</span></div>
+</div></section>
+<section class="partner-section"><div class="partner-wrap partner-intro-grid">
+<div><p class="section-kicker">A different kind of partnership</p><h2>Let's help each other grow.</h2>
+<p>Tacoma Nights is building relationships with local businesses, nonprofits, community groups and organizations that want to help tell the story of our region. We want to learn what matters to you, understand the work you do and find practical ways to support one another.</p>
+<p>Our approach is community-first and collaborative. This is not a traditional sponsorship pitch or a demand for a financial contribution. It is an invitation to help shape a growing local platform and build something meaningful together.</p>
+<div class="partner-actions"><a class="partner-btn partner-btn-primary" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Community%20Partnership">Let's connect&nbsp; ↗</a></div></div>
+<aside class="partner-region-card"><span class="region-number">253</span><strong>Your city. Your stories. Your world.</strong><p>Local businesses · nonprofits · organizations · neighbors</p></aside>
+</div></section>
+<section class="partner-section partner-benefits"><div class="partner-wrap">
+<div class="partner-divider"></div><div class="partner-benefit-heading"><p class="section-kicker">What collaboration can look like</p><h2>Make local connections matter.</h2><p>Every organization is different. We’ll work toward ideas that make sense for your goals, your capacity and the community we share.</p></div>
+<div class="partner-benefit-grid">
+<article class="partner-benefit"><span class="number">01 / VISIBILITY</span><h3>Community visibility</h3><p>Help audiences discover your programs, events, services and the positive work happening across the South Sound.</p></article>
+<article class="partner-benefit"><span class="number">02 / STORYTELLING</span><h3>Shared storytelling</h3><p>Introduce people to the individuals, ideas and local efforts making a difference in our neighborhoods.</p></article>
+<article class="partner-benefit"><span class="number">03 / CONNECTION</span><h3>Mutual connection</h3><p>Build relationships, share useful resources and explore opportunities that create value on both sides.</p></article>
+</div></div></section>
+<section class="partner-section partner-process"><div class="partner-wrap">
+<p class="section-kicker">Getting started</p><h2>A straightforward way to connect.</h2>
+<div class="partner-process-grid">
+<article class="partner-step"><span>STEP 01</span><h3>Say hello</h3><p>Tell us a little about your organization, the work you do and what matters to your community.</p></article>
+<article class="partner-step"><span>STEP 02</span><h3>Explore ideas</h3><p>We’ll start a conversation about shared interests and practical ways we might work together.</p></article>
+<article class="partner-step"><span>STEP 03</span><h3>Build together</h3><p>If there’s a good fit, we can discuss next steps and create a collaboration that works for everyone.</p></article>
+</div>
+<div class="partner-notes">
+<div class="partner-note"><strong>Where we are today.</strong> CrowRules Entertainment is an early-stage project building toward formal business licensing and copyright administration. Partnership conversations are exploratory and do not create or imply a paid sponsorship agreement.</div>
+<div class="partner-note"><strong>Already working with Tacoma Nights?</strong> Visit the <a href="partner-portal.html">Community Partner Portal</a> to explore the directory and partner resources. You can also visit our <a href="community-impact.html">Community Impact Center</a>.</div>
+</div></div></section>
+<section class="partner-final"><div class="partner-wrap partner-final-inner"><div><p class="section-kicker">The next chapter starts together</p><h2>Let's build something special.</h2><p>Have an idea, a question or a local organization we should meet? We’d love to hear from you.</p></div><div class="partner-actions"><a class="partner-btn partner-btn-primary" href="mailto:crowrulesentertainment@gmail.com?subject=Tacoma%20Nights%20Partnership%20Inquiry">Become a community partner&nbsp; ↗</a><a class="partner-btn partner-btn-secondary" href="partner-invite.html">Invite an organization&nbsp; →</a></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div>
+<div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div>
+<div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Community impact</a><a href="about.html">About</a></div>
+<div><h4>Connect</h4><a href="community.html">Get involved</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a><a href="mailto:crowrulesentertainment@gmail.com">Contact</a></div>
+</div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · COMMUNITY PARTNERS</span></div></div></footer>
+<script src="assets/js/v3.js" defer></script><script src="assets/js/platform-shell.js" defer></script><script src="assets/js/global-nav.js?v=20261219-4" defer></script>
 </body></html>
