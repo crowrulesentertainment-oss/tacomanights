@@ -1,0 +1,94 @@
+:root{color-scheme:dark;--ink:#08090d;--cream:#f4f2f0;--muted:#b8bdc8;--gold:#c9a0aa;--crimson:#b51f3c;--line:#ffffff25;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ink)}body{margin:0;background:var(--ink);color:var(--cream);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit}.skip-link{position:fixed;top:-80px;left:16px;z-index:50;padding:12px 16px;background:#fff;color:#111}.skip-link:focus{top:12px}
+.topbar{position:absolute;z-index:10;top:0;left:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:22px max(22px,calc((100vw - var(--max))/2));border-bottom:1px solid #ffffff20;background:linear-gradient(180deg,#07100ed9,transparent)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:900 1.2rem/.9 "Barlow Condensed",sans-serif;letter-spacing:.08em}.brand small{display:block;margin-top:7px;color:var(--gold);font:800 .52rem "DM Sans",sans-serif;letter-spacing:.17em}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid #d7c7a2;border-radius:50%;color:var(--gold);font-size:1.2rem}.top-links{display:flex;gap:24px}.top-links a{text-decoration:none;color:#e4e7e1;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}.top-links a:hover{color:var(--gold)}
+.premiere{position:relative;isolation:isolate;min-height:min(790px,100svh);height: min(900px,100svh);overflow:hidden;background:#0b100e}.scene{position:absolute;inset:0;display:flex;align-items:flex-end;padding:clamp(100px,13vh,150px) max(24px,calc((100vw - var(--max))/2)) 190px;opacity:0;visibility:hidden;transform:scale(1.035);transition:opacity 1.25s ease,transform 8s ease,visibility 1.25s; background-size:cover;background-position:center}.scene.is-active{opacity:1;visibility:visible;transform:scale(1);z-index:1}.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08100df0 0%,#08100db8 46%,#08100d25 100%),linear-gradient(0deg,#08100e 0%,transparent 66%)}.scene-one{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma_Skyline_25.Feb_2017_08.jpg?width=2200")}.scene-two{background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mount_Rainier_at_the_Tacoma_Narrows_Bridge_%2818402622459%29.jpg/1920px-Mount_Rainier_at_the_Tacoma_Narrows_Bridge_%2818402622459%29.jpg")}.scene-three{background-image:url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400")}.scene-four{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Rainier_overlooking_the_Port_of_Tacoma.jpg?width=2200")}.scene-five{background-image:url("https://images.pexels.com/photos/36250510/pexels-photo-36250510.jpeg?auto=compress&cs=tinysrgb&w=2200")}.scene-six{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Tacoma_Skyline_25.Feb_2017_08.jpg?width=2400");align-items:center;justify-content:center;text-align:center;padding-bottom:175px}.scene-six:before{background:linear-gradient(90deg,#08100dcf,#08100d70,#08100dcf),linear-gradient(0deg,#08100e 0%,transparent 45%,#08100d99 100%)}
+.scene-one,.scene-three,.scene-five,.scene-six{background-position:center 52%}.scene-one:after,.scene-three:after,.scene-five:after,.scene-six:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07100e55,transparent 55%)}\n.scene-copy,.final-title{position:relative;z-index:2;max-width:850px;animation:copyRise 1.1s both}.eyebrow{margin:0 0 20px;color:#e0c48e;font-size:.68rem;font-weight:800;letter-spacing:.23em;text-transform:uppercase}.scene-line{margin:0;font:800 clamp(2.7rem,7vw,6.7rem)/.91 "Barlow Condensed",sans-serif;letter-spacing:-.015em;text-transform:uppercase;text-shadow:0 5px 32px #0008}.topic-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.topic-chips span{padding:8px 12px;border:1px solid #ffffff4a;background:#0a110d99;border-radius:99px;color:#f3eadb;font-size:.59rem;font-weight:800;letter-spacing:.12em}
+.final-title{width:min(900px,100%)}.final-title h1{margin:12px 0 0;font:900 clamp(4rem,12vw,10rem)/.76 "Barlow Condensed",sans-serif;letter-spacing:-.04em;text-shadow:0 8px 45px #000}.final-title h1 span{display:block;color:#e0bd7f}.season-word{margin:24px 0 0;font:700 clamp(1.7rem,4vw,3rem)/1 "Barlow Condensed",sans-serif;letter-spacing:.3em}.season-word b{color:#e0bd7f}.final-tagline{margin:25px 0 0;font-size:.78rem;font-weight:800;letter-spacing:.27em}.production-credit{margin-top:48px;color:#d3d4ca;font-size:.57rem;font-weight:800;letter-spacing:.19em}
+.vignette{position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 180px #0009}.premiere-topline{position:absolute;z-index:5;top:112px;left:max(24px,calc((100vw - var(--max))/2));display:flex;align-items:center;gap:10px;color:#e2e0d5;font-size:.58rem;font-weight:800;letter-spacing:.16em}.live-dot{width:7px;height:7px;border-radius:50%;background:#d1b17b;box-shadow:0 0 12px #d1b17b}.topline-divider{color:#b68b5e}
+.trailer-controls{position:absolute;z-index:8;bottom:0;left:0;width:100%;padding:24px max(24px,calc((100vw - var(--max))/2)) 25px;background:linear-gradient(0deg,#070b09f5,#070b09d9 72%,transparent)}.control-meta{display:flex;justify-content:space-between;color:#d6d8d0;font-size:.62rem;font-weight:800;letter-spacing:.13em}.progress-track{height:3px;margin:12px 0 17px;background:#ffffff35;overflow:hidden}.progress-track span{display:block;width:0;height:100%;background:var(--gold);transition:width .2s linear}.control-row,.control-group{display:flex;align-items:center;justify-content:space-between;gap:9px}.control-button{min-height:39px;padding:9px 13px;border:1px solid #ffffff48;background:#101813bd;color:#f4f1e8;font:800 .61rem "DM Sans",sans-serif;letter-spacing:.1em;cursor:pointer;transition:background .2s,border-color .2s}.control-button:hover,.control-button:focus-visible{background:#26352b;border-color:var(--gold);outline:2px solid transparent}.primary-control{background:#a33a4e;border-color:#d07a83}.primary-control:hover{background:#bd4a60}.control-hint{margin:12px 0 0;color:#aeb6ad;font-size:.65rem}.corner-mark{position:absolute;z-index:6;right:max(24px,calc((100vw - var(--max))/2));top:112px;color:#e5d5b6;font:900 .8rem "Barlow Condensed",sans-serif;letter-spacing:.15em}.corner-mark span{margin-left:7px;color:#d1ad70}
+.raven-flight{position:absolute;z-index:3;top:25%;left:-240px;width:180px;opacity:0;animation:ravenFly 5.5s 1.1s ease-in-out forwards}.raven-flight svg{width:100%;fill:#080b09;filter:drop-shadow(0 8px 8px #0008)}
+.section-wrap{width:min(var(--max),calc(100% - 48px));margin:0 auto}.season-info{padding-top:105px;padding-bottom:100px}.section-heading{max-width:800px;margin:0 auto 42px;text-align:center}.section-heading .eyebrow{margin-bottom:14px}.section-heading h2,.countdown-copy h2{margin:0;font:900 clamp(3rem,7vw,6.5rem)/.86 "Barlow Condensed",sans-serif;letter-spacing:-.02em}.section-heading h2 span{display:block;color:var(--gold)}.section-heading>p:last-child{max-width:650px;margin:20px auto 0;color:var(--muted);line-height:1.8}.info-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:13px}.info-card{min-height:250px;padding:27px;border:1px solid var(--line);background:linear-gradient(145deg,#1b241e,#111713)}.info-card.feature-card{background:linear-gradient(145deg,#29372b,#151d17)}.card-index,.action-card span{color:#d9bd8c;font-size:.58rem;font-weight:800;letter-spacing:.17em}.info-card h3{margin:30px 0 14px;font:800 clamp(1.9rem,3vw,2.7rem)/.92 "Barlow Condensed",sans-serif}.info-card p{margin:0;color:#bfc7bc;font-size:.86rem;line-height:1.8}
+.countdown-section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:70px max(24px,calc((100vw - var(--max))/2));background:linear-gradient(110deg,#1a241b,#101813 58%,#111712);border-block:1px solid #ffffff18}.countdown-copy h2{font-size:clamp(3rem,6vw,5.3rem)}.countdown-copy h2 span{color:var(--gold)}.countdown-copy>p:not(.eyebrow){max-width:500px;color:#c7cec4;line-height:1.75}.countdown-note{font-size:.7rem;color:#929d91!important}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.countdown>div{padding:20px 9px;border:1px solid #ffffff25;background:#0b100e88;text-align:center}.countdown strong{display:block;font:800 clamp(2rem,4vw,3.6rem)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.countdown span{display:block;margin-top:9px;color:var(--gold);font-size:.53rem;font-weight:800;letter-spacing:.13em}
+.next-steps{padding-top:100px;padding-bottom:95px}.left-heading{margin-left:0;text-align:left}.left-heading>p:last-child{margin-left:0}.action-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.action-card{display:flex;flex-direction:column;gap:18px;min-height:170px;padding:22px;border:1px solid var(--line);background:linear-gradient(145deg,#19211b,#101512);text-decoration:none;transition:transform .2s,border-color .2s}.action-card:hover{transform:translateY(-4px);border-color:#c9a96e}.action-card strong{font:800 1.8rem/1 "Barlow Condensed",sans-serif;text-transform:uppercase}.action-card b{margin-top:auto;color:var(--gold);font-size:.62rem;letter-spacing:.11em;text-transform:uppercase}.closing-line{margin-top:75px;padding:42px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}.closing-raven{color:var(--gold);font-size:1.4rem}.closing-line p{color:#c5cdc2}.closing-line strong{font:800 clamp(1.7rem,4vw,2.7rem) "Barlow Condensed",sans-serif;letter-spacing:.12em;color:var(--gold)}
+.site-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:23px max(24px,calc((100vw - var(--max))/2));border-top:1px solid var(--line);color:#9ca69a;font-size:.59rem;font-weight:800;letter-spacing:.13em}.site-footer a{text-decoration:none;color:#e0c48e}
+@keyframes copyRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes ravenFly{0%{opacity:0;transform:translate(0,30px) scale(.65)}15%{opacity:.9}100%{opacity:0;transform:translate(calc(100vw + 500px),-100px) scale(1.1)}}
+@media(max-width:850px){.top-links{gap:13px}.top-links a{font-size:.62rem}.info-grid{grid-template-columns:1fr 1fr}.info-card.feature-card{grid-column:1/-1}.countdown-section{grid-template-columns:1fr}.action-grid{grid-template-columns:1fr 1fr}.scene{background-position:center}.premiere-topline{top:95px}}
+@media(max-width:600px){.topbar{padding:15px 18px}.brand{font-size:1rem}.brand small{font-size:.43rem}.brand-mark{width:32px;height:32px}.top-links{gap:10px}.top-links a{font-size:.53rem}.top-links a:last-child{display:none}.premiere{height:88svh;min-height:690px}.scene{padding:125px 22px 210px;background-position:58% center}.scene-six{padding:120px 18px 205px}.scene-line{font-size:clamp(2.8rem,13vw,4.8rem)}.final-title h1{font-size:clamp(3.7rem,17vw,6.5rem)}.season-word{font-size:1.55rem;letter-spacing:.2em}.final-tagline{font-size:.61rem;letter-spacing:.18em}.production-credit{font-size:.48rem;line-height:1.8}.premiere-topline{top:85px;left:22px;font-size:.48rem;letter-spacing:.1em}.corner-mark{top:84px;right:20px}.trailer-controls{padding:19px 17px 17px}.control-row{align-items:flex-start;flex-direction:column}.control-group{width:100%;justify-content:flex-start;flex-wrap:wrap}.control-button{font-size:.54rem;padding:8px 9px}.control-button span{display:inline}.secondary-controls{justify-content:flex-end}.control-hint{font-size:.58rem}.section-wrap{width:calc(100% - 36px)}.season-info,.next-steps{padding-top:70px;padding-bottom:70px}.section-heading h2{font-size:3.5rem}.info-grid{grid-template-columns:1fr}.info-card.feature-card{grid-column:auto}.info-card{min-height:0}.countdown-section{padding:55px 18px;gap:22px}.countdown{gap:5px}.countdown>div{padding:15px 4px}.countdown strong{font-size:2.1rem}.countdown span{font-size:.45rem}.action-grid{grid-template-columns:1fr}.action-card{min-height:135px}.site-footer{flex-direction:column;text-align:center;font-size:.52rem}.closing-line{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.scene{transform:none}}
+
+
+/* CROWRULES Season Two polish */
+:root{--gold:#e2a1b1;--crimson:#a9364d;--max:1240px}
+.topbar{position:absolute;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:linear-gradient(180deg,#050907ed,#05090780 78%,transparent)}
+.brand{letter-spacing:.1em}.brand-mark{box-shadow:0 0 24px #c9a0aa25}
+.premiere{min-height:720px}
+.scene{background-color:#172018}
+.scene:before{background:linear-gradient(90deg,#07100df2 0%,#08100dc4 42%,#08100d35 100%),linear-gradient(0deg,#08100e 0%,transparent 72%)}
+.scene-two:before,.scene-four:before{background:linear-gradient(90deg,#07100de8 0%,#08100d8a 48%,#08100d20 100%),linear-gradient(0deg,#08100e 0%,transparent 65%)}
+.scene-six:before{background:linear-gradient(90deg,#050907dc,#08100d65,#050907dc),linear-gradient(0deg,#08100e 0%,transparent 48%,#08100d99 100%)}
+.scene-copy{max-width:900px}
+.scene-line{text-wrap:balance;letter-spacing:-.025em}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:27px;height:1px;background:var(--gold);display:inline-block}
+.final-title h1{letter-spacing:-.055em}
+.final-title h1 span{color:#e5c68f;text-shadow:0 0 42px #c9a0aa2e}
+.production-credit{display:inline-block;padding:10px 14px;border:1px solid #ffffff45;background:#07100d88;backdrop-filter:blur(8px)}
+.corner-mark{font-size:.72rem;letter-spacing:.19em}
+.corner-mark span{color:#d8c39d}
+.chapter-nav{position:absolute;z-index:9;right:max(24px,calc((100vw - var(--max))/2));bottom:155px;display:flex;gap:7px}
+.chapter-dot{width:32px;height:28px;padding:0;border:1px solid #ffffff45;background:#07100d99;color:#d7d8d0;font:800 .57rem "DM Sans",sans-serif;cursor:pointer;transition:all .2s}
+.chapter-dot:hover,.chapter-dot:focus-visible{border-color:var(--gold);color:#fff;outline:2px solid transparent}
+.chapter-dot.is-current{width:43px;background:var(--gold);border-color:var(--gold);color:#10130f}
+.progress-track{cursor:pointer;touch-action:pan-y}
+.progress-track:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.control-button{border-radius:2px}
+.primary-control{box-shadow:0 5px 24px #a33a4e35}
+.control-hint{min-height:1em}
+.info-card,.action-card{border-radius:3px;transition:transform .25s,border-color .25s,background .25s}
+.info-card:hover{border-color:#c9a0aa65;transform:translateY(-3px)}
+.action-card:hover{background:linear-gradient(145deg,#26352a,#121a15)}
+.countdown>div{border-radius:2px}
+.countdown strong{font-variant-numeric:tabular-nums}
+.site-footer{background:#080d0a}
+@media(max-width:850px){.chapter-nav{right:24px;bottom:164px}.corner-mark{top:96px}}
+@media(max-width:600px){
+ .premiere{height:92svh;min-height:710px}
+ .chapter-nav{left:18px;right:18px;bottom:170px;justify-content:center;gap:6px}
+ .chapter-dot{flex:1;max-width:42px;height:26px}
+ .corner-mark{top:85px;font-size:.61rem}
+ .scene-six{background-position:58% center}
+ .control-row{gap:8px}
+ .secondary-controls{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.info-card:hover,.action-card:hover{transform:none}}
+
+/* CrowRules TV channel integration */
+.crtv-integration{padding-top:clamp(54px,7vw,92px);padding-bottom:clamp(54px,7vw,92px);border-top:1px solid #ffffff18;background:linear-gradient(180deg,#0d1511,#080d0a)}
+.crtv-integration-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:26px}
+.crtv-integration-heading>div{max-width:780px}
+.crtv-integration-heading h2{margin:0 0 14px;font:900 clamp(2.3rem,5.8vw,5rem)/.88 "Barlow Condensed",sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+.crtv-integration-heading h2 span{display:block;color:var(--gold)}
+.crtv-integration-heading p:not(.eyebrow){margin:0;color:var(--muted);font-size:.96rem;line-height:1.8}
+.crtv-open-link{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;border:1px solid #c9a0aa88;background:#c9a0aa;color:#10130f;text-decoration:none;font-size:.67rem;font-weight:900;letter-spacing:.14em;transition:transform .2s,background .2s}
+.crtv-open-link:hover{transform:translateY(-2px);background:#e5c68f}
+.crtv-embed-shell{position:relative;width:100%;height:clamp(650px,75vw,940px);overflow:hidden;border:1px solid #c9a0aa55;background:#050806;box-shadow:0 24px 70px #0008}
+.crtv-embed-shell iframe{display:block;width:100%;height:100%;border:0;background:#080a0d}
+.crtv-embed-note{margin:12px 0 0;color:#9da79e;font-size:.68rem;letter-spacing:.06em;line-height:1.6}
+@media(max-width:700px){.crtv-integration-heading{align-items:flex-start;flex-direction:column}.crtv-open-link{width:100%}.crtv-embed-shell{height:760px}}
+
+/* Keep the return countdown visibly separate, below the complete trailer player. */
+.countdown-section{position:relative;z-index:1;clear:both;margin-top:42px;}
+@media(max-width:600px){.countdown-section{margin-top:28px}}
+
+/* Tacoma Nights Season 2 visual direction: cinematic 253 skyline, Rainier and South Sound. */
+:root{--ink:#08090d;--gold:#d7a3b0;--crimson:#bd2948}
+.premiere{background:#08090d}
+.scene:before{background:linear-gradient(90deg,#08090df2 0%,#08090dc2 43%,#08090d25 100%),linear-gradient(0deg,#08090d 0%,transparent 68%)}
+.scene-six:before{background:linear-gradient(90deg,#08090de0,#08090d62,#08090de0),linear-gradient(0deg,#08090d 0%,transparent 48%,#08090dbb 100%)}
+.scene-two:before,.scene-four:before{background:linear-gradient(90deg,#08090de8 0%,#08090d91 48%,#08090d20 100%),linear-gradient(0deg,#08090d 0%,transparent 65%)}
+.countdown-section{background:linear-gradient(110deg,#26131a,#100d13 58%,#111016)}
+.info-card,.action-card{background:linear-gradient(145deg,#21151b,#111016)}
+.info-card.feature-card{background:linear-gradient(145deg,#3a1b27,#171117)}
+.crtv-integration{background:linear-gradient(180deg,#120d12,#08090d)}
+.site-footer{background:#08090d}
