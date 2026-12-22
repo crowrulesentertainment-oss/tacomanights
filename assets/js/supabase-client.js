@@ -19,7 +19,7 @@
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true,
-      flowType: "pkce"
+      flowType: "implicit"
     },
     global: { headers: { "x-application-name": "tacoma-nights" } }
   });
