@@ -82,6 +82,22 @@ document.addEventListener('keydown',event=>{if(event.target.closest('button,a,in
 render(0);if(music.readyState>=1&&Number.isFinite(music.duration))setDuration(music.duration);
 // Wait for an intentional visitor action before starting audio or motion.
 const premiere=new Date('2027-01-15T19:00:00-08:00').getTime();
-function countdown(){let left=Math.max(0,premiere-Date.now());const vals=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));if(left===0)document.querySelector('.countdown').setAttribute('aria-label','The planned Season 2 return date has arrived. Check the schedule for updates.')}
+function countdown(){
+ let left=premiere-Date.now();
+ const units=['days','hours','minutes','seconds'];
+ if(left<=0){
+  units.forEach(id=>$(id).textContent='00');
+  const section=document.querySelector('.countdown-section');
+  section.classList.add('premiere-open');
+  section.querySelector('.countdown-copy h2').innerHTML='THE PREMIERE <span>WINDOW IS OPEN.</span>';
+  section.querySelector('.countdown-copy>p:not(.eyebrow)').textContent='Tacoma Nights Season 2 is scheduled to premiere now. Join the Season 2 playlist and watch the premiere on CrowRules TV.';
+  $('premiereCountdownStatus').textContent='IT IS PREMIERE TIME · FRIDAY NIGHT · 7:00 PM PACIFIC';
+  $('premiereWatchLink').hidden=false;
+  document.querySelector('.countdown').setAttribute('aria-label','The Tacoma Nights Season 2 premiere window is open.');
+  return;
+ }
+ const vals=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];
+ units.forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));
+}
 countdown();setInterval(countdown,1000);
 })();
