@@ -61,6 +61,24 @@ render(0);
 hint.textContent='Press START TRAILER to begin. Music is optional and starts only when you turn it on.';
 render(0);
 const premiere=new Date('2027-01-16T15:00:00-08:00').getTime();
-function countdown(){let left=Math.max(0,premiere-Date.now());const vals=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));if(left===0){document.querySelector('.countdown').setAttribute('aria-label','The planned Season 2 return date has arrived. Check the schedule for updates.');}}
+const liveUrl='https://www.youtube.com/playlist?list=PLKfh6Jm08P-c';
+function countdown(){
+ let left=premiere-Date.now();
+ const live=left<=0;
+ left=Math.max(0,left);
+ const vals=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];
+ ['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'));
+ const status=$('premiereStatus'),note=$('countdownNote'),link=$('premiereLiveLink'),heading=document.querySelector('.countdown-copy h2'),copy=document.querySelector('.countdown-copy>p:not(.eyebrow)');
+ if(live){
+   status.textContent='THE PLANNED PREMIERE WINDOW HAS ARRIVED';
+   heading.innerHTML='BACK DECK LIVE<br><span>SEASON TWO IS HERE.</span>';
+   copy.textContent='The scheduled Season 2 premiere date and time have arrived. Join the Back Deck Live channel and check its live player for broadcast availability.';
+   note.textContent='The countdown has ended. If the live broadcast is not active yet, visit the channel for the latest programming updates.';
+   link.hidden=false;
+   document.querySelector('.countdown').setAttribute('aria-label','The planned Season 2 premiere time has arrived.');
+ }else{
+   status.textContent='SEASON TWO RETURNS · JANUARY 16, 2027';
+ }
+}
 countdown();setInterval(countdown,1000);
 })();
