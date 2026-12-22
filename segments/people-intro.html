@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050b12">
+<title>The People's Perspective — Intro</title>
+<style>
+:root{--cyan:#9cecff;--blue:#43c9ef;--white:#f5fbff;--muted:#c5d5df;--dark:#06121d}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b12;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+#stage .panel,#stage .center-space{display:none!important}#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;display:grid;grid-template-columns:656px 608px 656px;overflow:hidden;background:linear-gradient(135deg,#07111d 0%,#03070d 48%,#091725 100%)}
+.panel{position:relative;height:1080px;overflow:hidden;padding:54px 46px;background:linear-gradient(160deg,rgba(4,18,29,.94),rgba(5,13,23,.82));opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 0s 1.2s}
+.panel:before{content:"";position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:.27;transform:scale(1.04);animation:drift 28s ease-in-out infinite alternate}
+.left:before{background-image:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85')}
+.right:before{background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85')}
+.panel:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(3,12,20,.22),rgba(3,12,20,.75)),linear-gradient(90deg,rgba(5,16,27,.45),transparent)}
+.panel>*{position:relative;z-index:1}
+#stage.revealed .panel{opacity:1;visibility:visible;transition:opacity 1.2s ease;animation:panelIn 1.4s ease both}
+#stage.revealed .right{animation-delay:.16s}
+.center-space{height:1080px;background:radial-gradient(ellipse at 50% 42%,#142536 0%,#091522 42%,#03070d 100%);box-shadow:inset 0 0 90px #000b;opacity:0;visibility:hidden;transition:opacity 1.2s ease}
+#stage.revealed .center-space{opacity:1;visibility:visible}
+@keyframes drift{to{transform:scale(1.13) translateX(1.5%)}}
+@keyframes panelIn{from{transform:translateY(16px);filter:brightness(.6)}to{transform:translateY(0);filter:brightness(1)}}
+.brandline{display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid #b9eaff55;font-size:17px;font-weight:900;letter-spacing:4px}
+.brandline span{color:var(--cyan)}
+.tag{border:1px solid #9cecff88;padding:9px 12px;font-size:10px;letter-spacing:2px;color:#e7faff;background:#06152299}
+.eyebrow{margin-top:50px;color:var(--cyan);font-size:13px;font-weight:900;letter-spacing:5px}
+h1{font-size:67px;line-height:.9;letter-spacing:-4px;text-transform:uppercase;margin:18px 0 22px}
+h1 span,.right h2 span{color:var(--cyan)}
+.lede{font-size:18px;line-height:1.6;color:#e0edf4;max-width:500px}
+.photo{height:290px;margin-top:38px;position:relative;overflow:hidden;border:1px solid #b8edff77;background:#0a1c2b}
+.photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.75) saturate(.8)}
+.photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#06111de8)}
+.photo strong{position:absolute;z-index:2;bottom:23px;left:24px;font-size:26px;text-transform:uppercase}
+.location{margin-top:27px;color:#e6f7ff;font-size:12px;font-weight:900;letter-spacing:2px}
+.right h2{font-size:47px;line-height:1.02;letter-spacing:-2px;text-transform:uppercase;margin:24px 0 18px}
+.right-copy{font-size:17px;line-height:1.55;color:#d5e4ec}
+.topics{display:grid;gap:12px;margin-top:34px}
+.topic{padding:16px 18px;background:linear-gradient(100deg,#061b2cdd,#0b253888);border-left:3px solid var(--cyan)}
+.topic b{display:block;font-size:15px;letter-spacing:1.5px;text-transform:uppercase}
+.topic small{display:block;margin-top:6px;color:#c2d5df;font-size:12px}
+.question{margin-top:34px;padding:23px 20px;border-top:1px solid #9cecff88;border-bottom:1px solid #9cecff44;background:#06152299}
+.question label{font-size:10px;font-weight:900;letter-spacing:3px;color:var(--cyan)}
+.question p{font:italic 23px/1.35 Georgia,serif;margin:13px 0 0}
+.foot{position:absolute!important;left:46px;right:46px;bottom:57px;border-top:1px solid #ffffff44;padding-top:17px;display:flex;justify-content:space-between;color:#d5e5ed;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.foot b{color:var(--cyan)}
+.ticker{position:absolute!important;left:46px;right:46px;bottom:18px;overflow:hidden;white-space:nowrap;color:#bfe7f5;font-size:9px;letter-spacing:3px}
+.ticker span{display:inline-block;padding-right:35px}
+#intro{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#030910;overflow:hidden}
+#intro:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#02070dcc,#02070d33 50%,#02070dcc),linear-gradient(0deg,#02070ddd,transparent 60%,#02070d66);pointer-events:none}
+.scene{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 9s linear;filter:brightness(.65) saturate(.78)}
+.scene.active{opacity:1;transform:scale(1.01)}
+.scene:nth-child(1){background-image:url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=2400&q=90')}
+.scene:nth-child(2){background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=2400&q=90')}
+.scene:nth-child(3){background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2400&q=90')}
+.scene:nth-child(4){background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=2400&q=90')}
+.frame{position:absolute;z-index:2;inset:70px 100px;border-top:1px solid #a5eaff88;border-bottom:1px solid #a5eaff88;pointer-events:none}
+.intro-content{position:relative;z-index:3;text-align:center;width:1500px;padding:30px}
+.kicker{font-size:14px;font-weight:900;letter-spacing:8px;color:var(--cyan);opacity:0;transform:translateY(15px)}
+.hero{font-size:150px;line-height:.83;letter-spacing:-9px;font-weight:950;text-transform:uppercase;margin:35px 0 28px;text-shadow:0 12px 65px #000;opacity:0;transform:translateY(28px);clip-path:inset(0 0 100% 0)}
+.hero span{display:block;color:var(--cyan)}
+.rule{height:3px;width:0;margin:auto;background:linear-gradient(90deg,transparent,var(--cyan),white,var(--cyan),transparent);box-shadow:0 0 25px var(--blue)}
+.subtitle{margin-top:25px;font-size:21px;font-weight:900;letter-spacing:6px;opacity:0}
+.host{margin-top:35px;color:#d8edf6;font-size:13px;font-weight:900;letter-spacing:5px;opacity:0}
+#intro.started .kicker{animation:rise .8s .25s forwards}
+#intro.started .hero{animation:titleIn 1.3s .8s cubic-bezier(.2,.8,.2,1) forwards}
+#intro.started .rule{animation:ruleIn .8s 1.8s forwards}
+#intro.started .subtitle{animation:rise .8s 2.1s forwards}
+#intro.started .host{animation:rise .8s 2.7s forwards}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+@keyframes titleIn{to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
+@keyframes ruleIn{to{width:190px}}
+#status{margin-top:14px;color:#d8f5ff;font-size:10px;letter-spacing:3px;text-shadow:0 2px 8px #000}
+.progress{position:absolute;z-index:6;left:100px;right:100px;bottom:48px;height:3px;background:#ffffff44}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),white);box-shadow:0 0 14px var(--blue)}
+#intro.finished{opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#intro.started .kicker,#intro.started .hero,#intro.started .subtitle,#intro.started .host{opacity:1;transform:none;clip-path:none}#intro.started .rule{width:190px}}
+</style>
+</head>
+<body>
+<main id="stage">
+ <section class="panel left">
+  <div class="brandline">TACOMA <span>NIGHTS</span><span class="tag">THE 253</span></div>
+  <div class="eyebrow">COMMUNITY CONVERSATIONS</div>
+  <h1>The People's<br><span>Perspective.</span></h1>
+  <p class="lede">Real people. Honest conversations. A closer look at the experiences, ideas, and everyday stories shaping life across Tacoma and the South Sound.</p>
+  <div class="photo"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85" alt=""><strong>Your community. Your voice.</strong></div>
+  <div class="location">TACOMA · PIERCE COUNTY · SOUTH SOUND</div>
+  <div class="foot"><span>Real people. Real perspectives.</span><b>253 / PNW</b></div>
+  <div class="ticker"><span>TACOMA</span><span>LAKEWOOD</span><span>PUYALLUP</span><span>GIG HARBOR</span><span>FIFE</span><span>SPANAWAY</span></div>
+ </section>
+ <div class="center-space"></div>
+ <section class="panel right">
+  <div class="brandline">THE PEOPLE'S <span>PERSPECTIVE</span></div>
+  <div class="eyebrow">LET'S TALK ABOUT IT</div>
+  <h2>Your voice.<br>Your view.<br><span>Our 253.</span></h2>
+  <p class="right-copy">Street-level conversations and community perspectives on what's happening, what matters, and what's next for the people who call this region home.</p>
+  <div class="topics">
+   <div class="topic"><b>People &amp; everyday life</b><small>Meet the neighbors who make a community.</small></div>
+   <div class="topic"><b>Local change &amp; opportunity</b><small>Ideas, challenges, and hopes for the future.</small></div>
+   <div class="topic"><b>Culture &amp; community pride</b><small>What makes the 253 feel like home?</small></div>
+   <div class="topic"><b>What's next for us?</b><small>Different voices. A shared future.</small></div>
+  </div>
+  <div class="question"><label>QUESTION OF THE MOMENT</label><p>“What is one thing you would change to make our community better?”</p></div>
+  <div class="foot"><span>Speak up. Be heard.</span><b>The 253 has a voice.</b></div>
+  <div class="ticker"><span>YOUR VOICE</span><span>YOUR VIEW</span><span>YOUR COMMUNITY</span><span>REAL CONVERSATIONS</span></div>
+ </section>
+ <section id="intro" aria-label="People's Perspective opening">
+  <div class="scene active"></div><div class="scene"></div><div class="scene"></div><div class="scene"></div>
+  <div class="frame"></div>
+  <div class="intro-content">
+   <div class="kicker">TACOMA NIGHTS PRESENTS · A COMMUNITY ORIGINAL</div>
+   <div class="hero">PEOPLE'S <span>PERSPECTIVE</span></div>
+   <div class="rule"></div>
+   <div class="subtitle">REAL PEOPLE. REAL STORIES. REAL PERSPECTIVES.</div>
+   <div class="host">HOSTED BY JONATHAN RIEHLE</div>
+  </div>
+  <div id="status" role="status" aria-live="polite">THE PEOPLE’S PERSPECTIVE</div>
+  <div class="progress"><div id="fill"></div></div>
+ </section>
+ <audio id="music" preload="auto" playsinline src="https://crowrulesentertainment-oss.github.io/tacomanights/people.mp3"></audio>
+</main>
+<script>
+(()=>{
+ const stage=document.getElementById('stage'),intro=document.getElementById('intro'),audio=document.getElementById('music'),status=document.getElementById('status'),fill=document.getElementById('fill'),scenes=[...document.querySelectorAll('.scene')];
+ const resize=()=>stage.style.setProperty('--scale',Math.min(innerWidth/1920,innerHeight/1080));addEventListener('resize',resize);resize();
+ let sceneTimer=0,raf=0,started=false,finished=false,audioStarted=false;
+ function sceneLoop(){clearInterval(sceneTimer);const d=audio.duration;if(Number.isFinite(d)&&d>0){let n=0;sceneTimer=setInterval(()=>{n=(n+1)%scenes.length;scenes.forEach((s,i)=>s.classList.toggle('active',i===n));},d*1000/scenes.length)}}
+ function progress(){if(!started||finished)return;const d=audio.duration;fill.style.width=Number.isFinite(d)&&d>0?Math.min(100,audio.currentTime/d*100)+'%':'0%';raf=requestAnimationFrame(progress)}
+ function finish(){if(finished)return;finished=true;started=false;clearInterval(sceneTimer);cancelAnimationFrame(raf);fill.style.width='100%';intro.classList.add('finished');setTimeout(()=>{},1400)}
+ function beginVisual(){if(started||finished)return;started=true;intro.classList.add('started');raf=requestAnimationFrame(progress)}
+ function playAudio(){if(audioStarted||finished)return;const p=audio.play();if(p&&typeof p.then==='function')p.then(()=>{audioStarted=true;status.textContent='TACOMA NIGHTS · THE PEOPLE’S PERSPECTIVE';sceneLoop();}).catch(()=>{status.textContent='SOUND WILL START WHEN YOU INTERACT WITH THE PAGE';});else{audioStarted=true;sceneLoop()}}
+ function unlockAudio(){if(audioStarted||finished)return;playAudio();if(audioStarted){removeEventListener('pointerdown',unlockAudio);removeEventListener('keydown',unlockAudio);removeEventListener('touchstart',unlockAudio)}}
+ beginVisual();
+ playAudio();
+ addEventListener('pointerdown',unlockAudio,{passive:true});
+ addEventListener('keydown',unlockAudio);
+ addEventListener('touchstart',unlockAudio,{passive:true});
+ audio.addEventListener('loadedmetadata',sceneLoop);
+ audio.addEventListener('playing',()=>{audioStarted=true;sceneLoop()});
+ audio.addEventListener('ended',finish);
+ audio.addEventListener('error',()=>{status.textContent='RECONNECTING TO THE SOUNDTRACK…';if(!audio.dataset.fallback){audio.dataset.fallback='1';audio.src='https://raw.githubusercontent.com/crowrulesentertainment-oss/tacomanights/main/people.mp3';audio.load();playAudio();}else status.textContent='SOUNDTRACK UNAVAILABLE';});
+ audio.addEventListener('pause',()=>{if(started&&!audio.ended&&audioStarted){audioStarted=false;status.textContent='SOUND WILL RESUME WHEN YOU INTERACT WITH THE PAGE';}});
+})();
+</script>
+</body>
+</html>
