@@ -94,6 +94,20 @@
  <div class="card" id="event-import-panel" style="margin:14px 0;border-color:#80503a">
   <div class="head"><div><span class="eyebrow">AUTOMATIC EVENT IMPORTER</span><h2>Discovered event candidates</h2><p>Upcoming Tacoma and Pierce County discoveries appear here after the daily research schedule is enabled. Review each source, then send an event to the approval queue or publish it.</p></div><div class="actions"><span class="pill gold" id="event-import-count">Loading…</span><button class="btn secondary" id="event-import-refresh" type="button">↻ Refresh candidates</button></div></div>
   <div class="notice">Imported listings are never published automatically. Each candidate must be reviewed by an authorized Mission Control staff member. Duplicate source links are blocked by the database.</div>
+  <div class="grid stats" id="event-import-stats" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0"></div>
+  <div class="toolbar"><input id="event-import-search" placeholder="Search event, venue, city or source"><select id="event-import-filter"><option value="pending">Awaiting review</option><option value="">All workflow stages</option><option value="queued">Sent to review</option><option value="approved">Published</option><option value="dismissed">Dismissed</option></select></div>
+  <div class="card hidden" id="event-import-editor" style="margin:12px 0;border-color:#9d7b3c">
+   <div class="head"><div><span class="eyebrow">EDITORIAL DESK</span><h3 id="event-import-editor-title">Edit event candidate</h3><p>Correct the imported record before it enters the public calendar workflow.</p></div><button class="btn secondary" id="event-import-edit-cancel" type="button">Close</button></div>
+   <form id="event-import-edit-form"><div class="formgrid">
+    <div class="full"><label>Event title</label><input id="ei-title" required maxlength="180"></div>
+    <div><label>Category</label><input id="ei-category" maxlength="80"></div><div><label>City / area</label><input id="ei-area" maxlength="100"></div>
+    <div><label>Start date</label><input id="ei-start" type="date" required></div><div><label>End date</label><input id="ei-end" type="date"></div>
+    <div><label>Start time</label><input id="ei-start-time" type="time"></div><div><label>End time</label><input id="ei-end-time" type="time"></div>
+    <div class="full"><label>Venue / address</label><input id="ei-venue" maxlength="240"></div>
+    <div><label>Admission / cost</label><input id="ei-cost" maxlength="100"></div><div><label>Official source URL</label><input id="ei-url" type="url" maxlength="1000" required></div>
+    <div class="full"><label>Event details</label><textarea id="ei-details" maxlength="3000"></textarea></div>
+   </div><div class="actions" style="margin-top:12px"><button class="btn gold" id="event-import-edit-save" type="submit">Save candidate changes</button><span class="statusline" id="event-import-edit-status"></span></div></form>
+  </div>
   <div id="event-import-list" class="list"><div class="empty">Loading imported event candidates…</div></div>
   <div id="event-import-status" class="statusline" role="status"></div>
  </div>
@@ -964,50 +978,79 @@ function loadEventDiscovery(){
  const direct=$("ed-publish-option");if(direct)direct.classList.toggle("hidden",!isAdmin);
  refreshEventImportCandidates().catch(err=>msg("event-import-status","Could not load imported candidates: "+err.message));
 }
-let eventImportCandidates=[];
-async function refreshEventImportCandidates(){
+let eventImportCandidates=[],eventImportEditingId=null;
+const eventImportStatusNames={pending:"Awaiting review",queued:"Sent to review",approved:"Published",dismissed:"Dismissed"};
+function renderEventImportCandidates(){
  const list=$("event-import-list");if(!list)return;
- if(!can("event_discovery","view")){list.innerHTML=empty("Your account cannot view imported event candidates.");return;}
- list.innerHTML='<div class="empty">Loading imported event candidates…</div>';
- const r=await sb.from("tn_event_import_candidates").select("*").eq("status","pending").order("start_date",{ascending:true}).limit(75);
- if(r.error)throw r.error;
- eventImportCandidates=r.data||[];
- $("event-import-count").textContent=eventImportCandidates.length+" awaiting review";
- if(!eventImportCandidates.length){list.innerHTML=empty("No imported candidates are waiting. Daily discovery is not scheduled yet; enable the scheduled task to begin filling this queue.");return;}
- list.innerHTML=eventImportCandidates.map(x=>{
+ const q=($("event-import-search")?.value||"").trim().toLowerCase(),status=$("event-import-filter")?.value??"pending";
+ const rows=eventImportCandidates.filter(x=>(!status||x.status===status)&&(!q||[x.event_name,x.source_name,x.category,x.area,x.venue,x.details,x.source_url].filter(Boolean).join(" ").toLowerCase().includes(q)));
+ const counts=["pending","queued","approved","dismissed"].map(st=>[eventImportStatusNames[st],eventImportCandidates.filter(x=>x.status===st).length]);
+ $("event-import-stats").innerHTML=counts.map(([label,n])=>'<div class="card"><div class="statlabel">'+esc(label)+'</div><div class="statnum">'+n+'</div></div>').join("");
+ $("event-import-count").textContent=eventImportCandidates.filter(x=>x.status==="pending").length+" awaiting review";
+ if(!rows.length){list.innerHTML=empty(eventImportCandidates.length?"No events match this search and workflow filter.":"No imported event candidates are available yet. The daily discovery schedule has not been activated.");return;}
+ list.innerHTML=rows.map(x=>{
   const d=x.start_date?new Date(x.start_date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"Date to verify";
   const end=x.end_date&&x.end_date!==x.start_date?" – "+new Date(x.end_date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"";
   const time=x.start_time?String(x.start_time).slice(0,5):"Time not listed";
-  return '<article class="item"><div style="min-width:0;flex:1"><div class="actions"><span class="pill gold">'+esc(x.source_name)+'</span><span class="pill">'+esc(x.category||"Community")+'</span></div><h3 style="margin-top:8px">'+esc(x.event_name)+'</h3><p>'+esc(d+end+' · '+time+' · '+(x.area||"Pierce County"))+'</p><p><b>'+esc(x.venue||"Venue not listed")+'</b>'+(x.cost?' · '+esc(x.cost):"")+'</p><p>'+esc(x.details||"No description supplied.")+'</p><div class="actions"><a class="btn secondary" href="'+esc(x.source_url)+'" target="_blank" rel="noopener noreferrer">Verify official source ↗</a><small style="color:var(--muted)">Discovered '+esc(new Date(x.imported_at).toLocaleDateString())+'</small></div></div><div class="actions"><button class="btn secondary" type="button" data-event-import-action="prefill" data-id="'+esc(x.id)+'">＋ Add to calendar form</button><button class="btn gold" type="button" data-event-import-action="approve" data-id="'+esc(x.id)+'">Approve & publish</button><button class="btn secondary" type="button" data-event-import-action="queue" data-id="'+esc(x.id)+'">Send to review</button><button class="btn danger" type="button" data-event-import-action="dismiss" data-id="'+esc(x.id)+'">Dismiss</button></div></article>';
+  const statusClass=x.status==="approved"?"green":x.status==="pending"?"gold":x.status==="dismissed"?"red":"";
+  const editable=x.status==="pending"&&can("event_discovery","update");
+  const actions=(editable?'<button class="btn secondary" type="button" data-event-import-action="edit" data-id="'+esc(x.id)+'">Edit record</button><button class="btn secondary" type="button" data-event-import-action="prefill" data-id="'+esc(x.id)+'">＋ Add to calendar form</button><button class="btn gold" type="button" data-event-import-action="approve" data-id="'+esc(x.id)+'">Approve & publish</button><button class="btn secondary" type="button" data-event-import-action="queue" data-id="'+esc(x.id)+'">Send to review</button><button class="btn danger" type="button" data-event-import-action="dismiss" data-id="'+esc(x.id)+'">Dismiss</button>':"");
+  return '<article class="item"><div style="min-width:0;flex:1"><div class="actions"><span class="pill">'+esc(x.source_name||"Event source")+'</span><span class="pill">'+esc(x.category||"Community")+'</span><span class="pill '+statusClass+'">'+esc(eventImportStatusNames[x.status]||x.status)+'</span></div><h3 style="margin-top:8px">'+esc(x.event_name)+'</h3><p>'+esc(d+end+' · '+time+' · '+(x.area||"Pierce County"))+'</p><p><b>'+esc(x.venue||"Venue not listed")+'</b>'+(x.cost?' · '+esc(x.cost):"")+'</p><p>'+esc(x.details||"No description supplied.")+'</p><div class="actions">'+(x.source_url?'<a class="btn secondary" href="'+esc(x.source_url)+'" target="_blank" rel="noopener noreferrer">Verify source ↗</a>':"")+'<small style="color:var(--muted)">Discovered '+esc(x.imported_at?new Date(x.imported_at).toLocaleDateString():"date unavailable")+'</small></div></div><div class="actions">'+actions+'</div></article>';
  }).join("");
- msg("event-import-status","Candidates are private to authorized staff until reviewed.");
 }
+async function refreshEventImportCandidates(){
+ const list=$("event-import-list");if(!list)return;
+ if(!can("event_discovery","view")){list.innerHTML=empty("Your account cannot view imported event candidates.");return;}
+ list.innerHTML='<div class="empty">Loading event desk…</div>';
+ const r=await sb.from("tn_event_import_candidates").select("*").order("start_date",{ascending:true}).order("imported_at",{ascending:false}).limit(250);
+ if(r.error)throw r.error;
+ eventImportCandidates=r.data||[];renderEventImportCandidates();
+ msg("event-import-status","Event desk refreshed. Select a workflow stage to review its records.");
+}
+function openEventImportEditor(item){
+ if(!item||item.status!=="pending"||!can("event_discovery","update"))return;
+ eventImportEditingId=item.id;
+ const fields={"ei-title":item.event_name,"ei-category":item.category||"","ei-area":item.area||"","ei-start":item.start_date||"","ei-end":item.end_date||"","ei-start-time":item.start_time?String(item.start_time).slice(0,5):"","ei-end-time":item.end_time?String(item.end_time).slice(0,5):"","ei-venue":item.venue||"","ei-cost":item.cost||"","ei-url":item.source_url||"","ei-details":item.details||""};
+ Object.entries(fields).forEach(([id,value])=>$(id).value=value);
+ $("event-import-editor-title").textContent="Edit: "+item.event_name;
+ $("event-import-editor").classList.remove("hidden");$("event-import-editor").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function closeEventImportEditor(){eventImportEditingId=null;$("event-import-editor").classList.add("hidden");$("event-import-edit-form").reset();}
+$("event-import-search")?.addEventListener("input",renderEventImportCandidates);
+$("event-import-filter")?.addEventListener("change",renderEventImportCandidates);
+$("event-import-edit-cancel")?.addEventListener("click",closeEventImportEditor);
+$("event-import-edit-form")?.addEventListener("submit",async e=>{
+ e.preventDefault();const item=eventImportCandidates.find(x=>x.id===eventImportEditingId);
+ if(!item||item.status!=="pending"||!can("event_discovery","update"))return;
+ const get=id=>$(id).value.trim(),start=get("ei-start"),end=get("ei-end"),url=get("ei-url");
+ if(end&&end<start){msg("event-import-edit-status","End date cannot be before start date.");return;}
+ try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch(_){msg("event-import-edit-status","Enter a valid official HTTP or HTTPS source URL.");return;}
+ const payload={event_name:get("ei-title"),category:get("ei-category")||null,area:get("ei-area")||null,start_date:start,end_date:end||null,start_time:get("ei-start-time")||null,end_time:get("ei-end-time")||null,venue:get("ei-venue")||null,cost:get("ei-cost")||null,source_url:url,details:get("ei-details")||null};
+ const btn=$("event-import-edit-save");btn.disabled=true;msg("event-import-edit-status","Saving candidate…");
+ try{const r=await sb.from("tn_event_import_candidates").update(payload).eq("id",item.id).eq("status","pending").select("id").maybeSingle();if(r.error)throw r.error;if(!r.data)throw new Error("Candidate was not updated. It may have already moved to another workflow stage.");msg("event-import-edit-status","Candidate updated.");closeEventImportEditor();await refreshEventImportCandidates();}
+ catch(err){msg("event-import-edit-status","Could not save changes: "+(err.message||String(err)));}
+ finally{btn.disabled=false;}
+});
 $("event-import-refresh")?.addEventListener("click",()=>refreshEventImportCandidates().catch(err=>msg("event-import-status","Refresh failed: "+err.message)));
 $("event-import-list")?.addEventListener("click",async e=>{
  const b=e.target.closest("[data-event-import-action]");if(!b)return;
  if(!user||!can("event_discovery","update")){msg("event-import-status","Your role cannot review imported candidates.");return;}
  const item=eventImportCandidates.find(x=>x.id===b.dataset.id);if(!item)return;
  const decision=b.dataset.eventImportAction;
+ if(decision==="edit"){openEventImportEditor(item);return;}
  if(decision==="prefill"){
   const fields={"ed-title":item.event_name,"ed-category":item.category||"Community","ed-area":item.area||"Other Pierce County","ed-start":item.start_date||"","ed-end":item.end_date||"","ed-start-time":item.start_time?String(item.start_time).slice(0,5):"","ed-end-time":item.end_time?String(item.end_time).slice(0,5):"","ed-venue":item.venue||"","ed-cost":item.cost||"","ed-url":item.source_url||"","ed-details":item.details||""};
   Object.entries(fields).forEach(([id,value])=>{const el=$(id);if(el)el.value=value;});
-  $("ed-verified").checked=false;
-  $("ed-publish-now").checked=false;
-  msg("event-discovery-form-status","Candidate details copied into the Add to Calendar form. Verify the official source, complete missing details and check the verification box before submitting.");
-  $("event-discovery-form").scrollIntoView({behavior:"smooth",block:"start"});
-  $("ed-title").focus({preventScroll:true});
-  return;
+  $("ed-verified").checked=false;$("ed-publish-now").checked=false;
+  msg("event-discovery-form-status","Candidate details copied into the Add to Calendar form. Verify the official source and details before submitting.");
+  $("event-discovery-form").scrollIntoView({behavior:"smooth",block:"start"});$("ed-title").focus({preventScroll:true});return;
  }
+ if(item.status!=="pending"){msg("event-import-status","Only candidates awaiting review can be actioned.");return;}
  if(decision==="approve"&&!confirm('Publish "'+item.event_name+'" to the public Events page now? Verify the source, date and venue first.'))return;
  if(decision==="dismiss"&&!confirm('Dismiss "'+item.event_name+'" and remove it from the pending list?'))return;
  b.disabled=true;msg("event-import-status",decision==="approve"?"Publishing approved event…":decision==="queue"?"Sending event to the review queue…":"Dismissing candidate…");
- try{
-  const note=decision==="approve"?"Approved and published from Automatic Event Importer after staff source review.":null;
-  const {data,error}=await sb.rpc("tn_review_event_import_candidate",{p_candidate_id:item.id,p_decision:decision,p_admin_note:note});
-  if(error)throw error;
-  msg("event-import-status",decision==="approve"?"Event approved and published to the public Events page.":decision==="queue"?"Event moved to Events Review for final publication.":"Candidate dismissed.");
-  await refreshEventImportCandidates();
- }catch(err){msg("event-import-status","Review action failed: "+(err.message||String(err)));b.disabled=false;}
+ try{const note=decision==="approve"?"Approved and published from Mission Control after staff source review.":null;const {error}=await sb.rpc("tn_review_event_import_candidate",{p_candidate_id:item.id,p_decision:decision,p_admin_note:note});if(error)throw error;msg("event-import-status",decision==="approve"?"Event approved and published.":decision==="queue"?"Event moved to the Events Review queue.":"Candidate dismissed.");await refreshEventImportCandidates();}
+ catch(err){msg("event-import-status","Review action failed: "+(err.message||String(err)));b.disabled=false;}
 });
 $("event-discovery-search")?.addEventListener("submit",e=>{
  e.preventDefault();
