@@ -87,3 +87,7 @@
 .premiere.controls-hidden .trailer-controls{opacity:0;transform:translateY(14px);pointer-events:none}
 .premiere.controls-hidden .trailer-controls:focus-within{opacity:1;transform:translateY(0);pointer-events:auto}
 @media(prefers-reduced-motion:reduce){.trailer-controls{transition:none}}
+
+
+/* This page is now a hands-free trailer presentation: no playback UI or chapter controls. */
+.trailer-controls,.chapter-nav{display:none!important}
