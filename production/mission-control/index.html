@@ -1012,7 +1012,7 @@ async function refreshEventImportCandidates(){
  eventImportCandidates=r.data||[];renderEventImportCandidates();
  const last=runResult.data?.[0];
  $("event-import-run-status").textContent=last
-  ? "Last feed sync: "+new Date(last.started_at).toLocaleString()+" · "+(last.status==="success"?last.inserted_count+" new candidates from "+last.found_count+" eligible listings": "Source error: "+(last.error_message||"Unknown error"))+" · Daily schedule active (08:00 UTC/Pacific morning)."
+  ? "Last feed sync: "+new Date(last.started_at).toLocaleString()+" · "+(last.status==="success"?last.inserted_count+" new candidates from "+last.found_count+" eligible listings": "Source error: "+(last.error_message||"Unknown error"))+" · Daily schedule active (16:00 UTC; Pacific morning, with daylight-saving shift)."
   : "Daily feed sync is scheduled; no completed run is recorded yet.";
  msg("event-import-status","Event desk refreshed. Select a workflow stage to review its records.");
 }
