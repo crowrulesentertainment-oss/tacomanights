@@ -91,3 +91,15 @@
 
 /* This page is now a hands-free trailer presentation: no playback UI or chapter controls. */
 .trailer-controls,.chapter-nav{display:none!important}
+
+/* Brighter cinematic photography: lift the backgrounds while keeping titles readable. */
+.scene:before{
+ background:linear-gradient(90deg,#08100da8 0%,#08100d70 40%,#08100d08 100%),linear-gradient(0deg,#08100d8c 0%,transparent 58%);
+}
+.scene-two:before,.scene-four:before{
+ background:linear-gradient(90deg,#08100d88 0%,#08100d48 43%,#08100d05 100%),linear-gradient(0deg,#08100d78 0%,transparent 58%);
+}
+.scene-six:before{
+ background:linear-gradient(90deg,#0509079c,#08100d38,#0509079c),linear-gradient(0deg,#08100d7a 0%,transparent 43%,#08100d50 100%);
+}
+.vignette{box-shadow:inset 0 0 110px #0004}
