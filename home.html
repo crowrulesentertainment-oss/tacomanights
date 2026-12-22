@@ -39,6 +39,11 @@
 @media(max-width:560px){.wrap,.hero-copy{width:calc(100% - 30px)}.brand{font-size:1.16rem}.brand-mark{width:35px;height:35px}.hero-rotator{height:760px;min-height:760px;max-height:760px}.hero-rotator:has(.slide-home.is-active){height:565px;min-height:565px;max-height:565px}.hero-slide h1{font-size:clamp(3.9rem,16vw,5.6rem)}.hero-slide{padding:45px 0 115px}.hero-foot{display:block;line-height:2;bottom:58px}.hero-foot span{display:block}.hero-controls{bottom:58px}.hero-rotator:has(.slide-home.is-active) .hero-controls{bottom:67px}.alert-panel{width:calc(100% - 28px);grid-template-columns:1fr;padding:20px;gap:12px}.alert-poster{width:min(220px,100%);max-height:260px;margin:auto}.alert-panel h2{font-size:3rem}.section{padding:68px 0}.section-head{display:block}.section-head>p{margin-top:12px}.landmark-section{padding:60px 0 25px}.landmark-grid,.show-grid,.schedule-grid,.segment-grid,.community-grid{grid-template-columns:1fr}.landmark-card,.landmark-card:first-child{grid-column:auto;min-height:220px}.show-card{min-height:420px}.show-content{padding:21px}.region-points{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr;gap:23px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column;gap:8px}.ticker a{min-width:215px;padding:11px 16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero-rotator.is-rotating .hero-progress span{animation:none}}
 
+/* Volunteer Center construction announcement — hero slide 2 */
+.slide-construction:before{background-image:linear-gradient(115deg,#08090df0 0%,#101722d9 52%,#08090d80 100%),url("https://upload.wikimedia.org/wikipedia/commons/7/7c/Tacoma_skyline_from_Thea_Foss_Waterway.jpg");background-position:center 48%;filter:saturate(.72)}
+.slide-construction:after{background:linear-gradient(90deg,#05060bf5 0%,#07090ddd 45%,#08090d65 100%),linear-gradient(0deg,#08090d 0%,transparent 45%)}
+.slide-construction h1{font-size:clamp(3.9rem,8.3vw,7.5rem)}
+.slide-construction h1 span{color:var(--hot)}
 /* HERO BANNER — broadcast-grade rebuild v4.4 */
 .hero{background:#05060a;overflow:hidden}
 .hero-rotator{height:710px;min-height:710px;max-height:710px;isolation:isolate;border-bottom:1px solid #ffffff24;box-shadow:0 28px 90px #0008}
@@ -648,7 +653,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </div></div>
 <div class="wrap hero-foot"><span><strong>ONE COMMUNITY. MANY PERSPECTIVES.</strong> Your city · Your stories · Your world.</span><span>Tacoma · Pierce County · South Sound · 253</span></div>
 </section>
-<section class="hero-slide slide-weather" data-slide="2" aria-label="Slide 2 of 3: Current Tacoma weather">
+<section class="hero-slide slide-construction" data-slide="2" aria-label="Slide 2 of 4: Volunteer section under construction">
+<div class="hero-copy"><div class="hero-copy-inner">
+<p class="eyebrow">Community update · Tacoma Nights volunteer center</p>
+<h1>OUR VOLUNTEER<br><span>SECTION IS</span><br>UNDER CONSTRUCTION.</h1>
+<p>We're building a better place for people across Tacoma and Pierce County to discover opportunities, connect with community projects and get involved. The Volunteer Section is a work in progress — check back as we continue building.</p>
+<div class="actions"><a class="btn" href="volunteer-center.html">Visit the Volunteer Center ↗</a><a class="btn ghost" href="community.html">Explore community opportunities ↗</a></div>
+</div></div>
+<div class="wrap hero-foot"><span><strong>BUILDING IN PROGRESS.</strong> More ways to get involved are on the way.</span><span>Volunteer Center · Work in progress</span></div>
+</section>
+<section class="hero-slide slide-weather" data-slide="3" aria-label="Slide 3 of 4: Current Tacoma weather">
 <div class="weather-effects" id="weatherEffects" aria-hidden="true"></div>
 <div class="weather-shell">
 <div class="weather-top"><div><p class="eyebrow">Live conditions · South Sound weather desk</p><h2>TACOMA, <span>WASHINGTON.</span></h2><p class="weather-subtitle">Your local look at what's happening outside — right here in the 253.</p></div><div class="weather-live"><i></i> LIVE WEATHER <small id="weatherUpdated">Connecting…</small></div></div>
@@ -656,10 +670,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="weather-details"><div class="weather-detail"><span>WIND</span><strong id="weatherWind">--</strong></div><div class="weather-detail"><span>HUMIDITY</span><strong id="weatherHumidity">--</strong></div><div class="weather-detail"><span>PRECIPITATION</span><strong id="weatherRain">--</strong></div><div class="weather-detail"><span>LOCAL TIME</span><strong id="weatherLocalTime">--</strong></div></div></div>
 <div class="weather-forecast" id="weatherForecast" aria-label="Three day Tacoma forecast"><article><span>LOADING FORECAST</span><strong>--° / --°</strong><small>Updating…</small></article><article><span>--</span><strong>--° / --°</strong><small>--</small></article><article><span>--</span><strong>--° / --°</strong><small>--</small></article></div>
 <div class="weather-bottom"><span id="weatherStatus">Weather data updates automatically.</span><a href="https://www.weather.gov/sew/" target="_blank" rel="noopener noreferrer">NATIONAL WEATHER SERVICE ↗</a></div>
-</div></section><section class="hero-slide slide-host" data-slide="3" aria-label="Slide 3 of 3: Become a remote host">
+</div></section><section class="hero-slide slide-host" data-slide="4" aria-label="Slide 4 of 4: Become a remote host">
 <div class="hero-copy"><div class="hero-copy-inner"><p class="eyebrow">Your voice belongs on the screen · Tacoma Nights</p><h1>YOUR VOICE.<br><span>YOUR CAMERA.</span><br>YOUR SHOW.</h1><p>Bring your perspective to the conversation. Join Tacoma Nights as a remote host and help create stories, interviews and conversations from wherever you are.</p><div class="actions"><a class="btn" href="production/remote-host/application.html">Become a remote host ↗</a><a class="btn ghost" href="production/remote-host/">Explore remote hosting ↗</a></div></div></div>
 <div class="wrap hero-foot"><span><strong>BE PART OF THE STORY.</strong> Make your perspective heard.</span><span>Remote hosting · Open to new voices</span></div>
-</section><div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1: Introduction to Tacoma Nights" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2: Current Tacoma weather"></button><button class="hero-dot" type="button" data-go="2" aria-label="Show slide 3: Become a remote host"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 03</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
+</section><div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1: Introduction to Tacoma Nights" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2: Volunteer section under construction"></button><button class="hero-dot" type="button" data-go="2" aria-label="Show slide 3: Current Tacoma weather"></button><button class="hero-dot" type="button" data-go="3" aria-label="Show slide 4: Become a remote host"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 04</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
 <div class="hero-progress" aria-hidden="true"><span></span></div>
 </div>
 <div class="ticker" id="homeTicker" aria-label="Tacoma Nights announcements" aria-live="polite" hidden><div class="ticker-track" id="homeTickerTrack"></div></div>
