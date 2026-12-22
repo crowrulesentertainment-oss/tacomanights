@@ -13,7 +13,7 @@
   const isCurrentPage = (path) => {
     if (/^(mailto:|https?:|tel:)/i.test(path)) return false;
     const targetPath = normalizePath(new URL(url(path)).pathname);
-    const homeAliases = [normalizePath(root.pathname), normalizePath(url('home.html')), normalizePath(url('index.html'))];
+    const homeAliases = [normalizePath(root.pathname), normalizePath(url('index.html')), normalizePath(url('index.html'))];
     return targetPath === currentPath || (homeAliases.includes(targetPath) && homeAliases.includes(currentPath));
   };
 
@@ -30,7 +30,7 @@
   header.className = 'site-header tn-site-header';
   header.innerHTML = `
     <div class="tn-header-inner">
-      <a class="tn-brand" href="${url('home.html')}" aria-label="Tacoma Nights home">
+      <a class="tn-brand" href="${url('index.html')}" aria-label="Tacoma Nights home">
         <span class="tn-brand-mark" aria-hidden="true">✦</span>
         <span class="tn-brand-copy">TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span>
       </a>
@@ -50,7 +50,7 @@
     <button class="tn-signout" type="button" hidden>Sign out</button>`;
 
   function renderNavigation() {
-    const home = `<a class="tn-home-link" href="${url('home.html')}" ${isCurrentPage('home.html') || isCurrentPage('index.html') ? 'aria-current="page"' : ''}>Home</a>`;
+    const home = `<a class="tn-home-link" href="${url('index.html')}" ${isCurrentPage('home.html') || isCurrentPage('index.html') ? 'aria-current="page"' : ''}>Home</a>`;
     const menus = groups.map(([name, items]) => {
       return `<details class="tn-nav-group">
         <summary>${name}</summary>
