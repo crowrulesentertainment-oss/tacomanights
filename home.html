@@ -44,6 +44,32 @@
 .slide-construction:after{background:linear-gradient(90deg,#05060bf5 0%,#07090ddd 45%,#08090d65 100%),linear-gradient(0deg,#08090d 0%,transparent 45%)}
 .slide-construction h1{font-size:clamp(3.9rem,8.3vw,7.5rem)}
 .slide-construction h1 span{color:var(--hot)}
+/* Cleaner community-volunteer hero slide */
+.slide-construction:before{background:radial-gradient(ellipse at 78% 48%,#244b423b 0%,transparent 43%),linear-gradient(110deg,#080d11 0%,#101a1d 58%,#10191a 100%);filter:none}
+.slide-construction:after{background:linear-gradient(90deg,#05080be0 0%,#08100f35 70%,#08090d20 100%),linear-gradient(0deg,#08090d 0%,transparent 28%)}
+.volunteer-banner{width:min(1180px,calc(100% - 48px));margin:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);align-items:center;gap:clamp(28px,6vw,90px);position:relative;z-index:1}
+.volunteer-banner-copy{max-width:700px}
+.volunteer-status{display:inline-flex;align-items:center;gap:9px;margin:10px 0 5px;padding:8px 12px;border:1px solid #a9c8b466;border-radius:3px;background:#172a25a8;color:#d8eadf;font-size:.58rem;font-weight:900;letter-spacing:.13em}
+.volunteer-status-dot{width:8px;height:8px;border-radius:50%;background:#b7d8bd;box-shadow:0 0 12px #b7d8bd88}
+.volunteer-banner h1{font-size:clamp(4rem,7.5vw,7.3rem);line-height:.82;letter-spacing:-.025em;margin:20px 0}
+.volunteer-banner h1 span{color:#b8d8c0}
+.volunteer-banner-copy>p:not(.eyebrow):not(.volunteer-note){max-width:650px;color:#d5e0dc;font-size:clamp(.94rem,1.2vw,1.08rem);line-height:1.8}
+.volunteer-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:23px}
+.volunteer-actions .btn{min-height:48px}
+.volunteer-actions .btn:first-child{background:#315d4d;border-color:#6d9b81}
+.volunteer-actions .btn:first-child:hover{background:#40765f;border-color:#8db99b}
+.volunteer-note{margin:16px 0 0;color:#b7c7bf;font-size:.73rem;letter-spacing:.025em}
+.volunteer-visual{min-height:360px;position:relative;display:grid;place-items:center;isolation:isolate}
+.volunteer-orbit{position:absolute;aspect-ratio:1;border:1px solid #b8d8c044;border-radius:50%;transform:rotate(-22deg)}
+.volunteer-orbit-one{width:min(100%,350px)}
+.volunteer-orbit-two{width:min(78%,275px);border-style:dashed;transform:rotate(28deg)}
+.volunteer-heart{width:150px;height:150px;display:grid;place-items:center;border:1px solid #b8d8c077;border-radius:42% 58% 54% 46%;background:radial-gradient(circle at 35% 25%,#527b68,#1b342b 75%);box-shadow:0 18px 70px #0008;color:#e5f2e8;font-size:5rem;transform:rotate(-8deg)}
+.volunteer-visual-caption{position:absolute;bottom:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:.62rem;letter-spacing:.14em;color:#d9e7dd}
+.volunteer-visual-caption strong{color:#fff}.volunteer-visual-caption b{color:#b8d8c0}
+.volunteer-chip{position:absolute;padding:8px 11px;border:1px solid #b8d8c066;background:#101c19e8;color:#e0eee4;font-size:.57rem;font-weight:900;letter-spacing:.12em;box-shadow:0 8px 25px #0005}
+.volunteer-chip-top{top:38px;right:5px}.volunteer-chip-bottom{bottom:65px;left:0}
+@media(max-width:780px){.volunteer-banner{grid-template-columns:1fr;gap:0;padding:20px 0 35px}.volunteer-banner h1{font-size:clamp(3.7rem,11vw,6rem)}.volunteer-visual{min-height:230px;max-width:440px;width:100%;margin:0 auto}.volunteer-orbit-one{width:220px}.volunteer-orbit-two{width:175px}.volunteer-heart{width:100px;height:100px;font-size:3.5rem}.volunteer-chip-top{top:10px;right:12px}.volunteer-chip-bottom{bottom:42px;left:12px}.volunteer-visual-caption{bottom:5px}}
+@media(max-width:560px){.volunteer-banner{width:calc(100% - 30px);padding-top:5px}.volunteer-status{font-size:.52rem}.volunteer-banner h1{font-size:clamp(3.4rem,13vw,4.8rem);margin:16px 0}.volunteer-actions{gap:8px}.volunteer-actions .btn{width:100%}.volunteer-visual{min-height:205px}.volunteer-note{font-size:.68rem}}
 /* HERO BANNER — broadcast-grade rebuild v4.4 */
 .hero{background:#05060a;overflow:hidden}
 .hero-rotator{height:710px;min-height:710px;max-height:710px;isolation:isolate;border-bottom:1px solid #ffffff24;box-shadow:0 28px 90px #0008}
@@ -653,14 +679,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </div></div>
 <div class="wrap hero-foot"><span><strong>ONE COMMUNITY. MANY PERSPECTIVES.</strong> Your city · Your stories · Your world.</span><span>Tacoma · Pierce County · South Sound · 253</span></div>
 </section>
-<section class="hero-slide slide-construction" data-slide="2" aria-label="Slide 2 of 4: Volunteer section under construction">
-<div class="hero-copy"><div class="hero-copy-inner">
-<p class="eyebrow">Community update · Tacoma Nights volunteer center</p>
-<h1>OUR VOLUNTEER<br><span>SECTION IS</span><br>UNDER CONSTRUCTION.</h1>
-<p>We're building a better place for people across Tacoma and Pierce County to discover opportunities, connect with community projects and get involved. The Volunteer Section is a work in progress — check back as we continue building.</p>
-<div class="actions"><a class="btn" href="volunteer-center.html">Visit the Volunteer Center ↗</a><a class="btn ghost" href="community.html">Explore community opportunities ↗</a></div>
-</div></div>
-<div class="wrap hero-foot"><span><strong>BUILDING IN PROGRESS.</strong> More ways to get involved are on the way.</span><span>Volunteer Center · Work in progress</span></div>
+<section class="hero-slide slide-construction" data-slide="2" aria-label="Slide 2 of 4: Volunteer Center in development">
+<div class="volunteer-banner">
+<div class="volunteer-banner-copy">
+<p class="eyebrow">Tacoma Nights · Community volunteering</p>
+<div class="volunteer-status"><span class="volunteer-status-dot"></span> VOLUNTEER CENTER · IN DEVELOPMENT</div>
+<h1>GOOD THINGS<br>HAPPEN WHEN<br><span>WE SHOW UP.</span></h1>
+<p>We're building a welcoming place to find local opportunities, support community projects and connect with people making a difference across Tacoma and Pierce County.</p>
+<div class="volunteer-actions"><a class="btn" href="volunteer-center.html">Explore the Volunteer Center ↗</a><a class="btn ghost" href="community.html">Connect with the community</a></div>
+<p class="volunteer-note">This section is a work in progress. More ways to get involved are coming soon.</p>
+</div>
+<div class="volunteer-visual" aria-hidden="true">
+<div class="volunteer-orbit volunteer-orbit-one"></div><div class="volunteer-orbit volunteer-orbit-two"></div>
+<div class="volunteer-heart">♥</div>
+<div class="volunteer-visual-caption"><strong>YOUR TIME.</strong><span>YOUR SKILLS.</span><b>YOUR COMMUNITY.</b></div>
+<div class="volunteer-chip volunteer-chip-top">SHOW UP</div><div class="volunteer-chip volunteer-chip-bottom">MAKE AN IMPACT</div>
+</div>
+</div>
+<div class="wrap hero-foot"><span><strong>BUILT AROUND COMMUNITY.</strong> Every helping hand matters.</span><span>Tacoma · Pierce County · South Sound</span></div>
 </section>
 <section class="hero-slide slide-weather" data-slide="3" aria-label="Slide 3 of 4: Current Tacoma weather">
 <div class="weather-effects" id="weatherEffects" aria-hidden="true"></div>
