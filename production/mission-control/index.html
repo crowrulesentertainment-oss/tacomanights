@@ -954,7 +954,8 @@ const eventSearchSources={
 };
 function loadEventDiscovery(){
  const statusEl=$("event-discovery-search-status");
- if(statusEl)statusEl.textContent="Ready to search public event calendars and add verified events to the review queue.";
+ if(statusEl)statusEl.textContent="Ready to search public event calendars and add verified events to the public page or review queue.";
+ const direct=$("ed-publish-option");if(direct)direct.classList.toggle("hidden",!isAdmin);
 }
 $("event-discovery-search")?.addEventListener("submit",e=>{
  e.preventDefault();
@@ -982,7 +983,7 @@ $("event-discovery-form")?.addEventListener("submit",async e=>{
  const submissionId=crypto.randomUUID();
  const payload={
   id:submissionId,
-  event_name:get("ed-title"),category:get("ed-category"),
+  event_name:get("ed-title"),category:get("ed-category"),area:get("ed-area"),
   start_date:start,end_date:end||null,start_time:get("ed-start-time")||null,end_time:get("ed-end-time")||null,
   venue:get("ed-venue"),cost:get("ed-cost")||null,event_url:eventUrl||null,details:get("ed-details"),
   submitter_name:user.email||"Tacoma Nights Mission Control",submitter_email:user.email,
@@ -1004,7 +1005,7 @@ $("event-discovery-form")?.addEventListener("submit",async e=>{
  }catch(err){
   console.error("Mission Control event submission:",err);
   msg("event-discovery-form-status","Could not add this event: "+(err.message||"The event submission service is unavailable."));
- }finally{button.disabled=false;button.textContent="＋ Add event to review queue";}
+ }finally{button.disabled=false;button.textContent="＋ Add event to Events page / review";}
 });
 
 function editButton(kind,id){return can(kind==="shows"?"shows":kind==="segments"?"segments":kind==="episodes"?"episodes":kind,"update")?'<button class="btn secondary" data-edit="'+kind+'" data-id="'+esc(id)+'">Edit</button>':"";}
