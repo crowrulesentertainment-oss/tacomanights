@@ -987,7 +987,7 @@ $("event-discovery-form")?.addEventListener("submit",async e=>{
  const button=$("event-discovery-submit");button.disabled=true;button.textContent="Adding to review queue…";
  msg("event-discovery-form-status","Submitting verified event details…");
  try{
-  const {data,error}=await sb.from("tn_event_submissions").insert(payload).select("id").maybeSingle();
+  const {error}=await sb.from("tn_event_submissions").insert(payload);
   if(error)throw error;
   form.reset();
   msg("event-discovery-form-status","Event added successfully to the pending review queue. It will not appear publicly until approved. Open Events Review to publish it after final verification.");
