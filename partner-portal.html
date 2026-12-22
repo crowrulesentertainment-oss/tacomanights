@@ -4,41 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090d">
-<meta name="description" content="The Tacoma Nights Community Partner Portal: manage your organization, collaborate on regional projects, coordinate resources and report community impact.">
-<title>Community Partner Portal | Tacoma Nights</title>
+<meta name="description" content="Explore the verified community partners connected with Tacoma Nights.">
+<title>Community Partners | Tacoma Nights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/v3.css">
-<link rel="stylesheet" href="assets/css/platform.css">
-<link rel="stylesheet" href="assets/css/volunteer-platform.css">
+<style>
+.partner-directory{max-width:1050px;margin:0 auto;padding:54px 22px 90px}.directory-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}.directory-heading h2{font:900 clamp(34px,5vw,54px)/.95 "Barlow Condensed",sans-serif;margin:8px 0;text-transform:uppercase}.directory-heading p{color:#aeb5bf;max-width:580px;margin:0}.directory-tools{margin:24px 0 18px}.directory-search{width:100%;max-width:460px;box-sizing:border-box;padding:14px 16px;background:#10131b;border:1px solid #ffffff2a;color:#fff;border-radius:4px;font:inherit}.partner-count{color:#d3b276;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:18px 0}.partner-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.partner-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 22px;border:1px solid #ffffff20;background:linear-gradient(120deg,#171b25,#0e1118);min-height:64px}.partner-name{font-size:17px;font-weight:800}.partner-type{color:#aeb5bf;font-size:12px;margin-top:4px;text-transform:capitalize}.partner-profile{color:#d3b276;font-size:12px;font-weight:800;letter-spacing:.08em;text-decoration:none;white-space:nowrap}.partner-profile:hover{text-decoration:underline}.directory-message{padding:22px;border:1px dashed #ffffff30;color:#aeb5bf}.directory-footnote{color:#929ba9;font-size:13px;margin-top:22px}@media(max-width:700px){.partner-directory{padding:34px 18px 60px}.directory-heading{display:block}.partner-list{grid-template-columns:1fr}.partner-row{padding:17px}.partner-name{font-size:16px}}
+</style>
 </head>
-<body data-workspace="partner">
+<body>
 <div class="topline" id="topline"></div>
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
-    <nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
-      <a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Impact</a><a href="about.html">About</a><a class="nav-cta" href="contact.html">Contact ↗</a>
-    </nav>
-  </div>
-</header>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button>
+<nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+<a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Impact</a><a href="about.html">About</a><a class="nav-cta" href="contact.html">Contact ↗</a>
+</nav></div></header>
 <main>
-  <section class="subhero"><div class="wrap"><p class="breadcrumb">Tacoma Nights / Community Partners / Partner Portal</p><p class="eyebrow">Your organization. Your community. Shared impact.</p><h1>Community Partner Portal</h1><p>One connected workspace for organizations building stronger communities across Tacoma, Pierce County and the South Sound.</p></div></section>
-  <section class="content"><div class="wrap"><div id="volunteer-platform-root"></div></div></section>
+<section class="subhero"><div class="wrap"><p class="breadcrumb">Tacoma Nights / Community / Partners</p><p class="eyebrow">THE 253 · COMMUNITY NETWORK</p><h1>Our Partners</h1><p>Meet the verified businesses, organizations and community groups connected with Tacoma Nights.</p></div></section>
+<section class="partner-directory">
+<div class="directory-heading"><div><p class="eyebrow">LOCAL ROOTS · SHARED CONNECTIONS</p><h2>Community Partner Directory</h2><p>A straightforward list of our approved community partners. Open a partner profile when one is available.</p></div></div>
+<div class="directory-tools"><input id="partner-search" class="directory-search" type="search" placeholder="Search partners…" aria-label="Search partners"></div>
+<div id="partner-count" class="partner-count" aria-live="polite">Loading partners…</div>
+<div id="partner-list" class="partner-list" aria-live="polite"><div class="directory-message">Loading verified community partners…</div></div>
+<p class="directory-footnote">Only verified partners are shown. A profile link appears only when a public profile URL has been provided for that partner.</p>
+</section>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
-  <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div>
-  <div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div>
-  <div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Community impact</a><a href="about.html">About</a></div>
-  <div><h4>Connect</h4><a href="partner-portal.html">Partner Portal</a><a href="contact.html">Contact</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a></div>
+<div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>Two shows. Four segments. One community. Made for the world. Focused on the 253. Presented by CrowRules Entertainment.</p></div>
+<div><h4>The Shows</h4><a href="shows.html#tacoma-nights">Tacoma Nights</a><a href="shows.html#back-deck-live">Back Deck Live</a><a href="episodes.html">Episode archive</a><a href="schedule.html">Schedule</a></div>
+<div><h4>Explore</h4><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="community-impact.html">Community impact</a><a href="about.html">About</a></div>
+<div><h4>Connect</h4><a href="partner-portal.html">Partner Directory</a><a href="contact.html">Contact</a><a href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">CrowRules TV ↗</a></div>
 </div><div class="footer-bottom"><span>© <span data-year>2026</span> CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · COMMUNITY PARTNERS</span></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-client.js"></script>
 <script src="assets/js/v3.js" defer></script>
-
-<script src="assets/js/platform-shell.js" defer></script>
-<script src="assets/js/volunteer-platform.js"></script>
-<script src="assets/js/global-nav.js?v=20261219-2" defer></script>
+<script src="assets/js/global-nav.js?v=20261222-partner-directory" defer></script>
+<script>
+(()=>{"use strict";
+const db=window.TACOMA_SUPABASE,list=document.getElementById("partner-list"),count=document.getElementById("partner-count"),search=document.getElementById("partner-search");
+let partners=[];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function profileHref(p){const raw=p.public_profile_url||p.profile_url||p.profile_link||"";if(!raw)return "";try{const u=new URL(raw,location.origin);return ["http:","https:"].includes(u.protocol)?u.href:"";}catch{return "";}}
+function render(){const q=search.value.trim().toLowerCase(),rows=partners.filter(p=>String(p.name||"").toLowerCase().includes(q));count.textContent=rows.length+" "+(rows.length===1?"VERIFIED PARTNER":"VERIFIED PARTNERS");if(!rows.length){list.innerHTML='<div class="directory-message">'+(partners.length?"No partners match your search.":"No verified partners are listed yet.")+'</div>';return;}list.innerHTML=rows.map(p=>{const href=profileHref(p),type=String(p.organization_type||"Community partner").replace(/_/g," ");return '<article class="partner-row"><div><div class="partner-name">'+esc(p.name||"Community partner")+'</div><div class="partner-type">'+esc(type)+'</div></div>'+(href?'<a class="partner-profile" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">VIEW PROFILE ↗</a>':'')+'</article>';}).join("");}
+search.addEventListener("input",render);
+async function init(){if(!db){count.textContent="PARTNER DIRECTORY UNAVAILABLE";list.innerHTML='<div class="directory-message">The partner directory could not connect. Please try again later.</div>';return;}const {data,error}=await db.from("community_organizations").select("*").eq("verification_status","verified").order("name",{ascending:true});if(error){count.textContent="UNABLE TO LOAD PARTNERS";list.innerHTML='<div class="directory-message">The partner directory is temporarily unavailable. Please try again later.</div>';console.error("Partner directory:",error);return;}partners=data||[];render();}
+init();
+})();
+</script>
 </body></html>
