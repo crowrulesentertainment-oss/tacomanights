@@ -20,7 +20,7 @@ function render(t){
  progress.style.width=(elapsed/total*100)+'%';track.setAttribute('aria-valuenow',String(Math.floor(elapsed)));
  if(elapsed>=total&&playing)finish();
 }
-function finish(){playing=false;cancelAnimationFrame(raf);music.pause();music.currentTime=Math.min(total,music.duration||total);elapsed=total;progress.style.width='100%';track.setAttribute('aria-valuenow','60');playText.textContent='PLAY AGAIN';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Season Two. Your city. Your stories. Replay whenever you like.';last=0}
+function finish(){playing=false;cancelAnimationFrame(raf);if(music){music.pause();music.currentTime=Math.min(total,music.duration||total);}elapsed=total;progress.style.width='100%';track.setAttribute('aria-valuenow','60');playText.textContent='PLAY AGAIN';playButton.querySelector('[aria-hidden="true"]').textContent='▶';hint.textContent='Season Two. Your city. Your stories. Replay whenever you like.';last=0}
 function tick(now){if(!playing)return;if(!last)last=now;const delta=Math.min((now-last)/1000,.25);last=now;render(elapsed+delta);if(playing)raf=requestAnimationFrame(tick)}
 function syncMusic(){if(!music||!musicOn)return;try{music.currentTime=Math.min(elapsed,music.duration||elapsed)}catch(e){}music.play().catch(()=>{hint.textContent='Press start again if your browser blocked trailer music.'})}
 function start(){if(elapsed>=total){elapsed=0;render(0)}playing=true;last=0;playText.textContent='PAUSE';playButton.querySelector('[aria-hidden="true"]').textContent='Ⅱ';hint.textContent='The 60-second Tacoma Nights season announcement is playing.';syncMusic();raf=requestAnimationFrame(tick)}
