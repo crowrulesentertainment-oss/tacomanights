@@ -20,7 +20,7 @@ main{max-width:1280px;margin:auto;padding:48px clamp(16px,4vw,56px) 80px}.eyebro
 <body>
 <header class="topbar"><a class="brand" href="../../"><span class="mark">♜</span><span><strong>TACOMA NIGHTS</strong><small>PRODUCTION ARCHIVE</small></span></a><nav class="nav"><a href="../../">Public Home ↗</a><a href="../studio/">Production Studio ↗</a></nav></header>
 <main>
-<section class="hero"><div class="hero-copy"><span class="eyebrow">THE STORIES · THE PEOPLE · THE SOUTH SOUND</span><h1>THE ARCHIVE.</h1><p>Revisit published Tacoma Nights episodes and conversations from Tacoma, Pierce County, and the wider South Sound. Every story is part of the journey.</p></div><span class="hero-stamp">● PUBLISHED EPISODES</span></section>
+<section class="hero"><div class="hero-copy"><span class="eyebrow">THE STORIES · THE PEOPLE · THE SOUTH SOUND</span><h1>THE ARCHIVE.</h1><p>Explore the 2027 lineup across two seasons: Season 2 opens the year with Episodes 1–25, and Season 3 carries the story forward with Episodes 26–50.</p></div><span class="hero-stamp">● PUBLISHED EPISODES</span></section>
 <section aria-label="Episode archive">
 <div class="toolbar"><input class="search" id="search" type="search" placeholder="Search episodes, topics, or episode numbers…" aria-label="Search episodes"><select id="season" aria-label="Filter by season"><option value="">All seasons</option></select><span class="count" id="count" aria-live="polite">Loading archive…</span></div>
 <div class="grid" id="episodes"><div class="empty"><strong>OPENING THE ARCHIVE</strong>Loading published episodes…</div></div>
@@ -37,16 +37,16 @@ const fmt=v=>v?new Date(v).toLocaleDateString("en-US",{timeZone:"America/Los_Ang
 function seasonOf(number){const m=String(number||"").match(/(?:S|Season\s*)(\d+)/i);return m?Number(m[1]):null;}
 function render(){
  const query=$("search").value.trim().toLowerCase(),season=$("season").value;
- const filtered=episodes.filter(e=>(!season||String(seasonOf(e.episode_number))===season)&&(!query||[e.episode_number,e.title,e.topic].some(v=>String(v||"").toLowerCase().includes(query))));
+ const filtered=episodes.filter(e=>(!season||String(seasonOf(e.episode_number,e.season_number))===season)&&(!query||[e.episode_number,e.title,e.topic].some(v=>String(v||"").toLowerCase().includes(query))));
  $("count").textContent=filtered.length+" "+(filtered.length===1?"episode":"episodes");
- $("episodes").innerHTML=filtered.map(e=>'<article class="episode"><div class="ep-top"><span class="ep-number">'+esc(e.episode_number||"TACOMA NIGHTS")+'</span><span class="tag">Published</span></div><h2>'+esc(e.title)+'</h2><p>'+esc(e.topic||"A Tacoma Nights episode from the South Sound.")+'</p><div class="ep-foot"><span>'+esc(seasonOf(e.episode_number)?"SEASON "+seasonOf(e.episode_number):"TACOMA NIGHTS")+'</span><span>'+esc(fmt(e.premiere_at||e.created_at))+'</span></div></article>').join("")||'<div class="empty"><strong>NO EPISODES FOUND</strong>Try a different search or season. New episodes appear here after publication.</div>';
+ $("episodes").innerHTML=filtered.map(e=>'<article class="episode"><div class="ep-top"><span class="ep-number">'+esc(e.episode_number||"TACOMA NIGHTS")+'</span><span class="tag">Published</span></div><h2>'+esc(e.title)+'</h2><p>'+esc(e.topic||"A Tacoma Nights episode from the South Sound.")+'</p><div class="ep-foot"><span>'+esc(seasonOf(e.episode_number,e.season_number)?"SEASON "+seasonOf(e.episode_number,e.season_number):"TACOMA NIGHTS")+'</span><span>'+esc(fmt(e.premiere_at||e.created_at))+'</span></div></article>').join("")||'<div class="empty"><strong>NO EPISODES FOUND</strong>Try a different search or season. New episodes appear here after publication.</div>';
 }
 async function load(){
  if(!sb){$("episodes").innerHTML='<div class="empty"><strong>ARCHIVE UNAVAILABLE</strong>The Tacoma Nights database client did not initialize. Please refresh later.</div>';$("count").textContent="Unavailable";return;}
- const {data,error}=await sb.from("tn_production_episodes").select("id,episode_number,title,topic,premiere_at,status,created_at").eq("status","published").order("premiere_at",{ascending:false,nullsFirst:false}).limit(250);
+ const {data,error}=await sb.from("tn_production_episodes").select("id,episode_number,season_number,title,topic,premiere_at,status,created_at").eq("status","published").order("premiere_at",{ascending:false,nullsFirst:false}).limit(250);
  if(error){$("episodes").innerHTML='<div class="empty"><strong>ARCHIVE COULD NOT LOAD</strong>'+esc(error.message)+'<br><br>If this continues, ask a Mission Control administrator to review public read access for published episodes.</div>';$("count").textContent="Connection issue";return;}
  episodes=data||[];
- const seasons=[...new Set(episodes.map(e=>seasonOf(e.episode_number)).filter(Boolean))].sort((a,b)=>b-a);
+ const seasons=[...new Set(episodes.map(e=>seasonOf(e.episode_number,e.season_number)).filter(Boolean))].sort((a,b)=>b-a);
  $("season").innerHTML='<option value="">All seasons</option>'+seasons.map(s=>'<option value="'+s+'">Season '+s+'</option>').join("");
  render();
 }
