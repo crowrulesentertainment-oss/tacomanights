@@ -52,6 +52,14 @@ body{background:radial-gradient(ellipse at 50% 45%,#08182a 0%,#030812 48%,#01020
 #start{background:radial-gradient(ellipse at center,rgba(3,13,28,.68),rgba(0,0,0,.96))!important}
 #start button{background:rgba(0,4,12,.96)!important;backdrop-filter:blur(8px)}
 #brandmark,#status,#bottomline{ text-shadow:0 3px 16px #000,0 0 12px rgba(0,0,0,.9)}
+
+/* Brighter sports photography while retaining enough contrast for readable titles. */
+#world{filter:saturate(1.16) contrast(1.08) brightness(1.02)!important}
+#world:after{
+ background:
+  linear-gradient(90deg,rgba(0,5,15,.66),rgba(0,5,15,.12) 48%,rgba(0,5,15,.62)),
+  linear-gradient(0deg,rgba(0,4,12,.72),transparent 48%,rgba(0,4,12,.38))!important
+}
 </style>
 </head>
 <body>
