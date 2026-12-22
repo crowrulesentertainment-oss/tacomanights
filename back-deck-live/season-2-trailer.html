@@ -197,16 +197,38 @@
         </div>
         <a class="crtv-open-link" href="https://crowrulesentertainment-oss.github.io/crowrulestv/channel.html?id=back-deck-live" target="_blank" rel="noopener noreferrer">OPEN CHANNEL ↗</a>
       </div>
-      <div class="crtv-embed-shell">
+      <div class="crtv-embed-shell" id="crtvEmbedShell">
         <iframe
+          id="crtvChannelFrame"
           src="https://crowrulesentertainment-oss.github.io/crowrulestv/channel.html?id=back-deck-live"
           title="Back Deck Live channel on CrowRules TV"
-          loading="lazy"
+          loading="eager"
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowfullscreen
           referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="crtv-fallback" id="crtvFallback" hidden>
+          <div class="crtv-fallback-card">
+            <span class="crtv-fallback-kicker">ALTERNATE PLAYER</span>
+            <h3>Keep watching Back Deck Live.</h3>
+            <p id="crtvFallbackMessage">If the CrowRules TV channel is taking too long to load, you can watch the Back Deck Live episode playlist directly.</p>
+            <div class="crtv-fallback-actions">
+              <button type="button" id="crtvUsePlaylist">PLAY EPISODE PLAYLIST</button>
+              <button type="button" id="crtvRetry">RETRY CROWRULES TV</button>
+            </div>
+          </div>
+        </div>
+        <iframe
+          id="crtvPlaylistFrame"
+          class="crtv-playlist-frame"
+          title="Back Deck Live episode playlist"
+          loading="lazy"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+          hidden></iframe>
       </div>
-      <p class="crtv-embed-note">CrowRules TV channel experience · Opens in a new tab if you prefer the full channel page.</p>
+      <p class="crtv-embed-status" id="crtvEmbedStatus" role="status" aria-live="polite">Connecting to CrowRules TV…</p>
+      <p class="crtv-embed-note">The channel opens here when available. If it is delayed or unavailable, use the built-in episode playlist or open the full channel in a new tab.</p>
     </section>
 
     <section class="season-info section-wrap" id="season-info">
