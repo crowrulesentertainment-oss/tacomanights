@@ -56,6 +56,8 @@
  <button class="nav active" data-view="overview"><span>⌂</span>Overview</button>
  <button class="nav hidden" id="announcements-nav" data-view="announcements"><span>✉</span>Member Announcements</button><button class="nav hidden" id="admin-nav" data-view="admin"><span>♛</span>Main Administrator</button><button class="nav hidden" id="access-nav" data-view="access"><span>♙</span>Role & Page Access</button>
  <button class="nav hidden" id="navigation-nav" data-view="navigation"><span>☷</span>Navigation Menu Manager</button><button class="nav hidden" id="awards-nav" data-view="awards"><span>🏆</span>Golden Crow Awards</button><button class="nav hidden" id="members-nav" data-view="members"><span>♟</span>Member Management</button>
+ <div class="nav-label">EVENTS & COMMUNITY</div>
+ <button class="nav hidden" id="event-discovery-nav" data-view="event_discovery"><span>▦</span>Events Discovery</button>
  <div id="managed-nav"><div class="empty">Loading menu…</div></div>
  <div class="sidefoot"><div class="nav-label">SYSTEM STATUS</div><div style="padding:8px 12px;font-size:11px;color:var(--muted)"><span class="pill green">Connected</span> <span id="system-status">Checking access…</span></div><button class="nav" id="signout">↪ Sign out</button></div>
 </aside>
@@ -86,6 +88,51 @@
 </section>
 
 <section class="view" id="view-calendar"><div class="head"><div><span class="eyebrow">SCHEDULING</span><h1>Programming Calendar</h1><p>Recording sessions, reviews, premieres, live broadcasts and meetings.</p></div><button class="btn" data-create="calendar">+ Add event</button></div><div id="calendar-list" class="list"></div></section>
+<section class="view" id="view-event_discovery">
+ <div class="head"><div><span class="eyebrow">PUBLIC WEBSITE · EVENTS AROUND THE 253</span><h1>Events Discovery</h1><p>Research upcoming events across Tacoma and Pierce County, verify the organizer's details, and send selected listings to the Tacoma Nights event review queue.</p></div><div class="actions"><a class="btn secondary" href="../../events.html" target="_blank" rel="noopener noreferrer">↗ Open public events page</a><a class="btn gold" href="../../events-admin.html" target="_blank" rel="noopener noreferrer">Review submitted events ↗</a></div></div>
+ <div class="notice">Search opens current public event listings in a new tab. Review the original organizer page for date, location, admission and cancellation updates before adding an event. New entries are submitted as <b>pending review</b> and are not published automatically.</div>
+ <div class="card" style="margin-bottom:14px;border-color:#754052">
+  <div class="head" style="margin-bottom:8px"><div><span class="eyebrow">LOCAL EVENT SEARCH</span><h2>Find events in the 253</h2><p>Search across Tacoma, Lakewood, Puyallup, Gig Harbor, University Place, Fife, Steilacoom, Spanaway and other Pierce County communities.</p></div><span class="pill gold">TACOMA · PIERCE COUNTY</span></div>
+  <form id="event-discovery-search" class="formgrid">
+   <div class="full"><label for="event-discovery-query">What are you looking for?</label><input id="event-discovery-query" maxlength="120" placeholder="Concerts, festivals, markets, family activities, sports, community events…"></div>
+   <div><label for="event-discovery-area">Area</label><select id="event-discovery-area"><option value="Pierce County, Washington">All Pierce County</option><option>Tacoma</option><option>Lakewood</option><option>Puyallup</option><option>Gig Harbor</option><option>University Place</option><option>Fife</option><option>Steilacoom</option><option>Spanaway</option></select></div>
+   <div><label for="event-discovery-source">Search source</label><select id="event-discovery-source"><option value="all">All event sources</option><option value="visit">Visit Pierce County</option><option value="parks">Parks Tacoma</option><option value="county">Pierce County</option><option value="dome">Tacoma Dome</option><option value="ticket">Ticket listings</option></select></div>
+   <div><label for="event-discovery-period">Date range</label><select id="event-discovery-period"><option value="upcoming">Upcoming · next 12 months</option><option value="month">Next 30 days</option><option value="weekend">This weekend</option><option value="year">2027 events</option></select></div>
+   <div class="actions" style="align-items:end"><button class="btn" type="submit">⌕ Search event listings ↗</button><button class="btn secondary" id="event-discovery-clear" type="button">Clear search</button></div>
+  </form>
+  <div id="event-discovery-search-status" class="statusline" role="status">Choose a topic, area and source, then search the public event listings.</div>
+ </div>
+ <div class="grid two" style="margin-bottom:14px">
+  <article class="card"><span class="eyebrow">REGIONAL CALENDAR</span><h2>Visit Pierce County</h2><p>Events across Tacoma, Gig Harbor, Lakewood, Puyallup, Fife, Sumner and surrounding communities.</p><a class="btn secondary" href="https://www.visitpiercecounty.com/events/" target="_blank" rel="noopener noreferrer">Browse regional events ↗</a></article>
+  <article class="card"><span class="eyebrow">PARKS & RECREATION</span><h2>Parks Tacoma</h2><p>Community programs, park events, family activities, recreation, volunteer days and seasonal events.</p><a class="btn secondary" href="https://www.parkstacoma.gov/events/list/" target="_blank" rel="noopener noreferrer">Browse Parks Tacoma ↗</a></article>
+  <article class="card"><span class="eyebrow">COUNTY-WIDE</span><h2>Pierce County Calendar</h2><p>County-hosted public events, recreation activities, community programs and special events.</p><a class="btn secondary" href="https://www.piercecountywa.gov/m/calendar" target="_blank" rel="noopener noreferrer">Browse county calendar ↗</a></article>
+  <article class="card"><span class="eyebrow">LIVE ENTERTAINMENT</span><h2>Tacoma Dome</h2><p>Concerts, family shows, sports, expos and major events at the Tacoma Dome.</p><a class="btn secondary" href="https://www.tacomadome.org/events" target="_blank" rel="noopener noreferrer">Browse Tacoma Dome ↗</a></article>
+ </div>
+ <div class="grid two">
+  <div class="card">
+   <div class="head"><div><span class="eyebrow">ADD TO CALENDAR WORKFLOW</span><h2>Add a researched event</h2><p>Enter information from the event organizer's official page. The listing will be sent for review before appearing publicly.</p></div></div>
+   <form id="event-discovery-form">
+    <div class="formgrid">
+     <div class="full"><label for="ed-title">Event name *</label><input id="ed-title" name="event_name" required maxlength="120" placeholder="Official event title"></div>
+     <div><label for="ed-category">Category *</label><select id="ed-category" name="category" required><option value="">Choose category</option><option>Community</option><option>Family & kids</option><option>Music</option><option>Arts & culture</option><option>Sports</option><option>Markets & expos</option><option>Food & drink</option><option>Outdoors & recreation</option><option>Fundraiser</option><option>Other</option></select></div>
+     <div><label for="ed-area">City / area *</label><select id="ed-area" name="area" required><option value="">Choose area</option><option>Tacoma</option><option>Lakewood</option><option>Puyallup</option><option>Gig Harbor</option><option>University Place</option><option>Fife</option><option>Steilacoom</option><option>Spanaway</option><option>Other Pierce County</option></select></div>
+     <div><label for="ed-start">Start date *</label><input id="ed-start" name="start_date" type="date" required></div>
+     <div><label for="ed-end">End date</label><input id="ed-end" name="end_date" type="date"></div>
+     <div><label for="ed-start-time">Start time</label><input id="ed-start-time" name="start_time" type="time"></div>
+     <div><label for="ed-end-time">End time</label><input id="ed-end-time" name="end_time" type="time"></div>
+     <div class="full"><label for="ed-venue">Venue / address *</label><input id="ed-venue" name="venue" required maxlength="180" placeholder="Venue name and street address"></div>
+     <div><label for="ed-cost">Admission / cost</label><input id="ed-cost" name="cost" maxlength="80" placeholder="Free, $10, donation…"></div>
+     <div><label for="ed-url">Official event URL</label><input id="ed-url" name="event_url" type="url" maxlength="500" placeholder="https://organizer-event-page…"></div>
+     <div class="full"><label for="ed-details">Event description / details *</label><textarea id="ed-details" name="details" required maxlength="1800" placeholder="Describe the event, who it is for, registration details and anything attendees should know."></textarea></div>
+     <div class="full"><label style="display:flex;align-items:flex-start;gap:9px;color:var(--text);font-size:12px;letter-spacing:0;text-transform:none"><input id="ed-verified" type="checkbox" required style="width:auto;margin-top:2px"> I verified the date, location and details against a public organizer or official event listing. I understand this event will enter the review queue and will not publish automatically. *</label></div>
+    </div>
+    <div class="actions" style="margin-top:14px"><button class="btn" id="event-discovery-submit" type="submit">＋ Add event to review queue</button><button class="btn secondary" id="event-discovery-reset" type="reset">Clear form</button></div>
+    <div id="event-discovery-form-status" class="statusline" role="status"></div>
+   </form>
+  </div>
+  <aside class="card"><span class="eyebrow">EDITORIAL CHECKLIST</span><h2>Before you add an event</h2><ul style="padding-left:19px;color:var(--muted);font-size:12px;line-height:1.9"><li>Confirm the event is in Tacoma or Pierce County.</li><li>Use the organizer's own event page where possible—not just a search result snippet.</li><li>Verify the exact date, time, venue and city.</li><li>Check whether admission is free, ticketed or registration-only.</li><li>Include an official URL so the Events team can verify it again.</li><li>Check for duplicates already on the public calendar.</li></ul><div class="notice">Submitted events are saved as pending. Open the <a href="../../events-admin.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold);text-decoration:underline">Events Review workspace ↗</a> to approve or reject submissions. Only approved events appear on the public calendar.</div><p class="footnote">The search tool opens live external search results. It does not scrape third-party websites or import unverified listings automatically.</p></aside>
+ </div>
+</section>
 <section class="view" id="view-contributors"><div class="head"><div><span class="eyebrow">PEOPLE</span><h1>Contributors & Remote Hosts</h1><p>Review Remote Host applications and manage production profiles.</p></div></div><div class="grid stats" id="remote-stats"></div><div class="card"><h2>Remote Host Applications</h2><div class="toolbar"><input id="app-search" placeholder="Search applications"><select id="app-filter"><option value="">All statuses</option><option>pending</option><option>in_review</option><option>approved</option><option>rejected</option></select></div><div id="applications-list" class="list"></div></div><div class="card" style="margin-top:14px"><h2>Remote Host Members</h2><div class="toolbar"><input id="member-search" placeholder="Search members"><select id="member-filter"><option value="">All roles</option><option>pending</option><option>crew</option><option>producer</option><option>admin</option><option>suspended</option></select></div><div id="members-list" class="list"></div></div></section>
 <section class="view" id="view-submissions"><div class="head"><div><span class="eyebrow">INBOX</span><h1>Community Submissions</h1><p>Review public ideas, pitches, applications and other submissions.</p></div></div><div class="toolbar"><input id="submission-search" placeholder="Search submissions"><select id="submission-filter"><option value="">All statuses</option><option>pending</option><option>in_review</option><option>approved</option><option>rejected</option><option>published</option></select></div><div id="submissions-list" class="list"></div></section>
 <section class="view" id="view-awards">
@@ -124,8 +171,8 @@ const $=id=>document.getElementById(id), sb=window.TACOMA_SUPABASE;
 if(!sb){const status=$("auth-status");if(status)status.textContent="Supabase client did not load. Refresh and try again.";return;}
 let user=null,isAdmin=false,access={},cache={},activeEditor=null,shows=[],members=[],mediaItems=[],mediaEditingId=null;
  let breakingTimer=null,breakingScanBusy=false,breakingLastScan=null;
-const pages=["overview","announcements","awards","members","shows","segments","episodes","media_library","calendar","contributors","submissions","community","partners","sections","newsroom","ticker","contact","approvals","forecast_desk","tools","settings"];
-const titles={overview:"Overview",announcements:"Member Announcements",awards:"Golden Crow Awards",members:"Member Management",admin:"Main Administrator",shows:"Show Management",segments:"Segment Studio",episodes:"Episode Studio",media_library:"Video & Playlist Library",calendar:"Programming Calendar",contributors:"Contributors & Remote Hosts",submissions:"Community Submissions",community:"Community Moderation",partners:"Community Partners",sections:"Website Sections",newsroom:"Newsroom Manager",ticker:"Home Ticker Manager",contact:"Contact Inbox",approvals:"Editorial & Approvals",forecast_desk:"Forecast Desk",tools:"Existing Production Tools",settings:"Settings & Access",navigation:"Navigation Menu Manager",access:"Role & Page Access"};
+const pages=["overview","announcements","awards","members","shows","segments","episodes","media_library","calendar","event_discovery","contributors","submissions","community","partners","sections","newsroom","ticker","contact","approvals","forecast_desk","tools","settings"];
+const titles={overview:"Overview",announcements:"Member Announcements",awards:"Golden Crow Awards",members:"Member Management",admin:"Main Administrator",shows:"Show Management",segments:"Segment Studio",episodes:"Episode Studio",media_library:"Video & Playlist Library",calendar:"Programming Calendar",event_discovery:"Events Discovery",contributors:"Contributors & Remote Hosts",submissions:"Community Submissions",community:"Community Moderation",partners:"Community Partners",sections:"Website Sections",newsroom:"Newsroom Manager",ticker:"Home Ticker Manager",contact:"Contact Inbox",approvals:"Editorial & Approvals",forecast_desk:"Forecast Desk",tools:"Existing Production Tools",settings:"Settings & Access",navigation:"Navigation Menu Manager",access:"Role & Page Access"};
 const configs={
  communityProfiles:{table:"member_profiles",key:"user_id",page:"community",title:"Member profile",fields:[["display_name","Display name","text"],["username","Username","text"],["bio","Bio","textarea"],["avatar_url","Profile photo URL","url"],["location","Location","text"],["community_type","Member type","select",true,["owner","admin","moderator","member","creator","guest"]],["interests","Interests (comma-separated)","text"],["website_url","Website URL","url"]],order:"display_name"},
  shows:{table:"tn_shows",page:"shows",title:"Show",fields:[["show_key","Key","text",true],["title","Title","text",true],["description","Description","textarea"],["schedule_label","Schedule label","text"],["premiere_at","Premiere date","datetime-local"],["status","Status","select",true,["active","paused","archived"]]],order:"title"},
@@ -160,7 +207,7 @@ async function authenticate(session){
   const rows=Array.isArray(mine.data?.pages)?mine.data.pages:[];
   access=Object.fromEntries(rows.map(x=>[x.page_key,x]));
   if(!isAdmin&&!rows.some(x=>x.can_view)){await sb.auth.signOut();throw new Error("No Mission Control pages have been assigned to this account.");}
-  $("auth-gate").style.display="none";$("shell").hidden=false;$("admin-nav").classList.toggle("hidden",!isAdmin);$("announcements-nav").classList.toggle("hidden",!isAdmin);$("access-nav").classList.toggle("hidden",!isAdmin);$("navigation-nav").classList.toggle("hidden",!isAdmin);$("awards-nav").classList.toggle("hidden",!can("awards","view"));$("members-nav").classList.toggle("hidden",!isAdmin);
+  $("auth-gate").style.display="none";$("shell").hidden=false;$("admin-nav").classList.toggle("hidden",!isAdmin);$("announcements-nav").classList.toggle("hidden",!isAdmin);$("access-nav").classList.toggle("hidden",!isAdmin);$("navigation-nav").classList.toggle("hidden",!isAdmin);$("awards-nav").classList.toggle("hidden",!can("awards","view"));$("members-nav").classList.toggle("hidden",!isAdmin);$("event-discovery-nav").classList.toggle("hidden",!can("event_discovery","view"));
   document.querySelectorAll(".nav[data-view]").forEach(b=>{if(b.dataset.view!=="admin")b.classList.toggle("hidden",!isAdmin&&!can(b.dataset.view,"view"));});
   document.querySelector('[data-create="newsroom"]')?.classList.toggle("hidden",!can("newsroom","create"));
   setText("user-label",user.email||"Production account");setText("system-status",isAdmin?"Main Administrator":"Staff session active");
@@ -182,7 +229,7 @@ function cardStats(items){return '<div class="card"><div class="statlabel">'+esc
 async function safeLoad(id,fn){try{await fn();}catch(e){$(id).innerHTML=empty("Unable to load records: "+e.message);}}
 async function loadView(name){
  if(!user)return;
- const loaders={members:loadMemberManagement,announcements:loadAnnouncements,forecast_desk:loadForecastDesk,overview:loadOverview,awards:loadGoldenCrowAwards,admin:loadAdmin,access:loadAccess,navigation:loadNavigationManager,shows:loadShows,segments:loadSegments,episodes:loadEpisodes,media_library:loadMediaLibrary,calendar:loadCalendar,contributors:loadContributors,submissions:loadSubmissions,community:loadModeration,partners:loadPartners,sections:loadSections,newsroom:loadNewsroom,ticker:loadTicker,contact:loadContact,approvals:loadApprovals,settings:async()=>{},tools:async()=>{}};
+ const loaders={members:loadMemberManagement,announcements:loadAnnouncements,forecast_desk:loadForecastDesk,overview:loadOverview,awards:loadGoldenCrowAwards,admin:loadAdmin,access:loadAccess,navigation:loadNavigationManager,shows:loadShows,segments:loadSegments,episodes:loadEpisodes,media_library:loadMediaLibrary,calendar:loadCalendar,event_discovery:loadEventDiscovery,contributors:loadContributors,submissions:loadSubmissions,community:loadModeration,partners:loadPartners,sections:loadSections,newsroom:loadNewsroom,ticker:loadTicker,contact:loadContact,approvals:loadApprovals,settings:async()=>{},tools:async()=>{}};
  if(loaders[name]){try{await loaders[name]();}catch(err){const section=$("view-"+name);const target=section?.querySelector(".list")||section?.querySelector(".grid")||section;if(target)target.innerHTML=empty("Could not load this workspace: "+(err.message||"Unknown error"));}}
 }
 const announcementTemplates={
@@ -895,6 +942,62 @@ $("forecast-uploads").addEventListener("click",async e=>{
 $("forecast-refresh").addEventListener("click",()=>loadForecastDesk().catch(err=>{$("forecast-episodes").innerHTML=empty("Forecast Desk could not refresh: "+err.message);}));
 
 async function loadCalendar(){const [items,s,e]=await Promise.all([query("tn_production_calendar","starts_at"),query("tn_shows","title"),query("tn_production_episodes","created_at")]);cache.episodes=e;$("calendar-list").innerHTML=items.map(x=>row(x.title,date(x.starts_at)+" · "+(s.find(z=>z.id===x.show_id)?.title||"No show"),x.status,editButton("calendar",x.id))).join("")||empty("No calendar events scheduled.");}
+
+const eventSearchSources={
+ all:"(site:visitpiercecounty.com/events OR site:parkstacoma.gov/events OR site:piercecountywa.gov OR site:tacomadome.org/events OR site:eventbrite.com) ",
+ visit:"site:visitpiercecounty.com/events ",
+ parks:"site:parkstacoma.gov/events ",
+ county:"site:piercecountywa.gov ",
+ dome:"site:tacomadome.org/events ",
+ ticket:"(site:eventbrite.com OR site:ticketmaster.com OR site:seatgeek.com) "
+};
+function loadEventDiscovery(){
+ const statusEl=$("event-discovery-search-status");
+ if(statusEl)statusEl.textContent="Ready to search public event calendars and add verified events to the review queue.";
+}
+$("event-discovery-search")?.addEventListener("submit",e=>{
+ e.preventDefault();
+ const q=$("event-discovery-query").value.trim(),area=$("event-discovery-area").value,source=$("event-discovery-source").value,period=$("event-discovery-period").value;
+ const time=period==="weekend"?"this weekend":period==="month"?"next 30 days":period==="year"?"2027":"upcoming next 12 months";
+ const query=(eventSearchSources[source]||eventSearchSources.all)+"\""+area+"\" events "+(q?q+" ":"")+time+" Tacoma Pierce County Washington";
+ const url="https://www.google.com/search?q="+encodeURIComponent(query);
+ window.open(url,"_blank","noopener,noreferrer");
+ msg("event-discovery-search-status","Search opened in a new tab for "+area+" · "+time+". Verify each event on its official organizer page before adding it.");
+});
+$("event-discovery-clear")?.addEventListener("click",()=>{
+ $("event-discovery-query").value="";$("event-discovery-area").value="Pierce County, Washington";$("event-discovery-source").value="all";$("event-discovery-period").value="upcoming";
+ msg("event-discovery-search-status","Search filters cleared.");
+});
+$("event-discovery-form")?.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!user||!can("event_discovery","create")){msg("event-discovery-form-status","Your Mission Control role does not have permission to add event submissions.");return;}
+ const form=e.currentTarget;if(!form.reportValidity())return;
+ const get=id=>$(id).value.trim();
+ const eventUrl=get("ed-url");
+ if(eventUrl){try{const u=new URL(eventUrl);if(!["http:","https:"].includes(u.protocol))throw new Error();}catch(_){msg("event-discovery-form-status","Enter a valid official event URL beginning with https:// or http://.");return;}}
+ const start=get("ed-start"),end=get("ed-end");
+ if(end&&end<start){msg("event-discovery-form-status","The event end date cannot be earlier than the start date.");return;}
+ const payload={
+  event_name:get("ed-title"),category:get("ed-category"),area:get("ed-area"),
+  start_date:start,end_date:end||null,start_time:get("ed-start-time")||null,end_time:get("ed-end-time")||null,
+  venue:get("ed-venue"),cost:get("ed-cost")||null,event_url:eventUrl||null,details:get("ed-details"),
+  submitter_name:user.email||"Tacoma Nights Mission Control",submitter_email:user.email,
+  permission_confirmed:true
+ };
+ const button=$("event-discovery-submit");button.disabled=true;button.textContent="Adding to review queue…";
+ msg("event-discovery-form-status","Submitting verified event details…");
+ try{
+  const {data,error}=await sb.from("tn_event_submissions").insert(payload).select("id").maybeSingle();
+  if(error)throw error;
+  form.reset();
+  msg("event-discovery-form-status","Event added successfully to the pending review queue. It will not appear publicly until approved. Open Events Review to publish it after final verification.");
+  const link=document.createElement("a");link.href="../../events-admin.html";link.target="_blank";link.rel="noopener noreferrer";link.textContent=" Open Events Review ↗";link.style.color="var(--gold)";$("event-discovery-form-status").appendChild(link);
+ }catch(err){
+  console.error("Mission Control event submission:",err);
+  msg("event-discovery-form-status","Could not add this event: "+(err.message||"The event submission service is unavailable."));
+ }finally{button.disabled=false;button.textContent="＋ Add event to review queue";}
+});
+
 function editButton(kind,id){return can(kind==="shows"?"shows":kind==="segments"?"segments":kind==="episodes"?"episodes":kind,"update")?'<button class="btn secondary" data-edit="'+kind+'" data-id="'+esc(id)+'">Edit</button>':"";}
 function openEditor(kind,id=null){
  const cfg=configs[kind];if(!cfg)return;const record=id?(cache[kind]||[]).find(x=>(x[cfg.key||"id"]??x.id)===id):null;
