@@ -117,3 +117,40 @@
   .trailer-controls{padding-bottom:max(17px,env(safe-area-inset-bottom))}
   .chapter-nav{bottom:185px}
 }
+
+
+/* Season 2 cast, guest and episode preview sections */
+.season-cast,.episode-preview{padding-top:clamp(65px,8vw,105px);padding-bottom:clamp(65px,8vw,105px)}
+.season-cast{border-top:1px solid #ffffff18}
+.cast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cast-card{overflow:hidden;border:1px solid #ffffff25;background:linear-gradient(145deg,#1a241d,#0d130f)}
+.cast-art{height:175px;display:flex;flex-direction:column;justify-content:space-between;padding:20px;background:radial-gradient(circle at 75% 25%,#9a7041 0,#344331 30%,#111a13 72%);color:#f0d5a1}
+.cast-art span{font-size:.58rem;font-weight:900;letter-spacing:.2em}
+.cast-art b{font:900 4.5rem/.8 "Barlow Condensed",sans-serif;opacity:.9}
+.guest-art{background:radial-gradient(circle at 70% 25%,#7b4350,#34232a 48%,#111312 82%)}
+.community-art{background:radial-gradient(circle at 70% 25%,#64766b,#283c31 48%,#101612 82%)}
+.cast-copy{padding:23px}.cast-copy h3{margin:14px 0 9px;font:800 1.9rem/1 "Barlow Condensed",sans-serif;text-transform:uppercase}.cast-copy p{margin:0;color:#b9c3b8;font-size:.83rem;line-height:1.75}
+.lineup-disclaimer{margin:22px 0 0;color:#9da99e;font-size:.7rem;line-height:1.7}
+.guest-invite{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:30px;padding:27px;border:1px solid #d5b47a55;background:linear-gradient(110deg,#1b281f,#101612)}
+.guest-invite h3{margin:0;font:900 clamp(2rem,4vw,3.5rem)/.9 "Barlow Condensed",sans-serif}
+.guest-invite p:not(.eyebrow){margin:10px 0 0;color:#b9c3b8;font-size:.83rem}
+.guest-invite a,.lineup-actions a,.premiere-live-link{display:inline-flex;align-items:center;justify-content:center;padding:13px 17px;background:var(--gold);color:#10130f;text-decoration:none;font-size:.65rem;font-weight:900;letter-spacing:.12em;white-space:nowrap}
+.episode-preview{border-top:1px solid #ffffff18}
+.episode-key{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-block:1px solid #ffffff25;color:#c5cfc4;font-size:.59rem;font-weight:900;letter-spacing:.13em}
+.episode-key>span:first-child{color:var(--gold)}
+.key-dot{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--gold)}
+.episode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.episode-card{min-height:190px;padding:19px;border:1px solid #ffffff20;background:linear-gradient(145deg,#1a231c,#101612)}
+.episode-card>span{display:flex;justify-content:space-between;color:var(--gold);font:900 1.35rem "Barlow Condensed",sans-serif}
+.episode-card>span b{font:800 .62rem "DM Sans",sans-serif;letter-spacing:.1em}
+.episode-card small{display:block;margin-top:22px;color:#a9b7a8;font-size:.53rem;font-weight:900;letter-spacing:.12em}
+.episode-card h3{margin:8px 0;font:800 1.65rem/.95 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.episode-card p{margin:0;color:#b8c1b7;font-size:.75rem;line-height:1.6}
+.episode-finale{border-color:#d5b47a88;background:linear-gradient(145deg,#332a1d,#151a14)}
+.lineup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.lineup-actions a{border:1px solid #d5b47a88}
+.premiere-live-link{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:900px){.episode-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.cast-grid{grid-template-columns:1fr}.cast-art{height:145px}.guest-invite{align-items:flex-start;flex-direction:column}.guest-invite a{width:100%}.episode-grid{grid-template-columns:repeat(2,1fr)}.episode-card{min-height:185px;padding:15px}.episode-key{font-size:.5rem}}
+@media(max-width:390px){.episode-grid{grid-template-columns:1fr}}
