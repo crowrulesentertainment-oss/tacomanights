@@ -14,9 +14,9 @@
 <style>
 :root{--ev-bg:#08090d;--ev-panel:#121722;--ev-panel2:#0d1118;--ev-red:#a51f39;--ev-hot:#e04d68;--ev-gold:#d3b276;--ev-white:#f7f6f3;--ev-muted:#aab2bf;--ev-line:#ffffff22}
 body{background:var(--ev-bg);color:var(--ev-white);font-family:"DM Sans",sans-serif}
-.events-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(65px,9vw,115px) 0 72px;background:#090b10}
-.events-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#05060bf2,#08090db8 62%,#08090d55),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85") center 48%/cover}
-.events-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#08090d,transparent 48%),linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff06 1px,transparent 1px);background-size:auto,82px 82px,82px 82px}
+.events-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,10vw,132px) 0 82px;min-height:470px;display:flex;align-items:center;background:#090b10;border-bottom:1px solid #ffffff20}
+.events-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(4,7,13,.96) 0%,rgba(5,9,16,.82) 48%,rgba(5,9,16,.48) 100%),url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400") center 46%/cover no-repeat;transform:scale(1.015)}
+.events-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#08090d 0%,rgba(8,9,13,.1) 42%,rgba(8,9,13,.12) 100%),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),radial-gradient(ellipse at 78% 35%,rgba(211,178,118,.15),transparent 42%);background-size:auto,82px 82px,82px 82px,auto}
 .ev-wrap{width:min(1240px,calc(100% - 36px));margin:auto}
 .ev-eyebrow{color:var(--ev-gold);font-size:.67rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
 .events-hero h1{font:900 clamp(4rem,10vw,8.5rem)/.78 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:18px 0 24px}
@@ -77,9 +77,9 @@ body{background:var(--ev-bg);color:var(--ev-white);font-family:"DM Sans",sans-se
 <body>
 <main>
 <section class="events-hero"><div class="ev-wrap">
-<p class="ev-eyebrow">Tacoma · Pierce County · South Sound</p>
+<p class="ev-eyebrow">TACOMA, WASHINGTON · PIERCE COUNTY · THE 253</p>
 <h1>WHAT'S HAPPENING<br><span>AROUND THE 253?</span></h1>
-<p>Concerts, community gatherings, sports, markets, arts, family activities and local happenings. Find something to do, share something worth knowing, and help keep the South Sound connected.</p>
+<p>From waterfront festivals and neighborhood markets to live music, arts, sports and family-friendly gatherings, discover what’s happening across Tacoma and the South Sound. Find your next experience, share an event, and stay connected to the people and places that make the 253 special.</p>
 <div class="ev-actions"><a class="ev-btn" href="#event-list">Explore upcoming events ↓</a><a class="ev-btn secondary" href="#submit-event">Submit an event +</a><a class="ev-btn secondary" id="eventAdminLink" href="events-admin.html" hidden>Event review ↗</a></div>
 </div></section>
 <section class="ev-section" id="event-list"><div class="ev-wrap">
