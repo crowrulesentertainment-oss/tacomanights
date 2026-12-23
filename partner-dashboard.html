@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b11">
-<meta name="description" content="Private partner account analytics for Tacoma Nights community organizations.">
+<meta name="description" content="Private partner account analytics for Tacoma Nights community organizations."><meta name="robots" content="noindex,nofollow">
 <title>Partner Dashboard | Tacoma Nights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -128,7 +128,7 @@ async function init(){
 document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>loadAnalytics(+b.dataset.days)));
 $("refreshMetrics").addEventListener("click",()=>loadAnalytics(currentDays));
 $("signOut").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){showError(error.message);return;}location.replace("membership.html?mode=partner&view=login");});
-db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")location.replace("membership.html?mode=partner&view=login");});
+if(db)db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")location.replace("membership.html?mode=partner&view=login");});
 init();
 })();
 </script>
