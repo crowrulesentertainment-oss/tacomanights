@@ -20,8 +20,8 @@
   const defaultGroups = [
     ['Watch', [['Episode Archive','episodes.html'],['Live Center','live.html'],['Newsroom','newsroom.html']]],
     ['Programming', [['Weekly Schedule','schedule.html'],['All Segments','segments.html'],['People’s Perspective','segments/peoples-perspective.html'],['Teenager Perspective','segments/teenager-perspective.html'],['Cool Perspective','segments/cool-perspective.html'],['Weekly Lineup','segments/weekly-lineup.html']]],
-    ['Community', [['Community Hub','community.html'],['Events Around the 253','events.html'],['Crew & Admins','crew.html'],['Community Impact','community-impact.html'],['Community Partners','partners.html'],['Local Marketplace','service-marketplace.html'],['Community Resources','governance-resource-exchange.html'],['Joint Projects','governance-joint-projects.html'],['Public Accountability','governance-transparency.html'],['Community Participation','governance-participation.html']]],
-    ['Get Involved', [['Share Your Story','community.html'],['Become a Remote Host','production/remote-host/application.html'],['Volunteer Center','volunteer-center.html'],['Volunteer Training','volunteer-training.html'],['Leadership Pathways','volunteer-pathways.html'],['Volunteer Network','volunteer-network.html'],['Partner Portal','partner-portal.html'],['Partner Invitation','partner-invite.html']]],
+    ['Community', [['Community Hub','community.html'],['Events Around the 253','events.html'],['Crew & Admins','crew.html'],['Community Impact','community-impact.html'],['Community Partners','partners.html'],['Community Resources','governance-resource-exchange.html'],['Joint Projects','governance-joint-projects.html'],['Public Accountability','governance-transparency.html'],['Community Participation','governance-participation.html']]],
+    ['Get Involved', [['Share Your Story','community.html'],['Become a Remote Host','production/remote-host/application.html'],['Volunteer Center','volunteer-center.html'],['Volunteer Training','volunteer-training.html'],['Leadership Pathways','volunteer-pathways.html'],['Volunteer Network','volunteer-network.html'],['Service Marketplace','service-marketplace.html'],['Partner Portal','partner-portal.html'],['Partner Invitation','partner-invite.html']]],
     ['About', [['About Tacoma Nights','about.html'],['Contact Us','contact.html'],['Email CrowRules','mailto:crowrulesentertainment@gmail.com']]]
   ];
   let groups = defaultGroups;
@@ -180,7 +180,7 @@
       const {data,error}=await db.from('tn_public_navigation_items').select('group_name,label,url,sort_order,is_enabled').eq('is_enabled',true).order('sort_order',{ascending:true});
       if(error || !data) return;
       const grouped=new Map();
-      data.forEach(item=>{ const groupName=String(item.group_name||'').trim(); const label=String(item.label||'').trim(); if(!groupName||!label||!item.url) return; if(!grouped.has(groupName)) grouped.set(groupName,[]); grouped.get(groupName).push([label,item.url]); });
+      data.forEach(item=>{ let groupName=String(item.group_name||'').trim(); const label=String(item.label||'').trim(); if(!groupName||!label||!item.url) return; if(String(item.url).split('?')[0].endsWith('service-marketplace.html')) groupName='Get Involved'; if(!grouped.has(groupName)) grouped.set(groupName,[]); grouped.get(groupName).push([label,item.url]); });
       groups=[...grouped.entries()];
       const community=groups.find(([name])=>name.toLowerCase()==='community');
       if(community && !community[1].some(([,href])=>href==='events.html')) community[1].splice(1,0,['Events Around the 253','events.html']);
