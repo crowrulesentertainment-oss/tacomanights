@@ -39,10 +39,11 @@
       .then(({error})=>{if(error)console.warn("Partner marketplace analytics:",error.message);})
       .catch(error=>console.warn("Partner marketplace analytics:",error));
   }
+  const seenMarketplacePartnerViews=new Set();
   function observeMarketplacePartnerCards(){
     const host=$("partners-list");if(!host)return;
-    const cards=[...host.querySelectorAll("[data-partner-id]")];
-    const record=card=>{const id=card.dataset.partnerId;if(id)trackPartnerAnalytics(id,"directory_view");};
+    const cards=[...host.querySelectorAll("[data-partner-id]")].filter(card=>!seenMarketplacePartnerViews.has(card.dataset.partnerId));
+    const record=card=>{const id=card.dataset.partnerId;if(!id||seenMarketplacePartnerViews.has(id))return;seenMarketplacePartnerViews.add(id);trackPartnerAnalytics(id,"directory_view");};
     if(!("IntersectionObserver" in window)){cards.forEach(record);return;}
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){record(entry.target);observer.unobserve(entry.target);}}),{threshold:.35});
     cards.forEach(card=>observer.observe(card));
