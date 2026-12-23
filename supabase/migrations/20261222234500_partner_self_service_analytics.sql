@@ -176,3 +176,24 @@ end;
 $$;
 revoke all on function public.tn_get_my_partner_analytics(integer) from public,anon;
 grant execute on function public.tn_get_my_partner_analytics(integer) to authenticated;
+
+-- Ensure the verified organization creator is always represented as its owner.
+-- This keeps organization-scoped analytics and marketplace access tied to membership rows.
+create or replace function private.assign_organization_creator_owner()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  insert into public.organization_members(organization_id,user_id,role,status,joined_at)
+  values (new.id,new.created_by,'owner','active',now())
+  on conflict (organization_id,user_id) do nothing;
+  return new;
+end;
+$$;
+revoke all on function private.assign_organization_creator_owner() from public,anon,authenticated;
+drop trigger if exists community_organization_assign_creator_owner on public.community_organizations;
+create trigger community_organization_assign_creator_owner
+after insert on public.community_organizations
+for each row execute function private.assign_organization_creator_owner();
