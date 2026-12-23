@@ -95,14 +95,15 @@
           </div></div>
           <div class="bd-field"><label for="tnLocation">City / community</label><input id="tnLocation" name="location" maxlength="120" placeholder="Tacoma, Lakewood, Puyallup..."></div>
           <div class="bd-field"><label for="tnOrganization">Organization / business (optional)</label><input id="tnOrganization" name="organization" maxlength="160" placeholder="Name, if applicable"></div>
+          <div class="bd-field full"><label for="tnHost">Which segment host or crew member is this suggestion for? *</label><select id="tnHost" name="target_host" required><option value="">Choose a host or crew member</option><option value="Jonathan Riehle — People’s Perspective">Jonathan Riehle — People’s Perspective</option><option value="Triton Peterson — Teenager Perspective">Triton Peterson — Teenager Perspective</option><option value="JonCool123 — Cool Perspective">JonCool123 — Cool Perspective</option><option value="Kenneth WarnerShook — Weekly Lineup">Kenneth WarnerShook — Weekly Lineup</option><option value="Tacoma Nights team — General suggestion">Tacoma Nights team — General suggestion / not sure</option></select></div>
           <div class="bd-field full"><label for="tnSubject">Subject *</label><input id="tnSubject" name="subject" required maxlength="180" placeholder="Give your message a short title"></div>
-          <div class="bd-field full"><label for="tnDetails">Tell us more *</label><textarea id="tnDetails" name="details" required maxlength="4000" placeholder="What should our team know? Include the who, what, where, when and why if relevant."></textarea></div>
+          <div class="bd-field full"><label for="tnDetails">Tell us more *</label><textarea id="tnDetails" name="details" required maxlength="4000" placeholder="Describe your suggestion or idea. What would you like this host or crew member to consider? Include the who, what, where, when and why if relevant. The host may choose to use it, adapt it, or pass on it."></textarea></div>
           <div class="bd-field full"><label for="tnLinks">Helpful website or social link (optional)</label><input id="tnLinks" name="links" type="url" maxlength="500" placeholder="https://..."></div>
           <div class="bd-field full"><span class="bd-legend">Follow-up permission</span><div class="bd-options">
             <label><input type="checkbox" name="permission" value="Okay to contact me about this submission"> You may contact me about this submission</label>
             <label><input type="checkbox" name="permission" value="Okay to keep my information for future Tacoma Nights opportunities"> You may contact me about future Tacoma Nights opportunities</label>
           </div></div>
-          <div class="bd-submit-row"><button class="bd-submit" type="submit">SEND TO THE TACOMA NIGHTS TEAM ↗</button><span class="bd-privacy">Submissions are reviewed by the Tacoma Nights team. Sending an idea or inquiry does not guarantee coverage, publication, participation or a partnership. Please do not include confidential or sensitive personal information.</span></div>
+          <div class="bd-submit-row"><button class="bd-submit" type="submit">SEND TO THE TACOMA NIGHTS TEAM ↗</button><span class="bd-privacy">Your suggestion will be routed to the selected host or crew member for consideration. They may use it, adapt it, or decide not to use it. Submission does not guarantee coverage, publication, participation or a response. Please do not include confidential or sensitive personal information.</span></div>
           <p class="bd-status" id="tnStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -166,6 +167,9 @@
             metadata: {
               program: 'Tacoma Nights',
               interests,
+              target_host: String(data.get("target_host") || "Tacoma Nights team — General suggestion").trim(),
+              host_routing_status: "needs_review",
+              suggestion_use_notice: "Suggestions are shared with the selected host or crew member for consideration; use is not guaranteed.",
               location: String(data.get('location') || '').trim(),
               organization: String(data.get('organization') || '').trim(),
               links: String(data.get('links') || '').trim(),
@@ -176,7 +180,7 @@
           });
           if (error) throw error;
           tnForm.reset();
-          statusEl.textContent = 'Thank you — your message has been sent to the Tacoma Nights team. We will review it and follow up if needed.';
+          statusEl.textContent = 'Thank you — your suggestion has been submitted for the selected host or crew member to review. They may use it, adapt it, or decide not to use it.';
         } catch (error) {
           console.error('Tacoma Nights community submission failed:', error);
           statusEl.textContent = 'We could not send your message right now. Please try again later or email crowrulesentertainment@gmail.com.';
