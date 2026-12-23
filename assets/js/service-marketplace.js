@@ -92,6 +92,7 @@
     $("discover-list").querySelectorAll("[data-respond]").forEach(b=>b.addEventListener("click",()=>respondNeed(b.dataset.respond)));
     document.querySelectorAll("[data-login]").forEach(b=>b.addEventListener("click",login));
     bindBookmarks();
+    $("discover-list").querySelectorAll("[data-message-org]").forEach(b=>b.addEventListener("click",()=>{tab("messages");$("message-org").value=b.dataset.messageOrg;startMarketConversation(user.id);}));
     renderSaved(); renderMatches();
   }
   async function applyOpportunity(id) {
