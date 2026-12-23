@@ -55,6 +55,19 @@
     impacts.forEach(x=>discovery.push({...x,_type:"impact",_category:"impact"}));
     orgs.forEach(x=>discovery.push({...x,_type:"organization",_category:x.organization_type}));
     const filtered=discovery.filter(matchesFilters);
+    const urgencyRank={urgent:0,high:1,normal:2,low:3};
+    const sortMode=$("sort-listings")?.value||"recent";
+    filtered.sort((a,b)=>{
+      if(sortMode==="az") return String(a.title||a.name||"").localeCompare(String(b.title||b.name||""));
+      if(sortMode==="urgency") return (urgencyRank[a.urgency]??4)-(urgencyRank[b.urgency]??4) || new Date(b.created_at||0)-new Date(a.created_at||0);
+      if(sortMode==="deadline") {
+        const da=new Date(a.needed_by||a.starts_at||"9999-12-31").getTime(), dbb=new Date(b.needed_by||b.starts_at||"9999-12-31").getTime();
+        return da-dbb || new Date(b.created_at||0)-new Date(a.created_at||0);
+      }
+      return new Date(b.created_at||0)-new Date(a.created_at||0);
+    });
+    const count=$("discover-count");
+    if(count) count.textContent=filtered.length+" matching listings · "+discovery.length+" total across the marketplace";
     $("discover-list").innerHTML=filtered.map(x=>{
       const actions=x._type==="volunteer"
         ? (user?'<button class="market-btn primary" data-apply="'+esc(x.id)+'">APPLY TO HELP</button>':'<button class="market-btn" data-login> SIGN IN TO APPLY </button>')
@@ -116,6 +129,8 @@
   document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();tab(a.dataset.jump);document.querySelector('[data-panel="'+a.dataset.jump+'"]')?.scrollIntoView({behavior:"smooth",block:"start"});}));
   ["search","region","category"].forEach(id=>$(id).addEventListener("input",render));
   $("clear-filters").addEventListener("click",()=>{$("search").value="";$("region").value="";$("category").value="";render();});
+  $("sort-listings")?.addEventListener("change",render);
+  ["search","region","category"].forEach(id=>$(id)?.addEventListener(id==="search"?"input":"change",render));
   $("search").insertAdjacentHTML("afterend",'<button class="market-btn market-save-search" id="save-current-search" type="button">SAVE THIS SEARCH + ALERT</button>');
   $("save-current-search").addEventListener("click",saveCurrentSearch);
 
