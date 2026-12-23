@@ -729,6 +729,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:560px){.newyear-layout{width:calc(100% - 30px)}.newyear-live{font-size:.48rem;letter-spacing:.08em;padding:7px 9px}.newyear-copy h1{font-size:clamp(2.8rem,11.7vw,4rem)!important;line-height:.88!important;margin:12px 0!important}.newyear-copy>p:not(.eyebrow){font-size:.82rem;line-height:1.52}.newyear-details{font-size:.49rem;gap:7px 9px;margin-top:11px}.newyear-copy .actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:13px!important}.newyear-copy .actions .btn{width:100%;min-height:42px}.newyear-note{font-size:.62rem!important;margin-top:8px!important}.newyear-visual{min-height:145px}}
 
 
+
+/* Live fan counts on the five homepage feature cards */
+.segment-fan-count{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:6px 9px;border:1px solid #d3b27666;background:#08090db8;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.09em}
+.segment-fan-count .fan-count-value{color:#fff;font:800 1rem "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.segment-fan-count .fan-count-label{color:var(--gold)}
+.segment-card .segment-link{padding-top:12px}
+@media(max-width:560px){.segment-fan-count{margin-top:9px}}
 </style>
 </head>
 <body>
@@ -1618,11 +1625,11 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
 <article class="schedule-card reveal"><p class="eyebrow">SATURDAY AFTERNOON</p><h3>BACK DECK LIVE</h3><div class="schedule-time">3:00 PM</div><p>Relaxed live conversations and community connections. Check announcements for special programming.</p><a class="btn ghost" href="schedule.html">Full schedule ↗</a></article>
 </div><p class="schedule-foot">Programming dates and times may change. Check the official schedule and announcements before each broadcast.</p></div></section>
 <section class="section dark" id="segments" aria-labelledby="segments-title"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Five recurring features</p><h2 id="segments-title">FIVE PERSPECTIVES.<br>COUNTLESS STORIES.</h2></div><p>Five distinct features bring community voices, youth perspectives, culture, sports and local weather into the conversation across Tacoma, Pierce County and the South Sound.</p></div><div class="segment-grid">
-<a class="segment-card reveal" href="segments/peoples-perspective.html" aria-label="Explore The People's Perspective"><span class="num">SEGMENT 01 · COMMUNITY VOICES</span><h3>THE PEOPLE'S PERSPECTIVE</h3><p>Real people. Real opinions. Street interviews, local experiences and community voices across the 253.</p><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
-<a class="segment-card reveal" href="segments/teenager-perspective.html" aria-label="Explore The Teenager Perspective"><span class="num">SEGMENT 02 · YOUTH VOICES</span><h3>THE TEENAGER PERSPECTIVE</h3><p>A platform for young voices discussing school, friendships, technology, culture and the future.</p><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
-<a class="segment-card reveal" href="segments/cool-perspective.html" aria-label="Explore The Cool Perspective"><span class="num">SEGMENT 03 · CULTURE & ENTERTAINMENT</span><h3>THE COOL PERSPECTIVE</h3><p>A fresh, entertaining look at trends, creativity, pop culture, music and what's happening around us.</p><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
-<a class="segment-card reveal" href="segments/weekly-lineup.html" aria-label="Explore The Weekly Lineup"><span class="num">SEGMENT 04 · LOCAL HAPPENINGS</span><h3>THE WEEKLY LINEUP</h3><p>Your weekly sports rundown: scores, matchups, Seattle teams and the stories shaping the local sports conversation.</p><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
-<a class="segment-card reveal" href="./segments/forecast-of-the-week.html" aria-label="Explore Forecast of the Week"><span class="num">SEGMENT 05 · WEATHER</span><h3>FORECAST OF THE WEEK</h3><p>Your look ahead at local weather, changing conditions and the weekly outlook for Tacoma, Pierce County and the South Sound.</p><span class="segment-link">EXPLORE THE FORECAST ↗</span></a>
+<a class="segment-card reveal" href="segments/peoples-perspective.html" aria-label="Explore The People's Perspective"><span class="num">SEGMENT 01 · COMMUNITY VOICES</span><h3>THE PEOPLE'S PERSPECTIVE</h3><p>Real people. Real opinions. Street interviews, local experiences and community voices across the 253.</p><span class="segment-fan-count" data-segment-fans="peoples-perspective" aria-live="polite"><span class="fan-count-value">—</span><span class="fan-count-label"> FANS</span></span><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
+<a class="segment-card reveal" href="segments/teenager-perspective.html" aria-label="Explore The Teenager Perspective"><span class="num">SEGMENT 02 · YOUTH VOICES</span><h3>THE TEENAGER PERSPECTIVE</h3><p>A platform for young voices discussing school, friendships, technology, culture and the future.</p><span class="segment-fan-count" data-segment-fans="teenager-perspective" aria-live="polite"><span class="fan-count-value">—</span><span class="fan-count-label"> FANS</span></span><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
+<a class="segment-card reveal" href="segments/cool-perspective.html" aria-label="Explore The Cool Perspective"><span class="num">SEGMENT 03 · CULTURE & ENTERTAINMENT</span><h3>THE COOL PERSPECTIVE</h3><p>A fresh, entertaining look at trends, creativity, pop culture, music and what's happening around us.</p><span class="segment-fan-count" data-segment-fans="cool-perspective" aria-live="polite"><span class="fan-count-value">—</span><span class="fan-count-label"> FANS</span></span><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
+<a class="segment-card reveal" href="segments/weekly-lineup.html" aria-label="Explore The Weekly Lineup"><span class="num">SEGMENT 04 · LOCAL HAPPENINGS</span><h3>THE WEEKLY LINEUP</h3><p>Your weekly sports rundown: scores, matchups, Seattle teams and the stories shaping the local sports conversation.</p><span class="segment-fan-count" data-segment-fans="weekly-lineup" aria-live="polite"><span class="fan-count-value">—</span><span class="fan-count-label"> FANS</span></span><span class="segment-link">DISCOVER THE SEGMENT ↗</span></a>
+<a class="segment-card reveal" href="./segments/forecast-of-the-week.html" aria-label="Explore Forecast of the Week"><span class="num">SEGMENT 05 · WEATHER</span><h3>FORECAST OF THE WEEK</h3><p>Your look ahead at local weather, changing conditions and the weekly outlook for Tacoma, Pierce County and the South Sound.</p><span class="segment-fan-count" data-segment-fans="forecast-of-the-week" aria-live="polite"><span class="fan-count-value">—</span><span class="fan-count-label"> FANS</span></span><span class="segment-link">EXPLORE THE FORECAST ↗</span></a>
 </div></div></section>
 <section class="section region" id="region"><div class="wrap region-grid"><div class="reveal"><p class="eyebrow">Our home. Our community.</p><h2>THE 253 IS BIGGER THAN ONE CITY.</h2><p>We want to discover the people, places, neighborhoods and experiences that make the South Sound special. Tacoma is our home base; Pierce County and the wider South Sound are part of our story.</p><p>Our editorial promise: the 253 is our primary focus. We welcome stories from beyond the region when they connect to our community or broaden the conversation.</p></div><div class="region-panel reveal"><strong>253</strong><p>TACOMA · PIERCE COUNTY · SOUTH SOUND</p><div class="region-points"><div><b>LOCAL</b><span>Our home base</span></div><div><b>OPEN</b><span>Every voice matters</span></div><div><b>GLOBAL</b><span>Our wider audience</span></div></div></div></div></section>
 <section class="section" id="community"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Your place in the story</p><h2>THIS COMMUNITY<br>ISN'T JUST WATCHING.</h2></div><p>We want people to participate, contribute and help shape what Tacoma Nights becomes.</p></div><div class="community-grid">
@@ -1664,6 +1671,37 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();roo
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-client.js"></script>
+
+<script>
+/* Live aggregate fan counts for each recurring Tacoma Nights feature. */
+(()=> {
+  const keys=['peoples-perspective','teenager-perspective','cool-perspective','weekly-lineup','forecast-of-the-week'];
+  const nodes=new Map(keys.map(key=>[key,document.querySelector('[data-segment-fans="'+key+'"]')]));
+  const paint=(key,value)=>{
+    const node=nodes.get(key); if(!node)return;
+    const target=node.querySelector('.fan-count-value');
+    if(target)target.textContent=Number.isFinite(Number(value))?Number(value).toLocaleString('en-US'):'—';
+  };
+  const paintUnavailable=()=>keys.forEach(key=>{const node=nodes.get(key);if(node){const target=node.querySelector('.fan-count-value');if(target)target.textContent='—';node.setAttribute('title','Live fan count is temporarily unavailable');}});
+  const client=window.TACOMA_SUPABASE;
+  if(!client||typeof client.from!=='function'){paintUnavailable();return;}
+  const load=async()=>{
+    try{
+      const {data,error}=await client.from('tn_segment_fan_counts').select('segment_key,fan_count').in('segment_key',keys);
+      if(error)throw error;
+      keys.forEach(key=>paint(key,0));
+      (data||[]).forEach(row=>{if(nodes.has(row.segment_key))paint(row.segment_key,row.fan_count)});
+    }catch(error){console.warn('Homepage segment fan counts unavailable:',error);paintUnavailable();}
+  };
+  load();
+  if(typeof client.channel==='function'){
+    client.channel('home-segment-fan-counts')
+      .on('postgres_changes',{event:'*',schema:'public',table:'tn_segment_fans'},load)
+      .subscribe();
+  }
+})();
+</script>
+
 
 <script src="assets/js/youtube-subscribers.js" defer></script>
 <script src="assets/js/home-ticker.js" defer></script>
