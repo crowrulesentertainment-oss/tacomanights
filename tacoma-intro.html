@@ -168,7 +168,11 @@ const mark=document.getElementById("sceneNumber"),flare=document.getElementById(
 const shot=document.getElementById("shot"),copy=document.getElementById("copy");
 const brand=document.getElementById("brandReveal"),present=document.getElementById("presentCard"),end=document.getElementById("endFade");
 const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle"),photoCredit=document.getElementById("photoCredit");
-let active=-1,playing=false,finished=false,raf=0,sceneTimer=0;\nconst startButton=document.getElementById("startButton"),musicState=document.getElementById("musicState");\naudio.volume=1;audio.muted=false;\n// Warm the scene images in the background so the first frames are less likely to hitch in a recording.\nshots.forEach(s=>{const img=new Image();img.decoding="async";img.src=s.image; if(img.decode)img.decode().catch(()=>{});});
+let active=-1,playing=false,finished=false,raf=0,sceneTimer=0,autoStartTimer=0;
+const startButton=document.getElementById("startButton"),musicState=document.getElementById("musicState");
+audio.volume=1;audio.muted=false;
+// Warm the scene images in the background so the first frames are less likely to hitch in a recording.
+shots.forEach(s=>{const img=new Image();img.decoding="async";img.src=s.image; if(img.decode)img.decode().catch(()=>{});});
 const timelineFill=document.getElementById("timelineFill");
 function scene(index){
 if(index===active||index<0||index>=shots.length)return;
@@ -196,6 +200,7 @@ if(progress>=.995&&!finished){finished=true;end.classList.remove("show");}
 if(!audio.ended)raf=requestAnimationFrame(frame);
 }
 async function start(){
+clearTimeout(autoStartTimer);
 if(playing){audio.pause();audio.currentTime=0;}
 try{audio.pause();audio.currentTime=0;audio.muted=false;audio.volume=1;startButton.disabled=true;startButton.textContent="Loading soundtrack…";musicState.textContent="Preparing the Tacoma Nights theme…";await audio.play();}
 catch(e){startButton.disabled=false;startButton.textContent="Try again · sound on";musicState.style.opacity="1";musicState.textContent="Audio could not start. Click Try again, and check Streamlabs browser-source audio settings.";return;}
@@ -211,6 +216,9 @@ audio.addEventListener("loadedmetadata",()=>{const duration=audio.duration;music
 startButton.addEventListener("click",start);
 document.getElementById("broadcast").addEventListener("click",e=>{if(!playing&&e.target!==document.getElementById("startButton"))start();});
 document.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!playing){e.preventDefault();start();}});
+musicState.textContent="The show starts automatically in 5 seconds · click Start now to begin immediately";
+startButton.textContent="Start now · sound on";
+autoStartTimer=setTimeout(()=>{start();},5000);
 audio.load();
 })();
 </script>
