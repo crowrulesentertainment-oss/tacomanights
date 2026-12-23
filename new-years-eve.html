@@ -139,7 +139,7 @@ async function refreshNyeLive(){
    chat.innerHTML='<div class="live-offline"><h4>COMMUNITY CHAT</h4><p>YouTube live chat will become available here when the broadcast is live.</p></div>';
    return;
   }
-  const id=String(row.youtube_video_id).trim().match(/^[A-Za-z0-9_-]{11}$/)?String(row.youtube_video_id).trim():"";
+  const rawId=String(row.youtube_video_id).trim();let id=rawId.match(/^[A-Za-z0-9_-]{11}$/)?rawId:"";if(!id){try{const parsed=new URL(rawId);if(parsed.hostname==="youtu.be"||parsed.hostname.endsWith("youtube.com"))id=parsed.searchParams.get("v")||parsed.pathname.split("/").filter(Boolean).pop()||""}catch(_){}}if(!/^[A-Za-z0-9_-]{11}$/.test(id))id="";
   if(!id)throw new Error("The active broadcast does not have a valid YouTube video ID.");
   const chatUrl="https://www.youtube.com/live_chat?v="+encodeURIComponent(id)+"&embed_domain="+encodeURIComponent(location.hostname);
   const playerUrl="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=0&playsinline=1&rel=0";
