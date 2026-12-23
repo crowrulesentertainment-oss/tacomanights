@@ -597,6 +597,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:900px){.landmark-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){.landmark-grid{grid-template-columns:1fr!important}.landmark-card{min-height:245px}}
 
+
+/* CrowRules Entertainment signature banner */
+.crowrules-signature{position:relative;isolation:isolate;overflow:hidden;padding:clamp(26px,4vw,48px) 0;background:radial-gradient(ellipse at 50% 45%,#382713 0%,#15100b 34%,#08090d 76%);border-bottom:1px solid #d3b27655}
+.crowrules-signature:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08090df2 0%,#08090d70 50%,#08090df2 100%);pointer-events:none}
+.crowrules-signature-inner{width:min(1100px,calc(100% - 40px));margin:auto;display:grid;grid-template-columns:minmax(170px,300px) 1fr;align-items:center;gap:clamp(22px,5vw,64px)}
+.crowrules-signature-art{width:100%;max-width:280px;aspect-ratio:1;object-fit:contain;margin:auto;filter:drop-shadow(0 12px 34px #000b)}
+.crowrules-signature-copy .eyebrow{color:#e3bd70}
+.crowrules-signature-copy h2{margin:9px 0 10px;font:900 clamp(2.6rem,6vw,5.2rem)/.84 "Barlow Condensed",sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#f4d18a;text-shadow:0 5px 24px #000}
+.crowrules-signature-copy h2 span{display:block;color:#fff}
+.crowrules-signature-copy p{max-width:620px;margin:0;color:#d4d0c7;font-size:.9rem;line-height:1.8}
+.crowrules-signature-line{display:flex;align-items:center;gap:12px;margin-top:16px;color:#d9b86e;font-size:.62rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.crowrules-signature-line:before,.crowrules-signature-line:after{content:"";width:42px;height:1px;background:#d9b86e88}
+@media(max-width:650px){.crowrules-signature{padding:24px 0 30px}.crowrules-signature-inner{grid-template-columns:1fr;text-align:center;gap:12px}.crowrules-signature-art{max-width:190px}.crowrules-signature-copy p{margin:auto}.crowrules-signature-line{justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -668,6 +682,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </nav>
 </div>
 </header>
+
+<section class="crowrules-signature" aria-label="Presented by CrowRules Entertainment">
+  <div class="crowrules-signature-inner">
+    <img class="crowrules-signature-art" src="assets/images/crowrules-emblem.webp" alt="Crowned raven and gold CrowRules Entertainment emblem" width="560" height="560" fetchpriority="high">
+    <div class="crowrules-signature-copy">
+      <p class="eyebrow">The independent media company behind the stories</p>
+      <h2><span>CrowRules</span> Entertainment</h2>
+      <p>One company. One universe. Tacoma Nights is part of a growing independent media vision built to bring people, stories and perspectives together—starting in the 253 and reaching far beyond it.</p>
+      <div class="crowrules-signature-line">Presented by CrowRules Entertainment</div>
+    </div>
+  </div>
+</section>
+
 <div class="hero" id="main-content" tabindex="-1">
 <div class="hero-rotator is-rotating" id="heroRotator" aria-label="Tacoma Nights featured stories">
 <section class="hero-slide slide-intro is-active" data-slide="1" aria-label="Slide 1 of 3: Welcome to Tacoma Nights">
