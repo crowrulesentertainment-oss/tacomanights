@@ -115,7 +115,8 @@ async function init(){
   if(!application){showError("This sign-in is not connected to a Tacoma Nights partner account. Sign out and use your partner account, or create one from the Partner Directory.");$("partnerName").textContent="Partner account not found";$("partnerEmail").textContent=user.email||"";return;}
   $("partnerName").textContent=application.organization_name||"Partner account";
   $("partnerEmail").textContent=(user.email||"")+" · "+String(application.partner_type||"community partner").replaceAll("_"," ");
-  applicationStatus=application.application_status||"pending";\n  $("partnerStatus").textContent=String(applicationStatus).replaceAll("_"," ").toUpperCase();
+  applicationStatus=application.application_status||"pending";
+  $("partnerStatus").textContent=String(applicationStatus).replaceAll("_"," ").toUpperCase();
   if(applicationStatus!=="approved"){
    $("applicationNotice").hidden=false;
    $("applicationNotice").textContent="Your partner application is "+String(application.application_status||"pending").replaceAll("_"," ")+". Your account is ready, and you can return here at any time. Organization performance analytics will unlock when your partner listing is approved and verified.";
@@ -124,9 +125,10 @@ async function init(){
   await loadAnalytics(30);
  }catch(err){showError(err.message||"Unable to load your partner account.");}
 }
-document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>loadAnalytics(+b.dataset.days)));\n$("refreshMetrics").addEventListener("click",()=>loadAnalytics(currentDays));
+document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>loadAnalytics(+b.dataset.days)));
+$("refreshMetrics").addEventListener("click",()=>loadAnalytics(currentDays));
 $("signOut").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){showError(error.message);return;}location.replace("membership.html?mode=partner&view=login");});
-db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")location.replace("membership.html?mode=partner");});
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")location.replace("membership.html?mode=partner&view=login");});
 init();
 })();
 </script>
