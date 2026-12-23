@@ -11,12 +11,21 @@ on:
 permissions:
   contents: write
 
+# Prevent two scheduled/manual refreshes from racing to update the same JSON file.
+concurrency:
+  group: youtube-subscriber-refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
+    # A bot commit from this workflow must not start another refresh run.
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Check out site
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Fetch public channel statistics
         env:
@@ -55,7 +64,7 @@ jobs:
           (async () => {
             config.channels = await Promise.all(config.channels.map(fetchChannel));
             config.updatedAt = new Date().toISOString();
-            fs.writeFileSync(path, JSON.stringify(config, null, 2) + '\n');
+            fs.writeFileSync(path, JSON.stringify(config, null, 2) + '\\n');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
 
@@ -68,5 +77,8 @@ jobs:
             echo "Subscriber counts are unchanged."
           else
             git commit -m "Refresh YouTube subscriber counts"
+            # Rebase the refresh commit on the latest main before pushing.
+            # Retry once if another commit lands during the push window.
+            git pull --rebase origin main
             git push
           fi
