@@ -413,7 +413,7 @@ async function loadOpenMeteoFallback(loc,reason){
  const days=(daily.time||[]).map((date,i)=>({date:new Date(date+'T12:00:00'),key:date,high:daily.temperature_2m_max?.[i],low:daily.temperature_2m_min?.[i],pop:daily.precipitation_probability_max?.[i],desc:openMeteoDescription(daily.weather_code?.[i])}));
  const start=dateInput('coverageStart')||days[0]?.key||'',end=dateInput('coverageEnd')||days[6]?.key||'';
  const upcoming=days.filter(d=>d.key>=start&&d.key<=end).slice(0,6);if(!upcoming.length){pendingSixDayForecast(start,end);}
- $('days').innerHTML=upcoming.length?upcoming.map(d=>'<div class="day"><span class="day-name">'+dayName(d.date)+'</span><span class="day-icon">'+iconFor(d.desc)+'</span><span class="day-temps">'+(d.high!=null?Math.round(d.high)+'°':'—')+' / '+(d.low!=null?Math.round(d.low)+'°':'—')+'<small>'+(d.pop!=null?Math.round(d.pop)+'% precip':'High / low')+'</small></span></div>').join(''):'<div class="day"><span class="day-name">—</span><span class="day-icon">◌</span><span class="day-temps">Forecast not available yet<small>Check the selected coverage dates</small></span></div>';
+ if(upcoming.length){$('days').innerHTML=upcoming.map(d=>'<div class="day"><span class="day-name">'+dayName(d.date)+'</span><span class="day-icon">'+iconFor(d.desc)+'</span><span class="day-temps">'+(d.high!=null?Math.round(d.high)+'°':'—')+' / '+(d.low!=null?Math.round(d.low)+'°':'—')+'<small>'+(d.pop!=null?Math.round(d.pop)+'% precip':'High / low')+'</small></span></div>').join('')}else{pendingSixDayForecast(start,end)};
  const range='COVERAGE WINDOW · JAN 16–22, 2027';
  $('weekRange').textContent=range;
  const wettest=upcoming.reduce((best,d)=>d.pop!=null&&(!best||d.pop>best.pop)?d:best,null);
@@ -477,7 +477,7 @@ async function loadWeather(loc){
   }
   const start=dateInput('coverageStart')||dateKeyInZone(Date.now()),end=dateInput('coverageEnd')||dateKeyInZone(Date.now()+6*86400000);
   const upcoming=[...grouped.values()].filter(d=>d.key>=start&&d.key<=end).slice(0,6);
-  $('days').innerHTML=upcoming.length?upcoming.map(d=>'<div class="day"><span class="day-name">'+dayName(d.date)+'</span><span class="day-icon">'+d.icon+'</span><span class="day-temps">'+(d.high!=null?d.high+'°':'—')+' / '+(d.low!=null?d.low+'°':'—')+'<small>'+(d.pop!=null?d.pop+'% precip':'High / low')+'</small></span></div>').join(''):'<div class="day"><span class="day-name">—</span><span class="day-icon">◌</span><span class="day-temps">Forecast not available yet<small>Check again closer to the coverage dates</small></span></div>';
+  if(upcoming.length){$('days').innerHTML=upcoming.map(d=>'<div class="day"><span class="day-name">'+dayName(d.date)+'</span><span class="day-icon">'+d.icon+'</span><span class="day-temps">'+(d.high!=null?d.high+'°':'—')+' / '+(d.low!=null?d.low+'°':'—')+'<small>'+(d.pop!=null?d.pop+'% precip':'High / low')+'</small></span></div>').join('')}else{pendingSixDayForecast(start,end)};
   const range='COVERAGE WINDOW · JAN 16–22, 2027';
   $('weekRange').textContent=range;
   const wet=upcoming.filter(d=>/rain|shower|storm|snow/.test(d.desc.toLowerCase()));
