@@ -435,7 +435,8 @@ async function loadWorkspace(){
  const [teenagerMailbox,coolMailbox,weeklyMailbox,forecastMailbox]=await Promise.all([
   sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","teenager_perspective"),
   sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","cool_perspective"),
-  sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","weekly_lineup")
+  sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","weekly_lineup"),
+  sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","forecast_of_the_week")
  ]);
  $("stat-teenager-mailbox").textContent=teenagerMailbox.error?"—":(teenagerMailbox.count??0);
  $("stat-cool-mailbox").textContent=coolMailbox.error?"—":(coolMailbox.count??0);
