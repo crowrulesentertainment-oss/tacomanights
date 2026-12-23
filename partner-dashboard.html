@@ -32,7 +32,7 @@ body{background:var(--pa-bg);color:#f6f7fa;font-family:"DM Sans",sans-serif}
 </head>
 <body>
 <div class="partner-shell">
-<header class="partner-top"><a href="partner-portal.html" class="partner-brand" style="color:inherit;text-decoration:none">TACOMA NIGHTS<small>PARTNER NETWORK · PRIVATE ACCOUNT</small></a><div class="partner-top-actions"><a href="partner-portal.html">Partner directory ↗</a><a href="service-marketplace.html">Service marketplace ↗</a><button id="signOut" type="button">Sign out</button></div></header>
+<header class="partner-top"><a href="partner-portal.html" class="partner-brand" style="color:inherit;text-decoration:none">TACOMA NIGHTS<small>PARTNER NETWORK · PRIVATE ACCOUNT</small></a><div class="partner-top-actions"><a href="partner-portal.html">Partner directory ↗</a><a href="service-marketplace.html">Service marketplace ↗</a><button id="refreshMetrics" type="button">Refresh metrics</button><button id="signOut" type="button">Sign out</button></div></header>
 <main>
 <section class="partner-hero"><div class="eyebrow">PARTNER NETWORK · ACCOUNT OVERVIEW</div><h1>Your impact.<br>Your connections.</h1><p>See how your organization is connecting with the Tacoma Nights community. Your dashboard is private to your organization and its authorized account managers.</p></section>
 <div class="account-strip"><div><strong id="partnerName">Loading your partner account…</strong><small id="partnerEmail">Verifying your secure sign-in</small></div><span class="status-pill" id="partnerStatus">SECURE ACCOUNT</span></div>
@@ -63,7 +63,7 @@ body{background:var(--pa-bg);color:#f6f7fa;font-family:"DM Sans",sans-serif}
 <script>
 (()=>{"use strict";
 const db=window.TACOMA_SUPABASE,$=id=>document.getElementById(id);
-let currentDays=30,busy=false;
+let currentDays=30,busy=false,applicationStatus="pending";
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=value=>Number(value||0).toLocaleString();
 const date=value=>value?new Date(value).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"—";
@@ -98,6 +98,9 @@ async function loadAnalytics(days=currentDays){
   if(!(x.organizations||[]).length){
    $("applicationNotice").hidden=false;
    $("applicationNotice").textContent="Your partner account is active. Your application and account information are on file. Organization-specific analytics will become available once your organization has an approved, verified partner listing.";
+  }else if(applicationStatus!=="approved"){
+   $("applicationNotice").hidden=false;
+   $("applicationNotice").textContent="Your partner application is "+String(applicationStatus).replaceAll("_"," ")+". Your organization is connected, but public analytics are available after approval and verification.";
   }else $("applicationNotice").hidden=true;
  }catch(err){showError(err.message||"Partner analytics could not be loaded. Please refresh or sign in again.");}
  finally{busy=false;}
@@ -112,8 +115,8 @@ async function init(){
   if(!application){showError("This sign-in is not connected to a Tacoma Nights partner account. Sign out and use your partner account, or create one from the Partner Directory.");$("partnerName").textContent="Partner account not found";$("partnerEmail").textContent=user.email||"";return;}
   $("partnerName").textContent=application.organization_name||"Partner account";
   $("partnerEmail").textContent=(user.email||"")+" · "+String(application.partner_type||"community partner").replaceAll("_"," ");
-  $("partnerStatus").textContent=String(application.application_status||"pending").replaceAll("_"," ").toUpperCase();
-  if(application.application_status!=="approved"){
+  applicationStatus=application.application_status||"pending";\n  $("partnerStatus").textContent=String(applicationStatus).replaceAll("_"," ").toUpperCase();
+  if(applicationStatus!=="approved"){
    $("applicationNotice").hidden=false;
    $("applicationNotice").textContent="Your partner application is "+String(application.application_status||"pending").replaceAll("_"," ")+". Your account is ready, and you can return here at any time. Organization performance analytics will unlock when your partner listing is approved and verified.";
   }
@@ -121,8 +124,8 @@ async function init(){
   await loadAnalytics(30);
  }catch(err){showError(err.message||"Unable to load your partner account.");}
 }
-document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>loadAnalytics(+b.dataset.days)));
-$("signOut").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){showError(error.message);return;}location.replace("membership.html?mode=partner");});
+document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>loadAnalytics(+b.dataset.days)));\n$("refreshMetrics").addEventListener("click",()=>loadAnalytics(currentDays));
+$("signOut").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){showError(error.message);return;}location.replace("membership.html?mode=partner&view=login");});
 db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")location.replace("membership.html?mode=partner");});
 init();
 })();
