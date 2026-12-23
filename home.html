@@ -728,6 +728,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:780px){.newyear-layout{grid-template-columns:1fr;width:calc(100% - 42px);gap:0}.newyear-copy{max-width:680px;margin:auto}.newyear-copy h1{font-size:clamp(3.2rem,8.5vw,5rem)!important}.newyear-visual{min-height:165px;max-width:350px;width:100%;margin:0 auto}.newyear-orbit-a{width:155px}.newyear-orbit-b{width:122px}.newyear-emblem{width:88px;height:88px}.newyear-emblem strong{font-size:3.2rem}.newyear-emblem span{font-size:.42rem;margin-top:5px}.newyear-chip{font-size:.43rem;padding:6px 8px}.newyear-chip-top{top:7px;right:0}.newyear-chip-bottom{bottom:5px;left:0}.slide-newyear .hero-foot{display:none}}
 @media(max-width:560px){.newyear-layout{width:calc(100% - 30px)}.newyear-live{font-size:.48rem;letter-spacing:.08em;padding:7px 9px}.newyear-copy h1{font-size:clamp(2.8rem,11.7vw,4rem)!important;line-height:.88!important;margin:12px 0!important}.newyear-copy>p:not(.eyebrow){font-size:.82rem;line-height:1.52}.newyear-details{font-size:.49rem;gap:7px 9px;margin-top:11px}.newyear-copy .actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:13px!important}.newyear-copy .actions .btn{width:100%;min-height:42px}.newyear-note{font-size:.62rem!important;margin-top:8px!important}.newyear-visual{min-height:145px}}
 
+
+/* Tacoma Nights 5,000-member community mission */
+.member-goal-section{padding:76px 0;background:radial-gradient(ellipse at 82% 8%,#a51f3926,transparent 38%),linear-gradient(120deg,#10141c,#17121a 58%,#0b1017);border-block:1px solid #d3b27655}
+.member-goal-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center;padding:clamp(22px,4vw,40px);background:linear-gradient(135deg,#1a202b,#0c1017);border:1px solid #d3b27680;box-shadow:0 22px 65px #0007}
+.member-goal-panel h2{margin:10px 0 12px;font-size:clamp(2.8rem,6vw,5rem);line-height:.86}
+.member-goal-panel p{max-width:680px;color:var(--muted)}
+.member-goal-number{font:900 clamp(3.7rem,9vw,6.5rem)/.9 "Barlow Condensed";color:var(--gold);font-variant-numeric:tabular-nums;text-align:right}
+.member-goal-number small{display:block;margin-top:9px;font:800 .62rem "DM Sans";letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+.member-goal-track{height:13px;margin:23px 0 10px;border-radius:20px;background:#ffffff20;overflow:hidden}
+.member-goal-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--hot),var(--gold));box-shadow:0 0 18px #d3b27670;transition:width .7s ease}
+.member-goal-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.member-goal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.member-goal-status{margin-top:12px;color:#929ba8;font-size:.65rem}
+@media(max-width:650px){.member-goal-panel{grid-template-columns:1fr}.member-goal-number{text-align:left}.member-goal-section{padding:58px 0}}
 </style>
 </head>
 <body>
@@ -1610,6 +1624,23 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
 </div></section>
 <section class="section" id="intro"><div class="wrap intro-grid"><div class="intro-copy reveal"><p class="eyebrow">A community with a voice</p><h2>THE 253 IS OUR HOME.<br>THE WORLD IS OUR AUDIENCE.</h2><p>Tacoma Nights is built around the people, places, ideas and everyday experiences that make our community unique.</p><p>Our stories start in Tacoma, Pierce County and the South Sound. But the conversation doesn't stop at the county line.</p><p>Whether you're watching from down the street or across the world, there's a place for your voice.</p><a class="btn" href="about.html">Discover our story ↗</a></div><div class="intro-photo reveal"><span class="photo-label">ROOTED IN THE 253 · OPEN TO EVERYWHERE</span></div></div></section>
 
+<section class="member-goal-section" id="member-goal" aria-labelledby="member-goal-title">
+<div class="wrap">
+<div class="member-goal-panel reveal">
+<div>
+<p class="eyebrow">The Tacoma Nights community mission</p>
+<h2 id="member-goal-title">5,000 MEMBERS.<br>ONE 253 COMMUNITY.</h2>
+<p>We're building a community where people across Tacoma, Pierce County and the South Sound can connect, share perspectives and help shape the stories we tell. Become part of the Tacoma Nights membership community.</p>
+<div class="member-goal-track" id="memberGoalBar" role="progressbar" aria-label="Progress toward 5,000 registered Tacoma Nights members" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="7"><span id="memberGoalFill"></span></div>
+<div class="member-goal-meta"><span id="memberGoalProgress">7 of 5,000 members · 0.1%</span><span id="memberGoalRemaining">4,993 to go</span></div>
+<div class="member-goal-actions"><a class="btn" href="membership.html">Become a member ↗</a><a class="btn ghost" href="community.html">Explore the community</a></div>
+<p class="member-goal-status" id="memberGoalUpdated" role="status" aria-live="polite">Loading the latest registered-member total…</p>
+</div>
+<div class="member-goal-number" id="memberGoalCount" aria-live="polite">7<small>Active registered members</small></div>
+</div>
+</div>
+</section>
+
 <section class="section" id="schedule"><div class="wrap"><div class="section-head reveal"><div><p class="eyebrow">Your weekly programming guide</p><h2>MAKE ROOM FOR<br>THE CONVERSATION.</h2></div><p>Keep up with both flagship shows and know when the next conversation is scheduled. All times are Pacific Time.</p></div><div class="schedule-grid">
 <article class="schedule-card reveal"><p class="eyebrow">FRIDAY NIGHT · FLAGSHIP</p><h3>TACOMA NIGHTS</h3><div class="schedule-time">7:00 PM</div><p>Weekly community programming. Season premiere Friday, January 15, 2027.</p><a class="btn" href="schedule.html">Full schedule ↗</a></article>
 <article class="schedule-card reveal"><p class="eyebrow">SATURDAY AFTERNOON</p><h3>BACK DECK LIVE</h3><div class="schedule-time">3:00 PM</div><p>Relaxed live conversations and community connections. Check announcements for special programming.</p><a class="btn ghost" href="schedule.html">Full schedule ↗</a></article>
@@ -1661,6 +1692,28 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();roo
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-client.js"></script>
+<script>
+(()=>{"use strict";
+const endpoint="https://tmcdmxolvsawgfnqirmy.supabase.co/functions/v1/tacoma-member-goal-count";
+const $=id=>document.getElementById(id);
+async function refreshMemberGoal(){
+try{
+ const response=await fetch(endpoint,{headers:{Accept:"application/json"},cache:"no-store"});
+ const data=await response.json();
+ if(!response.ok||!Number.isFinite(Number(data.memberCount)))throw new Error(data.error||"Member count unavailable");
+ const count=Math.max(0,Number(data.memberCount)),goal=5000,pct=Math.min(100,count/goal*100);
+ $("memberGoalCount").innerHTML=count.toLocaleString("en-US")+"<small>Active registered members</small>";
+ $("memberGoalFill").style.width=pct+"%";
+ $("memberGoalBar").setAttribute("aria-valuenow",String(Math.min(goal,count)));
+ $("memberGoalBar").setAttribute("aria-valuetext",count.toLocaleString("en-US")+" of "+goal.toLocaleString("en-US")+" active registered members");
+ $("memberGoalProgress").textContent=count.toLocaleString("en-US")+" of 5,000 members · "+pct.toFixed(1)+"%";
+ $("memberGoalRemaining").textContent=Math.max(0,goal-count).toLocaleString("en-US")+" to go";
+ $("memberGoalUpdated").textContent="Live membership total · refreshed "+new Date(data.updatedAt||Date.now()).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+}catch(error){console.warn("Tacoma Nights member goal unavailable:",error);$("memberGoalUpdated").textContent="Member total temporarily unavailable. The goal will retry automatically."}
+}
+refreshMemberGoal();setInterval(refreshMemberGoal,300000);
+})();
+</script>
 <script src="assets/js/youtube-subscribers.js" defer></script>
 <script src="assets/js/home-ticker.js" defer></script>
 
