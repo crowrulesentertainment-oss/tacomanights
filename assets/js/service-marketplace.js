@@ -27,6 +27,26 @@
   function card(title, sub, desc, meta, actions, kind) {
     return '<article class="market-card '+(kind||"")+'"><span class="market-chip">'+esc(meta||"Community listing")+'</span><h3>'+esc(title)+'</h3><p><b>'+esc(sub||"")+'</b></p><p class="market-detail">'+esc(desc||"")+'</p>'+(actions||"")+'</article>';
   }
+  let partnerAnalyticsVisitorId=null;
+  function trackPartnerAnalytics(organizationId,eventType){
+    if(!organizationId||!db)return;
+    if(!partnerAnalyticsVisitorId){
+      const key="tn_live_visitor_id_v1";
+      try{let id=localStorage.getItem(key);if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id||"")){id=crypto.randomUUID();localStorage.setItem(key,id);}partnerAnalyticsVisitorId=id;}
+      catch(_){partnerAnalyticsVisitorId=crypto.randomUUID();}
+    }
+    db.rpc("tn_record_partner_analytics_event",{p_organization_id:organizationId,p_event_type:eventType,p_visitor_id:partnerAnalyticsVisitorId,p_page_path:location.pathname.slice(0,240)})
+      .then(({error})=>{if(error)console.warn("Partner marketplace analytics:",error.message);})
+      .catch(error=>console.warn("Partner marketplace analytics:",error));
+  }
+  function observeMarketplacePartnerCards(){
+    const host=$("partners-list");if(!host)return;
+    const cards=[...host.querySelectorAll("[data-partner-id]")];
+    const record=card=>{const id=card.dataset.partnerId;if(id)trackPartnerAnalytics(id,"directory_view");};
+    if(!("IntersectionObserver" in window)){cards.forEach(record);return;}
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){record(entry.target);observer.unobserve(entry.target);}}),{threshold:.35});
+    cards.forEach(card=>observer.observe(card));
+  }
   function bookmarkButton(type,id) {
     if(!user)return "";
     const key=type+":"+id, saved=bookmarks.has(key);
@@ -72,11 +92,11 @@
       const actions=x._type==="volunteer"
         ? (user?'<button class="market-btn primary" data-apply="'+esc(x.id)+'">APPLY TO HELP</button>':'<button class="market-btn" data-login> SIGN IN TO APPLY </button>')
         : x._type==="regional"
-          ? (safeUrl(x.application_url)?'<a class="market-btn primary" href="'+esc(safeUrl(x.application_url))+'" target="_blank" rel="noopener">VIEW OPPORTUNITY ↗</a>':'<span class="market-chip">CONTACT THE LISTING ORGANIZATION</span>')
+          ? (safeUrl(x.application_url)?'<a class="market-btn primary" data-partner-opportunity-org="'+esc(x.organization_id||"")+'" href="'+esc(safeUrl(x.application_url))+'" target="_blank" rel="noopener">VIEW OPPORTUNITY ↗</a>':'<span class="market-chip">CONTACT THE LISTING ORGANIZATION</span>')
           : x._type==="need"
             ? (user?'<button class="market-btn primary" data-respond="'+esc(x.id)+'">OFFER TO HELP</button>':'<button class="market-btn" data-login>SIGN IN TO RESPOND</button>')
             : x._type==="impact" ? '<a class="market-btn" href="community-impact.html">EXPLORE IMPACT</a>'
-            : (safeUrl(x.website_url)?'<a class="market-btn" href="'+esc(safeUrl(x.website_url))+'" target="_blank" rel="noopener">ORGANIZATION WEBSITE ↗</a>':"");
+            : (safeUrl(x.website_url)?'<a class="market-btn" data-partner-website="'+esc(x.id)+'" href="'+esc(safeUrl(x.website_url))+'" target="_blank" rel="noopener">ORGANIZATION WEBSITE ↗</a>':"");
       const sub=x._type==="volunteer"||x._type==="regional"?orgName(x.organization_id):x._type==="need"?regionOf(x):x._type==="organization"?x.service_area:x.service_area;
       const meta=x._type==="volunteer"?"Volunteer opportunity":x._type==="regional"?categoryLabel(x.opportunity_type):x._type==="need"?"Community need":x._type==="impact"?"Published impact report":categoryLabel(x.organization_type);
       const desc=x._type==="impact"?x.summary:x.description;
@@ -85,14 +105,17 @@
     }).join("")||'<div class="market-empty">No listings match these filters. Try another region or clear your search.</div>';
     $("needs-list").innerHTML=needs.filter(matchesFilters).map(x=>card(x.title,regionOf(x),x.description,categoryLabel(x.category)+" · "+String(x.urgency||"normal").toUpperCase(),(user?'<button class="market-btn primary" data-respond="'+esc(x.id)+'">I CAN HELP</button>':'<button class="market-btn" data-login>SIGN IN TO RESPOND</button>')+bookmarkButton("need",x.id))).join("")||'<div class="market-empty">No verified community needs match these filters yet.</div>';
     $("projects-list").innerHTML=impacts.filter(matchesFilters).map(x=>card(x.title,x.service_area,x.summary,"Published impact · "+x.reporting_year,'<a class="market-btn" href="community-impact.html">VIEW IMPACT REPORT</a>'+bookmarkButton("project",x.id))).join("")||'<div class="market-empty">No public impact reports have been published yet.</div>';
-    $("partners-list").innerHTML=orgs.filter(matchesFilters).map(x=>card(x.name,x.service_area,x.description,categoryLabel(x.organization_type),safeUrl(x.website_url)?'<a class="market-btn" href="'+esc(safeUrl(x.website_url))+'" target="_blank" rel="noopener">VISIT WEBSITE ↗</a>':" "+bookmarkButton("organization",x.id))).join("")||'<div class="market-empty">No verified organizations match these filters.</div>';
+    const filteredPartnerAccounts=orgs.filter(matchesFilters);
+    $("partners-list").innerHTML=filteredPartnerAccounts.map(x=>card(x.name,x.service_area,x.description,categoryLabel(x.organization_type),safeUrl(x.website_url)?'<a class="market-btn" data-partner-website="'+esc(x.id)+'" href="'+esc(safeUrl(x.website_url))+'" target="_blank" rel="noopener">VISIT WEBSITE ↗</a>':" "+bookmarkButton("organization",x.id))).join("")||'<div class="market-empty">No verified organizations match these filters.</div>';
+    $("partners-list").querySelectorAll(".market-card").forEach((el,i)=>{el.dataset.partnerId=filteredPartnerAccounts[i]?.id||"";});
+    observeMarketplacePartnerCards();
     $("k-orgs").textContent=orgs.length; $("k-opps").textContent=volunteerOpps.length+regionalOpps.length; $("k-needs").textContent=needs.length; $("k-projects").textContent=impacts.length;
-    $("discover-list").querySelectorAll("[data-apply]").forEach(b=>b.addEventListener("click",()=>applyOpportunity(b.dataset.apply)));
+    $("discover-list").querySelectorAll("[data-apply]").forEach(b=>b.addEventListener("click",()=>{const item=volunteerOpps.find(x=>x.id===b.dataset.apply);if(item?.organization_id)trackPartnerAnalytics(item.organization_id,"marketplace_listing_click");applyOpportunity(b.dataset.apply);}));
     $("needs-list").querySelectorAll("[data-respond]").forEach(b=>b.addEventListener("click",()=>respondNeed(b.dataset.respond)));
     $("discover-list").querySelectorAll("[data-respond]").forEach(b=>b.addEventListener("click",()=>respondNeed(b.dataset.respond)));
     document.querySelectorAll("[data-login]").forEach(b=>b.addEventListener("click",login));
     bindBookmarks();
-    $("discover-list").querySelectorAll("[data-message-org]").forEach(b=>b.addEventListener("click",()=>{tab("messages");$("message-org").value=b.dataset.messageOrg;startMarketConversation(user.id);}));
+    $("discover-list").querySelectorAll("[data-message-org]").forEach(b=>b.addEventListener("click",()=>{trackPartnerAnalytics(b.dataset.messageOrg,"marketplace_listing_click");tab("messages");$("message-org").value=b.dataset.messageOrg;startMarketConversation(user.id);}));
     renderSaved(); renderMatches();
   }
   async function applyOpportunity(id) {
@@ -135,6 +158,8 @@
   $("search").insertAdjacentHTML("afterend",'<button class="market-btn market-save-search" id="save-current-search" type="button">SAVE THIS SEARCH + ALERT</button>');
   $("save-current-search").addEventListener("click",saveCurrentSearch);
 
+  $("partners-list")?.addEventListener("click",e=>{const a=e.target.closest("[data-partner-website]");if(a)trackPartnerAnalytics(a.dataset.partnerWebsite,"website_click");});
+  $("discover-list")?.addEventListener("click",e=>{const a=e.target.closest("[data-partner-opportunity-org]");if(a)trackPartnerAnalytics(a.dataset.partnerOpportunityOrg,"marketplace_listing_click");});
   async function loadData() {
     $("market-auth").textContent=user?"Signed in · You can apply, offer help, save listings and manage your profile.":"Browsing publicly · Sign in to apply, offer help, save listings or build a volunteer profile.";
     const [o,v,r,n,s,i]=await Promise.all([
