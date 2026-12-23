@@ -1084,7 +1084,7 @@ async function loadCalendar(){
  const productionRows=items.map(x=>row(x.title,date(x.starts_at)+" · "+(s.find(z=>z.id===x.show_id)?.title||"Production calendar")+" · "+status(x.event_type||"event"),x.status,editButton("calendar",x.id)));
  const broadcastRows=broadcasts.error?[]:(broadcasts.data||[]).map(x=>'<article class="item"><div><b>'+esc(x.title)+'</b><p>'+esc(date(x.starts_at))+(x.ends_at?' · Ends '+esc(date(x.ends_at)):'')+' · '+esc(x.broadcast_type||"broadcast")+' · '+esc(x.location_or_platform||"CrowRules TV · YouTube")+'</p>'+(x.youtube_url?'<p><a href="'+esc(x.youtube_url)+'" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">Open YouTube link ↗</a></p>':'')+'</div><div class="actions"><span class="pill '+(x.status==="live"?"green":x.status==="cancelled"?"red":"gold")+'">'+esc(status(x.status).toUpperCase())+'</span><a class="btn secondary" href="../../live-control.html#schedule-form" target="_blank" rel="noopener noreferrer">Manage broadcast ↗</a></div></article>');
  $("calendar-list").innerHTML=productionRows.concat(broadcastRows).join("")||empty("No calendar events scheduled.");
- if(broadcasts.error)msg("calendar-list","Production events loaded. Broadcast schedule could not load: "+broadcasts.error.message);
+ if(broadcasts.error)$("calendar-list").insertAdjacentHTML("beforeend",'<div class="notice">Broadcast schedule could not load: '+esc(broadcasts.error.message)+'</div>');
 }
 
 const eventSearchSources={
