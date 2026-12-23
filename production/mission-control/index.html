@@ -278,7 +278,7 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id), sb=window.TACOMA_SUPABASE;
 if(!sb){const status=$("auth-status");if(status)status.textContent="Supabase client did not load. Refresh and try again.";return;}
-let user=null,isAdmin=false,access={},cache={},activeEditor=null,shows=[],members=[],mediaItems=[],mediaEditingId=null;
+let user=null,isAdmin=false,access={},cache={},activeEditor=null,shows=[],members=[],mediaItems=[],mediaEditingId=null,authCheckId=0;
  let breakingTimer=null,breakingScanBusy=false,breakingLastScan=null;
 const pages=["overview","announcements","awards","members","shows","segments","episodes","media_library","calendar","event_discovery","contributors","submissions","community","partners","sections","newsroom","ticker","contact","approvals","forecast_desk","tools","settings"];
 const titles={overview:"Overview",announcements:"Member Announcements",awards:"Golden Crow Awards",members:"Member Management",admin:"Main Administrator",shows:"Show Management",segments:"Segment Studio",episodes:"Episode Studio",media_library:"Video & Playlist Library",calendar:"Programming Calendar",event_discovery:"Events Discovery",contributors:"Contributors & Remote Hosts",submissions:"Community Submissions",community:"Community Moderation",partners:"Community Partners",sections:"Website Sections",newsroom:"Newsroom Manager",ticker:"Home Ticker Manager",contact:"Contact Inbox",approvals:"Editorial & Approvals",forecast_desk:"Forecast Desk",tools:"Existing Production Tools",settings:"Settings & Access",navigation:"Navigation Menu Manager",access:"Role & Page Access"};
@@ -307,16 +307,27 @@ $("menu").onclick=()=>$("sidebar").classList.toggle("open");$("refresh").onclick
 $("modal-close").onclick=$("modal-cancel").onclick=closeModal;
 function closeModal(){$("modal").classList.remove("open");$("record-form").reset();activeEditor=null;}
 async function authenticate(session){
- if(!session?.user){user=null;document.body.classList.remove("unlocked");$("shell").hidden=true;$("auth-gate").style.display="grid";return;}
+ const checkId=++authCheckId;
+ // Auth events can arrive close together. Never let an older empty-session event
+ // hide a newer successful sign-in; always confirm the current persisted session.
+ if(!session?.user){
+  const current=await sb.auth.getSession();
+  if(checkId!==authCheckId)return;
+  session=current.data?.session||null;
+ }
+ if(!session?.user){
+  user=null;isAdmin=false;access={};document.body.classList.remove("unlocked");$("shell").hidden=true;$("auth-gate").style.display="grid";return;
+ }
  user=session.user;msg("auth-status","Checking production permissions…");
  try{
   const [staff,admin,mine]=await Promise.all([sb.rpc("tn_is_staff"),sb.rpc("tn_is_admin"),sb.rpc("tn_mc_my_access")]);
+  if(checkId!==authCheckId)return;
   const err=staff.error||admin.error||mine.error;if(err)throw err;
   isAdmin=admin.data===true;
-  if(staff.data!==true){await sb.auth.signOut();throw new Error("This account does not have an active Tacoma Nights production role.");}
+  if(staff.data!==true){throw new Error("Your account is signed in, but it does not have an active Tacoma Nights production role. Contact the Main Administrator; your account has not been signed out.");}
   const rows=Array.isArray(mine.data?.pages)?mine.data.pages:[];
   access=Object.fromEntries(rows.map(x=>[x.page_key,x]));
-  if(!isAdmin&&!rows.some(x=>x.can_view)){await sb.auth.signOut();throw new Error("No Mission Control pages have been assigned to this account.");}
+  if(!isAdmin&&!rows.some(x=>x.can_view)){throw new Error("Your account is signed in, but no Mission Control pages are assigned. Contact the Main Administrator; your account has not been signed out.");}
   $("auth-gate").style.display="none";$("shell").hidden=false;$("admin-nav").classList.toggle("hidden",!isAdmin);$("announcements-nav").classList.toggle("hidden",!isAdmin);$("access-nav").classList.toggle("hidden",!isAdmin);$("navigation-nav").classList.toggle("hidden",!isAdmin);$("awards-nav").classList.toggle("hidden",!can("awards","view"));$("members-nav").classList.toggle("hidden",!isAdmin);$("event-discovery-nav").classList.toggle("hidden",!can("event_discovery","view"));
   document.querySelectorAll(".nav[data-view]").forEach(b=>{if(b.dataset.view!=="admin")b.classList.toggle("hidden",!isAdmin&&!can(b.dataset.view,"view"));});
   document.querySelector('[data-create="newsroom"]')?.classList.toggle("hidden",!can("newsroom","create"));
@@ -327,7 +338,7 @@ async function authenticate(session){
   try{await loadNavigationConfig();}catch(err){console.error("Mission Control navigation menu failed to load:",err);setText("system-status","Signed in · navigation unavailable");}
   try{await loadPublicNavigationManager();}catch(err){console.error("Public navigation manager failed to load:",err);msg("public-navigation-manager-status","Navigation manager could not load: "+(err.message||"Unknown error"));}
   try{await loadView("overview");}catch(err){console.error("Mission Control overview failed to load:",err);}
- }catch(e){console.error("Mission Control authentication/permission check failed:",e);msg("auth-status",e.message||"Permission check failed.");$("auth-gate").style.display="grid";$("shell").hidden=true;}
+ }catch(e){if(checkId!==authCheckId)return;console.error("Mission Control authentication/permission check failed:",e);msg("auth-status",e.message||"Permission check failed.");$("auth-gate").style.display="grid";$("shell").hidden=true;}
 }
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();const button=$("login-submit");button.disabled=true;msg("auth-status","Signing in…");try{const r=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(r.error){msg("auth-status",r.error.message);return;}msg("auth-status","Signed in. Loading your production workspace…");}catch(err){console.error("Mission Control sign-in failed:",err);msg("auth-status",err.message||"Sign-in could not complete. Please try again.");}finally{button.disabled=false;}});
 $("signout").onclick=async()=>{await sb.auth.signOut();user=null;isAdmin=false;access={};$("shell").hidden=true;$("auth-gate").style.display="grid";msg("auth-status","Signed out.");};
