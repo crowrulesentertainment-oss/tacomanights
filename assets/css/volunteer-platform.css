@@ -287,3 +287,20 @@ body{min-height:100vh;background:#08090d;color:#f7f6f3;font-family:"DM Sans",Ari
 .vp-consent input{width:17px;height:17px;min-height:17px;margin-top:2px;accent-color:#a51f39}
 @media(max-width:900px){.vp-directory .vp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vp-request-columns{grid-template-columns:1fr}}
 @media(max-width:620px){.vp-directory .vp-grid{grid-template-columns:1fr}.vp-directory .vp-item{min-height:0}.vp-request-columns .vp-form{grid-template-columns:1fr}.vp-request-columns .vp-form>label,.vp-request-columns .vp-form>.vp-grid,.vp-request-columns .vp-form>button,.vp-request-columns .vp-form>small{grid-column:1}.vp-request-columns .vp-form .vp-grid{grid-template-columns:1fr}}
+
+
+/* Opportunity-centered private conversations */
+.vp-thread{margin:16px 0 0;padding:16px;border:1px solid #d3b27655;border-radius:10px;background:#080b12}
+.vp-thread-messages{display:grid;gap:10px;max-height:360px;overflow:auto;margin:12px 0}
+.vp-thread-message{max-width:88%;padding:11px 13px;border:1px solid #ffffff20;border-radius:10px;background:#141a25}
+.vp-thread-message.mine{justify-self:end;border-color:#d3b27666;background:#241c20}
+.vp-thread-message p{margin:0 0 7px;white-space:pre-wrap;overflow-wrap:anywhere}
+.vp-thread-message small{font-size:11px}
+.vp-thread-reply{margin-top:12px;padding-top:12px;border-top:1px solid #ffffff20}
+.vp-opportunity-discussion{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff20}
+.vp-interest-form{display:grid;gap:10px}
+.vp-interest-form label,.vp-thread-reply label{display:grid;gap:7px;color:var(--vp-muted);font-size:12px;font-weight:800}
+.vp-interest-form textarea,.vp-thread-reply textarea{width:100%;box-sizing:border-box;min-height:82px;padding:12px;border:1px solid #ffffff2b;border-radius:6px;background:#090c13;color:#fff;font:500 14px "DM Sans",Arial,sans-serif;resize:vertical}
+.vp-interest-form textarea:focus-visible,.vp-thread-reply textarea:focus-visible{outline:2px solid var(--vp-gold);outline-offset:2px}
+.vp-thread-reply{display:grid;gap:10px}
+.vp-thread-reply button{justify-self:start}
