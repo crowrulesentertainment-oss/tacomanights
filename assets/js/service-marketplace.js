@@ -120,7 +120,7 @@
       db.from("community_organizations").select("id,name,slug,organization_type,description,service_area,website_url,logo_url").eq("verification_status","verified").order("name").limit(250),
       db.from("volunteer_opportunities").select("id,title,description,organization,location,starts_at,ends_at,skills,slots,status,organization_id,created_at").eq("status","open").eq("is_published",true).order("created_at",{ascending:false}).limit(250),
       db.from("regional_opportunities").select("id,organization_id,title,description,opportunity_type,location,starts_at,ends_at,application_url,status,created_at").eq("status","published").order("created_at",{ascending:false}).limit(250),
-      db.from("regional_needs").select("id,organization_id,submitted_by,title,category,service_area,description,urgency,estimated_people_affected,skills,needed_by,status,created_at").eq("status","verified").order("created_at",{ascending:false}).limit(250),
+      db.from("regional_needs").select("id,organization_id,title,category,service_area,description,urgency,estimated_people_affected,skills,needed_by,status,created_at").eq("status","verified").order("created_at",{ascending:false}).limit(250),
       db.from("public_regional_impact_reports").select("id,title,reporting_year,service_area,summary,projects_completed,tasks_completed,verified_service_hours,verified_outcomes,participating_organizations,status,published_at").eq("status","published").order("published_at",{ascending:false}).limit(100)
     ]);
     orgs=o.data||[]; volunteerOpps=v.data||[]; regionalOpps=r.data||[]; needs=n.data||[]; impacts=i.data||[];
@@ -132,6 +132,7 @@
     render();
   }
   async function loadAccess() {
+    isAdmin=false;
     if(!user){managedOrgIds=[];$("need-form").hidden=true;say("need-status","Sign in as an active organization owner, admin or coordinator to submit a regional need. Community members can offer help on verified needs.");return;}
     const [m,a]=await Promise.all([
       db.from("organization_members").select("organization_id,role,status").eq("user_id",user.id).eq("status","active"),
