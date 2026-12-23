@@ -99,6 +99,7 @@
    <div class="stat"><strong id="stat-teenager-mailbox">—</strong><span>Teenager Perspective</span></div>
    <div class="stat"><strong id="stat-cool-mailbox">—</strong><span>Cool Perspective</span></div>
    <div class="stat"><strong id="stat-weekly-mailbox">—</strong><span>Weekly Lineup</span></div>
+    <div class="stat"><strong id="stat-forecast-mailbox">—</strong><span>Forecast of the Week</span></div>
   </div>
  </section>
  <section class="metric-group" aria-labelledby="chat-metrics-title">
@@ -118,6 +119,7 @@
   <button class="tab hidden" id="teenager-submissions-tab" data-tab="teenager-submissions" role="tab" aria-selected="false">TEENAGER PERSPECTIVE</button>
   <button class="tab hidden" id="cool-submissions-tab" data-tab="cool-submissions" role="tab" aria-selected="false">COOL PERSPECTIVE</button>
   <button class="tab hidden" id="weekly-submissions-tab" data-tab="weekly-submissions" role="tab" aria-selected="false">WEEKLY LINEUP</button>
+  <button class="tab hidden" id="forecast-submissions-tab" data-tab="forecast-submissions" role="tab" aria-selected="false">FORECAST OF THE WEEK</button>
   <button class="tab" data-tab="production-notes" role="tab" aria-selected="false">EPISODE PRODUCTION NOTES</button>
   <button class="tab" data-tab="crew-chat" role="tab" aria-selected="false">CREW CHAT <span id="crew-chat-unread" class="tag red hidden">NEW</span></button>
   <button class="tab" data-tab="guide" role="tab" aria-selected="false">RECORDING GUIDE</button>
@@ -406,7 +408,7 @@ async function openWorkspace(session){
  $("profile-line").textContent=(currentProfile.role||"Crew").replaceAll("_"," ")+" · Your assignments, segment uploads, and producer feedback.";
  await loadWorkspace();
  await loadCrewChat();connectCrewChat();
- if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(["admin","producer"].includes(currentProfile.role)){show("assignment-tracker-tab");}if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("cool_perspective"))show("cool-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("weekly_lineup"))show("weekly-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
+ if(currentProfile.role==="admin"){show("admin-tab");show("admin-download-tab");}if(["admin","producer"].includes(currentProfile.role)){show("assignment-tracker-tab");}if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("teenager_perspective"))show("teenager-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("cool_perspective"))show("cool-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("weekly_lineup"))show("weekly-submissions-tab");if(currentProfile.role==="admin"||(currentProfile.segment_interests||[]).includes("forecast_of_the_week"))show("forecast-submissions-tab");if(currentProfile.role==="admin")await loadAdminDesk();
 }
 async function loadWorkspace(){
  $("assignment-list").innerHTML='<div class="empty">Loading your assignments…</div>';
@@ -430,7 +432,7 @@ async function loadWorkspace(){
  $("stat-submitted").textContent=uploads.length;
  const allCrewSubmissions=await sb.from("tn_production_uploads").select("id",{count:"exact",head:true});
  $("stat-all-submissions").textContent=allCrewSubmissions.error?"—":(allCrewSubmissions.count??0);
- const [teenagerMailbox,coolMailbox,weeklyMailbox]=await Promise.all([
+ const [teenagerMailbox,coolMailbox,weeklyMailbox,forecastMailbox]=await Promise.all([
   sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","teenager_perspective"),
   sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","cool_perspective"),
   sb.from("contact_submissions").select("id",{count:"exact",head:true}).eq("topic","weekly_lineup")
@@ -438,6 +440,7 @@ async function loadWorkspace(){
  $("stat-teenager-mailbox").textContent=teenagerMailbox.error?"—":(teenagerMailbox.count??0);
  $("stat-cool-mailbox").textContent=coolMailbox.error?"—":(coolMailbox.count??0);
  $("stat-weekly-mailbox").textContent=weeklyMailbox.error?"—":(weeklyMailbox.count??0);
+  $("stat-forecast-mailbox").textContent=forecastMailbox.error?"—":(forecastMailbox.count??0);
  const since24h=new Date(Date.now()-24*60*60*1000).toISOString();
  const chatActivity=await sb.from("tn_production_chat_messages").select("id",{count:"exact",head:true}).gte("created_at",since24h);
  $("stat-chat-messages").textContent=chatActivity.error?"—":(chatActivity.count??0);
@@ -669,6 +672,18 @@ async function loadCoolSubmissions(){
 }
 $("cool-submissions-refresh").addEventListener("click",loadCoolSubmissions);
 
+
+async function loadForecastSubmissions(){
+ const box=$("forecast-submissions-list");
+ box.innerHTML='<div class="empty">Loading Forecast of the Week messages…</div>';
+ const result=await sb.from("contact_submissions").select("id,name,email,subject,message,status,created_at").eq("topic","forecast_of_the_week").order("created_at",{ascending:false}).limit(100);
+ if(result.error){box.innerHTML='<div class="empty">Messages could not be loaded: '+safe(friendlyError(result.error))+'</div>';$("forecast-submissions-count").textContent="Inbox unavailable";return;}
+ const rows=result.data||[];$("forecast-submissions-count").textContent=rows.length+" message(s) · newest first";
+ if(!rows.length){box.innerHTML='<div class="empty"><strong>NO FORECAST MESSAGES YET</strong>Messages sent through the public Forecast of the Week page will appear here.</div>';return;}
+ box.innerHTML=rows.map(row=>'<article class="assignment"><div class="assignment-top"><div><span class="eyebrow">RECEIVED · '+safe(new Date(row.created_at).toLocaleString())+'</span><h3>'+safe(row.subject)+'</h3><p>'+safe(row.name)+' · <a href="mailto:'+encodeURIComponent(row.email)+'">'+safe(row.email)+'</a></p></div><span class="tag">'+safe(row.status||"new").toUpperCase()+'</span></div><p style="white-space:pre-wrap">'+safe(row.message)+'</p></article>').join("");
+}
+$("forecast-submissions-refresh").addEventListener("click",loadForecastSubmissions);
+
 async function loadWeeklySubmissions(){
  const box=$("weekly-submissions-list");
  box.innerHTML='<div class="empty">Loading Weekly Lineup messages…</div>';
@@ -847,7 +862,7 @@ $("crew-chat-form").addEventListener("submit",async event=>{
  input.value="";setStatus("crew-chat-status","Message sent.","success");input.focus();
 });
 
-function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();if(name==="assignment-tracker"&&["admin","producer"].includes(currentProfile?.role))loadAssignmentTracker();if(name==="teenager-submissions")loadTeenagerSubmissions();if(name==="cool-submissions")loadCoolSubmissions();if(name==="weekly-submissions")loadWeeklySubmissions();if(name==="production-notes")loadProductionNotes();}
+function switchTab(name){document.querySelectorAll(".tab").forEach(b=>{const active=b.dataset.tab===name;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));});document.querySelectorAll(".section-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));if(name==="admin-downloads"&&currentProfile?.role==="admin")loadAdminDownloads();if(name==="assignment-tracker"&&["admin","producer"].includes(currentProfile?.role))loadAssignmentTracker();if(name==="teenager-submissions")loadTeenagerSubmissions();if(name==="cool-submissions")loadCoolSubmissions();if(name==="weekly-submissions")loadWeeklySubmissions();if(name==="forecast-submissions")loadForecastSubmissions();if(name==="production-notes")loadProductionNotes();}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
 let productionNotes=[],productionNoteEpisodes=[];
 function productionNoteEpisodeLabel(ep){return (ep.episode_number||"EPISODE")+" · "+(ep.title||"Untitled episode");}
