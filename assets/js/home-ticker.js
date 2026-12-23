@@ -127,34 +127,51 @@
     const block = document.createElement("div");
     block.id = "seasonTwoTrailer";
     block.className = "season-two-trailer";
-    block.style.cssText = "width:min(100%,1100px);margin:clamp(28px,5vw,56px) auto 0;padding:clamp(18px,3vw,30px);border:1px solid rgba(207,166,91,.28);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 24px 70px rgba(0,0,0,.28);";
+    block.style.cssText = "width:min(100%,1200px);margin:clamp(28px,5vw,56px) auto 0;padding:clamp(16px,3vw,30px);border:1px solid rgba(207,166,91,.28);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 24px 70px rgba(0,0,0,.28);";
     const heading = document.createElement("div");
-    heading.style.cssText = "text-align:center;margin:0 auto 22px;";
+    heading.style.cssText = "text-align:center;margin:0 auto 24px;";
     const eyebrow = document.createElement("p");
     eyebrow.className = "eyebrow";
-    eyebrow.textContent = "THE NEXT CHAPTER STARTS HERE";
+    eyebrow.textContent = "TWO SHOWS · TWO NEW SEASONS";
     const title = document.createElement("h3");
-    title.textContent = "WATCH THE SEASON 2 TRAILER";
+    title.textContent = "WATCH THE SEASON 2 TRAILERS";
     title.style.cssText = "margin:8px 0 0;font-size:clamp(1.35rem,3vw,2.15rem);letter-spacing:.055em;";
     heading.append(eyebrow,title);
-    const frame = document.createElement("div");
-    frame.style.cssText = "position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#050609;box-shadow:0 16px 42px rgba(0,0,0,.4);";
-    const video = document.createElement("iframe");
-    video.src = "https://www.youtube-nocookie.com/embed/add-OiseFWg";
-    video.title = "Tacoma Nights and Back Deck Live — Season 2 Official Trailer";
-    video.loading = "lazy";
-    video.referrerPolicy = "strict-origin-when-cross-origin";
-    video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    video.allowFullscreen = true;
-    video.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;";
-    frame.append(video);
-    const link = document.createElement("a");
-    link.href = "https://www.youtube.com/watch?v=add-OiseFWg";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Watch on YouTube ↗";
-    link.style.cssText = "display:table;margin:18px auto 0;color:var(--gold,#d5b16d);font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:.82rem;";
-    block.append(heading,frame,link);
+    const grid = document.createElement("div");
+    grid.style.cssText = "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);";
+    const videos = [
+      { id:"add-OiseFWg", name:"TACOMA NIGHTS", label:"Tacoma Nights · Season 2 Official Trailer", url:"https://www.youtube.com/watch?v=add-OiseFWg" },
+      { id:"w_b2MVoik6A", name:"BACK DECK LIVE", label:"Back Deck Live · Season 2 Official Trailer", url:"https://youtu.be/w_b2MVoik6A" }
+    ];
+    videos.forEach(item => {
+      const card = document.createElement("article");
+      card.style.cssText = "min-width:0;padding:clamp(12px,2vw,20px);border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(0,0,0,.22);";
+      const name = document.createElement("h4");
+      name.textContent = item.name;
+      name.style.cssText = "margin:0 0 14px;text-align:center;font-size:clamp(.95rem,1.7vw,1.2rem);letter-spacing:.1em;color:var(--gold,#d5b16d);";
+      const frame = document.createElement("div");
+      frame.style.cssText = "position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#050609;box-shadow:0 16px 42px rgba(0,0,0,.4);";
+      const video = document.createElement("iframe");
+      video.src = "https://www.youtube-nocookie.com/embed/" + item.id;
+      video.title = item.label;
+      video.loading = "lazy";
+      video.referrerPolicy = "strict-origin-when-cross-origin";
+      video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      video.allowFullscreen = true;
+      video.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;";
+      frame.append(video);
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Watch on YouTube ↗";
+      link.style.cssText = "display:table;margin:16px auto 0;color:var(--gold,#d5b16d);font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:.78rem;";
+      card.append(name,frame,link);
+      grid.append(card);
+    });
+    const responsive = document.createElement("style");
+    responsive.textContent = "@media(max-width:700px){#seasonTwoTrailer>div:last-child{grid-template-columns:1fr!important}}";
+    block.append(heading,grid,responsive);
     section.append(block);
   }
   async function loadSections() {
