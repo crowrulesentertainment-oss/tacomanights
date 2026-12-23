@@ -186,6 +186,17 @@ body.weather-cloud .wx-hero:before{background-image:url("https://images.unsplash
 @media(max-width:600px){.wx-day{min-height:0;padding:16px 13px}.wx-day h3{min-height:0}.wx-hour{min-height:120px}.wx-day .temps{font-size:1.55rem}}
 @media(max-width:420px){.wx-forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+.wx-contact-form{max-width:850px;margin:30px 0 0;padding:clamp(20px,4vw,34px);background:linear-gradient(145deg,#142536,#0b1722);border:1px solid #8dddf444;box-shadow:0 20px 60px #0005}
+.wx-contact-form label{display:block;margin:0 0 17px;color:#bceaf6;font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.wx-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wx-contact-form input,.wx-contact-form textarea{display:block;width:100%;margin-top:8px;padding:13px 14px;border:1px solid #ffffff2c;border-radius:6px;background:#07131e;color:#f4f8fa;font:inherit;font-size:.9rem;letter-spacing:normal;text-transform:none;outline:none}
+.wx-contact-form input:focus,.wx-contact-form textarea:focus{border-color:var(--wx-blue);box-shadow:0 0 0 2px #8dddf422}
+.wx-contact-form textarea{resize:vertical;min-height:140px;line-height:1.6}
+.wx-contact-form button:disabled{opacity:.55;cursor:wait;transform:none}
+.wx-contact-honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){.wx-contact-grid{grid-template-columns:1fr;gap:0}.wx-contact-form>.wx-btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -217,6 +228,27 @@ body.weather-cloud .wx-hero:before{background-image:url("https://images.unsplash
 <section class="wx-scenic"><div class="wx-scenic-photo" role="img" aria-label="Real mountain lake and atmospheric sky in the Pacific Northwest"></div><div class="wx-scenic-copy"><p class="wx-kicker">THE WEATHER IS THE STORY</p><h2 class="wx-heading">FROM CLEAR<br>SKIES TO <em>STORMS.</em></h2><p>Across the South Sound, weather can shift the look and feel of the day. A break in the clouds over the water, low mist in the foothills, a passing rain band or a bright stretch of afternoon sun—every forecast has a real-world backdrop.</p><p>The visual experience on this page changes with the reported conditions, while the forecast itself stays grounded in official weather data.</p></div></section>
 <section class="wx-section" id="weekly-outlook"><div class="wx-wrap"><p class="wx-kicker">THE WEEKLY BREAKDOWN</p><h2 class="wx-heading">WHAT WE <em>WATCH.</em></h2><p class="wx-copy">Each edition organizes the outlook into useful pieces. The live seven-day forecast above updates from the National Weather Service, with active watches and warnings displayed alongside it.</p><div class="wx-topics"><article class="wx-topic"><small>01 / THE BIG PICTURE</small><h3>What's changing?</h3><p>The overall pattern, seasonal shifts and the main weather story for the week ahead.</p></article><article class="wx-topic"><small>02 / DAY TO DAY</small><h3>Plan your week.</h3><p>Notable conditions to consider for school, work, travel, outdoor activities and local events.</p></article><article class="wx-topic"><small>03 / THE WEEKEND</small><h3>Make the most of it.</h3><p>A closer look at the conditions that could shape weekend plans around the 253.</p></article></div></div></section>
 <section class="wx-section" style="padding-top:0"><div class="wx-wrap wx-host-panel"><div class="wx-host-large">TP</div><div><p class="wx-kicker">MEET YOUR HOST</p><h2>TRITON PETERSON.</h2><p>Triton Peterson hosts Forecast of the Week, bringing viewers a straightforward weekly weather conversation focused on Tacoma, Pierce County and the South Sound. The goal: make the outlook easy to follow and useful for the week ahead.</p></div></div></section>
+
+<section class="wx-section" id="send-a-message">
+ <div class="wx-wrap">
+  <p class="wx-kicker">YOUR VOICE · OUR WEATHER DESK</p>
+  <h2 class="wx-heading">SEND THE <em>FORECAST TEAM</em><br>A MESSAGE.</h2>
+  <p class="wx-copy">Have a weather question, a local condition to share, a topic idea, or feedback for Triton? Send it to the Forecast of the Week production inbox.</p>
+  <form id="wx-contact-form" class="wx-contact-form">
+   <div class="wx-contact-grid">
+    <label>Your name<input name="name" autocomplete="name" maxlength="120" required placeholder="Your name"></label>
+    <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+   </div>
+   <label>Subject<input name="subject" maxlength="160" required placeholder="What would you like to share?"></label>
+   <label>Your message<textarea name="message" rows="6" maxlength="5000" required placeholder="Write your message to Forecast of the Week…"></textarea></label>
+   <div class="wx-contact-honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+   <button class="wx-btn wx-btn-primary" id="wx-contact-submit" type="submit">SEND MESSAGE TO THE WEATHER DESK ↗</button>
+   <p id="wx-contact-status" class="wx-status" role="status" aria-live="polite"></p>
+   <p class="wx-meta">Messages are routed to the private Forecast of the Week inbox in the Tacoma Nights Remote Host Production Portal.</p>
+  </form>
+ </div>
+</section>
+
 <section class="wx-fan" id="become-a-fan"><div class="wx-wrap wx-fan-card"><div><p class="wx-kicker">SUPPORT THE FORECAST · GROW THE COMMUNITY</p><h2>100 FANS.<br><em>ONE CLEAR OUTLOOK.</em></h2><p class="wx-copy">Become an official fan of Forecast of the Week. Support Triton Peterson and help grow a community that values useful local information, weather awareness and a better-prepared South Sound.</p><p class="wx-copy">Fan status is free and connected to your Tacoma Nights member account. Sign in to join, and unfollow whenever you like.</p><span class="wx-pill">FORECAST OF THE WEEK · FAN GOAL 100</span></div><div class="wx-meter" aria-live="polite"><div class="wx-meter-top"><div><small>COMMUNITY FAN COUNT</small><div class="wx-number"><span id="wx-fan-count">—</span><span> / 100</span></div></div><span class="wx-pill" id="wx-fan-percent">LOADING</span></div><div class="wx-track" id="wx-fan-progress" role="progressbar" aria-label="Forecast of the Week fan goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="wx-fan-fill"></i></div><div class="wx-meter-foot"><span id="wx-fan-remaining">Connecting to the community…</span><span>GOAL · 100</span></div><button class="wx-btn wx-btn-primary" id="wx-fan-button" type="button">BECOME A FAN ↗</button><p class="wx-status" id="wx-fan-status" role="status" aria-live="polite">Loading fan status…</p></div></div></section>
 <section class="wx-closing"><p class="wx-kicker">STAY AHEAD OF THE WEEK</p><h2 class="wx-heading">LOOK UP. <em>PLAN AHEAD.</em></h2><p>Forecast of the Week is part of Tacoma Nights — local stories, useful information and perspectives from across our community.</p><a class="wx-btn wx-btn-primary" href="../community.html">JOIN THE TACOMA NIGHTS COMMUNITY ↗</a></section>
 </main>
@@ -286,5 +318,10 @@ body.weather-cloud .wx-hero:before{background-image:url("https://images.unsplash
  autoRefresh=window.setInterval(()=>{if(!document.hidden)load();},30*60*1000);
 })();
 </script>
+
+<script>
+(()=>{const form=document.getElementById("wx-contact-form");if(!form)return;const status=document.getElementById("wx-contact-status"),button=document.getElementById("wx-contact-submit");form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);if(String(d.get("website")||"").trim()){form.reset();status.textContent="Thank you. Your message has been received.";return;}const db=window.TACOMA_SUPABASE;if(!db){status.textContent="The message service is temporarily unavailable. Please try again later.";return;}button.disabled=true;status.textContent="Sending your message to the Forecast of the Week team…";try{const {error}=await db.from("contact_submissions").insert({name:String(d.get("name")||"").trim(),email:String(d.get("email")||"").trim(),topic:"forecast_of_the_week",subject:"Forecast of the Week: "+String(d.get("subject")||"").trim(),message:String(d.get("message")||"").trim(),status:"new"});if(error)throw error;form.reset();status.textContent="Your message has been sent to the Forecast of the Week production inbox. Thank you for reaching out!";}catch(error){console.error("Forecast of the Week message failed:",error);status.textContent="We couldn't send your message. Please try again in a moment.";}finally{button.disabled=false;}});})();
+</script>
+
 <script src="../assets/js/global-nav.js?v=20261223-6" defer></script>
 </body></html>
