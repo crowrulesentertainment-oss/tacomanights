@@ -84,19 +84,32 @@ create trigger tn_partner_provision_organization_after_approval
 before update of application_status on public.tn_partner_memberships
 for each row execute function private.provision_partner_organization_after_approval();
 
+-- Allow the applicant-owner to complete the organization profile while it is
+-- awaiting verification. This helper deliberately does not grant marketplace access.
+create or replace function private.is_org_account_manager(p_org uuid)
+returns boolean language sql stable security definer set search_path = ''
+as $
+ select auth.uid() is not null and exists(
+  select 1 from public.organization_members m
+  where m.organization_id=p_org and m.user_id=(select auth.uid())
+    and m.status='active' and m.role in ('owner','admin','coordinator')
+ )
+$;
+revoke all on function private.is_org_account_manager(uuid) from public,anon,authenticated;
+
 -- Allow approved organization managers to maintain their profiles while preserving
 -- all verification and ownership fields for Mission Control.
 drop policy if exists organizations_manager_update on public.community_organizations;
 create policy organizations_manager_update on public.community_organizations
 for update to authenticated
-using (private.is_org_manager(id))
-with check (private.is_org_manager(id));
+using (private.is_org_account_manager(id))
+with check (private.is_org_account_manager(id));
 
 create or replace function private.protect_organization_verification_fields()
 returns trigger language plpgsql set search_path = ''
 as $$
 begin
- if private.is_org_manager(old.id)
+ if private.is_org_account_manager(old.id)
     and not coalesce(public.tn_mc_has_page_access('partners','update'),false) then
   new.verification_status := old.verification_status;
   new.verification_notes := old.verification_notes;
