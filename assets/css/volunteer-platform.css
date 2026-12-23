@@ -258,3 +258,32 @@ body{min-height:100vh;background:#08090d;color:#f7f6f3;font-family:"DM Sans",Ari
 }
 .vp-workspace-head .vp-meta:before{content:"";display:inline-block;width:8px;height:8px;flex:0 0 8px;margin:0;border-radius:50%;background:#d3b276;box-shadow:0 0 0 4px #d3b27622,0 0 14px #d3b276aa}
 @media(max-width:640px){.vp-workspace-head .vp-meta{font-size:.62rem;letter-spacing:.12em;padding:9px 11px}}
+
+
+/* Volunteer Center — community directory and volunteer recruitment intake */
+.vp-directory .vp-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.vp-directory .vp-item{min-height:205px;display:flex;flex-direction:column;align-items:flex-start}
+.vp-directory .vp-item h3{margin:10px 0 5px}
+.vp-directory .vp-item p{margin:4px 0 14px}
+.vp-directory-link{display:inline-flex;align-items:center;margin-top:auto;padding-top:8px;color:var(--vp-gold);font-size:.72rem;font-weight:900;letter-spacing:.06em;text-decoration:none;text-transform:uppercase}
+.vp-directory-link:hover{text-decoration:underline;color:#fff}
+.vp-directory-note{margin:18px 0 0;padding-top:14px;border-top:1px solid #ffffff1c;color:var(--vp-muted);font-size:.78rem;line-height:1.6}
+.vp-request-card{border-color:#d3b27655;background:linear-gradient(145deg,#211821,#11151e)}
+.vp-request-columns{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);gap:30px;align-items:start}
+.vp-request-columns>div{padding:18px;border:1px solid #ffffff1b;background:#090c13a8}
+.vp-request-columns>div h3{font:800 1.3rem "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.vp-request-columns ul{padding-left:19px;color:#d6dae1;line-height:1.9;font-size:.9rem}
+.vp-request-columns .vp-form{margin-top:0;padding-top:0;border-top:0;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.vp-request-columns .vp-form>label{min-width:0}
+.vp-request-columns .vp-form>label:nth-last-of-type(2),
+.vp-request-columns .vp-form>label:has(textarea),
+.vp-request-columns .vp-form>.vp-grid,
+.vp-request-columns .vp-form>button,
+.vp-request-columns .vp-form>small{grid-column:1/-1}
+.vp-request-columns .vp-form .vp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vp-request-columns .vp-form .vp-grid label{display:grid;gap:7px;color:var(--vp-muted);font-size:12px;font-weight:800}
+.vp-request-columns .vp-form .vp-grid input{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #ffffff2b;background:#090c13;color:#fff}
+.vp-consent{display:flex!important;grid-column:1/-1;grid-template-columns:18px 1fr;align-items:start;gap:10px!important;color:#c6cbd4!important;font-size:.78rem!important;line-height:1.55}
+.vp-consent input{width:17px;height:17px;min-height:17px;margin-top:2px;accent-color:#a51f39}
+@media(max-width:900px){.vp-directory .vp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vp-request-columns{grid-template-columns:1fr}}
+@media(max-width:620px){.vp-directory .vp-grid{grid-template-columns:1fr}.vp-directory .vp-item{min-height:0}.vp-request-columns .vp-form{grid-template-columns:1fr}.vp-request-columns .vp-form>label,.vp-request-columns .vp-form>.vp-grid,.vp-request-columns .vp-form>button,.vp-request-columns .vp-form>small{grid-column:1}.vp-request-columns .vp-form .vp-grid{grid-template-columns:1fr}}
