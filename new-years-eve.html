@@ -254,7 +254,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 const start=Date.parse("2026-12-31T12:00:00-08:00");
 const end=Date.parse("2027-01-01T12:00:00-08:00");
 const pageUrl="https://crowrulesentertainment-oss.github.io/tacomanights/new-years-eve.html";
-let latestSubscriberCount=null;\nlet previousSubscriberCount=null;\nlet previousMemberCount=null;\nlet celebrationTimer=null;
+let latestSubscriberCount=null;
+let previousSubscriberCount=null;
+let previousMemberCount=null;\nlet celebrationTimer=null;
 const byId=id=>document.getElementById(id);
 function celebrateMilestone(group,label,detail){
  const overlay=byId("milestoneCelebration"),kicker=byId("milestoneCelebrationKicker"),title=byId("milestoneCelebrationTitle"),message=byId("milestoneCelebrationMessage");
@@ -392,7 +394,8 @@ byId("shareBtn").addEventListener("click",shareEvent);
 byId("shareSubscriberGoal").addEventListener("click",()=>{const invite="I'm joining the CrowRules TV 5K Signal mission! Help build the community toward 5,000 YouTube subscribers: https://www.youtube.com/@CrowRules_TV?sub_confirmation=1 Share the signal. One community. One universe.";copyText(invite,"Mission invite copied. Share it with your people!");});
 byId("shareLiveProgress").addEventListener("click",async()=>{const count=latestSubscriberCount===null?"the latest public count":latestSubscriberCount.toLocaleString("en-US")+" subscribers";const pct=latestSubscriberCount===null?"":" That is "+Math.min(100,latestSubscriberCount/5000*100).toFixed(1)+"% of the 5,000 goal.";const message="CrowRules TV is building toward 5,000 YouTube subscribers. Current public count: "+count+"."+pct+" Join the 5K Signal mission: https://www.youtube.com/@CrowRules_TV?sub_confirmation=1 Follow the Tacoma Nights celebration: "+pageUrl+" One community. One universe.";if(navigator.share){try{await navigator.share({title:"CrowRules TV · 5K Signal",text:message,url:pageUrl})}catch(error){if(error.name!=="AbortError")copyText(message,"Live progress update copied.");}}else copyText(message,"Live progress update copied. Share it with your community.");});
 byId("copyGoalEmbed").addEventListener("click",()=>copyText("<iframe src=\"https://crowrulesentertainment-oss.github.io/tacomanights/subscriber-goal-widget.html\" title=\"CrowRules TV 5K subscriber goal\" width=\"100%\" height=\"300\" loading=\"lazy\" style=\"border:0;max-width:660px\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>","Embed code copied. Paste it into your website or community page."));byId("backTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
-byId("milestoneCelebrationClose").addEventListener("click",closeMilestoneCelebration);byId("milestoneCelebration").addEventListener("click",event=>{if(event.target===byId("milestoneCelebration"))closeMilestoneCelebration()});document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMilestoneCelebration()});\nshowLocalTime();updateCountdown();loadSubscriberCount();refreshMemberGoal();refreshNyeLive();setInterval(updateCountdown,1000);setInterval(loadSubscriberCount,300000);setInterval(refreshMemberGoal,300000);setInterval(refreshNyeLive,30000);
+byId("milestoneCelebrationClose").addEventListener("click",closeMilestoneCelebration);byId("milestoneCelebration").addEventListener("click",event=>{if(event.target===byId("milestoneCelebration"))closeMilestoneCelebration()});document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMilestoneCelebration()});
+showLocalTime();updateCountdown();loadSubscriberCount();refreshMemberGoal();refreshNyeLive();setInterval(updateCountdown,1000);setInterval(loadSubscriberCount,300000);setInterval(refreshMemberGoal,300000);setInterval(refreshNyeLive,30000);
 })();
 </script>
 </body>
