@@ -693,6 +693,41 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .shop-product-note{margin:10px 0 0;color:#c8d0da;font-size:.65rem;letter-spacing:.04em}
 @media(max-width:800px){.shop-feature-layout{grid-template-columns:1fr;gap:12px;padding:20px 0 112px}.shop-feature-copy{max-width:700px}.shop-product-stage{min-height:270px}.shop-product-frame{width:min(68vw,300px)}.shop-product-meta{right:4%;bottom:8px}}
 @media(max-width:560px){.shop-feature-layout{width:calc(100% - 30px);padding:10px 0 120px}.shop-feature-copy h1{font-size:clamp(3.5rem,14vw,5.1rem)}.shop-product-stage{min-height:245px}.shop-product-frame{width:min(64vw,245px);padding:9px}.shop-product-meta{right:0;bottom:5px;padding:9px 12px}.shop-product-meta strong{font-size:1.15rem}.shop-feature-copy>p:not(.eyebrow){font-size:.9rem;line-height:1.55}.shop-product-note{font-size:.58rem}}
+
+/* SLIDE 7 — Tacoma Nights New Year's Eve 24-hour live */
+.slide-newyear{position:relative;overflow:hidden;background:#08090d}
+.slide-newyear:before{
+ background-image:linear-gradient(90deg,#05060bf5 0%,#08090ddd 38%,#08090d58 78%,#08090d30 100%),url("https://res.cloudinary.com/simpleview/image/upload/v1562198851/clients/tacoma/Freedom_Fair_36_of_68__96e0f282-5ce3-4fa3-8ddf-50a48a5ca7ff.jpg");
+ background-position:center 48%;background-size:cover;filter:saturate(.9) contrast(1.12)
+}
+.slide-newyear:after{background:linear-gradient(90deg,#05060bf2 0%,#08090dcf 45%,#08090d40 100%),linear-gradient(0deg,#08090d 0%,transparent 35%,#08090d55 100%)}
+.newyear-layout{width:min(1220px,calc(100% - 72px));margin:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);gap:28px;align-items:center;position:relative;z-index:2}
+.newyear-copy{max-width:760px}
+.newyear-live{display:inline-flex;align-items:center;gap:9px;margin:13px 0 2px;padding:8px 12px;border:1px solid #e45a7380;background:#08090dd9;color:#ffd9df;font-size:.57rem;font-weight:900;letter-spacing:.14em}
+.newyear-live span{width:8px;height:8px;border-radius:50%;background:#f05b75;box-shadow:0 0 13px #f05b75}
+.newyear-copy h1{margin:15px 0 17px;font-size:clamp(3.7rem,6.6vw,6.7rem)!important;line-height:.82!important;letter-spacing:-.035em!important;text-shadow:0 10px 45px #000}
+.newyear-copy h1 span{color:#f05b75}
+.newyear-copy>p:not(.eyebrow){max-width:680px;color:#edf0f3;font-size:clamp(.88rem,1.08vw,1rem);line-height:1.65}
+.newyear-details{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;margin-top:16px;color:#f0d8a4;font-size:.58rem;font-weight:900;letter-spacing:.12em}
+.newyear-details i{width:4px;height:4px;border-radius:50%;background:var(--hot)}
+.newyear-copy .actions{margin-top:19px!important;gap:10px}
+.newyear-copy .actions .btn:first-child{background:linear-gradient(135deg,#bd2946,#861b32);border-color:#ef7186;box-shadow:0 10px 30px #0008}
+.newyear-note{margin-top:12px!important;color:#d4c4a5!important;font-size:.7rem!important;letter-spacing:.04em}
+.newyear-visual{min-height:350px;position:relative;display:grid;place-items:center;isolation:isolate}
+.newyear-orbit{position:absolute;aspect-ratio:1;border-radius:50%;border:1px solid #f2d18a55;box-shadow:0 0 55px #e3b76b12}
+.newyear-orbit-a{width:min(100%,330px);transform:rotate(-18deg)}
+.newyear-orbit-b{width:min(78%,260px);border-style:dashed;border-color:#f05b756e;transform:rotate(28deg)}
+.newyear-emblem{width:175px;height:175px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:50%;border:1px solid #f0d18b;background:radial-gradient(circle at 34% 25%,#a92c48,#321321 70%);box-shadow:0 20px 80px #000c,0 0 45px #e04d6840;color:#fff}
+.newyear-emblem strong{font:900 6rem/.78 "Barlow Condensed";color:#f6d99b}
+.newyear-emblem span{margin-top:10px;font-size:.62rem;font-weight:900;line-height:1.2;letter-spacing:.2em;text-align:center}
+.newyear-chip{position:absolute;padding:8px 10px;border:1px solid #e7c98488;background:#08090de8;color:#fff0cc;font-size:.51rem;font-weight:900;letter-spacing:.12em;box-shadow:0 10px 28px #0008}
+.newyear-chip-top{top:28px;right:0}.newyear-chip-bottom{bottom:30px;left:0}
+.newyear-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe4a6;box-shadow:0 0 12px 4px #f8cf7b99}
+.newyear-spark-one{top:15%;left:17%}.newyear-spark-two{right:12%;bottom:18%;background:#ff9fb1;box-shadow:0 0 14px 5px #e04d6877}
+@media(max-width:900px){.newyear-layout{width:calc(100% - 52px);grid-template-columns:minmax(0,1.1fr) minmax(210px,.8fr);gap:12px}.newyear-visual{min-height:285px}.newyear-emblem{width:145px;height:145px}.newyear-emblem strong{font-size:5rem}}
+@media(max-width:780px){.newyear-layout{grid-template-columns:1fr;width:calc(100% - 42px);gap:0}.newyear-copy{max-width:680px;margin:auto}.newyear-copy h1{font-size:clamp(3.2rem,8.5vw,5rem)!important}.newyear-visual{min-height:165px;max-width:350px;width:100%;margin:0 auto}.newyear-orbit-a{width:155px}.newyear-orbit-b{width:122px}.newyear-emblem{width:88px;height:88px}.newyear-emblem strong{font-size:3.2rem}.newyear-emblem span{font-size:.42rem;margin-top:5px}.newyear-chip{font-size:.43rem;padding:6px 8px}.newyear-chip-top{top:7px;right:0}.newyear-chip-bottom{bottom:5px;left:0}.slide-newyear .hero-foot{display:none}}
+@media(max-width:560px){.newyear-layout{width:calc(100% - 30px)}.newyear-live{font-size:.48rem;letter-spacing:.08em;padding:7px 9px}.newyear-copy h1{font-size:clamp(2.8rem,11.7vw,4rem)!important;line-height:.88!important;margin:12px 0!important}.newyear-copy>p:not(.eyebrow){font-size:.82rem;line-height:1.52}.newyear-details{font-size:.49rem;gap:7px 9px;margin-top:11px}.newyear-copy .actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:13px!important}.newyear-copy .actions .btn{width:100%;min-height:42px}.newyear-note{font-size:.62rem!important;margin-top:8px!important}.newyear-visual{min-height:145px}}
+
 </style>
 </head>
 <body>
@@ -1531,7 +1566,31 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
 </div>
 <div class="wrap hero-foot"><span><strong>WEAR THE 253.</strong> Show your Tacoma Nights pride.</span><span>Official merchandise · Fourthwall</span></div>
 </section>
-<div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1: Introduction to Tacoma Nights" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2: Volunteer section under construction"></button><button class="hero-dot" type="button" data-go="2" aria-label="Show slide 3: Current Tacoma weather"></button><button class="hero-dot" type="button" data-go="3" aria-label="Show slide 4: Become a remote host"></button><button class="hero-dot" type="button" data-go="4" aria-label="Show slide 5: CrowRules TV 5,000 subscriber goal"></button><button class="hero-dot" type="button" data-go="5" aria-label="Show slide 6: Official shop and support Tacoma Nights"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 06</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
+<section class="hero-slide slide-newyear" data-slide="7" aria-label="Slide 7 of 7: Tacoma Nights New Year's Eve 24-hour live stream welcoming 2027">
+  <div class="newyear-layout">
+    <div class="newyear-copy">
+      <p class="eyebrow">CrowRules Entertainment presents · A special 253 celebration</p>
+      <div class="newyear-live"><span></span> NEW YEAR'S EVE SPECIAL · 24 HOURS LIVE</div>
+      <h1>ONE CITY.<br><span>ONE NEW YEAR.</span><br>24 HOURS LIVE.</h1>
+      <p>Celebrate the final hours of 2026 and welcome 2027 with Tacoma Nights. Join the 24-hour live community broadcast bringing Tacoma, the South Sound and the Pacific Northwest together.</p>
+      <div class="newyear-details"><span>DEC 31, 2026</span><i></i><span>JAN 1, 2027</span><i></i><span>12 PM–12 PM PACIFIC</span></div>
+      <div class="actions">
+        <a class="btn" href="https://crowrulesentertainment-oss.github.io/tacomanights/new-years-eve.html">WATCH THE 24-HOUR LIVE ↗</a>
+        <a class="btn ghost" href="https://www.youtube.com/watch?v=ti_Nmt7RLzk" target="_blank" rel="noopener noreferrer">OPEN ON YOUTUBE ↗</a>
+      </div>
+      <p class="newyear-note">One community. Many voices. Let's ring in 2027 together.</p>
+    </div>
+    <div class="newyear-visual" aria-hidden="true">
+      <div class="newyear-orbit newyear-orbit-a"></div><div class="newyear-orbit newyear-orbit-b"></div>
+      <div class="newyear-emblem"><strong>24</strong><span>HOURS<br>LIVE</span></div>
+      <div class="newyear-chip newyear-chip-top">TACOMA · WASHINGTON</div>
+      <div class="newyear-chip newyear-chip-bottom">THE 253 WELCOMES 2027</div>
+      <div class="newyear-spark newyear-spark-one"></div><div class="newyear-spark newyear-spark-two"></div>
+    </div>
+  </div>
+  <div class="wrap hero-foot"><span><strong>RING IN 2027 WITH THE 253.</strong> Tacoma Nights New Year's Eve Live.</span><span>December 31 · 2026 → January 1 · 2027</span></div>
+</section>
+<div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1: Introduction to Tacoma Nights" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2: Volunteer section under construction"></button><button class="hero-dot" type="button" data-go="2" aria-label="Show slide 3: Current Tacoma weather"></button><button class="hero-dot" type="button" data-go="3" aria-label="Show slide 4: Become a remote host"></button><button class="hero-dot" type="button" data-go="4" aria-label="Show slide 5: CrowRules TV 5,000 subscriber goal"></button><button class="hero-dot" type="button" data-go="5" aria-label="Show slide 6: Official shop and support Tacoma Nights"></button><button class="hero-dot" type="button" data-go="6" aria-label="Show slide 7: New Year's Eve 24-hour live stream welcoming 2027"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 07</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
 <div class="hero-progress" aria-hidden="true"><span></span></div>
 </div>
 <div class="ticker" id="homeTicker" aria-label="Tacoma Nights announcements" aria-live="polite" hidden><div class="ticker-track" id="homeTickerTrack"></div></div>
