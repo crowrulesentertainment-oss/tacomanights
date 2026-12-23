@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b11">
+<meta name="description" content="Private partner account analytics for Tacoma Nights community organizations.">
+<title>Partner Dashboard | Tacoma Nights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/v3.css">
+<style>
+:root{--pa-bg:#090b11;--pa-panel:#11151e;--pa-line:#ffffff1b;--pa-muted:#aeb7c5;--pa-gold:#d7b77d;--pa-red:#c51f3a;--pa-green:#79d5a0}
+body{background:var(--pa-bg);color:#f6f7fa;font-family:"DM Sans",sans-serif}
+.partner-shell{width:min(1240px,calc(100% - 36px));margin:0 auto;padding:38px 0 80px}
+.partner-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--pa-line)}
+.partner-brand{font:900 19px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}.partner-brand small{display:block;font:700 9px "DM Sans";letter-spacing:.18em;color:var(--pa-muted);margin-top:4px}
+.partner-top-actions{display:flex;gap:9px;flex-wrap:wrap}.partner-top-actions a,.partner-top-actions button{border:1px solid #ffffff35;background:#ffffff08;color:#fff;text-decoration:none;padding:10px 13px;font:800 10px "DM Sans";letter-spacing:.09em;text-transform:uppercase;cursor:pointer}
+.partner-hero{padding:48px 0 28px}.eyebrow{color:var(--pa-gold);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.partner-hero h1{font:900 clamp(42px,7vw,76px)/.9 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:12px 0 14px;letter-spacing:-.02em}.partner-hero p{color:#c1c8d2;max-width:700px;line-height:1.7;margin:0}
+.account-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0;padding:14px 16px;border:1px solid var(--pa-line);background:linear-gradient(100deg,#171b25,#11151e)}
+.account-strip strong{font-size:14px}.account-strip small{display:block;color:var(--pa-muted);margin-top:4px;font-size:11px}.status-pill{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #d7b77d55;color:var(--pa-gold);font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.notice{padding:15px 17px;margin:14px 0;border:1px solid #d7b77d55;background:#d7b77d0b;color:#e8d7b6;line-height:1.6;font-size:13px}.notice.error{border-color:#c51f3a88;background:#c51f3a12;color:#ffc5cd}.notice[hidden]{display:none}
+.rangebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 13px}.rangebar h2,.section-head h2{font:800 24px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;margin:0}.ranges{display:flex;gap:6px;flex-wrap:wrap}.ranges button{background:#131722;border:1px solid var(--pa-line);color:#dce1e9;padding:9px 12px;font-size:10px;font-weight:800;cursor:pointer}.ranges button.active{background:#42212a;border-color:#c51f3a;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.stat{padding:17px;background:var(--pa-panel);border:1px solid var(--pa-line);min-height:95px}.stat span{display:block;color:var(--pa-muted);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.stat strong{display:block;font:800 34px "Barlow Condensed",sans-serif;margin-top:7px;font-variant-numeric:tabular-nums}
+.two-col{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;margin-top:15px}.panel{background:var(--pa-panel);border:1px solid var(--pa-line);padding:18px;min-width:0}.section-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:14px}.section-head p{color:var(--pa-muted);font-size:11px;line-height:1.6;margin:5px 0 0}
+.chart{height:200px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:4px;border-bottom:1px solid var(--pa-line);padding:10px 2px 0}.day{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;min-width:0}.bars{height:calc(100% - 18px);width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.bar{width:30%;background:#c51f3a;border-radius:3px 3px 0 0;min-height:1px}.bar.clicks{background:#d7b77d}.bar.inquiries{background:#79d5a0}.day small{font-size:8px;color:var(--pa-muted);white-space:nowrap}
+.legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:11px;color:var(--pa-muted);font-size:10px}.legend span{display:flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;background:#c51f3a;border-radius:2px}.legend .clicks{background:#d7b77d}.legend .inquiries{background:#79d5a0}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{padding:12px 9px;border-bottom:1px solid var(--pa-line);text-align:left;font-size:11px;vertical-align:top}th{color:var(--pa-muted);font-size:9px;letter-spacing:.12em}td small{display:block;color:var(--pa-muted);margin-top:4px;line-height:1.5}.status{display:inline-block;padding:4px 7px;background:#242a34;color:#dce1e9;font-size:9px;text-transform:uppercase;letter-spacing:.07em}.status.verified{background:#173b2a;color:#a3edbf}.status.pending{background:#43371d;color:#f2d79c}.empty{padding:20px;color:var(--pa-muted);border:1px dashed #ffffff2c;font-size:12px;line-height:1.7}
+.partner-foot{margin-top:24px;color:#8792a1;font-size:10px;line-height:1.7}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
+@media(max-width:560px){.partner-shell{width:calc(100% - 24px);padding-top:18px}.partner-top{align-items:flex-start}.partner-top-actions a{display:none}.partner-hero{padding-top:36px}.stats{gap:8px}.stat{padding:13px;min-height:82px}.stat strong{font-size:29px}.panel{padding:14px}.chart{gap:1px}.day small{font-size:7px}}
+</style>
+</head>
+<body>
+<div class="partner-shell">
+<header class="partner-top"><a href="partner-portal.html" class="partner-brand" style="color:inherit;text-decoration:none">TACOMA NIGHTS<small>PARTNER NETWORK · PRIVATE ACCOUNT</small></a><div class="partner-top-actions"><a href="partner-portal.html">Partner directory ↗</a><a href="service-marketplace.html">Service marketplace ↗</a><button id="signOut" type="button">Sign out</button></div></header>
+<main>
+<section class="partner-hero"><div class="eyebrow">PARTNER NETWORK · ACCOUNT OVERVIEW</div><h1>Your impact.<br>Your connections.</h1><p>See how your organization is connecting with the Tacoma Nights community. Your dashboard is private to your organization and its authorized account managers.</p></section>
+<div class="account-strip"><div><strong id="partnerName">Loading your partner account…</strong><small id="partnerEmail">Verifying your secure sign-in</small></div><span class="status-pill" id="partnerStatus">SECURE ACCOUNT</span></div>
+<div class="notice" id="applicationNotice" hidden></div>
+<div class="notice error" id="dashboardError" hidden role="alert"></div>
+<section id="analyticsArea" hidden>
+<div class="rangebar"><h2>Performance overview</h2><div class="ranges" role="group" aria-label="Analytics reporting period"><button type="button" data-days="7">7 days</button><button type="button" data-days="30" class="active">30 days</button><button type="button" data-days="90">90 days</button><button type="button" data-days="365">12 months</button><button type="button" data-days="0">All time</button></div></div>
+<div class="stats">
+<div class="stat"><span>Directory views</span><strong id="views">—</strong></div>
+<div class="stat"><span>Unique visitors</span><strong id="visitors">—</strong></div>
+<div class="stat"><span>Website clicks</span><strong id="websiteClicks">—</strong></div>
+<div class="stat"><span>Marketplace inquiries</span><strong id="inquiries">—</strong></div>
+<div class="stat"><span>Open inquiries</span><strong id="openInquiries">—</strong></div>
+<div class="stat"><span>Unread messages</span><strong id="unreadMessages">—</strong></div>
+<div class="stat"><span>Active opportunities</span><strong id="activeListings">—</strong></div>
+<div class="stat"><span>Organization users</span><strong id="orgUsers">—</strong></div>
+</div>
+<div class="two-col">
+<section class="panel"><div class="section-head"><div><h2>Community engagement</h2><p>Daily directory views, outbound clicks and marketplace inquiries.</p></div><span class="status-pill" id="chartPeriod">30 DAYS</span></div><div class="chart" id="engagementChart"></div><div class="legend"><span><i></i>Directory views</span><span><i class="clicks"></i>Website clicks</span><span><i class="inquiries"></i>Inquiries</span></div></section>
+<section class="panel"><div class="section-head"><div><h2>Your organizations</h2><p>Performance for organizations connected to your partner account.</p></div></div><div class="table-wrap"><table><thead><tr><th>ORGANIZATION</th><th>STATUS</th><th>VIEWS</th><th>INQUIRIES</th></tr></thead><tbody id="organizationRows"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></section>
+</div>
+<section class="panel" style="margin-top:14px"><div class="section-head"><div><h2>Recent marketplace inquiries</h2><p>Inquiry subjects and response activity for your organization. Personal contact details are not shown in analytics.</p></div><span class="status-pill" id="inquiryCount">RECENT ACTIVITY</span></div><div class="table-wrap"><table><thead><tr><th>ORGANIZATION</th><th>INQUIRY / OPPORTUNITY</th><th>STATUS</th><th>MESSAGES</th><th>RECEIVED</th></tr></thead><tbody id="inquiryRows"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></section>
+</section>
+<div class="partner-foot">Analytics are refreshed from Tacoma Nights systems. Directory impressions are deduplicated per browser, organization and event type within a 30-minute window. Marketplace inquiries are counted from conversation threads. Reporting data is visible only to authenticated organization owners, admins and coordinators.</div>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script>
+(()=>{"use strict";
+const db=window.TACOMA_SUPABASE,$=id=>document.getElementById(id);
+let currentDays=30,busy=false;
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=value=>Number(value||0).toLocaleString();
+const date=value=>value?new Date(value).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"—";
+function showError(message){$("dashboardError").hidden=false;$("dashboardError").textContent=message;}
+function renderChart(rows){
+ const host=$("engagementChart"),data=Array.isArray(rows)?rows:[];
+ const max=Math.max(1,...data.map(x=>Math.max(+x.views||0,+x.clicks||0,+x.inquiries||0)));
+ host.innerHTML=data.map(x=>{
+  const d=new Date(x.day+"T12:00:00"),v=+x.views||0,c=+x.clicks||0,q=+x.inquiries||0;
+  const h=n=>Math.max(n?3:1,n/max*100);
+  return '<div class="day" title="'+esc(d.toLocaleDateString()+": "+v+" views, "+c+" clicks, "+q+" inquiries")+'"><div class="bars"><i class="bar" style="height:'+h(v)+'%"></i><i class="bar clicks" style="height:'+h(c)+'%"></i><i class="bar inquiries" style="height:'+h(q)+'%"></i></div><small>'+esc(d.toLocaleDateString(undefined,{month:"numeric",day:"numeric"}))+'</small></div>';
+ }).join("")||'<div class="empty">No engagement has been recorded yet.</div>';
+}
+function renderOrganizations(rows){
+ $("organizationRows").innerHTML=rows.length?rows.map(o=>'<tr><td><b>'+esc(o.name)+'</b><small>'+esc(String(o.organization_type||"Partner").replaceAll("_"," "))+'</small></td><td><span class="status '+esc(o.verification_status)+'">'+esc(o.verification_status)+'</span></td><td>'+fmt(o.directory_views)+'</td><td>'+fmt(o.inquiries)+'</td></tr>').join(""):'<tr><td colspan="4"><div class="empty">Your organization profile is not connected to an approved partner listing yet. Once the partner application is reviewed and the organization is verified, account analytics will appear here.</div></td></tr>';
+}
+function renderInquiries(rows){
+ $("inquiryCount").textContent=rows.length+" RECENT";
+ $("inquiryRows").innerHTML=rows.length?rows.map(x=>'<tr><td>'+esc(x.organization_name)+'</td><td><b>'+esc(x.context_title||"Marketplace inquiry")+'</b><small>'+esc(String(x.context_type||"").replaceAll("_"," "))+'</small></td><td><span class="status '+(x.status==="open"?"pending":"")+'">'+esc(x.status)+'</span></td><td>'+fmt(x.message_count)+(x.unread_messages?' · <b>'+fmt(x.unread_messages)+' unread</b>':"")+'</td><td>'+esc(date(x.created_at))+'</td></tr>').join(""):'<tr><td colspan="5"><div class="empty">No marketplace inquiries in this reporting period. New conversations started through the Service Marketplace will appear here.</div></td></tr>';
+}
+async function loadAnalytics(days=currentDays){
+ if(busy)return;busy=true;currentDays=days;
+ document.querySelectorAll("[data-days]").forEach(b=>b.classList.toggle("active",+b.dataset.days===days));
+ $("chartPeriod").textContent=days===0?"RECENT 30 DAYS":days===365?"12 MONTHS":days+" DAYS";
+ try{
+  const {data,error}=await db.rpc("tn_get_my_partner_analytics",{p_days:days});
+  if(error)throw error;
+  const x=data||{},s=x.summary||{};
+  const mapping={views:s.directory_views,visitors:s.unique_visitors,websiteClicks:s.website_clicks,inquiries:s.inquiries,openInquiries:s.open_inquiries,unreadMessages:s.unread_messages,activeListings:s.active_listings,orgUsers:s.organization_users};
+  Object.entries(mapping).forEach(([id,value])=>$(id).textContent=fmt(value));
+  renderChart(x.daily||[]);renderOrganizations(x.organizations||[]);renderInquiries(x.recent_inquiries||[]);
+  if(!(x.organizations||[]).length){
+   $("applicationNotice").hidden=false;
+   $("applicationNotice").textContent="Your partner account is active. Your application and account information are on file. Organization-specific analytics will become available once your organization has an approved, verified partner listing.";
+  }else $("applicationNotice").hidden=true;
+ }catch(err){showError(err.message||"Partner analytics could not be loaded. Please refresh or sign in again.");}
+ finally{busy=false;}
+}
+async function init(){
+ if(!db){showError("The secure partner dashboard could not connect to Tacoma Nights. Refresh the page and try again.");return;}
+ try{
+  const {data:{user},error}=await db.auth.getUser();if(error)throw error;
+  if(!user){location.replace("membership.html?mode=partner");return;}
+  const {data:application,error:appError}=await db.from("tn_partner_memberships").select("organization_name,partner_type,application_status,website_url,location,created_at").eq("user_id",user.id).maybeSingle();
+  if(appError)throw appError;
+  if(!application){showError("This sign-in is not connected to a Tacoma Nights partner account. Sign out and use your partner account, or create one from the Partner Directory.");$("partnerName").textContent="Partner account not found";$("partnerEmail").textContent=user.email||"";return;}
+  $("partnerName").textContent=application.organization_name||"Partner account";
+  $("partnerEmail").textContent=(user.email||"")+" · "+String(application.partner_type||"community partner").replaceAll("_"," ");
+  $("partnerStatus").textContent=String(application.application_status||"pending").replaceAll("_"," ").toUpperCase();
+  if(application.application_status!=="approved"){
+   $("applicationNotice").hidden=false;
+   $("applicationNotice").textContent="Your partner application is "+String(application.application_status||"pending").replaceAll("_"," ")+". Your account is ready, and you can return here at any time. Organization performance analytics will unlock when your partner listing is approved and verified.";
+  }
+  $("analyticsArea").hidden=false;
+  await loadAnalytics(30);
+ }catch(err){showError(err.message||"Unable to load your partner account.");}
+}
+document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>loadAnalytics(+b.dataset.days)));
+$("signOut").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){showError(error.message);return;}location.replace("membership.html?mode=partner");});
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT")location.replace("membership.html?mode=partner");});
+init();
+})();
+</script>
+</body></html>
