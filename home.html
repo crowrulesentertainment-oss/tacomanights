@@ -1287,3 +1287,110 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();roo
 <script src="assets/js/platform-shell.js" defer></script>
 <script src="assets/js/global-nav.js?v=20261219-4" defer></script>
 </body></html>
+
+/* SLIDE 2 FINAL REBUILD — compact banner composition + reliable CTA hit targets */
+#heroRotator>.slide-construction{
+  padding:30px 0 100px!important;
+  align-items:center!important;
+  isolation:isolate;
+}
+#heroRotator>.slide-construction:before,
+#heroRotator>.slide-construction:after{pointer-events:none!important}
+#heroRotator>.slide-construction .volunteer-banner{
+  position:relative!important;
+  z-index:8!important;
+  width:min(1160px,calc(100% - 64px))!important;
+  max-height:100%!important;
+  grid-template-columns:minmax(0,1.18fr) minmax(230px,.72fr)!important;
+  gap:clamp(20px,3.2vw,48px)!important;
+  align-items:center!important;
+  padding:0!important;
+}
+#heroRotator>.slide-construction .volunteer-banner-copy{
+  position:relative!important;z-index:10!important;
+  max-width:720px!important;min-width:0!important;
+}
+#heroRotator>.slide-construction .volunteer-banner .eyebrow{
+  margin:0 0 9px!important;font-size:.59rem!important;letter-spacing:.16em!important;
+}
+#heroRotator>.slide-construction .volunteer-status{
+  margin:0 0 7px!important;padding:6px 10px!important;font-size:.52rem!important;
+}
+#heroRotator>.slide-construction .volunteer-banner h1{
+  max-width:680px!important;
+  margin:10px 0 12px!important;
+  font-size:clamp(3rem,5.1vw,5.15rem)!important;
+  line-height:.86!important;letter-spacing:-.035em!important;
+}
+#heroRotator>.slide-construction .marketplace-intro{
+  max-width:610px!important;margin:0!important;
+  font-size:clamp(.82rem,.98vw,.96rem)!important;line-height:1.55!important;
+}
+#heroRotator>.slide-construction .marketplace-highlights{
+  margin-top:12px!important;gap:7px 10px!important;font-size:.51rem!important;
+}
+#heroRotator>.slide-construction .volunteer-actions{
+  position:relative!important;z-index:12!important;
+  display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin-top:15px!important;
+}
+#heroRotator>.slide-construction .volunteer-actions a{
+  position:relative!important;z-index:13!important;
+  pointer-events:auto!important;cursor:pointer!important;
+  min-height:43px!important;padding:10px 14px!important;font-size:.56rem!important;
+}
+#heroRotator>.slide-construction .volunteer-note{
+  margin:9px 0 0!important;font-size:.62rem!important;line-height:1.45!important;
+}
+#heroRotator>.slide-construction .volunteer-visual{
+  position:relative!important;z-index:2!important;pointer-events:none!important;
+  min-height:285px!important;max-width:350px!important;width:100%!important;
+}
+#heroRotator>.slide-construction .volunteer-orbit-one{width:min(100%,280px)!important}
+#heroRotator>.slide-construction .volunteer-orbit-two{width:min(76%,215px)!important}
+#heroRotator>.slide-construction .volunteer-heart{width:120px!important;height:120px!important;font-size:3.4rem!important}
+#heroRotator>.slide-construction .marketplace-visual-kicker{font-size:.48rem!important}
+#heroRotator>.slide-construction .marketplace-visual-label{bottom:9px!important;font-size:.5rem!important}
+#heroRotator>.slide-construction .volunteer-chip{font-size:.46rem!important;padding:6px 8px!important}
+#heroRotator>.slide-construction .hero-foot{z-index:9!important;pointer-events:none!important;bottom:49px!important}
+@media(max-width:900px){
+ #heroRotator>.slide-construction .volunteer-banner{width:calc(100% - 48px)!important;grid-template-columns:minmax(0,1.15fr) minmax(190px,.72fr)!important;gap:16px!important}
+ #heroRotator>.slide-construction .volunteer-banner h1{font-size:clamp(2.8rem,5.6vw,4.4rem)!important}
+ #heroRotator>.slide-construction .volunteer-visual{min-height:245px!important}
+ #heroRotator>.slide-construction .volunteer-heart{width:100px!important;height:100px!important;font-size:2.9rem!important}
+}
+@media(max-width:780px){
+ #heroRotator:has(.slide-construction.is-active){height:760px!important;min-height:760px!important;max-height:760px!important}
+ #heroRotator>.slide-construction{height:760px!important;min-height:760px!important;max-height:760px!important;padding:25px 0 100px!important}
+ #heroRotator>.slide-construction .volunteer-banner{
+   width:calc(100% - 42px)!important;grid-template-columns:1fr!important;gap:0!important;
+   align-content:center!important;padding:0!important;
+ }
+ #heroRotator>.slide-construction .volunteer-banner-copy{max-width:650px!important;margin:0 auto!important}
+ #heroRotator>.slide-construction .volunteer-banner h1{font-size:clamp(3.1rem,8vw,4.5rem)!important;line-height:.88!important}
+ #heroRotator>.slide-construction .marketplace-intro{font-size:.9rem!important;line-height:1.55!important}
+ #heroRotator>.slide-construction .volunteer-visual{min-height:150px!important;max-width:300px!important;margin:0 auto!important}
+ #heroRotator>.slide-construction .volunteer-orbit-one{width:150px!important}
+ #heroRotator>.slide-construction .volunteer-orbit-two{width:115px!important}
+ #heroRotator>.slide-construction .volunteer-heart{width:72px!important;height:72px!important;font-size:2.2rem!important}
+ #heroRotator>.slide-construction .marketplace-visual-kicker{top:0!important;font-size:.43rem!important}
+ #heroRotator>.slide-construction .marketplace-visual-label{bottom:0!important;font-size:.43rem!important}
+ #heroRotator>.slide-construction .volunteer-chip-top{top:13px!important}
+ #heroRotator>.slide-construction .volunteer-chip-bottom{bottom:25px!important}
+ #heroRotator>.slide-construction .hero-foot{display:none!important}
+}
+@media(max-width:560px){
+ #heroRotator:has(.slide-construction.is-active){height:820px!important;min-height:820px!important;max-height:820px!important}
+ #heroRotator>.slide-construction{height:820px!important;min-height:820px!important;max-height:820px!important;padding:22px 0 100px!important}
+ #heroRotator>.slide-construction .volunteer-banner{width:calc(100% - 32px)!important}
+ #heroRotator>.slide-construction .volunteer-banner .eyebrow{font-size:.51rem!important;letter-spacing:.12em!important}
+ #heroRotator>.slide-construction .volunteer-status{font-size:.47rem!important}
+ #heroRotator>.slide-construction .volunteer-banner h1{font-size:clamp(2.75rem,10.6vw,3.55rem)!important;line-height:.9!important;margin:10px 0 12px!important}
+ #heroRotator>.slide-construction .marketplace-intro{font-size:.81rem!important;line-height:1.5!important}
+ #heroRotator>.slide-construction .marketplace-highlights{font-size:.46rem!important;margin-top:10px!important}
+ #heroRotator>.slide-construction .volunteer-actions{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;margin-top:13px!important}
+ #heroRotator>.slide-construction .volunteer-actions a{width:100%!important;min-height:42px!important;font-size:.54rem!important}
+ #heroRotator>.slide-construction .volunteer-note{font-size:.59rem!important;line-height:1.4!important}
+ #heroRotator>.slide-construction .volunteer-visual{min-height:135px!important}
+ #heroRotator>.slide-construction .volunteer-chip{font-size:.4rem!important}
+}
+
