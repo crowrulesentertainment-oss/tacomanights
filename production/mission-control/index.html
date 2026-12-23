@@ -306,6 +306,10 @@ document.querySelectorAll(".ops-quick-actions [data-view]").forEach(b=>b.addEven
 $("menu").onclick=()=>$("sidebar").classList.toggle("open");$("refresh").onclick=()=>loadView(document.querySelector(".view.active")?.id.replace("view-","")||"overview");
 $("modal-close").onclick=$("modal-cancel").onclick=closeModal;
 function closeModal(){$("modal").classList.remove("open");$("record-form").reset();activeEditor=null;}
+const navGroups=["COMMAND CENTER","PROGRAMMING","PEOPLE & COMMUNITY","PUBLIC WEBSITE","PRODUCTION SYSTEM"];
+let navigationItems=[];
+const publicNavGroups=["Watch","Programming","Community","Get Involved","About"];
+let publicNavigationItems=[];
 async function authenticate(session){
  const checkId=++authCheckId;
  // Auth events can arrive close together. Never let an older empty-session event
@@ -517,7 +521,6 @@ async function loadMemberManagement(){
 }
 ["members-admin-search","members-admin-visibility","members-admin-type"].forEach(id=>$(id)?.addEventListener(id==="members-admin-search"?"input":"change",()=>loadMemberManagement().catch(e=>msg("members-admin-status",e.message))));
 $("members-refresh")?.addEventListener("click",()=>loadMemberManagement().catch(e=>msg("members-admin-status",e.message)));
-async 
 let overviewFanChannel=null,overviewFanBusy=false;
 const overviewFanSegments=[
  {key:"peoples-perspective",name:"The People's Perspective"},
@@ -883,8 +886,6 @@ function startOverviewLiveRefresh(){
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&user&&document.querySelector(".view.active")?.id==="view-overview"){loadOverviewLiveVisitorCount().catch(()=>{});loadInvitePageLiveCount().catch(()=>{});}});
 
 
-const navGroups=["COMMAND CENTER","PROGRAMMING","PEOPLE & COMMUNITY","PUBLIC WEBSITE","PRODUCTION SYSTEM"];
-let navigationItems=[];
 function navGroupName(v){return String(v||"PRODUCTION SYSTEM").toUpperCase();}
 function renderManagedNavigation(){
  const host=$("managed-nav");if(!host)return;
@@ -897,8 +898,6 @@ async function loadNavigationConfig(){
  if(r.error)throw r.error;
  navigationItems=r.data||[];renderManagedNavigation();
 }
-const publicNavGroups=["Watch","Programming","Community","Get Involved","About"];
-let publicNavigationItems=[];
 function renderPublicNavigationManager(){
  const host=$("public-navigation-manager-list");if(!host)return;
  const sorted=[...publicNavigationItems].sort((a,b)=>String(a.group_name).localeCompare(String(b.group_name))||Number(a.sort_order)-Number(b.sort_order));
