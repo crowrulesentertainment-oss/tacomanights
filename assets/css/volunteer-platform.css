@@ -246,3 +246,15 @@ body{min-height:100vh;background:#08090d;color:#f7f6f3;font-family:"DM Sans",Ari
 .vp-optional-hours summary{cursor:pointer;font-weight:800;color:var(--vp-gold)}
 .vp-optional-hours[open] summary{margin-bottom:10px}
 @media(max-width:700px){.vp-volunteer-steps{grid-template-columns:1fr}}
+
+
+/* Volunteer Center hero — development announcement */
+.vp-workspace-head .vp-meta{
+  display:inline-flex;align-items:center;gap:9px;width:fit-content;
+  padding:10px 13px;border:1px solid #d3b27688;
+  background:rgba(8,10,16,.78);color:#f0d9ad;
+  font-size:.7rem;font-weight:900;letter-spacing:.17em;
+  box-shadow:0 8px 24px #0005;backdrop-filter:blur(10px);
+}
+.vp-workspace-head .vp-meta:before{content:"";display:inline-block;width:8px;height:8px;flex:0 0 8px;margin:0;border-radius:50%;background:#d3b276;box-shadow:0 0 0 4px #d3b27622,0 0 14px #d3b276aa}
+@media(max-width:640px){.vp-workspace-head .vp-meta{font-size:.62rem;letter-spacing:.12em;padding:9px 11px}}
