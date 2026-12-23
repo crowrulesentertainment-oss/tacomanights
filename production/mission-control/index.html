@@ -177,6 +177,15 @@
  <div id="tn-community-list" class="list"><div class="empty">Loading Tacoma Nights community submissions…</div></div>
  <div class="statusline" id="tn-community-status" role="status"></div>
 </div>
+
+<div class="card" id="tn-editorial-calendar" style="margin-top:16px;border-color:#633044;background:linear-gradient(145deg,#1b151b,#111116)">
+ <div class="head"><div><span class="eyebrow">TACOMA NIGHTS · PRODUCTION PLANNING</span><h2>Editorial Calendar</h2><p>Turn approved community stories into scheduled coverage, with clear deadlines and production milestones.</p></div><button class="btn secondary" id="tn-calendar-refresh" type="button">↻ Refresh calendar</button></div>
+ <div class="grid stats" id="tn-calendar-stats"></div>
+ <div class="toolbar"><input id="tn-calendar-search" placeholder="Search planned stories or episode"><select id="tn-calendar-filter"><option value="">All planned coverage</option><option value="upcoming">Upcoming coverage</option><option value="overdue">Overdue milestones</option><option value="completed">Published / completed</option></select></div>
+ <div class="notice">Plans are saved with the related Tacoma Nights community submission in Supabase. Episode links and host assignments continue to use the existing production workspace and Remote Host Portal.</div>
+ <div id="tn-calendar-list" class="list"><div class="empty">Loading editorial calendar…</div></div>
+ <div class="statusline" id="tn-calendar-status" role="status"></div>
+</div>
 <div class="card" id="bdl-manager" style="margin-top:22px;border-color:#713044;background:linear-gradient(145deg,#19151b,#111116)">
  <div class="head"><div><span class="eyebrow">BACK DECK LIVE · PRODUCER WORKSPACE</span><h2>Guest & Ideas Manager</h2><p>Review Back Deck Live applications, shape episode ideas, track invitations and schedule conversations.</p></div><button class="btn secondary" id="bdl-manager-refresh" type="button">↻ Refresh</button></div>
  <div class="grid stats" id="bdl-manager-stats"></div>
@@ -1274,6 +1283,7 @@ async function loadTacomaCommunityInbox(){
  cache.tnCommunitySegments=tasks[1].status==="fulfilled"?tasks[1].value.filter(x=>x.is_active!==false):[];
  cache.tnCommunityEpisodes=tasks[2].status==="fulfilled"?tasks[2].value:[];
  renderTacomaCommunityInbox();
+ renderTacomaEditorialCalendar();
 }
 function renderTacomaCommunityInbox(){
  const host=$("tn-community-list");if(!host)return;
@@ -1289,6 +1299,7 @@ function renderTacomaCommunityInbox(){
   const assigned=!!m.assignment_id;
   return '<article class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><span class="eyebrow">RECEIVED · '+esc(date(x.created_at))+'</span><h3>'+esc(x.title||"Community submission")+'</h3><p>'+esc(x.submitter_name||"Name not provided")+' · <a href="mailto:'+encodeURIComponent(x.submitter_email||"")+'">'+esc(x.submitter_email||"No email")+'</a> · '+esc(m.location||"Community not specified")+'</p><p>'+esc(interests)+'</p></div><div class="actions">'+showStatus(x.status)+' '+(assigned?'<span class="pill green">Production assignment created</span>':'<span class="pill gold">Editorial intake</span>')+'</div></div><p style="white-space:pre-wrap">'+esc(x.message||"")+'</p><div class="formgrid" style="margin-top:12px"><div><label>Editorial category</label><select data-tn-category="'+id+'">'+tnCommunityCategories.map(v=>option(v,v,category===v)).join("")+'</select></div><div><label>Editorial stage</label><select data-tn-stage="'+id+'">'+tnEditorialStages.map(v=>option(v,v,stage===v)).join("")+'</select></div><div><label>Assign editor / producer</label><select data-tn-editor="'+id+'">'+option("","Unassigned",!assignee)+editors.map(p=>option(p.id,(p.display_name||p.email)+" · "+p.role,assignee===p.id)).join("")+'</select></div><div><label>Follow-up date & time</label><input type="datetime-local" data-tn-follow="'+id+'" value="'+esc(follow)+'"></div><div><label>Follow-up status</label><select data-tn-followstatus="'+id+'">'+["Not started","Contact needed","Contacted","Waiting for reply","Scheduled","Complete","No follow-up"].map(v=>option(v,v,(m.follow_up_status||"Not started")===v)).join("")+'</select></div><div><label>Production segment</label><select data-tn-segment="'+id+'">'+option("","No segment selected",!segment)+segments.map(v=>option(v.id,v.name,segment===v.id)).join("")+'</select></div><div><label>Episode for assignment</label><select data-tn-episode="'+id+'">'+option("","Choose an episode",!episode)+episodes.map(v=>option(v.id,(v.episode_number||"Episode")+" · "+v.title,episode===v.id)).join("")+'</select></div><div><label>Follow-up / contact notes</label><input data-tn-follownotes="'+id+'" value="'+esc(m.follow_up_notes||"")+'" maxlength="1200" placeholder="Contact attempt, response, next step…"></div><div class="full"><label>Editorial notes / coverage angle</label><textarea rows="3" data-tn-editorialnotes="'+id+'" placeholder="Verification, sources to check, potential interview, angle, concerns…">'+esc(m.editorial_notes||"")+'</textarea></div></div><div class="actions" style="margin-top:12px"><button class="btn gold" type="button" data-tn-save="'+id+'">Save editorial updates</button>'+(can("tools","create")&&!assigned?'<button class="btn" type="button" data-tn-assign="'+id+'">Create host assignment ↗</button>':"")+'<a class="btn secondary" href="mailto:'+encodeURIComponent(x.submitter_email||"")+'?subject='+encodeURIComponent("Tacoma Nights — "+(x.title||"Community submission"))+'">Email submitter ↗</a></div>'+(assigned?'<p class="file-note">Linked production assignment: '+esc(m.assignment_id)+' · '+esc(m.assigned_editor_name||"Crew member")+'</p>':"")+'</article>';
  }).join("")||empty("No Tacoma Nights community submissions match these filters.");
+ renderTacomaEditorialCalendar();
 }
 async function saveTacomaCommunityItem(id,createAssignment){
  if(!can("submissions","update")){msg("tn-community-status","Your role cannot update community submissions.");return;}
@@ -1326,6 +1337,41 @@ $("tn-community-search").addEventListener("input",renderTacomaCommunityInbox);
 $("tn-community-category-filter").addEventListener("change",renderTacomaCommunityInbox);
 $("tn-community-stage-filter").addEventListener("change",renderTacomaCommunityInbox);
 $("tn-community-refresh").addEventListener("click",()=>loadSubmissions().catch(e=>msg("tn-community-status",e.message)));
+
+function tnCalendarDate(value){return value?new Date(value+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"Not set";}
+function tnCalendarPlan(x){const m=tnCommunityMeta(x);return m.editorial_plan&&typeof m.editorial_plan==="object"?m.editorial_plan:{};}
+const tnCalendarMilestones=[["research","Research & source verification"],["interviews","Interviews / community outreach"],["recording","Recording / field coverage"],["edit","Edit & fact-check"],["publish","Publish / air"]];
+function renderTacomaEditorialCalendar(){
+ const host=$("tn-calendar-list");if(!host)return;
+ const all=(cache.submissions||[]).filter(isTacomaCommunitySubmission);
+ const planned=all.filter(x=>{const m=tnCommunityMeta(x),p=tnCalendarPlan(x);return !!(p.coverage_date||p.research_due||p.interview_due||p.edit_due||p.publish_due||m.editorial_stage==="Approved for coverage"||m.editorial_stage==="Assigned to production"||m.editorial_stage==="Published");});
+ const q=($("tn-calendar-search")?.value||"").trim().toLowerCase(),filter=$("tn-calendar-filter")?.value||"";
+ const today=new Date();today.setHours(0,0,0,0);
+ const items=planned.filter(x=>{const p=tnCalendarPlan(x),milestones=p.milestones||{},hay=[x.title,x.submitter_name,p.episode_title].join(" ").toLowerCase(),due=[p.research_due,p.interview_due,p.edit_due,p.publish_due].filter(Boolean).some(v=>new Date(v+"T23:59:59")<new Date()&&!milestonesDone(p));const done=p.status==="published"||p.status==="complete";return (!q||hay.includes(q))&&(!filter||(filter==="upcoming"&&p.coverage_date&&new Date(p.coverage_date+"T00:00:00")>=today&&!done)||(filter==="overdue"&&due)||(filter==="completed"&&done));}).sort((a,b)=>(tnCalendarPlan(a).coverage_date||"9999").localeCompare(tnCalendarPlan(b).coverage_date||"9999"));
+ const milestonesDone=p=>tnCalendarMilestones.every(([key])=>(p.milestones||{})[key]===true);
+ $("tn-calendar-stats").innerHTML=[["Planned stories",planned.length],["Coverage dates set",planned.filter(x=>tnCalendarPlan(x).coverage_date).length],["Overdue plans",planned.filter(x=>{const p=tnCalendarPlan(x);return [p.research_due,p.interview_due,p.edit_due,p.publish_due].filter(Boolean).some(v=>new Date(v+"T23:59:59")<new Date()&&!milestonesDone(p))}).length],["Published",planned.filter(x=>["published","complete"].includes(tnCalendarPlan(x).status)).length]].map(cardStats).join("");
+ host.innerHTML=items.map(x=>{
+  const p=tnCalendarPlan(x),m=tnCommunityMeta(x),id=esc(x.id),ms=p.milestones||{},field=(key,label)=>'<div><label>'+label+'</label><input type="date" data-tn-cal="'+key+'" data-tn-cal-id="'+id+'" value="'+esc(p[key]||"")+'"></div>';
+  return '<article class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><span class="eyebrow">EDITORIAL COVERAGE PLAN</span><h3>'+esc(x.title||"Community story")+'</h3><p>'+esc(x.submitter_name||"Community member")+' · '+esc(m.editorial_category||"Other")+' · '+esc(m.editorial_stage||"Untriaged")+'</p><p>'+esc(p.episode_title||"Episode not linked")+' · Coverage: '+esc(tnCalendarDate(p.coverage_date))+'</p></div><span class="pill '+(p.status==="published"?"green":"gold")+'">'+esc(p.status||"Planning")+'</span></div><div class="formgrid"><div><label>Coverage / target air date</label><input type="date" data-tn-cal="coverage_date" data-tn-cal-id="'+id+'" value="'+esc(p.coverage_date||"")+'"></div>'+field("research_due","Research deadline")+field("interview_due","Interview / recording deadline")+field("edit_due","Edit & fact-check deadline")+field("publish_due","Publish / air deadline")+'<div><label>Production status</label><select data-tn-cal="status" data-tn-cal-id="'+id+'">'+["planning","in_progress","ready","published","complete","on_hold"].map(v=>'<option value="'+v+'" '+((p.status||"planning")===v?"selected":"")+'>'+v.replaceAll("_"," ")+'</option>').join("")+'</select></div></div><div class="notice" style="margin-top:12px"><b>Production milestones</b><div class="formgrid">'+tnCalendarMilestones.map(([key,label])=>'<label style="display:flex;align-items:center;gap:8px;color:var(--text);margin:8px 0"><input type="checkbox" data-tn-cal-milestone="'+key+'" data-tn-cal-id="'+id+'" '+(ms[key]?"checked":"")+' style="width:auto">'+label+'</label>').join("")+'</div></div><div class="actions"><button class="btn gold" type="button" data-tn-cal-save="'+id+'">Save calendar plan</button>'+(m.assigned_editor_name?'<span class="pill green">Host: '+esc(m.assigned_editor_name)+'</span>':"")+'</div></article>';
+ }).join("")||empty("No approved or scheduled community stories yet. Move a story to Approved for coverage or Assigned to production in the Community Inbox to start planning.");
+}
+async function saveTacomaCalendarPlan(id){
+ if(!can("submissions","update")){msg("tn-calendar-status","Your role cannot update editorial plans.");return;}
+ const x=(cache.submissions||[]).find(v=>v.id===id);if(!x)return;
+ const root=$("tn-calendar-list"),m={...tnCommunityMeta(x)},p={...tnCalendarPlan(x),milestones:{...tnCalendarPlan(x).milestones}};
+ root.querySelectorAll('[data-tn-cal-id="'+id+'"]').forEach(el=>{if(el.type==="checkbox")return;if(el.tagName==="SELECT")p[el.dataset.tnCal]=el.value;else p[el.dataset.tnCal]=el.value||null;});
+ root.querySelectorAll('[data-tn-cal-milestone][data-tn-cal-id="'+id+'"]').forEach(el=>p.milestones[el.dataset.tnCalMilestone]=el.checked);
+ p.updated_at=new Date().toISOString();p.updated_by=user.id;
+ m.editorial_plan=p;m.editorial_stage=p.status==="published"||p.status==="complete"?"Published":p.status==="in_progress"||p.status==="ready"?"Assigned to production":m.editorial_stage;
+ const r=await sb.from("tn_submissions").update({metadata:m,reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();
+ if(r.error||!r.data){msg("tn-calendar-status",r.error?.message||"No record updated. Check Mission Control permissions.");return;}
+ msg("tn-calendar-status","Editorial calendar plan saved.");await loadSubmissions();
+}
+$("tn-calendar-list").addEventListener("click",async e=>{const b=e.target.closest("[data-tn-cal-save]");if(!b)return;b.disabled=true;try{await saveTacomaCalendarPlan(b.dataset.tnCalSave);}finally{b.disabled=false;}});
+$("tn-calendar-search").addEventListener("input",renderTacomaEditorialCalendar);
+$("tn-calendar-filter").addEventListener("change",renderTacomaEditorialCalendar);
+$("tn-calendar-refresh").addEventListener("click",()=>loadSubmissions().catch(e=>msg("tn-calendar-status",e.message)));
+
 function bdlMeta(x){return x.metadata&&typeof x.metadata==="object"?x.metadata:{};}
 function isBackDeckSubmission(x){return x.submission_type==="back_deck_interest"||bdlMeta(x).program==="Back Deck Live";}
 function renderBackDeckManager(){
