@@ -70,7 +70,7 @@
  chapters.forEach((b,n)=>b.addEventListener('click',()=>{stop();elapsed=duration()*n/6;music.currentTime=elapsed;render();$('hint').textContent='Chapter selected. Press start to continue.';}));
  $('sound').addEventListener('click',async()=>{
   soundOn=!soundOn;music.muted=!soundOn;$('sound').textContent=soundOn?'♫ MUSIC ON':'♫ MUSIC OFF';$('sound').setAttribute('aria-pressed',String(soundOn));
-  if(soundOn){if(running){try{await music.play();}catch(e){$('hint').textContent='Soundtrack could not start. Check the audio file and try again.';}}}
+  if(soundOn){music.currentTime=elapsed;if(running){try{await music.play();}catch(e){$('hint').textContent='Soundtrack could not start. Check the audio file and try again.';}}}
   else music.pause();
  });
  $('full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await $('trailer').requestFullscreen();else await document.exitFullscreen();}catch(e){$('hint').textContent='Fullscreen is unavailable in this browser.';}});
