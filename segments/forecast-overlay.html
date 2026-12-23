@@ -187,6 +187,31 @@ body.preview #weatherMap{opacity:.94}
 .opening-horizon{border-top:0!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1920V1080H0Z M710 96H1210V984H710Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 
 
+
+/* Six-day January forecast + rotating weather-fact / host panel */
+.panel{top:12.2%;bottom:11.2%;padding:25px 27px}
+.left{overflow:hidden}
+.left .outlook-title{font-size:clamp(27px,2.2vw,42px);margin:12px 0 8px}
+.left .outlook-sub{margin-bottom:12px}
+.left .day{padding:9px 0;grid-template-columns:55px 32px 1fr;gap:9px}
+.left .day-name{font-size:11px}
+.left .day-icon{font-size:21px}
+.left .day-temps{font-size:12px}
+.left .headline{margin-top:13px;padding:11px}
+.left .headline strong{font-size:11px}
+.right .outlook-title{font-size:clamp(31px,2.6vw,48px);margin:14px 0 8px}
+.fact-card{margin-top:20px;min-height:205px;padding:18px;background:linear-gradient(145deg,rgba(77,171,202,.16),rgba(10,28,43,.55));border:1px solid rgba(169,232,245,.3);position:relative}
+.fact-icon{font-size:34px;margin-bottom:13px;filter:drop-shadow(0 0 12px #75d8f566)}
+.fact-label,.host-kicker{font-size:9px;letter-spacing:.18em;color:var(--gold);font-weight:900}
+.fact-copy{font-size:17px;line-height:1.45;font-weight:750;margin-top:12px}
+.fact-count{position:absolute;right:14px;bottom:12px;color:#9fb8c6;font-size:9px;letter-spacing:.14em}
+.host-card{margin-top:17px;padding:16px 17px;border-left:3px solid var(--gold);background:rgba(5,13,23,.65)}
+.host-name{font-size:clamp(19px,1.65vw,28px);font-weight:950;letter-spacing:.045em;margin-top:9px;color:var(--ice)}
+.host-copy{font-size:11px;line-height:1.55;color:#d0dce3;margin-top:8px}
+.host-signoff{font-size:8px;letter-spacing:.17em;color:var(--gold);font-weight:900;margin-top:12px}
+#weatherMap,#radarLegend,#mapCredit{display:none!important}
+@media(max-height:700px){.panel{padding:17px 20px}.left .day{padding:6px 0}.fact-card{min-height:165px;padding:13px}.fact-copy{font-size:14px}.host-card{margin-top:10px;padding:12px}}
+
 </style>
 </head>
 <body class="broadcast">
@@ -197,36 +222,44 @@ body.preview #weatherMap{opacity:.94}
     <div class="topright">THE SOUTH SOUND WEATHER REPORT<strong>CRTV WEATHER DESK</strong></div>
   </header>
   <section class="panel left">
-    <div class="kicker">Current conditions</div>
-    <div class="location" id="place">Tacoma, Washington</div>
-    <div class="weather-symbol" id="currentIcon">☁</div>
-    <div class="temperature" id="temperature">--°</div>
-    <div class="condition" id="condition">Loading local forecast</div>
-    <div class="feels" id="feels">Checking weather service…</div>
-    <div class="rule"></div>
-    <div class="metrics">
-      <div class="metric"><span>Wind</span><strong id="wind">—</strong></div>
-      <div class="metric"><span>Humidity</span><strong id="humidity">—</strong></div>
-      <div class="metric"><span>Precipitation</span><strong id="precip">—</strong></div>
-      <div class="metric"><span>Visibility</span><strong id="visibility">—</strong></div>
+    <div class="kicker">SIX-DAY FORECAST</div>
+    <div class="location">TACOMA · SOUTH SOUND</div>
+    <div class="outlook-title">January<br>16–21, 2027</div>
+    <div class="outlook-sub" id="weekRange">OFFICIAL COVERAGE WINDOW · JANUARY 16–22, 2027</div>
+    <div id="days">
+      <div class="day"><span class="day-name">SAT 16</span><span class="day-icon">◌</span><span class="day-temps">Forecast pending<small>Updates closer to air date</small></span></div>
+      <div class="day"><span class="day-name">SUN 17</span><span class="day-icon">◌</span><span class="day-temps">Forecast pending<small>Updates closer to air date</small></span></div>
+      <div class="day"><span class="day-name">MON 18</span><span class="day-icon">◌</span><span class="day-temps">Forecast pending<small>Updates closer to air date</small></span></div>
+      <div class="day"><span class="day-name">TUE 19</span><span class="day-icon">◌</span><span class="day-temps">Forecast pending<small>Updates closer to air date</small></span></div>
+      <div class="day"><span class="day-name">WED 20</span><span class="day-icon">◌</span><span class="day-temps">Forecast pending<small>Updates closer to air date</small></span></div>
+      <div class="day"><span class="day-name">THU 21</span><span class="day-icon">◌</span><span class="day-temps">Forecast pending<small>Updates closer to air date</small></span></div>
     </div>
-    <div class="rule"></div>
-    <div class="sunline" id="sunline">LOCAL WEATHER · UPDATED AUTOMATICALLY</div>
-    <div id="weatherMap" aria-label="Live precipitation radar map"></div>
-    <div id="radarLegend"><span class="radar-dot"></span><span id="radarLabel">LIVE RADAR · LOADING</span></div>
-    <div id="mapCredit">MAP © OPENSTREETMAP · RADAR © RAINVIEWER</div>
+    <div class="headline"><span>FORECAST NOTE</span><strong id="headline">The January 16–22 outlook will update as the forecast window approaches.</strong></div>
   </section>
-  <div class="center-guide"></div><div class="center-label">VERTICAL SEGMENT VIDEO · 9:16</div>
+  <div class="center-guide""></div><div class="center-label">VERTICAL SEGMENT VIDEO · 9:16</div>
   <div id="notice"><strong>VERTICAL VIDEO SOURCE</strong><span>Place the 9:16 host video underneath this overlay in OBS.</span></div>
   <section class="panel right">
-    <div class="kicker">The week ahead</div>
-    <div class="outlook-title">Seven-day<br>outlook.</div>
-    <div class="outlook-sub" id="weekRange">Your local forecast, wherever you are.</div>
-    <div id="days">
-      <div class="day"><span class="day-name">—</span><span class="day-icon">◌</span><span class="day-temps">Loading</span></div>
+    <div class="kicker">WEATHER DESK · DID YOU KNOW?</div>
+    <div class="outlook-title">Weather<br>Watch.</div>
+    <div class="outlook-sub">A few fascinating facts from the world of weather.</div>
+    <div class="fact-card">
+      <div class="fact-icon" id="factIcon">⚡</div>
+      <div class="fact-label">QUICK WEATHER FACT</div>
+      <div class="fact-copy" id="weatherFact">Lightning is hotter than the surface of the Sun for a brief moment.</div>
+      <div class="fact-count" id="factCount">01 / 05</div>
     </div>
-    <div class="headline"><span>WHAT TO WATCH THIS WEEK</span><strong id="headline">Your forecast is loading.</strong></div>
+    <div class="host-card">
+      <div class="host-kicker">YOUR WEATHER HOST</div>
+      <div class="host-name">TRITON PETERSON</div>
+      <div class="host-copy">Bringing the South Sound forecast, weather notes and the week ahead to Tacoma Nights.</div>
+      <div class="host-signoff">HOST · TACOMA NIGHTS</div>
+    </div>
   </section>
+
+  <div id="legacyWeatherData" aria-hidden="true" style="display:none">
+    <span id="place">Tacoma, Washington</span><span id="currentIcon">☁</span><span id="temperature">--°</span><span id="condition">Loading</span><span id="feels"></span><span id="wind"></span><span id="humidity"></span><span id="precip"></span><span id="visibility"></span><span id="sunline"></span>
+    <div id="weatherMap"></div><div id="radarLegend"><span id="radarLabel"></span></div><div id="mapCredit"></div>
+  </div>
   <div id="alertBanner" role="status" aria-live="polite"><span class="alert-tag">NWS ALERT</span><span class="alert-copy" id="alertText"></span></div>
   <div id="status">WEATHER DATA: NATIONAL WEATHER SERVICE · CRTV</div>
   <div id="coverageBadge"></div>
@@ -237,7 +270,7 @@ body.preview #weatherMap{opacity:.94}
   </div>
   <aside id="production-tools" aria-label="Forecast production controls">
     <label for="coverageStart">Official coverage period</label>
-    <div class="date-row"><input id="coverageStart" type="date" value="2026-12-19" aria-label="Coverage start date"><input id="coverageEnd" type="date" value="2026-12-25" aria-label="Coverage end date"></div>
+    <div class="date-row"><input id="coverageStart" type="date" value="2027-01-16" aria-label="Coverage start date"><input id="coverageEnd" type="date" value="2027-01-22" aria-label="Coverage end date"></div>
     <button id="recordSnapshot" class="primary" type="button">SAVE FORECAST SNAPSHOT</button>
     <button id="playSnapshot" type="button">LOAD RECORDED PLAYBACK</button>
     <div class="utility-row"><button id="exportSnapshot" type="button">EXPORT FILE</button><label class="file-button" for="snapshotFile">IMPORT FILE</label></div>
@@ -267,6 +300,36 @@ function exportSnapshot(){let snap;try{snap=JSON.parse(localStorage.getItem(SNAP
 function importSnapshot(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const snap=JSON.parse(String(reader.result));if(!validSnapshot(snap))throw new Error('Snapshot format or coverage dates are invalid.');snap.days=safeDaysMarkup(snap.days);localStorage.setItem(SNAPSHOT_KEY,JSON.stringify(snap));$('productionStatus').textContent='SNAPSHOT IMPORTED · '+(snap.coverageLabel||coverageLabel(snap.coverageStart,snap.coverageEnd));loadSnapshot()}catch(e){$('productionStatus').textContent='IMPORT FAILED · '+e.message}};reader.onerror=()=>$('productionStatus').textContent='Could not read that snapshot file.';reader.readAsText(file)}
 function saveSnapshot(){const start=dateInput('coverageStart'),end=dateInput('coverageEnd');if(!start||!end||end<start){$('productionStatus').textContent='Choose a valid start and end date before saving.';return}const snap=captureSnapshot();snap.coverageLabel=coverageLabel(start,end);try{localStorage.setItem(SNAPSHOT_KEY,JSON.stringify(snap));$('productionStatus').textContent='SNAPSHOT SAVED · '+snap.coverageLabel+' · '+new Date(snap.savedAt).toLocaleDateString();setProductionMode('record')}catch(e){$('productionStatus').textContent='Could not save snapshot in this browser. Check storage permissions.';console.error(e)}}
 function loadSnapshot(){let snap;try{snap=JSON.parse(localStorage.getItem(SNAPSHOT_KEY)||'null')}catch(e){snap=null}if(!validSnapshot(snap)){$('productionStatus').textContent='No valid forecast snapshot found. Save or import one first.';return}setProductionMode('playback');$('place').textContent=snap.location;$('temperature').textContent=snap.temperature;$('condition').textContent=snap.condition;$('feels').textContent=snap.feels;$('wind').textContent=snap.wind;$('humidity').textContent=snap.humidity;$('precip').textContent=snap.precip;$('visibility').textContent=snap.visibility;$('sunline').textContent=snap.sunline;$('days').innerHTML=safeDaysMarkup(snap.days);$('headline').textContent=snap.headline;$('weekRange').textContent=snap.coverageLabel||snap.weekRange;setAlertBanner(snap.alertText||'');$('coverageBadge').textContent='RECORDED FORECAST · '+(snap.coverageLabel||coverageLabel(snap.coverageStart,snap.coverageEnd));$('status').textContent='RECORDED FORECAST · '+new Date(snap.savedAt).toLocaleDateString()+' · CRTV';$('coverageStart').value=snap.coverageStart||'2026-12-19';$('coverageEnd').value=snap.coverageEnd||'2026-12-25';setScene(snap.scene||'cloud',true);if(snap.mapCenter?.lat!=null&&snap.mapCenter?.lon!=null)centerWeatherMap(snap.mapCenter.lat,snap.mapCenter.lon);$('productionStatus').textContent='PLAYBACK · Snapshot saved '+new Date(snap.savedAt).toLocaleDateString()+' · No live requests will change this graphic.'}
+
+
+const weatherFacts=[
+ {icon:'⚡',text:'Lightning can heat the air around it to roughly  five times the temperature of the Sun’s surface.'},
+ {icon:'☁️',text:'A large cumulus cloud can contain hundreds of thousands of pounds of water droplets.'},
+ {icon:'🌧️',text:'Rain drops are shaped more like tiny hamburger buns than teardrops.'},
+ {icon:'🌈',text:'A rainbow is a full circle; from the ground, the horizon usually hides the lower half.'},
+ {icon:'❄️',text:'No two snowflakes follow exactly the same path through the atmosphere as they form.'}
+];
+let factIndex=0;
+function rotateWeatherFact(){
+ const fact=weatherFacts[factIndex];
+ const icon=$('factIcon'),copy=$('weatherFact'),count=$('factCount');
+ if(icon)icon.textContent=fact.icon;
+ if(copy)copy.textContent=fact.text;
+ if(count)count.textContent=String(factIndex+1).padStart(2,'0')+' / '+String(weatherFacts.length).padStart(2,'0');
+ factIndex=(factIndex+1)%weatherFacts.length;
+}
+rotateWeatherFact();setInterval(rotateWeatherFact,8500);
+function pendingSixDayForecast(start,end){
+ const base=new Date((start||'2027-01-16')+'T12:00:00');
+ const days=[];
+ for(let i=0;i<6;i++){
+  const d=new Date(base);d.setDate(base.getDate()+i);
+  const label=new Intl.DateTimeFormat('en-US',{weekday:'short',day:'2-digit'}).format(d).toUpperCase();
+  days.push('<div class="day"><span class="day-name">'+label+'</span><span class="day-icon">◌</span><span class="day-temps">Forecast pending<small>Check closer to broadcast</small></span></div>');
+ }
+ $('days').innerHTML=days.join('');
+ $('headline').textContent='The January 16–22 outlook will update as reliable daily forecasts become available.';
+}
 
 let activeLocation={...fallback};
 
@@ -349,10 +412,10 @@ async function loadOpenMeteoFallback(loc,reason){
  $('visibility').textContent=current.visibility!=null?(current.visibility/1609.344).toFixed(1)+' mi':'—';
  const days=(daily.time||[]).map((date,i)=>({date:new Date(date+'T12:00:00'),key:date,high:daily.temperature_2m_max?.[i],low:daily.temperature_2m_min?.[i],pop:daily.precipitation_probability_max?.[i],desc:openMeteoDescription(daily.weather_code?.[i])}));
  const start=dateInput('coverageStart')||days[0]?.key||'',end=dateInput('coverageEnd')||days[6]?.key||'';
- const upcoming=days.filter(d=>d.key>=start&&d.key<=end).slice(0,7);
+ const upcoming=days.filter(d=>d.key>=start&&d.key<=end).slice(0,6);if(!upcoming.length){pendingSixDayForecast(start,end);}
  $('days').innerHTML=upcoming.length?upcoming.map(d=>'<div class="day"><span class="day-name">'+dayName(d.date)+'</span><span class="day-icon">'+iconFor(d.desc)+'</span><span class="day-temps">'+(d.high!=null?Math.round(d.high)+'°':'—')+' / '+(d.low!=null?Math.round(d.low)+'°':'—')+'<small>'+(d.pop!=null?Math.round(d.pop)+'% precip':'High / low')+'</small></span></div>').join(''):'<div class="day"><span class="day-name">—</span><span class="day-icon">◌</span><span class="day-temps">Forecast not available yet<small>Check the selected coverage dates</small></span></div>';
- const range=coverageLabel(start,end);
- $('weekRange').textContent=range+' · '+zone.replace(/_/g,' ');
+ const range='COVERAGE WINDOW · JAN 16–22, 2027';
+ $('weekRange').textContent=range;
  const wettest=upcoming.reduce((best,d)=>d.pop!=null&&(!best||d.pop>best.pop)?d:best,null);
  $('headline').textContent=wettest&&wettest.pop>=40?wettest.desc+' · '+Math.round(wettest.pop)+'% precipitation chance '+dayName(wettest.date)+'. Plan for changing conditions.':'Backup forecast active. '+(upcoming[0]?.desc||description)+'. Check the outlook again before broadcast.';
  setScene(sceneFor(description),true);
@@ -415,8 +478,8 @@ async function loadWeather(loc){
   const start=dateInput('coverageStart')||dateKeyInZone(Date.now()),end=dateInput('coverageEnd')||dateKeyInZone(Date.now()+6*86400000);
   const upcoming=[...grouped.values()].filter(d=>d.key>=start&&d.key<=end).slice(0,7);
   $('days').innerHTML=upcoming.length?upcoming.map(d=>'<div class="day"><span class="day-name">'+dayName(d.date)+'</span><span class="day-icon">'+d.icon+'</span><span class="day-temps">'+(d.high!=null?d.high+'°':'—')+' / '+(d.low!=null?d.low+'°':'—')+'<small>'+(d.pop!=null?d.pop+'% precip':'High / low')+'</small></span></div>').join(''):'<div class="day"><span class="day-name">—</span><span class="day-icon">◌</span><span class="day-temps">Forecast not available yet<small>Check again closer to the coverage dates</small></span></div>';
-  const range=coverageLabel(start,end);
-  $('weekRange').textContent=range+' · '+forecastZone.replace(/_/g,' ');
+  const range='COVERAGE WINDOW · JAN 16–22, 2027';
+  $('weekRange').textContent=range;
   const wet=upcoming.filter(d=>/rain|shower|storm|snow/.test(d.desc.toLowerCase()));
   const wettest=upcoming.reduce((best,d)=>d.pop!=null&&(!best||d.pop>best.pop)?d:best,null);
   $('headline').textContent=wettest&&wettest.pop>=40?wettest.desc+' · '+wettest.pop+'% precipitation chance '+dayName(wettest.date)+'. Plan for changing conditions.':wet.length?wet[0].desc+' possible '+dayName(wet[0].date)+'. Monitor the outlook as the week approaches.':'No significant precipitation signal in the available outlook. Conditions can change.';
