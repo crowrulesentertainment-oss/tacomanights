@@ -198,8 +198,8 @@ if(!audio.ended)raf=requestAnimationFrame(frame);
 async function start(){
 if(playing){audio.pause();audio.currentTime=0;}
 try{audio.pause();audio.currentTime=0;audio.muted=false;audio.volume=1;startButton.disabled=true;startButton.textContent="Loading soundtrack…";musicState.textContent="Preparing the Tacoma Nights theme…";await audio.play();}
-catch(e){startButton.disabled=false;startButton.textContent="Try again · sound on";musicState.textContent="Audio could not start. Click Try again, and check Streamlabs browser-source audio settings.";return;}
-playing=true;startButton.disabled=false;startButton.textContent="Restart the show";musicState.textContent="Soundtrack playing · full-volume audio";slate.classList.add("hide");active=-1;finished=false;clearTimeout(sceneTimer);
+catch(e){startButton.disabled=false;startButton.textContent="Try again · sound on";musicState.style.opacity="1";musicState.textContent="Audio could not start. Click Try again, and check Streamlabs browser-source audio settings.";return;}
+playing=true;startButton.disabled=false;startButton.textContent="Restart the show";musicState.textContent="Soundtrack playing · full-volume audio";musicState.style.opacity="0";slate.classList.add("hide");active=-1;finished=false;clearTimeout(sceneTimer);
 brand.classList.remove("show");present.classList.remove("show");end.classList.remove("show");cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
 }
 audio.addEventListener("ended",()=>{playing=false;finished=true;cancelAnimationFrame(raf);clearTimeout(sceneTimer);if(timelineFill)timelineFill.style.transform="scaleX(1)";brand.classList.add("show");present.classList.remove("show");end.classList.remove("show");});
