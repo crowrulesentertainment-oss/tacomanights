@@ -235,15 +235,15 @@
     $("my-apps").innerHTML=apps.map(x=>'<div class="market-row"><span>'+esc(titles.get(x.opportunity_id)||"Volunteer opportunity")+'</span><b>'+esc(x.status)+'</b></div>').join("")||"No volunteer applications yet.";
     const needTitles=new Map(needs.map(x=>[x.id,x.title])); 
     let html=responses.map(x=>'<div class="market-row"><span>'+esc(needTitles.get(x._needId)||"Community need")+' · '+esc(x.message)+'</span><b>'+esc(x.status)+'</b></div>').join("");
-    if(ownNeeds.length){
-      const regionalIds=(n.data||[]).map(x=>x.id);
-      const memberIds=(s.data||[]).map(x=>x.id);
+    const regionalIds=(n.data||[]).map(x=>x.id);
+    const memberIds=[...new Set([...(s.data||[]).map(x=>x.id),...needs.filter(x=>x._source==="member").map(x=>x.id)])];
+    if(regionalIds.length||memberIds.length){
       const [rr,mr2]=await Promise.all([
         regionalIds.length?db.from("regional_need_responses").select("id,need_id,responder_id,message,status,created_at").in("need_id",regionalIds):Promise.resolve({data:[],error:null}),
         memberIds.length?db.from("marketplace_need_submission_responses").select("id,submission_id,responder_id,message,status,created_at").in("submission_id",memberIds):Promise.resolve({data:[],error:null})
       ]);
-      const received=[...(rr.data||[]).map(x=>({...x,_responseType:"regional",_needId:x.need_id})),...(mr2.data||[]).map(x=>({...x,_responseType:"member",_needId:x.submission_id}))];
-      if(!rr.error&&!mr2.error)html+=received.map(x=>'<div class="market-row"><span>Offer on '+esc(ownNeeds.find(n=>n.id===x._needId)?.title||"your need")+' · '+esc(x.message)+'</span><b>'+esc(x.status)+'</b>'+(x.status==="submitted"?' <button class="market-btn primary" data-decision="accepted" data-response-type="'+x._responseType+'" data-response="'+esc(x.id)+'">ACCEPT</button> <button class="market-btn" data-decision="declined" data-response-type="'+x._responseType+'" data-response="'+esc(x.id)+'">DECLINE</button>':"")+'</div>').join("");
+      const received=[...(rr.data||[]).map(x=>({...x,_responseType:"regional",_needId:x.need_id})),...(mr2.data||[]).filter(x=>x.responder_id!==user.id).map(x=>({...x,_responseType:"member",_needId:x.submission_id}))];
+      if(!rr.error&&!mr2.error)html+=received.map(x=>'<div class="market-row"><span>Offer on '+esc(ownNeeds.find(n=>n.id===x._needId)?.title||needs.find(n=>n.id===x._needId)?.title||"your need")+' · '+esc(x.message)+'</span><b>'+esc(x.status)+'</b>'+(x.status==="submitted"?' <button class="market-btn primary" data-decision="accepted" data-response-type="'+x._responseType+'" data-response="'+esc(x.id)+'">ACCEPT</button> <button class="market-btn" data-decision="declined" data-response-type="'+x._responseType+'" data-response="'+esc(x.id)+'">DECLINE</button>':"")+'</div>').join("");
     }
     $("my-responses").innerHTML=html||"No offers or responses yet.";
     $("my-responses").querySelectorAll("[data-response]").forEach(b=>b.addEventListener("click",async()=>{const table=b.dataset.responseType==="member"?"marketplace_need_submission_responses":"regional_need_responses";const {error}=await db.from(table).update({status:b.dataset.decision}).eq("id",b.dataset.response);if(error)alert(error.message);else loadMine();}));
