@@ -54,7 +54,7 @@
     const menus = groups.map(([name, items]) => {
       if (String(name).toLowerCase() === 'shop' && items.length === 1) {
         const [label, href] = items[0];
-        return `<a class="tn-shop-link" href="${url(href)}" ${isCurrentPage(href) ? 'aria-current="page"' : ''}>${label}</a>`;
+        return `<a class="tn-shop-link tn-get-involved" href="${url(href)}" ${isCurrentPage(href) ? 'aria-current="page"' : ''}>${label}</a>`;
       }
       return `<details class="tn-nav-group">
         <summary>${name}</summary>
