@@ -3,7 +3,9 @@
 
   const GOAL = 5000;
   const FIRST_MILESTONE = 1000;
-  const CELEBRATED_KEY = 'crowrules-tv-milestone-1000-celebrated';
+  const CELEBRATION_START_KEY = 'crowrules-tv-milestone-1000-celebration-start';
+  const CELEBRATION_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+  let celebrationShownThisLoad = false;
   const DATA_URL = 'assets/data/youtube-subscribers.json';
 
   const byId = (id) => document.getElementById(id);
@@ -22,11 +24,22 @@
   const number = (value) => new Intl.NumberFormat('en-US').format(value);
 
   function celebrateFirstMilestone() {
-    if (!celebrationEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!celebrationEl || celebrationShownThisLoad || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Start a seven-day celebration window the first time this browser sees the milestone.
+    let celebrationStartedAt;
     try {
-      if (window.localStorage.getItem(CELEBRATED_KEY) === 'yes') return;
-      window.localStorage.setItem(CELEBRATED_KEY, 'yes');
-    } catch (_) {}
+      celebrationStartedAt = Number(window.localStorage.getItem(CELEBRATION_START_KEY));
+      if (!Number.isFinite(celebrationStartedAt) || celebrationStartedAt <= 0) {
+        celebrationStartedAt = Date.now();
+        window.localStorage.setItem(CELEBRATION_START_KEY, String(celebrationStartedAt));
+      }
+    } catch (_) {
+      celebrationStartedAt = Date.now();
+    }
+    if (Date.now() - celebrationStartedAt >= CELEBRATION_WINDOW_MS) return;
+
+    celebrationShownThisLoad = true;
     celebrationEl.hidden = false;
     celebrationEl.innerHTML = '<div class="milestone-toast"><strong>1,000 REACHED!</strong><span>THANK YOU, CROW RULES TV COMMUNITY</span></div>';
     const colors = ['#e5c47c', '#e04d68', '#f7f6f3', '#a51f39', '#8ed8b0'];
