@@ -96,6 +96,7 @@ as $
  )
 $;
 revoke all on function private.is_org_account_manager(uuid) from public,anon,authenticated;
+grant execute on function private.is_org_account_manager(uuid) to authenticated;
 
 -- Allow approved organization managers to maintain their profiles while preserving
 -- all verification and ownership fields for Mission Control.
