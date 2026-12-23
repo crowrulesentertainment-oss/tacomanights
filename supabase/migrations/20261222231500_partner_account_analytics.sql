@@ -126,7 +126,7 @@ begin
       'applications_approved',(select count(*) from public.tn_community_partner_applications where status='approved' and (v_since is null or created_at>=v_since))
     ),
     'daily',coalesce((
-      select jsonb_agg(jsonb_build_object('day',d.day::text,'views',coalesce(e.views,0),'clicks',coalesce(e.clicks,0),'inquiries',coalesce(q.inquiries,0)) order by d.day)
+      select jsonb_agg(jsonb_build_object('day',d.day::date::text,'views',coalesce(e.views,0),'clicks',coalesce(e.clicks,0),'inquiries',coalesce(q.inquiries,0)) order by d.day)
       from generate_series(v_chart_since,current_date,interval '1 day') as d(day)
       left join lateral (
         select count(*) filter(where event_type='directory_view')::integer views,
