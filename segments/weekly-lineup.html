@@ -1,301 +1,258 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090d"><meta name="description" content="The Weekly Lineup — Tacoma Nights sports coverage, local teams, game-day stories and sports talk from the 253 and across the Pacific Northwest."><title>The Weekly Lineup | Tacoma Nights Sports</title><link rel="stylesheet" href="../assets/css/tacoma.css"><script defer src="../assets/js/tacoma.js"></script><style>
-.segment-hero{min-height:min(790px,calc(100svh - 82px));position:relative;display:flex;align-items:center;overflow:hidden;background:#080b11;isolation:isolate}
-.segment-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05070cf5 0%,#070b12d9 39%,#080b1275 72%,#080b1238 100%),linear-gradient(0deg,#08090d 0%,transparent 48%),url("https://images.pexels.com/photos/33980998/pexels-photo-33980998/free-photo-of-scenic-view-of-tacoma-waterfront-with-mount-rainier.jpeg?auto=compress&dpr=1&h=1800&w=2600") center 48%/cover}
-.segment-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 48%,#a51f3930,transparent 48%),linear-gradient(90deg,transparent 38%,#a51f391c 100%)}
-.segment-hero .wrap{position:relative;z-index:1;width:100%;padding:100px 0}
-.segment-hero .eyebrow{display:flex;align-items:center;gap:12px;color:#e1bd78;letter-spacing:.2em;font-size:.72rem;font-weight:900;text-shadow:0 2px 12px #000}
-.segment-hero .eyebrow:before{content:"";width:36px;height:1px;background:#d3b276}
-.segment-hero h1{max-width:1050px;font:900 clamp(4.2rem,10vw,9.4rem)/.82 "Barlow Condensed",sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:24px 0;text-shadow:0 8px 36px #000b}.segment-hero h1 span{color:#e16a80;text-shadow:0 5px 30px #5b0d20aa}
-.segment-hero h1 span{display:block;color:#df6377}
-.segment-hero .lead{font-size:clamp(1.1rem,2vw,1.45rem);color:#f0f1f4;max-width:680px;line-height:1.65}
-.segment-hero .meta{margin-top:28px;color:#f0d49e;font-size:.72rem;font-weight:900;letter-spacing:.18em;text-shadow:0 2px 12px #000}
-.segment-hero .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.sports-scoreline{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(90deg,#101722,#24131b 50%,#101722);border-block:1px solid #ffffff20;box-shadow:0 12px 34px #0005}
-.sports-scoreline>div{padding:20px 24px;text-align:center;border-right:1px solid #ffffff18}
-.sports-scoreline>div:last-child{border:0}
-.sports-scoreline strong{display:block;font:800 1.65rem "Barlow Condensed";letter-spacing:.08em;color:#fff}
-.sports-scoreline span{font-size:.62rem;letter-spacing:.18em;color:#d3b276}
-.segment-content{padding:clamp(58px,8vw,100px) 0}
-.segment-intro{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,6vw,80px);align-items:center}
-.segment-intro h2{font:800 clamp(2.5rem,5vw,4.8rem)/.95 "Barlow Condensed";text-transform:uppercase}
-.segment-visual{min-height:390px;background:linear-gradient(0deg,#08090d77,#08090d05 62%),url("https://images.pexels.com/photos/32190700/pexels-photo-32190700/free-photo-of-intense-football-match-at-night-stadium.jpeg?auto=compress&dpr=1&h=1800&w=2600") center/cover;border:1px solid #ffffff22;position:relative;overflow:hidden;box-shadow:0 24px 55px #0008}
-.segment-visual:after{content:"THE 253";position:absolute;right:18px;bottom:0;color:#ffffffd9;font:900 clamp(3.5rem,9vw,7rem) "Barlow Condensed";line-height:.9;text-shadow:0 4px 24px #000}
-.segment-details{background:linear-gradient(120deg,#10151e,#111117 65%,#1a1017);border-block:1px solid #ffffff16}
-.segment-details-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
-.segment-list{list-style:none;padding:0;margin:24px 0}
-.segment-list li{padding:15px 0;border-bottom:1px solid #ffffff18;color:#d4d8df}
-.segment-list li:before{content:"✦";color:#df6377;margin-right:12px}
-.weekly-contact{max-width:980px;margin:0 auto;padding:clamp(28px,5vw,58px) 24px;background:radial-gradient(ellipse at 95% 0%,#63203355,transparent 45%),linear-gradient(145deg,#15151d,#0e0f14);border:1px solid #ffffff20;border-top:3px solid #d8b675}
-.weekly-contact h2{font:800 clamp(2.3rem,5vw,4rem)/.98 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:12px 0 18px}
-.weekly-contact>p{color:#c9c7cd;line-height:1.75}
-.weekly-contact .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.weekly-contact .wide{grid-column:1/-1}
-.weekly-contact label{display:block;color:#e8e6e2;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-.weekly-contact input,.weekly-contact textarea{display:block;width:100%;margin-top:8px;padding:13px 14px;background:#090a0f;color:#fff;border:1px solid #ffffff33;border-radius:4px;font:inherit;letter-spacing:normal;text-transform:none}
-.weekly-contact textarea{min-height:155px;resize:vertical}
-.weekly-contact input:focus,.weekly-contact textarea:focus{outline:2px solid #d8b675;outline-offset:2px}
-.weekly-contact .contact-note{font-size:.85rem;color:#b9b5b1}
-.weekly-contact .contact-status{min-height:24px;font-size:.9rem}
-.weekly-contact .contact-status.success{color:#a9ddb6}.weekly-contact .contact-status.error{color:#ff9b9b}
-@media(max-width:620px){.weekly-contact .contact-grid{grid-template-columns:1fr}.weekly-contact .wide{grid-column:auto}.weekly-contact{margin:0 4px}}
-.segment-host{padding:30px;border:1px solid #ffffff24;background:linear-gradient(145deg,#1a202a,#12151b);box-shadow:0 20px 55px #0005}
-.segment-host strong{display:block;font:700 2.1rem "Barlow Condensed";text-transform:uppercase;margin:8px 0;color:#fff}
-.segment-host .host-role{color:#d3b276;font-size:.7rem;letter-spacing:.17em;font-weight:800}
-.segment-cta{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:32px;background:linear-gradient(110deg,#1b1119,#151923);border:1px solid #a51f3955}
-.segment-cta p{max-width:680px;margin:8px 0 0}
-.segment-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px}
-@media(max-width:760px){.segment-intro,.segment-details-grid{grid-template-columns:1fr}.segment-visual{min-height:270px}.segment-cta{display:block}.segment-cta .btn{margin-top:18px}}
-@media(max-width:560px){.segment-hero .wrap{padding:76px 0}.segment-hero h1{font-size:clamp(4rem,17vw,6.8rem)}.sports-scoreline{grid-template-columns:1fr}.sports-scoreline>div{border-right:0;border-bottom:1px solid #ffffff18;padding:13px}.sports-scoreline>div:last-child{border:0}}
-
-/* Layout refresh: editorial sports desk + modular coverage cards */
-.segment-hero{min-height:680px;align-items:stretch}
-.segment-hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);align-items:center;gap:clamp(28px,6vw,90px);max-width:var(--max,1200px);margin:auto;padding:82px 26px}
-.hero-copy{max-width:760px}
-.hero-sidecard{align-self:end;margin:0 0 26px auto;width:min(100%,370px);padding:26px;background:linear-gradient(145deg,#101722eF,#190f18ed);border:1px solid #ffffff38;box-shadow:0 25px 70px #0009;backdrop-filter:blur(12px);position:relative}
-.hero-sidecard:before{content:"";position:absolute;top:0;left:0;width:5px;height:100%;background:#b52c49}
-.hero-sidecard .side-label{color:#e1bd78;font-size:.65rem;letter-spacing:.2em;font-weight:900}
-.hero-sidecard h2{font:800 2.6rem/.95 "Barlow Condensed";text-transform:uppercase;margin:13px 0}
-.hero-sidecard p{color:#d9dce2;line-height:1.65;font-size:.92rem}
-.hero-sidecard .side-foot{border-top:1px solid #ffffff25;margin-top:20px;padding-top:15px;color:#e5b9c2;font-size:.68rem;letter-spacing:.13em;font-weight:800}
-.sports-scoreline{max-width:none}
-.sports-scoreline>div{position:relative}
-.sports-scoreline strong{font-size:1.85rem}
-.segment-content{padding:clamp(55px,7vw,88px) 0}
-.segment-intro{display:block;max-width:var(--max,1200px);margin:auto}
-.intro-heading{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:34px}
-.intro-heading h2{max-width:700px;margin:10px 0 0}
-.intro-heading .intro-deck{max-width:390px;color:#c9cdd5;line-height:1.75}
-.coverage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.coverage-card{min-height:215px;padding:25px;background:linear-gradient(145deg,#1a2029,#101218);border:1px solid #ffffff20;position:relative;overflow:hidden}
-.coverage-card:after{content:attr(data-number);position:absolute;right:12px;bottom:-28px;font:900 7rem "Barlow Condensed";color:#ffffff09}
-.coverage-card .coverage-kicker{color:#e1bd78;font-size:.65rem;letter-spacing:.17em;font-weight:900}
-.coverage-card h3{font:800 1.9rem/1 "Barlow Condensed";text-transform:uppercase;margin:17px 0 10px}
-.coverage-card p{position:relative;z-index:1;color:#c8cdd5;line-height:1.65;font-size:.9rem}
-.segment-details{padding:72px 0}
-.segment-details-grid{max-width:var(--max,1200px);margin:auto;grid-template-columns:1.1fr .9fr;align-items:stretch}
-.segment-details h2{font:800 clamp(2.5rem,5vw,4rem)/.95 "Barlow Condensed";text-transform:uppercase;margin:12px 0 20px}
-.segment-list{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}
-.segment-list li{padding:13px 0;line-height:1.5}
-.segment-host{display:flex;flex-direction:column;justify-content:center;min-height:300px;padding:clamp(28px,4vw,46px);background:linear-gradient(145deg,#202833,#15131b);border-color:#b52c4955}
-.segment-host strong{font-size:clamp(2.2rem,4vw,3.4rem)}
-.host-monogram{width:62px;height:62px;display:grid;place-items:center;border:1px solid #d3b276;color:#e1bd78;font:800 2rem "Barlow Condensed";margin-bottom:20px}
-.segment-cta{max-width:var(--max,1200px);margin:auto;padding:clamp(26px,4vw,44px)}
-.segment-cta h2{font:800 clamp(2rem,4vw,3.5rem)/.98 "Barlow Condensed";text-transform:uppercase}
-.segment-nav{max-width:var(--max,1200px);margin:32px auto 0}
-@media(max-width:850px){.segment-hero .wrap{grid-template-columns:1fr;padding-top:85px;padding-bottom:70px}.hero-sidecard{margin:0;width:min(100%,520px)}.coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro-heading{display:block}.intro-heading .intro-deck{max-width:680px}}
-@media(max-width:620px){.segment-hero{min-height:0}.segment-hero .wrap{padding:68px 22px 45px}.hero-sidecard{padding:21px}.coverage-grid,.segment-list{grid-template-columns:1fr}.coverage-card{min-height:175px}.sports-scoreline{grid-template-columns:1fr}.sports-scoreline>div{border-right:0;border-bottom:1px solid #ffffff18}.segment-details-grid{grid-template-columns:1fr}.segment-cta{display:block}.segment-cta .btn{margin-top:20px}}
-
-/* Previous segment archive — medium presentation */
-.previous-segments{background:linear-gradient(145deg,#111720,#0d0e14);border-block:1px solid #ffffff18;padding:clamp(46px,6vw,68px) 0}
-.previous-segments>.wrap{max-width:1080px;margin-inline:auto}
-.previous-segments .archive-heading{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:24px}
-.previous-segments .archive-heading h2{font:800 clamp(2.3rem,4.5vw,3.8rem)/.95 "Barlow Condensed";text-transform:uppercase;margin:10px 0 0}
-.previous-segments .archive-heading p{max-width:390px;color:#c9cdd5;line-height:1.7}
-.previous-segment-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);gap:24px;align-items:center;padding:clamp(18px,2.5vw,26px);background:linear-gradient(135deg,#1b202a,#111218);border:1px solid #ffffff22;border-top:3px solid #b52c49}
-.previous-segment-video{aspect-ratio:16/9;overflow:hidden;background:#050609;border:1px solid #ffffff24}
-.previous-segment-video iframe{display:block;width:100%;height:100%;border:0}
-.previous-segment-copy .archive-label{color:#e1bd78;font-size:.68rem;font-weight:900;letter-spacing:.18em}
-.previous-segment-copy h3{font:800 clamp(1.9rem,3vw,2.6rem)/.98 "Barlow Condensed";text-transform:uppercase;margin:12px 0}
-.previous-segment-copy p{color:#c9cdd5;line-height:1.7}
-.previous-segment-copy .text-link{display:inline-block;margin-top:12px}
-@media(max-width:760px){.previous-segments .archive-heading{display:block}.previous-segment-card{grid-template-columns:1fr}}
-
-/* Sports desk layout refinement */
-.segment-hero{min-height:clamp(620px,84svh,920px);padding-block:clamp(90px,12vw,150px)}
-.segment-hero .wrap{width:min(100% - 40px,1240px);margin-inline:auto}
-.segment-hero h1{max-width:1000px;text-wrap:balance;letter-spacing:-.025em}
-.segment-hero .lead{max-width:760px;line-height:1.75}
-.segment-hero .hero-sidecard{border-radius:20px;backdrop-filter:blur(14px)}
-.sports-scoreline{border-radius:18px;box-shadow:0 18px 48px #0004}
-.segment-content{padding-block:clamp(58px,7vw,100px)}
-.segment-intro,.segment-details-grid,.archive-heading,.segment-nav{width:min(100% - 40px,1240px);margin-inline:auto}
-.coverage-grid{gap:clamp(12px,2vw,22px)}
-.coverage-card{border-radius:18px;border:1px solid #ffffff20;background:linear-gradient(145deg,#171f2b,#10141d);padding:clamp(18px,2.5vw,28px);transition:transform .2s,border-color .2s}
-.coverage-card:hover{transform:translateY(-3px);border-color:#d3b27670}
-.weekly-contact{border-radius:20px;padding:clamp(22px,3vw,38px)}
-.weekly-contact input,.weekly-contact select,.weekly-contact textarea{min-height:46px;border-radius:10px}
-.weekly-contact textarea{min-height:130px}
-.segment-host{border-radius:20px;padding:clamp(22px,3vw,38px)}
-.segment-cta{border-radius:22px;margin-inline:auto;width:min(100% - 40px,1240px)}
-@media(max-width:700px){.segment-hero{min-height:640px;padding-block:90px 72px}.segment-hero .wrap,.segment-intro,.segment-details-grid,.archive-heading,.segment-nav{width:calc(100% - 32px)}.segment-content{padding-block:54px}.coverage-grid{grid-template-columns:1fr}}
-
-/* Stadium-style scoreboard hero */
-.segment-hero:before{background:linear-gradient(90deg,#05070cf7 0%,#070b12e8 40%,#080b1280 75%,#080b1245 100%),linear-gradient(0deg,#08090d 0%,transparent 48%),url("https://images.pexels.com/photos/159515/american-football-field-player-sport-159515.jpeg?auto=compress&cs=tinysrgb&w=2200") center 42%/cover}
-.segment-hero:after{background:radial-gradient(ellipse at 78% 45%,#c52e4c40,transparent 48%),linear-gradient(90deg,transparent 38%,#a51f3930 100%)}
-.scoreboard-panel{align-self:center;width:min(100%,490px);margin:0 0 0 auto;padding:0;overflow:hidden;position:relative;border:1px solid #e6c17b70;border-radius:10px;background:linear-gradient(145deg,#111a25f5,#080c13f5);box-shadow:0 28px 85px #000b,0 0 35px #b52c4920;backdrop-filter:blur(16px);font-variant-numeric:tabular-nums}
-.scoreboard-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px);opacity:.35}
-.scoreboard-top{display:flex;align-items:center;gap:9px;padding:13px 18px;background:#b52c49;color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.16em}
-.scoreboard-live-dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff30;animation:scorePulse 1.8s infinite}
-.scoreboard-top-right{margin-left:auto;color:#ffe5bd}
-.scoreboard-top-right b{color:#fff}
-.scoreboard-heading{display:flex;justify-content:space-between;align-items:center;padding:23px 22px 17px;border-bottom:1px solid #ffffff20}
-.scoreboard-kicker{color:#e1bd78;font-size:.62rem;font-weight:900;letter-spacing:.2em}
-.scoreboard-heading h2{font:900 clamp(2.5rem,4vw,3.8rem)/.88 "Barlow Condensed",sans-serif;letter-spacing:.015em;margin:8px 0 0;color:#fff}
-.scoreboard-heading h2 em{font-style:normal;color:#e56a80}
-.scoreboard-stamp{width:54px;height:54px;display:grid;place-content:center;text-align:center;border:1px solid #d3b276;color:#f1d49d;font:900 1.35rem/.9 "Barlow Condensed";transform:skew(-5deg)}
-.scoreboard-stamp small{font-size:.62rem;letter-spacing:.18em;margin-top:5px}
-.scoreboard-columns{display:grid;grid-template-columns:1fr 65px 105px;gap:8px;padding:10px 18px;color:#9daab8;font-size:.55rem;font-weight:900;letter-spacing:.14em;background:#ffffff08}
-.scoreboard-columns span:not(:first-child){text-align:center}
-.scoreboard-row{display:grid;grid-template-columns:1fr 65px 105px;gap:8px;align-items:center;padding:15px 18px;border-top:1px solid #ffffff12}
-.scoreboard-row:nth-of-type(even){background:#ffffff05}
-.score-team{display:flex;align-items:center;gap:12px;min-width:0}
-.team-mark{flex:0 0 43px;height:38px;display:grid;place-items:center;background:linear-gradient(145deg,#26394c,#14202d);border:1px solid #6d8298;color:#fff;font:900 .82rem "Barlow Condensed";letter-spacing:.04em}
-.team-mark.pnw{background:linear-gradient(145deg,#7b263c,#321522);border-color:#bd6477}
-.team-mark.nat{background:linear-gradient(145deg,#9c7538,#47351d);border-color:#d3b276}
-.score-team span{display:block;min-width:0}
-.score-team strong{display:block;color:#fff;font:800 1.05rem "Barlow Condensed";letter-spacing:.06em}
-.score-team small{display:block;color:#9eabb8;font-size:.53rem;letter-spacing:.08em;margin-top:3px;white-space:normal}
-.score-region{text-align:center;color:#e1bd78;font-size:.62rem;font-weight:900;letter-spacing:.08em}
-.score-status{text-align:center;color:#cbd6df;font-size:.56rem;font-weight:900;letter-spacing:.07em}
-.scoreboard-bottom{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;background:#06090e;border-top:1px solid #ffffff20;color:#93a0ae;font-size:.5rem;font-weight:900;letter-spacing:.1em}
-.scoreboard-bottom i{color:#e56a80;font-style:normal}
-@keyframes scorePulse{50%{opacity:.45;box-shadow:0 0 0 7px #ffffff12}}
-@media(max-width:850px){.scoreboard-panel{margin:0;width:min(100%,560px)}}
-@media(max-width:560px){.scoreboard-panel{border-radius:8px}.scoreboard-heading{padding:19px 16px 15px}.scoreboard-columns,.scoreboard-row{grid-template-columns:minmax(0,1fr) 52px 88px;padding-inline:12px}.scoreboard-row{padding-block:13px}.team-mark{flex-basis:37px;height:34px}.score-team{gap:8px}.score-team strong{font-size:.94rem}.score-team small{font-size:.48rem}.score-status{font-size:.49rem}.scoreboard-bottom{padding:11px 12px;font-size:.43rem}}
-@media(prefers-reduced-motion:reduce){.scoreboard-live-dot{animation:none}}
-
-/* Real game-score display */
-.live-scoreboard{width:min(100%,510px)}
-.live-score-row{display:grid;grid-template-columns:minmax(0,1fr) 65px 95px;gap:8px;align-items:center;padding:16px 18px;border-top:1px solid #ffffff16;background:linear-gradient(90deg,#ffffff08,transparent)}
-.live-team{display:flex;align-items:center;gap:11px;min-width:0}
-.live-team span{display:block;min-width:0}
-.live-team strong{display:block;color:#fff;font:800 1rem "Barlow Condensed";letter-spacing:.055em}
-.live-team small{display:block;color:#aeb9c5;font-size:.52rem;line-height:1.45;letter-spacing:.06em;margin-top:3px}
-.live-score-value{color:#fff;text-align:center;font:900 1.7rem "Barlow Condensed";letter-spacing:.03em}
-.live-score-state{text-align:center;font-size:.54rem;font-weight:900;letter-spacing:.08em;color:#d5c08f}
-.live-score-state.final{color:#9ed6ac}
-.live-score-state.live{color:#ff8798}
-.live-score-state.upcoming{color:#e7c27e}
-.scoreboard-disclaimer{margin:0;padding:10px 18px 13px;color:#8997a6;font-size:.55rem;line-height:1.5;background:#080c12}
-.scoreboard-bottom{font-size:.48rem}
-@media(max-width:560px){.live-score-row{grid-template-columns:minmax(0,1fr) 54px 78px;padding:13px 12px}.live-team{gap:8px}.live-team strong{font-size:.9rem}.live-team small{font-size:.46rem}.live-score-value{font-size:1.45rem}.live-score-state{font-size:.48rem}.scoreboard-disclaimer{padding-inline:12px;font-size:.51rem}}
-</style><link rel="stylesheet" href="../assets/css/platform.css">
-</head><body><div class="topline"></div><canvas class="ambient-canvas" aria-hidden="true"></canvas><main id="main">
-<section class="segment-hero"><div class="wrap">
-<div class="hero-copy"><p class="eyebrow">TACOMA NIGHTS · SEGMENT 04 · SPORTS</p><h1>THE WEEKLY <span>LINEUP.</span></h1><p class="lead">The teams. The matchups. The moments that get the 253 talking. Your weekly home for sports across Tacoma, the Pacific Northwest and beyond.</p><div class="meta">LOCAL SPORTS · PNW TEAMS · GAME-DAY TALK · FAN PERSPECTIVES</div><div class="hero-actions"><a class="btn btn-red" href="#sports-coverage">GET IN THE GAME ↗</a><a class="btn btn-outline" href="../community.html">SEND US A SPORTS STORY</a></div></div>
-<aside class="scoreboard-panel live-scoreboard" aria-label="Live and recent Seattle sports scores">
- <div class="scoreboard-top"><span class="scoreboard-live-dot"></span><span>THE WEEKLY LINEUP</span><span class="scoreboard-top-right">LIVE SCOREBOARD <b>·</b> 253</span></div>
- <div class="scoreboard-heading"><div><span class="scoreboard-kicker">REAL RESULTS · AUTOMATIC UPDATES</span><h2>THE <em>SCOREBOARD</em></h2></div><div class="scoreboard-stamp">WL<br><small>04</small></div></div>
- <div class="scoreboard-columns"><span>GAME</span><span>SCORE</span><span>STATUS</span></div>
- <div id="weekly-live-scores" aria-live="polite">
-  <div class="live-score-row"><div class="live-team"><b class="team-mark">SEA</b><span><strong>SEATTLE SEAHAWKS</strong><small>VS PHILADELPHIA EAGLES · DEC 19</small></span></div><strong class="live-score-value">25–17</strong><span class="live-score-state final">FINAL</span></div>
-  <div class="live-score-row"><div class="live-team"><b class="team-mark pnw">SEA</b><span><strong>SEATTLE KRAKEN</strong><small>AT COLORADO AVALANCHE · DEC 20</small></span></div><strong class="live-score-value">—</strong><span class="live-score-state upcoming">5:00 PM PT</span></div>
- </div>
- <div class="scoreboard-bottom"><span id="weekly-score-updated">VERIFIED RESULTS · DEC 20, 2026</span><span>LIVE <i>·</i> FINAL <i>·</i> UPCOMING</span></div>
- <p class="scoreboard-disclaimer">Scores refresh automatically when available. Final and scheduled game details are labeled; no scores are estimated.</p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a10">
+<meta name="description" content="The Weekly Lineup on Tacoma Nights: California-rooted sports perspective, Seattle and Pacific Northwest teams, local athletics and national sports conversations.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Weekly Lineup | Tacoma Nights">
+<meta property="og:description" content="California perspective. Pacific Northwest loyalty. Every level of the game.">
+<meta property="og:url" content="https://crowrulesentertainment-oss.github.io/tacomanights/segments/weekly-lineup.html">
+<meta name="twitter:card" content="summary_large_image">
+<title>The Weekly Lineup | California Sports Desk | Tacoma Nights</title>
+<link rel="stylesheet" href="../assets/css/tacoma.css">
+<link rel="stylesheet" href="../assets/css/platform.css">
+<script defer src="../assets/js/tacoma.js"></script>
+<style>
+:root{color-scheme:dark;scroll-behavior:smooth;--wl-bg:#080a10;--wl-panel:#121923;--wl-paper:#f5f2ec;--wl-muted:#b9c0c9;--wl-gold:#e6c58a;--wl-red:#c74654;--wl-line:#ffffff25}
+body{background:var(--wl-bg);color:var(--wl-paper)}
+.wl-wrap{width:min(1180px,calc(100% - 42px));margin-inline:auto}
+.wl-kicker{color:var(--wl-gold);font-size:.68rem;font-weight:950;letter-spacing:.2em;text-transform:uppercase}
+.wl-hero{position:relative;isolation:isolate;min-height:min(900px,calc(100svh - 72px));display:flex;align-items:center;overflow:hidden;background:#090d15}
+.wl-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=88") center 48%/cover no-repeat;transform:scale(1.025);animation:wlDrift 32s ease-in-out infinite alternate;filter:saturate(.86) brightness(.72)}
+.wl-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#05080ff5 0%,#080c14d9 42%,#080c1460 78%,#080c1420),linear-gradient(0deg,#080a10 0%,transparent 42%),radial-gradient(ellipse at 80% 40%,#c7465433,transparent 48%)}
+@keyframes wlDrift{to{transform:scale(1.12) translateX(-1%)}}
+.wl-hero-inner{padding:110px 0 125px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:clamp(28px,5vw,76px);align-items:center}
+.wl-location{display:inline-flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid #ffffff55;background:#080a10a8;color:#f7ead4;font-size:.67rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.wl-location i{width:7px;height:7px;border-radius:50%;background:var(--wl-red);box-shadow:0 0 14px var(--wl-red)}
+.wl-hero h1{font-size:clamp(4rem,10vw,9rem);line-height:.8;letter-spacing:-.075em;text-transform:uppercase;margin:30px 0 25px;text-shadow:0 8px 38px #000}
+.wl-hero h1 span{display:block;color:var(--wl-red)}
+.wl-lede{max-width:680px;color:#e8e6e1;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.7}
+.wl-hostline{display:flex;align-items:center;gap:13px;margin:28px 0 32px}
+.wl-monogram{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid var(--wl-gold);border-radius:50%;color:var(--wl-gold);background:#101620;font-weight:950;font-size:1.1rem}
+.wl-hostline small,.wl-hostline b{display:block}.wl-hostline small{color:var(--wl-gold);font-size:.62rem;letter-spacing:.17em;font-weight:900}.wl-hostline b{margin-top:4px;font-size:1.08rem}
+.wl-actions{display:flex;flex-wrap:wrap;gap:11px}
+.wl-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 19px;border:1px solid var(--wl-line);font-size:.72rem;font-weight:950;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .2s,filter .2s}
+.wl-btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.wl-btn-primary{background:var(--wl-red);border-color:var(--wl-red);color:white}
+.wl-btn-ghost{background:#080a10b8;color:white}
+.wl-scorecard{overflow:hidden;border:1px solid #e6c58a70;border-radius:12px;background:linear-gradient(145deg,#111a25f2,#080c13f5);box-shadow:0 28px 85px #000b;backdrop-filter:blur(14px)}
+.wl-score-top{display:flex;align-items:center;gap:10px;padding:13px 17px;background:#a92e45;color:white;font-size:.62rem;font-weight:950;letter-spacing:.15em}
+.wl-live-dot{width:8px;height:8px;border-radius:50%;background:white;box-shadow:0 0 0 4px #ffffff30;animation:wlPulse 1.8s infinite}
+.wl-score-top span:last-child{margin-left:auto;color:#ffe7bd}
+@keyframes wlPulse{50%{opacity:.45;box-shadow:0 0 0 7px #ffffff12}}
+.wl-score-head{display:flex;align-items:center;justify-content:space-between;padding:22px 20px 17px;border-bottom:1px solid var(--wl-line)}
+.wl-score-head h2{font-size:clamp(2.4rem,4vw,3.5rem);line-height:.9;margin:8px 0 0;font-weight:950;letter-spacing:-.05em}
+.wl-score-head h2 em{font-style:normal;color:var(--wl-red)}
+.wl-score-mark{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--wl-gold);color:var(--wl-gold);font-weight:950}
+.wl-score-columns,.wl-score-row{display:grid;grid-template-columns:minmax(0,1fr) 68px 94px;gap:8px;align-items:center;padding:10px 17px}
+.wl-score-columns{color:#9eacba;font-size:.53rem;font-weight:950;letter-spacing:.13em;background:#ffffff08}
+.wl-score-columns span:not(:first-child){text-align:center}
+.wl-score-row{padding-block:14px;border-top:1px solid #ffffff15}
+.wl-team{display:flex;align-items:center;gap:10px;min-width:0}
+.wl-team-mark{width:39px;height:36px;flex:0 0 39px;display:grid;place-items:center;background:linear-gradient(145deg,#7b263c,#321522);border:1px solid #bd6477;color:white;font-size:.75rem;font-weight:950}
+.wl-team strong,.wl-team small{display:block}.wl-team strong{font-size:.88rem;font-weight:900;letter-spacing:.03em}.wl-team small{font-size:.48rem;line-height:1.4;color:#aeb9c5;margin-top:3px}
+.wl-score-value{text-align:center;font-size:1.5rem;font-weight:950;font-variant-numeric:tabular-nums}
+.wl-score-state{text-align:center;color:#e6c58a;font-size:.51rem;font-weight:950;letter-spacing:.06em}
+.wl-score-state.live{color:#ff8798}.wl-score-state.final{color:#9ed6ac}
+.wl-score-foot{padding:11px 17px;background:#070a10;border-top:1px solid var(--wl-line);color:#9ba6b2;font-size:.53rem;letter-spacing:.09em;display:flex;justify-content:space-between;gap:10px}
+.wl-score-note{padding:0 17px 13px;margin:0;background:#070a10;color:#8995a2;font-size:.55rem;line-height:1.5}
+.wl-facts{display:grid;grid-template-columns:repeat(3,1fr);background:#121923;border:1px solid var(--wl-line);margin-top:-1px}
+.wl-facts article{padding:23px 26px;border-right:1px solid var(--wl-line)}.wl-facts article:last-child{border:0}
+.wl-facts small{color:var(--wl-gold);font-size:.62rem;letter-spacing:.15em;font-weight:950}.wl-facts b{display:block;font-size:1.15rem;margin:7px 0}.wl-facts span{font-size:.82rem;color:var(--wl-muted)}
+.wl-section{padding:clamp(68px,8vw,104px) 0}
+.wl-heading{font-size:clamp(2.8rem,6vw,5.3rem);line-height:.88;letter-spacing:-.065em;text-transform:uppercase;margin:14px 0 19px}
+.wl-heading em{font-style:normal;color:var(--wl-red)}
+.wl-copy{color:var(--wl-muted);line-height:1.85;max-width:720px}
+.wl-scenic-grid{display:grid;grid-template-columns:1fr .92fr;gap:clamp(30px,6vw,75px);align-items:center}
+.wl-photo{min-height:450px;position:relative;background:url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1500&q=85") center/cover no-repeat;border:1px solid var(--wl-line);box-shadow:0 24px 70px #0009}
+.wl-photo:after{content:"CALIFORNIA · OPEN ROAD";position:absolute;left:20px;bottom:19px;color:white;font-size:.8rem;font-weight:950;letter-spacing:.16em;text-shadow:0 3px 15px #000}
+.wl-callout{margin-top:24px;padding:19px 21px;border-left:3px solid var(--wl-red);background:#17151b}
+.wl-callout b{display:block;color:var(--wl-gold);font-size:.65rem;letter-spacing:.15em;margin-bottom:7px}.wl-callout span{color:#d0cdd1;line-height:1.65}
+.wl-coast{display:grid;grid-template-columns:1fr 1fr;background:#111720;border-block:1px solid var(--wl-line)}
+.wl-coast-photo{min-height:480px;background:url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat}
+.wl-coast-copy{align-self:center;padding:clamp(34px,6vw,78px);max-width:700px}
+.wl-coast-copy p:not(.wl-kicker){color:var(--wl-muted);line-height:1.85}
+.wl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:34px}
+.wl-topic{min-height:195px;padding:24px;background:linear-gradient(145deg,#1a2029,#10141c);border:1px solid var(--wl-line);transition:transform .2s,border-color .2s}
+.wl-topic:hover{transform:translateY(-3px);border-color:#e6c58a88}
+.wl-topic small{color:var(--wl-gold);font-size:.63rem;font-weight:950;letter-spacing:.15em}
+.wl-topic h3{font-size:1.25rem;text-transform:uppercase;margin:18px 0 9px}
+.wl-topic p{font-size:.88rem;line-height:1.65;color:var(--wl-muted);margin:0}
+.wl-perspective{display:grid;grid-template-columns:1fr .85fr;gap:35px;align-items:center;padding:clamp(28px,5vw,52px);background:linear-gradient(135deg,#171923,#0c1017);border:1px solid var(--wl-line)}
+.wl-perspective-photo{min-height:330px;background:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1300&q=85") center/cover no-repeat}
+.wl-perspective h2{font-size:clamp(2.3rem,4.5vw,4rem);line-height:.9;text-transform:uppercase;margin:12px 0 18px}
+.wl-fan{padding:clamp(65px,8vw,95px) 0;background:radial-gradient(ellipse at 85% 0%,#762b384d,transparent 45%),linear-gradient(135deg,#171923,#0c1017);border-block:1px solid var(--wl-line)}
+.wl-fan-card{display:grid;grid-template-columns:1fr .82fr;gap:42px;align-items:center;padding:clamp(24px,5vw,54px);border:1px solid #e6c58a55;background:#0b0e15e8;box-shadow:0 24px 80px #0007}
+.wl-fan-card h2{font-size:clamp(2.7rem,5.8vw,5.2rem);line-height:.86;letter-spacing:-.065em;margin:14px 0}
+.wl-fan-card h2 em{font-style:normal;color:var(--wl-gold)}
+.wl-pill{display:inline-block;border:1px solid #e6c58a66;color:var(--wl-gold);padding:7px 10px;font-size:.63rem;font-weight:950;letter-spacing:.13em}
+.wl-meter{padding:24px;background:#141923;border:1px solid var(--wl-line)}
+.wl-meter-top{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.wl-meter-top small{color:var(--wl-gold);font-size:.62rem;letter-spacing:.14em;font-weight:950}
+.wl-number{font-size:clamp(2.7rem,6vw,4.4rem);font-weight:950;letter-spacing:-.07em;line-height:1;font-variant-numeric:tabular-nums}
+.wl-number span{font-size:1rem;color:#a9aab0;letter-spacing:0}
+.wl-track{height:11px;background:#343943;border-radius:20px;overflow:hidden;margin:18px 0 12px}
+.wl-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#a92543,#e6c58a);border-radius:20px;transition:width .5s}
+.wl-meter-foot{display:flex;justify-content:space-between;gap:10px;color:#b9bbc2;font-size:.75rem}
+.wl-meter .wl-btn{width:100%;margin-top:15px}.wl-meter .wl-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.wl-status{min-height:24px;color:var(--wl-gold);font-size:.83rem;margin:13px 0 0;line-height:1.5}
+.wl-archive{background:linear-gradient(145deg,#10141c,#171018);border-block:1px solid var(--wl-line)}
+.wl-archive-grid{display:grid;grid-template-columns:1.1fr .9fr;border:1px solid #c33a5255;background:#141923;overflow:hidden}
+.wl-player{aspect-ratio:16/9;background:#030405}.wl-player iframe{width:100%;height:100%;border:0}
+.wl-archive-copy{padding:clamp(25px,4vw,48px);align-self:center}
+.wl-archive-copy h3{font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:.95;text-transform:uppercase;margin:16px 0 12px}
+.wl-archive-copy p{color:var(--wl-muted);line-height:1.75}
+.wl-contact{padding:clamp(65px,8vw,95px) 0;background:#0d1118;border-top:1px solid var(--wl-line)}
+.wl-form{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:28px}
+.wl-form label{display:grid;gap:8px;color:#e9e5e0;font-size:.75rem;font-weight:850;letter-spacing:.04em}
+.wl-form .wide{grid-column:1/-1}
+.wl-form input,.wl-form textarea{width:100%;padding:14px;background:#171d27;border:1px solid #414651;color:white;border-radius:7px;font:inherit}
+.wl-form textarea{min-height:145px;resize:vertical}
+.wl-form-status{color:var(--wl-gold);min-height:24px}
+.wl-footer{padding:32px 0 45px;border-top:1px solid var(--wl-line);color:#aeb2ba;font-size:.75rem}
+.wl-footer a{color:var(--wl-gold);text-decoration:none}
+.wl-footer-links{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:850px){.wl-hero-inner,.wl-scenic-grid,.wl-coast,.wl-fan-card,.wl-archive-grid,.wl-perspective{grid-template-columns:1fr;gap:28px}.wl-scorecard{width:min(100%,580px)}.wl-photo{min-height:340px;order:-1}.wl-coast-photo{min-height:330px}.wl-perspective-photo{order:-1;min-height:280px}.wl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wl-wrap{width:calc(100% - 34px)}.wl-hero{min-height:0}.wl-hero-inner{padding:85px 0 65px}.wl-hero h1{font-size:clamp(4rem,17vw,6.8rem)}.wl-facts{grid-template-columns:1fr}.wl-facts article{border-right:0;border-bottom:1px solid var(--wl-line);padding:16px 19px}.wl-facts article:last-child{border:0}.wl-section{padding:62px 0}.wl-grid{grid-template-columns:1fr}.wl-topic{min-height:0}.wl-form{grid-template-columns:1fr}.wl-form .wide{grid-column:auto}.wl-score-columns,.wl-score-row{grid-template-columns:minmax(0,1fr) 54px 78px;padding-inline:11px}.wl-team{gap:7px}.wl-team strong{font-size:.76rem}.wl-team small{font-size:.44rem}.wl-score-value{font-size:1.25rem}.wl-score-state{font-size:.45rem}.wl-score-foot{font-size:.44rem;padding-inline:11px}.wl-score-note{padding-inline:11px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.wl-hero:before,.wl-live-dot{animation:none}.wl-topic,.wl-btn,.wl-track i{transition:none}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="../index.html">TACOMA <span>NIGHTS</span></a>
+<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+<nav class="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html" aria-current="page">Segments</a><a href="../community.html">Community</a><a href="../about.html">About</a><a class="nav-cta" href="../membership.html">Join the community</a></nav>
+</div></header>
+<main>
+<section class="wl-hero"><div class="wl-wrap wl-hero-inner">
+<div>
+<span class="wl-location"><i></i> California · West Coast · Sports Culture</span>
+<p class="wl-kicker" style="margin-top:29px">TACOMA NIGHTS · SEGMENT 04 · SPORTS</p>
+<h1>THE WEEKLY <span>LINEUP.</span></h1>
+<p class="wl-lede">California perspective. Pacific Northwest loyalty. The teams, matchups and moments that get fans talking—every level of the game, every week.</p>
+<div class="wl-hostline"><div class="wl-monogram">KW</div><div><small>SEGMENT VOICE</small><b>Kenneth WarnerShook</b></div></div>
+<div class="wl-actions"><a class="wl-btn wl-btn-primary" href="#become-a-fan">BECOME A FAN ↗</a><a class="wl-btn wl-btn-ghost" href="#past-segments">WATCH THE SEGMENT</a></div>
+</div>
+<aside class="wl-scorecard" aria-label="Seattle sports scoreboard">
+<div class="wl-score-top"><i class="wl-live-dot"></i> THE WEEKLY LINEUP <span>SEATTLE SPORTS DESK</span></div>
+<div class="wl-score-head"><div><p class="wl-kicker">GAME DAY · RESULTS · MATCHUPS</p><h2>THE <em>SCOREBOARD</em></h2></div><div class="wl-score-mark">WL<br>04</div></div>
+<div class="wl-score-columns"><span>TEAM</span><span>SCORE</span><span>STATUS</span></div>
+<div id="wl-score-list" aria-live="polite">
+<div class="wl-score-row"><div class="wl-team"><b class="wl-team-mark">SEA</b><span><strong>SEATTLE SEAHAWKS</strong><small>LIVE SCORE DATA LOADING</small></span></div><b class="wl-score-value">—</b><span class="wl-score-state">CHECKING</span></div>
+<div class="wl-score-row"><div class="wl-team"><b class="wl-team-mark">SEA</b><span><strong>SEATTLE KRAKEN</strong><small>LIVE SCORE DATA LOADING</small></span></div><b class="wl-score-value">—</b><span class="wl-score-state">CHECKING</span></div>
+</div>
+<div class="wl-score-foot"><span id="wl-score-updated">CHECKING PUBLIC SCOREBOARD</span><span>LIVE · FINAL · UPCOMING</span></div>
+<p class="wl-score-note">Scores and schedules are requested from the public ESPN scoreboard feed. If the feed is unavailable, this panel will say so rather than invent a result.</p>
 </aside>
 </div></section>
-<div class="sports-scoreline"><div><strong>THE 253</strong><span>LOCAL SPORTS &amp; ATHLETICS</span></div><div><strong>THE PNW</strong><span>REGIONAL TEAMS &amp; RIVALRIES</span></div><div><strong>THE BIG LEAGUES</strong><span>NATIONAL SPORTS STORYLINES</span></div></div>
-<section class="segment-content" id="sports-coverage"><div class="wrap segment-intro"><div class="intro-heading"><div><p class="eyebrow">THE GAME PLAN</p><h2>ONE LINEUP. EVERY LEVEL OF THE GAME.</h2></div><p class="intro-deck">The Weekly Lineup brings fans together around the teams, athletes and stories they care about—with a distinctly Tacoma and Pacific Northwest point of view.</p></div><div class="coverage-grid">
-<article class="coverage-card" data-number="01"><div class="coverage-kicker">ROOTED HERE</div><h3>THE 253 &amp; LOCAL SPORTS</h3><p>Tacoma, Pierce County and South Sound high-school, college and community athletics. Spotlight local teams and standout athletes.</p></article>
-<article class="coverage-card" data-number="02"><div class="coverage-kicker">OUR REGION</div><h3>PNW TEAMS &amp; RIVALRIES</h3><p>Seahawks, Mariners, Kraken, Sounders, Storm and the regional matchups fans follow all season.</p></article>
-<article class="coverage-card" data-number="03"><div class="coverage-kicker">THE BIG STAGE</div><h3>NATIONAL SPORTS</h3><p>Major headlines, league storylines, big matchups, standings and the moments shaping sports nationwide.</p></article>
-<article class="coverage-card" data-number="04"><div class="coverage-kicker">AFTER THE WHISTLE</div><h3>RECAPS &amp; REACTIONS</h3><p>Game recaps, highlights, fan reactions, analysis, predictions and friendly debate.</p></article>
-<article class="coverage-card" data-number="05"><div class="coverage-kicker">COMMUNITY SPOTLIGHT</div><h3>ATHLETES &amp; TEAMS</h3><p>Local athletes, tournaments, achievements and sports stories worth putting in the spotlight.</p></article>
-<article class="coverage-card" data-number="06"><div class="coverage-kicker">YOUR VOICE</div><h3>FAN QUESTIONS</h3><p>Send questions, opinions and topics to help shape future editions of The Weekly Lineup.</p></article>
-</div></div></section>
-<section class="segment-content segment-details"><div class="wrap segment-details-grid"><div><p class="eyebrow">THE WEEKLY HUDDLE</p><h2>THE CONVERSATION GOES BEYOND THE SCORE.</h2><ul class="segment-list"><li>What mattered most this week</li><li>Who is making a statement</li><li>What matchups are coming next</li><li>Which local stories deserve attention</li><li>What fans are saying across the 253</li><li>Predictions, perspectives and spirited debate</li></ul></div><aside class="segment-host"><div class="host-monogram" aria-hidden="true">KW</div><p class="eyebrow">SEGMENT VOICE</p><strong>Kenneth WarnerShook</strong><p class="host-role">THE WEEKLY LINEUP · SPORTS</p><p>CALIFORNIA · SEATTLE SPORTS FAN</p><p>Kenneth WarnerShook is based in California, but his sports loyalty runs north. He is a big Seattle sports fan, bringing his enthusiasm for Seattle teams and the wider Pacific Northwest sports scene to The Weekly Lineup.</p></aside></div></section>
-
-<section class="segment-content previous-segments" id="previous-segments"><div class="wrap">
- <div class="archive-heading"><div><p class="eyebrow">THE WEEKLY LINEUP · ARCHIVE</p><h2>PREVIOUS SEGMENTS.</h2></div><p>Missed an edition? Catch up on earlier sports conversations, matchups and stories from The Weekly Lineup.</p></div>
- <article class="previous-segment-card">
-  <div class="previous-segment-video"><iframe src="https://www.youtube-nocookie.com/embed/NjCPv8QddKk" title="The Weekly Lineup — previous segment" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-  <div class="previous-segment-copy"><p class="archive-label">FROM THE ARCHIVE</p><h3>WATCH A PREVIOUS SEGMENT.</h3><p>Revisit this edition of The Weekly Lineup and stay connected to the teams, athletes and sports stories getting fans talking.</p><a class="text-link" href="https://youtu.be/NjCPv8QddKk" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a></div>
- </article>
+<div class="wl-wrap"><div class="wl-facts">
+<article><small>THE HOME BASE</small><b>California</b><span>Real-life West Coast perspective.</span></article>
+<article><small>THE FAN LOYALTY</small><b>Seattle &amp; the PNW</b><span>A big Seattle sports fan's point of view.</span></article>
+<article><small>THE CONVERSATION</small><b>Every level of the game</b><span>Local, regional and national sports.</span></article>
+</div></div>
+<section class="wl-section"><div class="wl-wrap wl-scenic-grid">
+<div><p class="wl-kicker">A WEST COAST POINT OF VIEW</p><h2 class="wl-heading">CALIFORNIA<br>ROOTS. <em>SEATTLE HEART.</em></h2>
+<p class="wl-copy">Kenneth WarnerShook is based in California and brings a California point of view to The Weekly Lineup. His sports loyalty runs north: he's a big Seattle sports fan, following the teams and stories that connect fans across the Pacific Northwest.</p>
+<p class="wl-copy">The Weekly Lineup is built around the conversation—not just the final score. From local athletics to the big leagues, the segment makes room for smart questions, spirited opinions, fan perspectives and the stories behind the game.</p>
+<div class="wl-callout"><b>ONE COAST. MANY TEAMS. ALL THE TALK.</b><span>California scenery, Seattle loyalty and a wide-angle view of sports culture.</span></div>
+</div>
+<div class="wl-photo" role="img" aria-label="Photorealistic mountain and lake scenery in the American West"></div>
 </div></section>
-<section class="segment-content"><div class="wrap">
-<section class="weekly-contact" aria-labelledby="weekly-contact-title">
- <p class="eyebrow">THE WEEKLY LINEUP · FAN MAILBAG</p>
- <h2 id="weekly-contact-title">SEND KENNETH A SPORTS STORY.</h2>
- <p>Tell us about a local team, standout athlete, upcoming matchup, or sports story worth covering. Send your questions, opinions and ideas to help shape a future edition of The Weekly Lineup.</p>
- <p class="contact-note">Please do not include private information such as your home address, phone number, passwords, or other sensitive details. Submissions are reviewed by production before being shared with the segment host.</p>
- <form id="weekly-contact-form">
-  <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-  <div class="contact-grid">
-   <label>Your name<input name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your name"></label>
-   <label>Your email<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
-   <label class="wide">Subject<input name="subject" required minlength="3" maxlength="120" placeholder="What should we cover?"></label>
-   <label class="wide">Message<textarea name="message" required minlength="10" maxlength="4000" placeholder="Share your sports story, question, opinion or topic idea…"></textarea></label>
-   <div class="wide"><button class="btn btn-red" id="weekly-contact-submit" type="submit">SEND TO THE WEEKLY LINEUP ↗</button><p class="contact-status" id="weekly-contact-status" role="status" aria-live="polite"></p></div>
-  </div>
- </form>
+<section class="wl-coast">
+<div class="wl-coast-photo" role="img" aria-label="Photorealistic Pacific Ocean waves along the California coast"></div>
+<div class="wl-coast-copy"><p class="wl-kicker">THE WEST COAST FRAME</p><h2 class="wl-heading">BIG HORIZONS.<br><em>BIGGER STORIES.</em></h2>
+<p>From the Pacific shoreline and coastal highways to mountain country and wide-open landscapes, California is a state of changing scenery and many different communities. That real-world West Coast atmosphere sets the visual tone for this segment.</p>
+<p>And when it comes to the scoreboard, Kenneth's focus turns north to Seattle and the Pacific Northwest—where every rivalry, comeback and game-day debate has a place in the lineup.</p>
+</div>
 </section>
-<div class="segment-nav"><a class="text-link" href="../shows.html">← BACK TO THE SHOWS</a><a class="text-link" href="../segments.html">EXPLORE ALL SEGMENTS ↗</a></div>
+<section class="wl-section" id="sports-coverage"><div class="wl-wrap">
+<p class="wl-kicker">THE GAME PLAN</p><h2 class="wl-heading">ONE LINEUP.<br><em>EVERY LEVEL.</em></h2>
+<p class="wl-copy">A weekly sports conversation with room for the hometown teams, regional rivalries, national headlines and the fans who make every game matter.</p>
+<div class="wl-grid">
+<article class="wl-topic"><small>01 / LOCAL</small><h3>COMMUNITY &amp; SCHOOL SPORTS</h3><p>Local athletes, school teams, college matchups, tournaments and community sports stories.</p></article>
+<article class="wl-topic"><small>02 / PACIFIC NORTHWEST</small><h3>SEATTLE &amp; PNW TEAMS</h3><p>Seahawks, Mariners, Kraken, Sounders, Storm and the rivalries that bring the region together.</p></article>
+<article class="wl-topic"><small>03 / NATIONAL</small><h3>THE BIG LEAGUES</h3><p>Major sports headlines, league storylines, standings, playoffs and must-watch matchups.</p></article>
+<article class="wl-topic"><small>04 / REACTION</small><h3>RECAPS &amp; FAN TAKES</h3><p>What mattered, what surprised us, who delivered and what fans are saying.</p></article>
+<article class="wl-topic"><small>05 / PEOPLE</small><h3>ATHLETES &amp; ACHIEVEMENTS</h3><p>Spotlights on standout performances, rising talent and stories worth sharing.</p></article>
+<article class="wl-topic"><small>06 / DEBATE</small><h3>PREDICTIONS &amp; QUESTIONS</h3><p>Friendly debate, bold calls, fan questions and the next conversation to watch.</p></article>
+</div>
+</div></section>
+<section class="wl-section" style="padding-top:0"><div class="wl-wrap wl-perspective">
+<div class="wl-perspective-photo" role="img" aria-label="Golden-hour California mountain and open landscape"></div>
+<div><p class="wl-kicker">MEET THE SEGMENT VOICE</p><h2>KENNETH<br>WARNERSHOOK.</h2>
+<p class="wl-copy">Based in California and a big Seattle sports fan, Kenneth brings his own perspective to The Weekly Lineup. His voice connects West Coast life with the teams, fans and sports stories he follows across Seattle and the Pacific Northwest.</p>
+<p class="wl-copy">The Weekly Lineup welcomes the whole sports conversation—local pride, regional loyalty, national matchups and different opinions from fans.</p></div>
+</div></section>
+<section class="wl-fan" id="become-a-fan"><div class="wl-wrap wl-fan-card">
+<div><p class="wl-kicker">BACK THE SEGMENT · GROW THE COMMUNITY</p>
+<h2>100 FANS.<br><em>ONE LINEUP.</em></h2>
+<p class="wl-copy">Become an official fan of The Weekly Lineup. Show your support for Kenneth and help build a community for Seattle sports fans, California voices and everyone who loves the game.</p>
+<p class="wl-copy">Fan status is free and connected to your Tacoma Nights member account. Sign in to join, and unfollow whenever you like.</p>
+<span class="wl-pill">THE WEEKLY LINEUP · FAN GOAL 100</span></div>
+<div class="wl-meter" aria-live="polite">
+<div class="wl-meter-top"><div><small>COMMUNITY FAN COUNT</small><div class="wl-number"><span id="wl-fan-count">—</span><span> / 100</span></div></div><span class="wl-pill" id="wl-fan-percent">LOADING</span></div>
+<div class="wl-track" id="wl-fan-progress" role="progressbar" aria-label="The Weekly Lineup fan goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="wl-fan-fill"></i></div>
+<div class="wl-meter-foot"><span id="wl-fan-remaining">Connecting to the community…</span><span>GOAL · 100</span></div>
+<button class="wl-btn wl-btn-primary" id="wl-fan-button" type="button">BECOME A FAN ↗</button>
+<p class="wl-status" id="wl-fan-status" role="status" aria-live="polite">Loading fan status…</p>
+</div></div></section>
+<section class="wl-section wl-archive" id="past-segments"><div class="wl-wrap">
+<p class="wl-kicker">THE WEEKLY LINEUP · ON DEMAND</p><h2 class="wl-heading">PAST SEGMENTS.<br><em>THE GAME GOES ON.</em></h2>
+<p class="wl-copy" style="margin-bottom:30px">Revisit a previous Weekly Lineup conversation and catch up on the sports stories that brought fans together.</p>
+<div class="wl-archive-grid">
+<div class="wl-player"><iframe src="https://www.youtube-nocookie.com/embed/NjCPv8QddKk" title="The Weekly Lineup — previous segment" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<div class="wl-archive-copy"><p class="wl-kicker">FROM THE ARCHIVE</p><h3>WATCH A PREVIOUS SEGMENT.</h3><p>Catch the earlier edition of The Weekly Lineup, then send Kenneth a question or suggest a story for a future episode.</p><a class="wl-btn wl-btn-ghost" href="https://youtu.be/NjCPv8QddKk" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a></div>
+</div>
+</div></section>
+<section class="wl-contact" id="send-a-story"><div class="wl-wrap">
+<p class="wl-kicker">THE WEEKLY LINEUP · FAN MAILBAG</p><h2 class="wl-heading">SEND KENNETH<br><em>A SPORTS STORY.</em></h2>
+<p class="wl-copy">Tell us about a local team, standout athlete, upcoming matchup, or sports story worth covering. Send questions, opinions and ideas to help shape a future edition.</p>
+<p class="wl-copy" style="font-size:.8rem">Please don't include private information such as home addresses, phone numbers or passwords. Submissions are reviewed by production before being shared with the segment host.</p>
+<form class="wl-form" id="wl-contact-form">
+<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+<label>Your name<input name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your name"></label>
+<label>Your email<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+<label class="wide">Subject<input name="subject" type="text" required minlength="3" maxlength="120" placeholder="What should we cover?"></label>
+<label class="wide">Message<textarea name="message" required minlength="10" maxlength="4000" placeholder="Share a sports story, question, opinion or topic idea…"></textarea></label>
+<div class="wide"><button class="wl-btn wl-btn-primary" id="wl-contact-submit" type="submit">SEND TO THE WEEKLY LINEUP ↗</button><p class="wl-form-status" id="wl-contact-status" role="status" aria-live="polite"></p></div>
+</form>
+<div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:45px"><a class="wl-btn wl-btn-ghost" href="../segments.html">← EXPLORE ALL SEGMENTS</a><a class="wl-btn wl-btn-ghost" href="../shows.html">BACK TO THE SHOWS ↗</a></div>
 </div></section>
 </main>
-<footer class="site-footer"><div><div class="footer-brand">TACOMA NIGHTS</div><p>One city. One community. Many stories.</p></div><div class="footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../community.html">Community</a><a href="../about.html">About</a></div><div class="footer-bottom">© <span data-year></span> CROW RULES ENTERTAINMENT · TACOMA, WASHINGTON · THE 253<br><span style="font-size:.7rem;opacity:.72">Tacoma waterfront photograph: William Jacobs via Pexels · <a href="https://www.pexels.com/photo/scenic-view-of-tacoma-waterfront-with-mount-rainier-33980998/" target="_blank" rel="noopener">View photo</a></span></div></footer>
+<footer class="wl-footer"><div class="wl-wrap"><div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><strong style="color:#fff;letter-spacing:.13em">TACOMA NIGHTS</strong><p>One city. One community. Many stories.</p></div><div class="wl-footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../membership.html">Membership</a><a href="../community.html">Community</a></div></div><p>© <span data-year></span> CROW RULES ENTERTAINMENT · CALIFORNIA &amp; THE 253</p><p>California scenic photography via Unsplash. <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase-client.js"></script>
 <script>
 (()=> {
- const root=document.getElementById("weekly-live-scores");
- const updated=document.getElementById("weekly-score-updated");
+ const db=window.TACOMA_SUPABASE,key="weekly-lineup",goal=100;
+ const countEl=document.getElementById("wl-fan-count"),fill=document.getElementById("wl-fan-fill"),pct=document.getElementById("wl-fan-percent"),remaining=document.getElementById("wl-fan-remaining"),bar=document.getElementById("wl-fan-progress"),button=document.getElementById("wl-fan-button"),status=document.getElementById("wl-fan-status");
+ let isFan=false,busy=false;
+ const say=m=>{status.textContent=m;};
+ const render=count=>{const n=Math.max(0,Number(count)||0),p=Math.min(100,Math.round(n/goal*100));countEl.textContent=n.toLocaleString();fill.style.width=p+"%";pct.textContent=p+"%";remaining.textContent=n>=goal?"100-fan goal reached — thank you!":(goal-n)+" more "+((goal-n)===1?"fan":"fans")+" to reach the goal";bar.setAttribute("aria-valuenow",String(Math.min(goal,n)));};
+ async function refreshCount(){if(!db){say("Fan counts are temporarily unavailable.");return;}const {data,error}=await db.from("tn_segment_fan_counts").select("fan_count").eq("segment_key",key).maybeSingle();if(error){console.error("Fan count:",error);say("Fan count is temporarily unavailable. Please refresh in a moment.");return;}render(data?.fan_count||0);}
+ async function refreshMember(){if(!db){button.disabled=true;say("Membership is temporarily unavailable.");return;}const {data:{user},error}=await db.auth.getUser();if(error){console.error(error);return;}if(!user){isFan=false;button.textContent="SIGN IN TO BECOME A FAN ↗";say("Sign in to your Tacoma Nights member account to become a fan.");return;}const {data,error:readError}=await db.from("tn_segment_fans").select("segment_key").eq("segment_key",key).eq("user_id",user.id).maybeSingle();if(readError){console.error("Fan status:",readError);say("We couldn't check your fan status just now.");return;}isFan=!!data;button.textContent=isFan?"✓ YOU'RE A FAN · UNFOLLOW":"BECOME A FAN ↗";say(isFan?"You're an official fan of The Weekly Lineup. Thanks for supporting Kenneth.":"You're signed in. Join The Weekly Lineup fan community with one click.");}
+ button.addEventListener("click",async()=>{if(busy)return;if(!db){say("Membership is temporarily unavailable.");return;}const {data:{user},error:authError}=await db.auth.getUser();if(authError){say("We couldn't verify your sign-in. Please try again.");return;}if(!user){const next=encodeURIComponent(location.pathname+location.search+"#become-a-fan");location.href="../membership.html?next="+next;return;}busy=true;button.disabled=true;button.textContent=isFan?"UPDATING…":"JOINING…";try{if(isFan){const {error}=await db.from("tn_segment_fans").delete().eq("segment_key",key).eq("user_id",user.id);if(error)throw error;isFan=false;say("You've unfollowed this segment. You can become a fan again any time.");}else{const {error}=await db.from("tn_segment_fans").insert({segment_key:key,user_id:user.id});if(error&&error.code!=="23505")throw error;isFan=true;say("You're now an official fan of The Weekly Lineup. Thanks for being part of it!");}await refreshCount();button.textContent=isFan?"✓ YOU'RE A FAN · UNFOLLOW":"BECOME A FAN ↗";}catch(error){console.error("Fan action:",error);say("We couldn't update your fan status. Please try again.");}finally{busy=false;button.disabled=false;}});
+ if(db){db.auth.onAuthStateChange(()=>{refreshMember();});db.channel("weekly-lineup-fan-count").on("postgres_changes",{event:"*",schema:"public",table:"tn_segment_fans",filter:"segment_key=eq."+key},refreshCount).subscribe();}
+ refreshCount();refreshMember();
+})();
+</script>
+<script>
+(()=> {
+ const root=document.getElementById("wl-score-list"),updated=document.getElementById("wl-score-updated");
  if(!root)return;
- const leagues=[
-  {name:"SEATTLE SEAHAWKS",sport:"football",league:"nfl",team:"SEA",fallback:{opponent:"PHILADELPHIA EAGLES",score:"25–17",state:"FINAL",detail:"DEC 19, 2026",kind:"final"}},
-  {name:"SEATTLE KRAKEN",sport:"hockey",league:"nhl",team:"SEA",fallback:{opponent:"COLORADO AVALANCHE",score:"—",state:"5:00 PM PT",detail:"DEC 20, 2026",kind:"upcoming"}}
- ];
- const dateKey=(d)=>{const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);return parts.find(x=>x.type==="year").value+parts.find(x=>x.type==="month").value+parts.find(x=>x.type==="day").value};
- const labelDate=(d)=>new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric"}).format(d).toUpperCase();
- async function getTeamGame(item){
-  for(let offset=0;offset<=7;offset++){
-   const day=new Date();day.setDate(day.getDate()-offset);
-   const url="https://site.api.espn.com/apis/site/v2/sports/"+item.sport+"/"+item.league+"/scoreboard?dates="+dateKey(day)+"&limit=100";
-   try{
-    const response=await fetch(url,{cache:"no-store"});
-    if(!response.ok)continue;
-    const data=await response.json();
-    const events=(data.events||[]).filter(event=>(event.competitions?.[0]?.competitors||[]).some(team=>team.team?.abbreviation===item.team));
-    if(!events.length)continue;
-    events.sort((a,b)=>new Date(b.date)-new Date(a.date));
-    const event=events[0],competition=event.competitions[0],teams=competition.competitors||[];
-    const mine=teams.find(team=>team.team?.abbreviation===item.team),opponent=teams.find(team=>team!==mine);
-    if(!mine||!opponent)continue;
-    const status=event.status?.type||{};
-    const isFinal=status.completed===true;
-    const isLive=status.state==="in";
-    return {opponent:(opponent.team?.displayName||opponent.team?.name||"OPPONENT").toUpperCase(),score:(mine.score??"—")+"–"+(opponent.score??"—"),state:isFinal?"FINAL":isLive?(status.shortDetail||"LIVE").toUpperCase():(status.shortDetail||"UPCOMING").toUpperCase(),detail:labelDate(new Date(event.date)),kind:isFinal?"final":isLive?"live":"upcoming"};
-   }catch(error){/* Keep verified fallback if the public scoreboard is unavailable. */}
-  }
-  return item.fallback;
- }
- function render(item,result){
-  const code=item.league==="nfl"?"SEA":"SEA";
-  const cls=item.league==="nhl"?"pnw":"";
-  return '<div class="live-score-row"><div class="live-team"><b class="team-mark '+cls+'">'+code+'</b><span><strong>'+item.name+'</strong><small>VS '+result.opponent+' · '+result.detail+'</small></span></div><strong class="live-score-value">'+result.score+'</strong><span class="live-score-state '+result.kind+'">'+result.state+'</span></div>';
- }
- async function refresh(){
-  const results=await Promise.all(leagues.map(async item=>({item,result:await getTeamGame(item)})));
-  root.innerHTML=results.map(x=>render(x.item,x.result)).join("");
-  updated.textContent="SCORES CHECKED · "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date()).toUpperCase();
- }
- refresh();
- setInterval(refresh,5*60*1000);
+ const teams=[{name:"SEATTLE SEAHAWKS",sport:"football",league:"nfl",code:"SEA"},{name:"SEATTLE KRAKEN",sport:"hockey",league:"nhl",code:"SEA"}];
+ const dateKey=d=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(d);return p.find(x=>x.type==="year").value+p.find(x=>x.type==="month").value+p.find(x=>x.type==="day").value;};
+ const dateLabel=d=>new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",month:"short",day:"numeric"}).format(d).toUpperCase();
+ async function findGame(t){for(let offset=0;offset<=5;offset++){const day=new Date();day.setDate(day.getDate()-offset);try{const response=await fetch("https://site.api.espn.com/apis/site/v2/sports/"+t.sport+"/"+t.league+"/scoreboard?dates="+dateKey(day)+"&limit=100",{cache:"no-store"});if(!response.ok)continue;const data=await response.json();const events=(data.events||[]).filter(e=>(e.competitions?.[0]?.competitors||[]).some(c=>c.team?.abbreviation===t.code));if(!events.length)continue;events.sort((a,b)=>new Date(b.date)-new Date(a.date));const event=events[0],competition=event.competitions[0],competitors=competition.competitors||[],mine=competitors.find(c=>c.team?.abbreviation===t.code),opponent=competitors.find(c=>c!==mine);if(!mine||!opponent)continue;const state=event.status?.type||{},final=state.completed===true,live=state.state==="in";return{opponent:(opponent.team?.displayName||"OPPONENT").toUpperCase(),score:(mine.score??"—")+"–"+(opponent.score??"—"),state:final?"FINAL":live?(state.shortDetail||"LIVE").toUpperCase():(state.shortDetail||"UPCOMING").toUpperCase(),date:dateLabel(new Date(event.date)),kind:final?"final":live?"live":"upcoming"};}catch(e){/* continue to next date */}}return null;}
+ function row(t,g){return '<div class="wl-score-row"><div class="wl-team"><b class="wl-team-mark">'+t.code+'</b><span><strong>'+t.name+'</strong><small>'+(g?"VS "+g.opponent+" · "+g.date:"NO RECENT GAME DATA AVAILABLE")+'</small></span></div><b class="wl-score-value">'+(g?g.score:"—")+'</b><span class="wl-score-state '+(g?g.kind:"")+'">'+(g?g.state:"UNAVAILABLE")+'</span></div>';}
+ async function refresh(){const results=await Promise.all(teams.map(async t=>({team:t,game:await findGame(t)})));root.innerHTML=results.map(x=>row(x.team,x.game)).join("");updated.textContent="CHECKED · "+new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date()).toUpperCase();}
+ refresh();setInterval(refresh,5*60*1000);
 })();
-</script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script>
+</script>
 <script>
-(()=> {
- const form=document.getElementById("weekly-contact-form");
- if(!form)return;
- const status=document.getElementById("weekly-contact-status"),button=document.getElementById("weekly-contact-submit");
- const say=(message,type="")=>{status.textContent=message;status.className="contact-status"+(type?" "+type:"");};
- form.addEventListener("submit",async event=>{
-  event.preventDefault();if(!form.reportValidity())return;
-  const data=new FormData(form);
-  if(String(data.get("website")||"").trim()){form.reset();say("Thank you. Your message has been received.","success");return;}
-  const db=window.TACOMA_SUPABASE;
-  if(!db){say("The form is temporarily unavailable. Please email crowrulesentertainment@gmail.com.","error");return;}
-  button.disabled=true;say("Sending your sports story…");
-  try{
-   const {error}=await db.from("contact_submissions").insert({
-    name:String(data.get("name")||"").trim(),email:String(data.get("email")||"").trim(),
-    topic:"weekly_lineup",subject:"The Weekly Lineup: "+String(data.get("subject")||"").trim(),
-    message:String(data.get("message")||"").trim(),status:"new"
-   });
-   if(error)throw error;
-   form.reset();say("Your message was sent to The Weekly Lineup submissions inbox for production review.","success");
-  }catch(error){console.error("Weekly Lineup submission failed:",error);say("We couldn't submit your message. Please try again or email crowrulesentertainment@gmail.com.","error");}
-  finally{button.disabled=false;}
- });
-})();
-</script><script src="../assets/js/global-nav.js?v=20261219-4" defer></script>
+(()=>{const form=document.getElementById("wl-contact-form");if(!form)return;const status=document.getElementById("wl-contact-status"),button=document.getElementById("wl-contact-submit");form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);if(String(d.get("website")||"").trim()){form.reset();status.textContent="Thank you. Your message has been received.";return;}const db=window.TACOMA_SUPABASE;if(!db){status.textContent="The form is temporarily unavailable. Please email crowrulesentertainment@gmail.com.";return;}button.disabled=true;status.textContent="Sending your sports story…";try{const {error}=await db.from("contact_submissions").insert({name:String(d.get("name")||"").trim(),email:String(d.get("email")||"").trim(),topic:"weekly_lineup",subject:"The Weekly Lineup: "+String(d.get("subject")||"").trim(),message:String(d.get("message")||"").trim(),status:"new"});if(error)throw error;form.reset();status.textContent="Your message was sent to The Weekly Lineup submissions inbox for production review.";}catch(error){console.error("Weekly Lineup submission failed:",error);status.textContent="We couldn't submit your message. Please try again or email crowrulesentertainment@gmail.com.";}finally{button.disabled=false;}});})();
+</script>
+<script src="../assets/js/global-nav.js?v=20261223-5" defer></script>
 </body></html>
