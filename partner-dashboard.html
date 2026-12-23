@@ -42,8 +42,8 @@ body{background:var(--pa-bg);color:#f6f7fa;font-family:"DM Sans",sans-serif}
 <div class="rangebar"><h2>Performance overview</h2><div class="ranges" role="group" aria-label="Analytics reporting period"><button type="button" data-days="7">7 days</button><button type="button" data-days="30" class="active">30 days</button><button type="button" data-days="90">90 days</button><button type="button" data-days="365">12 months</button><button type="button" data-days="0">All time</button></div></div>
 <div class="stats">
 <div class="stat"><span>Directory views</span><strong id="views">—</strong></div>
-<div class="stat"><span>Unique visitors</span><strong id="visitors">—</strong></div>
-<div class="stat"><span>Website clicks</span><strong id="websiteClicks">—</strong></div>
+<div class="stat"><span>Unique listing visitors</span><strong id="visitors">—</strong></div>
+<div class="stat"><span>Website clicks</span><strong id="websiteClicks">—</strong></div><div class="stat"><span>Marketplace listing clicks</span><strong id="marketplaceClicks">—</strong></div>
 <div class="stat"><span>Marketplace inquiries</span><strong id="inquiries">—</strong></div>
 <div class="stat"><span>Open inquiries</span><strong id="openInquiries">—</strong></div>
 <div class="stat"><span>Unread messages</span><strong id="unreadMessages">—</strong></div>
@@ -92,7 +92,7 @@ async function loadAnalytics(days=currentDays){
   const {data,error}=await db.rpc("tn_get_my_partner_analytics",{p_days:days});
   if(error)throw error;
   const x=data||{},s=x.summary||{};
-  const mapping={views:s.directory_views,visitors:s.unique_visitors,websiteClicks:s.website_clicks,inquiries:s.inquiries,openInquiries:s.open_inquiries,unreadMessages:s.unread_messages,activeListings:s.active_listings,orgUsers:s.organization_users};
+  const mapping={views:s.directory_views,visitors:s.unique_visitors,websiteClicks:s.website_clicks,marketplaceClicks:s.marketplace_clicks,inquiries:s.inquiries,openInquiries:s.open_inquiries,unreadMessages:s.unread_messages,activeListings:s.active_listings,orgUsers:s.organization_users};
   Object.entries(mapping).forEach(([id,value])=>$(id).textContent=fmt(value));
   renderChart(x.daily||[]);renderOrganizations(x.organizations||[]);renderInquiries(x.recent_inquiries||[]);
   if(!(x.organizations||[]).length){
