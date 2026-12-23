@@ -81,7 +81,7 @@
       const meta=x._type==="volunteer"?"Volunteer opportunity":x._type==="regional"?categoryLabel(x.opportunity_type):x._type==="need"?"Community need":x._type==="impact"?"Published impact report":categoryLabel(x.organization_type);
       const desc=x._type==="impact"?x.summary:x.description;
       const type=x._type==="need"?"need":x._type==="organization"?"organization":x._type==="impact"?"project":"opportunity";
-      return card(x.title||x.name,sub,desc,meta,actions+bookmarkButton(type,x.id),x._type);
+      const contact=x.organization_id&&user&&["volunteer","regional","organization"].includes(x._type)?'<button class="market-btn" data-message-org="'+esc(x.organization_id)+'">MESSAGE ORGANIZATION</button>':""; return card(x.title||x.name,sub,desc,meta,actions+contact+bookmarkButton(type,x.id),x._type);
     }).join("")||'<div class="market-empty">No listings match these filters. Try another region or clear your search.</div>';
     $("needs-list").innerHTML=needs.filter(matchesFilters).map(x=>card(x.title,regionOf(x),x.description,categoryLabel(x.category)+" · "+String(x.urgency||"normal").toUpperCase(),(user?'<button class="market-btn primary" data-respond="'+esc(x.id)+'">I CAN HELP</button>':'<button class="market-btn" data-login>SIGN IN TO RESPOND</button>')+bookmarkButton("need",x.id))).join("")||'<div class="market-empty">No verified community needs match these filters yet.</div>';
     $("projects-list").innerHTML=impacts.filter(matchesFilters).map(x=>card(x.title,x.service_area,x.summary,"Published impact · "+x.reporting_year,'<a class="market-btn" href="community-impact.html">VIEW IMPACT REPORT</a>'+bookmarkButton("project",x.id))).join("")||'<div class="market-empty">No public impact reports have been published yet.</div>';
