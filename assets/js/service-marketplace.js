@@ -7,7 +7,7 @@
   const safeUrl = value => { try { const u = new URL(value); return /^https?:$/.test(u.protocol) ? u.href : ""; } catch (_) { return ""; } };
   const login = () => { location.href = "membership.html?mode=login&next=" + encodeURIComponent(location.pathname + location.search); };
   let user = null, isAdmin = false, orgs = [], volunteerOpps = [], regionalOpps = [], needs = [], impacts = [];
-  let bookmarks = new Set(), profile = null, savedSearches = [], alerts = [], managedOrgIds = [];
+  let bookmarks = new Set(), profile = null, savedSearches = [], alerts = [], managedOrgIds = [], marketThreads = [], activeMarketThread = null, directoryProfiles = [];
 
   if (!db) { $("market-auth").textContent = "Marketplace connection is unavailable. Please refresh the page."; return; }
   const say = (id, message, state) => { const el=$(id); if(!el)return; el.textContent=message; if(state)el.dataset.state=state; };
@@ -188,17 +188,17 @@
     if(error){say("profile-status",error.message,"error");return;}
     profile=data||{skills:[],interests:[],preferred_regions:[]};
     const f=$("volunteer-profile-form");
-    ["display_name","bio","availability"].forEach(k=>{if(f.elements[k])f.elements[k].value=profile[k]||"";});
+    ["display_name","bio","availability","profile_visibility"].forEach(k=>{if(f.elements[k])f.elements[k].value=profile[k]||(k==="profile_visibility"?"private":"");});
     f.elements.skills.value=(profile.skills||[]).join(", ");
     f.elements.interests.value=(profile.interests||[]).join(", ");
     f.elements.regions.value=(profile.preferred_regions||[]).join(", ");
   }
   $("volunteer-profile-form").addEventListener("submit",async e=>{
     e.preventDefault();if(!signInPrompt())return;
-    const f=e.currentTarget,payload={user_id:user.id,display_name:f.elements.display_name.value.trim()||null,bio:f.elements.bio.value.trim(),skills:split(f.elements.skills.value),interests:split(f.elements.interests.value),preferred_regions:split(f.elements.regions.value),availability:f.elements.availability.value.trim(),updated_at:new Date().toISOString()};
+    const f=e.currentTarget,payload={user_id:user.id,display_name:f.elements.display_name.value.trim()||null,bio:f.elements.bio.value.trim(),skills:split(f.elements.skills.value),interests:split(f.elements.interests.value),preferred_regions:split(f.elements.regions.value),availability:f.elements.availability.value.trim(),profile_visibility:f.elements.profile_visibility.value,updated_at:new Date().toISOString()};
     const {error}=await db.from("marketplace_volunteer_profiles").upsert(payload,{onConflict:"user_id"});
     say("profile-status",error?error.message:"Your private volunteer profile has been saved.",error?"error":"success");
-    if(!error){profile=payload;renderMatches();}
+    if(!error){profile=payload;renderMatches();await loadVolunteerDirectory();say("profile-status",payload.profile_visibility==="public"?"Your profile is public and now eligible to appear in the Volunteer Directory.":"Your profile is private and hidden from the Volunteer Directory.","success");}
   });
   function score(item) {
     if(!profile)return 0;
@@ -313,7 +313,60 @@
     $("alert-count").textContent=alerts.length?"("+alerts.length+")":"";
     $("match-alert-list").innerHTML=alerts.map(a=>'<article class="market-alert-card"><strong>'+esc(a.item_title)+'</strong><p class="market-muted">'+esc(a.item_type==="need"?"Community need":"Opportunity")+' · '+esc(a.item_region)+' · Saved search: '+esc(savedSearches.find(s=>s.id===a.search_id)?.label||"Saved search")+'</p></article>').join("")||'<div class="market-empty">No new match alerts yet. Save a search and check back when new listings are published.</div>';
   }
-  async function loadQueue() {
+
+  async function loadVolunteerDirectory(){
+    const box=$("volunteer-directory-list"); if(!box)return;
+    const {data,error}=await db.from("marketplace_volunteer_profiles").select("user_id,display_name,bio,skills,interests,preferred_regions,availability,updated_at").eq("profile_visibility","public").order("updated_at",{ascending:false}).limit(200);
+    if(error){empty("volunteer-directory-list","The volunteer directory could not be loaded: "+error.message);return;}
+    directoryProfiles=data||[]; renderVolunteerDirectory();
+    const orgSelect=$("message-org");
+    if(orgSelect){const choices=orgs.filter(o=>managedOrgIds.includes(o.id));orgSelect.innerHTML='<option value="">Choose an organization</option>'+orgs.map(o=>'<option value="'+esc(o.id)+'">'+esc(o.name)+(managedOrgIds.includes(o.id)?" · MANAGED":"")+'</option>').join("");$("message-org-help").textContent=choices.length?"You manage "+choices.length+" verified organization(s). Choose one to contact a volunteer as its representative.":"Choose a verified organization to contact as a volunteer. Organization managers can message public volunteers on behalf of an organization.";}
+  }
+  function renderVolunteerDirectory(){
+    const q=($("volunteer-directory-search")?.value||"").trim().toLowerCase(),region=($("volunteer-directory-region")?.value||"").toLowerCase();
+    const list=directoryProfiles.filter(p=>(!q||[p.display_name,p.bio,...(p.skills||[]),...(p.interests||[])].join(" ").toLowerCase().includes(q))&&(!region||(p.preferred_regions||[]).some(x=>x.toLowerCase().includes(region))));
+    $("volunteer-directory-list").innerHTML=list.map(p=>'<article class="market-card market-directory-card"><span class="market-chip">PUBLIC VOLUNTEER PROFILE</span><h3>'+esc(p.display_name||"Community Volunteer")+'</h3><p class="market-detail">'+esc(p.bio||"A community member interested in contributing locally.")+'</p><p><b>Skills</b><br>'+esc((p.skills||[]).join(" · ")||"Not listed")+'</p><p><b>Causes & interests</b><br>'+esc((p.interests||[]).join(" · ")||"Not listed")+'</p><p><b>Service areas</b><br>'+esc((p.preferred_regions||[]).join(" · ")||"Flexible")+'</p><p><b>Availability</b><br>'+esc(p.availability||"Discuss availability privately")+'</p><button class="market-btn primary" data-contact-volunteer="'+esc(p.user_id)+'">CONTACT PRIVATELY</button></article>').join("")||'<div class="market-empty">No public volunteer profiles match your search. Members can appear here by switching their profile visibility to Public.</div>';
+    $("volunteer-directory-list").querySelectorAll("[data-contact-volunteer]").forEach(b=>b.addEventListener("click",()=>startMarketConversation(b.dataset.contactVolunteer)));
+  }
+  async function startMarketConversation(targetId){
+    if(!signInPrompt())return;
+    const orgId=$("message-org")?.value;if(!orgId){say("message-target","Choose an organization first, then contact a volunteer.","error");tab("messages");return;}
+    const managed=managedOrgIds.includes(orgId), volunteerId=managed?targetId:user.id;
+    if(!managed&&targetId!==user.id){say("message-target","To contact a volunteer as an organization, sign in with an active organization manager account.","error");return;}
+    if(!managed&&targetId===user.id&&!profile){say("message-target","Save your volunteer profile before starting a conversation.","error");return;}
+    const existing=await db.from("marketplace_message_threads").select("id").eq("organization_id",orgId).eq("volunteer_user_id",volunteerId).eq("status","open").maybeSingle();
+    if(existing.error){say("message-target",existing.error.message,"error");return;}
+    let threadId=existing.data?.id;
+    if(!threadId){const p={organization_id:orgId,volunteer_user_id:volunteerId,initiated_by:user.id,context_type:"general",context_title:"Volunteer profile connection"};const {data,error}=await db.from("marketplace_message_threads").insert(p).select("id").single();if(error){say("message-target",error.message,"error");return;}threadId=data.id;}
+    tab("messages");await loadMarketThreads();await openMarketThread(threadId);
+  }
+  async function loadMarketThreads(){
+    if(!user){empty("market-thread-list","Sign in to use private marketplace messages.");return;}
+    const {data,error}=await db.from("marketplace_message_threads").select("id,organization_id,volunteer_user_id,context_title,status,updated_at,community_organizations(name)").order("updated_at",{ascending:false}).limit(100);
+    if(error){empty("market-thread-list","Unable to load conversations: "+error.message);return;}
+    marketThreads=data||[];
+    $("market-thread-list").innerHTML=marketThreads.map(t=>{const org=t.community_organizations?.name||"Verified organization";const label=t.volunteer_user_id===user.id?"Volunteer conversation · "+org:org+" · Volunteer";return '<button type="button" class="market-card market-thread" data-open-thread="'+esc(t.id)+'"><span class="market-chip">'+esc(t.status.toUpperCase())+'</span><h3>'+esc(label)+'</h3><p class="market-muted">'+esc(t.context_title||"Private conversation")+'</p><small>'+esc(new Date(t.updated_at).toLocaleString())+'</small></button>';}).join("")||'<div class="market-empty">No private conversations yet. Open a public volunteer profile and select Contact Privately to begin.</div>';
+    $("market-thread-list").querySelectorAll("[data-open-thread]").forEach(b=>b.addEventListener("click",()=>openMarketThread(b.dataset.openThread)));
+  }
+  async function openMarketThread(id){
+    const thread=marketThreads.find(t=>t.id===id);if(!thread)return;
+    activeMarketThread=thread;$("market-thread-view").classList.remove("market-hidden");$("market-thread-title").textContent=(thread.community_organizations?.name||"Organization")+" · Private conversation";
+    await loadMarketMessages();
+  }
+  async function loadMarketMessages(){
+    if(!activeMarketThread)return;
+    const {data,error}=await db.from("marketplace_messages").select("id,sender_id,body,created_at,read_at").eq("thread_id",activeMarketThread.id).order("created_at",{ascending:true});
+    if(error){say("market-message-status",error.message,"error");return;}
+    $("market-thread-messages").innerHTML='<div class="market-message-list">'+(data||[]).map(m=>'<div class="market-message '+(m.sender_id===user.id?"mine":"")+'"><p>'+esc(m.body)+'</p><small>'+(m.sender_id===user.id?"You":"Conversation participant")+' · '+esc(new Date(m.created_at).toLocaleString())+'</small></div>').join("")+'</div>'||'<div class="market-empty">No messages yet. Start the conversation.</div>';
+    const unread=(data||[]).filter(m=>m.sender_id!==user.id&&!m.read_at).map(m=>m.id);
+    if(unread.length)await db.from("marketplace_messages").update({read_at:new Date().toISOString()}).in("id",unread);
+  }
+  $("market-message-form")?.addEventListener("submit",async e=>{e.preventDefault();if(!activeMarketThread||!signInPrompt())return;const f=e.currentTarget,body=f.elements.body.value.trim();if(!body)return;const {error}=await db.from("marketplace_messages").insert({thread_id:activeMarketThread.id,sender_id:user.id,body});if(error){say("market-message-status",error.message,"error");return;}f.reset();say("market-message-status","Message sent.","success");await db.from("marketplace_message_threads").update({updated_at:new Date().toISOString()}).eq("id",activeMarketThread.id);await loadMarketMessages();await loadMarketThreads();});
+  $("close-market-thread")?.addEventListener("click",()=>{$("market-thread-view").classList.add("market-hidden");activeMarketThread=null;});
+  $("refresh-market-messages")?.addEventListener("click",async()=>{await loadMarketThreads();if(activeMarketThread)await loadMarketMessages();});
+  $("volunteer-directory-search")?.addEventListener("input",renderVolunteerDirectory);
+  $("volunteer-directory-region")?.addEventListener("change",renderVolunteerDirectory);
+  \n  async function loadQueue() {
     if(!isAdmin){empty("review-queue","Staff review is available to authorized administrators.");return;}
     const [regional,community]=await Promise.all([
       db.from("regional_needs").select("id,title,category,service_area,description,urgency,created_at").in("status",["submitted","needs_review"]).order("created_at",{ascending:true}),
@@ -335,7 +388,7 @@
       const {data,error}=await db.auth.getUser();if(error)throw error;user=data.user||null;
       await loadData();
       await loadAccess();
-      if(user){await loadBookmarks();await loadProfile();await loadMine();await loadVolunteerTools();}else{profile=null;await loadBookmarks();await loadProfile();await loadMine();await loadVolunteerTools();}
+      if(user){await loadBookmarks();await loadProfile();await loadMine();await loadVolunteerTools();}else{profile=null;await loadBookmarks();await loadProfile();await loadMine();await loadVolunteerTools();} await loadVolunteerDirectory(); await loadMarketThreads();
       if(isAdmin)await loadQueue();else empty("review-queue","Staff review is available to authorized administrators.");
       render();
     } catch(error) { console.error("Service Marketplace:",error); say("market-auth","The marketplace could not finish loading. Refresh the page or sign in again.","error"); }
