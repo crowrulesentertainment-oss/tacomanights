@@ -122,6 +122,41 @@
     section.append(wrap);
     return section;
   };
+  function addSeasonTwoTrailer(section) {
+    if (!section || section.querySelector("#seasonTwoTrailer")) return;
+    const block = document.createElement("div");
+    block.id = "seasonTwoTrailer";
+    block.className = "season-two-trailer";
+    block.style.cssText = "width:min(100%,1100px);margin:clamp(28px,5vw,56px) auto 0;padding:clamp(18px,3vw,30px);border:1px solid rgba(207,166,91,.28);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 24px 70px rgba(0,0,0,.28);";
+    const heading = document.createElement("div");
+    heading.style.cssText = "text-align:center;margin:0 auto 22px;";
+    const eyebrow = document.createElement("p");
+    eyebrow.className = "eyebrow";
+    eyebrow.textContent = "THE NEXT CHAPTER STARTS HERE";
+    const title = document.createElement("h3");
+    title.textContent = "WATCH THE SEASON 2 TRAILER";
+    title.style.cssText = "margin:8px 0 0;font-size:clamp(1.35rem,3vw,2.15rem);letter-spacing:.055em;";
+    heading.append(eyebrow,title);
+    const frame = document.createElement("div");
+    frame.style.cssText = "position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#050609;box-shadow:0 16px 42px rgba(0,0,0,.4);";
+    const video = document.createElement("iframe");
+    video.src = "https://www.youtube-nocookie.com/embed/add-OiseFWg";
+    video.title = "Tacoma Nights and Back Deck Live — Season 2 Official Trailer";
+    video.loading = "lazy";
+    video.referrerPolicy = "strict-origin-when-cross-origin";
+    video.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    video.allowFullscreen = true;
+    video.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0;";
+    frame.append(video);
+    const link = document.createElement("a");
+    link.href = "https://www.youtube.com/watch?v=add-OiseFWg";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Watch on YouTube ↗";
+    link.style.cssText = "display:table;margin:18px auto 0;color:var(--gold,#d5b16d);font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;font-size:.82rem;";
+    block.append(heading,frame,link);
+    section.append(block);
+  }
   async function loadSections() {
     const { data, error } = await db.from("tn_homepage_sections")
       .select("section_key,title,eyebrow,description,body,layout,image_url,link_url,sort_order,is_enabled")
@@ -152,6 +187,7 @@
         extra.style.lineHeight = "1.8";
         section.append(extra);
       }
+      if (item.section_key === "shows") addSeasonTwoTrailer(section);
       const config = sectionMap[item.section_key];
       if (config) {
         const title = section.querySelector(config.title);
