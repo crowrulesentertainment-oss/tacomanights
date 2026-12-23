@@ -6,7 +6,11 @@
 <meta name="theme-color" content="#08090d">
 <meta name="description" content="Discover the story, history, purpose and future vision of Tacoma Nights, a community media project from CrowRules Entertainment rooted in Tacoma and the South Sound.">
 <meta property="og:title" content="About Tacoma Nights | CrowRules Entertainment">
-<meta property="og:description" content="Discover the story, 2027 roadmap, community values and future vision of Tacoma Nights from CrowRules Entertainment.">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="About Tacoma Nights | CrowRules Entertainment">\n<meta name="twitter:description" content="A community media project rooted in Tacoma, built around local voices and a bigger creative vision.">\n<link rel="canonical" href="https://crowrulesentertainment-oss.github.io/tacomanights/tacoma-nights.html">
+<meta property="og:description" content="Discover the story, 2027 roadmap, community values and future vision of Tacoma Nights from CrowRules Entertainment.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Tacoma Nights | CrowRules Entertainment">
+<meta name="twitter:description" content="A community media project rooted in Tacoma, built around local voices and a bigger creative vision.">
+<link rel="canonical" href="https://crowrulesentertainment-oss.github.io/tacomanights/tacoma-nights.html">
 <title>About Tacoma Nights | CrowRules Entertainment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +48,22 @@
 @media(max-width:900px){.story-split,.story-company{grid-template-columns:1fr}.story-timeline{grid-template-columns:1fr 1fr}.story-segments{grid-template-columns:1fr 1fr}.story-section{padding:70px 24px}}
 @media(max-width:560px){.story-hero{min-height:550px;padding:115px 20px 65px;background-position:58% center}.story-hero h1{font-size:clamp(68px,18vw,100px)}.story-section{padding:58px 20px}.story-principles,.story-timeline,.story-segments,.story-portfolio,.story-vision-list{grid-template-columns:1fr}.story-era{min-height:0}.story-company{padding:24px}.story-cta{align-items:flex-start;flex-direction:column;padding:24px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.story-path{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;counter-reset:path}
+.story-path article{position:relative;padding:24px;border:1px solid var(--line);background:#ffffff06;counter-increment:path}
+.story-path article:before{content:"0" counter(path);display:block;color:#e18a99;font:800 14px 'Barlow Condensed';letter-spacing:.16em}
+.story-path h3{font:800 25px 'Barlow Condensed';text-transform:uppercase;margin:14px 0 8px}
+.story-path p{margin:0;color:var(--story-muted);font-size:13px;line-height:1.8}
+.story-faq{max-width:940px;margin-top:30px;border-top:1px solid var(--line)}
+.story-faq details{border-bottom:1px solid var(--line);padding:20px 4px}
+.story-faq summary{cursor:pointer;list-style:none;padding-right:34px;position:relative;font:800 24px 'Barlow Condensed';text-transform:uppercase;color:#fff}
+.story-faq summary::-webkit-details-marker{display:none}
+.story-faq summary:after{content:"+";position:absolute;right:5px;top:-4px;color:var(--story-gold);font:700 28px 'DM Sans'}
+.story-faq details[open] summary:after{content:"−"}
+.story-faq details p{max-width:800px;color:var(--story-muted);font-size:14px;line-height:1.9;margin:14px 0 2px}
+.story-note{padding:17px 20px;border-left:2px solid var(--story-gold);background:#ffffff08;color:var(--story-muted);font-size:12px;line-height:1.8;margin-top:22px}
+@media(max-width:900px){.story-path{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.story-path{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -120,7 +140,29 @@
 <a href="https://crowrulesentertainment-oss.github.io/crowrulesentertainment/corporate-2027/index.html"><b>Productions & future projects</b><span>A wider path toward original media, studios and new storytelling formats.</span></a>
 </div></div></div></section>
 
-<section class="story-section"><div class="story-cta"><div><p class="story-label">10 / HELP SHAPE WHAT COMES NEXT</p><h2>THE NEXT CHAPTER IS A COMMUNITY EFFORT.</h2><p>Have a story, an idea, a skill to share or a local organization doing meaningful work? Tacoma Nights is growing one conversation and one connection at a time.</p></div><div class="story-actions"><a class="btn" href="community.html">Get involved ↗</a><a class="btn btn-ghost" href="volunteer-center.html">Volunteer center ↗</a></div></div></section>
+
+<section class="story-section"><div class="story-heading"><p class="story-label">10 / HOW A STORY BECOMES AN EPISODE</p><h2>FROM THE <em>COMMUNITY TO THE SCREEN.</em></h2><p class="story-lead">A good community program starts with listening. Tacoma Nights aims to make the path from an idea to a finished story understandable and approachable.</p></div>
+<div class="story-path">
+<article><h3>Share an idea</h3><p>Suggest a local topic, nominate a community story, ask a question or tell us about a project worth exploring.</p></article>
+<article><h3>Connect & plan</h3><p>The production team can review the idea, follow up for context and determine whether it fits an upcoming episode or segment.</p></article>
+<article><h3>Record & produce</h3><p>When a story moves forward, participants receive information about the format, expectations and any needed recording arrangements.</p></article>
+<article><h3>Publish & share</h3><p>When an episode is ready, it can be shared through the show's viewing channels and added to the episode archive.</p></article>
+</div><p class="story-note">Submitting an idea does not guarantee selection, an interview, publication or a particular air date. We aim to communicate clearly and treat every inquiry respectfully.</p></section>
+
+<section class="story-section dark"><div class="story-heading"><p class="story-label">11 / QUESTIONS & ANSWERS</p><h2>GOOD TO <em>KNOW.</em></h2><p class="story-lead">A few practical answers about the project, participation and where Tacoma Nights is headed.</p></div>
+<div class="story-faq">
+<details><summary>Is Tacoma Nights a local news station?</summary><p>Tacoma Nights is a community media and entertainment project, not a 24-hour news station. Its programming is designed around conversations, local perspectives, sports, culture, community stories and recurring features.</p></details>
+<details><summary>Who can suggest a story or participate?</summary><p>Residents, community groups, local businesses, creators, students and people with a connection to the topics being explored are welcome to reach out. Specific participation depends on the subject, production needs and available capacity.</p></details>
+<details><summary>Do I need media experience?</summary><p>No. The goal is to make participation approachable. If an opportunity requires particular skills or preparation, that should be explained before someone commits.</p></details>
+<details><summary>Are volunteer hours required?</summary><p>No. Tacoma Nights uses a volunteer-first approach, but service-hour requirements are not a condition of participating. Any optional hour tracking is separate from whether someone can contribute.</p></details>
+<details><summary>Are partnerships paid sponsorships?</summary><p>The project is interested in mutually beneficial community relationships. Any specific exchange, promotion, contribution or financial arrangement should be discussed openly rather than assumed.</p></details>
+<details><summary>Is every idea guaranteed to become a segment?</summary><p>No. Ideas are reviewed based on relevance, timing, production capacity and fit. A submission is an invitation to start a conversation, not a promise of coverage.</p></details>
+<details><summary>Where can I watch the shows?</summary><p>Use the episode archive and schedule pages for the latest viewing information, episode links and planned broadcast times.</p></details>
+<details><summary>What is the relationship with CrowRules Entertainment?</summary><p>Tacoma Nights is one project within the broader CrowRules Entertainment vision. It has a regional community focus while contributing to a developing independent media and entertainment company.</p></details>
+</div>
+<div class="story-actions"><a class="btn btn-ghost" href="community.html">Ask a question or get involved ↗</a><a class="btn btn-ghost" href="partner-invite.html">Explore partnership ↗</a></div></section>
+
+<section class="story-section"><div class="story-cta"><div><p class="story-label">12 / HELP SHAPE WHAT COMES NEXT</p><h2>THE NEXT CHAPTER IS A COMMUNITY EFFORT.</h2><p>Have a story, an idea, a skill to share or a local organization doing meaningful work? Tacoma Nights is growing one conversation and one connection at a time.</p></div><div class="story-actions"><a class="btn" href="community.html">Get involved ↗</a><a class="btn btn-ghost" href="volunteer-center.html">Volunteer center ↗</a></div></div></section>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
 <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>A community media project from Tacoma, Washington. Presented by CrowRules Entertainment.</p></div>
