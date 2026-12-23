@@ -9,6 +9,7 @@
   const remainingEl = byId('crowrulesSubscribersRemaining');
   const progressEl = byId('crowrulesSubscriberProgress');
   const captionEl = byId('crowrulesSubscriberProgressCaption');
+  const updatedEl = byId('crowrulesSubscriberUpdated');
   const trackEl = progressEl?.closest('[role="progressbar"]');
 
   if (!countEl || !remainingEl || !progressEl || !captionEl) return;
@@ -45,10 +46,11 @@
 
       const updatedAt = data.updatedAt ? new Date(data.updatedAt) : null;
       const updatedLabel = updatedAt && !Number.isNaN(updatedAt.getTime())
-        ? 'Data refreshed ' + updatedAt.toLocaleString()
-        : 'Latest available YouTube count';
+        ? 'Last updated ' + updatedAt.toLocaleString()
+        : 'Subscriber data refreshes automatically.';
       countEl.setAttribute('aria-label', number(subscribers) + ' subscribers');
       captionEl.title = updatedLabel;
+      if (updatedEl) updatedEl.textContent = updatedLabel;
       const panel = countEl.closest('.goal-live-panel');
       if (panel) panel.setAttribute('aria-label', updatedLabel);
     } catch (error) {
@@ -56,6 +58,7 @@
       remainingEl.textContent = 'The latest YouTube count could not be loaded.';
       progressEl.style.width = '0%';
       captionEl.textContent = 'Goal: 5,000 subscribers';
+      if (updatedEl) updatedEl.textContent = 'Live count temporarily unavailable. Please check back soon.';
       if (trackEl) trackEl.setAttribute('aria-valuenow', '0');
       console.warn('CrowRules TV subscriber counter:', error);
     }
