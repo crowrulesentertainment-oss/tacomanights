@@ -95,12 +95,13 @@ async function loadAnalytics(days=currentDays){
   const mapping={views:s.directory_views,visitors:s.unique_visitors,websiteClicks:s.website_clicks,marketplaceClicks:s.marketplace_clicks,inquiries:s.inquiries,openInquiries:s.open_inquiries,unreadMessages:s.unread_messages,activeListings:s.active_listings,orgUsers:s.organization_users};
   Object.entries(mapping).forEach(([id,value])=>$(id).textContent=fmt(value));
   renderChart(x.daily||[]);renderOrganizations(x.organizations||[]);renderInquiries(x.recent_inquiries||[]);
-  if(!(x.organizations||[]).length){
+  const orgs=x.organizations||[];
+  if(!orgs.length){
    $("applicationNotice").hidden=false;
    $("applicationNotice").textContent="Your partner account is active. Your application and account information are on file. Organization-specific analytics will become available once your organization has an approved, verified partner listing.";
-  }else if(applicationStatus!=="approved"){
+  }else if(applicationStatus!=="approved"||orgs.some(o=>o.verification_status!=="verified")){
    $("applicationNotice").hidden=false;
-   $("applicationNotice").textContent="Your partner application is "+String(applicationStatus).replaceAll("_"," ")+". Your organization is connected, but public analytics are available after approval and verification.";
+   $("applicationNotice").textContent="Your partner application is "+String(applicationStatus).replaceAll("_"," ")+". Your organization listing must also be verified before directory engagement and marketplace analytics become available.";
   }else $("applicationNotice").hidden=true;
  }catch(err){showError(err.message||"Partner analytics could not be loaded. Please refresh or sign in again.");}
  finally{busy=false;}
