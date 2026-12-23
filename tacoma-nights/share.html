@@ -138,35 +138,43 @@
       });
 
       const bdForm = document.getElementById('backDeckForm');
-      bdForm.addEventListener('submit', (event) => {
+      bdForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!bdForm.reportValidity()) return;
         const data = new FormData(bdForm);
         const interests = data.getAll('interest');
-        if (!interests.length) {
-          document.getElementById('bdStatus').textContent = 'Please choose at least one reason for reaching out.';
-          return;
-        }
-        const permissions = data.getAll('permission');
-        const body = [
-          'BACK DECK LIVE / TACOMA NIGHTS SUBMISSION',
-          '',
-          'Name: ' + data.get('name'),
-          'Email: ' + data.get('email'),
-          'Interest: ' + interests.join(', '),
-          'Community: ' + (data.get('location') || 'Not provided'),
-          'Availability: ' + (data.get('availability') || 'Not provided'),
-          'Topic / suggestion: ' + data.get('subject'),
-          '',
-          'Details:',
-          data.get('details'),
-          '',
-          'Link: ' + (data.get('links') || 'Not provided'),
-          'Permissions: ' + (permissions.join('; ') || 'No additional permissions checked')
-        ].join('\n');
-        const mailto = 'mailto:crowrulesentertainment@gmail.com?subject=' + encodeURIComponent('Back Deck Live / Tacoma Nights submission: ' + data.get('subject')) + '&body=' + encodeURIComponent(body);
-        document.getElementById('bdStatus').textContent = 'Your email app should open with your submission ready. Please press Send there to deliver it.';
-        window.location.href = mailto;
+        const statusEl = document.getElementById('bdStatus');
+        const submitButton = bdForm.querySelector('[type="submit"]');
+        if (!interests.length) { statusEl.textContent = 'Please choose at least one reason for reaching out.'; return; }
+        if (!window.TACOMA_SUPABASE) { statusEl.textContent = 'The submission service is temporarily unavailable. Please try again later.'; return; }
+        submitButton.disabled = true;
+        statusEl.textContent = 'Sending your submission securely…';
+        try {
+          const permissions = data.getAll('permission');
+          const { error } = await window.TACOMA_SUPABASE.from('tn_submissions').insert({
+            submission_type: 'back_deck_interest',
+            submitter_name: String(data.get('name') || '').trim(),
+            submitter_email: String(data.get('email') || '').trim(),
+            title: String(data.get('subject') || '').trim(),
+            message: String(data.get('details') || '').trim(),
+            status: 'pending',
+            metadata: {
+              program: 'Back Deck Live', interests,
+              location: String(data.get('location') || '').trim(),
+              availability: String(data.get('availability') || '').trim(),
+              links: String(data.get('links') || '').trim(),
+              permissions, guest_status: 'new',
+              invitation_status: 'not invited', idea_status: 'Unsorted',
+              submitted_from: 'Back Deck Live public submission form'
+            }
+          });
+          if (error) throw error;
+          bdForm.reset();
+          statusEl.textContent = 'Thank you — your submission has been received by the Back Deck Live production team. We will review it and follow up if appropriate.';
+        } catch (error) {
+          console.error('Back Deck Live submission failed:', error);
+          statusEl.textContent = 'We could not send your submission right now. Please try again later or email crowrulesentertainment@gmail.com.';
+        } finally { submitButton.disabled = false; }
       });
 
       document.getElementById('nativeShare').addEventListener('click', async () => {
