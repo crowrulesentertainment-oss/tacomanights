@@ -1,9 +1,8 @@
 (() => {
   'use strict';
 
-  const GOAL = 5000;
-  const FIRST_MILESTONE = 1000;
-  const CELEBRATION_START_KEY = 'crowrules-tv-milestone-1000-celebration-start';
+  const MILESTONE_STEP = 1000;
+  const CELEBRATION_KEY_PREFIX = 'crowrules-tv-milestone-';
   const CELEBRATION_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
   let celebrationShownThisLoad = false;
   const DATA_URL = 'assets/data/youtube-subscribers.json';
@@ -23,16 +22,16 @@
 
   const number = (value) => new Intl.NumberFormat('en-US').format(value);
 
-  function celebrateFirstMilestone() {
+  function celebrateMilestone(milestone) {
     if (!celebrationEl || celebrationShownThisLoad || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    // Start a seven-day celebration window the first time this browser sees the milestone.
+    const storageKey = CELEBRATION_KEY_PREFIX + milestone + '-celebration-start';
     let celebrationStartedAt;
     try {
-      celebrationStartedAt = Number(window.localStorage.getItem(CELEBRATION_START_KEY));
+      celebrationStartedAt = Number(window.localStorage.getItem(storageKey));
       if (!Number.isFinite(celebrationStartedAt) || celebrationStartedAt <= 0) {
         celebrationStartedAt = Date.now();
-        window.localStorage.setItem(CELEBRATION_START_KEY, String(celebrationStartedAt));
+        window.localStorage.setItem(storageKey, String(celebrationStartedAt));
       }
     } catch (_) {
       celebrationStartedAt = Date.now();
@@ -41,7 +40,7 @@
 
     celebrationShownThisLoad = true;
     celebrationEl.hidden = false;
-    celebrationEl.innerHTML = '<div class="milestone-toast"><strong>1,000 REACHED!</strong><span>THANK YOU, CROW RULES TV COMMUNITY</span></div>';
+    celebrationEl.innerHTML = '<div class="milestone-toast"><strong>' + number(milestone) + ' REACHED!</strong><span>THANK YOU, CROW RULES TV COMMUNITY</span></div>';
     const colors = ['#e5c47c', '#e04d68', '#f7f6f3', '#a51f39', '#8ed8b0'];
     for (let i = 0; i < 110; i += 1) {
       const piece = document.createElement('i');
@@ -77,23 +76,24 @@
       }
 
       const subscribers = Math.max(0, Math.floor(Number(channel.subscribers)));
-      const nextMilestone = subscribers < FIRST_MILESTONE ? FIRST_MILESTONE : GOAL;
-      const remaining = Math.max(0, nextMilestone - subscribers);
-      const percent = Math.min(100, (subscribers / GOAL) * 100);
+      const highestMilestoneReached = Math.floor(subscribers / MILESTONE_STEP) * MILESTONE_STEP;
+      const nextMilestone = highestMilestoneReached + MILESTONE_STEP;
+      const remaining = nextMilestone - subscribers;
+      const progressWithinMilestone = ((subscribers - highestMilestoneReached) / MILESTONE_STEP) * 100;
 
       countEl.textContent = number(subscribers);
-      remainingEl.textContent = remaining > 0
-        ? number(remaining) + ' more to reach ' + number(nextMilestone)
-        : '5,000 milestone reached — thank you!';
+      remainingEl.textContent = number(remaining) + ' more to reach ' + number(nextMilestone);
       if (milestoneEl) milestoneEl.textContent = number(nextMilestone);
-      if (milestoneLabelEl) milestoneLabelEl.textContent = subscribers < FIRST_MILESTONE
-        ? 'NEXT MILESTONE'
-        : 'NEXT BIG GOAL';
-      progressEl.style.width = percent.toFixed(2) + '%';
-      captionEl.textContent = percent.toFixed(1) + '% of the 5,000-subscriber goal';
-      if (trackEl) trackEl.setAttribute('aria-valuenow', String(Math.min(GOAL, subscribers)));
+      if (milestoneLabelEl) milestoneLabelEl.textContent = 'NEXT MILESTONE';
+      progressEl.style.width = progressWithinMilestone.toFixed(2) + '%';
+      captionEl.textContent = progressWithinMilestone.toFixed(1) + '% toward the next ' + number(MILESTONE_STEP) + ' subscribers';
+      if (trackEl) {
+        trackEl.setAttribute('aria-valuemax', String(MILESTONE_STEP));
+        trackEl.setAttribute('aria-valuenow', String(subscribers - highestMilestoneReached));
+        trackEl.setAttribute('aria-label', 'Progress toward ' + number(nextMilestone) + ' subscribers');
+      }
 
-      if (subscribers >= FIRST_MILESTONE) celebrateFirstMilestone();
+      if (highestMilestoneReached >= MILESTONE_STEP) celebrateMilestone(highestMilestoneReached);
 
       const updatedAt = data.updatedAt ? new Date(data.updatedAt) : null;
       const updatedLabel = updatedAt && !Number.isNaN(updatedAt.getTime())
@@ -108,7 +108,7 @@
       countEl.textContent = 'Count unavailable';
       remainingEl.textContent = 'The latest YouTube count could not be loaded.';
       progressEl.style.width = '0%';
-      captionEl.textContent = 'Goal: 5,000 subscribers';
+      captionEl.textContent = 'Milestones every 1,000 subscribers';
       if (updatedEl) updatedEl.textContent = 'Live count temporarily unavailable. Please check back soon.';
       if (trackEl) trackEl.setAttribute('aria-valuenow', '0');
       console.warn('CrowRules TV subscriber counter:', error);
