@@ -1,0 +1,302 @@
+(() => {
+  "use strict";
+  const db = window.TACOMA_SUPABASE;
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const split = value => String(value || "").split(",").map(x => x.trim()).filter(Boolean).slice(0,30);
+  const safeUrl = value => { try { const u = new URL(value); return /^https?:$/.test(u.protocol) ? u.href : ""; } catch (_) { return ""; } };
+  const login = () => { location.href = "membership.html?mode=login&next=" + encodeURIComponent(location.pathname + location.search); };
+  let user = null, isAdmin = false, orgs = [], volunteerOpps = [], regionalOpps = [], needs = [], impacts = [];
+  let bookmarks = new Set(), profile = null, savedSearches = [], alerts = [], managedOrgIds = [];
+
+  if (!db) { $("market-auth").textContent = "Marketplace connection is unavailable. Please refresh the page."; return; }
+  const say = (id, message, state) => { const el=$(id); if(!el)return; el.textContent=message; if(state)el.dataset.state=state; };
+  const empty = (id, message) => { const el=$(id); if(el)el.innerHTML='<div class="market-empty">'+esc(message)+'</div>'; };
+  const signInPrompt = () => { if(!user){ login(); return false; } return true; };
+  const categoryLabel = value => ({food:"Food access",housing:"Housing",health:"Health",education:"Education",youth:"Youth",employment:"Employment",transportation:"Transportation",environment:"Environment",arts_culture:"Arts & culture",other:"Other",volunteer:"Volunteer",donation:"Donations",event:"Events",partnership:"Partnerships",resource:"Resources"}[value] || String(value || "Community"));
+  const orgName = id => orgs.find(x=>x.id===id)?.name || "Verified community partner";
+  const regionOf = item => item.service_area || item.location || "";
+  const typeOf = item => item._type || "opportunity";
+  const searchText = item => [item.title,item.description,item.location,item.service_area,item.category,item.opportunity_type,item.organization,(item.skills||[]).join(" "),orgName(item.organization_id)].join(" ").toLowerCase();
+  const matchesFilters = item => {
+    const q=$("search").value.trim().toLowerCase(), region=$("region").value.toLowerCase(), category=$("category").value;
+    return (!q || searchText(item).includes(q))
+      && (!region || regionOf(item).toLowerCase().includes(region))
+      && (!category || item._category===category || item.category===category || item.opportunity_type===category);
+  };
+  function card(title, sub, desc, meta, actions, kind) {
+    return '<article class="market-card '+(kind||"")+'"><span class="market-chip">'+esc(meta||"Community listing")+'</span><h3>'+esc(title)+'</h3><p><b>'+esc(sub||"")+'</b></p><p class="market-detail">'+esc(desc||"")+'</p>'+(actions||"")+'</article>';
+  }
+  function bookmarkButton(type,id) {
+    if(!user)return "";
+    const key=type+":"+id, saved=bookmarks.has(key);
+    return '<button class="market-save" type="button" data-save-type="'+esc(type)+'" data-save-id="'+esc(id)+'" aria-pressed="'+saved+'">'+(saved?"★ SAVED":"☆ SAVE FOR LATER")+'</button>';
+  }
+  function bindBookmarks(root=document) {
+    root.querySelectorAll("[data-save-type]").forEach(button=>button.addEventListener("click",()=>toggleBookmark(button.dataset.saveType,button.dataset.saveId)));
+  }
+  async function toggleBookmark(type,id) {
+    if(!signInPrompt())return;
+    const key=type+":"+id;
+    if(bookmarks.has(key)) {
+      const {error}=await db.from("marketplace_bookmarks").delete().eq("user_id",user.id).eq("item_type",type).eq("item_id",id);
+      if(error){alert(error.message);return;} bookmarks.delete(key);
+    } else {
+      const {error}=await db.from("marketplace_bookmarks").insert({user_id:user.id,item_type:type,item_id:id});
+      if(error && error.code!=="23505"){alert(error.message);return;} bookmarks.add(key);
+    }
+    render();
+  }
+  function render() {
+    const discovery=[];
+    volunteerOpps.forEach(x=>discovery.push({...x,_type:"volunteer",_category:"volunteer"}));
+    regionalOpps.forEach(x=>discovery.push({...x,_type:"regional",_category:x.opportunity_type||"other"}));
+    needs.forEach(x=>discovery.push({...x,_type:"need",_category:x.category}));
+    impacts.forEach(x=>discovery.push({...x,_type:"impact",_category:"impact"}));
+    orgs.forEach(x=>discovery.push({...x,_type:"organization",_category:x.organization_type}));
+    const filtered=discovery.filter(matchesFilters);
+    $("discover-list").innerHTML=filtered.map(x=>{
+      const actions=x._type==="volunteer"
+        ? (user?'<button class="market-btn primary" data-apply="'+esc(x.id)+'">APPLY TO HELP</button>':'<button class="market-btn" data-login> SIGN IN TO APPLY </button>')
+        : x._type==="regional"
+          ? (safeUrl(x.application_url)?'<a class="market-btn primary" href="'+esc(safeUrl(x.application_url))+'" target="_blank" rel="noopener">VIEW OPPORTUNITY ↗</a>':'<span class="market-chip">CONTACT THE LISTING ORGANIZATION</span>')
+          : x._type==="need"
+            ? (user?'<button class="market-btn primary" data-respond="'+esc(x.id)+'">OFFER TO HELP</button>':'<button class="market-btn" data-login>SIGN IN TO RESPOND</button>')
+            : x._type==="impact" ? '<a class="market-btn" href="community-impact.html">EXPLORE IMPACT</a>'
+            : (safeUrl(x.website_url)?'<a class="market-btn" href="'+esc(safeUrl(x.website_url))+'" target="_blank" rel="noopener">ORGANIZATION WEBSITE ↗</a>':"");
+      const sub=x._type==="volunteer"||x._type==="regional"?orgName(x.organization_id):x._type==="need"?regionOf(x):x._type==="organization"?x.service_area:x.service_area;
+      const meta=x._type==="volunteer"?"Volunteer opportunity":x._type==="regional"?categoryLabel(x.opportunity_type):x._type==="need"?"Community need":x._type==="impact"?"Published impact report":categoryLabel(x.organization_type);
+      const desc=x._type==="impact"?x.summary:x.description;
+      const type=x._type==="need"?"need":x._type==="organization"?"organization":x._type==="impact"?"project":"opportunity";
+      return card(x.title||x.name,sub,desc,meta,actions+bookmarkButton(type,x.id),x._type);
+    }).join("")||'<div class="market-empty">No listings match these filters. Try another region or clear your search.</div>';
+    $("needs-list").innerHTML=needs.filter(matchesFilters).map(x=>card(x.title,regionOf(x),x.description,categoryLabel(x.category)+" · "+String(x.urgency||"normal").toUpperCase(),(user?'<button class="market-btn primary" data-respond="'+esc(x.id)+'">I CAN HELP</button>':'<button class="market-btn" data-login>SIGN IN TO RESPOND</button>')+bookmarkButton("need",x.id))).join("")||'<div class="market-empty">No verified community needs match these filters yet.</div>';
+    $("projects-list").innerHTML=impacts.filter(matchesFilters).map(x=>card(x.title,x.service_area,x.summary,"Published impact · "+x.reporting_year,'<a class="market-btn" href="community-impact.html">VIEW IMPACT REPORT</a>'+bookmarkButton("project",x.id))).join("")||'<div class="market-empty">No public impact reports have been published yet.</div>';
+    $("partners-list").innerHTML=orgs.filter(matchesFilters).map(x=>card(x.name,x.service_area,x.description,categoryLabel(x.organization_type),safeUrl(x.website_url)?'<a class="market-btn" href="'+esc(safeUrl(x.website_url))+'" target="_blank" rel="noopener">VISIT WEBSITE ↗</a>':" "+bookmarkButton("organization",x.id))).join("")||'<div class="market-empty">No verified organizations match these filters.</div>';
+    $("k-orgs").textContent=orgs.length; $("k-opps").textContent=volunteerOpps.length+regionalOpps.length; $("k-needs").textContent=needs.length; $("k-projects").textContent=impacts.length;
+    $("discover-list").querySelectorAll("[data-apply]").forEach(b=>b.addEventListener("click",()=>applyOpportunity(b.dataset.apply)));
+    $("needs-list").querySelectorAll("[data-respond]").forEach(b=>b.addEventListener("click",()=>respondNeed(b.dataset.respond)));
+    $("discover-list").querySelectorAll("[data-respond]").forEach(b=>b.addEventListener("click",()=>respondNeed(b.dataset.respond)));
+    document.querySelectorAll("[data-login]").forEach(b=>b.addEventListener("click",login));
+    bindBookmarks();
+    renderSaved(); renderMatches();
+  }
+  async function applyOpportunity(id) {
+    if(!signInPrompt())return;
+    const message=prompt("Introduce yourself to the organizer and tell them how you would like to help (at least 10 characters):");
+    if(!message||message.trim().length<10)return;
+    const existing=await db.from("volunteer_signups").select("id").eq("opportunity_id",id).eq("user_id",user.id).maybeSingle();
+    if(existing.error){alert(existing.error.message);return;}
+    if(existing.data){alert("You have already applied. Open My Activity to review your application.");return;}
+    const {data,error}=await db.from("volunteer_signups").insert({opportunity_id:id,user_id:user.id,status:"applied"}).select("id").single();
+    if(error){alert(error.message);return;}
+    const note=await db.from("volunteer_opportunity_messages").insert({signup_id:data.id,sender_id:user.id,body:message.trim()});
+    alert(note.error?"Your application was submitted, but your message could not be sent. You can follow up through the Volunteer Center.":"Your application and private message were sent to the opportunity organizer.");
+    await loadMine();
+  }
+  async function respondNeed(id) {
+    if(!signInPrompt())return;
+    const message=prompt("Tell the coordinator how you can help (at least 10 characters):");
+    if(!message||message.trim().length<10)return;
+    const {error}=await db.from("regional_need_responses").insert({need_id:id,responder_id:user.id,message:message.trim(),status:"submitted"});
+    if(error){alert(error.code==="23505"?"You have already offered to help with this need.":error.message);return;}
+    alert("Your private offer to help was sent to the need coordinator.");
+    await loadMine();
+  }
+  function tab(name) {
+    document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));
+    document.querySelectorAll("[data-panel]").forEach(p=>p.classList.toggle("market-hidden",p.dataset.panel!==name));
+  }
+  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+  document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();tab(a.dataset.jump);document.querySelector('[data-panel="'+a.dataset.jump+'"]')?.scrollIntoView({behavior:"smooth",block:"start"});}));
+  ["search","region","category"].forEach(id=>$(id).addEventListener("input",render));
+  $("clear-filters").addEventListener("click",()=>{$("search").value="";$("region").value="";$("category").value="";render();});
+  $("search").insertAdjacentHTML("afterend",'<button class="market-btn market-save-search" id="save-current-search" type="button">SAVE THIS SEARCH + ALERT</button>');
+  $("save-current-search").addEventListener("click",saveCurrentSearch);
+
+  async function loadData() {
+    $("market-auth").textContent=user?"Signed in · You can apply, offer help, save listings and manage your profile.":"Browsing publicly · Sign in to apply, offer help, save listings or build a volunteer profile.";
+    const [o,v,r,n,i]=await Promise.all([
+      db.from("community_organizations").select("id,name,slug,organization_type,description,service_area,website_url,logo_url").eq("verification_status","verified").order("name").limit(250),
+      db.from("volunteer_opportunities").select("id,title,description,organization,location,starts_at,ends_at,skills,slots,status,organization_id,created_at").eq("status","open").eq("is_published",true).order("created_at",{ascending:false}).limit(250),
+      db.from("regional_opportunities").select("id,organization_id,title,description,opportunity_type,location,starts_at,ends_at,application_url,status,created_at").eq("status","published").order("created_at",{ascending:false}).limit(250),
+      db.from("regional_needs").select("id,organization_id,submitted_by,title,category,service_area,description,urgency,estimated_people_affected,skills,needed_by,status,created_at").eq("status","verified").order("created_at",{ascending:false}).limit(250),
+      db.from("public_regional_impact_reports").select("id,title,reporting_year,service_area,summary,projects_completed,tasks_completed,verified_service_hours,verified_outcomes,participating_organizations,status,published_at").eq("status","published").order("published_at",{ascending:false}).limit(100)
+    ]);
+    orgs=o.data||[]; volunteerOpps=v.data||[]; regionalOpps=r.data||[]; needs=n.data||[]; impacts=i.data||[];
+    [[o,"organizations"],[v,"volunteer opportunities"],[r,"regional opportunities"],[n,"community needs"],[i,"impact reports"]].forEach(([res,label])=>{if(res.error)console.warn("Marketplace "+label+":",res.error.message);});
+    const verifiedIds=new Set(orgs.map(x=>x.id));
+    volunteerOpps=volunteerOpps.filter(x=>verifiedIds.has(x.organization_id));
+    regionalOpps=regionalOpps.filter(x=>verifiedIds.has(x.organization_id));
+    needs=needs.filter(x=>verifiedIds.has(x.organization_id));
+    render();
+  }
+  async function loadAccess() {
+    if(!user){managedOrgIds=[];$("need-form").hidden=true;say("need-status","Sign in as an active organization owner, admin or coordinator to submit a regional need. Community members can offer help on verified needs.");return;}
+    const [m,a]=await Promise.all([
+      db.from("organization_members").select("organization_id,role,status").eq("user_id",user.id).eq("status","active"),
+      db.rpc("tn_is_admin")
+    ]);
+    managedOrgIds=(m.data||[]).filter(x=>["owner","admin","coordinator"].includes(x.role)).map(x=>x.organization_id);
+    isAdmin=a.data===true;
+    if(isAdmin)$("moderation-tab").classList.remove("market-hidden");
+    const choices=orgs.filter(x=>managedOrgIds.includes(x.id));
+    $("need-org").innerHTML='<option value="">Choose an organization</option>'+choices.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
+    $("need-org").required=true;
+    $("need-form").hidden=!choices.length;
+    say("need-status",choices.length?"Submit a need on behalf of one of your verified organizations. It will remain private until staff review.":"Only active owners, admins or coordinators of verified organizations can submit a regional need here. Community members can still offer help on published needs.");
+  }
+  $("need-form").addEventListener("submit",async e=>{
+    e.preventDefault();if(!signInPrompt())return;
+    const f=e.currentTarget, orgId=f.elements.organization_id.value;
+    if(!managedOrgIds.includes(orgId)){say("need-status","Choose an organization you are authorized to manage.","error");return;}
+    const count=f.elements.quantity.value?Number(f.elements.quantity.value):null;
+    const payload={organization_id:orgId,submitted_by:user.id,title:f.elements.title.value.trim(),category:f.elements.category.value,service_area:f.elements.region.value,description:f.elements.description.value.trim(),urgency:f.elements.urgency.value,estimated_people_affected:count,skills:split(f.elements.skills.value),needed_by:f.elements.needed_by.value||null,status:"submitted"};
+    const {error}=await db.from("regional_needs").insert(payload);
+    say("need-status",error?error.message:"Your need was submitted for staff review. It will appear publicly after verification.",error?"error":"success");
+    if(!error){f.reset();await loadMine();}
+  });
+
+  async function loadProfile() {
+    if(!user){empty("profile-status","Sign in to create a private volunteer profile.");return;}
+    const {data,error}=await db.from("marketplace_volunteer_profiles").select("*").eq("user_id",user.id).maybeSingle();
+    if(error){say("profile-status",error.message,"error");return;}
+    profile=data||{skills:[],interests:[],preferred_regions:[]};
+    const f=$("volunteer-profile-form");
+    ["display_name","bio","availability"].forEach(k=>{if(f.elements[k])f.elements[k].value=profile[k]||"";});
+    f.elements.skills.value=(profile.skills||[]).join(", ");
+    f.elements.interests.value=(profile.interests||[]).join(", ");
+    f.elements.regions.value=(profile.preferred_regions||[]).join(", ");
+  }
+  $("volunteer-profile-form").addEventListener("submit",async e=>{
+    e.preventDefault();if(!signInPrompt())return;
+    const f=e.currentTarget,payload={user_id:user.id,display_name:f.elements.display_name.value.trim()||null,bio:f.elements.bio.value.trim(),skills:split(f.elements.skills.value),interests:split(f.elements.interests.value),preferred_regions:split(f.elements.regions.value),availability:f.elements.availability.value.trim(),updated_at:new Date().toISOString()};
+    const {error}=await db.from("marketplace_volunteer_profiles").upsert(payload,{onConflict:"user_id"});
+    say("profile-status",error?error.message:"Your private volunteer profile has been saved.",error?"error":"success");
+    if(!error){profile=payload;renderMatches();}
+  });
+  function score(item) {
+    if(!profile)return 0;
+    const words=[...(profile.skills||[]),...(profile.interests||[])].map(x=>x.toLowerCase());
+    const hay=searchText(item);
+    let n=words.filter(w=>w&&hay.includes(w)).length*3;
+    const region=regionOf(item).toLowerCase();
+    n+=(profile.preferred_regions||[]).filter(x=>region.includes(x.toLowerCase())).length*2;
+    return n;
+  }
+  function renderMatches() {
+    if(!user){empty("match-list","Sign in and create a volunteer profile to receive recommendations.");return;}
+    if(!profile||(!(profile.skills||[]).length&&!(profile.interests||[]).length&&!(profile.preferred_regions||[]).length)){empty("match-list","Add skills, causes or preferred regions to your private profile to unlock recommendations.");return;}
+    const items=[...volunteerOpps.map(x=>({...x,_type:"volunteer"})),...regionalOpps.map(x=>({...x,_type:"regional"})),...needs.map(x=>({...x,_type:"need"}))]
+      .map(x=>({...x,_score:score(x)})).filter(x=>x._score>0).sort((a,b)=>b._score-a._score).slice(0,12);
+    $("match-list").innerHTML=items.map(x=>card(x.title,x._type==="need"?regionOf(x):orgName(x.organization_id),x.description,"MATCH SCORE "+x._score,(x._type==="need"?'<button class="market-btn primary" data-respond="'+esc(x.id)+'">OFFER TO HELP</button>':x._type==="volunteer"?'<button class="market-btn primary" data-apply="'+esc(x.id)+'">APPLY TO HELP</button>':"")+bookmarkButton(x._type==="need"?"need":"opportunity",x.id))).join("")||'<div class="market-empty">No strong matches yet. Broaden your profile or check back when new listings are posted.</div>';
+    $("match-list").querySelectorAll("[data-apply]").forEach(b=>b.addEventListener("click",()=>applyOpportunity(b.dataset.apply)));
+    $("match-list").querySelectorAll("[data-respond]").forEach(b=>b.addEventListener("click",()=>respondNeed(b.dataset.respond)));
+    bindBookmarks($("match-list"));
+  }
+  async function loadBookmarks() {
+    if(!user){bookmarks.clear();renderSaved();return;}
+    const {data,error}=await db.from("marketplace_bookmarks").select("item_type,item_id").eq("user_id",user.id);
+    if(error){console.warn(error.message);return;}
+    bookmarks=new Set((data||[]).map(x=>x.item_type+":"+x.item_id));
+  }
+  function renderSaved() {
+    if(!user){empty("saved-list","Sign in to keep a private list of opportunities, needs, organizations and impact reports.");return;}
+    const items=[];
+    for(const [type,id] of bookmarks){
+      const x=type==="need"?needs.find(v=>v.id===id):type==="organization"?orgs.find(v=>v.id===id):type==="project"?impacts.find(v=>v.id===id):[...volunteerOpps,...regionalOpps].find(v=>v.id===id);
+      if(x)items.push({type,id,x});
+    }
+    $("saved-list").innerHTML=items.map(({type,id,x})=>card(x.title||x.name,type==="need"?regionOf(x):type==="organization"?x.service_area:orgName(x.organization_id),x.description||x.summary,type==="need"?"Community need":type==="organization"?"Organization":type==="project"?"Impact report":"Opportunity",'<button class="market-btn" data-unsave="'+type+'" data-unsave-id="'+esc(id)+'">REMOVE FROM SAVED</button>')).join("")||'<div class="market-empty">Nothing saved yet. Use ☆ SAVE FOR LATER on a listing.</div>';
+    $("saved-list").querySelectorAll("[data-unsave]").forEach(b=>b.addEventListener("click",()=>toggleBookmark(b.dataset.unsave,b.dataset.unsaveId)));
+  }
+  async function loadMine() {
+    if(!user){empty("my-needs","Sign in to view your organization submissions.");empty("my-apps","Sign in to view your volunteer applications.");empty("my-responses","Sign in to view your offers to help.");return;}
+    const [n,a,r]=await Promise.all([
+      db.from("regional_needs").select("id,title,status,created_at").eq("submitted_by",user.id).order("created_at",{ascending:false}),
+      db.from("volunteer_signups").select("id,opportunity_id,status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}),
+      db.from("regional_need_responses").select("id,need_id,message,status,created_at").eq("responder_id",user.id).order("created_at",{ascending:false})
+    ]);
+    const ownNeeds=n.data||[], apps=a.data||[], responses=r.data||[];
+    $("my-needs").innerHTML=ownNeeds.map(x=>'<div class="market-row"><span>'+esc(x.title)+'</span><b>'+esc(x.status)+'</b></div>').join("")||"No organization needs submitted.";
+    const titles=new Map([...volunteerOpps,...regionalOpps].map(x=>[x.id,x.title]));
+    $("my-apps").innerHTML=apps.map(x=>'<div class="market-row"><span>'+esc(titles.get(x.opportunity_id)||"Volunteer opportunity")+'</span><b>'+esc(x.status)+'</b></div>').join("")||"No volunteer applications yet.";
+    const needTitles=new Map(needs.map(x=>[x.id,x.title])); 
+    let html=responses.map(x=>'<div class="market-row"><span>'+esc(needTitles.get(x.need_id)||"Community need")+' · '+esc(x.message)+'</span><b>'+esc(x.status)+'</b></div>').join("");
+    if(ownNeeds.length){
+      const rr=await db.from("regional_need_responses").select("id,need_id,responder_id,message,status,created_at").in("need_id",ownNeeds.map(x=>x.id));
+      if(!rr.error)html+=(rr.data||[]).map(x=>'<div class="market-row"><span>Offer on '+esc(ownNeeds.find(n=>n.id===x.need_id)?.title||"your need")+' · '+esc(x.message)+'</span><b>'+esc(x.status)+'</b>'+(x.status==="submitted"?' <button class="market-btn primary" data-decision="accepted" data-response="'+esc(x.id)+'">ACCEPT</button> <button class="market-btn" data-decision="declined" data-response="'+esc(x.id)+'">DECLINE</button>':"")+'</div>').join("");
+    }
+    $("my-responses").innerHTML=html||"No offers or responses yet.";
+    $("my-responses").querySelectorAll("[data-response]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await db.from("regional_need_responses").update({status:b.dataset.decision}).eq("id",b.dataset.response);if(error)alert(error.message);else loadMine();}));
+  }
+  function matchesSearch(item,search) {
+    const hay=searchText(item);
+    return (!search.query||hay.includes(search.query.toLowerCase()))
+      && (!(search.regions||[]).length||(search.regions||[]).some(r=>regionOf(item).toLowerCase().includes(r.toLowerCase())))
+      && (!(search.categories||[]).length||(search.categories||[]).includes(item.category)|| (search.categories||[]).includes(item.opportunity_type))
+      && (!(search.skills||[]).length||(search.skills||[]).some(s=>(item.skills||[]).some(x=>x.toLowerCase().includes(s.toLowerCase()))));
+  }
+  async function saveCurrentSearch() {
+    if(!signInPrompt())return;
+    const query=$("search").value.trim(),region=$("region").value,category=$("category").value;
+    const label=[query,region,categoryLabel(category)].filter(Boolean).join(" · ").slice(0,100)||"My marketplace search";
+    const {error}=await db.from("marketplace_saved_searches").insert({user_id:user.id,label,query,regions:region?[region]:[],categories:category?[category]:[],skills:profile?.skills||[],alert_enabled:true,last_checked_at:new Date().toISOString()});
+    if(error){alert(error.message);return;} await loadVolunteerTools();tab("searches");
+  }
+  async function loadVolunteerTools() {
+    if(!user){savedSearches=[];alerts=[];renderSearches();renderAlerts();return;}
+    const [s,a]=await Promise.all([
+      db.from("marketplace_saved_searches").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),
+      db.from("marketplace_match_alerts").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100)
+    ]);
+    savedSearches=s.data||[];alerts=a.data||[];
+    await checkSavedSearchAlerts();
+    const fresh=await db.from("marketplace_match_alerts").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100);
+    alerts=fresh.data||alerts;
+    renderSearches();renderAlerts();
+  }
+  async function checkSavedSearchAlerts() {
+    const current=[...volunteerOpps.map(x=>({...x,_type:"opportunity"})),...regionalOpps.map(x=>({...x,_type:"opportunity"})),...needs.map(x=>({...x,_type:"need"}))];
+    for(const s of savedSearches.filter(x=>x.alert_enabled)){
+      const since=new Date(s.last_checked_at).getTime();
+      const fresh=current.filter(x=>new Date(x.created_at||0).getTime()>since&&matchesSearch(x,s));
+      if(fresh.length){
+        const rows=fresh.map(x=>({user_id:user.id,search_id:s.id,item_type:x._type,item_id:x.id,item_title:x.title,item_region:regionOf(x)}));
+        const {error}=await db.from("marketplace_match_alerts").upsert(rows,{onConflict:"user_id,search_id,item_type,item_id",ignoreDuplicates:true});
+        if(error)console.warn("Marketplace alert:",error.message);
+      }
+      await db.from("marketplace_saved_searches").update({last_checked_at:new Date().toISOString()}).eq("id",s.id).eq("user_id",user.id);
+    }
+  }
+  function renderSearches() {
+    if(!user){empty("saved-search-list","Sign in to save searches and enable in-app alerts.");return;}
+    $("saved-search-list").innerHTML=savedSearches.map(s=>'<article class="market-alert-card"><strong>'+esc(s.label)+'</strong><p class="market-muted">'+esc([s.query,...(s.regions||[]),...(s.categories||[]).map(categoryLabel)].filter(Boolean).join(" · ")||"All listings")+'</p><div class="market-row"><label><input type="checkbox" data-search-toggle="'+esc(s.id)+'" '+(s.alert_enabled?"checked":"")+'> In-app alerts enabled</label><button class="market-btn" data-search-delete="'+esc(s.id)+'">DELETE</button></div></article>').join("")||'<div class="market-empty">No saved searches yet. Apply filters and select “Save this search + alert”.</div>';
+    $("saved-search-list").querySelectorAll("[data-search-toggle]").forEach(b=>b.addEventListener("change",async()=>{const {error}=await db.from("marketplace_saved_searches").update({alert_enabled:b.checked}).eq("id",b.dataset.searchToggle).eq("user_id",user.id);if(error)alert(error.message);}));
+    $("saved-search-list").querySelectorAll("[data-search-delete]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await db.from("marketplace_saved_searches").delete().eq("id",b.dataset.searchDelete).eq("user_id",user.id);if(error)alert(error.message);else await loadVolunteerTools();}));
+  }
+  function renderAlerts() {
+    if(!user){empty("match-alert-list","Sign in to view your private match alerts.");$("alert-count").textContent="";return;}
+    $("alert-count").textContent=alerts.length?"("+alerts.length+")":"";
+    $("match-alert-list").innerHTML=alerts.map(a=>'<article class="market-alert-card"><strong>'+esc(a.item_title)+'</strong><p class="market-muted">'+esc(a.item_type==="need"?"Community need":"Opportunity")+' · '+esc(a.item_region)+' · Saved search: '+esc(savedSearches.find(s=>s.id===a.search_id)?.label||"Saved search")+'</p></article>').join("")||'<div class="market-empty">No new match alerts yet. Save a search and check back when new listings are published.</div>';
+  }
+  async function loadQueue() {
+    if(!isAdmin){empty("review-queue","Staff review is available to authorized administrators.");return;}
+    const {data,error}=await db.from("regional_needs").select("id,title,category,service_area,description,urgency,created_at").in("status",["submitted","needs_review"]).order("created_at",{ascending:true});
+    if(error){empty("review-queue",error.message);return;}
+    $("review-queue").innerHTML=(data||[]).map(x=>'<article class="market-card"><h3>'+esc(x.title)+'</h3><p>'+esc(regionOf(x))+' · '+esc(categoryLabel(x.category))+' · '+esc(x.urgency)+'</p><p>'+esc(x.description)+'</p><div class="market-row"><button class="market-btn primary" data-review="verified" data-id="'+esc(x.id)+'">VERIFY & PUBLISH</button><button class="market-btn" data-review="rejected" data-id="'+esc(x.id)+'">REJECT</button></div></article>').join("")||'<div class="market-empty">No regional needs are waiting for review.</div>';
+    $("review-queue").querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await db.from("regional_needs").update({status:b.dataset.review,reviewed_by:user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",b.dataset.id);if(error)alert(error.message);else{await loadData();await loadQueue();}}));
+  }
+  async function load() {
+    try {
+      const {data,error}=await db.auth.getUser();if(error)throw error;user=data.user||null;
+      await loadData();
+      await loadAccess();
+      if(user){await loadBookmarks();await loadProfile();await loadMine();await loadVolunteerTools();}else{profile=null;await loadBookmarks();await loadProfile();await loadMine();await loadVolunteerTools();}
+      if(isAdmin)await loadQueue();else empty("review-queue","Staff review is available to authorized administrators.");
+      render();
+    } catch(error) { console.error("Service Marketplace:",error); say("market-auth","The marketplace could not finish loading. Refresh the page or sign in again.","error"); }
+  }
+  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;setTimeout(load,0);});
+  load();
+})();
