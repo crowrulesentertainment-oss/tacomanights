@@ -1673,25 +1673,41 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();roo
 <script src="assets/js/supabase-client.js"></script>
 
 <script>
-/* Live aggregate fan counts for each recurring Tacoma Nights feature. */
+/* Live fan counts and automatic popularity ranking for the five recurring features. */
 (()=> {
   const keys=['peoples-perspective','teenager-perspective','cool-perspective','weekly-lineup','forecast-of-the-week'];
-  const nodes=new Map(keys.map(key=>[key,document.querySelector('[data-segment-fans="'+key+'"]')]));
+  const grid=document.querySelector('.segment-grid');
+  const cards=new Map(keys.map(key=>[key,grid?.querySelector('[data-segment-fans="'+key+'"]')?.closest('.segment-card')]).filter(([,card])=>card));
+  const counts=new Map(keys.map(key=>[key,0]));
   const paint=(key,value)=>{
-    const node=nodes.get(key); if(!node)return;
+    const node=grid?.querySelector('[data-segment-fans="'+key+'"]'); if(!node)return;
+    const count=Number(value);
+    counts.set(key,Number.isFinite(count)?count:0);
     const target=node.querySelector('.fan-count-value');
-    if(target)target.textContent=Number.isFinite(Number(value))?Number(value).toLocaleString('en-US'):'—';
+    if(target)target.textContent=Number.isFinite(count)?count.toLocaleString('en-US'):'—';
   };
-  const paintUnavailable=()=>keys.forEach(key=>{const node=nodes.get(key);if(node){const target=node.querySelector('.fan-count-value');if(target)target.textContent='—';node.setAttribute('title','Live fan count is temporarily unavailable');}});
+  const reorder=()=>{
+    if(!grid)return;
+    const ranked=[...cards.entries()].sort((a,b)=>{
+      const difference=(counts.get(b[0])||0)-(counts.get(a[0])||0);
+      return difference||keys.indexOf(a[0])-keys.indexOf(b[0]);
+    });
+    ranked.forEach(([,card])=>grid.appendChild(card));
+  };
+  const paintUnavailable=()=>keys.forEach(key=>{const node=grid?.querySelector('[data-segment-fans="'+key+'"]');if(node){const target=node.querySelector('.fan-count-value');if(target)target.textContent='—';node.setAttribute('title','Live fan count is temporarily unavailable');}});
   const client=window.TACOMA_SUPABASE;
   if(!client||typeof client.from!=='function'){paintUnavailable();return;}
+  let request=0;
   const load=async()=>{
+    const current=++request;
     try{
       const {data,error}=await client.from('tn_segment_fan_counts').select('segment_key,fan_count').in('segment_key',keys);
       if(error)throw error;
+      if(current!==request)return;
       keys.forEach(key=>paint(key,0));
-      (data||[]).forEach(row=>{if(nodes.has(row.segment_key))paint(row.segment_key,row.fan_count)});
-    }catch(error){console.warn('Homepage segment fan counts unavailable:',error);paintUnavailable();}
+      (data||[]).forEach(row=>{if(cards.has(row.segment_key))paint(row.segment_key,row.fan_count)});
+      reorder();
+    }catch(error){if(current===request){console.warn('Homepage segment fan counts unavailable:',error);paintUnavailable();}}
   };
   load();
   if(typeof client.channel==='function'){
@@ -1699,8 +1715,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();roo
       .on('postgres_changes',{event:'*',schema:'public',table:'tn_segment_fans'},load)
       .subscribe();
   }
-})();
-</script>
+})();</script>
 
 
 <script src="assets/js/youtube-subscribers.js" defer></script>
