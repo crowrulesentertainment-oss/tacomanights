@@ -10,6 +10,7 @@ create index if not exists tn_partner_memberships_organization_id_idx
   on public.tn_partner_memberships(organization_id);
 
 drop policy if exists "Partners can update their own application" on public.tn_partner_memberships;
+drop policy if exists "Partners can update their pending application" on public.tn_partner_memberships;
 create policy "Partners can update their pending application"
 on public.tn_partner_memberships for update to authenticated
 using (auth.uid() = user_id and application_status = 'pending')
