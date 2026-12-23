@@ -1632,7 +1632,7 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
 <h2 id="member-goal-title">5,000 MEMBERS.<br>ONE 253 COMMUNITY.</h2>
 <p>We're building a community where people across Tacoma, Pierce County and the South Sound can connect, share perspectives and help shape the stories we tell. Become part of the Tacoma Nights membership community.</p>
 <div class="member-goal-track" id="memberGoalBar" role="progressbar" aria-label="Progress toward 5,000 registered Tacoma Nights members" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="7"><span id="memberGoalFill"></span></div>
-<div class="member-goal-meta"><span id="memberGoalProgress">7 of 5,000 members · 0.1%</span><span id="memberGoalRemaining">4,993 to go</span></div>
+<div class="member-goal-meta"><span id="memberGoalProgress">7 of 5,000 members · 0.14%</span><span id="memberGoalRemaining">4,993 to go</span></div>
 <div class="member-goal-actions"><a class="btn" href="membership.html">Become a member ↗</a><a class="btn ghost" href="community.html">Explore the community</a></div>
 <p class="member-goal-status" id="memberGoalUpdated" role="status" aria-live="polite">Loading the latest registered-member total…</p>
 </div>
@@ -1706,7 +1706,7 @@ try{
  $("memberGoalFill").style.width=pct+"%";
  $("memberGoalBar").setAttribute("aria-valuenow",String(Math.min(goal,count)));
  $("memberGoalBar").setAttribute("aria-valuetext",count.toLocaleString("en-US")+" of "+goal.toLocaleString("en-US")+" active registered members");
- $("memberGoalProgress").textContent=count.toLocaleString("en-US")+" of 5,000 members · "+pct.toFixed(1)+"%";
+ $("memberGoalProgress").textContent=count.toLocaleString("en-US")+" of 5,000 members · "+pct.toFixed(2)+"%";
  $("memberGoalRemaining").textContent=Math.max(0,goal-count).toLocaleString("en-US")+" to go";
  $("memberGoalUpdated").textContent="Live membership total · refreshed "+new Date(data.updatedAt||Date.now()).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 }catch(error){console.warn("Tacoma Nights member goal unavailable:",error);$("memberGoalUpdated").textContent="Member total temporarily unavailable. The goal will retry automatically."}
