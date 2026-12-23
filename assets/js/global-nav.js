@@ -51,7 +51,8 @@
 
   function renderNavigation() {
     const home = `<a class="tn-home-link" href="${url('index.html')}" ${isCurrentPage('home.html') || isCurrentPage('index.html') ? 'aria-current="page"' : ''}>Home</a>`;
-    const menus = groups.map(([name, items]) => {
+    const orderedGroups = [...groups].sort(([a],[b]) => (String(a).trim().toLowerCase() === 'shop' ? 1 : 0) - (String(b).trim().toLowerCase() === 'shop' ? 1 : 0));
+    const menus = orderedGroups.map(([name, items]) => {
       if (String(name).toLowerCase() === 'shop' && items.length === 1) {
         const [label, href] = items[0];
         return `<a class="tn-shop-link tn-get-involved" href="${url(href)}" ${isCurrentPage(href) ? 'aria-current="page"' : ''}>${label}</a>`;
