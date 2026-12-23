@@ -109,7 +109,7 @@ async function init(){
  if(!db){showError("The secure partner dashboard could not connect to Tacoma Nights. Refresh the page and try again.");return;}
  try{
   const {data:{user},error}=await db.auth.getUser();if(error)throw error;
-  if(!user){location.replace("membership.html?mode=partner");return;}
+  if(!user){location.replace("membership.html?mode=partner&view=login");return;}
   const {data:application,error:appError}=await db.from("tn_partner_memberships").select("organization_name,partner_type,application_status,website_url,location,created_at").eq("user_id",user.id).maybeSingle();
   if(appError)throw appError;
   if(!application){showError("This sign-in is not connected to a Tacoma Nights partner account. Sign out and use your partner account, or create one from the Partner Directory.");$("partnerName").textContent="Partner account not found";$("partnerEmail").textContent=user.email||"";return;}
