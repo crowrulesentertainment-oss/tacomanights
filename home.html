@@ -668,11 +668,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:420px){.goal-layout{padding-top:25px}.goal-kicker{font-size:.55rem}.goal-actions .btn{width:100%}.goal-panel-top{align-items:flex-start;flex-direction:column;gap:8px}.goal-progress-meta{align-items:flex-start;flex-direction:column;gap:6px}}
 
 
-/* Slide 6 — official merchandise shop */
-.slide-shop:before{background-image:linear-gradient(105deg,#08090df2 0%,#11131bd9 42%,#08090d50 100%),url("https://upload.wikimedia.org/wikipedia/commons/7/7c/Tacoma_skyline_from_Thea_Foss_Waterway.jpg");background-position:center 48%;filter:saturate(.9) contrast(1.1)}
-.slide-shop:after{background:linear-gradient(90deg,#05060bf5 0%,#07090ddb 43%,#08090d50 100%),linear-gradient(0deg,#08090d 0%,transparent 42%,#08090d30 100%)}
+/* Slide 6 — Tacoma Nights shop with a Seattle Seahawks game-day visual */
+.slide-shop:before{background-image:linear-gradient(105deg,#050a12f5 0%,#071321d9 43%,#07132162 100%),url("https://static.clubs.nfl.com/image/upload/seahawks/knglbvxzzia1c79cqrkc.jpg");background-position:center 42%;filter:saturate(1.08) contrast(1.12)}
+.slide-shop:after{background:linear-gradient(90deg,#030811f7 0%,#061321e8 44%,#06132165 100%),linear-gradient(0deg,#08090d 0%,transparent 42%,#08090d30 100%)}
 .slide-shop h1{font-size:clamp(4.2rem,9vw,8.2rem)}
-.slide-shop h1 span{color:var(--gold)}
+.slide-shop h1 span{color:#69be28}
+.slide-shop .eyebrow{border-color:#69be2888;color:#b9e28c}
+.slide-shop .actions .btn:first-child{background:#002244;border-color:#69be28}
+.slide-shop .actions .btn:first-child:hover{background:#123d5d;border-color:#8bd94b}
+.seahawks-ribbon{display:inline-flex;align-items:center;gap:10px;margin:4px 0 8px;padding:9px 13px;border:1px solid #69be2880;background:linear-gradient(100deg,#002244eF,#071321eF);color:#fff;font-size:.62rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 26px #0007}
+.seahawks-ribbon b{color:#8bd94b}
+.seahawks-ribbon .jersey-mark{width:24px;height:26px;display:inline-grid;place-items:center;background:#69be28;color:#002244;font:900 .8rem "Barlow Condensed";clip-path:polygon(22% 0,39% 13%,61% 13%,78% 0,100% 20%,82% 39%,76% 31%,76% 100%,24% 100%,24% 31%,18% 39%,0 20%)}
+@media(max-width:700px){.slide-shop:before{background-position:62% center}.slide-shop:after{background:linear-gradient(90deg,#030811f5 0%,#061321e8 68%,#0613219c 100%),linear-gradient(0deg,#08090d 0%,transparent 42%)}.seahawks-ribbon{font-size:.55rem;letter-spacing:.1em}}
 </style>
 </head>
 <body>
@@ -1494,8 +1501,9 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
 </section><section class="hero-slide slide-shop" data-slide="6" aria-label="Slide 6 of 6: Support Tacoma Nights through the official shop">
 <div class="hero-copy"><div class="hero-copy-inner">
 <p class="eyebrow">Tacoma Nights · The official shop</p>
+<div class="seahawks-ribbon"><span class="jersey-mark">12</span><span>Seattle Seahawks <b>· Go Hawks</b> · 12s Strong</span></div>
 <h1>SHOW YOUR<br><span>SUPPORT.</span><br>REP THE 253.</h1>
-<p>Take a piece of Tacoma Nights with you. Explore official Tacoma Nights and CrowRules Entertainment merchandise, show your support, and help us keep building community stories, conversations and entertainment.</p>
+<p>Bring the game-day spirit to the 253. Celebrate Seattle Seahawks football, then explore official Tacoma Nights and CrowRules Entertainment merchandise and help keep local stories, conversations and entertainment growing.</p>
 <div class="actions"><a class="btn" href="shop.html">Explore the Shop ↗</a><a class="btn ghost" href="shop.html">Shop Official Merchandise</a></div>
 </div></div>
 <div class="wrap hero-foot"><span><strong>WEAR THE STORY.</strong> Support the community behind it.</span><span>Tacoma Nights · CrowRules Entertainment</span></div>
