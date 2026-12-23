@@ -128,26 +128,8 @@
     block.id = "seasonTwoTrailer";
     block.className = "season-two-trailer";
     block.style.cssText = "width:min(100%,1200px);margin:clamp(28px,5vw,56px) auto 0;padding:clamp(16px,3vw,30px);border:1px solid rgba(207,166,91,.28);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));box-shadow:0 24px 70px rgba(0,0,0,.28);";
-    const heading = document.createElement("div");
-    heading.style.cssText = "text-align:center;margin:0 auto 24px;width:100%;";
     const sectionHeading = section.querySelector(".section-head");
-    if (sectionHeading) {
-      sectionHeading.style.cssText += ";text-align:center!important;margin:0 auto!important;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;";
-      sectionHeading.querySelectorAll("h2,p").forEach(node => {
-        node.style.textAlign = "center";
-        node.style.marginLeft = "auto";
-        node.style.marginRight = "auto";
-      });
-      heading.append(sectionHeading);
-    } else {
-      const title = document.createElement("h3");
-      title.textContent = "Two Shows. One Community.";
-      title.style.cssText = "margin:0 auto;font-size:clamp(1.35rem,3vw,2.15rem);text-align:center;";
-      const description = document.createElement("p");
-      description.textContent = "Tacoma Nights and Back Deck Live.";
-      description.style.cssText = "margin:8px auto 0;text-align:center;";
-      heading.append(title,description);
-    }
+    if (sectionHeading) sectionHeading.remove();
     const grid = document.createElement("div");
     grid.style.cssText = "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);";
     const videos = [
@@ -182,7 +164,7 @@
     });
     const responsive = document.createElement("style");
     responsive.textContent = "@media(max-width:700px){#seasonTwoTrailer>div:last-child{grid-template-columns:1fr!important}}";
-    block.append(heading,grid,responsive);
+    block.append(grid,responsive);
     section.append(block);
   }
   async function loadSections() {
