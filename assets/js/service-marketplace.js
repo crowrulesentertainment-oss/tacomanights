@@ -98,7 +98,12 @@
     if(!signInPrompt())return;
     const message=prompt("Tell the coordinator how you can help (at least 10 characters):");
     if(!message||message.trim().length<10)return;
-    const {error}=await db.from("regional_need_responses").insert({need_id:id,responder_id:user.id,message:message.trim(),status:"submitted"});
+    const need=needs.find(x=>x.id===id);
+    const table=need? (need._source==="member"?"marketplace_need_submission_responses":"regional_need_responses") : "regional_need_responses";
+    const payload=need&&need._source==="member"
+      ? {submission_id:id,responder_id:user.id,message:message.trim(),status:"submitted"}
+      : {need_id:id,responder_id:user.id,message:message.trim(),status:"submitted"};
+    const {error}=await db.from(table).insert(payload);
     if(error){alert(error.code==="23505"?"You have already offered to help with this need.":error.message);return;}
     alert("Your private offer to help was sent to the need coordinator.");
     await loadMine();
@@ -116,24 +121,25 @@
 
   async function loadData() {
     $("market-auth").textContent=user?"Signed in · You can apply, offer help, save listings and manage your profile.":"Browsing publicly · Sign in to apply, offer help, save listings or build a volunteer profile.";
-    const [o,v,r,n,i]=await Promise.all([
+    const [o,v,r,n,s,i]=await Promise.all([
       db.from("community_organizations").select("id,name,slug,organization_type,description,service_area,website_url,logo_url").eq("verification_status","verified").order("name").limit(250),
       db.from("volunteer_opportunities").select("id,title,description,organization,location,starts_at,ends_at,skills,slots,status,organization_id,created_at").eq("status","open").eq("is_published",true).order("created_at",{ascending:false}).limit(250),
       db.from("regional_opportunities").select("id,organization_id,title,description,opportunity_type,location,starts_at,ends_at,application_url,status,created_at").eq("status","published").order("created_at",{ascending:false}).limit(250),
       db.from("regional_needs").select("id,organization_id,title,category,service_area,description,urgency,estimated_people_affected,skills,needed_by,status,created_at").eq("status","verified").order("created_at",{ascending:false}).limit(250),
+      db.from("marketplace_need_submissions").select("id,organization_id,title,category,service_area,description,urgency,estimated_people_affected,skills,needed_by,status,created_at").eq("status","published").order("created_at",{ascending:false}).limit(250),
       db.from("public_regional_impact_reports").select("id,title,reporting_year,service_area,summary,projects_completed,tasks_completed,verified_service_hours,verified_outcomes,participating_organizations,status,published_at").eq("status","published").order("published_at",{ascending:false}).limit(100)
     ]);
-    orgs=o.data||[]; volunteerOpps=v.data||[]; regionalOpps=r.data||[]; needs=n.data||[]; impacts=i.data||[];
-    [[o,"organizations"],[v,"volunteer opportunities"],[r,"regional opportunities"],[n,"community needs"],[i,"impact reports"]].forEach(([res,label])=>{if(res.error)console.warn("Marketplace "+label+":",res.error.message);});
+    orgs=o.data||[]; volunteerOpps=v.data||[]; regionalOpps=r.data||[]; needs=[...(n.data||[]).map(x=>({...x,_source:"regional"})),...(s.data||[]).map(x=>({...x,_source:"member"}))]; impacts=i.data||[];
+    [[o,"organizations"],[v,"volunteer opportunities"],[r,"regional opportunities"],[n,"regional needs"],[s,"community-submitted needs"],[i,"impact reports"]].forEach(([res,label])=>{if(res.error)console.warn("Marketplace "+label+":",res.error.message);});
     const verifiedIds=new Set(orgs.map(x=>x.id));
     volunteerOpps=volunteerOpps.filter(x=>verifiedIds.has(x.organization_id));
     regionalOpps=regionalOpps.filter(x=>verifiedIds.has(x.organization_id));
-    needs=needs.filter(x=>verifiedIds.has(x.organization_id));
+    needs=needs.filter(x=>!x.organization_id||verifiedIds.has(x.organization_id));
     render();
   }
   async function loadAccess() {
     isAdmin=false;
-    if(!user){managedOrgIds=[];$("need-form").hidden=true;say("need-status","Sign in as an active organization owner, admin or coordinator to submit a regional need. Community members can offer help on verified needs.");return;}
+    if(!user){managedOrgIds=[];$("need-form").hidden=true;say("need-status","Sign in to submit a community need for review or to offer help on a published listing.");return;}
     const [m,a]=await Promise.all([
       db.from("organization_members").select("organization_id,role,status").eq("user_id",user.id).eq("status","active"),
       db.rpc("tn_is_admin")
@@ -142,19 +148,22 @@
     isAdmin=a.data===true;
     if(isAdmin)$("moderation-tab").classList.remove("market-hidden");
     const choices=orgs.filter(x=>managedOrgIds.includes(x.id));
-    $("need-org").innerHTML='<option value="">Choose an organization</option>'+choices.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
-    $("need-org").required=true;
-    $("need-form").hidden=!choices.length;
-    say("need-status",choices.length?"Submit a need on behalf of one of your verified organizations. It will remain private until staff review.":"Only active owners, admins or coordinators of verified organizations can submit a regional need here. Community members can still offer help on published needs.");
+    $("need-org").innerHTML='<option value="">Personal / community submission</option>'+choices.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
+    $("need-org").required=false;
+    $("need-form").hidden=false;
+    say("need-status",choices.length?"Submit a community need for staff review, either personally or on behalf of a verified organization you manage.":"Submit a community need for staff review. Organization submissions are available to verified organization managers.");
   }
   $("need-form").addEventListener("submit",async e=>{
     e.preventDefault();if(!signInPrompt())return;
-    const f=e.currentTarget, orgId=f.elements.organization_id.value;
-    if(!managedOrgIds.includes(orgId)){say("need-status","Choose an organization you are authorized to manage.","error");return;}
+    const f=e.currentTarget, orgId=f.elements.organization_id.value||null;
+    if(orgId&&!managedOrgIds.includes(orgId)){say("need-status","Choose an organization you are authorized to manage, or submit as a community member.","error");return;}
     const count=f.elements.quantity.value?Number(f.elements.quantity.value):null;
-    const payload={organization_id:orgId,submitted_by:user.id,title:f.elements.title.value.trim(),category:f.elements.category.value,service_area:f.elements.region.value,description:f.elements.description.value.trim(),urgency:f.elements.urgency.value,estimated_people_affected:count,skills:split(f.elements.skills.value),needed_by:f.elements.needed_by.value||null,status:"submitted"};
-    const {error}=await db.from("regional_needs").insert(payload);
-    say("need-status",error?error.message:"Your need was submitted for staff review. It will appear publicly after verification.",error?"error":"success");
+    const common={title:f.elements.title.value.trim(),category:f.elements.category.value,service_area:f.elements.region.value,description:f.elements.description.value.trim(),urgency:f.elements.urgency.value,estimated_people_affected:count,skills:split(f.elements.skills.value),needed_by:f.elements.needed_by.value||null};
+    const result=orgId
+      ? await db.from("regional_needs").insert({...common,organization_id:orgId,submitted_by:user.id,status:"submitted"})
+      : await db.from("marketplace_need_submissions").insert({...common,organization_id:null,submitted_by:user.id,status:"pending"});
+    const error=result.error;
+    say("need-status",error?error.message:"Your need was submitted for staff review. It will appear publicly after approval.",error?"error":"success");
     if(!error){f.reset();await loadMine();}
   });
 
@@ -213,23 +222,31 @@
   }
   async function loadMine() {
     if(!user){empty("my-needs","Sign in to view your organization submissions.");empty("my-apps","Sign in to view your volunteer applications.");empty("my-responses","Sign in to view your offers to help.");return;}
-    const [n,a,r]=await Promise.all([
+    const [n,s,a,r,mr]=await Promise.all([
       db.from("regional_needs").select("id,title,status,created_at").eq("submitted_by",user.id).order("created_at",{ascending:false}),
+      db.from("marketplace_need_submissions").select("id,title,status,created_at").eq("status","pending").order("created_at",{ascending:false}),
       db.from("volunteer_signups").select("id,opportunity_id,status,created_at").eq("user_id",user.id).order("created_at",{ascending:false}),
-      db.from("regional_need_responses").select("id,need_id,message,status,created_at").eq("responder_id",user.id).order("created_at",{ascending:false})
+      db.from("regional_need_responses").select("id,need_id,message,status,created_at").eq("responder_id",user.id).order("created_at",{ascending:false}),
+      db.from("marketplace_need_submission_responses").select("id,submission_id,message,status,created_at").eq("responder_id",user.id).order("created_at",{ascending:false})
     ]);
-    const ownNeeds=n.data||[], apps=a.data||[], responses=r.data||[];
+    const ownNeeds=[...(n.data||[]),...(s.data||[])], apps=a.data||[], responses=[...(r.data||[]).map(x=>({...x,_responseType:"regional",_needId:x.need_id})),...(mr.data||[]).map(x=>({...x,_responseType:"member",_needId:x.submission_id}))];
     $("my-needs").innerHTML=ownNeeds.map(x=>'<div class="market-row"><span>'+esc(x.title)+'</span><b>'+esc(x.status)+'</b></div>').join("")||"No organization needs submitted.";
     const titles=new Map([...volunteerOpps,...regionalOpps].map(x=>[x.id,x.title]));
     $("my-apps").innerHTML=apps.map(x=>'<div class="market-row"><span>'+esc(titles.get(x.opportunity_id)||"Volunteer opportunity")+'</span><b>'+esc(x.status)+'</b></div>').join("")||"No volunteer applications yet.";
     const needTitles=new Map(needs.map(x=>[x.id,x.title])); 
-    let html=responses.map(x=>'<div class="market-row"><span>'+esc(needTitles.get(x.need_id)||"Community need")+' · '+esc(x.message)+'</span><b>'+esc(x.status)+'</b></div>').join("");
+    let html=responses.map(x=>'<div class="market-row"><span>'+esc(needTitles.get(x._needId)||"Community need")+' · '+esc(x.message)+'</span><b>'+esc(x.status)+'</b></div>').join("");
     if(ownNeeds.length){
-      const rr=await db.from("regional_need_responses").select("id,need_id,responder_id,message,status,created_at").in("need_id",ownNeeds.map(x=>x.id));
-      if(!rr.error)html+=(rr.data||[]).map(x=>'<div class="market-row"><span>Offer on '+esc(ownNeeds.find(n=>n.id===x.need_id)?.title||"your need")+' · '+esc(x.message)+'</span><b>'+esc(x.status)+'</b>'+(x.status==="submitted"?' <button class="market-btn primary" data-decision="accepted" data-response="'+esc(x.id)+'">ACCEPT</button> <button class="market-btn" data-decision="declined" data-response="'+esc(x.id)+'">DECLINE</button>':"")+'</div>').join("");
+      const regionalIds=(n.data||[]).map(x=>x.id);
+      const memberIds=(s.data||[]).map(x=>x.id);
+      const [rr,mr2]=await Promise.all([
+        regionalIds.length?db.from("regional_need_responses").select("id,need_id,responder_id,message,status,created_at").in("need_id",regionalIds):Promise.resolve({data:[],error:null}),
+        memberIds.length?db.from("marketplace_need_submission_responses").select("id,submission_id,responder_id,message,status,created_at").in("submission_id",memberIds):Promise.resolve({data:[],error:null})
+      ]);
+      const received=[...(rr.data||[]).map(x=>({...x,_responseType:"regional",_needId:x.need_id})),...(mr2.data||[]).map(x=>({...x,_responseType:"member",_needId:x.submission_id}))];
+      if(!rr.error&&!mr2.error)html+=received.map(x=>'<div class="market-row"><span>Offer on '+esc(ownNeeds.find(n=>n.id===x._needId)?.title||"your need")+' · '+esc(x.message)+'</span><b>'+esc(x.status)+'</b>'+(x.status==="submitted"?' <button class="market-btn primary" data-decision="accepted" data-response-type="'+x._responseType+'" data-response="'+esc(x.id)+'">ACCEPT</button> <button class="market-btn" data-decision="declined" data-response-type="'+x._responseType+'" data-response="'+esc(x.id)+'">DECLINE</button>':"")+'</div>').join("");
     }
     $("my-responses").innerHTML=html||"No offers or responses yet.";
-    $("my-responses").querySelectorAll("[data-response]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await db.from("regional_need_responses").update({status:b.dataset.decision}).eq("id",b.dataset.response);if(error)alert(error.message);else loadMine();}));
+    $("my-responses").querySelectorAll("[data-response]").forEach(b=>b.addEventListener("click",async()=>{const table=b.dataset.responseType==="member"?"marketplace_need_submission_responses":"regional_need_responses";const {error}=await db.from(table).update({status:b.dataset.decision}).eq("id",b.dataset.response);if(error)alert(error.message);else loadMine();}));
   }
   function matchesSearch(item,search) {
     const hay=searchText(item);
@@ -283,10 +300,20 @@
   }
   async function loadQueue() {
     if(!isAdmin){empty("review-queue","Staff review is available to authorized administrators.");return;}
-    const {data,error}=await db.from("regional_needs").select("id,title,category,service_area,description,urgency,created_at").in("status",["submitted","needs_review"]).order("created_at",{ascending:true});
-    if(error){empty("review-queue",error.message);return;}
-    $("review-queue").innerHTML=(data||[]).map(x=>'<article class="market-card"><h3>'+esc(x.title)+'</h3><p>'+esc(regionOf(x))+' · '+esc(categoryLabel(x.category))+' · '+esc(x.urgency)+'</p><p>'+esc(x.description)+'</p><div class="market-row"><button class="market-btn primary" data-review="verified" data-id="'+esc(x.id)+'">VERIFY & PUBLISH</button><button class="market-btn" data-review="rejected" data-id="'+esc(x.id)+'">REJECT</button></div></article>').join("")||'<div class="market-empty">No regional needs are waiting for review.</div>';
-    $("review-queue").querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",async()=>{const {error}=await db.from("regional_needs").update({status:b.dataset.review,reviewed_by:user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",b.dataset.id);if(error)alert(error.message);else{await loadData();await loadQueue();}}));
+    const [regional,community]=await Promise.all([
+      db.from("regional_needs").select("id,title,category,service_area,description,urgency,created_at").in("status",["submitted","needs_review"]).order("created_at",{ascending:true}),
+      db.from("marketplace_need_submissions").select("id,title,category,service_area,description,urgency,created_at").eq("status","pending").order("created_at",{ascending:true})
+    ]);
+    if(regional.error||community.error){empty("review-queue",regional.error?.message||community.error?.message);return;}
+    const rows=[...(regional.data||[]).map(x=>({...x,_source:"regional"})),...(community.data||[]).map(x=>({...x,_source:"member"}))];
+    $("review-queue").innerHTML=rows.map(x=>'<article class="market-card"><h3>'+esc(x.title)+'</h3><p>'+esc(regionOf(x))+' · '+esc(categoryLabel(x.category))+' · '+esc(x.urgency)+'</p><p>'+esc(x.description)+'</p><div class="market-row"><button class="market-btn primary" data-review="'+(x._source==="member"?"published":"verified")+'" data-source="'+x._source+'" data-id="'+esc(x.id)+'">VERIFY & PUBLISH</button><button class="market-btn" data-review="rejected" data-source="'+x._source+'" data-id="'+esc(x.id)+'">REJECT</button></div></article>').join("")||'<div class="market-empty">No community needs are waiting for review.</div>';
+    $("review-queue").querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",async()=>{
+      const now=new Date().toISOString();
+      const table=b.dataset.source==="member"?"marketplace_need_submissions":"regional_needs";
+      const payload=b.dataset.source==="member"?{status:b.dataset.review,reviewed_by:user.id,reviewed_at:now,updated_at:now}:{status:b.dataset.review,reviewed_by:user.id,reviewed_at:now,updated_at:now};
+      const {error}=await db.from(table).update(payload).eq("id",b.dataset.id);
+      if(error)alert(error.message);else{await loadData();await loadQueue();}
+    }));
   }
   async function load() {
     try {
