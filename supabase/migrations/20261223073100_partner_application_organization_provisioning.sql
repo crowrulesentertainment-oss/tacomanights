@@ -88,13 +88,13 @@ for each row execute function private.provision_partner_organization_after_appro
 -- awaiting verification. This helper deliberately does not grant marketplace access.
 create or replace function private.is_org_account_manager(p_org uuid)
 returns boolean language sql stable security definer set search_path = ''
-as $
+as $fn$
  select auth.uid() is not null and exists(
   select 1 from public.organization_members m
   where m.organization_id=p_org and m.user_id=(select auth.uid())
     and m.status='active' and m.role in ('owner','admin','coordinator')
  )
-$;
+$fn$;
 revoke all on function private.is_org_account_manager(uuid) from public,anon,authenticated;
 grant execute on function private.is_org_account_manager(uuid) to authenticated;
 
