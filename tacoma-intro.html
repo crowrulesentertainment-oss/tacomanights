@@ -128,7 +128,11 @@ h1{font-size:clamp(72px,12.2vw,196px);line-height:.72;letter-spacing:-.045em;tex
 #startSlate:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,#d9bd8610 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#d9bd8610 50%,transparent 50.2%);opacity:.5}
 .start-title{font-size:clamp(78px,13vw,190px);line-height:.7;letter-spacing:-.06em;text-shadow:0 0 70px #c52d4b50}
 .start-action{background:transparent;border-color:#d9bd8688;padding:16px 30px;letter-spacing:.38em}
-#musicState{display:none}
+#musicState{display:block;position:absolute;z-index:21;left:50%;bottom:clamp(24px,5vh,58px);transform:translateX(-50%);width:min(90vw,760px);text-align:center;color:#ffffffa8;font-size:clamp(9px,.75vw,12px);line-height:1.5;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+#startSlate.hide #musicState{opacity:0;transition:opacity .4s}
+#startButton:focus-visible{outline:2px solid var(--gold);outline-offset:7px}
+#startButton:disabled{opacity:.7;cursor:wait}
+
 #soundHint{display:none}
 @keyframes theatricalPush{0%{transform:scale(1.14) translate3d(0,1.2%,0);filter:saturate(.65) contrast(1.16) brightness(.68)}100%{transform:scale(1.28) translate3d(-1.4%,-.8%,0);filter:saturate(.82) contrast(1.2) brightness(.9)}}
 @media(max-aspect-ratio:4/3){#content{padding:8vw}h1{font-size:clamp(58px,13vw,140px)}#letterbox:before,#letterbox:after{height:5vh}}
@@ -138,7 +142,7 @@ h1{font-size:clamp(72px,12.2vw,196px);line-height:.72;letter-spacing:-.045em;tex
 <div id="broadcast" aria-label="Tacoma Nights television show opening">
 <div id="shot"></div><div id="grade"></div><div id="ambient"></div><div id="flare"></div><div id="sceneMark">TACOMA NIGHTS<strong id="sceneNumber">01 / 08</strong></div><div id="filmOptics" aria-hidden="true"></div><div id="content"><section id="copy"><div class="kicker" id="kicker"></div><h1 id="title"></h1><p class="subtitle" id="subtitle"></p><div id="photoCredit" aria-live="polite"></div></section></div>
 <div id="presentCard"><div class="present-eyebrow">An original production</div><div class="present-name">CROWRULES<span>ENTERTAINMENT</span></div><div class="present-divider"></div><div class="present-caption">Presents</div></div><div id="brandReveal"><div class="brand-overline">CrowRules Entertainment presents</div><div class="brand-title">TACOMA<span>NIGHTS</span></div><div class="brand-rule"></div><div class="brand-tag">Your city · Your stories · Your world</div></div>
-<div id="endFade"></div><div id="timeline" aria-hidden="true"><span id="timelineFill"></span></div><audio id="themeAudio" src="nights.mp3" preload="auto"></audio><div id="startSlate"><div class="start-eyebrow">CrowRules Entertainment presents</div><div class="start-title">TACOMA<span>NIGHTS</span></div><button class="start-action" id="startButton" type="button">Start the show · sound on</button></div><div id="musicState">Original Tacoma Nights theme · nights.mp3</div><div id="grain"></div><div id="letterbox"></div><div id="soundHint">Television opening sequence · click to replay</div>
+<div id="endFade"></div><div id="timeline" aria-hidden="true"><span id="timelineFill"></span></div><audio id="themeAudio" src="./nights.mp3" preload="auto" playsinline webkit-playsinline></audio><div id="startSlate"><div class="start-eyebrow">CrowRules Entertainment presents</div><div class="start-title">TACOMA<span>NIGHTS</span></div><button class="start-action" id="startButton" type="button">Start the show · sound on</button></div><div id="musicState" role="status" aria-live="polite">Audio ready · click Start the show to begin</div><div id="grain"></div><div id="letterbox"></div><div id="soundHint">Television opening sequence · click to replay</div>
 </div>
 <script>
 (()=>{
@@ -164,7 +168,7 @@ const mark=document.getElementById("sceneNumber"),flare=document.getElementById(
 const shot=document.getElementById("shot"),copy=document.getElementById("copy");
 const brand=document.getElementById("brandReveal"),present=document.getElementById("presentCard"),end=document.getElementById("endFade");
 const kicker=document.getElementById("kicker"),title=document.getElementById("title"),subtitle=document.getElementById("subtitle"),photoCredit=document.getElementById("photoCredit");
-let active=-1,playing=false,finished=false,raf=0,sceneTimer=0;
+let active=-1,playing=false,finished=false,raf=0,sceneTimer=0;\nconst startButton=document.getElementById("startButton"),musicState=document.getElementById("musicState");\naudio.volume=1;audio.muted=false;\n// Warm the scene images in the background so the first frames are less likely to hitch in a recording.\nshots.forEach(s=>{const img=new Image();img.decoding="async";img.src=s.image; if(img.decode)img.decode().catch(()=>{});});
 const timelineFill=document.getElementById("timelineFill");
 function scene(index){
 if(index===active||index<0||index>=shots.length)return;
@@ -193,16 +197,18 @@ if(!audio.ended)raf=requestAnimationFrame(frame);
 }
 async function start(){
 if(playing){audio.pause();audio.currentTime=0;}
-try{audio.currentTime=0;await audio.play();}
-catch(e){document.getElementById("musicState").textContent="Tap start again when audio is ready.";return;}
-playing=true;slate.classList.add("hide");active=-1;finished=false;clearTimeout(sceneTimer);
+try{audio.pause();audio.currentTime=0;audio.muted=false;audio.volume=1;startButton.disabled=true;startButton.textContent="Loading soundtrack…";musicState.textContent="Preparing the Tacoma Nights theme…";await audio.play();}
+catch(e){startButton.disabled=false;startButton.textContent="Try again · sound on";musicState.textContent="Audio could not start. Click Try again, and check Streamlabs browser-source audio settings.";return;}
+playing=true;startButton.disabled=false;startButton.textContent="Restart the show";musicState.textContent="Soundtrack playing · full-volume audio";slate.classList.add("hide");active=-1;finished=false;clearTimeout(sceneTimer);
 brand.classList.remove("show");present.classList.remove("show");end.classList.remove("show");cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
 }
 audio.addEventListener("ended",()=>{playing=false;finished=true;cancelAnimationFrame(raf);clearTimeout(sceneTimer);if(timelineFill)timelineFill.style.transform="scaleX(1)";brand.classList.add("show");present.classList.remove("show");end.classList.remove("show");});
-audio.addEventListener("error",()=>{document.getElementById("musicState").textContent="Unable to load nights.mp3 — check the audio path.";});
-audio.addEventListener("loadedmetadata",()=>{document.getElementById("musicState").textContent=`Original Tacoma Nights theme · ${Math.floor(audio.duration/60)}:${String(Math.floor(audio.duration%60)).padStart(2,"0")}`;});
-audio.addEventListener("loadedmetadata",()=>{document.getElementById("musicState").textContent=`Original Tacoma Nights theme · ${Math.floor(audio.duration/60)}:${String(Math.floor(audio.duration%60)).padStart(2,"0")}`;});
-document.getElementById("startButton").addEventListener("click",start);
+audio.addEventListener("error",()=>{musicState.textContent="Unable to load nights.mp3 · check the audio file path or network connection.";startButton.disabled=false;startButton.textContent="Try again · sound on";});
+audio.addEventListener("waiting",()=>{if(playing)musicState.textContent="Buffering soundtrack…";});
+audio.addEventListener("playing",()=>{if(playing)musicState.textContent="Soundtrack playing · full-volume audio";});
+audio.addEventListener("stalled",()=>{if(playing)musicState.textContent="Waiting for soundtrack data…";});
+audio.addEventListener("loadedmetadata",()=>{const duration=audio.duration;musicState.textContent=`Soundtrack ready · ${Math.floor(duration/60)}:${String(Math.floor(duration%60)).padStart(2,"0")}`;});
+startButton.addEventListener("click",start);
 document.getElementById("broadcast").addEventListener("click",e=>{if(!playing&&e.target!==document.getElementById("startButton"))start();});
 document.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!playing){e.preventDefault();start();}});
 audio.load();
