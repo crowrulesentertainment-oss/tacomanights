@@ -1265,11 +1265,14 @@ function tnCommunityMeta(x){return x.metadata&&typeof x.metadata==="object"?x.me
 function isTacomaCommunitySubmission(x){const m=tnCommunityMeta(x);return x.submission_type!=="back_deck_interest"&&m.program!=="Back Deck Live"&&x.submission_type!=="remote_host_application"&&x.submission_type!=="contact"&&(m.program==="Tacoma Nights"||m.submitted_from==="Tacoma Nights public community form");}
 async function loadTacomaCommunityInbox(){
  const host=$("tn-community-list");if(!host)return;
- const all=(cache.submissions||[]).filter(isTacomaCommunitySubmission);
- const [profiles,segments,episodes]=await Promise.all([query("tn_production_profiles","created_at"),query("tn_segments","sort_order"),query("tn_production_episodes","created_at")]);
- cache.tnCommunityProfiles=profiles.filter(p=>["crew","producer","admin"].includes(p.role));
- cache.tnCommunitySegments=segments.filter(x=>x.is_active!==false);
- cache.tnCommunityEpisodes=episodes;
+ const tasks=await Promise.allSettled([
+  can("contributors","view")?query("tn_production_profiles","created_at"):Promise.resolve([]),
+  can("segments","view")?query("tn_segments","sort_order"):Promise.resolve([]),
+  can("episodes","view")?query("tn_production_episodes","created_at"):Promise.resolve([])
+ ]);
+ cache.tnCommunityProfiles=tasks[0].status==="fulfilled"?tasks[0].value.filter(p=>["crew","producer","admin"].includes(p.role)):[];
+ cache.tnCommunitySegments=tasks[1].status==="fulfilled"?tasks[1].value.filter(x=>x.is_active!==false):[];
+ cache.tnCommunityEpisodes=tasks[2].status==="fulfilled"?tasks[2].value:[];
  renderTacomaCommunityInbox();
 }
 function renderTacomaCommunityInbox(){
