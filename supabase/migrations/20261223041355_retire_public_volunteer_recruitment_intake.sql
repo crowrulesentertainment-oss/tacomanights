@@ -1,0 +1,1 @@
+revoke insert on table public.tn_volunteer_recruitment_requests from anon, authenticated;
