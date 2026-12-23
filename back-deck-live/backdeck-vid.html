@@ -19,7 +19,7 @@
 <body>
 <a class="skip" href="#trailer-controls">Skip to trailer controls</a>
 <main class="trailer" id="trailer" aria-label="Back Deck Live Season 2 full-screen intro trailer">
-<audio id="music" preload="none" src="../backdeck60.mp3"></audio>
+<audio id="music" preload="metadata" src="../backdeckfull.mp3"></audio>
 <div class="brandline">CROWRULES ENTERTAINMENT <span>·</span> PRESENTS</div>
 <section class="scene scene-one active" aria-hidden="false"><div class="scene-inner"><p class="eyebrow">Every great conversation starts somewhere</p><h1 class="line">Some of the best moments<br>begin with <em>a simple hello.</em></h1><p class="subline">A little time. An open seat. And a conversation worth having.</p></div><span class="scene-number">01 / 06</span></section>
 <section class="scene scene-two" aria-hidden="true"><div class="scene-inner"><p class="eyebrow">A place to slow down</p><h2 class="line">Pull up a chair.<br><em>Stay for a while.</em></h2><p class="subline">A welcoming place for stories, ideas, laughter, questions and the unexpected.</p></div><span class="scene-number">02 / 06</span></section>
@@ -27,10 +27,58 @@
 <section class="scene scene-four" aria-hidden="true"><div class="scene-inner"><p class="eyebrow">Rooted in the Pacific Northwest</p><h2 class="line">Every voice has<br>a story <em>worth sharing.</em></h2><p class="subline">Inspired by Tacoma and the people, places and perspectives that make our communities what they are.</p></div><span class="scene-number">04 / 06</span></section>
 <section class="scene scene-five" aria-hidden="true"><div class="scene-inner"><p class="eyebrow">And now, the next chapter</p><h2 class="line">The conversation<br><em>continues.</em></h2><p class="subline">A new season. New topics. New possibilities. And room for you to be part of what comes next.</p></div><span class="scene-number">05 / 06</span></section>
 <section class="scene scene-six" aria-hidden="true"><div class="scene-inner title-card"><p class="eyebrow">CrowRules Entertainment presents</p><h2 class="line">BACK DECK <em>LIVE</em></h2><p class="season">SEASON TWO</p><p class="date">SATURDAY · JANUARY 16, 2027</p><p class="time">3:00 PM PACIFIC</p><p class="tag">PULL UP A CHAIR. THE DECK IS WAITING.</p></div><span class="scene-number">06 / 06</span></section>
-<div class="controls" id="trailer-controls"><div class="meta"><span id="sceneLabel">01 / THE BEGINNING</span><span id="clock">00:00 / 01:00</span></div><div class="track" id="track" role="progressbar" aria-label="Trailer progress" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0"><div class="fill" id="fill"></div></div><div class="row"><div class="buttons"><button class="btn primary" id="play" type="button">▶ START INTRO</button><button class="btn" id="replay" type="button">↺ REPLAY</button><button class="btn" id="skipReveal" type="button">SKIP TO REVEAL ↗</button></div><div class="buttons"><button class="btn" id="sound" type="button" aria-pressed="false">♫ MUSIC OFF</button><button class="btn" id="full" type="button">⛶ FULL SCREEN</button></div></div><p class="hint" id="hint" aria-live="polite">A 60-second introduction to Back Deck Live Season 2. Press start to begin.</p><div class="chapters" aria-label="Trailer chapters"><button class="chapter current" data-time="0" aria-label="Chapter 1">01</button><button class="chapter" data-time="10" aria-label="Chapter 2">02</button><button class="chapter" data-time="20" aria-label="Chapter 3">03</button><button class="chapter" data-time="30" aria-label="Chapter 4">04</button><button class="chapter" data-time="40" aria-label="Chapter 5">05</button><button class="chapter" data-time="50" aria-label="Chapter 6">06</button></div></div>
+<div class="controls" id="trailer-controls"><div class="meta"><span id="sceneLabel">01 / THE BEGINNING</span><span id="clock">00:00 / --:--</span></div><div class="track" id="track" role="progressbar" aria-label="Trailer progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div><div class="row"><div class="buttons"><button class="btn primary" id="play" type="button">▶ START INTRO</button><button class="btn" id="replay" type="button">↺ REPLAY</button><button class="btn" id="skipReveal" type="button">SKIP TO REVEAL ↗</button></div><div class="buttons"><button class="btn" id="sound" type="button" aria-pressed="false">♫ MUSIC OFF</button><button class="btn" id="full" type="button">⛶ FULL SCREEN</button></div></div><p class="hint" id="hint" aria-live="polite">The Back Deck Live Season 2 intro, timed to the full soundtrack. Press start to begin.</p><div class="chapters" aria-label="Trailer chapters"><button class="chapter current" data-time="0" aria-label="Chapter 1">01</button><button class="chapter" data-time="10" aria-label="Chapter 2">02</button><button class="chapter" data-time="20" aria-label="Chapter 3">03</button><button class="chapter" data-time="30" aria-label="Chapter 4">04</button><button class="chapter" data-time="40" aria-label="Chapter 5">05</button><button class="chapter" data-time="50" aria-label="Chapter 6">06</button></div></div>
 </main>
 <script>
-(()=>{const scenes=[...document.querySelectorAll('.scene')],chapters=[...document.querySelectorAll('.chapter')],names=['THE BEGINNING','THE SETTING','THE CONVERSATION','THE COMMUNITY','THE RETURN','SEASON TWO'];const $=id=>document.getElementById(id),music=$('music');let elapsed=0,running=false,last=0,frame=0,soundOn=false;function render(){const i=Math.min(5,Math.floor(elapsed/10));scenes.forEach((s,n)=>{s.classList.toggle('active',n===i);s.setAttribute('aria-hidden',String(n!==i));});chapters.forEach((b,n)=>b.classList.toggle('current',n===i));$('sceneLabel').textContent=String(i+1).padStart(2,'0')+' / '+names[i];$('clock').textContent='00:'+String(Math.floor(elapsed)).padStart(2,'0')+' / 01:00';$('fill').style.width=(elapsed/60*100)+'%';$('track').setAttribute('aria-valuenow',String(Math.floor(elapsed)));}function stop(){running=false;cancelAnimationFrame(frame);$('play').textContent='▶ RESUME INTRO';}function tick(now){if(!running)return;if(!last)last=now;elapsed=Math.min(60,elapsed+(now-last)/1000);last=now;render();if(elapsed>=60){stop();$('play').textContent='↺ PLAY INTRO AGAIN';$('hint').textContent='Back Deck Live Season 2 premieres Saturday, January 16, 2027 at 3:00 PM Pacific.';return;}frame=requestAnimationFrame(tick);}function start(){if(elapsed>=60)elapsed=0;running=true;last=0;$('play').textContent='Ⅱ PAUSE INTRO';$('hint').textContent='Back Deck Live Season 2 — the conversation continues.';if(soundOn)music.play().catch(()=>{});frame=requestAnimationFrame(tick);}$('play').addEventListener('click',()=>running?stop():start());$('replay').addEventListener('click',()=>{stop();elapsed=0;render();if(soundOn){music.currentTime=0;music.play().catch(()=>{});}start();});$('skipReveal').addEventListener('click',()=>{stop();elapsed=50;render();$('hint').textContent='Season 2 premiere reveal.';});chapters.forEach(b=>b.addEventListener('click',()=>{stop();elapsed=Number(b.dataset.time);render();$('hint').textContent='Chapter selected. Press start to continue.';}));$('sound').addEventListener('click',()=>{soundOn=!soundOn;music.muted=!soundOn;$('sound').textContent=soundOn?'♫ MUSIC ON':'♫ MUSIC OFF';$('sound').setAttribute('aria-pressed',String(soundOn));if(soundOn&&running)music.play().catch(()=>{$('hint').textContent='Soundtrack unavailable. The intro can play without music.';});else music.pause();});$('full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await $('trailer').requestFullscreen();else await document.exitFullscreen();}catch(e){$('hint').textContent='Fullscreen is unavailable in this browser.';}});music.muted=true;render();})();
-</script>
+(()=>{
+ const scenes=[...document.querySelectorAll('.scene')],chapters=[...document.querySelectorAll('.chapter')],names=['THE BEGINNING','THE SETTING','THE CONVERSATION','THE COMMUNITY','THE RETURN','SEASON TWO'];
+ const $=id=>document.getElementById(id),music=$('music');
+ let elapsed=0,running=false,last=0,frame=0,soundOn=true,usingAudioClock=false;
+ music.muted=false;
+ const duration=()=>Number.isFinite(music.duration)&&music.duration>0?music.duration:60;
+ const fmt=n=>{n=Math.max(0,Math.floor(n));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');};
+ function render(){
+  const total=duration(),segment=total/6,i=Math.min(5,Math.floor(elapsed/segment));
+  scenes.forEach((s,n)=>{s.classList.toggle('active',n===i);s.setAttribute('aria-hidden',String(n!==i));});
+  chapters.forEach((b,n)=>b.classList.toggle('current',n===i));
+  $('sceneLabel').textContent=String(i+1).padStart(2,'0')+' / '+names[i];
+  $('clock').textContent=fmt(elapsed)+' / '+fmt(total);
+  $('fill').style.width=Math.min(100,elapsed/total*100)+'%';
+  $('track').setAttribute('aria-valuenow',String(Math.round(elapsed/total*100)));
+  $('track').setAttribute('aria-valuetext',fmt(elapsed)+' of '+fmt(total));
+  chapters.forEach((b,n)=>b.dataset.time=String(n*segment));
+ }
+ function stop(){running=false;cancelAnimationFrame(frame);if(!music.paused)music.pause();$('play').textContent='▶ RESUME INTRO';}
+ function finish(){running=false;cancelAnimationFrame(frame);music.pause();elapsed=duration();render();$('play').textContent='↺ PLAY INTRO AGAIN';$('hint').textContent='Back Deck Live Season 2 premieres Saturday, January 16, 2027 at 3:00 PM Pacific.';}
+ function tick(now){
+  if(!running)return;
+  if(soundOn&&!music.paused&&Number.isFinite(music.currentTime)){elapsed=music.currentTime;usingAudioClock=true;}
+  else {if(!last)last=now;elapsed=Math.min(duration(),elapsed+(now-last)/1000);last=now;}
+  render();
+  if(elapsed>=duration()-0.08){finish();return;}
+  frame=requestAnimationFrame(tick);
+ }
+ async function start(){
+  if(elapsed>=duration()-0.1){elapsed=0;music.currentTime=0;}
+  running=true;last=0;$('play').textContent='Ⅱ PAUSE INTRO';$('hint').textContent='Back Deck Live Season 2 — the conversation continues.';
+  if(soundOn){try{await music.play();}catch(e){$('hint').textContent='The soundtrack could not start. The visual intro will continue; use MUSIC ON to retry.';}}
+  frame=requestAnimationFrame(tick);
+ }
+ $('play').addEventListener('click',()=>running?stop():start());
+ $('replay').addEventListener('click',()=>{stop();elapsed=0;music.currentTime=0;render();start();});
+ $('skipReveal').addEventListener('click',()=>{stop();elapsed=duration()*5/6;music.currentTime=elapsed;render();$('hint').textContent='Season 2 premiere reveal. Press resume to continue the soundtrack.';});
+ chapters.forEach((b,n)=>b.addEventListener('click',()=>{stop();elapsed=duration()*n/6;music.currentTime=elapsed;render();$('hint').textContent='Chapter selected. Press start to continue.';}));
+ $('sound').addEventListener('click',async()=>{
+  soundOn=!soundOn;music.muted=!soundOn;$('sound').textContent=soundOn?'♫ MUSIC ON':'♫ MUSIC OFF';$('sound').setAttribute('aria-pressed',String(soundOn));
+  if(soundOn){if(running){try{await music.play();}catch(e){$('hint').textContent='Soundtrack could not start. Check the audio file and try again.';}}}
+  else music.pause();
+ });
+ $('full').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await $('trailer').requestFullscreen();else await document.exitFullscreen();}catch(e){$('hint').textContent='Fullscreen is unavailable in this browser.';}});
+ music.addEventListener('loadedmetadata',()=>{render();$('hint').textContent='Full soundtrack loaded · '+fmt(duration())+' intro runtime. Press start to begin.';});
+ music.addEventListener('ended',finish);
+ music.addEventListener('error',()=>{$('hint').textContent='The soundtrack could not be loaded. The visual intro can still play.';});
+ render();
+})();
+</script>>
 </body>
 </html>
