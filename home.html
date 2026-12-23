@@ -1219,6 +1219,165 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  #heroRotator>.slide-construction .volunteer-visual{min-height:135px!important}
  #heroRotator>.slide-construction .volunteer-chip{font-size:.4rem!important}
 }
+
+/* TACOMA NIGHTS CINEMATIC HOMEPAGE UPGRADE — real 253 scenery + editorial polish */
+:root{
+ --bg:#080d13;--surface:#111b26;--surface2:#182635;--red:#a92340;--hot:#e45a73;
+ --gold:#d7b77b;--white:#f5f7f8;--muted:#b7c2ce;--line:#ffffff22;--max:1360px;
+}
+html{scroll-behavior:smooth}
+body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
+.wrap{width:min(var(--max),calc(100% - 64px))}
+.site-header{background:rgba(5,10,16,.88);border-bottom:1px solid #d7b77b42;box-shadow:0 12px 36px #0003}
+.site-header .brand{font-size:1.48rem;letter-spacing:.075em}
+.site-header .brand-mark{width:42px;height:42px;background:linear-gradient(145deg,#a923403d,#182635);box-shadow:0 0 24px #d7b77b18}
+.nav-links a{font-size:.64rem;letter-spacing:.105em;transition:color .2s ease}
+.nav-links a:hover{color:#f2d18a}
+.nav-links .nav-cta{padding:12px 17px;background:linear-gradient(120deg,#a92340,#701b31);box-shadow:0 8px 24px #a9234030}
+#heroRotator{height:clamp(650px, min(780px, 78vw), 790px)!important;min-height:650px!important;max-height:790px!important;background:#071019}
+#heroRotator>.hero-slide,#heroRotator>.hero-slide.is-active,#heroRotator>.hero-slide.is-leaving{
+ height:100%!important;min-height:100%!important;max-height:none!important;padding:55px 0 118px!important;
+}
+#heroRotator>.hero-slide:before{
+ background-position:center 48%;background-size:cover;transform:scale(1.015);
+ animation:tn-scenic-drift 26s ease-in-out infinite alternate;
+}
+#heroRotator>.hero-slide:after{
+ background:linear-gradient(90deg,#03080ef2 0%,#06111bd9 34%,#07131b82 68%,#07101930 100%),
+ linear-gradient(0deg,#080d13 0%,transparent 34%,#080d1340 100%);
+}
+#heroRotator>.slide-intro:before{
+ background-image:url("https://upload.wikimedia.org/wikipedia/commons/7/7c/Tacoma_skyline_from_Thea_Foss_Waterway.jpg")!important;
+ background-position:center 51%!important;filter:saturate(.88) contrast(1.12)!important;
+}
+#heroRotator>.slide-construction:before{
+ background-image:url("https://upload.wikimedia.org/wikipedia/commons/7/7c/Tacoma_skyline_from_Thea_Foss_Waterway.jpg")!important;
+ background-position:center 46%!important;filter:saturate(.8) contrast(1.12)!important;
+}
+#heroRotator>.slide-weather:before{
+ background-image:url("https://upload.wikimedia.org/wikipedia/commons/6/6a/Downtown_Tacoma_skyline_from_Pacific_Avenue_%26_32nd_Street_%282024%29.jpg")!important;
+ background-position:center 44%!important;filter:saturate(.72) contrast(1.12)!important;
+}
+#heroRotator>.slide-host:before{
+ background-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mount_Rainier_at_the_Tacoma_Narrows_Bridge_%2818402622459%29.jpg/1280px-Mount_Rainier_at_the_Tacoma_Narrows_Bridge_%2818402622459%29.jpg")!important;
+ background-position:center 52%!important;filter:saturate(.85) contrast(1.1)!important;
+}
+#heroRotator>.hero-slide h1{font-size:clamp(4.5rem,9vw,8.6rem);line-height:.82;letter-spacing:-.045em;text-shadow:0 10px 48px #000b;text-wrap:balance}
+#heroRotator>.hero-slide .hero-copy-inner{max-width:900px}
+#heroRotator>.hero-slide .hero-copy p:not(.eyebrow){max-width:690px;color:#e5eaf0;font-size:clamp(1rem,1.25vw,1.16rem);line-height:1.85;text-shadow:0 2px 16px #0009}
+#heroRotator>.hero-slide .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid #d7b77b65;background:#08111bbd;backdrop-filter:blur(9px);color:#f0d18d}
+#heroRotator .btn{min-height:50px;padding:14px 21px;border-radius:3px;box-shadow:0 10px 28px #0003}
+#heroRotator .btn.ghost{background:#071019b8;border-color:#ffffff78}
+.hero-foot{color:#edf0f4;text-shadow:0 2px 12px #000;letter-spacing:.15em}
+.hero-foot strong{color:#f0d18d}
+.hero-controls{bottom:64px!important;background:#071019e8;border:1px solid #d7b77b70;box-shadow:0 12px 40px #0007}
+.hero-dot{height:6px}.hero-dot.is-active{background:linear-gradient(90deg,var(--hot),var(--gold))}
+.hero-progress span{background:linear-gradient(90deg,var(--red),var(--hot),var(--gold))}
+.ticker{background:#08121deF;border-top:1px solid #d7b77b60}
+.section{padding-block:clamp(76px,8vw,112px)}
+.section-head{margin-bottom:42px}
+.section-head h2,.section h2{font-size:clamp(3.25rem,6.2vw,6rem);letter-spacing:-.025em;line-height:.86}
+.section-head>p,.intro-copy p:not(.eyebrow){font-size:.96rem;line-height:1.9;color:#b9c5d1}
+.landmark-section{padding:86px 0 44px;background:linear-gradient(180deg,#0a131d,#101a25)}
+.landmark-heading h2{font-size:clamp(3.8rem,7vw,6.8rem);letter-spacing:-.035em}
+.landmark-heading>p:last-child{font-size:.96rem;line-height:1.85;color:#b9c5d1}
+.landmark-grid{gap:16px}
+.landmark-card{min-height:320px;border:1px solid #ffffff2b;box-shadow:0 18px 44px #0004}
+.landmark-card:after{inset:25% 0 0;background:linear-gradient(0deg,#03080ef5 0%,#03080e35 75%,transparent)}
+.landmark-card img{filter:saturate(.9) contrast(1.1);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.landmark-card:hover img{transform:scale(1.06);filter:saturate(1.05) contrast(1.1)}
+.landmark-card figcaption{left:20px;bottom:20px}
+.landmark-card b{font-size:1.55rem;letter-spacing:.075em}
+.landmark-card span{color:#e0e7ed;font-size:.76rem}
+.photo-credits{padding:16px 18px;margin-top:18px;border:1px solid #ffffff18;background:#0a121bcc}
+.intro-grid{gap:clamp(34px,6vw,88px)}
+.intro-copy h2{font-size:clamp(3.3rem,6vw,5.8rem);line-height:.87}
+.intro-photo{min-height:470px;border:1px solid #d7b77b55;box-shadow:0 28px 70px #0006;background-image:linear-gradient(0deg,#03080eb8,transparent 55%),url("https://upload.wikimedia.org/wikipedia/commons/b/b2/Mount_Rainier_overlooking_the_Port_of_Tacoma.jpg")}
+.photo-label{background:#071019eF;border:1px solid #d7b77b70;padding:11px 15px}
+.show-grid{gap:20px}
+.show-card{min-height:510px;border:1px solid #ffffff2a;box-shadow:0 22px 60px #0005}
+.show-card:before{filter:saturate(.88) contrast(1.1)}
+.show-content{padding:clamp(24px,3vw,38px)}
+.show-content h3{font-size:clamp(3.5rem,6vw,5.6rem);text-shadow:0 5px 28px #000}
+.show-content p{font-size:.96rem;line-height:1.8;text-shadow:0 2px 12px #000}
+.schedule-grid{gap:18px}
+.schedule-card{position:relative;overflow:hidden;min-height:310px;padding:clamp(26px,3.5vw,42px);background:linear-gradient(120deg,#101d2aef,#101720f2),url("https://upload.wikimedia.org/wikipedia/commons/7/7c/Tacoma_skyline_from_Thea_Foss_Waterway.jpg") center/cover;border:1px solid #ffffff26;box-shadow:0 20px 55px #0004}
+.schedule-card:nth-child(2){background:linear-gradient(120deg,#101d2aef,#101720f2),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mount_Rainier_at_the_Tacoma_Narrows_Bridge_%2818402622459%29.jpg/1280px-Mount_Rainier_at_the_Tacoma_Narrows_Bridge_%2818402622459%29.jpg") center/cover}
+.schedule-card h3{font-size:2.55rem;letter-spacing:.04em}
+.schedule-time{font-size:clamp(3.2rem,5vw,4.8rem);text-shadow:0 4px 24px #000}
+.segment-grid{gap:14px}
+.segment-card{position:relative;overflow:hidden;min-height:285px;padding:24px;background:linear-gradient(155deg,#172635f2,#0b131df5);border:1px solid #ffffff25;box-shadow:0 14px 38px #0003}
+.segment-card:before{content:"";position:absolute;inset:0;z-index:0;opacity:.16;background:var(--segment-image) center/cover;transition:opacity .4s,transform .7s}
+.segment-card>*{position:relative;z-index:1}
+.segment-card:hover{transform:translateY(-5px);border-color:#d7b77b9c}
+.segment-card:hover:before{opacity:.28;transform:scale(1.06)}
+.segment-card .num{color:#f0c77b;line-height:1.5}
+.segment-card h3{font-size:1.85rem;line-height:.96}
+.segment-card p{font-size:.85rem;line-height:1.75;color:#c1ccd7}
+.segment-card .segment-link{color:#f0d18d}
+.segment-card:nth-child(1){--segment-image:url("https://upload.wikimedia.org/wikipedia/commons/7/7c/Tacoma_skyline_from_Thea_Foss_Waterway.jpg")}
+.segment-card:nth-child(2){--segment-image:url("https://upload.wikimedia.org/wikipedia/commons/6/6a/Downtown_Tacoma_skyline_from_Pacific_Avenue_%26_32nd_Street_%282024%29.jpg")}
+.segment-card:nth-child(3){--segment-image:url("https://upload.wikimedia.org/wikipedia/commons/b/b2/Mount_Rainier_overlooking_the_Port_of_Tacoma.jpg")}
+.segment-card:nth-child(4){--segment-image:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mount_Rainier_at_the_Tacoma_Narrows_Bridge_%2818402622459%29.jpg/1280px-Mount_Rainier_at_the_Tacoma_Narrows_Bridge_%2818402622459%29.jpg")}
+.segment-card:nth-child(5){--segment-image:url("https://upload.wikimedia.org/wikipedia/commons/7/7c/Tacoma_skyline_from_Thea_Foss_Waterway.jpg")}
+.community-card{padding:clamp(23px,3vw,34px);background:linear-gradient(145deg,#172635,#0b131d);border:1px solid #ffffff25;box-shadow:0 16px 42px #0003;transition:transform .25s,border-color .25s}
+.community-card:hover{transform:translateY(-4px);border-color:#d7b77b88}
+.community-card h3{font-size:1.9rem;letter-spacing:.025em}
+.community-card p{font-size:.9rem;line-height:1.8;color:#c1ccd7}
+.community-card a{color:#f0d18d}
+.region{background:linear-gradient(110deg,#0c1722,#1a1b24);border-block:1px solid #ffffff18}
+.region-panel{background:linear-gradient(145deg,#111d29ed,#080e15f2),url("https://upload.wikimedia.org/wikipedia/commons/6/6a/Downtown_Tacoma_skyline_from_Pacific_Avenue_%26_32nd_Street_%282024%29.jpg") center/cover;box-shadow:0 22px 60px #0005}
+.partner-band{background:linear-gradient(100deg,#131722eF,#101f2aE8),url("https://upload.wikimedia.org/wikipedia/commons/7/7c/Tacoma_skyline_from_Thea_Foss_Waterway.jpg") center 46%/cover;border-block:1px solid #d7b77b55}
+.partner-band .btn{box-shadow:0 10px 30px #0005}
+.site-footer{background:linear-gradient(180deg,#080e15,#05090e);border-top:1px solid #d7b77b40}
+.site-footer h4{color:#f0d18d;font-size:1.32rem}
+.site-footer .footer-grid>div:not(:first-child) a{line-height:1.7;transition:color .2s,transform .2s}
+.site-footer .footer-grid>div:not(:first-child) a:hover{transform:translateX(3px)}
+.btn,.action-card,.segment-card,.community-card,.landmark-card{transition-duration:.25s}
+@keyframes tn-scenic-drift{from{transform:scale(1.015) translateX(0)}to{transform:scale(1.075) translateX(-.7%)}}
+@media(max-width:1050px){
+ .wrap{width:calc(100% - 42px)}
+ .landmark-card{min-height:270px}
+ .segment-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:780px){
+ .wrap{width:calc(100% - 36px)}
+ #heroRotator{height:760px!important;min-height:760px!important;max-height:760px!important}
+ #heroRotator>.hero-slide,#heroRotator>.hero-slide.is-active,#heroRotator>.hero-slide.is-leaving{height:100%!important;min-height:100%!important;max-height:none!important;padding:40px 0 125px!important}
+ #heroRotator>.hero-slide:after{background:linear-gradient(90deg,#03080eeb 0%,#06111bd0 58%,#07131b75 100%),linear-gradient(0deg,#080d13 0%,transparent 36%)}
+ #heroRotator>.hero-slide h1{font-size:clamp(4rem,11vw,6.5rem)}
+ .hero-foot{bottom:65px!important;left:18px;right:18px;font-size:.55rem}
+ .landmark-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .landmark-card{min-height:255px}
+ .intro-photo{min-height:360px}
+ .show-card{min-height:430px}
+ .segment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .wrap{width:calc(100% - 30px)}
+ #heroRotator{height:820px!important;min-height:820px!important;max-height:820px!important}
+ #heroRotator>.hero-slide,#heroRotator>.hero-slide.is-active,#heroRotator>.hero-slide.is-leaving{height:100%!important;min-height:100%!important;max-height:none!important;padding:30px 0 135px!important}
+ #heroRotator>.hero-slide h1{font-size:clamp(3.65rem,15vw,5.2rem);line-height:.84}
+ #heroRotator>.hero-slide .hero-copy p:not(.eyebrow){font-size:.94rem;line-height:1.72}
+ #heroRotator .actions .btn,#heroRotator .volunteer-actions .btn{width:100%}
+ .hero-foot{bottom:73px!important;line-height:1.8}
+ .hero-controls{bottom:58px!important;gap:7px;padding:6px 9px}
+ .landmark-grid{grid-template-columns:1fr!important}
+ .landmark-card{min-height:245px}
+ .intro-photo{min-height:280px}
+ .show-card{min-height:390px}
+ .schedule-card{min-height:270px}
+ .segment-grid{grid-template-columns:1fr}
+ .segment-card{min-height:0}
+ .community-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .footer-brand{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ #heroRotator>.hero-slide:before{animation:none!important;transform:none!important}
+ .landmark-card img,.segment-card:before{transition:none!important}
+}
+
 </style>
 <header class="site-header">
 <div class="wrap nav">
