@@ -904,6 +904,214 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
  .slide-construction .volunteer-visual{min-height:175px}
  .slide-construction .volunteer-chip{font-size:.45rem;padding:6px 8px}
 }
+
+/* SLIDE 2 — Service Marketplace layout redesign */
+.slide-construction:before{
+ background-image:linear-gradient(100deg,#05070cf5 0%,#080d15e8 49%,#101722a8 100%),url("https://upload.wikimedia.org/wikipedia/commons/7/7c/Tacoma_skyline_from_Thea_Foss_Waterway.jpg");
+ background-position:center 48%;
+ filter:saturate(.58) contrast(1.08);
+}
+.slide-construction:after{
+ background:linear-gradient(90deg,#05070cf5 0%,#080b12e8 48%,#080b1260 100%),linear-gradient(0deg,#08090d 0%,transparent 30%,#08090d35 100%);
+}
+.slide-construction .volunteer-banner{
+ width:min(1160px,calc(100% - 80px));
+ grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);
+ gap:clamp(34px,5vw,74px);
+ align-items:center;
+}
+.slide-construction .volunteer-banner-copy{
+ max-width:700px;
+ padding:0;
+}
+.slide-construction .volunteer-banner .eyebrow{
+ margin:0 0 14px;
+ color:#d5b77d;
+ font-size:.64rem;
+ letter-spacing:.19em;
+}
+.slide-construction .volunteer-banner .eyebrow span{padding:0 5px;color:#7d8795}
+.slide-construction .volunteer-status{
+ margin:0 0 9px;
+ padding:8px 12px;
+ background:#111722e8;
+ border:1px solid #d3b27670;
+ border-radius:3px;
+ color:#f0dfbd;
+ font-size:.57rem;
+ letter-spacing:.13em;
+}
+.slide-construction .volunteer-status-dot{background:#d3b276;box-shadow:0 0 10px #d3b27688}
+.slide-construction .volunteer-banner h1{
+ max-width:690px;
+ margin:15px 0 17px;
+ font-size:clamp(3.35rem,5.55vw,5.85rem);
+ line-height:.91;
+ letter-spacing:-.025em;
+ text-wrap:balance;
+}
+.slide-construction .volunteer-banner h1 span{color:#e45a70}
+.slide-construction .marketplace-intro{
+ max-width:610px;
+ margin:0;
+ color:#d7dce4;
+ font-size:clamp(.9rem,1.04vw,1.02rem);
+ line-height:1.72;
+}
+.slide-construction .marketplace-highlights{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:9px 12px;
+ margin-top:19px;
+ color:#e8d5ad;
+ font-size:.57rem;
+ font-weight:900;
+ letter-spacing:.105em;
+}
+.slide-construction .marketplace-highlights i{
+ width:4px;height:4px;border-radius:50%;background:#d3b276;opacity:.8;
+}
+.slide-construction .volunteer-actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:23px;
+}
+.slide-construction .volunteer-actions .btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ min-height:47px;
+ padding:12px 17px;
+ font-size:.62rem;
+ line-height:1.25;
+ text-align:center;
+}
+.slide-construction .volunteer-actions .btn:first-child{
+ background:linear-gradient(135deg,#b92743,#8e1b32);
+ border:1px solid #ed6b80;
+ box-shadow:0 8px 24px #9e203b38;
+}
+.slide-construction .volunteer-actions .btn:first-child:hover{background:#c93450}
+.slide-construction .volunteer-actions .btn.ghost{
+ background:#0a0e16d9;
+ border:1px solid #ffffff55;
+}
+.slide-construction .volunteer-note{
+ max-width:550px;
+ margin:13px 0 0;
+ padding-left:12px;
+ border-left:2px solid #d3b27688;
+ color:#aeb8c5;
+ font-size:.68rem;
+ line-height:1.55;
+}
+.slide-construction .volunteer-visual{
+ min-height:380px;
+ max-width:430px;
+ justify-self:center;
+ width:100%;
+}
+.slide-construction .marketplace-visual-kicker{
+ position:absolute;top:7px;left:50%;transform:translateX(-50%);
+ width:max-content;max-width:100%;
+ color:#d8c18f;font-size:.55rem;font-weight:900;letter-spacing:.17em;
+ text-align:center;white-space:nowrap;
+}
+.slide-construction .volunteer-orbit-one{
+ width:min(100%,350px);
+ border:1px solid #d3b27655;
+ box-shadow:0 0 55px #d3b2760a;
+}
+.slide-construction .volunteer-orbit-two{
+ width:min(76%,265px);
+ border:1px dashed #e04d686b;
+}
+.slide-construction .volunteer-heart{
+ width:150px;height:150px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 28%,#34465a,#101722 72%);
+ border:1px solid #d3b276b0;
+ box-shadow:0 20px 70px #000b,0 0 42px #d3b27618;
+ color:#f0d9a8;
+ font:900 4.3rem/1 "Barlow Condensed";
+ letter-spacing:-.04em;
+ transform:none;
+}
+.slide-construction .marketplace-visual-label{
+ position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+ display:flex;flex-direction:column;align-items:center;gap:5px;
+ width:100%;text-align:center;color:#cbd2dc;
+ font-size:.57rem;line-height:1.45;letter-spacing:.15em;
+}
+.slide-construction .marketplace-visual-label strong{color:#fff}
+.slide-construction .marketplace-visual-label b{color:#e1c27e}
+.slide-construction .volunteer-chip{
+ padding:8px 10px;
+ background:#090e16ed;
+ border:1px solid #d3b27670;
+ color:#e8eaf0;
+ font-size:.51rem;
+ letter-spacing:.1em;
+}
+.slide-construction .volunteer-chip-top{top:57px;right:0}
+.slide-construction .volunteer-chip-bottom{bottom:82px;left:0}
+.slide-construction .hero-foot{
+ bottom:49px;
+ display:flex;
+ justify-content:space-between;
+ gap:18px;
+ align-items:center;
+ color:#bfc6d0;
+ font-size:.6rem;
+ letter-spacing:.12em;
+}
+.slide-construction .hero-foot strong{color:#e5c987}
+@media(max-width:980px){
+ .slide-construction .volunteer-banner{width:calc(100% - 56px);grid-template-columns:minmax(0,1.1fr) minmax(250px,.8fr);gap:25px}
+ .slide-construction .volunteer-banner h1{font-size:clamp(3rem,5.7vw,4.8rem)}
+ .slide-construction .volunteer-visual{min-height:330px}
+ .slide-construction .volunteer-heart{width:125px;height:125px;font-size:3.7rem}
+}
+@media(max-width:780px){
+ .hero-rotator:not(:has(.slide-home.is-active)){height:800px;min-height:800px;max-height:800px}
+ .slide-construction .volunteer-banner{
+  width:calc(100% - 44px);grid-template-columns:1fr;gap:0;
+  padding:5px 0 34px;align-items:start;
+ }
+ .slide-construction .volunteer-banner-copy{max-width:650px;margin:0 auto}
+ .slide-construction .volunteer-banner h1{font-size:clamp(3.15rem,8.5vw,4.7rem);line-height:.94}
+ .slide-construction .marketplace-intro{font-size:.91rem;line-height:1.65}
+ .slide-construction .volunteer-visual{min-height:205px;max-width:330px;margin:0 auto}
+ .slide-construction .marketplace-visual-kicker{top:0;font-size:.48rem}
+ .slide-construction .volunteer-orbit-one{width:190px}
+ .slide-construction .volunteer-orbit-two{width:145px}
+ .slide-construction .volunteer-heart{width:88px;height:88px;font-size:2.65rem}
+ .slide-construction .marketplace-visual-label{bottom:1px;gap:3px;font-size:.48rem}
+ .slide-construction .volunteer-chip-top{top:16px;right:0}
+ .slide-construction .volunteer-chip-bottom{bottom:37px;left:0}
+ .slide-construction .hero-foot{display:none}
+}
+@media(max-width:560px){
+ .hero-rotator:not(:has(.slide-home.is-active)){height:820px;min-height:820px;max-height:820px}
+ .slide-construction .volunteer-banner{width:calc(100% - 34px);padding-top:2px}
+ .slide-construction .volunteer-banner .eyebrow{font-size:.53rem;letter-spacing:.13em;margin-bottom:11px}
+ .slide-construction .volunteer-status{font-size:.49rem;padding:7px 9px}
+ .slide-construction .volunteer-banner h1{font-size:clamp(2.65rem,10.6vw,3.55rem);line-height:.98;margin:12px 0 13px}
+ .slide-construction .marketplace-intro{font-size:.84rem;line-height:1.58}
+ .slide-construction .marketplace-highlights{gap:7px 8px;margin-top:13px;font-size:.49rem;letter-spacing:.07em}
+ .slide-construction .volunteer-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:17px}
+ .slide-construction .volunteer-actions .btn{width:100%;min-height:43px}
+ .slide-construction .volunteer-note{font-size:.62rem;line-height:1.5;margin-top:10px}
+ .slide-construction .volunteer-visual{min-height:175px}
+ .slide-construction .marketplace-visual-kicker{font-size:.43rem}
+ .slide-construction .volunteer-chip{font-size:.42rem;padding:6px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .slide-construction .volunteer-orbit{animation:none}
+}
 </style>
 <header class="site-header">
 <div class="wrap nav">
@@ -942,23 +1150,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="wrap hero-foot"><span><strong>ONE COMMUNITY. MANY PERSPECTIVES.</strong> Your city · Your stories · Your world.</span><span>Tacoma · Pierce County · South Sound · 253</span></div>
 </section>
 <section class="hero-slide slide-construction" data-slide="2" aria-label="Slide 2 of 5: Service Marketplace">
-<div class="volunteer-banner">
-<div class="volunteer-banner-copy">
-<p class="eyebrow">Tacoma Nights · Community connection</p>
-<div class="volunteer-status"><span class="volunteer-status-dot"></span> SERVICE MARKETPLACE · COMMUNITY EXCHANGE</div>
-<h1>SKILLS TO SHARE.<br>HELP TO FIND.<br><span>COMMUNITY IN ACTION.</span></h1>
-<p>Discover a more connected way to give and receive help across Tacoma, Pierce County and the South Sound. The Service Marketplace brings people, practical skills, local services and community needs together in one place.</p>
-<div class="volunteer-actions"><a class="btn" href="https://crowrulesentertainment-oss.github.io/tacomanights/service-marketplace.html">Explore the Service Marketplace ↗</a><a class="btn ghost" href="community.html">Connect with the community</a></div>
-<p class="volunteer-note">Explore ways to contribute your skills, find support, connect with others and help strengthen our local community.</p>
-</div>
-<div class="volunteer-visual" aria-hidden="true">
-<div class="volunteer-orbit volunteer-orbit-one"></div><div class="volunteer-orbit volunteer-orbit-two"></div>
-<div class="volunteer-heart">253</div>
-<div class="volunteer-visual-caption"><strong>SHARE WHAT YOU KNOW.</strong><span>FIND THE HELP YOU NEED.</span><b>BUILD COMMUNITY.</b></div>
-<div class="volunteer-chip volunteer-chip-top">SKILLS · SERVICES</div><div class="volunteer-chip volunteer-chip-bottom">LOCAL CONNECTIONS</div>
-</div>
-</div>
-<div class="wrap hero-foot"><span><strong>GOOD PEOPLE. USEFUL SKILLS.</strong> Stronger communities start together.</span><span>Tacoma · Pierce County · South Sound</span></div>
+  <div class="volunteer-banner">
+    <div class="volunteer-banner-copy">
+      <p class="eyebrow">TACOMA NIGHTS <span aria-hidden="true">/</span> COMMUNITY CONNECTION</p>
+      <div class="volunteer-status"><span class="volunteer-status-dot"></span> THE SERVICE MARKETPLACE</div>
+      <h1>GOOD SKILLS.<br>GOOD PEOPLE.<br><span>STRONGER TOGETHER.</span></h1>
+      <p class="marketplace-intro">A community space to give and find practical help. Discover local opportunities, share your skills, connect with organizations and help move good work forward across Tacoma, Pierce County and the South Sound.</p>
+      <div class="marketplace-highlights" aria-label="Marketplace ways to participate">
+        <span>SHARE A SKILL</span><i aria-hidden="true"></i><span>FIND SUPPORT</span><i aria-hidden="true"></i><span>MAKE A CONNECTION</span>
+      </div>
+      <div class="volunteer-actions">
+        <a class="btn" href="https://crowrulesentertainment-oss.github.io/tacomanights/service-marketplace.html">Explore the Marketplace <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="https://crowrulesentertainment-oss.github.io/tacomanights/service-marketplace.html#how-marketplace-works">See How It Works</a>
+      </div>
+      <p class="volunteer-note">A simple starting point for neighbors, volunteers, community groups and local organizations.</p>
+    </div>
+    <div class="volunteer-visual" aria-hidden="true">
+      <div class="marketplace-visual-kicker">THE 253 COMMUNITY EXCHANGE</div>
+      <div class="volunteer-orbit volunteer-orbit-one"></div>
+      <div class="volunteer-orbit volunteer-orbit-two"></div>
+      <div class="volunteer-heart">253</div>
+      <div class="marketplace-visual-label"><strong>LOCAL PEOPLE.</strong><span>SHARED PURPOSE.</span><b>REAL COMMUNITY IMPACT.</b></div>
+      <div class="volunteer-chip volunteer-chip-top">SKILLS · SERVICES</div>
+      <div class="volunteer-chip volunteer-chip-bottom">TACOMA + SOUTH SOUND</div>
+    </div>
+  </div>
+  <div class="wrap hero-foot"><span><strong>ONE COMMUNITY. MANY WAYS TO CONTRIBUTE.</strong></span><span>Tacoma · Pierce County · South Sound</span></div>
 </section>
 <section class="hero-slide slide-weather" data-slide="3" aria-label="Slide 3 of 5: Current Tacoma weather">
 <div class="weather-effects" id="weatherEffects" aria-hidden="true"></div>
