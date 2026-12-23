@@ -87,7 +87,7 @@ begin
     group by m.organization_id
   ),
   daily as (
-    select d.day::date day,
+    select d.day::date as day,
       coalesce(e.views,0)::integer views,
       coalesce(e.clicks,0)::integer clicks,
       coalesce(q.inquiries,0)::integer inquiries
