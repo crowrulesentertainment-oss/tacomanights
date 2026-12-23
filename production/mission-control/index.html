@@ -169,6 +169,14 @@
 </section>
 <section class="view" id="view-contributors"><div class="head"><div><span class="eyebrow">PEOPLE</span><h1>Contributors & Remote Hosts</h1><p>Review Remote Host applications and manage production profiles.</p></div></div><div class="grid stats" id="remote-stats"></div><div class="card"><h2>Remote Host Applications</h2><div class="toolbar"><input id="app-search" placeholder="Search applications"><select id="app-filter"><option value="">All statuses</option><option>pending</option><option>in_review</option><option>approved</option><option>rejected</option></select></div><div id="applications-list" class="list"></div></div><div class="card" style="margin-top:14px"><h2>Remote Host Members</h2><div class="toolbar"><input id="member-search" placeholder="Search members"><select id="member-filter"><option value="">All roles</option><option>pending</option><option>crew</option><option>producer</option><option>admin</option><option>suspended</option></select></div><div id="members-list" class="list"></div></div></section>
 <section class="view" id="view-submissions"><div class="head"><div><span class="eyebrow">INBOX</span><h1>Community Submissions</h1><p>Review public ideas, pitches, applications and other submissions.</p></div></div><div class="toolbar"><input id="submission-search" placeholder="Search submissions"><select id="submission-filter"><option value="">All statuses</option><option>pending</option><option>in_review</option><option>approved</option><option>rejected</option><option>published</option></select></div><div id="submissions-list" class="list"></div>
+<div class="card" id="tn-community-inbox" style="margin-top:22px;border-color:#765d32;background:linear-gradient(145deg,#171a20,#101116)">
+ <div class="head"><div><span class="eyebrow">TACOMA NIGHTS · EDITORIAL DESK</span><h2>Community Inbox</h2><p>Classify incoming stories, assign an editor, track follow-ups and move promising ideas into production.</p></div><div class="actions"><a class="btn secondary" href="../remote-host/" target="_blank" rel="noopener">↗ Remote Host Portal</a><button class="btn secondary" id="tn-community-refresh" type="button">↻ Refresh inbox</button></div></div>
+ <div class="grid stats" id="tn-community-stats"></div>
+ <div class="toolbar"><input id="tn-community-search" placeholder="Search stories, submitters, communities…"><select id="tn-community-category-filter"><option value="">All categories</option><option>Local story</option><option>Community voice</option><option>Event / happening</option><option>Volunteer / participation</option><option>Business / organization</option><option>Partnership</option><option>Personal story</option><option>Feedback / question</option><option>Other</option></select><select id="tn-community-stage-filter"><option value="">All editorial stages</option><option>Untriaged</option><option>Researching</option><option>Developing pitch</option><option>Ready for assignment</option><option>Assigned to production</option><option>Approved for coverage</option><option>Not pursuing</option><option>Published</option></select></div>
+ <div class="notice">Private submitter contact information stays in Mission Control. When you assign a story to an approved host, Mission Control creates a production assignment that appears in that host’s existing Remote Host Portal workspace.</div>
+ <div id="tn-community-list" class="list"><div class="empty">Loading Tacoma Nights community submissions…</div></div>
+ <div class="statusline" id="tn-community-status" role="status"></div>
+</div>
 <div class="card" id="bdl-manager" style="margin-top:22px;border-color:#713044;background:linear-gradient(145deg,#19151b,#111116)">
  <div class="head"><div><span class="eyebrow">BACK DECK LIVE · PRODUCER WORKSPACE</span><h2>Guest & Ideas Manager</h2><p>Review Back Deck Live applications, shape episode ideas, track invitations and schedule conversations.</p></div><button class="btn secondary" id="bdl-manager-refresh" type="button">↻ Refresh</button></div>
  <div class="grid stats" id="bdl-manager-stats"></div>
@@ -1249,8 +1257,72 @@ function renderApps(){
  }).join("")||empty("No Remote Host applications found.");
 }
 function renderMembers(){const q=($("member-search").value||"").toLowerCase(),st=$("member-filter").value,items=members.filter(x=>(!st||x.role===st)&&(!q||[x.display_name,x.email,x.role].join(" ").toLowerCase().includes(q)));$("members-list").innerHTML=items.map(x=>row((x.display_name||"Remote Host")+" · "+x.email,"Skills: "+(x.skills||[]).join(", ")+" · Interests: "+(x.segment_interests||[]).join(", "),x.role,can("contributors","update")?'<select data-member-role="'+x.id+'" aria-label="Member role"><option>pending</option><option>crew</option><option>producer</option>'+(isAdmin?'<option>admin</option>':"")+'<option>suspended</option></select><button class="btn secondary" data-action="member" data-id="'+x.id+'" data-value="">Save role</button>':"")).join("")||empty("No member profiles found.");$("members-list").querySelectorAll("[data-member-role]").forEach(sel=>{sel.value=members.find(x=>x.id===sel.dataset.memberRole)?.role||"pending";const b=$("members-list").querySelector('[data-id="'+sel.dataset.memberRole+'"][data-action="member"]');if(b)b.dataset.value=sel.value;sel.onchange=()=>{if(b)b.dataset.value=sel.value;};});}
-async function loadSubmissions(){const items=await query("tn_submissions","created_at");cache.submissions=items.filter(x=>x.submission_type!=="remote_host_application"&&x.submission_type!=="contact");renderSubmissions();renderBackDeckManager();}
+async function loadSubmissions(){const items=await query("tn_submissions","created_at");cache.submissions=items.filter(x=>x.submission_type!=="remote_host_application"&&x.submission_type!=="contact");renderSubmissions();renderBackDeckManager();await loadTacomaCommunityInbox();}
 function renderSubmissions(){const q=($("submission-search").value||"").toLowerCase(),st=$("submission-filter").value,items=(cache.submissions||[]).filter(x=>(!st||x.status===st)&&(!q||[x.submitter_name,x.submitter_email,x.title,x.message,x.submission_type].join(" ").toLowerCase().includes(q)));$("submissions-list").innerHTML=items.map(x=>row(x.title,x.submitter_name+" · "+x.submitter_email+" · "+x.submission_type+" · "+date(x.created_at),x.status,can("submissions","update")?'<button class="btn secondary" data-action="submission" data-id="'+x.id+'" data-value="in_review">Review</button><button class="btn gold" data-action="submission" data-id="'+x.id+'" data-value="approved">Approve</button><button class="btn danger" data-action="submission" data-id="'+x.id+'" data-value="rejected">Reject</button>':"")).join("")||empty("No community submissions found.");}
+const tnCommunityCategories=["Local story","Community voice","Event / happening","Volunteer / participation","Business / organization","Partnership","Personal story","Feedback / question","Other"];
+const tnEditorialStages=["Untriaged","Researching","Developing pitch","Ready for assignment","Assigned to production","Approved for coverage","Not pursuing","Published"];
+function tnCommunityMeta(x){return x.metadata&&typeof x.metadata==="object"?x.metadata:{};}
+function isTacomaCommunitySubmission(x){const m=tnCommunityMeta(x);return x.submission_type!=="back_deck_interest"&&m.program!=="Back Deck Live"&&x.submission_type!=="remote_host_application"&&x.submission_type!=="contact"&&(m.program==="Tacoma Nights"||m.submitted_from==="Tacoma Nights public community form");}
+async function loadTacomaCommunityInbox(){
+ const host=$("tn-community-list");if(!host)return;
+ const all=(cache.submissions||[]).filter(isTacomaCommunitySubmission);
+ const [profiles,segments,episodes]=await Promise.all([query("tn_production_profiles","created_at"),query("tn_segments","sort_order"),query("tn_production_episodes","created_at")]);
+ cache.tnCommunityProfiles=profiles.filter(p=>["crew","producer","admin"].includes(p.role));
+ cache.tnCommunitySegments=segments.filter(x=>x.is_active!==false);
+ cache.tnCommunityEpisodes=episodes;
+ renderTacomaCommunityInbox();
+}
+function renderTacomaCommunityInbox(){
+ const host=$("tn-community-list");if(!host)return;
+ const all=(cache.submissions||[]).filter(isTacomaCommunitySubmission),q=($("tn-community-search")?.value||"").trim().toLowerCase(),cat=$("tn-community-category-filter")?.value||"",stage=$("tn-community-stage-filter")?.value||"";
+ const stats=[["All Tacoma Nights submissions",all.length],["Needs triage",all.filter(x=>!tnCommunityMeta(x).editorial_stage||tnCommunityMeta(x).editorial_stage==="Untriaged").length],["Follow-up due",all.filter(x=>tnCommunityMeta(x).follow_up_at&&new Date(tnCommunityMeta(x).follow_up_at)<=new Date()&&tnCommunityMeta(x).follow_up_status!=="complete").length],["In production",all.filter(x=>tnCommunityMeta(x).editorial_stage==="Assigned to production").length]];
+ $("tn-community-stats").innerHTML=stats.map(cardStats).join("");
+ const items=all.filter(x=>{const m=tnCommunityMeta(x),hay=[x.submitter_name,x.submitter_email,x.title,x.message,m.location,m.organization,(m.interests||[]).join(" ")].join(" ").toLowerCase();return (!q||hay.includes(q))&&(!cat||(m.editorial_category||"Other")===cat)&&(!stage||(m.editorial_stage||"Untriaged")===stage);}).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+ const editors=cache.tnCommunityProfiles||[],segments=cache.tnCommunitySegments||[],episodes=cache.tnCommunityEpisodes||[];
+ const option=(value,label,selected)=>'<option value="'+esc(value)+'" '+(selected?'selected':'')+'>'+esc(label)+'</option>';
+ host.innerHTML=items.map(x=>{
+  const m=tnCommunityMeta(x),id=esc(x.id),category=m.editorial_category||"Other",stage=m.editorial_stage||"Untriaged",assignee=m.assigned_editor_id||"",segment=m.assigned_segment_id||"",episode=m.assigned_episode_id||"";
+  const follow=m.follow_up_at?new Date(m.follow_up_at).toISOString().slice(0,16):"",interests=Array.isArray(m.interests)?m.interests.join(" · "):"";
+  const assigned=!!m.assignment_id;
+  return '<article class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><span class="eyebrow">RECEIVED · '+esc(date(x.created_at))+'</span><h3>'+esc(x.title||"Community submission")+'</h3><p>'+esc(x.submitter_name||"Name not provided")+' · <a href="mailto:'+encodeURIComponent(x.submitter_email||"")+'">'+esc(x.submitter_email||"No email")+'</a> · '+esc(m.location||"Community not specified")+'</p><p>'+esc(interests)+'</p></div><div class="actions">'+showStatus(x.status)+' '+(assigned?'<span class="pill green">Production assignment created</span>':'<span class="pill gold">Editorial intake</span>')+'</div></div><p style="white-space:pre-wrap">'+esc(x.message||"")+'</p><div class="formgrid" style="margin-top:12px"><div><label>Editorial category</label><select data-tn-category="'+id+'">'+tnCommunityCategories.map(v=>option(v,v,category===v)).join("")+'</select></div><div><label>Editorial stage</label><select data-tn-stage="'+id+'">'+tnEditorialStages.map(v=>option(v,v,stage===v)).join("")+'</select></div><div><label>Assign editor / producer</label><select data-tn-editor="'+id+'">'+option("","Unassigned",!assignee)+editors.map(p=>option(p.id,(p.display_name||p.email)+" · "+p.role,assignee===p.id)).join("")+'</select></div><div><label>Follow-up date & time</label><input type="datetime-local" data-tn-follow="'+id+'" value="'+esc(follow)+'"></div><div><label>Follow-up status</label><select data-tn-followstatus="'+id+'">'+["Not started","Contact needed","Contacted","Waiting for reply","Scheduled","Complete","No follow-up"].map(v=>option(v,v,(m.follow_up_status||"Not started")===v)).join("")+'</select></div><div><label>Production segment</label><select data-tn-segment="'+id+'">'+option("","No segment selected",!segment)+segments.map(v=>option(v.id,v.name,segment===v.id)).join("")+'</select></div><div><label>Episode for assignment</label><select data-tn-episode="'+id+'">'+option("","Choose an episode",!episode)+episodes.map(v=>option(v.id,(v.episode_number||"Episode")+" · "+v.title,episode===v.id)).join("")+'</select></div><div><label>Follow-up / contact notes</label><input data-tn-follownotes="'+id+'" value="'+esc(m.follow_up_notes||"")+'" maxlength="1200" placeholder="Contact attempt, response, next step…"></div><div class="full"><label>Editorial notes / coverage angle</label><textarea rows="3" data-tn-editorialnotes="'+id+'" placeholder="Verification, sources to check, potential interview, angle, concerns…">'+esc(m.editorial_notes||"")+'</textarea></div></div><div class="actions" style="margin-top:12px"><button class="btn gold" type="button" data-tn-save="'+id+'">Save editorial updates</button>'+(can("tools","create")&&!assigned?'<button class="btn" type="button" data-tn-assign="'+id+'">Create host assignment ↗</button>':"")+'<a class="btn secondary" href="mailto:'+encodeURIComponent(x.submitter_email||"")+'?subject='+encodeURIComponent("Tacoma Nights — "+(x.title||"Community submission"))+'">Email submitter ↗</a></div>'+(assigned?'<p class="file-note">Linked production assignment: '+esc(m.assignment_id)+' · '+esc(m.assigned_editor_name||"Crew member")+'</p>':"")+'</article>';
+ }).join("")||empty("No Tacoma Nights community submissions match these filters.");
+}
+async function saveTacomaCommunityItem(id,createAssignment){
+ if(!can("submissions","update")){msg("tn-community-status","Your role cannot update community submissions.");return;}
+ const x=(cache.submissions||[]).find(v=>v.id===id);if(!x)return;
+ const root=$("tn-community-list"),get=sel=>root.querySelector('['+sel+'="'+id+'"]'),m={...tnCommunityMeta(x)};
+ m.editorial_category=get("data-tn-category").value;
+ m.editorial_stage=get("data-tn-stage").value;
+ m.assigned_editor_id=get("data-tn-editor").value||null;
+ m.follow_up_at=get("data-tn-follow").value?new Date(get("data-tn-follow").value).toISOString():null;
+ m.follow_up_status=get("data-tn-followstatus").value;
+ m.follow_up_notes=get("data-tn-follownotes").value.trim();
+ m.editorial_notes=get("data-tn-editorialnotes").value.trim();
+ m.assigned_segment_id=get("data-tn-segment").value||null;
+ m.assigned_episode_id=get("data-tn-episode").value||null;
+ m.last_editorial_update=new Date().toISOString();
+ if(createAssignment){
+  if(!can("tools","create")){msg("tn-community-status","Your role cannot create production assignments.");return;}
+  if(!m.assigned_editor_id||!m.assigned_episode_id){msg("tn-community-status","Choose an approved host and an episode before creating an assignment.");return;}
+  const profile=(cache.tnCommunityProfiles||[]).find(p=>p.id===m.assigned_editor_id);
+  if(!profile){msg("tn-community-status","That host is not an approved production profile.");return;}
+  const instructions=["COMMUNITY INBOX ASSIGNMENT — TACOMA NIGHTS","Original submission: "+(x.title||"Community story"),"Submitted by: "+(x.submitter_name||"Community member"),"Community: "+(m.location||"Not specified"),"Category: "+m.editorial_category,"Original message:",x.message||"No additional details.","Editorial notes:",m.editorial_notes||"No notes yet.","Please review the story, verify details and sources, and coordinate with the producer before contacting the submitter or promising coverage."].join("\n\n");
+  const assignment=await sb.from("tn_production_assignments").insert({episode_id:m.assigned_episode_id,assignee_id:m.assigned_editor_id,assigned_by:user.id,segment_id:m.assigned_segment_id,title:"Community Story: "+(x.title||"New Tacoma Nights lead").slice(0,150),instructions,status:"assigned"}).select("id").single();
+  if(assignment.error){msg("tn-community-status","Could not create host assignment: "+assignment.error.message);return;}
+  m.assignment_id=assignment.data.id;m.assigned_editor_name=profile.display_name||profile.email||"Crew member";m.editorial_stage="Assigned to production";
+ }
+ const patch={metadata:m,reviewed_by:user.id,reviewed_at:new Date().toISOString()};
+ if(createAssignment&&x.status==="pending")patch.status="in_review";
+ const result=await sb.from("tn_submissions").update(patch).eq("id",id).select("id").maybeSingle();
+ if(result.error||!result.data){msg("tn-community-status",result.error?.message||"No submission updated. Check Mission Control permissions.");return;}
+ msg("tn-community-status",createAssignment?"Host assignment created and editorial record updated.":"Editorial updates saved.");
+ await loadSubmissions();
+}
+$("tn-community-list").addEventListener("click",async e=>{const save=e.target.closest("[data-tn-save]"),assign=e.target.closest("[data-tn-assign]");if(save){save.disabled=true;try{await saveTacomaCommunityItem(save.dataset.tnSave,false);}finally{save.disabled=false;}}else if(assign){assign.disabled=true;try{await saveTacomaCommunityItem(assign.dataset.tnAssign,true);}finally{assign.disabled=false;}}});
+$("tn-community-search").addEventListener("input",renderTacomaCommunityInbox);
+$("tn-community-category-filter").addEventListener("change",renderTacomaCommunityInbox);
+$("tn-community-stage-filter").addEventListener("change",renderTacomaCommunityInbox);
+$("tn-community-refresh").addEventListener("click",()=>loadSubmissions().catch(e=>msg("tn-community-status",e.message)));
 function bdlMeta(x){return x.metadata&&typeof x.metadata==="object"?x.metadata:{};}
 function isBackDeckSubmission(x){return x.submission_type==="back_deck_interest"||bdlMeta(x).program==="Back Deck Live";}
 function renderBackDeckManager(){
