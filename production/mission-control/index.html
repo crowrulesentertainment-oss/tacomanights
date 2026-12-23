@@ -544,7 +544,7 @@ function startOverviewFanRealtime(){
  overviewFanChannel=sb.channel("mission-control-segment-fan-analytics").on("postgres_changes",{event:"*",schema:"public",table:"tn_segment_fans"},()=>loadOverviewFanAnalytics()).subscribe();
 }
 
-function loadOverview(){
+async function loadOverview(){
  startOverviewLiveRefresh();
  const [s,e,c,a,p]=await Promise.all([query("tn_shows","title"),query("tn_production_episodes","created_at"),query("tn_production_calendar","starts_at"),query("tn_submissions","created_at"),query("tn_community_partner_applications","created_at")]);
  shows=s;cache.episodes=e;
