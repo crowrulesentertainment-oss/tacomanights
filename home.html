@@ -668,18 +668,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 @media(max-width:420px){.goal-layout{padding-top:25px}.goal-kicker{font-size:.55rem}.goal-actions .btn{width:100%}.goal-panel-top{align-items:flex-start;flex-direction:column;gap:8px}.goal-progress-meta{align-items:flex-start;flex-direction:column;gap:6px}}
 
 
-/* Slide 6 — Tacoma Nights shop with a Seattle Seahawks game-day visual */
-.slide-shop:before{background-image:linear-gradient(105deg,#050a12f5 0%,#071321d9 43%,#07132162 100%),url("https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/f_auto/seahawks/knglbvxzzia1c79cqrkc.jpg");background-position:center 42%;filter:saturate(1.08) contrast(1.12)}
-.slide-shop:after{background:linear-gradient(90deg,#030811f7 0%,#061321e8 44%,#06132165 100%),linear-gradient(0deg,#08090d 0%,transparent 42%,#08090d30 100%)}
-.slide-shop h1{font-size:clamp(4.2rem,9vw,8.2rem)}
-.slide-shop h1 span{color:#69be28}
-.slide-shop .eyebrow{border-color:#69be2888;color:#b9e28c}
-.slide-shop .actions .btn:first-child{background:#002244;border-color:#69be28}
-.slide-shop .actions .btn:first-child:hover{background:#123d5d;border-color:#8bd94b}
-.seahawks-ribbon{display:inline-flex;align-items:center;gap:10px;margin:4px 0 8px;padding:9px 13px;border:1px solid #69be2880;background:linear-gradient(100deg,#002244eF,#071321eF);color:#fff;font-size:.62rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 26px #0007}
-.seahawks-ribbon b{color:#8bd94b}
-.seahawks-ribbon .jersey-mark{width:24px;height:26px;display:inline-grid;place-items:center;background:#69be28;color:#002244;font:900 .8rem "Barlow Condensed";clip-path:polygon(22% 0,39% 13%,61% 13%,78% 0,100% 20%,82% 39%,76% 31%,76% 100%,24% 100%,24% 31%,18% 39%,0 20%)}
-@media(max-width:700px){.slide-shop:before{background-position:62% center}.slide-shop:after{background:linear-gradient(90deg,#030811f5 0%,#061321e8 68%,#0613219c 100%),linear-gradient(0deg,#08090d 0%,transparent 42%)}.seahawks-ribbon{font-size:.55rem;letter-spacing:.1em}}
+/* Slide 6 — official Tacoma Nights T-Shirt, presented with Seattle game-day energy */
+.slide-shop:before{background-image:linear-gradient(105deg,#030811f7 0%,#061321e8 55%,#071321a8 100%),url("https://static.clubs.nfl.com/image/upload/t_editorial_landscape_mobile/f_auto/seahawks/knglbvxzzia1c79cqrkc.jpg");background-position:center 42%;filter:saturate(1.02) contrast(1.1)}
+.slide-shop:after{background:linear-gradient(90deg,#030811f7 0%,#061321ed 48%,#061321a8 100%),linear-gradient(0deg,#08090d 0%,transparent 42%,#08090d30 100%)}
+.slide-shop h1{font-size:clamp(3.8rem,7.8vw,7.2rem);line-height:.82}
+.slide-shop h1 span{color:var(--gold)}
+.slide-shop .eyebrow{border-color:#d7b77b88;color:#f0d18d}
+.slide-shop .actions .btn:first-child{background:#a51f39;border-color:#d7b77b}
+.slide-shop .actions .btn:first-child:hover{background:#c12d49;border-color:#f0d18d}
+.shop-feature-layout{width:min(1180px,calc(100% - 48px));margin:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.8fr);align-items:center;gap:clamp(28px,5vw,72px);position:relative;z-index:1}
+.shop-feature-copy{max-width:700px}
+.shop-feature-kicker{display:inline-flex;align-items:center;gap:9px;margin:4px 0 10px;padding:8px 12px;border:1px solid #d7b77b70;background:#08111bd9;color:#f2dfb8;font-size:.59rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.shop-feature-kicker b{color:var(--gold)}
+.shop-product-stage{min-height:390px;display:grid;place-items:center;position:relative;isolation:isolate}
+.shop-product-stage:before{content:"";position:absolute;width:min(100%,390px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d7b77b32 0%,#69be2820 36%,transparent 70%);z-index:-1}
+.shop-product-frame{width:min(100%,390px);aspect-ratio:4/4.35;padding:14px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#f5f4ef,#cbd0d2 52%,#929ca5);border:1px solid #ffffffb8;box-shadow:0 28px 75px #000b;transform:rotate(2deg)}
+.shop-product-frame:after{content:"TACOMA NIGHTS · OFFICIAL MERCH";position:absolute;left:0;right:0;bottom:0;padding:11px 8px;background:#071321ed;color:#e8d3a5;text-align:center;font-size:.56rem;font-weight:900;letter-spacing:.16em}
+.shop-product-image{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.shop-product-fallback{display:grid;place-items:center;text-align:center;color:#071321;font:900 clamp(2rem,4vw,3.2rem)/.9 "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase}
+.shop-product-fallback span{display:block;margin-top:12px;color:#a51f39;font:900 .7rem "DM Sans";letter-spacing:.2em}
+.shop-product-meta{position:absolute;right:-8px;bottom:20px;padding:12px 16px;background:#071321f2;border:1px solid #d7b77b;color:#fff;box-shadow:0 12px 30px #0008;transform:rotate(-2deg)}
+.shop-product-meta strong{display:block;font:900 1.4rem "Barlow Condensed";letter-spacing:.05em}
+.shop-product-meta span{display:block;color:#d7b77b;font-size:.57rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.shop-product-note{margin:10px 0 0;color:#c8d0da;font-size:.65rem;letter-spacing:.04em}
+@media(max-width:800px){.shop-feature-layout{grid-template-columns:1fr;gap:12px;padding:20px 0 112px}.shop-feature-copy{max-width:700px}.shop-product-stage{min-height:270px}.shop-product-frame{width:min(68vw,300px)}.shop-product-meta{right:4%;bottom:8px}}
+@media(max-width:560px){.shop-feature-layout{width:calc(100% - 30px);padding:10px 0 120px}.shop-feature-copy h1{font-size:clamp(3.5rem,14vw,5.1rem)}.shop-product-stage{min-height:245px}.shop-product-frame{width:min(64vw,245px);padding:9px}.shop-product-meta{right:0;bottom:5px;padding:9px 12px}.shop-product-meta strong{font-size:1.15rem}.shop-feature-copy>p:not(.eyebrow){font-size:.9rem;line-height:1.55}.shop-product-note{font-size:.58rem}}
 </style>
 </head>
 <body>
@@ -1499,14 +1512,24 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
   </div>
   <div class="wrap hero-foot"><span><strong>ONE SUBSCRIPTION CAN HELP.</strong> Be part of what comes next.</span><span>@CrowRules_TV · YouTube</span></div>
 </section><section class="hero-slide slide-shop" data-slide="6" aria-label="Slide 6 of 6: Support Tacoma Nights through the official shop">
-<div class="hero-copy"><div class="hero-copy-inner">
-<p class="eyebrow">Tacoma Nights · The official shop</p>
-<div class="seahawks-ribbon"><span class="jersey-mark">12</span><span>Seattle Seahawks <b>· Go Hawks</b> · 12s Strong</span></div>
-<h1>SHOW YOUR<br><span>SUPPORT.</span><br>REP THE 253.</h1>
-<p>Bring the game-day spirit to the 253. Celebrate Seattle Seahawks football, then explore official Tacoma Nights and CrowRules Entertainment merchandise and help keep local stories, conversations and entertainment growing.</p>
-<div class="actions"><a class="btn" href="shop.html">Explore the Shop ↗</a><a class="btn ghost" href="shop.html">Shop Official Merchandise</a></div>
-</div></div>
-<div class="wrap hero-foot"><span><strong>WEAR THE STORY.</strong> Support the community behind it.</span><span>Tacoma Nights · CrowRules Entertainment</span></div>
+<div class="shop-feature-layout">
+<div class="shop-feature-copy">
+<p class="eyebrow">Tacoma Nights · Official Fourthwall merchandise</p>
+<div class="shop-feature-kicker"><b>12s spirit</b> · Made for the 253 · Official collection</div>
+<h1>WEAR THE<br><span>TACOMA NIGHTS</span><br> T-SHIRT.</h1>
+<p>Rep your city and the stories that bring our community together. The official Tacoma Nights T-Shirt is available through our Fourthwall store, with product options and checkout handled securely by Fourthwall.</p>
+<div class="actions"><a class="btn" href="shop.html#collections">Shop the Tacoma Nights T-Shirt ↗</a><a class="btn ghost" href="https://jonathan-riehle-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">Visit Fourthwall Store</a></div>
+<p class="shop-product-note" id="homeShirtStatus" aria-live="polite">Loading official product details from Fourthwall…</p>
+</div>
+<div class="shop-product-stage">
+<div class="shop-product-frame" id="homeShirtFrame">
+<div class="shop-product-fallback" id="homeShirtFallback">TACOMA<br>NIGHTS<span>OFFICIAL T-SHIRT</span></div>
+<img class="shop-product-image" id="homeShirtImage" alt="Official Tacoma Nights T-Shirt product photo" hidden>
+</div>
+<div class="shop-product-meta"><strong id="homeShirtPrice">FOURTHWALL</strong><span>Official Tacoma Nights T-Shirt</span></div>
+</div>
+</div>
+<div class="wrap hero-foot"><span><strong>WEAR THE 253.</strong> Show your Tacoma Nights pride.</span><span>Official merchandise · Fourthwall</span></div>
 </section>
 <div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1: Introduction to Tacoma Nights" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2: Volunteer section under construction"></button><button class="hero-dot" type="button" data-go="2" aria-label="Show slide 3: Current Tacoma weather"></button><button class="hero-dot" type="button" data-go="3" aria-label="Show slide 4: Become a remote host"></button><button class="hero-dot" type="button" data-go="4" aria-label="Show slide 5: CrowRules TV 5,000 subscriber goal"></button><button class="hero-dot" type="button" data-go="5" aria-label="Show slide 6: Official shop and support Tacoma Nights"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 06</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
 <div class="hero-progress" aria-hidden="true"><span></span></div>
@@ -1573,6 +1596,9 @@ root.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();g
 if(pause){pause.addEventListener('click',()=>{paused=!paused;pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Resume automatic rotation':'Pause automatic rotation');if(paused){stop();root.classList.remove('is-rotating')}else start()});if(paused){pause.textContent='▶';pause.setAttribute('aria-label','Resume automatic rotation')}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();root.classList.remove('is-rotating')}else start()});show(index);start();
 })();
+</script>
+<script>
+(()=>{const endpoint='https://cevylpnoexugwgygvtgu.supabase.co/functions/v1/fourthwall-storefront?action=products&slug=all&page=0&size=100&currency=USD';const shop='https://jonathan-riehle-shop.fourthwall.com/';const status=document.getElementById('homeShirtStatus');const img=document.getElementById('homeShirtImage');const fallback=document.getElementById('homeShirtFallback');const price=document.getElementById('homeShirtPrice');if(!status||!img)return;const list=x=>Array.isArray(x)?x:(x?.results||x?.items||x?.products||x?.data||x?.content||[]);const val=(o,keys)=>{for(const k of keys)if(o?.[k]!=null&&o[k]!=='')return o[k];return null};const images=p=>{const out=[];const add=x=>{if(!x)return;if(Array.isArray(x)){x.forEach(add);return}if(typeof x==='string'){out.push(x);return}const u=val(x,['url','src','originalUrl','imageUrl','downloadUrl']);if(u)out.push(u)};add(val(p,['images','media','gallery','productImages']));add(val(p,['image','primaryImage','thumbnail','featuredImage','imageUrl']));return [...new Set(out)]};fetch(endpoint,{headers:{'Accept':'application/json'}}).then(r=>{if(!r.ok)throw Error('Fourthwall catalog unavailable');return r.json()}).then(data=>{const products=list(data);const product=products.find(p=>String(val(p,['name','title','productName'])||'').trim().toLowerCase()==='tacoma nights t-shirt');if(!product)throw Error('The Tacoma Nights T-Shirt is not currently published in the live catalog');const photo=images(product)[0];const p=val(product,['price','minPrice','startingPrice'])??val((product.variants||[])[0]||{},['unitPrice','price','amount','retailPrice']);if(p!=null){const amount=typeof p==='object'?(p.amount??p.value??p.price):p;const n=Number(amount);price.textContent=Number.isFinite(n)?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n):String(amount)}else price.textContent='SHOP NOW';if(photo){img.src=photo;img.hidden=false;fallback.hidden=true;img.onerror=()=>{img.hidden=true;fallback.hidden=false;status.textContent='See the official product photos and options in the Fourthwall shop.'}}status.textContent='Live product listing · Product images and pricing supplied by Fourthwall.'}).catch(error=>{status.textContent='View the live Tacoma Nights T-Shirt listing and current options at Fourthwall.';console.warn('Tacoma Nights featured shirt could not load:',error)});})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-client.js"></script>
