@@ -59,8 +59,44 @@ const db=window.TACOMA_SUPABASE,list=document.getElementById("partner-list"),cou
 let partners=[];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function profileHref(p){const raw=p.public_profile_url||p.profile_url||p.profile_link||"";if(!raw)return "";try{const u=new URL(raw,location.origin);return ["http:","https:"].includes(u.protocol)?u.href:"";}catch{return "";}}
-function render(){const q=search.value.trim().toLowerCase(),rows=partners.filter(p=>String(p.name||"").toLowerCase().includes(q));count.textContent=rows.length+" "+(rows.length===1?"VERIFIED PARTNER":"VERIFIED PARTNERS");if(!rows.length){list.innerHTML='<div class="directory-message">'+(partners.length?"No partners match your search.":"No verified partners are listed yet.")+'</div>';return;}list.innerHTML=rows.map(p=>{const href=profileHref(p),type=String(p.organization_type||"Community partner").replace(/_/g," ");return '<article class="partner-row"><div><div class="partner-name">'+esc(p.name||"Community partner")+'</div><div class="partner-type">'+esc(type)+'</div></div>'+(href?'<a class="partner-profile" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">VIEW PROFILE ↗</a>':'')+'</article>';}).join("");}
-search.addEventListener("input",render);
+const seenPartnerViews=new Set();
+let analyticsVisitorId=null;
+function getAnalyticsVisitorId(){
+ if(analyticsVisitorId)return analyticsVisitorId;
+ const key="tn_live_visitor_id_v1";
+ try{
+  let id=localStorage.getItem(key);
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id||"")){
+   id=crypto.randomUUID();localStorage.setItem(key,id);
+  }
+  analyticsVisitorId=id;return id;
+ }catch(_){analyticsVisitorId=crypto.randomUUID();return analyticsVisitorId;}
+}
+function trackPartnerEvent(organizationId,eventType){
+ if(!db||!organizationId)return;
+ db.rpc("tn_record_partner_analytics_event",{p_organization_id:organizationId,p_event_type:eventType,p_visitor_id:getAnalyticsVisitorId(),p_page_path:location.pathname.slice(0,240)})
+  .then(({error})=>{if(error)console.warn("Partner analytics event:",error.message);})
+  .catch(error=>console.warn("Partner analytics event:",error));
+}
+function observePartnerCards(){
+ const cards=[...list.querySelectorAll("[data-partner-id]")].filter(card=>!seenPartnerViews.has(card.dataset.partnerId));
+ const record=card=>{const id=card.dataset.partnerId;if(!id||seenPartnerViews.has(id))return;seenPartnerViews.add(id);trackPartnerEvent(id,"directory_view");};
+ if(!("IntersectionObserver" in window)){cards.forEach(record);return;}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){record(entry.target);observer.unobserve(entry.target);}}),{threshold:.35});
+ cards.forEach(card=>observer.observe(card));
+}
+function render(){
+ const q=search.value.trim().toLowerCase(),rows=partners.filter(p=>String(p.name||"").toLowerCase().includes(q));
+ count.textContent=rows.length+" "+(rows.length===1?"VERIFIED PARTNER":"VERIFIED PARTNERS");
+ if(!rows.length){list.innerHTML='<div class="directory-message">'+(partners.length?"No partners match your search.":"No verified partners are listed yet.")+'</div>';return;}
+ list.innerHTML=rows.map(p=>{
+  const href=profileHref(p),type=String(p.organization_type||"Community partner").replace(/_/g," ");
+  return '<article class="partner-row" data-partner-id="'+esc(p.id)+'"><div><div class="partner-name">'+esc(p.name||"Community partner")+'</div><div class="partner-type">'+esc(type)+'</div></div>'+(href?'<a class="partner-profile" data-partner-website="'+esc(p.id)+'" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">VIEW PROFILE ↗</a>':"")+'</article>';
+ }).join("");
+ observePartnerCards();
+}
+list.addEventListener("click",event=>{const link=event.target.closest("[data-partner-website]");if(link)trackPartnerEvent(link.dataset.partnerWebsite,"website_click");});
+
 async function init(){if(!db){count.textContent="PARTNER DIRECTORY UNAVAILABLE";list.innerHTML='<div class="directory-message">The partner directory could not connect. Please try again later.</div>';return;}const {data,error}=await db.from("community_organizations").select("*").eq("verification_status","verified").order("name",{ascending:true});if(error){count.textContent="UNABLE TO LOAD PARTNERS";list.innerHTML='<div class="directory-message">The partner directory is temporarily unavailable. Please try again later.</div>';console.error("Partner directory:",error);return;}partners=data||[];render();}
 init();
 })();
