@@ -235,7 +235,7 @@
     const hay=searchText(item);
     return (!search.query||hay.includes(search.query.toLowerCase()))
       && (!(search.regions||[]).length||(search.regions||[]).some(r=>regionOf(item).toLowerCase().includes(r.toLowerCase())))
-      && (!(search.categories||[]).length||(search.categories||[]).includes(item.category)|| (search.categories||[]).includes(item.opportunity_type))
+      && (!(search.categories||[]).length||(search.categories||[]).some(c=>[item.category,item.opportunity_type,item._category,item._type].includes(c)))
       && (!(search.skills||[]).length||(search.skills||[]).some(s=>(item.skills||[]).some(x=>x.toLowerCase().includes(s.toLowerCase()))));
   }
   async function saveCurrentSearch() {
@@ -258,7 +258,7 @@
     renderSearches();renderAlerts();
   }
   async function checkSavedSearchAlerts() {
-    const current=[...volunteerOpps.map(x=>({...x,_type:"opportunity"})),...regionalOpps.map(x=>({...x,_type:"opportunity"})),...needs.map(x=>({...x,_type:"need"}))];
+    const current=[...volunteerOpps.map(x=>({...x,_type:"opportunity",_category:"volunteer"})),...regionalOpps.map(x=>({...x,_type:"opportunity",_category:x.opportunity_type})),...needs.map(x=>({...x,_type:"need",_category:x.category}))];
     for(const s of savedSearches.filter(x=>x.alert_enabled)){
       const since=new Date(s.last_checked_at).getTime();
       const fresh=current.filter(x=>new Date(x.created_at||0).getTime()>since&&matchesSearch(x,s));
