@@ -29,7 +29,15 @@ The background is deliberately a separate source. The overlay has transparent ca
 In Streamlabs, set each Browser Source to 1920×1080. Transform each camera source to its matching x/y/width/height. The HTML only draws frame guides and nameplates; it does not capture or reposition webcams.
 
 ## Mission Control
-Open control.html in a regular browser tab on the same published GitHub Pages origin. Change participant names, topic, ticker, live/recording label, frame visibility, spotlight, lower thirds and breaking banner. The page synchronizes with overlay.html using BroadcastChannel and localStorage. Keep Mission Control open during the show.
+Add control.html as a second Browser Source in the same Streamlabs scene:
+- Name it **TN — 253 MISSION CONTROL**.
+- Set its dimensions to 1120×900.
+- Keep the source active (do not enable “Shutdown source when not visible”).
+- Move its position outside the 1920×1080 canvas (for example X=2200, Y=0) so the panel does not appear on the program output.
+- Right-click that source in Streamlabs and choose **Interact** to open its controls.
+- Keep the control source loaded while the show is running.
+
+Change participant names, topic, ticker, live/recording label, frame visibility, spotlight, lower thirds and breaking banner. The control page synchronizes with overlay.html using BroadcastChannel and localStorage when both pages run in Streamlabs' browser environment. If you use an external browser instead, the browser storage/channel may be isolated from Streamlabs; use the Streamlabs Browser Source + Interact method above for reliable same-environment control.
 
 ## Published URLs
 - Overlay: https://crowrulesentertainment-oss.github.io/tacomanights/overlays/tacoma-five-cam/overlay.html
