@@ -393,7 +393,8 @@
   $("refresh-market-messages")?.addEventListener("click",async()=>{await loadMarketThreads();if(activeMarketThread)await loadMarketMessages();});
   $("volunteer-directory-search")?.addEventListener("input",renderVolunteerDirectory);
   $("volunteer-directory-region")?.addEventListener("change",renderVolunteerDirectory);
-  \n  async function loadQueue() {
+  
+  async function loadQueue() {
     if(!isAdmin){empty("review-queue","Staff review is available to authorized administrators.");return;}
     const [regional,community]=await Promise.all([
       db.from("regional_needs").select("id,title,category,service_area,description,urgency,created_at").in("status",["submitted","needs_review"]).order("created_at",{ascending:true}),
