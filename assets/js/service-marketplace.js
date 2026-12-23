@@ -410,16 +410,55 @@
       if(error)alert(error.message);else{await loadData();await loadQueue();}
     }));
   }
-  async function load() {
+  let marketplaceLoadRunning = false;
+  let marketplaceLoadWatchdog = null;
+  function showMarketplaceRetry(message) {
+    const host=$("market-auth");
+    if(!host)return;
+    host.dataset.state="error";
+    host.innerHTML="";
+    const label=document.createElement("span");
+    label.textContent=message+" ";
+    const retry=document.createElement("button");
+    retry.type="button";
+    retry.className="market-btn";
+    retry.textContent="RETRY MARKETPLACE";
+    retry.addEventListener("click",()=>load(true),{once:true});
+    host.append(label,retry);
+  }
+  async function load(force=false) {
+    if(marketplaceLoadRunning&&!force)return;
+    marketplaceLoadRunning=true;
+    clearTimeout(marketplaceLoadWatchdog);
+    say("market-auth","Connecting to the community marketplace…");
+    marketplaceLoadWatchdog=setTimeout(()=>{
+      showMarketplaceRetry("The marketplace is taking longer than expected to connect. Your page is still safe to use; retry the data connection.");
+    },12000);
     try {
-      const {data,error}=await db.auth.getUser();if(error)throw error;user=data.user||null;
+      const authResult=await Promise.race([
+        db.auth.getUser(),
+        new Promise((_,reject)=>setTimeout(()=>reject(new Error("The sign-in service did not respond in time.")),18000))
+      ]);
+      const {data,error}=authResult;if(error)throw error;user=data.user||null;
       await loadData();
       await loadAccess();
-      if(user){await loadBookmarks();await loadProfile();await loadMine();await loadVolunteerTools();}else{profile=null;await loadBookmarks();await loadProfile();await loadMine();await loadVolunteerTools();} await loadVolunteerDirectory(); await loadMarketThreads();
+      if(user){await loadBookmarks();await loadProfile();await loadMine();await loadVolunteerTools();}
+      else{profile=null;await loadBookmarks();await loadProfile();await loadMine();await loadVolunteerTools();}
+      await loadVolunteerDirectory();
+      await loadMarketThreads();
       if(isAdmin)await loadQueue();else empty("review-queue","Staff review is available to authorized administrators.");
       render();
-    } catch(error) { console.error("Service Marketplace:",error); say("market-auth","The marketplace could not finish loading. Refresh the page or sign in again.","error"); }
+      say("market-auth",user
+        ?"Marketplace ready · Signed in. You can apply, offer help, save listings and manage your profile."
+        :"Marketplace ready · Browsing publicly. Sign in to apply, offer help, save listings or build your volunteer profile.","success");
+    } catch(error) {
+      console.error("Service Marketplace:",error);
+      showMarketplaceRetry("The marketplace could not finish loading: "+(error?.message||"Connection error")+".");
+    } finally {
+      clearTimeout(marketplaceLoadWatchdog);
+      marketplaceLoadRunning=false;
+    }
   }
-  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;setTimeout(load,0);});
+  db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;setTimeout(()=>load(true),0);});
   load();
 })();
