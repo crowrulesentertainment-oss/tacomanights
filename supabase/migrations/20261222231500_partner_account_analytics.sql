@@ -82,12 +82,12 @@ begin
   ),
   listings as (
     select l.organization_id,
-      count(*) filter(where l.status in ('open','published'))::integer active_listings,
+      count(*)::integer active_listings,
       max(l.created_at) last_listing
     from (
-      select organization_id,status,created_at from public.volunteer_opportunities
+      select organization_id,status,created_at from public.volunteer_opportunities where is_published=true and status='open'
       union all
-      select organization_id,status,created_at from public.regional_opportunities
+      select organization_id,status,created_at from public.regional_opportunities where status='published'
     ) l
     where v_since is null or l.created_at>=v_since
     group by l.organization_id
