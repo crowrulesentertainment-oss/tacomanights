@@ -54,6 +54,8 @@
   raf=requestAnimationFrame(tick);
  }
  play.addEventListener('click',begin);
+ // If the viewer does not press Play Intro, begin automatically after five seconds.
+ setTimeout(begin,5000);
  music.addEventListener('loadedmetadata',render);
  music.addEventListener('ended',()=>{started=false;cancelAnimationFrame(raf);elapsed=total();render();});
  music.addEventListener('error',()=>{if(started){}});
