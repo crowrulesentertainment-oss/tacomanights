@@ -49,6 +49,28 @@
 @media(max-width:560px){.story-hero{min-height:550px;padding:115px 20px 65px;background-position:58% center}.story-hero h1{font-size:clamp(68px,18vw,100px)}.story-section{padding:58px 20px}.story-principles,.story-timeline,.story-segments,.story-portfolio,.story-vision-list{grid-template-columns:1fr}.story-era{min-height:0}.story-company{padding:24px}.story-cta{align-items:flex-start;flex-direction:column;padding:24px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+.portfolio-coming-soon{display:block;padding:17px;border:1px dashed #d7b77c88;background:linear-gradient(135deg,#d7b77c12,#ffffff04);color:#fff}
+.portfolio-coming-soon b{display:block;font:800 22px 'Barlow Condensed';text-transform:uppercase}
+.portfolio-coming-soon span{display:block;margin-top:6px;color:var(--story-muted);font-size:11px;line-height:1.6}
+.story-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.story-detail-card{padding:25px;border:1px solid var(--line);background:linear-gradient(145deg,#ffffff0a,#ffffff03);min-height:210px}
+.story-detail-card .detail-index{font:800 13px 'Barlow Condensed';letter-spacing:.17em;color:var(--story-gold)}
+.story-detail-card h3{font:800 27px/1.05 'Barlow Condensed';text-transform:uppercase;margin:15px 0 10px}
+.story-detail-card p{margin:0;color:var(--story-muted);font-size:13px;line-height:1.85}
+.story-standard-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.story-standard{display:flex;gap:15px;padding:20px;border:1px solid var(--line);background:#ffffff06}
+.story-standard .standard-mark{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border:1px solid #d7b77c77;color:var(--story-gold);font-weight:800}
+.story-standard h3{font:800 22px 'Barlow Condensed';text-transform:uppercase;margin:0 0 6px}
+.story-standard p{margin:0;color:var(--story-muted);font-size:12px;line-height:1.8}
+.story-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ffffff22;border:1px solid #ffffff22;margin-top:28px}
+.story-progress article{padding:23px;background:#11141b}
+.story-progress b{display:block;color:var(--story-gold);font:800 12px 'Barlow Condensed';letter-spacing:.15em}
+.story-progress h3{font:800 24px 'Barlow Condensed';text-transform:uppercase;margin:13px 0 8px}
+.story-progress p{margin:0;color:var(--story-muted);font-size:12px;line-height:1.8}
+@media(max-width:900px){.story-detail-grid{grid-template-columns:1fr 1fr}.story-progress{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.story-detail-grid,.story-standard-list,.story-progress{grid-template-columns:1fr}.story-detail-card{min-height:0}}
+
+
 .story-path{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;counter-reset:path}
 .story-path article{position:relative;padding:24px;border:1px solid var(--line);background:#ffffff06;counter-increment:path}
 .story-path article:before{content:"0" counter(path);display:block;color:#e18a99;font:800 14px 'Barlow Condensed';letter-spacing:.16em}
@@ -157,12 +179,44 @@
 <details><summary>Are volunteer hours required?</summary><p>No. Tacoma Nights uses a volunteer-first approach, but service-hour requirements are not a condition of participating. Any optional hour tracking is separate from whether someone can contribute.</p></details>
 <details><summary>Are partnerships paid sponsorships?</summary><p>The project is interested in mutually beneficial community relationships. Any specific exchange, promotion, contribution or financial arrangement should be discussed openly rather than assumed.</p></details>
 <details><summary>Is every idea guaranteed to become a segment?</summary><p>No. Ideas are reviewed based on relevance, timing, production capacity and fit. A submission is an invitation to start a conversation, not a promise of coverage.</p></details>
+
+<details><summary>How are story ideas selected?</summary><p>Ideas are considered for community relevance, accuracy, timing, fit with the show's formats and available production capacity. The team may ask follow-up questions before deciding whether to move forward.</p></details>
+<details><summary>Can I request a correction?</summary><p>Yes. If you believe a published Tacoma Nights item contains an error, use the contact page and identify the episode or page, the specific concern and any supporting context. The team can review it and make an appropriate correction when warranted.</p></details>
+<details><summary>Does Tacoma Nights cover every Pierce County community?</summary><p>The project welcomes ideas from across Tacoma, Pierce County and the South Sound. Coverage depends on the story, available contributors, production resources and practical scheduling; no community or topic is guaranteed coverage.</p></details>
 <details><summary>Where can I watch the shows?</summary><p>Use the episode archive and schedule pages for the latest viewing information, episode links and planned broadcast times.</p></details>
 <details><summary>What is the relationship with CrowRules Entertainment?</summary><p>Tacoma Nights is one project within the broader CrowRules Entertainment vision. It has a regional community focus while contributing to a developing independent media and entertainment company.</p></details>
 </div>
 <div class="story-actions"><a class="btn btn-ghost" href="community.html">Ask a question or get involved ↗</a><a class="btn btn-ghost" href="partner-invite.html">Explore partnership ↗</a></div></section>
 
-<section class="story-section"><div class="story-cta"><div><p class="story-label">12 / HELP SHAPE WHAT COMES NEXT</p><h2>THE NEXT CHAPTER IS A COMMUNITY EFFORT.</h2><p>Have a story, an idea, a skill to share or a local organization doing meaningful work? Tacoma Nights is growing one conversation and one connection at a time.</p></div><div class="story-actions"><a class="btn" href="community.html">Get involved ↗</a><a class="btn btn-ghost" href="volunteer-center.html">Volunteer center ↗</a></div></div></section>
+
+<section class="story-section"><div class="story-heading"><p class="story-label">12 / THE EDITORIAL APPROACH</p><h2>GOOD STORIES DESERVE <em>GOOD CARE.</em></h2><p class="story-lead">Community media earns trust through the choices made before, during and after recording. Tacoma Nights aims to approach each story with curiosity, context and respect — not simply chase attention or publish the loudest point of view.</p></div>
+<div class="story-standard-list">
+<article class="story-standard"><span class="standard-mark">01</span><div><h3>Context before conclusions</h3><p>Ask questions, understand the subject and give viewers enough context to follow the conversation. A short segment should not pretend to explain everything.</p></div></article>
+<article class="story-standard"><span class="standard-mark">02</span><div><h3>Separate fact from opinion</h3><p>Make it clear when a segment is a personal perspective, commentary, entertainment feature or factual update.</p></div></article>
+<article class="story-standard"><span class="standard-mark">03</span><div><h3>Respect privacy and consent</h3><p>Explain the purpose of an interview or recording, respect reasonable boundaries and take extra care when stories involve young people or sensitive circumstances.</p></div></article>
+<article class="story-standard"><span class="standard-mark">04</span><div><h3>Correct and learn</h3><p>When a meaningful error is identified, review it, correct it where appropriate and use the experience to improve future work.</p></div></article>
+<article class="story-standard"><span class="standard-mark">05</span><div><h3>Keep participation voluntary</h3><p>People should understand what they are agreeing to and should never be pressured to participate, endorse a viewpoint or provide a testimonial.</p></div></article>
+<article class="story-standard"><span class="standard-mark">06</span><div><h3>Be transparent about capacity</h3><p>Be honest about what is confirmed, what is in development and what the current team can realistically produce.</p></div></article>
+</div><p class="story-note">These are the editorial principles Tacoma Nights is working to put into practice as its production processes develop. They are not a claim of formal newsroom accreditation or a substitute for clear participant agreements.</p></section>
+
+<section class="story-section dark"><div class="story-heading"><p class="story-label">13 / WAYS TO TAKE PART</p><h2>THERE IS MORE THAN <em>ONE WAY IN.</em></h2><p class="story-lead">You do not have to be a presenter or appear on camera to contribute. A healthy community production needs ideas, local knowledge, creative skills, thoughtful partners and people who help make each episode possible.</p></div>
+<div class="story-detail-grid">
+<article class="story-detail-card"><span class="detail-index">01 / SHARE</span><h3>Bring a story or question</h3><p>Suggest a person, place, local issue, community project, sports conversation or subject that deserves a closer look.</p></article>
+<article class="story-detail-card"><span class="detail-index">02 / PARTICIPATE</span><h3>Be part of a conversation</h3><p>Offer a perspective, take part in an interview or help explain a topic you know. Participation depends on editorial fit and production planning.</p></article>
+<article class="story-detail-card"><span class="detail-index">03 / CREATE</span><h3>Contribute a skill</h3><p>Explore ways to help with research, writing, camera, audio, editing, graphics, production coordination or digital support as opportunities become available.</p></article>
+<article class="story-detail-card"><span class="detail-index">04 / CONNECT</span><h3>Build a community partnership</h3><p>Introduce a local organization, business, school, artist or community group that may have a useful story or a mutually beneficial collaboration in mind.</p></article>
+<article class="story-detail-card"><span class="detail-index">05 / WATCH</span><h3>Follow and share</h3><p>Watch episodes, share useful stories, send constructive feedback and help neighbors discover programming that may interest them.</p></article>
+<article class="story-detail-card"><span class="detail-index">06 / LEARN</span><h3>Grow at a realistic pace</h3><p>Volunteer-first opportunities are optional; service hours are not required. Any role, expectations, supervision and time commitment should be discussed before someone joins.</p></article>
+</div><div class="story-actions"><a class="btn btn-ghost" href="community.html">Visit the community hub ↗</a><a class="btn btn-ghost" href="volunteer-center.html">Explore volunteer opportunities ↗</a><a class="btn btn-ghost" href="partner-invite.html">Start a partnership conversation ↗</a></div></section>
+
+<section class="story-section"><div class="story-heading"><p class="story-label">14 / HOW WE WILL MEASURE PROGRESS</p><h2>GROWTH SHOULD MEAN <em>MORE THAN NUMBERS.</em></h2><p class="story-lead">Audience growth matters, but it is not the only measure of a useful community platform. As reporting tools and production capacity mature, Tacoma Nights aims to share a clearer picture of what has been published, who has contributed and what the project is learning.</p></div>
+<div class="story-progress">
+<article><b>PROGRAMMING</b><h3>Consistency</h3><p>Episodes and segments published, schedule reliability, archive completeness and improvements to the viewing experience.</p></article>
+<article><b>COMMUNITY</b><h3>Participation</h3><p>Story ideas received, contributors welcomed, perspectives represented and feedback considered — without treating people as quotas.</p></article>
+<article><b>COLLABORATION</b><h3>Relationships</h3><p>Community partnerships and creative collaborations developed with clear expectations and value on both sides.</p></article>
+<article><b>CAPABILITY</b><h3>Learning</h3><p>Production skills developed, workflows improved, accessibility considered and lessons carried into future seasons.</p></article>
+</div><p class="story-note">No impact totals or audience figures are being claimed in this section. Any future public reporting should distinguish measured results from goals, estimates and plans.</p></section>
+<section class="story-section"><div class="story-cta"><div><p class="story-label">15 / HELP SHAPE WHAT COMES NEXT</p><h2>THE NEXT CHAPTER IS A COMMUNITY EFFORT.</h2><p>Have a story, an idea, a skill to share or a local organization doing meaningful work? Tacoma Nights is growing one conversation and one connection at a time.</p></div><div class="story-actions"><a class="btn" href="community.html">Get involved ↗</a><a class="btn btn-ghost" href="volunteer-center.html">Volunteer center ↗</a></div></div></section>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
 <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES</small></span></a><p>A community media project from Tacoma, Washington. Presented by CrowRules Entertainment.</p></div>
