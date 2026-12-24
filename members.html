@@ -116,7 +116,10 @@
    el("memberFanPassCopy").textContent="Your personal Tacoma Nights Digital Fan Pass is active. Your Fan ID and membership details are ready.";
    el("memberFanPassId").textContent=pass.fan_id||"Assigned Fan ID";
    el("memberFanPassName").textContent=pass.display_name||user.user_metadata?.display_name||"Tacoma Fan";
-   el("memberFanPassSince").textContent=date(user.created_at||pass.created_at);\n   el("memberFanPassCardId").textContent=pass.fan_id||"";\n   el("memberFanPassCardName").textContent=pass.display_name||user.user_metadata?.display_name||"Tacoma Fan";\n   el("memberFanPassCardDate").textContent=date(user.created_at||pass.created_at);
+   el("memberFanPassSince").textContent=date(user.created_at||pass.created_at);
+   el("memberFanPassCardId").textContent=pass.fan_id||"";
+   el("memberFanPassCardName").textContent=pass.display_name||user.user_metadata?.display_name||"Tacoma Fan";
+   el("memberFanPassCardDate").textContent=date(user.created_at||pass.created_at);
   }catch(error){
    state.textContent="STATUS UNAVAILABLE";say(error.message||"Unable to load your Fan Pass status.");
   }finally{button.disabled=false;}
