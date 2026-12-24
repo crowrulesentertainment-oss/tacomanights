@@ -6,7 +6,7 @@ Standalone, unlinked Fan Pass feature. It is intentionally not referenced by the
 - `index.html`: sign-in, free account creation, personalized front-only Fan Pass, profile name editing, segment affiliations, PNG download, and print/PDF.
 - `fan-pass-art.svg`: original Tacoma-inspired metallic card artwork.
 - `fan-pass.js`: browser-side Supabase Auth and Fan Pass workflow.
-- Database migration: `supabase/migrations/20261223220000_tn_digital_fan_pass.sql`.
+- Database migration: `supabase/migrations/20261224051427_tn_digital_fan_pass.sql`.
 
 ## Database
 The migration has been applied to the Tacoma Nights Supabase project `tmcdmxolvsawgfnqirmy`.
