@@ -192,8 +192,8 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
   if(now<start){$("event-label").textContent="The 24-hour celebration begins in";paint("e",start-now);$("event-note").textContent="Broadcast begins December 31 at noon Pacific · The midnight countdown is also below."}
   else if(now<end){$("event-label").textContent="We're in the 24-hour celebration";paint("e",end-now);$("event-note").textContent="Time remaining in the broadcast window · Ends January 1 at noon Pacific."}
   else{$("event-label").textContent="The 24-hour celebration has concluded";paint("e",0);$("event-note").textContent="Thank you for being part of the New Year's Eve celebration."}
-  if(now<midnight){const v=parts(midnight-now);$("midnight-clock").textContent=pad(v[1])+":"+pad(v[2])+":"+pad(v[3])+" UNTIL 2027 · PACIFIC"}
-  else $("midnight-clock").textContent="WELCOME TO 2027 · THE NEW YEAR HAS ARRIVED";
+  if(now<midnight){const v=parts(midnight-now);$("midnight-clock").textContent=pad(v[1])+":"+pad(v[2])+":"+pad(v[3])+" UNTIL 2027 · PACIFIC";const seconds=Math.ceil((midnight-now)/1000);const overlay=$("midnight-countdown-screen");if(seconds<=10){$("midnight-countdown-number").textContent=String(Math.max(1,seconds));overlay.classList.add("active")}else overlay.classList.remove("active")}
+  else {$("midnight-clock").textContent="WELCOME TO 2027 · THE NEW YEAR HAS ARRIVED";$("midnight-countdown-screen").classList.remove("active")}
  }
  tick();setInterval(tick,1000);$("year").textContent=new Date().getFullYear();
  // Full-screen midnight fireworks timed to Pacific midnight welcoming 2027.
