@@ -57,7 +57,7 @@ $("download").addEventListener("click",async()=>{
  const button=$("download");button.disabled=true;
  try{
   const canvas=document.createElement("canvas");canvas.width=1600;canvas.height=900;const ctx=canvas.getContext("2d");
-  const img=new Image();img.src="fan-pass-art.svg";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
+  const img=new Image();img.src="pass.png";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
   ctx.drawImage(img,0,0,1600,900);
   const glow=ctx.createLinearGradient(0,0,0,430);glow.addColorStop(0,"rgba(0,0,0,.10)");glow.addColorStop(1,"rgba(0,0,0,.42)");ctx.fillStyle=glow;ctx.fillRect(40,40,1520,475);
   ctx.shadowColor="#000";ctx.shadowBlur=18;ctx.fillStyle="#fff";ctx.font="900 102px 'Barlow Condensed',sans-serif";ctx.fillText("TACOMA",86,192);ctx.fillStyle="#ed425b";ctx.fillText("NIGHTS",86,300);
