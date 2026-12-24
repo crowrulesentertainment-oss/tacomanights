@@ -144,7 +144,7 @@
   <div class="card"><div class="statlabel">YouTube subscribers · CrowRules TV</div><div class="statnum" id="audience-youtube-subs">—</div><small class="invite-compare" id="audience-youtube-status">Loading public channel count…</small></div>
   <div class="card"><div class="statlabel">Episode watch time</div><div class="statnum" id="audience-watch-time">Not connected</div><small class="invite-compare">YouTube Analytics API required</small></div>
   <div class="card"><div class="statlabel">Average percentage viewed</div><div class="statnum" id="audience-average-viewed">Not connected</div><small class="invite-compare">YouTube Analytics API required</small></div>
-  <div class="card"><div class="statlabel">Returning viewers</div><div class="statnum" id="audience-returning">Not connected</div><small class="invite-compare">YouTube Analytics API required</small></div>
+  <div class="card"><div class="statlabel">Returning viewers</div><div class="statnum" id="audience-returning">Studio only</div><small class="invite-compare">View this audience metric in YouTube Studio</small></div>
   <div class="card"><div class="statlabel">Subscribers gained · 28 days</div><div class="statnum" id="audience-subs-gained">—</div><small class="invite-compare">YouTube-reported subscriber gains</small></div>
   <div class="card"><div class="statlabel">Subscribers lost · 28 days</div><div class="statnum" id="audience-subs-lost">—</div><small class="invite-compare">YouTube-reported subscriber losses</small></div>
   <div class="card"><div class="statlabel">Net subscriber change</div><div class="statnum" id="audience-subs-net">—</div><small class="invite-compare">Gained minus lost</small></div>
@@ -154,9 +154,10 @@
   <div class="card"><div class="head" style="margin-bottom:8px"><div><h3>Traffic sources</h3><p>How viewers discovered your channel and videos.</p></div><span class="pill green" id="audience-traffic-state">WAITING FOR CONNECTION</span></div><div class="list" id="audience-traffic-list"><div class="empty">Connect the CrowRules TV channel to load discovery sources.</div></div></div>
  </div>
  <div class="grid two" style="margin-top:14px">
-  <div class="card"><h3>New vs. returning viewer activity</h3><p>Viewer type reporting when YouTube makes the audience data available.</p><div id="audience-viewer-types" class="list"><div class="empty">Waiting for YouTube Analytics connection.</div></div></div>
+  <div class="card"><h3>Returning viewer reporting</h3><p>YouTube Studio provides the Returning viewers audience metric. It is not available through the channel report used by this dashboard.</p><a class="btn secondary" href="https://studio.youtube.com/channel/UCOSm_4z9LIQUWHOc8yzPgkw/analytics/tab-audience_viewers/period-default" target="_blank" rel="noopener noreferrer">Open CrowRules TV Audience Analytics ↗</a></div>
   <div class="card"><h3>Daily viewing trend</h3><p>Views and watch time · last 28 complete days.</p><div id="audience-daily-trend" class="list"><div class="empty">Waiting for YouTube Analytics connection.</div></div></div>
  </div>
+ <div class="card" style="margin-top:14px"><div class="head" style="margin-bottom:8px"><div><h3>Premiere live attendance</h3><p>Automatic attendance snapshots while YouTube exposes concurrent viewers. Peak is retained after the live event ends.</p></div><span class="pill green">LIVE TRACKER</span></div><div id="audience-live-attendance" class="list"><div class="empty">Waiting for the first live attendance snapshot.</div></div></div>
  <div class="grid two" style="margin-top:14px">
   <div class="card"><div class="head" style="margin-bottom:8px"><div><h3>Weekly growth</h3><p>Views and watch time grouped by week from the daily report.</p></div><span class="pill green">LAST 28 DAYS</span></div><div id="audience-weekly-trend" class="list"><div class="empty">Waiting for YouTube Analytics connection.</div></div></div>
   <div class="card"><div class="head" style="margin-bottom:8px"><div><h3>Top-performing episodes</h3><p>Ranked by views · last 28 complete days.</p></div><span class="pill green">TOP VIDEOS</span></div><div id="audience-top-videos" class="list"><div class="empty">Waiting for YouTube Analytics connection.</div></div></div>
@@ -628,7 +629,16 @@ async function loadTacomaAudienceIntel(){
    if(!r.ok)throw new Error(analytics.error||"YouTube Analytics request failed.");
   }catch(e){console.warn("YouTube Analytics:",e);if(status)status.textContent=e.message||"Analytics could not be loaded.";}
  }
- if(analytics?.connected){
+ if(session?.access_token&&isAdmin){
+   try{
+    const ar=await fetch("https://tmcdmxolvsawgfnqirmy.supabase.co/functions/v1/tacoma-youtube-analytics?action=attendance",{headers,cache:"no-store"});
+    const ad=await ar.json();if(!ar.ok)throw new Error(ad.error||"Attendance history unavailable.");
+    const grouped=new Map();
+    (ad.attendance||[]).forEach(row=>{const item=grouped.get(row.video_id)||{title:row.video_title,latest:row.sampled_at,latestCount:Number(row.concurrent_viewers)||0,peak:0};item.peak=Math.max(item.peak,Number(row.concurrent_viewers)||0);if(new Date(row.sampled_at)>new Date(item.latest)){item.latest=row.sampled_at;item.latestCount=Number(row.concurrent_viewers)||0;}grouped.set(row.video_id,item);});
+    $("audience-live-attendance").innerHTML=[...grouped.entries()].sort((a,b)=>new Date(b[1].latest)-new Date(a[1].latest)).map(([id,x])=>'<div class="item"><div style="min-width:0"><b>'+esc(x.title)+'</b><p><a href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+'" target="_blank" rel="noopener noreferrer">Open Premiere ↗</a> · Last sample '+new Date(x.latest).toLocaleString()+'</p></div><span class="pill">Peak '+x.peak.toLocaleString()+' · Latest '+x.latestCount.toLocaleString()+'</span></div>').join("")||empty("No live attendance snapshots yet. The tracker will populate when a supported @CrowRules_TV live Premiere is detected.");
+   }catch(e){$("audience-live-attendance").innerHTML=empty(e.message||"Attendance history unavailable.");}
+  }
+  if(analytics?.connected){
   const rows=analytics.overview?.rows?.[0]||[],headers=analytics.overview?.columnHeaders||[],val=name=>{const i=headers.findIndex(h=>h.name===name);return i>=0?Number(rows[i])||0:null;};
   const minutes=val("estimatedMinutesWatched"),avgPct=val("averageViewPercentage"),gained=val("subscribersGained"),lost=val("subscribersLost");
   $("audience-watch-time").textContent=minutes==null?"—":(minutes>=60?(minutes/60).toFixed(1)+" hrs":Math.round(minutes)+" min");
@@ -651,17 +661,14 @@ async function loadTacomaAudienceIntel(){
   $("audience-weekly-trend").innerHTML=[...weeklyMap.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([week,w])=>'<div class="item"><b>Week of '+esc(week)+'</b><span class="pill">'+w.views.toLocaleString("en-US")+' views · '+Math.round(w.minutes).toLocaleString("en-US")+' min</span></div>').join("")||empty("No weekly totals available.");
   const videos=analytics.videos?.rows||[],vHeaders=analytics.videos?.columnHeaders||[],vId=vHeaders.findIndex(h=>h.name==="video"),vViews=vHeaders.findIndex(h=>h.name==="views"),vMinutes=vHeaders.findIndex(h=>h.name==="estimatedMinutesWatched"),vPct=vHeaders.findIndex(h=>h.name==="averageViewPercentage");
   $("audience-top-videos").innerHTML=videos.slice(0,10).map((row,index)=>{const id=String(row[vId]||""),title=analytics.videoDetails?.[id]||("YouTube video "+id),views=Number(row[vViews])||0,watch=Number(row[vMinutes])||0,pct=vPct>=0?Number(row[vPct]):null;return '<div class="item"><div style="min-width:0"><b>#'+(index+1)+' · '+esc(title)+'</b><p><a href="https://www.youtube.com/watch?v='+encodeURIComponent(id)+'" target="_blank" rel="noopener noreferrer">Open episode ↗</a></p></div><span class="pill">'+views.toLocaleString("en-US")+' views'+(pct==null?"":" · "+pct.toFixed(1)+"% viewed")+'</span></div>';}).join("")||empty(analytics.videos?.error||"No video-level results returned for this period.");
-  const viewer=analytics.viewerTypes?.rows||[],vh=analytics.viewerTypes?.columnHeaders||[],vi=vh.findIndex(h=>h.name==="viewerType"),vv=vh.findIndex(h=>h.name==="uniqueViewers");
-  const returning=viewer.find(row=>String(row[vi]).toUpperCase()==="RETURNING"),returnCount=returning?Number(returning[vv])||0:null;
-  $("audience-returning").textContent=returnCount==null?"Unavailable":returnCount.toLocaleString("en-US");
-  $("audience-viewer-types").innerHTML=viewer.map(row=>'<div class="item"><b>'+esc(String(row[vi]||"").replaceAll("_"," ").toLowerCase())+'</b><span class="pill">'+(Number(row[vv])||0).toLocaleString()+" unique viewers</span></div>").join("")||empty("YouTube did not return viewer-type data for this period.");
+  $("audience-returning").textContent="Studio only";
   if(status)status.textContent="Connected to "+esc(analytics.channel)+". Reports cover "+analytics.period.start+" through "+analytics.period.end+". Geography and traffic source are YouTube-reported aggregates.";
  }else{
   $("audience-watch-time").textContent="Not connected";$("audience-average-viewed").textContent="Not connected";$("audience-subs-gained").textContent="—";$("audience-subs-lost").textContent="—";$("audience-subs-net").textContent="—";
   if(badge)badge.textContent=results.some(x=>x.status==="rejected")?"PARTIAL DATA":"PUBLIC DATA";
   if($("audience-country-list"))$("audience-country-list").innerHTML=empty("Connect the Google account that owns @CrowRules_TV to see country reports.");
   if($("audience-traffic-list"))$("audience-traffic-list").innerHTML=empty("Connect YouTube Analytics to see discovery sources.");
-  if($("audience-viewer-types"))$("audience-viewer-types").innerHTML=empty("Connect YouTube Analytics to request viewer-type reporting.");
+  $("audience-returning").textContent="Studio only";
   if($("audience-daily-trend"))$("audience-daily-trend").innerHTML=empty("Connect YouTube Analytics to see daily viewing trends.");
   if(status&&!status.textContent.includes("could not"))status.textContent="Public channel data and segment fan totals are separate. Connect the CrowRules TV owner account to unlock private Analytics reports.";
  }
