@@ -201,7 +201,23 @@
       const db = window.TACOMA_SUPABASE || await loadSupabase();
       if (!db) return;
       // Resolve the persisted auth session before recording this page view so the RPC can safely attribute auth.uid().
-      await db.auth.getSession();
+      const {data:sessionData,error:sessionError}=await db.auth.getSession();
+      if(sessionError) throw sessionError;
+      const signedInUser=sessionData?.session?.user||null;
+      // Never count Mission Control/site administrators as public audience traffic.
+      // This also prevents admin visits to invite.html from inflating its live count
+      // or the site's page-performance totals through this shared heartbeat.
+      if(signedInUser){
+        const checks=await Promise.all([
+          db.rpc('tn_is_admin'),
+          db.rpc('tn_is_site_admin')
+        ]);
+        if(checks.some(result=>!result.error&&result.data===true)) return;
+        if(checks.every(result=>result.error)){
+          console.warn('Tacoma Nights admin analytics exclusion could not be verified; visitor tracking was skipped.');
+          return;
+        }
+      }
       const storageKey = 'tn_live_visitor_id_v1';
       let visitorId = localStorage.getItem(storageKey);
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(visitorId || '')) {
