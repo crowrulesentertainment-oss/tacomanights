@@ -38,7 +38,7 @@
 \n/* Personalized Fan Pass artwork: render live account values directly on the actual card. */\n.fanpass-card{position:relative;width:100%;aspect-ratio:1672/941;overflow:hidden;border:1px solid #d6d9df;border-radius:9px;background:#080a10;box-shadow:0 15px 34px #0008}.fanpass-card .fanpass-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;box-shadow:none}.fanpass-card-value{position:absolute;top:74.5%;transform:translateY(-50%);display:block;overflow:hidden;white-space:nowrap;color:#fff;font:900 clamp(8px,1.65vw,22px)/1 "Barlow Condensed",sans-serif;letter-spacing:.025em;text-shadow:0 2px 5px #000,0 0 12px #000;text-overflow:clip}.fanpass-card-id{left:20%;width:29.6%;text-align:left}.fanpass-card-name{left:35%;width:29.6%;text-align:center}.fanpass-card-date{left:77.8%;width:19%;text-align:left;font-size:clamp(7px,1.35vw,18px)}@media(max-width:850px){.fanpass-card-value{font-size:clamp(7px,2.2vw,15px)}.fanpass-card-date{font-size:clamp(6px,1.8vw,12px)}}@media(max-width:560px){.fanpass-card-value{font-size:2.35vw}.fanpass-card-date{font-size:2.05vw}}\n</style></head><body><div class="topline" id="topline"></div><header class="site-header"><div class="wrap nav"><a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="home.html">Home</a><a href="shows.html">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="crew.html">Crew</a><a href="partners.html">Partners</a><a href="about.html">About</a></nav></div></header><section class="members-hero"><div class="members-hero-inner"><p class="members-eyebrow">TACOMA · PIERCE COUNTY · SOUTH SOUND · THE 253</p><h1>YOUR COMMUNITY.<br><span>YOUR CONNECTIONS.</span></h1><p>One place to connect with neighbors, share ideas, find your people and help shape what happens across the 253.</p><div class="members-hero-meta">MEMBER COMMUNITY · LOCAL VOICES · SHARED MOMENTUM</div></div></section><main id="main-content" class="members-shell"><section class="members-welcome"><div><p class="eyebrow">MEMBERSHIP 3.0 · THE 253</p><h2>WELCOME TO THE MEMBER HUB</h2><p class="muted">Your community space for conversations, groups, events and regional collaboration.</p></div><a class="members-account-link" href="membership.html">Account settings ↗</a></section><section id="signedOut" class="panel hidden"><h2>Member access required</h2><p class="muted">Sign in to your Tacoma Nights account to join the community.</p><a class="btn" href="membership.html">Sign in / Join ↗</a></section><div id="app" class="layout hidden"><section>
 <div class="members-hub-stats" aria-label="Member hub highlights"><div class="members-hub-stat"><strong>THE 253</strong><span>Local community</span></div><div class="members-hub-stat"><strong>ONE HUB</strong><span>Shared connections</span></div><div class="members-hub-stat"><strong>YOUR VOICE</strong><span>Community powered</span></div></div>
 <section class="fanpass-hub" id="memberFanPass" aria-labelledby="memberFanPassTitle">
- <div class="fanpass-head"><div><div class="fanpass-kicker">TACOMA NIGHTS · MEMBER IDENTITY</div><h2 class="fanpass-title" id="memberFanPassTitle">Your Digital Fan Pass</h2><p class="fanpass-copy" id="memberFanPassCopy">Your free Tacoma Nights Fan Pass is optional. Enable it when you're ready to claim your place in the 253 community.</p></div><span class="fanpass-state" id="memberFanPassState">NOT ENABLED</span></div>
+ <div class="fanpass-head"><div><div class="fanpass-kicker">TACOMA NIGHTS · MEMBER IDENTITY</div><h2 class="fanpass-title" id="memberFanPassTitle">Your Digital Fan Pass</h2><p class="fanpass-copy" id="memberFanPassCopy">Your free Tacoma Nights Fan Pass is optional. Enable it when you're ready to claim your place in the 253 community.</p></div><span class="fanpass-state" id="memberFanPassState" title="Automatically checked when the page opens, when you return to this tab, and every 20 seconds while visible">NOT ENABLED</span></div>
  <div id="memberFanPassOptIn"><div class="fanpass-actions"><button type="button" class="fanpass-action" id="memberFanPassEnable">Enable My Fan Pass</button><a class="fanpass-action secondary" href="fan-pass/">Learn about Fan Pass</a></div><p class="fanpass-note" id="memberFanPassMessage" role="status" aria-live="polite">Your account will not activate a Fan Pass unless you choose to enable it.</p></div>
  <div id="memberFanPassActive" class="hidden"><div class="fanpass-preview"><div class="fanpass-card" role="img" aria-label="Personalized Tacoma Nights Digital Fan Pass"><img class="fanpass-art" src="fan-pass/pass.png" alt=""><span class="fanpass-card-value fanpass-card-id" id="memberFanPassCardId"></span><span class="fanpass-card-value fanpass-card-name" id="memberFanPassCardName"></span><span class="fanpass-card-value fanpass-card-date" id="memberFanPassCardDate"></span></div><div class="fanpass-details"><div class="fanpass-detail"><small>FAN ID</small><strong id="memberFanPassId">—</strong></div><div class="fanpass-detail"><small>FAN NAME</small><strong id="memberFanPassName">—</strong></div><div class="fanpass-detail"><small>MEMBER SINCE</small><strong id="memberFanPassSince">—</strong></div><p class="fanpass-private">Your Fan Pass is enabled. Your membership card is personal to your account and is not a paid subscription or event ticket.</p><div class="fanpass-actions"><a class="fanpass-action" href="fan-pass/">Open Full Fan Pass ↗</a></div></div></div></div>
 </section>
@@ -141,7 +141,27 @@
   finally{fanPassBusy=false;button.disabled=false;}
  });
  if(!db){say("The member account service is unavailable. Refresh the page and try again.");return;}
- db.auth.getSession().then(({data,error})=>{if(error)throw error;return refreshFanPass(data?.session||null);}).catch(e=>say(e.message||"Unable to check Fan Pass status."));
- db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>refreshFanPass(session),0);});
+ let currentSession=null;
+ const autoRefresh=()=>{
+  if(document.visibilityState!=="visible"||fanPassBusy||!currentSession)return;
+  refreshFanPass(currentSession);
+ };
+ db.auth.getSession().then(({data,error})=>{
+  if(error)throw error;
+  currentSession=data?.session||null;
+  return refreshFanPass(currentSession);
+ }).catch(e=>say(e.message||"Unable to check Fan Pass status."));
+ db.auth.onAuthStateChange((_event,session)=>{
+  currentSession=session||null;
+  setTimeout(()=>refreshFanPass(currentSession),0);
+ });
+ // Re-check automatically while the member hub is open, and whenever the
+ // visitor returns to the tab. No manual refresh is required.
+ window.setInterval(autoRefresh,20000);
+ document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible")autoRefresh();
+ });
+ window.addEventListener("focus",autoRefresh);
+ window.addEventListener("pageshow",autoRefresh);
 })();
 </script></body></html>
