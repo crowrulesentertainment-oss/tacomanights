@@ -25,7 +25,7 @@ async function boot(){
  const categories=catRes.data||[],nominations=nomRes.data||[],approved=nominations;
  const profiles={};
  let voteCounts={};const totals=await db.from("community_golden_crow_vote_totals").select("nomination_id,vote_count");if(!totals.error)(totals.data||[]).forEach(v=>voteCounts[v.nomination_id]=v.vote_count);
- const myVotes={};
+ const myVotes=window.__gcaVotedCategories||{};
  const catByKey=Object.fromEntries(categories.map(c=>[c.category_key,c]));
  const nomineeCard=n=>{const p={display_name:n.nominee_name};return '<article class="tile"><small>'+esc(catByKey[n.award_category]?.title||n.award_category.replaceAll("_"," "))+'</small><h3>'+esc(profileName(p))+'</h3><p>'+esc(n.statement)+'</p><p class="muted">'+Number(voteCounts[n.id]||0)+' community votes</p></article>'};
  const statusText=active.title+" · "+String(active.phase||"draft").toUpperCase()+(active.description?" · "+active.description:"");
@@ -69,7 +69,7 @@ async function boot(){
   if(mobile&&!mobile.querySelector(".gca-admin-link"))mobile.insertAdjacentHTML("beforeend",html);
   const footer=document.querySelector(".footer-inner");if(footer&&!footer.querySelector(".gca-admin-link"))footer.insertAdjacentHTML("beforeend",'<div><h4>ADMINISTRATION</h4><a class="gca-admin-link" href="/tacomanights/production/mission-control/?view=awards">Golden Crow Awards Management ↗</a></div>');
  }
- document.addEventListener("click",async e=>{const b=e.target.closest("[data-gca-live-vote]");if(!b)return;if(!user){location.href="/tacomanights/membership.html?next="+encodeURIComponent(location.pathname);return}if(!votingOpen||myVotes[b.dataset.category])return;b.disabled=true;const r=await db.from("community_golden_crow_votes").insert({nomination_id:b.dataset.gcaLiveVote,voter_user_id:user.id});if(r.error){status(r.error.code==="23505"?"A vote has already been recorded for this category.":r.error.message,true);b.disabled=false;return}status("Your vote has been recorded. One vote per category.");await boot()});
+ document.addEventListener("click",async e=>{const b=e.target.closest("[data-gca-live-vote]");if(!b)return;if(!user){location.href="/tacomanights/membership.html?next="+encodeURIComponent(location.pathname);return}if(!votingOpen||myVotes[b.dataset.category])return;b.disabled=true;const r=await db.from("community_golden_crow_votes").insert({nomination_id:b.dataset.gcaLiveVote,voter_user_id:user.id});if(r.error){status(r.error.code==="23505"?"A vote has already been recorded for this category.":r.error.message,true);b.disabled=false;return}window.__gcaVotedCategories=window.__gcaVotedCategories||{};window.__gcaVotedCategories[b.dataset.category]=b.dataset.gcaLiveVote;status("Your vote has been recorded. One vote per category.");await boot()});
  status("Connected to the live Golden Crow Awards database · "+esc(active.title)+".");
 }
 boot().catch(e=>status("Golden Crow Awards could not load live data: "+(e?.message||String(e)),true));
