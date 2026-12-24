@@ -187,26 +187,85 @@ $("forgot").addEventListener("click",async()=>{const email=$("loginEmail").value
 $("signout").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){say("profileMessage",error.message);return;}followed.clear();await useSession(null);});
 $("saveName").addEventListener("click",async()=>{const button=$("saveName");button.disabled=true;say("profileMessage","Saving…");try{const name=$("displayName").value.trim();const {data,error}=await db.from("tn_fan_passes").update({display_name:name}).eq("user_id",currentUser.id).select("display_name").single();if(error)throw error;pass.display_name=data.display_name;renderPass();say("profileMessage","Your Fan Pass name has been updated.");}catch(error){say("profileMessage",error.message||"Unable to update your name.");}finally{button.disabled=false;}});
 $("segments").addEventListener("click",async e=>{const button=e.target.closest("[data-segment]");if(!button||busy)return;const key=button.dataset.segment;if(!segments.some(s=>s.key===key))return;busy=true;button.disabled=true;const wasFollowing=followed.has(key);say("segmentMessage",wasFollowing?"Updating your affiliation…":"Adding your affiliation…");try{if(wasFollowing){const {error}=await db.from("tn_segment_fans").delete().eq("segment_key",key).eq("user_id",currentUser.id);if(error)throw error;followed.delete(key);}else{const {error}=await db.from("tn_segment_fans").insert({segment_key:key,user_id:currentUser.id});if(error&&error.code!=="23505")throw error;followed.add(key);}renderSegments();say("segmentMessage",wasFollowing?"You unfollowed this perspective.":"You're now following this perspective.");}catch(error){say("segmentMessage",error.message||"Unable to update this affiliation.");}finally{busy=false;}});
-$("download").addEventListener("click",async()=>{
- const button=$("download");button.disabled=true;
- try{
-  const canvas=document.createElement("canvas");canvas.width=1600;canvas.height=900;const ctx=canvas.getContext("2d");
-  const img=new Image();img.src="pass.png";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
-  ctx.drawImage(img,0,0,1600,900);
-  const glow=ctx.createLinearGradient(0,0,0,430);glow.addColorStop(0,"rgba(0,0,0,.10)");glow.addColorStop(1,"rgba(0,0,0,.42)");ctx.fillStyle=glow;ctx.fillRect(40,40,1520,475);
-  await document.fonts.ready;ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=4;ctx.fillStyle="#fff";
-  const fields=[{label:"FAN ID",value:String(pass.fan_id),x:269,max:450,size:42},{label:"",value:String(pass.display_name||"Tacoma Fan"),x:877,max:450,size:42,y:660},{label:"MEMBER SINCE",value:fmtDate(currentUser?.created_at||pass.created_at),x:1301,max:260,size:36}];
-  for(const field of fields){
-   ctx.textAlign="center";ctx.fillStyle="#e7e8eb";ctx.font="800 17px 'DM Sans',sans-serif";if(field.label)ctx.fillText(field.label,field.x,640,field.max);
-   let size=field.size;ctx.font="800 "+size+"px 'Barlow Condensed',sans-serif";while(ctx.measureText(field.value).width>field.max&&size>12){size--;ctx.font="800 "+size+"px 'Barlow Condensed',sans-serif";}
-   ctx.fillStyle="#fff";ctx.fillText(field.value,field.x,field.y||682,field.max);
+
+let html2canvasPromise=null;
+function loadHtml2Canvas(){
+ if(window.html2canvas)return Promise.resolve(window.html2canvas);
+ if(html2canvasPromise)return html2canvasPromise;
+ const sources=[
+  "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+ ];
+ html2canvasPromise=(async()=>{
+  for(const src of sources){
+   try{
+    await new Promise((resolve,reject)=>{
+     const script=document.createElement("script");script.src=src;script.async=true;
+     script.onload=()=>window.html2canvas?resolve():reject(new Error("Card renderer did not initialize"));
+     script.onerror=()=>reject(new Error("Card renderer failed to load"));document.head.appendChild(script);
+    });
+    if(window.html2canvas)return window.html2canvas;
+   }catch(error){console.warn("Fan Pass export:",error);}
   }
-  ctx.shadowBlur=0;
-  const d=new Date(currentUser?.created_at||pass.created_at);if(d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z")){ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 42px 'Barlow Condensed',sans-serif";ctx.fillText("★ FOUNDING FAN 2027 ★",800,800);}
-  ctx.textAlign="left";ctx.font="800 20px 'DM Sans',sans-serif";ctx.fillStyle="#e5e5e8";ctx.fillText("COMMUNITY MEMBER",90,850);ctx.textAlign="right";ctx.fillText("THE 253",1510,850);
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG export is not available in this browser.");const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=pass.fan_id.toLowerCase()+"-digital-fan-pass.png";a.click();URL.revokeObjectURL(url);
- }catch(error){console.error(error);say("profileMessage","Unable to download the card. Please try Print / Save PDF.");}finally{button.disabled=false;}
+  throw new Error("The card image renderer could not be loaded. Check your connection and try again.");
+ })();
+ return html2canvasPromise;
+}
+async function exportCardFace(faceSelector,buttonId,sideName){
+ const button=$(buttonId),card=$( "fanCard"),flipper=$( "cardFlipper");
+ const target=card?.querySelector(faceSelector);
+ const other=card?.querySelector(faceSelector===".card-front"?".card-back":".card-front");
+ if(!target||!other)throw new Error("The "+sideName.toLowerCase()+" of your Fan Pass could not be found.");
+ button.disabled=true;
+ const oldFlip=flipper.getAttribute("style"),oldTarget=target.getAttribute("style"),oldOther=other.getAttribute("style");
+ try{
+  say("cardActionMessage","Preparing the exact "+sideName.toLowerCase()+" shown on your Fan Pass…");
+  const render=await loadHtml2Canvas();
+  await document.fonts.ready;
+  const width=card.getBoundingClientRect().width;
+  const height=width*941/1672;
+  flipper.style.setProperty("transform","none","important");
+  target.style.setProperty("position","relative","important");
+  target.style.setProperty("inset","auto","important");
+  target.style.setProperty("display","flex","important");
+  target.style.setProperty("transform","none","important");
+  target.style.setProperty("backface-visibility","visible","important");
+  target.style.setProperty("-webkit-backface-visibility","visible","important");
+  target.style.setProperty("width",width+"px","important");
+  target.style.setProperty("height",height+"px","important");
+  target.style.setProperty("min-height",height+"px","important");
+  target.style.setProperty("border-radius","17px","important");
+  other.style.setProperty("display","none","important");
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const canvas=await render(target,{
+   backgroundColor:null,scale:2,useCORS:true,allowTaint:false,
+   logging:false,width:Math.round(width),height:Math.round(height),
+   windowWidth:Math.max(document.documentElement.clientWidth,Math.round(width)),
+   imageTimeout:20000
+  });
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("PNG creation failed. Please try again.");
+  const url=URL.createObjectURL(blob),link=document.createElement("a");
+  link.href=url;link.download=String(pass?.fan_id||"tacoma-nights").toLowerCase()+"-fan-pass-"+sideName.toLowerCase()+".png";
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  say("cardActionMessage","Your exact Fan Pass "+sideName.toLowerCase()+" has been downloaded as a PNG.");
+ }finally{
+  if(oldFlip===null)flipper.removeAttribute("style");else flipper.setAttribute("style",oldFlip);
+  if(oldTarget===null)target.removeAttribute("style");else target.setAttribute("style",oldTarget);
+  if(oldOther===null)other.removeAttribute("style");else other.setAttribute("style",oldOther);
+  button.disabled=false;
+ }
+}
+$("download").addEventListener("click",async()=>{
+ try{await exportCardFace(".card-front","download","Front");}
+ catch(error){console.error(error);say("cardActionMessage",error.message||"Unable to download the front of your Fan Pass.");}
 });
+$("downloadBack").addEventListener("click",async()=>{
+ try{await exportCardFace(".card-back","downloadBack","Back");}
+ catch(error){console.error(error);say("cardActionMessage",error.message||"Unable to download the back of your Fan Pass.");}
+});
+
 $("copyProfileLink").addEventListener("click",async()=>{
  const button=$("copyProfileLink");button.disabled=true;
  try{
