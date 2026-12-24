@@ -107,11 +107,11 @@ $("download").addEventListener("click",async()=>{
   ctx.drawImage(img,0,0,1600,900);
   const glow=ctx.createLinearGradient(0,0,0,430);glow.addColorStop(0,"rgba(0,0,0,.10)");glow.addColorStop(1,"rgba(0,0,0,.42)");ctx.fillStyle=glow;ctx.fillRect(40,40,1520,475);
   await document.fonts.ready;ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=4;ctx.fillStyle="#fff";
-  const fields=[{label:"FAN ID",value:String(pass.fan_id),x:269,max:450,size:42},{label:"FAN NAME",value:String(pass.display_name||"Tacoma Fan"),x:877,max:450,size:42},{label:"MEMBER SINCE",value:fmtDate(pass.created_at),x:1301,max:260,size:36}];
+  const fields=[{label:"FAN ID",value:String(pass.fan_id),x:269,max:450,size:42},{label:"",value:String(pass.display_name||"Tacoma Fan"),x:877,max:450,size:42,y:660},{label:"MEMBER SINCE",value:fmtDate(pass.created_at),x:1301,max:260,size:36}];
   for(const field of fields){
-   ctx.textAlign="center";ctx.fillStyle="#e7e8eb";ctx.font="800 17px 'DM Sans',sans-serif";ctx.fillText(field.label,field.x,640,field.max);
+   ctx.textAlign="center";ctx.fillStyle="#e7e8eb";ctx.font="800 17px 'DM Sans',sans-serif";if(field.label)ctx.fillText(field.label,field.x,640,field.max);
    let size=field.size;ctx.font="800 "+size+"px 'Barlow Condensed',sans-serif";while(ctx.measureText(field.value).width>field.max&&size>12){size--;ctx.font="800 "+size+"px 'Barlow Condensed',sans-serif";}
-   ctx.fillStyle="#fff";ctx.fillText(field.value,field.x,682,field.max);
+   ctx.fillStyle="#fff";ctx.fillText(field.value,field.x,field.y||682,field.max);
   }
   ctx.shadowBlur=0;
   const d=new Date(pass.created_at);if(d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z")){ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 42px 'Barlow Condensed',sans-serif";ctx.fillText("★ FOUNDING FAN 2027 ★",800,800);}
