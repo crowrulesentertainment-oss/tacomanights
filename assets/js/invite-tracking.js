@@ -12,30 +12,20 @@
   } catch (_) {}
 
   // Mission Control and invite.html share the same GitHub Pages origin.
-  // Verify the signed-in account against both Tacoma Nights admin RPCs:
-  // tn_is_admin() (active administrator membership) and
-  // tn_is_site_admin() (the site-admin allowlist).
+  // The site-admin allowlist is the canonical analytics exclusion source.
   if (client?.auth?.getSession && client?.rpc) {
     try {
-      let { data, error } = await client.auth.getSession();
-      let user = !error ? data?.session?.user : null;
-      if (!user && client.auth.getUser) {
-        const current = await client.auth.getUser();
-        if (!current.error) user = current.data?.user || null;
-      }
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+      const user = data?.session?.user || null;
       if (user) {
-        const checks = await Promise.all([
-          client.rpc("tn_is_admin"),
-          client.rpc("tn_is_site_admin")
-        ]);
-        const isAdmin = checks.some(result => !result.error && result.data === true);
-        if (isAdmin) {
-          try { localStorage.setItem(EXCLUDE_KEY, "1"); } catch (_) {}
-          return;
-        }
-        // A failed RPC must not be treated as proof that the visitor is non-admin.
-        if (checks.every(result => result.error)) {
-          console.warn("Tacoma Nights admin analytics exclusion could not be verified; tracking was skipped for safety.");
+        const check = await client.rpc("tn_is_site_admin");
+        if (check.error) throw check.error;
+        if (check.data === true) {
+          try {
+            localStorage.setItem(EXCLUDE_KEY, "1");
+            localStorage.setItem("tn_analytics_excluded_v1", "1");
+          } catch (_) {}
           return;
         }
       }
