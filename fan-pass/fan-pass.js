@@ -58,6 +58,53 @@ function fitCardFields(){
   el.style.fontSize=size+"px";el.title=value;el.setAttribute("aria-label",value);
  }
 }
+let qrLibraryPromise=null;
+function loadQrLibrary(){
+ if(window.QRCode)return Promise.resolve(window.QRCode);
+ if(qrLibraryPromise)return qrLibraryPromise;
+ const sources=[
+  "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
+  "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"
+ ];
+ qrLibraryPromise=(async()=>{
+  for(const src of sources){
+   try{
+    await new Promise((resolve,reject)=>{
+     const script=document.createElement("script");
+     script.src=src;script.async=true;
+     script.onload=()=>window.QRCode?resolve():reject(new Error("QR library did not initialize"));
+     script.onerror=()=>reject(new Error("QR library failed to load"));
+     document.head.appendChild(script);
+    });
+    if(window.QRCode)return window.QRCode;
+   }catch(error){console.warn("Fan Pass QR loader:",error);}
+  }
+  throw new Error("QR generator could not be loaded");
+ })();
+ return qrLibraryPromise;
+}
+async function renderProfileQr(target,url){
+ target.replaceChildren();
+ target.setAttribute("aria-label","Scannable QR code linking to the member profile");
+ try{
+  const QR=await loadQrLibrary();
+  if(!target.isConnected)return;
+  target.replaceChildren();
+  new QR(target,{text:url,width:420,height:420,colorDark:"#080a10",colorLight:"#ffffff",correctLevel:QR.CorrectLevel.H});
+  const visual=target.querySelector("canvas,img,table");
+  if(!visual)throw new Error("QR code image was not generated");
+  target.querySelectorAll("img,canvas").forEach(el=>{
+   el.style.display="block";el.style.width="100%";el.style.height="100%";
+   el.style.imageRendering="pixelated";
+  });
+  target.dataset.qrReady="true";
+ }catch(error){
+  console.error("Fan Pass QR:",error);
+  target.dataset.qrReady="false";
+  target.textContent="QR CODE UNAVAILABLE";
+  target.style.cssText="display:grid;place-items:center;width:100%;height:100%;padding:8px;color:#111722;background:#fff;font:900 11px sans-serif;text-align:center";
+ }
+}
 function renderPass(){
  $("cardFanId").textContent=pass.fan_id;
  $("cardName").textContent=pass.display_name;
@@ -65,16 +112,12 @@ function renderPass(){
  $("backFanId").textContent=pass.fan_id;
  $("backName").textContent=pass.display_name;
  $("backDate").textContent=fmtDate(currentUser?.created_at||pass.created_at);
- const profileUrl=new URL("../member.html?id="+encodeURIComponent(currentUser.id),window.location.href).href;
+ const profileUrl=new URL("../member.html?id="+encodeURIComponent(currentUser.id),window.location.origin+"/tacomanights/").href;
  const qrLink=$("profileQrLink"),qrTarget=$("profileQr");
- if(qrLink)qrLink.href=profileUrl;
+ if(qrLink){qrLink.href=profileUrl;qrLink.setAttribute("aria-label","Open the profile for "+pass.display_name);}
  if(qrTarget){
   qrTarget.replaceChildren();
-  if(window.QRCode){
-   new QRCode(qrTarget,{text:profileUrl,width:320,height:320,colorDark:"#080a10",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
-  }else{
-   const fallback=document.createElement("span");fallback.textContent="QR UNAVAILABLE";fallback.style.cssText="display:grid;place-items:center;width:100%;height:100%;color:#111;font:900 10px sans-serif;text-align:center";qrTarget.appendChild(fallback);
-  }
+  renderProfileQr(qrTarget,profileUrl);
  }
  $("displayName").value=pass.display_name;
  const d=new Date(currentUser?.created_at||pass.created_at);
