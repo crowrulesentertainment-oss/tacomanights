@@ -77,7 +77,19 @@ jobs:
             echo "Subscriber counts are unchanged."
           else
             git commit -m "Refresh YouTube subscriber counts"
-            # Rebase the refresh commit on the latest main before pushing.
-            git pull --rebase origin main
-            git push
+            # Another site edit can update main while this refresh is running.
+            # Retry against the newest main and prefer this freshly fetched count
+            # if the same JSON file changed in both commits.
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase -X theirs origin/main
+              if git push; then
+                echo "Subscriber counts pushed successfully."
+                exit 0
+              fi
+              echo "Push attempt $attempt failed because main moved; retrying."
+              sleep $((attempt * 2))
+            done
+            echo "Unable to push subscriber counts after 5 attempts."
+            exit 1
           fi
