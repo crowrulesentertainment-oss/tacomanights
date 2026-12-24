@@ -14,19 +14,27 @@ const fmtDate=value=>new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric
 function setMode(mode){const signup=mode==="signup";$("loginForm").classList.toggle("hidden",signup);$("signupForm").classList.toggle("hidden",!signup);$("loginTab").setAttribute("aria-selected",String(!signup));$("signupTab").setAttribute("aria-selected",String(signup));say("authMessage","");}
 function renderSegments(){ $("segments").innerHTML=segments.map(s=>{const active=followed.has(s.key);return '<article class="segment"><div><strong>'+s.name+'</strong><small>'+s.desc+'</small></div><button type="button" data-segment="'+s.key+'" class="'+(active?"following":"")+'">'+(active?"✓ FOLLOWING":"＋ FOLLOW")+'</button></article>';}).join("");}
 function fitCardFields(){
- const fields=[["cardFanId",String(pass?.fan_id||""),30,9],["cardName",String(pass?.display_name||"Tacoma Fan"),30,9],["cardDate",pass?fmtDate(pass.created_at):"—",28,9]];
+ const fields=[
+  ["cardFanId",String(pass?.fan_id||""),30,8],
+  ["cardName",String(pass?.display_name||"Tacoma Fan"),32,8],
+  ["cardDate",pass?fmtDate(pass.created_at):"—",28,8]
+ ];
  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
  for(const [id,value,max,min] of fields){
   const el=$(id);if(!el)continue;
   el.textContent=value;
-  const available=Math.max(10,el.parentElement.clientWidth-12);
-  const family=getComputedStyle(el).fontFamily||"Barlow Condensed";
+  const box=el.parentElement;
+  const available=Math.max(8,box.clientWidth-14);
+  const family='"Barlow Condensed",sans-serif';
   let size=max;
-  const weight=getComputedStyle(el).fontWeight||"800";
-  const measure=()=>{ctx.font=weight+" "+size+"px "+family;return ctx.measureText(value).width;};
-  while(size>min&&measure()>available)size-=.5;
+  const measure=()=>{ctx.font="800 "+size+"px "+family;return ctx.measureText(value).width;};
+  while(size>min&&measure()>available)size=Math.max(min,size-.5);
   el.style.fontSize=size+"px";
+  el.style.width="100%";
   el.style.maxWidth="100%";
+  el.style.display="block";
+  el.style.textAlign="center";
+  el.style.whiteSpace="nowrap";
   el.title=value;
   el.setAttribute("aria-label",value);
  }
@@ -88,12 +96,12 @@ $("download").addEventListener("click",async()=>{
   const img=new Image();img.src="pass.png";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
   ctx.drawImage(img,0,0,1600,900);
   const glow=ctx.createLinearGradient(0,0,0,430);glow.addColorStop(0,"rgba(0,0,0,.10)");glow.addColorStop(1,"rgba(0,0,0,.42)");ctx.fillStyle=glow;ctx.fillRect(40,40,1520,475);
-  ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=4;ctx.fillStyle="#fff";
+  await document.fonts.ready;ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=4;ctx.fillStyle="#fff";
   const fit=(value,maxWidth,startSize,minSize)=>{let size=startSize;ctx.font="800 "+size+"px Barlow Condensed";while(ctx.measureText(value).width>maxWidth&&size>minSize){size--;ctx.font="800 "+size+"px Barlow Condensed";}return size;};
   const fanName=String(pass.display_name||"Tacoma Fan"),memberDate=fmtDate(pass.created_at);
-  ctx.font="800 "+fit(String(pass.fan_id),490,46,16)+"px Barlow Condensed";ctx.fillText(pass.fan_id,269,675,490);
-  ctx.font="800 "+fit(fanName,490,46,14)+"px Barlow Condensed";ctx.fillText(fanName,877,675,490);
-  ctx.font="800 "+fit(memberDate,285,42,13)+"px Barlow Condensed";ctx.fillText(memberDate,1381,675,285);
+  ctx.font="800 "+fit(String(pass.fan_id),490,46,16)+"px Barlow Condensed";ctx.fillText(pass.fan_id,269,675,450);
+  ctx.font="800 "+fit(fanName,490,46,14)+"px Barlow Condensed";ctx.fillText(fanName,877,675,450);
+  ctx.font="800 "+fit(memberDate,285,42,13)+"px Barlow Condensed";ctx.fillText(memberDate,1381,675,260);
   ctx.shadowBlur=0;
   const d=new Date(pass.created_at);if(d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z")){ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 42px 'Barlow Condensed',sans-serif";ctx.fillText("★ FOUNDING FAN 2027 ★",800,800);}
   ctx.textAlign="left";ctx.font="800 20px 'DM Sans',sans-serif";ctx.fillStyle="#e5e5e8";ctx.fillText("COMMUNITY MEMBER",90,850);ctx.textAlign="right";ctx.fillText("THE 253",1510,850);
