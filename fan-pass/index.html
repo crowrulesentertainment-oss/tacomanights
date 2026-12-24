@@ -56,15 +56,16 @@ body{background:linear-gradient(180deg,rgba(7,10,17,.90),rgba(7,10,17,.98)),radi
 
 
 /* Precision alignment: each live value is anchored to the center of its printed field. */
+/* Precision field overlay: fixed card-relative centers, responsive type, no cross-field bleed. */
 .meta{position:absolute;inset:0;display:block;margin:0;padding:0;pointer-events:none}
-.meta>div{position:absolute;top:75%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;min-width:0;height:5.2%;text-align:center;overflow:hidden}
-.meta>div:nth-child(1){left:16.8%;width:30.8%}
-.meta>div:nth-child(2){left:54.8%;width:30.8%}
-.meta>div:nth-child(3){left:86.3%;width:18.2%}
+.meta>div{position:absolute;top:75%;transform:translate(-50%,-50%);display:grid;place-items:center;min-width:0;height:5.6%;text-align:center;overflow:hidden;contain:layout paint}
+.meta>div:nth-child(1){left:16.8%;width:29.6%}
+.meta>div:nth-child(2){left:54.8%;width:29.6%}
+.meta>div:nth-child(3){left:86.3%;width:17.4%}
 .meta small{display:none}
-.meta strong{display:block;flex:0 1 auto;width:100%;max-width:100%;min-width:0;margin:0;padding:0 2%;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.08;letter-spacing:0;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(.48rem,1.65vw,1.42rem);font-variant-numeric:tabular-nums;filter:drop-shadow(0 1px 2px #000)}
-@media(max-width:780px){.meta>div{top:75%;height:5.4%}.meta strong{font-size:clamp(.45rem,2vw,.98rem)}}
-@media(max-width:480px){.meta>div{top:75%;height:5.5%}.meta>div:nth-child(1),.meta>div:nth-child(2){width:30.8%}.meta>div:nth-child(3){width:18.2%}.meta strong{font-size:2.35vw;padding:0 1%}}
+.meta strong{display:block;width:100%;max-width:100%;min-width:0;margin:0 auto;padding:0 1.5%;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(.46rem,1.55vw,1.36rem);font-variant-numeric:tabular-nums lining-nums;letter-spacing:0;text-shadow:0 1px 3px #000,0 0 8px #0009}
+@media(max-width:780px){.meta>div{top:75%;height:5.8%}.meta strong{font-size:clamp(.44rem,1.9vw,.94rem)}}
+@media(max-width:480px){.meta>div{top:75%;height:6%}.meta>div:nth-child(1),.meta>div:nth-child(2){width:29.6%}.meta>div:nth-child(3){width:17.4%}.meta strong{font-size:2.2vw;padding:0 1%}}
 </style>
 </head>
 <body>
