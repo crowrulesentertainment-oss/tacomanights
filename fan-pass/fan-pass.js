@@ -14,22 +14,37 @@ const fmtDate=value=>new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric
 function setMode(mode){const signup=mode==="signup";$("loginForm").classList.toggle("hidden",signup);$("signupForm").classList.toggle("hidden",!signup);$("loginTab").setAttribute("aria-selected",String(!signup));$("signupTab").setAttribute("aria-selected",String(signup));say("authMessage","");}
 function renderSegments(){ $("segments").innerHTML=segments.map(s=>{const active=followed.has(s.key);return '<article class="segment"><div><strong>'+s.name+'</strong><small>'+s.desc+'</small></div><button type="button" data-segment="'+s.key+'" class="'+(active?"following":"")+'">'+(active?"✓ FOLLOWING":"＋ FOLLOW")+'</button></article>';}).join("");}
 function fitCardFields(){
- const fields=[["cardFanId",String(pass?.fan_id||""),28,11],["cardName",String(pass?.display_name||"Tacoma Fan"),30,11],["cardDate",pass?fmtDate(pass.created_at):"—",28,11]];
+ const fields=[["cardFanId",String(pass?.fan_id||""),30,9],["cardName",String(pass?.display_name||"Tacoma Fan"),30,9],["cardDate",pass?fmtDate(pass.created_at):"—",28,9]];
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
  for(const [id,value,max,min] of fields){
-  const el=$(id);if(!el)continue;el.textContent=value;
-  const available=Math.max(12,el.parentElement.clientWidth-3);
-  const ctx=document.createElement("canvas").getContext("2d");
-  const family=getComputedStyle(el).fontFamily||"Barlow Condensed";let size=max;
-  while(size>min){ctx.font="800 "+size+"px "+family;if(ctx.measureText(value).width<=available)break;size--;}
-  el.style.fontSize=size+"px";el.title=value;
+  const el=$(id);if(!el)continue;
+  el.textContent=value;
+  const available=Math.max(10,el.parentElement.clientWidth-12);
+  const family=getComputedStyle(el).fontFamily||"Barlow Condensed";
+  let size=max;
+  const weight=getComputedStyle(el).fontWeight||"800";
+  const measure=()=>{ctx.font=weight+" "+size+"px "+family;return ctx.measureText(value).width;};
+  while(size>min&&measure()>available)size-=.5;
+  el.style.fontSize=size+"px";
+  el.style.maxWidth="100%";
+  el.title=value;
+  el.setAttribute("aria-label",value);
  }
+}
+let cardResizeObserver;
+function observeCardSize(){
+ const card=$("fanCard");
+ if(!card||typeof ResizeObserver==="undefined")return;
+ if(cardResizeObserver)cardResizeObserver.disconnect();
+ cardResizeObserver=new ResizeObserver(()=>{if(pass)fitCardFields();});
+ cardResizeObserver.observe(card);
 }
 window.addEventListener("resize",()=>{if(pass)fitCardFields();},{passive:true});
 function renderPass(){
  $("cardFanId").textContent=pass.fan_id;
  $("cardName").textContent=pass.display_name;
  $("cardDate").textContent=fmtDate(pass.created_at);
- requestAnimationFrame(fitCardFields);
+ requestAnimationFrame(()=>{fitCardFields();observeCardSize();});
  $("displayName").value=pass.display_name;
  const d=new Date(pass.created_at);
  const founder=d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z");
@@ -76,9 +91,9 @@ $("download").addEventListener("click",async()=>{
   ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=4;ctx.fillStyle="#fff";
   const fit=(value,maxWidth,startSize,minSize)=>{let size=startSize;ctx.font="800 "+size+"px Barlow Condensed";while(ctx.measureText(value).width>maxWidth&&size>minSize){size--;ctx.font="800 "+size+"px Barlow Condensed";}return size;};
   const fanName=String(pass.display_name||"Tacoma Fan"),memberDate=fmtDate(pass.created_at);
-  ctx.font="800 "+fit(String(pass.fan_id),490,46,16)+"px Barlow Condensed";ctx.fillText(pass.fan_id,269,668);
-  ctx.font="800 "+fit(fanName,490,46,14)+"px Barlow Condensed";ctx.fillText(fanName,877,668);
-  ctx.font="800 "+fit(memberDate,285,42,13)+"px Barlow Condensed";ctx.fillText(memberDate,1381,668);
+  ctx.font="800 "+fit(String(pass.fan_id),490,46,16)+"px Barlow Condensed";ctx.fillText(pass.fan_id,269,675,490);
+  ctx.font="800 "+fit(fanName,490,46,14)+"px Barlow Condensed";ctx.fillText(fanName,877,675,490);
+  ctx.font="800 "+fit(memberDate,285,42,13)+"px Barlow Condensed";ctx.fillText(memberDate,1381,675,285);
   ctx.shadowBlur=0;
   const d=new Date(pass.created_at);if(d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z")){ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 42px 'Barlow Condensed',sans-serif";ctx.fillText("★ FOUNDING FAN 2027 ★",800,800);}
   ctx.textAlign="left";ctx.font="800 20px 'DM Sans',sans-serif";ctx.fillStyle="#e5e5e8";ctx.fillText("COMMUNITY MEMBER",90,850);ctx.textAlign="right";ctx.fillText("THE 253",1510,850);
