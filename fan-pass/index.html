@@ -51,7 +51,7 @@
 </head>
 <body>
 <div class="wrap">
-<header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 3.5</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
+<header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 3.6</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
 <section id="authPanel" class="panel auth">
 <div class="kicker">Free community membership</div><h1 style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Claim your <span style="color:var(--red2)">Fan Pass.</span></h1>
 <p class="muted">Create your free Tacoma Nights account or sign in to view your private Digital Fan Pass.</p>
@@ -63,6 +63,15 @@
 <p class="fineprint">Free membership. No subscription or payment required. Your Fan Pass and profile are private unless you choose to share your downloaded card.</p>
 </section>
 <main id="app" class="hidden">
+<section id="enablePanel" class="panel auth hidden" aria-labelledby="enableTitle">
+  <div class="kicker">Your membership · Your choice</div>
+  <h1 id="enableTitle" style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Your Fan Pass is <span style="color:var(--red2)">not enabled.</span></h1>
+  <p class="muted">Your Tacoma Nights account does not automatically activate a Digital Fan Pass. Choose whether you want to create and activate your personal card.</p>
+  <div class="privacy">If you enable your Fan Pass, Tacoma Nights will create your unique Fan ID and display your fan name and account creation date on your private card. You can download or print it after activation. You can continue using your account without enabling a Fan Pass.</div>
+  <button id="enableFanPass" class="btn primary wide" type="button" style="margin-top:20px">Enable My Fan Pass</button>
+  <p id="enableMessage" class="message" role="status" aria-live="polite"></p>
+</section>
+<div id="memberArea" class="hidden">
 <div class="topline"><div><div class="kicker">Your official member identity</div><h1>YOUR DIGITAL FAN PASS</h1><p>One region. Many perspectives. Countless stories.</p></div><span class="kicker">FREE · PERSONAL · SHAREABLE</span></div>
 <article id="fanCard" class="card-shell" aria-label="Personalized Tacoma Nights Digital Fan Pass">
 <div class="card-content">
@@ -75,8 +84,9 @@
 <section class="panel"><div class="kicker">Personal profile</div><h2 class="section-title" style="margin-top:5px">Your Fan Identity</h2><div class="profile-row"><div class="field" style="margin-bottom:0"><label for="displayName">Fan display name</label><input id="displayName" maxlength="60" minlength="2"></div><button id="saveName" class="btn primary" type="button">Save name</button></div><p id="profileMessage" class="message" role="status" aria-live="polite"></p><div class="privacy">Your Fan ID and membership record are private. Only aggregate segment fan counts are intended for public display.</div></section>
 <section><div class="kicker" style="margin-top:30px">Choose your affiliations</div><h2 class="section-title" style="margin-top:5px">Follow the five perspectives</h2><p class="muted">Follow or unfollow any segment at any time. These affiliations connect to the existing Tacoma Nights segment fan system.</p><div id="segments" class="segment-grid"></div><p id="segmentMessage" class="message" role="status" aria-live="polite"></p></section>
 <p class="fineprint">A Digital Fan Pass is a free community membership identity. It is not an event ticket, paid subscription, credential for entry, or guarantee of participation.</p>
+</div>
 </main></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script><script src="fan-pass.js?v=20261224-auto-member-card"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script><script src="fan-pass.js?v=20261224-member-opt-in"></script>
 </body></html>
 <style>
 /* Fine alignment: place the Fan ID value directly beneath the F in the background heading. */
