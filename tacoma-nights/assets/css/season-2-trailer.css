@@ -224,3 +224,9 @@
   .crtv-embed-shell{height:1250px;min-height:1250px;aspect-ratio:auto}
   .crtv-embed-shell iframe{min-height:1250px}
 }
+
+
+/* Compact CrowRules TV embed: cinematic 16:9 channel player. */
+.crtv-embed-shell{height:auto;min-height:0;max-height:none;aspect-ratio:16/9;overflow:hidden}
+.crtv-embed-shell iframe{width:100%;height:100%;min-height:0}
+@media(max-width:700px){.crtv-embed-shell{height:auto;min-height:0;aspect-ratio:16/9}.crtv-embed-shell iframe{min-height:0}}
