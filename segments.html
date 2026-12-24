@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  function stop(){if(timer){clearInterval(timer);timer=null;}}
  function start(){
   stop();
-  if(!reduced&&!paused&&!document.hidden)timer=setInterval(()=>show(active+1),7000);
+  if(!reduced&&!paused&&!document.hidden)timer=setInterval(()=>show(active+1),8000);
  }
  function pause(){paused=true;stop();}
  function resume(){paused=false;start();}
