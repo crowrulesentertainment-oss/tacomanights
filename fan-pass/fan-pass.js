@@ -225,7 +225,17 @@ $("fanCard").addEventListener("click",event=>{
  button.setAttribute("aria-pressed",String(flipped));
  button.textContent=flipped?"Flip Card · View Front":"Flip Card · View Back";
 });
-$("print").addEventListener("click",()=>window.print());
+$("print").addEventListener("click",async()=>{
+ const button=$("print");button.disabled=true;
+ try{
+  const qr=$("profileQr"),link=$("profileQrLink");
+  if(qr&&link&&qr.dataset.qrReady!=="true"){
+   say("cardActionMessage","Preparing your member-profile QR code for the two-sided print…");
+   await renderProfileQr(qr,link.href);
+  }
+  window.print();
+ }finally{button.disabled=false;}
+});
 if(!db){say("authMessage","Tacoma Nights account services could not initialize. Please refresh and try again.");$("loginForm").querySelector("button").disabled=true;$("signupForm").querySelector("button").disabled=true;return;}
 db.auth.onAuthStateChange((_event,session)=>{if(session)useSession(session);else useSession(null);});
 db.auth.getSession().then(({data,error})=>{if(error)throw error;return useSession(data.session);}).catch(error=>say("authMessage",error.message||"Unable to check your sign-in."));
