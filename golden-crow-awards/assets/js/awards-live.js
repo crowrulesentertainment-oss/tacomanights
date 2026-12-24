@@ -19,7 +19,7 @@ async function boot(){
   db.from("community_golden_crow_public_nominations").select("id,award_year,award_category,nominee_name,statement,created_at").eq("award_year",year).order("created_at",{ascending:false})
  ]);
  if(catRes.error)throw catRes.error;if(nomRes.error)throw nomRes.error;
- const categories=catRes.data||[],nominations=nomRes.data||[],approved=nominations.filter(n=>n.status==="approved");
+ const categories=catRes.data||[],nominations=nomRes.data||[],approved=nominations;
  const profiles={};
  let voteCounts={};const totals=await db.from("community_golden_crow_vote_totals").select("nomination_id,vote_count");if(!totals.error)(totals.data||[]).forEach(v=>voteCounts[v.nomination_id]=v.vote_count);
  let myVotes={};
