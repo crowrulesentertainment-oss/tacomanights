@@ -23,10 +23,14 @@ function renderPass(){
  $("founderBadge").classList.toggle("hidden",!founder);
 }
 async function loadPass(){
- const {data,error}=await db.rpc("tn_get_or_create_fan_pass");
- if(error)throw error;
- pass=Array.isArray(data)?data[0]:data;
- if(!pass)throw new Error("Your Fan Pass could not be created. Please try again.");
+ const {data:existing,error:readError}=await db.from("tn_fan_passes").select("user_id,fan_id,display_name,created_at").eq("user_id",currentUser.id).maybeSingle();
+ if(readError)throw readError;
+ if(existing){pass=existing;}else{
+  const preferred=String(currentUser.user_metadata?.display_name||"Tacoma Fan").trim().slice(0,60);
+  const {data:created,error:createError}=await db.from("tn_fan_passes").insert({display_name:preferred.length>=2?preferred:"Tacoma Fan"}).select("user_id,fan_id,display_name,created_at").single();
+  if(createError)throw createError;
+  pass=created;
+ }
  const {data:rows,error:followError}=await db.from("tn_segment_fans").select("segment_key").eq("user_id",currentUser.id);
  if(followError)throw followError;
  followed=new Set((rows||[]).map(x=>x.segment_key));
@@ -44,7 +48,7 @@ $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.
 $("signupForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector("button[type=submit]");b.disabled=true;say("authMessage","Creating your free account…");try{const {data,error}=await db.auth.signUp({email:$("signupEmail").value.trim(),password:$("signupPassword").value,options:{data:{display_name:$("signupName").value.trim()},emailRedirectTo:location.href.split("#")[0]}});if(error)throw error;if(data.session){await useSession(data.session);}else{say("authMessage","Your account request was accepted. Check your email and confirm your address, then return here and sign in. Your Fan Pass will be created after your first successful sign-in.");}}catch(error){say("authMessage",error.message||"Unable to create your account.");}finally{b.disabled=false;}});
 $("forgot").addEventListener("click",async()=>{const email=$("loginEmail").value.trim();if(!email){say("authMessage","Enter your email address first.");return;}try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0]});if(error)throw error;say("authMessage","If an account exists for that email, a password reset message has been sent.");}catch(error){say("authMessage",error.message||"Unable to request a password reset.");}});
 $("signout").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){say("profileMessage",error.message);return;}followed.clear();await useSession(null);});
-$("saveName").addEventListener("click",async()=>{const button=$("saveName");button.disabled=true;say("profileMessage","Saving…");try{const {data,error}=await db.rpc("tn_update_fan_pass_display_name",{p_display_name:$("displayName").value.trim()});if(error)throw error;pass.display_name=$("displayName").value.trim();renderPass();say("profileMessage","Your Fan Pass name has been updated.");}catch(error){say("profileMessage",error.message||"Unable to update your name.");}finally{button.disabled=false;}});
+$("saveName").addEventListener("click",async()=>{const button=$("saveName");button.disabled=true;say("profileMessage","Saving…");try{const name=$("displayName").value.trim();const {data,error}=await db.from("tn_fan_passes").update({display_name:name}).eq("user_id",currentUser.id).select("display_name").single();if(error)throw error;pass.display_name=data.display_name;renderPass();say("profileMessage","Your Fan Pass name has been updated.");}catch(error){say("profileMessage",error.message||"Unable to update your name.");}finally{button.disabled=false;}});
 $("segments").addEventListener("click",async e=>{const button=e.target.closest("[data-segment]");if(!button||busy)return;const key=button.dataset.segment;if(!segments.some(s=>s.key===key))return;busy=true;button.disabled=true;const wasFollowing=followed.has(key);say("segmentMessage",wasFollowing?"Updating your affiliation…":"Adding your affiliation…");try{if(wasFollowing){const {error}=await db.from("tn_segment_fans").delete().eq("segment_key",key).eq("user_id",currentUser.id);if(error)throw error;followed.delete(key);}else{const {error}=await db.from("tn_segment_fans").insert({segment_key:key,user_id:currentUser.id});if(error&&error.code!=="23505")throw error;followed.add(key);}renderSegments();say("segmentMessage",wasFollowing?"You unfollowed this perspective.":"You're now following this perspective.");}catch(error){say("segmentMessage",error.message||"Unable to update this affiliation.");}finally{busy=false;}});
 $("download").addEventListener("click",async()=>{
  const button=$("download");button.disabled=true;
