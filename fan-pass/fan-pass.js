@@ -62,6 +62,9 @@ function renderPass(){
  $("cardFanId").textContent=pass.fan_id;
  $("cardName").textContent=pass.display_name;
  $("cardDate").textContent=fmtDate(currentUser?.created_at||pass.created_at);
+ $("backFanId").textContent=pass.fan_id;
+ $("backName").textContent=pass.display_name;
+ $("backDate").textContent=fmtDate(currentUser?.created_at||pass.created_at);
  $("displayName").value=pass.display_name;
  const d=new Date(currentUser?.created_at||pass.created_at);
  const founder=d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z");
@@ -156,6 +159,17 @@ $("copyFanId").addEventListener("click",async()=>{
   say("cardActionMessage","Fan ID "+value+" copied to your clipboard.");
  }catch(error){say("cardActionMessage",error.message||"Unable to copy your Fan ID.");}
  finally{button.disabled=false;}
+});
+$("flipCard").addEventListener("click",()=>{
+ const card=$("fanCard"),button=$("flipCard"),flipped=card.classList.toggle("is-flipped");
+ button.setAttribute("aria-pressed",String(flipped));
+ button.textContent=flipped?"Flip Card · View Front":"Flip Card · View Back";
+});
+$("fanCard").addEventListener("click",event=>{
+ if(event.target.closest("button,a,input"))return;
+ const card=$("fanCard"),button=$("flipCard"),flipped=card.classList.toggle("is-flipped");
+ button.setAttribute("aria-pressed",String(flipped));
+ button.textContent=flipped?"Flip Card · View Front":"Flip Card · View Back";
 });
 $("print").addEventListener("click",()=>window.print());
 if(!db){say("authMessage","Tacoma Nights account services could not initialize. Please refresh and try again.");$("loginForm").querySelector("button").disabled=true;$("signupForm").querySelector("button").disabled=true;return;}
