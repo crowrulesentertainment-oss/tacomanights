@@ -71,3 +71,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Dedicated About page hero banner */
 .gca-about-hero{min-height:clamp(500px,66vh,700px);background-position:center 45%}.gca-about-hero .gca-home-hero-inner{padding-top:clamp(65px,8vw,110px);padding-bottom:clamp(65px,8vw,110px)}.gca-about-hero h1{max-width:980px}.gca-about-hero .gca-home-foot{margin-top:44px}
 @media(max-width:700px){.gca-about-hero{min-height:570px;background-position:58% center}}
+
+/* Golden Crow Awards categories hero */
+.gca-categories-hero{min-height:clamp(500px,66vh,700px);background-position:center 46%}.gca-categories-hero .gca-home-hero-inner{padding-top:clamp(65px,8vw,110px);padding-bottom:clamp(65px,8vw,110px)}.gca-categories-hero h1{max-width:980px}.gca-categories-hero .gca-home-foot{margin-top:44px}
+@media(max-width:700px){.gca-categories-hero{min-height:570px;background-position:58% center}}
