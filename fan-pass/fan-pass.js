@@ -49,7 +49,7 @@ function observeCardSize(){
 }
 window.addEventListener("resize",()=>{if(pass)fitCardFields();},{passive:true});
 function fitCardFields(){
- const fields=[["cardFanId",String(pass?.fan_id||""),30,8],["cardName",String(pass?.display_name||"Tacoma Fan"),32,8],["cardDate",pass?fmtDate(pass.created_at):"—",28,8]];
+ const fields=[["cardFanId",String(pass?.fan_id||""),30,8],["cardName",String(pass?.display_name||"Tacoma Fan"),32,8],["cardDate",pass?fmtDate(currentUser?.created_at||pass.created_at):"—",28,8]];
  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
  for(const [id,value,max,min] of fields){
   const el=$(id);if(!el)continue;el.textContent=value;
@@ -114,7 +114,7 @@ $("download").addEventListener("click",async()=>{
    ctx.fillStyle="#fff";ctx.fillText(field.value,field.x,field.y||682,field.max);
   }
   ctx.shadowBlur=0;
-  const d=new Date(pass.created_at);if(d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z")){ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 42px 'Barlow Condensed',sans-serif";ctx.fillText("★ FOUNDING FAN 2027 ★",800,800);}
+  const d=new Date(currentUser?.created_at||pass.created_at);if(d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z")){ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 42px 'Barlow Condensed',sans-serif";ctx.fillText("★ FOUNDING FAN 2027 ★",800,800);}
   ctx.textAlign="left";ctx.font="800 20px 'DM Sans',sans-serif";ctx.fillStyle="#e5e5e8";ctx.fillText("COMMUNITY MEMBER",90,850);ctx.textAlign="right";ctx.fillText("THE 253",1510,850);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG export is not available in this browser.");const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=pass.fan_id.toLowerCase()+"-digital-fan-pass.png";a.click();URL.revokeObjectURL(url);
  }catch(error){console.error(error);say("profileMessage","Unable to download the card. Please try Print / Save PDF.");}finally{button.disabled=false;}
