@@ -221,6 +221,32 @@ $("copyProfileLink").addEventListener("click",async()=>{
  }catch(error){say("cardActionMessage",error.message||"Unable to copy your profile link.");}
  finally{button.disabled=false;}
 });
+$("shareFanPass").addEventListener("click",async()=>{
+ const button=$("shareFanPass");button.disabled=true;
+ try{
+  if(!currentUser?.id||!pass?.enabled_at)throw new Error("Enable your Fan Pass and sign in before sharing it.");
+  const url=new URL("../member.html?id="+encodeURIComponent(currentUser.id),window.location.href).href;
+  const shareData={
+   title:"My Tacoma Nights Fan Pass",
+   text:"I'm part of the Tacoma Nights community. Here's my Digital Fan Pass and member profile:",
+   url
+  };
+  if(typeof navigator.share==="function"){
+   await navigator.share(shareData);
+   say("cardActionMessage","Your Fan Pass share sheet was opened. Choose where you'd like to share it.");
+  }else{
+   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);}
+   else{
+    const helper=document.createElement("textarea");helper.value=url;helper.setAttribute("readonly","");helper.style.position="fixed";helper.style.opacity="0";document.body.appendChild(helper);helper.select();
+    const copied=document.execCommand("copy");helper.remove();if(!copied)throw new Error("Sharing and clipboard access are unavailable in this browser.");
+   }
+   say("cardActionMessage","Your Fan Pass profile link was copied. Paste it into a message or social post to share.");
+  }
+ }catch(error){
+  if(error.name==="AbortError"){say("cardActionMessage","Sharing cancelled. Your Fan Pass is unchanged.");}
+  else{say("cardActionMessage",error.message||"Unable to share your Fan Pass. Try Copy Profile Link.");}
+ }finally{button.disabled=false;}
+});
 $("copyFanId").addEventListener("click",async()=>{
  const button=$("copyFanId");button.disabled=true;
  try{
