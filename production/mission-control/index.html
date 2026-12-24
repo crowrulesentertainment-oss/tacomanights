@@ -138,7 +138,7 @@
  <div class="statusline" id="overview-fan-status" role="status">Aggregate segment counts only. Individual fan identities are not displayed here.</div>
 </div>
 <div class="card audience-intelligence" id="overview-audience-intelligence" style="margin-top:14px">
- <div class="head" style="margin-bottom:12px"><div><span class="eyebrow">AUDIENCE INTELLIGENCE · YOUTUBE + COMMUNITY</span><h2>Tacoma Nights Audience Growth</h2><p>Website fan membership and YouTube channel performance are reported separately. Refresh to update the connected public metrics.</p></div><div class="actions"><span class="pill gold" id="audience-intel-updated">CHECKING</span><button class="btn secondary" id="audience-intel-refresh" type="button">↻ Refresh audience</button></div></div>
+ <div class="head" style="margin-bottom:12px"><div><span class="eyebrow">AUDIENCE INTELLIGENCE · YOUTUBE + COMMUNITY</span><h2>Tacoma Nights Audience Growth</h2><p>Website fan membership and YouTube channel performance are reported separately. Refresh to update the connected public metrics.</p></div><div class="actions"><span class="pill gold" id="audience-intel-updated">CHECKING</span><button class="btn gold" id="audience-youtube-connect" type="button">Connect @CrowRules_TV</button><button class="btn secondary" id="audience-intel-refresh" type="button">↻ Refresh audience</button></div></div>
  <div class="grid stats audience-intel-stats">
   <div class="card"><div class="statlabel">Total segment fans</div><div class="statnum" id="audience-segment-fans">—</div><small class="invite-compare">Unique registered segment memberships</small></div>
   <div class="card"><div class="statlabel">YouTube subscribers · CrowRules TV</div><div class="statnum" id="audience-youtube-subs">—</div><small class="invite-compare" id="audience-youtube-status">Loading public channel count…</small></div>
@@ -148,8 +148,12 @@
   <div class="card"><div class="statlabel">Premiere attendance</div><div class="statnum" id="audience-premiere">Not connected</div><small class="invite-compare">Per-video concurrent / live data required</small></div>
  </div>
  <div class="grid two audience-intel-lower">
-  <div class="card"><div class="head" style="margin-bottom:8px"><div><h3>Local vs. international audience</h3><p>Viewer geography from YouTube Analytics.</p></div><span class="pill gold">NEEDS CONNECTION</span></div><div class="empty">Connect an authorized YouTube Analytics account to report Tacoma / Pierce County / Washington / U.S. / international viewer shares and top countries or cities.</div></div>
-  <div class="card"><div class="head" style="margin-bottom:8px"><div><h3>Discovery & conversion</h3><p>How viewers find episodes and move from Shorts to full episodes.</p></div><span class="pill gold">NEEDS CONNECTION</span></div><div class="list"><div class="item"><div><b>New vs. returning viewers</b><p>Requires YouTube Analytics audience reports.</p></div><span class="pill">Not connected</span></div><div class="item"><div><b>Traffic sources</b><p>Browse, suggested, search, external and other sources.</p></div><span class="pill">Not connected</span></div><div class="item"><div><b>Shorts → full-episode conversions</b><p>Requires linked video-level reporting or tracked links.</p></div><span class="pill">Not connected</span></div><div class="item"><div><b>Fan conversions by segment</b><p>Current fan totals are connected above; conversion rates need visit-to-fan attribution.</p></div><span class="pill">Partially connected</span></div></div></div>
+  <div class="card"><div class="head" style="margin-bottom:8px"><div><h3>Top viewer countries</h3><p>Views by country · last 28 complete days.</p></div><span class="pill green" id="audience-geo-state">WAITING FOR CONNECTION</span></div><div class="list" id="audience-country-list"><div class="empty">Connect the CrowRules TV channel to load geography.</div></div></div>
+  <div class="card"><div class="head" style="margin-bottom:8px"><div><h3>Traffic sources</h3><p>How viewers discovered your channel and videos.</p></div><span class="pill green" id="audience-traffic-state">WAITING FOR CONNECTION</span></div><div class="list" id="audience-traffic-list"><div class="empty">Connect the CrowRules TV channel to load discovery sources.</div></div></div>
+ </div>
+ <div class="grid two" style="margin-top:14px">
+  <div class="card"><h3>New vs. returning viewer activity</h3><p>Viewer type reporting when YouTube makes the audience data available.</p><div id="audience-viewer-types" class="list"><div class="empty">Waiting for YouTube Analytics connection.</div></div></div>
+  <div class="card"><h3>Daily viewing trend</h3><p>Views and watch time · last 28 complete days.</p><div id="audience-daily-trend" class="list"><div class="empty">Waiting for YouTube Analytics connection.</div></div></div>
  </div>
  <div class="audience-intel-foot"><span>Fan memberships come from Supabase. Subscriber totals are public YouTube channel statistics. Watch time, retention, geography, returning viewers and traffic-source metrics are not fabricated or inferred.</span><span id="audience-intel-status" class="statusline" role="status">Connecting to available audience sources…</span></div>
  <div class="toolbar"><a class="btn secondary" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">Open YouTube Studio Analytics ↗</a><a class="btn secondary" href="https://support.google.com/youtube/answer/9314355" target="_blank" rel="noopener noreferrer">YouTube Analytics help ↗</a></div>
@@ -592,32 +596,61 @@ async function loadTacomaAudienceIntel(){
  const status=$("audience-intel-status"),badge=$("audience-intel-updated"),fan=$("audience-segment-fans"),subs=$("audience-youtube-subs"),subStatus=$("audience-youtube-status");
  if(!status||!sb)return;
  if(badge)badge.textContent="REFRESHING";
- if(status)status.textContent="Loading Supabase fan totals and public YouTube subscriber statistics…";
+ if(status)status.textContent="Loading Tacoma Nights fan totals and CrowRules TV channel statistics…";
+ const sessionResult=await sb.auth.getSession(),session=sessionResult.data?.session;
+ const headers=session?.access_token?{Authorization:"Bearer "+session.access_token}:{};
  const results=await Promise.allSettled([
   sb.from("tn_segment_fan_counts").select("fan_count"),
   fetch("https://tmcdmxolvsawgfnqirmy.supabase.co/functions/v1/crowrules-tv-subscriber-count",{cache:"no-store",headers:{Accept:"application/json"}}).then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||"Subscriber endpoint unavailable");return data;})
  ]);
- const fanResult=results[0];
- if(fanResult.status==="fulfilled"&&!fanResult.value.error){
-  const total=(fanResult.value.data||[]).reduce((sum,row)=>sum+Math.max(0,Number(row.fan_count)||0),0);
-  if(fan)fan.textContent=total.toLocaleString("en-US");
- }else{
-  if(fan)fan.textContent="Unavailable";
-  console.warn("Audience fan total:",fanResult.reason||fanResult.value?.error);
+ const fr=results[0];
+ if(fr.status==="fulfilled"&&!fr.value.error){const total=(fr.value.data||[]).reduce((sum,row)=>sum+Math.max(0,Number(row.fan_count)||0),0);if(fan)fan.textContent=total.toLocaleString("en-US");}
+ else{if(fan)fan.textContent="Unavailable";console.warn("Audience fan total:",fr.reason||fr.value?.error);}
+ const sr=results[1];
+ if(sr.status==="fulfilled"){const d=sr.value,raw=d.subscriberCount??d.subscribers??d.subscriber_count;if(d.hiddenSubscriberCount||raw==null){if(subs)subs.textContent="Hidden";if(subStatus)subStatus.textContent="YouTube does not expose a public count.";}else{if(subs)subs.textContent=Math.max(0,Number(raw)||0).toLocaleString("en-US");if(subStatus)subStatus.textContent="Public CrowRules TV channel count · "+new Date(d.fetchedAt||Date.now()).toLocaleString();}}
+ else{if(subs)subs.textContent="Unavailable";if(subStatus)subStatus.textContent=sr.reason?.message||"Public subscriber count unavailable.";}
+ const connect=$("audience-youtube-connect");
+ if(connect){
+  connect.disabled=!session||!isAdmin;
+  connect.textContent=session?"Connect / refresh @CrowRules_TV":"Sign in to connect @CrowRules_TV";
  }
- const subResult=results[1];
- if(subResult.status==="fulfilled"){
-  const data=subResult.value,raw=data.subscriberCount??data.subscribers??data.subscriber_count;
-  if(data.hiddenSubscriberCount||raw==null){if(subs)subs.textContent="Hidden";if(subStatus)subStatus.textContent="YouTube does not expose a public count.";}
-  else{const n=Math.max(0,Number(raw)||0);if(subs)subs.textContent=n.toLocaleString("en-US");if(subStatus)subStatus.textContent="Public channel count · "+new Date(data.fetchedAt||Date.now()).toLocaleString();}
- }else{
-  if(subs)subs.textContent="Unavailable";
-  if(subStatus)subStatus.textContent=subResult.reason?.message||"Public subscriber count could not be loaded.";
+ let analytics=null;
+ if(session?.access_token&&isAdmin){
+  try{
+   const r=await fetch("https://tmcdmxolvsawgfnqirmy.supabase.co/functions/v1/tacoma-youtube-analytics",{headers,cache:"no-store"});
+   analytics=await r.json();
+   if(!r.ok)throw new Error(analytics.error||"YouTube Analytics request failed.");
+  }catch(e){console.warn("YouTube Analytics:",e);if(status)status.textContent=e.message||"Analytics could not be loaded.";}
  }
- const failures=results.filter(x=>x.status==="rejected"||(x.status==="fulfilled"&&x.value?.error));
- if(badge)badge.textContent=failures.length?"PARTIAL DATA":"UPDATED";
- if(status)status.textContent="Last checked "+new Date().toLocaleTimeString()+". YouTube Analytics metrics remain marked Not connected until an authorized Analytics API integration is configured.";
+ if(analytics?.connected){
+  const rows=analytics.overview?.rows?.[0]||[],headers=analytics.overview?.columnHeaders||[],val=name=>{const i=headers.findIndex(h=>h.name===name);return i>=0?Number(rows[i])||0:null;};
+  const minutes=val("estimatedMinutesWatched"),avgPct=val("averageViewPercentage");
+  $("audience-watch-time").textContent=minutes==null?"—":(minutes>=60?(minutes/60).toFixed(1)+" hrs":Math.round(minutes)+" min");
+  $("audience-average-viewed").textContent=avgPct==null?"—":avgPct.toFixed(1)+"%";
+  $("audience-youtube-status").textContent="Private Analytics connected · "+analytics.channel;
+  $("audience-intel-updated").textContent="ANALYTICS CONNECTED";
+  $("audience-geo-state").textContent="LIVE REPORT";
+  $("audience-traffic-state").textContent="LIVE REPORT";
+  const countries=analytics.countries?.rows||[],countryHeaders=analytics.countries?.columnHeaders||[],countryName=countryHeaders.findIndex(h=>h.name==="country"),countryViews=countryHeaders.findIndex(h=>h.name==="views");
+  $("audience-country-list").innerHTML=countries.slice(0,10).map(row=>'<div class="item"><b>'+esc(row[countryName]||"Unknown")+'</b><span class="pill">'+(Number(row[countryViews])||0).toLocaleString()+" views</span></div>").join("")||empty("No country-level rows were returned for this period.");
+  const traffic=analytics.traffic?.rows||[],th=analytics.traffic?.columnHeaders||[],ti=th.findIndex(h=>h.name==="insightTrafficSourceType"),tv=th.findIndex(h=>h.name==="views");
+  $("audience-traffic-list").innerHTML=traffic.slice(0,10).map(row=>'<div class="item"><b>'+esc(String(row[ti]||"Other").replaceAll("_"," ").toLowerCase())+'</b><span class="pill">'+(Number(row[tv])||0).toLocaleString()+" views</span></div>").join("")||empty("No traffic-source rows were returned.");
+  const daily=analytics.days?.rows||[],dh=analytics.days?.columnHeaders||[],di=dh.findIndex(h=>h.name==="day"),dv=dh.findIndex(h=>h.name==="views"),dm=dh.findIndex(h=>h.name==="estimatedMinutesWatched");
+  $("audience-daily-trend").innerHTML=daily.slice(-10).reverse().map(row=>'<div class="item"><b>'+esc(row[di]||"")+'</b><span class="pill">'+(Number(row[dv])||0).toLocaleString()+" views · "+Math.round(Number(row[dm])||0).toLocaleString()+" min</span></div>").join("")||empty("No daily viewing data returned.");
+  const viewer=analytics.viewerTypes?.rows||[],vh=analytics.viewerTypes?.columnHeaders||[],vi=vh.findIndex(h=>h.name==="viewerType"),vv=vh.findIndex(h=>h.name==="views");
+  $("audience-viewer-types").innerHTML=viewer.map(row=>'<div class="item"><b>'+esc(String(row[vi]||"").replaceAll("_"," ").toLowerCase())+'</b><span class="pill">'+(Number(row[vv])||0).toLocaleString()+" views</span></div>").join("")||empty("YouTube did not return viewer-type data for this period.");
+  if(status)status.textContent="Connected to "+esc(analytics.channel)+". Reports cover "+analytics.period.start+" through "+analytics.period.end+". Geography and traffic source are YouTube-reported aggregates.";
+ }else{
+  $("audience-watch-time").textContent="Not connected";$("audience-average-viewed").textContent="Not connected";
+  if(badge)badge.textContent=results.some(x=>x.status==="rejected")?"PARTIAL DATA":"PUBLIC DATA";
+  if($("audience-country-list"))$("audience-country-list").innerHTML=empty("Connect the Google account that owns @CrowRules_TV to see country reports.");
+  if($("audience-traffic-list"))$("audience-traffic-list").innerHTML=empty("Connect YouTube Analytics to see discovery sources.");
+  if($("audience-viewer-types"))$("audience-viewer-types").innerHTML=empty("Connect YouTube Analytics to request viewer-type reporting.");
+  if($("audience-daily-trend"))$("audience-daily-trend").innerHTML=empty("Connect YouTube Analytics to see daily viewing trends.");
+  if(status&&!status.textContent.includes("could not"))status.textContent="Public channel data and segment fan totals are separate. Connect the CrowRules TV owner account to unlock private Analytics reports.";
+ }
 }
+
 async function loadOverview(){
  startOverviewLiveRefresh();
  const [s,e,c,a,p]=await Promise.all([query("tn_shows","title"),query("tn_production_episodes","created_at"),query("tn_production_calendar","starts_at"),query("tn_submissions","created_at"),query("tn_community_partner_applications","created_at")]);
@@ -1843,6 +1876,7 @@ async function loadTicker(){const items=await query("tn_home_ticker_items","sort
 async function loadContact(){const items=await query("tn_submissions","created_at");const rows=items.filter(x=>x.submission_type==="contact");$("contact-list").innerHTML=rows.map(x=>row(x.title,x.submitter_name+" · "+x.submitter_email+" · "+date(x.created_at)+"\n"+x.message,x.status,can("submissions","update")?'<button class="btn gold" data-action="submission" data-id="'+x.id+'" data-value="in_review">Mark reviewing</button><button class="btn secondary" data-action="submission" data-id="'+x.id+'" data-value="approved">Mark handled</button>':"")).join("")||empty("No contact messages found.");}
 async function loadApprovals(){const items=await query("tn_editorial_approvals","submitted_at");$("approvals-list").innerHTML=items.map(x=>row(x.title,x.content_type+" · "+(x.summary||"No summary")+" · "+date(x.submitted_at),x.status,can("approvals","update")?'<button class="btn gold" data-action="approval" data-id="'+x.id+'" data-value="approved">Approve</button><button class="btn secondary" data-action="approval" data-id="'+x.id+'" data-value="revision">Request revision</button><button class="btn danger" data-action="approval" data-id="'+x.id+'" data-value="rejected">Reject</button>':"")).join("")||empty("No editorial approvals.");}
 document.addEventListener("click",async e=>{const b=e.target.closest('[data-action="approval"]');if(!b)return;const note=prompt("Reviewer note (optional):")||null;const r=await sb.from("tn_editorial_approvals").update({status:b.dataset.value,reviewer_id:user.id,review_note:note,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",b.dataset.id).select("id").maybeSingle();if(r.error||!r.data)alert(r.error?.message||"No approval updated.");await loadApprovals();});
+$("audience-youtube-connect")?.addEventListener("click",async()=>{const b=$("audience-youtube-connect");if(!isAdmin){msg("audience-intel-status","Main Administrator access is required.");return;}const prior=b.textContent;b.disabled=true;b.textContent="Opening Google…";try{const {data:{session}}=await sb.auth.getSession();if(!session?.access_token)throw new Error("Sign in to Mission Control first.");const r=await fetch("https://tmcdmxolvsawgfnqirmy.supabase.co/functions/v1/tacoma-youtube-analytics?action=authorize",{headers:{Authorization:"Bearer "+session.access_token},cache:"no-store"});const d=await r.json();if(!r.ok||!d.authorizationUrl)throw new Error(d.error||"Could not start Google authorization.");location.assign(d.authorizationUrl);}catch(e){msg("audience-intel-status",e.message||"Google authorization could not start.");b.disabled=false;b.textContent=prior;}});
 $("audience-intel-refresh")?.addEventListener("click",()=>loadTacomaAudienceIntel().catch(e=>msg("audience-intel-status","Refresh failed: "+e.message)));$("overview-member-visits-search")?.addEventListener("input",renderMemberVisitRankings);$("overview-member-visits-sort")?.addEventListener("change",renderMemberVisitRankings);$("overview-member-visits-refresh")?.addEventListener("click",()=>loadOverviewPageAnalytics());$("overview-page-analytics-refresh")?.addEventListener("click",()=>loadOverviewPageAnalytics());$("shows-search").oninput=()=>loadShows();$("shows-filter").onchange=()=>loadShows();$("shows-refresh").onclick=()=>loadShows().catch(e=>alert("Could not refresh shows: "+e.message));$("newsroom-search").oninput=()=>loadNewsroom();$("newsroom-filter").onchange=()=>loadNewsroom();$("episode-search").oninput=()=>loadEpisodes();$("episode-status").onchange=()=>loadEpisodes();$("app-search").oninput=renderApps;$("app-filter").onchange=renderApps;$("member-search").oninput=renderMembers;$("member-filter").onchange=renderMembers;$("submission-search").oninput=renderSubmissions;$("submission-filter").onchange=renderSubmissions;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 })();
