@@ -34,6 +34,11 @@
 @media(max-width:480px){.meta>div{top:75.5%;height:10.5%;gap:.24em}.meta small{font-size:1.45vw;letter-spacing:.07em}.meta strong{font-size:2.35vw;letter-spacing:0}.meta>div:nth-child(3) strong{font-size:2.05vw}}
 /* v3.3: explicit high-specificity override for the second card field. */
 .meta>div.fan-name-field:nth-child(2){left:35%!important}
+
+/* Fan ID: remove the duplicate inner label and align the ID value under the upper-left FAN ID heading. */
+.meta>div:nth-child(1){align-items:flex-start!important;justify-content:center!important}
+.meta>div:nth-child(1) small{display:none!important}
+.meta>div:nth-child(1) strong{text-align:left!important;margin:0!important;padding:0!important}
 /* v3.4: align the first letter of the fan name directly below the F in FAN NAME. */
 .meta>.fan-name-field{left:2.2%!important;width:95.6%!important;transform:translateY(-50%)!important;justify-content:flex-start!important;padding-left:2.2%!important}
 .meta>.fan-name-field strong{text-align:left!important;margin:0!important;padding:0!important}
