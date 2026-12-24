@@ -66,7 +66,7 @@ function renderPass(){
  const d=new Date(pass.created_at);
  const founder=d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z");
  $("founderBadge").classList.toggle("hidden",!founder);
- requestAnimationFrame(fitCardFields);
+ requestAnimationFrame(()=>{fitCardFields();observeCardSize();});
 }
 async function loadPass(){
  const {data:existing,error:readError}=await db.from("tn_fan_passes").select("user_id,fan_id,display_name,created_at").eq("user_id",currentUser.id).maybeSingle();
