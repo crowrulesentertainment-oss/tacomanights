@@ -76,9 +76,9 @@ $("download").addEventListener("click",async()=>{
   ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=4;ctx.fillStyle="#fff";
   const fit=(value,maxWidth,startSize,minSize)=>{let size=startSize;ctx.font="800 "+size+"px Barlow Condensed";while(ctx.measureText(value).width>maxWidth&&size>minSize){size--;ctx.font="800 "+size+"px Barlow Condensed";}return size;};
   const fanName=String(pass.display_name||"Tacoma Fan"),memberDate=fmtDate(pass.created_at);
-  ctx.font="800 "+fit(String(pass.fan_id),470,46,20)+"px Barlow Condensed";ctx.fillText(pass.fan_id,262,705);
-  ctx.font="800 "+fit(fanName,470,46,18)+"px Barlow Condensed";ctx.fillText(fanName,824,705);
-  ctx.font="800 "+fit(memberDate,300,42,16)+"px Barlow Condensed";ctx.fillText(memberDate,1291,705);
+  ctx.font="800 "+fit(String(pass.fan_id),490,46,16)+"px Barlow Condensed";ctx.fillText(pass.fan_id,269,668);
+  ctx.font="800 "+fit(fanName,490,46,14)+"px Barlow Condensed";ctx.fillText(fanName,877,668);
+  ctx.font="800 "+fit(memberDate,285,42,13)+"px Barlow Condensed";ctx.fillText(memberDate,1381,668);
   ctx.shadowBlur=0;
   const d=new Date(pass.created_at);if(d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z")){ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 42px 'Barlow Condensed',sans-serif";ctx.fillText("★ FOUNDING FAN 2027 ★",800,800);}
   ctx.textAlign="left";ctx.font="800 20px 'DM Sans',sans-serif";ctx.fillStyle="#e5e5e8";ctx.fillText("COMMUNITY MEMBER",90,850);ctx.textAlign="right";ctx.fillText("THE 253",1510,850);
