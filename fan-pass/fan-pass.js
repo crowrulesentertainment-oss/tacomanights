@@ -119,6 +119,20 @@ $("download").addEventListener("click",async()=>{
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG export is not available in this browser.");const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=pass.fan_id.toLowerCase()+"-digital-fan-pass.png";a.click();URL.revokeObjectURL(url);
  }catch(error){console.error(error);say("profileMessage","Unable to download the card. Please try Print / Save PDF.");}finally{button.disabled=false;}
 });
+$("copyFanId").addEventListener("click",async()=>{
+ const button=$("copyFanId");button.disabled=true;
+ try{
+  const value=String(pass?.fan_id||"");
+  if(!value)throw new Error("Your Fan ID is not available yet.");
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}
+  else{
+   const helper=document.createElement("textarea");helper.value=value;helper.setAttribute("readonly","");helper.style.position="fixed";helper.style.opacity="0";document.body.appendChild(helper);helper.select();
+   const copied=document.execCommand("copy");helper.remove();if(!copied)throw new Error("Clipboard access is unavailable in this browser.");
+  }
+  say("cardActionMessage","Fan ID "+value+" copied to your clipboard.");
+ }catch(error){say("cardActionMessage",error.message||"Unable to copy your Fan ID.");}
+ finally{button.disabled=false;}
+});
 $("print").addEventListener("click",()=>window.print());
 if(!db){say("authMessage","Tacoma Nights account services could not initialize. Please refresh and try again.");$("loginForm").querySelector("button").disabled=true;$("signupForm").querySelector("button").disabled=true;return;}
 db.auth.onAuthStateChange((_event,session)=>{if(session)useSession(session);else useSession(null);});
