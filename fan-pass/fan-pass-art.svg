@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#080a12"/><stop offset=".55" stop-color="#151923"/><stop offset="1" stop-color="#07080d"/></linearGradient>
+ <linearGradient id="chrome" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".2" stop-color="#7c838d"/><stop offset=".48" stop-color="#f6f6f3"/><stop offset=".72" stop-color="#59616b"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <linearGradient id="red" x2="1" y2="1"><stop stop-color="#f0445a"/><stop offset=".5" stop-color="#a20f2a"/><stop offset="1" stop-color="#3e0715"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#18243a"/><stop offset=".55" stop-color="#a72d42"/><stop offset="1" stop-color="#11151e"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1600" height="900" rx="42" fill="url(#bg)"/>
+<path d="M0 0h430L170 245H0z" fill="url(#red)"/><path d="M1600 900h-370l370-350z" fill="url(#red)"/>
+<path d="M0 520L1600 520" stroke="#e42d49" stroke-width="10" opacity=".8" filter="url(#glow)"/>
+<rect x="22" y="22" width="1556" height="856" rx="34" fill="none" stroke="url(#chrome)" stroke-width="8"/>
+<rect x="38" y="38" width="1524" height="824" rx="25" fill="none" stroke="#b9c0ca" stroke-opacity=".25" stroke-width="2"/>
+<rect x="40" y="40" width="1520" height="475" rx="22" fill="url(#sky)"/>
+<circle cx="1290" cy="145" r="150" fill="#f24a62" opacity=".22" filter="url(#glow)"/>
+<!-- Mount Rainier silhouette -->
+<path d="M760 405L900 245 1005 330 1110 120 1230 315 1335 235 1470 405z" fill="#111827"/>
+<path d="M1010 265l100-145 120 195-70-48-45 24-40-32-35 19z" fill="#dce1e7" opacity=".82"/>
+<path d="M1060 220l50-100 55 90-42-18-30 18z" fill="#fff" opacity=".8"/>
+<!-- skyline -->
+<g fill="#101722" stroke="#f5a1ad" stroke-opacity=".3" stroke-width="3">
+ <path d="M45 420h65v-95h45v95h35v-135h70v135h28v-75h52v75h30v-170h62v170h30v-110h70v110h35v-65h55v65h28v-135h60v135h40v-90h45v90h30v-170h58v170h45v-115h50v115h40v-70h60v70h35v-125h55v125h30v-90h65v90h45v-140h70v140h38v-90h65v90h50v-70h70v70h40v-110h70v110h35v-80h60v80h35v-110h70v110h20v95H45z"/>
+</g>
+<g stroke="#f7a3af" stroke-opacity=".28" stroke-width="3">
+ <path d="M270 315v-30m360 25v-45m350 20v-45m300 45v-55"/>
+ <path d="M75 445h1450" stroke="#ed5368" stroke-width="5"/>
+</g>
+<!-- water reflection -->
+<path d="M40 470h1520v45H40z" fill="#a32138" opacity=".5"/>
+<path d="M60 490h1450" stroke="#e9b1b9" stroke-opacity=".4" stroke-width="3"/>
+<g stroke="#ed4c63" stroke-opacity=".3" stroke-width="5">
+ <path d="M120 540h1360M220 575h1160M340 610h930M480 645h660"/>
+</g>
+<rect x="40" y="520" width="1520" height="340" rx="0" fill="#080a10" opacity=".9"/>
+<path d="M40 520h1520" stroke="url(#chrome)" stroke-width="6"/>
+<path d="M40 530h1520" stroke="#c52340" stroke-width="4"/>
+<path d="M40 835h1520" stroke="#aeb5c0" stroke-opacity=".45" stroke-width="2"/>
+<path d="M70 55h230" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+<path d="M1330 845h190" stroke="#e02c48" stroke-width="4"/>
+</svg>
