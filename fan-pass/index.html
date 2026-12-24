@@ -4,7 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a10">
 <meta name="robots" content="noindex,nofollow">
-<title>Digital Fan Pass | Tacoma Nights</title>
+<title>Digital Fan Pass v3.0 | Tacoma Nights</title>
+<meta name="description" content="Your personal Tacoma Nights Digital Fan Pass. Manage your fan identity, download your pass, and follow community perspectives.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +17,14 @@
 
 @media print{body{background:#fff!important;color:#000!important}.wrap{width:100%;padding:0}.mast,.topline,.controls,.panel,main>section:not(:first-of-type),main>.fineprint{display:none!important}#app{display:block!important}.card-shell{width:100%;border:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.card-content{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
+/* Version 3.0 release styling and accessible controls */
+.release-line{display:flex;align-items:center;gap:9px;margin-top:6px}
+.release-mark{font:800 .76rem "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#f4f0ea}
+.release-version{display:inline-flex;align-items:center;border:1px solid #d6b67580;border-radius:999px;padding:3px 9px;color:#f1d69e;background:#d6b67512;font-size:.58rem;font-weight:900;letter-spacing:.12em}
+.controls .btn:focus-visible,.tabs button:focus-visible,.segment button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.action-message{margin:0 0 25px;min-height:20px}
+.controls{align-items:center}
+@media(max-width:480px){.release-line{flex-wrap:wrap}.action-message{font-size:.72rem}}
 /* Responsive visual polish */
 :root{--panel:#111722;--line:#ffffff1c;--muted:#b5bdc9;--red:#b21d38;--red2:#f05a70;--gold:#dfc48e}
 html{scroll-behavior:smooth;background:#070a11}
@@ -70,7 +79,7 @@ body{background:linear-gradient(180deg,rgba(7,10,17,.90),rgba(7,10,17,.98)),radi
 </head>
 <body>
 <div class="wrap">
- <header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
+ <header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 3.0</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
  <section id="authPanel" class="panel auth">
   <div class="kicker">Free community membership</div><h1 style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Claim your <span style="color:var(--red2)">Fan Pass.</span></h1>
   <p class="muted">Create your free Tacoma Nights account or sign in to view your private Digital Fan Pass.</p>
@@ -91,7 +100,8 @@ body{background:linear-gradient(180deg,rgba(7,10,17,.90),rgba(7,10,17,.98)),radi
     <div class="card-footer"><span>COMMUNITY MEMBER</span><span>THE 253</span></div>
    </div>
   </article>
-  <div class="controls"><button id="download" class="btn primary" type="button">Download Fan Pass PNG</button><button id="print" class="btn secondary" type="button">Print / Save PDF</button></div>
+  <div class="controls"><button id="download" class="btn primary" type="button">Download Fan Pass PNG</button><button id="print" class="btn secondary" type="button">Print / Save PDF</button><button id="copyFanId" class="btn secondary" type="button">Copy Fan ID</button></div>
+  <p id="cardActionMessage" class="message action-message" role="status" aria-live="polite">Your pass is ready. Download, print, or copy your Fan ID.</p>
   <section class="panel">
    <div class="kicker">Personal profile</div><h2 class="section-title" style="margin-top:5px">Your Fan Identity</h2>
    <div class="profile-row"><div class="field" style="margin-bottom:0"><label for="displayName">Fan display name</label><input id="displayName" maxlength="60" minlength="2"></div><button id="saveName" class="btn primary" type="button">Save name</button></div>
