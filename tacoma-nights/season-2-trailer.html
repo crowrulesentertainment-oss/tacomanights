@@ -206,13 +206,27 @@
 
     <section class="crtv-integration section-wrap" aria-labelledby="crtv-heading">
       <div class="crtv-integration-heading"><div>
-        <p class="eyebrow">A first look at the network</p>
-        <h2 id="crtv-heading">TACOMA NIGHTS <span>ON CROWRULES TV.</span></h2>
-        <p>Get a sneak peek at CrowRules TV, a new CrowRules project that will be introduced to the world at a later date. Tacoma Nights members get an early look at the network, with a place to revisit past episodes and tune in to upcoming live broadcasts.</p>
-        <p>Explore the Tacoma Nights channel as part of this members-first preview. The channel experience, programming and schedule are powered by CrowRules Entertainment.</p>
-      </div><a class="crtv-open-link" href="https://crowrulesentertainment-oss.github.io/crowrulestv/channel.html?id=tacoma-nights&amp;playlist=PLah6Md5LwAp8&amp;embed=1" target="_blank" rel="noopener noreferrer">OPEN CHANNEL ↗</a></div>
-      <div class="crtv-embed-shell"><iframe src="https://crowrulesentertainment-oss.github.io/crowrulestv/channel.html?id=tacoma-nights&amp;playlist=PLah6Md5LwAp8" title="Tacoma Nights channel on CrowRules TV" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-      <p class="crtv-embed-note">Compact CrowRules TV channel player · Open the full channel experience in a new tab.</p>
+        <p class="eyebrow">Now streaming on the network</p>
+        <h2 id="crtv-heading">WATCH TACOMA NIGHTS <span>ON CROWRULES TV.</span></h2>
+        <p>Get a first look at CrowRules TV, the emerging network from CrowRules Entertainment. Tacoma Nights members can explore the channel, revisit past episodes and tune in to upcoming live broadcasts.</p>
+        <p>The Tacoma Nights channel is presented here as part of this members-first preview. Its player, programming, schedule and live viewer information are powered by CrowRules Entertainment.</p>
+      </div><a class="crtv-open-link" href="https://crowrulesentertainment-oss.github.io/crowrulestv/channel.html?id=tacoma-nights" target="_blank" rel="noopener noreferrer">OPEN TACOMA NIGHTS CHANNEL ↗</a></div>
+      <div class="crtv-embed-shell" id="crtvEmbedShell">
+        <iframe id="crtvChannelFrame" src="https://crowrulesentertainment-oss.github.io/crowrulestv/channel.html?id=tacoma-nights&amp;playlist=PLah6Md5LwAp8&amp;embed=1" title="Tacoma Nights channel on CrowRules TV" loading="eager" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <div class="crtv-fallback" id="crtvFallback" hidden>
+          <div class="crtv-fallback-card"><span class="crtv-fallback-kicker">ALTERNATE PLAYER</span><h3>Keep watching Tacoma Nights.</h3>
+            <p id="crtvFallbackMessage">If the CrowRules TV channel is taking too long to load, you can watch the Tacoma Nights Season 2 playlist directly.</p>
+            <div class="crtv-fallback-actions"><button type="button" id="crtvUsePlaylist">PLAY TACOMA NIGHTS PLAYLIST</button><button type="button" id="crtvRetry">RETRY CROWRULES TV</button></div>
+          </div>
+        </div>
+        <iframe id="crtvPlaylistFrame" class="crtv-playlist-frame" title="Tacoma Nights Season 2 episode playlist" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+      </div>
+      <div class="crtv-recovery-controls" aria-label="CrowRules TV playback recovery">
+        <button type="button" id="crtvQuickPlaylist">WATCH TACOMA NIGHTS PLAYLIST</button><button type="button" id="crtvQuickRetry">RELOAD CHANNEL</button>
+        <a href="https://www.youtube.com/playlist?list=PLah6Md5LwAp8" target="_blank" rel="noopener noreferrer">OPEN PLAYLIST IN YOUTUBE ↗</a>
+      </div>
+      <p class="crtv-embed-status" id="crtvEmbedStatus" role="status" aria-live="polite">Connecting to the Tacoma Nights channel on CrowRules TV…</p>
+      <p class="crtv-embed-note">The Tacoma Nights channel opens here when available. If it is delayed or unavailable, use the built-in Season 2 playlist or open the full channel in a new tab.</p>
     </section>
 
     <section class="season-info section-wrap" id="season-info">
