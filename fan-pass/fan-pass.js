@@ -112,7 +112,7 @@ function renderPass(){
  $("backFanId").textContent=pass.fan_id;
  $("backName").textContent=pass.display_name;
  $("backDate").textContent=fmtDate(currentUser?.created_at||pass.created_at);
- const profileUrl=new URL("../member.html?id="+encodeURIComponent(currentUser.id),window.location.origin+"/tacomanights/").href;
+ const profileUrl=new URL("../member.html?id="+encodeURIComponent(currentUser.id),window.location.href).href;
  const qrLink=$("profileQrLink"),qrTarget=$("profileQr");
  if(qrLink){qrLink.href=profileUrl;qrLink.setAttribute("aria-label","Open the profile for "+pass.display_name);}
  if(qrTarget){
