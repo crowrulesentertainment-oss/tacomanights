@@ -1,10 +1,32 @@
 /* Privacy-minimal analytics for the Tacoma Nights invitation page. */
-(() => {
+(async () => {
   "use strict";
   const REFERRAL_KEY = "tn_invite_referral";
   const VISITOR_KEY = "tn_invite_visitor_id";
   const EXCLUDE_KEY = "tn_invite_analytics_excluded";
-  try { if (localStorage.getItem(EXCLUDE_KEY) === "1") return; } catch (_) {}
+  const client = window.TACOMA_SUPABASE;
+
+  // Mission Control and invite.html share this origin, but verify the signed-in
+  // administrator directly as a fallback instead of relying only on a flag
+  // written by Mission Control after its login check.
+  try {
+    if (localStorage.getItem(EXCLUDE_KEY) === "1") return;
+  } catch (_) {}
+  if (client?.auth?.getSession) {
+    try {
+      const { data, error } = await client.auth.getSession();
+      if (!error && data?.session?.user) {
+        const { data: isAdmin, error: adminError } = await client.rpc("tn_is_admin");
+        if (!adminError && isAdmin === true) {
+          try { localStorage.setItem(EXCLUDE_KEY, "1"); } catch (_) {}
+          return;
+        }
+      }
+    } catch (error) {
+      console.warn("Could not verify invitation analytics exclusion:", error);
+    }
+  }
+
   try { localStorage.setItem(REFERRAL_KEY, "invite.html"); } catch (_) {}
   function visitorId() {
     try {
@@ -23,7 +45,6 @@
     } catch (_) { return null; }
   }
   const id = visitorId();
-  const client = window.TACOMA_SUPABASE;
   if (id && client) {
     const params = new URLSearchParams(location.search);
     const clean = (value, max=120) => String(value||"").replace(/[<>\u0000-\u001f]/g,"").trim().slice(0,max) || null;
