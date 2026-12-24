@@ -78,7 +78,7 @@
 </style>\n</head>
 <body>
 <div class="wrap">
-<header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 3.8</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
+<header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 1.0</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
 <section id="authPanel" class="panel auth">
 <div class="kicker">Free community membership</div><h1 style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Claim your <span style="color:var(--red2)">Fan Pass.</span></h1>
 <p class="muted">Create your free Tacoma Nights account or sign in to view your private Digital Fan Pass.</p>
@@ -145,7 +145,7 @@
 <p class="fineprint">A Digital Fan Pass is a free community membership identity. It is not an event ticket, paid subscription, credential for entry, or guarantee of participation.</p>
 </div>
 </main></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="../assets/js/supabase-client.js"></script><script src="fan-pass.js?v=20261224-profile-qr"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script><script src="fan-pass.js?v=20261224-qr-v1"></script>
 </body></html>\n<style>
 /* v3.8: member navigation and proposed community benefit showcase */
 .benefits-heading{margin-top:2.2%;color:#e4c88f;font-size:clamp(.32rem,.72vw,.66rem);font-weight:900;letter-spacing:.16em}
@@ -197,14 +197,14 @@
 </style>
 
 <style>
-/* v3.9: scannable member-profile QR on the reverse of each personal Fan Pass. */
+/* Fan Pass 1.0: crisp, high-contrast member profile QR on the reverse. */
 .card-back{position:absolute}
-.back-qr{position:absolute;right:5.4%;top:50%;transform:translateY(-50%);width:19%;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:1.05%;border:1px solid #d8c18f;border-radius:8px;background:#fff;text-decoration:none;box-shadow:0 8px 26px #0008;z-index:2}
-.back-qr-code{display:block;width:100%;aspect-ratio:1;background:#fff}
-.back-qr-code img,.back-qr-code canvas{display:block!important;width:100%!important;height:100%!important;image-rendering:pixelated}
-.back-qr-label{display:block;color:#111722;font:900 clamp(.34rem,.72vw,.65rem)/1.2 "DM Sans",sans-serif;letter-spacing:.12em;text-align:center}
-.back-main{max-width:74%;margin-right:24%}
-@media(max-width:780px){.back-qr{right:4%;width:20%;gap:4px;padding:1.2%}.back-main{max-width:73%;margin-right:25%}.back-qr-label{font-size:1.1vw}}
-@media(max-width:480px){.back-qr{right:3.5%;width:21%;gap:3px;padding:1.3%;border-radius:5px}.back-main{max-width:72%;margin-right:26%}.back-qr-label{font-size:1.35vw;letter-spacing:.04em}}
+.back-qr{position:absolute;right:4.8%;top:50%;transform:translateY(-50%);width:20%;max-width:196px;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:1.15%;border:1px solid #d8c18f;border-radius:7px;background:#fff;text-decoration:none;box-shadow:0 8px 26px #0008;z-index:5;box-sizing:border-box}
+.back-qr-code{display:block;width:100%;aspect-ratio:1;background:#fff;overflow:hidden}
+.back-qr-code img,.back-qr-code canvas,.back-qr-code table{display:block!important;width:100%!important;height:100%!important;image-rendering:pixelated}
+.back-qr-label{display:block;color:#111722;font:900 clamp(.34rem,.72vw,.65rem)/1.2 "DM Sans",sans-serif;letter-spacing:.1em;text-align:center}
+.back-main{max-width:72%;margin-right:26%}
+@media(max-width:780px){.back-qr{right:3.8%;width:21%;gap:4px;padding:1.25%}.back-main{max-width:71%;margin-right:27%}.back-qr-label{font-size:1.15vw}}
+@media(max-width:480px){.back-qr{right:3%;width:22%;gap:3px;padding:1.4%;border-radius:5px}.back-main{max-width:70%;margin-right:28%}.back-qr-label{font-size:1.35vw;letter-spacing:.035em}}
 @media print{.back-qr{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
