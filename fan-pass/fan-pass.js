@@ -8,7 +8,7 @@ const segments=[
  {key:"weekly-lineup",name:"Weekly Lineup",desc:"Sports, competition and fan opinions."},
  {key:"forecast-of-the-week",name:"Forecast of the Week",desc:"Regional weather and what's ahead."}
 ];
-let currentUser=null,pass=null,followed=new Set(),busy=false;
+let currentUser=null,pass=null,followed=new Set(),busy=false,loadingUserId=null;
 const say=(id,message)=>$(id).textContent=message;
 const fmtDate=value=>new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(value));
 function setMode(mode){const signup=mode==="signup";$("loginForm").classList.toggle("hidden",signup);$("signupForm").classList.toggle("hidden",!signup);$("loginTab").setAttribute("aria-selected",String(!signup));$("signupTab").setAttribute("aria-selected",String(signup));say("authMessage","");}
@@ -38,9 +38,12 @@ async function loadPass(){
  $("authPanel").classList.add("hidden");$("app").classList.remove("hidden");$("signout").classList.remove("hidden");
 }
 async function useSession(session){
- if(!session?.user){currentUser=null;pass=null;$("app").classList.add("hidden");$("signout").classList.add("hidden");$("authPanel").classList.remove("hidden");return;}
- currentUser=session.user;
+ if(!session?.user){currentUser=null;pass=null;loadingUserId=null;$("app").classList.add("hidden");$("signout").classList.add("hidden");$("authPanel").classList.remove("hidden");return;}
+ if(currentUser?.id===session.user.id&&pass)return;
+ if(loadingUserId===session.user.id)return;
+ currentUser=session.user;loadingUserId=session.user.id;
  try{await loadPass();}catch(error){console.error("Fan Pass:",error);say("authMessage",error.message||"Unable to load your Fan Pass. Check that the Fan Pass database migration has been applied.");}
+ finally{if(loadingUserId===session.user.id)loadingUserId=null;}
 }
 $("loginTab").addEventListener("click",()=>setMode("login"));
 $("signupTab").addEventListener("click",()=>setMode("signup"));
