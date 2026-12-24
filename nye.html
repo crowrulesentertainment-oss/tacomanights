@@ -41,6 +41,32 @@ h1{margin:26px 0 0;font:900 clamp(5rem,15vw,11.5rem)/.76 "Barlow Condensed",sans
 .connect-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.connect-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;background:#0d1018e8;border:1px solid var(--line);text-decoration:none;transition:.2s}.connect-card:hover{border-color:var(--gold);transform:translateY(-3px)}.connect-card .tag{color:var(--gold);font-size:.59rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.connect-card strong{font:800 2rem/.95 "Barlow Condensed",sans-serif;text-transform:uppercase}.connect-card span:last-child{color:var(--muted);font-size:.8rem;line-height:1.6}
 .share-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:27px}.share-btn{cursor:pointer;border:1px solid #ffffff5c;background:#080a0fc9;color:#f5f3ef;padding:13px 17px;font:800 .65rem "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}.share-btn:hover{border-color:var(--gold);color:var(--gold)}
 footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase}footer .foot-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}footer strong{color:var(--gold)}
+
+.resolution-board{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.resolution-form,.resolution-feed{padding:25px;background:linear-gradient(145deg,#171a23ed,#090b11ed);border:1px solid #d7bd8252;box-shadow:0 18px 55px #0006}
+.resolution-form h3,.resolution-feed h3{margin:0 0 8px;font:800 2rem/.95 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.resolution-form>p,.feed-intro{margin:0 0 18px;color:var(--muted);font-size:.8rem;line-height:1.65}
+.resolution-form label{display:block;margin:14px 0 7px;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.resolution-form input,.resolution-form textarea{width:100%;border:1px solid #ffffff38;background:#080a10;color:#fff;padding:13px 14px;font:500 .88rem "DM Sans",sans-serif;outline:none}
+.resolution-form input:focus,.resolution-form textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7bd8220}
+.resolution-form textarea{min-height:132px;resize:vertical;line-height:1.6}
+.resolution-form .btn{width:100%;cursor:pointer;margin-top:15px}
+.resolution-form .btn:disabled{opacity:.55;cursor:wait;transform:none}
+.resolution-help{margin:11px 0 0;color:#929aa6;font-size:.68rem;line-height:1.6}
+.resolution-auth{padding:17px;border:1px dashed #d7bd8277;background:#0a0c12;color:#d7d9df;font-size:.82rem;line-height:1.7}
+.resolution-auth a{color:var(--gold);font-weight:800}
+.resolution-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;color:#aeb5bf;font-size:.68rem}
+.resolution-toolbar button{border:1px solid #ffffff50;background:#090b10;color:#f4ead5;padding:8px 11px;cursor:pointer;font:800 .6rem "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.resolution-list{display:grid;gap:10px;max-height:610px;overflow:auto;padding-right:3px}
+.resolution-card{padding:16px;background:#080a10;border:1px solid #ffffff20;border-left:2px solid var(--gold2)}
+.resolution-card p{margin:0;color:#f0eff0;font-size:.84rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.resolution-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.resolution-meta time{color:#9098a4;font-size:.58rem;font-weight:600;letter-spacing:0}
+.resolution-delete{margin-top:10px;padding:5px 8px;border:1px solid #ffffff35;background:transparent;color:#c6c9d0;font-size:.58rem;cursor:pointer}
+.resolution-empty,.resolution-status{padding:18px;border:1px solid #ffffff20;color:#b9bec8;font-size:.8rem;line-height:1.7;text-align:center}
+.resolution-status{min-height:48px;margin-top:12px;padding:12px;color:var(--gold)}
+@media(max-width:760px){.resolution-board{grid-template-columns:1fr}.resolution-form,.resolution-feed{padding:20px}.resolution-list{max-height:none}}
+
 #sparkles{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}.spark{position:absolute;top:-20px;width:5px;height:10px;border-radius:2px;opacity:.9;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(780deg);opacity:.15}}
 @media(max-width:720px){.toplinks{gap:10px}.toplinks a{font-size:.55rem}.hero{min-height:640px;padding:65px 0}.countdown-section{margin:0 auto 60px}.schedule{grid-template-columns:repeat(2,1fr)}.player-caption{flex-direction:column;align-items:flex-start}.wrap{width:min(100% - 30px,1160px)}}
 @media(max-width:500px){header{height:70px}.brand{font-size:1.12rem}.brand-mark{width:36px;height:36px}.toplinks a:first-child{display:none}.eyebrow{font-size:.55rem;letter-spacing:.15em}.eyebrow:before,.eyebrow:after{width:18px}.hero{min-height:610px}.countdown{gap:6px}.unit{padding:16px 3px 13px}.num{font-size:clamp(2.5rem,12vw,3.7rem)}.unit-label{font-size:.48rem;letter-spacing:.1em}.schedule{grid-template-columns:1fr}.connect-grid{grid-template-columns:1fr}.section{padding:60px 0}footer .foot-inner{flex-direction:column;text-align:center;line-height:1.8}}
@@ -103,6 +129,37 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
 </div>
 </div>
 </section>
+
+<section class="section" id="resolutions">
+<div class="wrap">
+<div class="section-heading"><p class="eyebrow">A promise to yourself</p><h2>YOUR 2027 RESOLUTION WALL</h2><p>What do you want to make possible in the year ahead? Share a goal, a fresh start, a promise to yourself or a little hope for the future. Your words can inspire someone else's next chapter.</p></div>
+<div class="resolution-board">
+<div class="resolution-form">
+<h3>POST YOUR RESOLUTION</h3>
+<p>Make it yours. Keep it positive. Let the community cheer you on as 2027 begins.</p>
+<div id="resolution-auth" class="resolution-auth" hidden>Sign in to your free Tacoma Nights account to post your resolution. <a href="membership.html?next=nye.html%23resolutions">Sign in or join here ↗</a></div>
+<form id="resolution-form" hidden>
+<label for="resolution-name">Your display name</label>
+<input id="resolution-name" name="display_name" maxlength="40" minlength="2" autocomplete="nickname" required placeholder="How should we credit you?">
+<label for="resolution-text">My 2027 resolution</label>
+<textarea id="resolution-text" name="resolution" minlength="8" maxlength="500" required placeholder="In 2027, I want to..."></textarea>
+<div class="resolution-toolbar"><span id="resolution-charcount">0 / 500</span><span>Keep it kind and constructive.</span></div>
+<button class="btn" id="resolution-submit" type="submit">Post my resolution ↗</button>
+<p class="resolution-help">Your resolution will be visible to visitors. Please don't include private contact information or sensitive personal details. You can delete your own post.</p>
+</form>
+<div id="resolution-setup" class="resolution-help">Connecting to the community message board…</div>
+<div id="resolution-status" class="resolution-status" role="status" aria-live="polite"></div>
+</div>
+<div class="resolution-feed">
+<h3>THE COMMUNITY WALL</h3>
+<p class="feed-intro">Fresh hopes for the year ahead, shared by the Tacoma Nights community.</p>
+<div class="resolution-toolbar"><span id="resolution-total">Loading resolutions…</span><button type="button" id="resolution-refresh">↻ Refresh</button></div>
+<div id="resolution-list" class="resolution-list" aria-live="polite"><div class="resolution-empty">Gathering the community's resolutions…</div></div>
+</div>
+</div>
+</div>
+</section>
+
 <section class="section" id="connect">
 <div class="wrap">
 <div class="section-heading"><p class="eyebrow">Stay connected</p><h2>BE PART OF THE MOMENT</h2><p>Keep the celebration close. Visit Tacoma Nights, follow the CrowRules TV channel and share this event with someone you'd like to welcome into 2027.</p></div>
@@ -142,5 +199,85 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
  if(!reduced){const host=$("sparkles");const colors=["#e6c987","#f5f1e8","#c52d4b","#b7becb"];for(let i=0;i<32;i++){const el=document.createElement("i");el.className="spark";el.style.left=Math.random()*100+"%";el.style.background=colors[i%colors.length];el.style.animationDuration=(7+Math.random()*9)+"s";el.style.animationDelay=(-Math.random()*12)+"s";el.style.opacity=.35+Math.random()*.55;host.appendChild(el)}}
 })();
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-client.js"></script>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const form=$("resolution-form"), authBox=$("resolution-auth"), setup=$("resolution-setup");
+ const feed=$("resolution-list"), status=$("resolution-status"), total=$("resolution-total");
+ const client=window.TACOMA_SUPABASE;
+ let currentUser=null, channel=null;
+ const say=message=>{status.textContent=message};
+ const escapeText=value=>String(value??"");
+ function niceDate(value){try{return new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(new Date(value))}catch(_){return "Just posted"}}
+ function make(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el}
+ function render(rows){
+  feed.replaceChildren();
+  total.textContent=rows.length+" "+(rows.length===1?"resolution":"resolutions")+" shared";
+  if(!rows.length){feed.append(make("div","resolution-empty","The wall is waiting for its first resolution. Be the first to share a hope for 2027!"));return}
+  rows.forEach(row=>{
+   const card=make("article","resolution-card");
+   const meta=make("div","resolution-meta");
+   meta.append(make("span","",escapeText(row.display_name)));
+   const time=make("time","",niceDate(row.created_at));meta.append(time);
+   card.append(meta,make("p","",escapeText(row.resolution)));
+   if(currentUser&&row.author_id===currentUser.id){
+    const del=make("button","resolution-delete","Delete my post");
+    del.type="button";del.addEventListener("click",()=>removePost(row.id,del));card.append(del);
+   }
+   feed.append(card);
+  });
+ }
+ async function loadRows(){
+  if(!client){feed.replaceChildren(make("div","resolution-empty","The message board is temporarily unavailable. Please try again later."));total.textContent="Board unavailable";return}
+  total.textContent="Refreshing…";
+  const {data,error}=await client.from("tn_nye_resolutions").select("id,author_id,display_name,resolution,created_at").eq("is_hidden",false).order("created_at",{ascending:false}).limit(60);
+  if(error){feed.replaceChildren(make("div","resolution-empty","We couldn't load the board right now. Please refresh in a moment."));total.textContent="Unable to load";console.error("NYE resolution board:",error);return}
+  render(data||[]);
+ }
+ async function removePost(id,button){
+  if(!currentUser||!confirm("Delete your resolution from the community wall?"))return;
+  button.disabled=true;
+  const {error}=await client.from("tn_nye_resolutions").delete().eq("id",id).eq("author_id",currentUser.id);
+  if(error){say("We couldn't delete that post. Please try again.");button.disabled=false;return}
+  say("Your resolution has been deleted.");await loadRows();
+ }
+ async function init(){
+  if(!client){setup.textContent="The community board connection couldn't start. Please try reloading this page.";await loadRows();return}
+  try{
+   const {data,error}=await client.auth.getUser();
+   if(!error)currentUser=data.user||null;
+  }catch(e){console.warn("Could not read Tacoma Nights session",e)}
+  setup.hidden=true;
+  if(currentUser){
+   form.hidden=false;authBox.hidden=true;
+   const suggested=currentUser.user_metadata?.display_name||currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||currentUser.email?.split("@")[0]||"";
+   $("resolution-name").value=String(suggested).slice(0,40);
+  }else{form.hidden=true;authBox.hidden=false}
+  await loadRows();
+  if(channel)client.removeChannel(channel);
+  channel=client.channel("nye-resolution-wall").on("postgres_changes",{event:"*",schema:"public",table:"tn_nye_resolutions"},()=>loadRows()).subscribe();
+ }
+ $("resolution-text").addEventListener("input",()=>{$("resolution-charcount").textContent=$("resolution-text").value.length+" / 500"});
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!currentUser){say("Please sign in before posting.");return}
+  const display_name=$("resolution-name").value.trim();
+  const resolution=$("resolution-text").value.trim();
+  if(display_name.length<2||display_name.length>40||resolution.length<8||resolution.length>500){say("Please enter a display name (2–40 characters) and a resolution (8–500 characters).");return}
+  const button=$("resolution-submit");button.disabled=true;button.textContent="Posting…";
+  const {error}=await client.from("tn_nye_resolutions").insert({author_id:currentUser.id,display_name,resolution});
+  button.disabled=false;button.textContent="Post my resolution ↗";
+  if(error){console.error("NYE resolution post failed:",error);say(error.code==="42501"?"Your account doesn't have permission to post. Please sign in again.":"Your resolution couldn't be posted. Please try again.");return}
+  $("resolution-text").value="";$("resolution-charcount").textContent="0 / 500";say("Your resolution is on the wall. Here's to a hopeful 2027!");
+  await loadRows();
+ });
+ $("resolution-refresh").addEventListener("click",loadRows);
+ init();
+})();
+</script>
+
 </body>
 </html>
