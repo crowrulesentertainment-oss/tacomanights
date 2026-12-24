@@ -208,15 +208,15 @@
       // This also prevents admin visits to invite.html from inflating its live count
       // or the site's page-performance totals through this shared heartbeat.
       if(signedInUser){
-        const checks=await Promise.all([
-          db.rpc('tn_is_admin'),
-          db.rpc('tn_is_site_admin')
-        ]);
-        if(checks.some(result=>!result.error&&result.data===true)) return;
-        if(checks.every(result=>result.error)){
+        // The site-admin allowlist is the canonical exclusion source.
+        // Fail closed if it cannot be verified: never turn an admin-check outage
+        // into a page view or live visitor heartbeat.
+        const check=await db.rpc('tn_is_site_admin');
+        if(check.error){
           console.warn('Tacoma Nights admin analytics exclusion could not be verified; visitor tracking was skipped.');
           return;
         }
+        if(check.data===true) return;
       }
       const storageKey = 'tn_live_visitor_id_v1';
       let visitorId = localStorage.getItem(storageKey);
