@@ -14,67 +14,32 @@
 @media(max-width:780px){.segment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topline{align-items:flex-start;flex-direction:column}.mast{align-items:flex-start}.card-content{padding:4%}.card-brand{font-size:clamp(1.2rem,6vw,3.4rem)}}
 @media(max-width:460px){.wrap{width:calc(100% - 22px);padding-top:20px}.segment-grid{grid-template-columns:1fr 1fr;gap:8px}.segment{min-height:118px;padding:11px}.card-footer{letter-spacing:.12em}.meta{grid-template-columns:1fr 1fr 1fr}.meta strong{font-size:clamp(.5rem,2.5vw,.9rem)}.card-brand{font-size:6vw}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
 @media print{body{background:#fff!important;color:#000!important}.wrap{width:100%;padding:0}.mast,.topline,.controls,.panel,main>section:not(:first-of-type),main>.fineprint{display:none!important}#app{display:block!important}.card-shell{width:100%;border:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.card-content{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-
-/* Version 3.0 release styling and accessible controls */
-.release-line{display:flex;align-items:center;gap:9px;margin-top:6px}
-.release-mark{font:800 .76rem "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#f4f0ea}
-.release-version{display:inline-flex;align-items:center;border:1px solid #d6b67580;border-radius:999px;padding:3px 9px;color:#f1d69e;background:#d6b67512;font-size:.58rem;font-weight:900;letter-spacing:.12em}
-.controls .btn:focus-visible,.tabs button:focus-visible,.segment button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.action-message{margin:0 0 25px;min-height:20px}
-.controls{align-items:center}
-@media(max-width:480px){.release-line{flex-wrap:wrap}.action-message{font-size:.72rem}}
-/* Responsive visual polish */
-:root{--panel:#111722;--line:#ffffff1c;--muted:#b5bdc9;--red:#b21d38;--red2:#f05a70;--gold:#dfc48e}
-html{scroll-behavior:smooth;background:#070a11}
-body{background:linear-gradient(180deg,rgba(7,10,17,.90),rgba(7,10,17,.98)),radial-gradient(ellipse at 50% -12%,#a528403b,transparent 55%),linear-gradient(120deg,#080b12,#151b27 52%,#080b12)}
-.wrap{width:min(1080px,calc(100% - 40px));padding:30px 0 64px}
-.mast{padding:0 2px 17px;border-bottom:1px solid #ffffff17;margin-bottom:30px}
-.brand{font-size:1.55rem;letter-spacing:.15em}.kicker{letter-spacing:.18em}
-.panel{background:linear-gradient(145deg,#171e2bef,#0d121bed);border:1px solid #ffffff20;border-radius:16px;box-shadow:0 24px 70px #0008}
-.auth{max-width:500px;margin:7vh auto;padding:clamp(24px,4.5vw,38px)}
-.tabs{padding:5px;background:#090d15;border:1px solid #ffffff14;border-radius:10px}
-.tabs button{flex:1;border-radius:7px;padding:12px}
-.field{gap:7px;margin:16px 0}.field input{min-height:47px;border-radius:8px;background:#090e17;border-color:#ffffff24}
-.btn{min-height:43px;border-radius:8px;transition:transform .16s ease,border-color .16s ease,background .16s ease}
-.btn:not(:disabled):hover{transform:translateY(-1px);border-color:#e9a1ad}
-.btn.primary{background:linear-gradient(135deg,#c32846,#8f142d);box-shadow:0 7px 20px #8f142d38}.btn.secondary{background:#151c28}
-.topline{margin:36px 0 20px;align-items:center}.topline h1{font-size:clamp(2.5rem,5.6vw,4.5rem);letter-spacing:.005em}
-.card-shell{width:100%;max-width:100%;aspect-ratio:1672/941;border-radius:17px;border:1px solid #d5d9e0;box-shadow:0 28px 90px #000b,0 0 0 1px #ffffff1c;isolation:isolate}
-.card-shell:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff4a,inset 0 -60px 100px #0004}
-.card-content{padding:5.1% 5.4%;justify-content:flex-end}
-.card-brand,.tagline,.pass-ribbon{display:none!important}
-.tagline{font-size:clamp(.38rem,.92vw,.82rem);letter-spacing:.2em;margin-top:1.35%}
-.pass-ribbon{margin-top:auto;margin-bottom:2.3%;padding:.55% 4.5%;border-width:2px;outline-width:2px;box-shadow:0 6px 22px #0008,0 0 18px #f33a5c66}
-.meta{grid-template-columns:1fr 1.2fr 1fr;gap:3%;margin-top:auto;padding-top:1.2%}.meta>div{min-width:0}
-.meta small{font-size:clamp(.33rem,.75vw,.7rem);letter-spacing:.11em}
-.meta strong{font-size:clamp(.62rem,1.85vw,1.65rem);line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.founder{margin-top:1.5%;padding:.3% 3%;border-width:1px;letter-spacing:.12em}
-.card-footer{margin-top:auto;padding-top:1.6%;font-size:clamp(.32rem,.68vw,.62rem);letter-spacing:.22em}
-.controls{gap:10px;margin:17px 0 28px}.controls .btn{min-width:180px}
-.section-title{font-size:2rem;letter-spacing:.02em}.segment-grid{gap:12px}
-.segment{background:linear-gradient(145deg,#171d28,#0c1119);border-color:#ffffff20;border-radius:11px;min-height:132px;padding:16px;transition:border-color .15s ease,transform .15s ease}
-.segment:hover{border-color:#d6b67588;transform:translateY(-2px)}
-.segment strong{font-size:.88rem}.segment small{display:block;line-height:1.45;margin-top:6px}
-.segment button{border-radius:7px;padding:10px 8px}
-.privacy{border-radius:10px;background:#d6b6750d;border-color:#d6b67540;line-height:1.55}.fineprint{line-height:1.6}
+.release-line{display:flex;align-items:center;gap:9px;margin-top:6px}.release-mark{font:800 .76rem "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#f4f0ea}.release-version{display:inline-flex;align-items:center;border:1px solid #d6b67580;border-radius:999px;padding:3px 9px;color:#f1d69e;background:#d6b67512;font-size:.58rem;font-weight:900;letter-spacing:.12em}.controls .btn:focus-visible,.tabs button:focus-visible,.segment button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.action-message{margin:0 0 25px;min-height:20px}.controls{align-items:center}@media(max-width:480px){.release-line{flex-wrap:wrap}.action-message{font-size:.72rem}}
+:root{--panel:#111722;--line:#ffffff1c;--muted:#b5bdc9;--red:#b21d38;--red2:#f05a70;--gold:#dfc48e}html{scroll-behavior:smooth;background:#070a11}body{background:linear-gradient(180deg,rgba(7,10,17,.90),rgba(7,10,17,.98)),radial-gradient(ellipse at 50% -12%,#a528403b,transparent 55%),linear-gradient(120deg,#080b12,#151b27 52%,#080b12)}.wrap{width:min(1080px,calc(100% - 40px));padding:30px 0 64px}.mast{padding:0 2px 17px;border-bottom:1px solid #ffffff17;margin-bottom:30px}.brand{font-size:1.55rem;letter-spacing:.15em}.kicker{letter-spacing:.18em}.panel{background:linear-gradient(145deg,#171e2bef,#0d121bed);border:1px solid #ffffff20;border-radius:16px;box-shadow:0 24px 70px #0008}.auth{max-width:500px;margin:7vh auto;padding:clamp(24px,4.5vw,38px)}.tabs{padding:5px;background:#090d15;border:1px solid #ffffff14;border-radius:10px}.tabs button{flex:1;border-radius:7px;padding:12px}.field{gap:7px;margin:16px 0}.field input{min-height:47px;border-radius:8px;background:#090e17;border-color:#ffffff24}.btn{min-height:43px;border-radius:8px;transition:transform .16s ease,border-color .16s ease,background .16s ease}.btn:not(:disabled):hover{transform:translateY(-1px);border-color:#e9a1ad}.btn.primary{background:linear-gradient(135deg,#c32846,#8f142d);box-shadow:0 7px 20px #8f142d38}.btn.secondary{background:#151c28}.topline{margin:36px 0 20px;align-items:center}.topline h1{font-size:clamp(2.5rem,5.6vw,4.5rem);letter-spacing:.005em}.card-shell{width:100%;max-width:100%;aspect-ratio:1672/941;border-radius:17px;border:1px solid #d5d9e0;box-shadow:0 28px 90px #000b,0 0 0 1px #ffffff1c;isolation:isolate}.card-shell:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff4a,inset 0 -60px 100px #0004}.card-content{padding:5.1% 5.4%;justify-content:flex-end}.card-brand,.tagline,.pass-ribbon{display:none!important}.tagline{font-size:clamp(.38rem,.92vw,.82rem);letter-spacing:.2em;margin-top:1.35%}.pass-ribbon{margin-top:auto;margin-bottom:2.3%;padding:.55% 4.5%;border-width:2px;outline-width:2px;box-shadow:0 6px 22px #0008,0 0 18px #f33a5c66}.meta{grid-template-columns:1fr 1.2fr 1fr;gap:3%;margin-top:auto;padding-top:1.2%}.meta>div{min-width:0}.meta small{font-size:clamp(.33rem,.75vw,.7rem);letter-spacing:.11em}.meta strong{font-size:clamp(.62rem,1.85vw,1.65rem);line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.founder{margin-top:1.5%;padding:.3% 3%;border-width:1px;letter-spacing:.12em}.card-footer{margin-top:auto;padding-top:1.6%;font-size:clamp(.32rem,.68vw,.62rem);letter-spacing:.22em}.controls{gap:10px;margin:17px 0 28px}.controls .btn{min-width:180px}.section-title{font-size:2rem;letter-spacing:.02em}.segment-grid{gap:12px}.segment{background:linear-gradient(145deg,#171d28,#0c1119);border-color:#ffffff20;border-radius:11px;min-height:132px;padding:16px;transition:border-color .15s ease,transform .15s ease}.segment:hover{border-color:#d6b67588;transform:translateY(-2px)}.segment strong{font-size:.88rem}.segment small{display:block;line-height:1.45;margin-top:6px}.segment button{border-radius:7px;padding:10px 8px}.privacy{border-radius:10px;background:#d6b6750d;border-color:#d6b67540;line-height:1.55}.fineprint{line-height:1.6}
 @media(max-width:780px){.wrap{width:min(calc(100% - 28px),680px);padding-top:20px}.mast{margin-bottom:22px}.topline{margin:26px 0 16px}.topline h1{font-size:clamp(2.4rem,9vw,3.6rem)}.card-shell{border-radius:12px}.card-content{padding:5%}.card-brand{font-size:clamp(1.1rem,6vw,3rem)}.segment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.wrap{width:calc(100% - 20px);padding-top:16px}.mast{margin-bottom:18px}.brand{font-size:1.3rem}.kicker{font-size:.6rem}.topline{gap:8px}.topline h1{font-size:2.45rem}.topline>span{font-size:.56rem}.card-content{padding:5.1% 4.8%}.card-brand{font-size:6vw}.tagline{font-size:2.05vw;letter-spacing:.14em}.pass-ribbon{font-size:3.2vw;letter-spacing:.05em;margin-bottom:2%}.meta{gap:2%}.meta small{font-size:1.65vw;letter-spacing:.06em}.meta strong{font-size:2.8vw}.founder{font-size:2.7vw}.card-footer{font-size:1.55vw;letter-spacing:.12em;padding-top:1.2%}.controls{display:grid;grid-template-columns:1fr 1fr}.controls .btn{min-width:0;padding:10px 8px;font-size:.63rem}.profile-row{grid-template-columns:1fr}.profile-row .btn{width:100%}.segment-grid{gap:8px}.segment{min-height:124px;padding:11px}.segment strong{font-size:.78rem}.segment small{font-size:.64rem}.segment button{font-size:.59rem}}
 @media(max-width:350px){.controls{grid-template-columns:1fr}.meta strong{font-size:2.5vw}}
-
-
-/* Precision alignment: each live value is anchored to the center of its printed field. */
 /* Precision field overlay: fixed card-relative centers, responsive type, no cross-field bleed. */
 .meta{position:absolute;inset:0;display:block;margin:0;padding:0;pointer-events:none}
 .meta>div{position:absolute;top:75%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.22em;min-width:0;height:9%;text-align:center;overflow:hidden;contain:layout paint}
-.meta>div:nth-child(1){left:16.8%;width:29.6%}
-.meta>div:nth-child(2){left:54.8%;width:29.6%}
-.meta>div:nth-child(3){left:81.3%;width:17.4%}
+.meta>div:nth-child(1){left:16.8%;width:29.6%}.meta>div:nth-child(2){left:54.8%;width:29.6%}.meta>div:nth-child(3){left:81.3%;width:17.4%}
 .meta small{display:block;width:100%;color:#e7e8eb;font:800 clamp(.34rem,.72vw,.66rem)/1 "DM Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;text-align:center;text-shadow:0 1px 3px #000,0 0 7px #000b}
 .meta strong{display:block;width:100%;max-width:100%;min-width:0;margin:0 auto;padding:0 1.5%;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(.46rem,1.55vw,1.36rem);font-variant-numeric:tabular-nums lining-nums;letter-spacing:0;text-shadow:0 1px 3px #000,0 0 8px #0009}
 @media(max-width:780px){.meta>div{top:75%;height:9%}.meta small{font-size:clamp(.30rem,.85vw,.52rem)}.meta strong{font-size:clamp(.44rem,1.9vw,.94rem)}}
 @media(max-width:480px){.meta>div{top:75%;height:9%}.meta>div:nth-child(1),.meta>div:nth-child(2){width:29.6%}.meta>div:nth-child(3){width:17.4%}.meta small{font-size:1.35vw;letter-spacing:.04em}.meta strong{font-size:2.2vw;padding:0 1%}}
+/* v3.1: clearer premium typography in printed fields. */
+.meta>div{top:75.5%;height:10.5%;gap:.42em;padding:.3% .5%}
+.meta small{color:#e5c98f;font-size:clamp(.36rem,.78vw,.72rem);font-weight:900;letter-spacing:.16em;line-height:1.15;text-shadow:0 2px 5px #000,0 0 10px #000}
+.meta strong{color:#fff;font-size:clamp(.68rem,1.72vw,1.52rem);font-weight:900;letter-spacing:.025em;line-height:1.05;text-shadow:0 2px 5px #000,0 0 12px #000;filter:drop-shadow(0 1px 1px #000)}
+.meta>div:nth-child(1) strong{letter-spacing:.07em}.meta>div:nth-child(2) strong{letter-spacing:.015em}.meta>div:nth-child(3) strong{font-size:clamp(.58rem,1.42vw,1.25rem);letter-spacing:.015em}
+@media(max-width:780px){.meta>div{top:75.5%;height:10.5%;gap:.32em}.meta small{font-size:clamp(.32rem,.88vw,.56rem);letter-spacing:.1em}.meta strong{font-size:clamp(.5rem,2vw,1rem)}.meta>div:nth-child(3) strong{font-size:clamp(.44rem,1.7vw,.86rem)}}
+@media(max-width:480px){.meta>div{top:75.5%;height:10.5%;gap:.24em}.meta small{font-size:1.45vw;letter-spacing:.07em}.meta strong{font-size:2.35vw;letter-spacing:0}.meta>div:nth-child(3) strong{font-size:2.05vw}}
+/* v3.2: center member name, then fine-tune its position independently. */
+.meta>.fan-name-field{top:74%;left:52.8%;width:29.6%;height:10.5%;display:flex;align-items:center;justify-content:center;text-align:center}
+.meta>.fan-name-field strong{width:100%;text-align:center;margin:0 auto;font-size:clamp(.72rem,1.9vw,1.68rem);letter-spacing:.025em}
+@media(max-width:780px){.meta>.fan-name-field strong{font-size:clamp(.52rem,2.1vw,1.05rem)}}
+@media(max-width:480px){.meta>.fan-name-field strong{font-size:2.45vw}}
 </style>
 </head>
 <body>
@@ -95,7 +60,6 @@ body{background:linear-gradient(180deg,rgba(7,10,17,.90),rgba(7,10,17,.98)),radi
   <article id="fanCard" class="card-shell" aria-label="Personalized Tacoma Nights Digital Fan Pass">
    <div class="card-content">
     <div class="meta"><div><small>Fan ID</small><strong id="cardFanId">TN-000000</strong></div><div class="fan-name-field"><strong id="cardName">Jonathan Riehle</strong></div><div><small>Member Since</small><strong id="cardDate">—</strong></div></div>
-    
     <div id="founderBadge" class="founder hidden">★ FOUNDING FAN 2027 ★</div>
     <div class="card-footer"><span>COMMUNITY MEMBER</span><span>THE 253</span></div>
    </div>
@@ -121,32 +85,3 @@ body{background:linear-gradient(180deg,rgba(7,10,17,.90),rgba(7,10,17,.98)),radi
 <script src="../assets/js/supabase-client.js"></script>
 <script src="fan-pass.js"></script>
 </body></html>
-<style>
-/* v3.1: clearer, premium identity typography inside the three printed fields. */
-.meta>div{top:75.5%;height:10.5%;gap:.42em;padding:.3% .5%}
-.meta small{color:#e5c98f;font-size:clamp(.36rem,.78vw,.72rem);font-weight:900;letter-spacing:.16em;line-height:1.15;text-shadow:0 2px 5px #000,0 0 10px #000}
-.meta strong{color:#fff;font-size:clamp(.68rem,1.72vw,1.52rem);font-weight:900;letter-spacing:.025em;line-height:1.05;text-shadow:0 2px 5px #000,0 0 12px #000;filter:drop-shadow(0 1px 1px #000)}
-.meta>div:nth-child(1) strong{letter-spacing:.07em}
-.meta>div:nth-child(2) strong{letter-spacing:.015em}
-.meta>div:nth-child(3) strong{font-size:clamp(.58rem,1.42vw,1.25rem);letter-spacing:.015em}
-@media(max-width:780px){
- .meta>div{top:75.5%;height:10.5%;gap:.32em}
- .meta small{font-size:clamp(.32rem,.88vw,.56rem);letter-spacing:.1em}
- .meta strong{font-size:clamp(.5rem,2vw,1rem)}
- .meta>div:nth-child(3) strong{font-size:clamp(.44rem,1.7vw,.86rem)}
-}
-@media(max-width:480px){
- .meta>div{top:75.5%;height:10.5%;gap:.24em}
- .meta small{font-size:1.45vw;letter-spacing:.07em}
- .meta strong{font-size:2.35vw;letter-spacing:0}
- .meta>div:nth-child(3) strong{font-size:2.05vw}
-}
-</style>
-
-<style>
-/* v3.2: centered member name without a Fan Name caption. */
-.meta>.fan-name-field{top:75.5%;left:54.8%;width:29.6%;height:10.5%;display:flex;align-items:center;justify-content:center;text-align:center}
-.meta>.fan-name-field strong{width:100%;text-align:center;margin:0 auto;font-size:clamp(.72rem,1.9vw,1.68rem);letter-spacing:.025em}
-@media(max-width:780px){.meta>.fan-name-field strong{font-size:clamp(.52rem,2.1vw,1.05rem)}}
-@media(max-width:480px){.meta>.fan-name-field strong{font-size:2.45vw}}
-</style>
