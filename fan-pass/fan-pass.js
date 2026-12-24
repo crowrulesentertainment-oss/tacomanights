@@ -69,19 +69,23 @@ function renderPass(){
  requestAnimationFrame(()=>{fitCardFields();observeCardSize();});
 }
 async function loadPass(){
- const {data:existing,error:readError}=await db.from("tn_fan_passes").select("user_id,fan_id,display_name,created_at").eq("user_id",currentUser.id).maybeSingle();
+ const {data:existing,error:readError}=await db.from("tn_fan_passes").select("user_id,fan_id,display_name,created_at,enabled_at").eq("user_id",currentUser.id).maybeSingle();
  if(readError)throw readError;
- if(existing){pass=existing;}else{
-  const preferred=String(currentUser.user_metadata?.display_name||"Tacoma Fan").trim().slice(0,60);
-  const {data:created,error:createError}=await db.from("tn_fan_passes").insert({display_name:preferred.length>=2?preferred:"Tacoma Fan"}).select("user_id,fan_id,display_name,created_at").single();
-  if(createError)throw createError;
-  pass=created;
+ pass=existing||null;
+ $("authPanel").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("signout").classList.remove("hidden");
+ if(!pass||!pass.enabled_at){
+  $("memberArea").classList.add("hidden");
+  $("enablePanel").classList.remove("hidden");
+  return;
  }
  const {data:rows,error:followError}=await db.from("tn_segment_fans").select("segment_key").eq("user_id",currentUser.id);
  if(followError)throw followError;
  followed=new Set((rows||[]).map(x=>x.segment_key));
+ $("enablePanel").classList.add("hidden");
+ $("memberArea").classList.remove("hidden");
  renderPass();renderSegments();
- $("authPanel").classList.add("hidden");$("app").classList.remove("hidden");$("signout").classList.remove("hidden");
 }
 async function useSession(session){
  if(!session?.user){currentUser=null;pass=null;loadingUserId=null;$("app").classList.add("hidden");$("signout").classList.add("hidden");$("authPanel").classList.remove("hidden");return;}
@@ -91,10 +95,30 @@ async function useSession(session){
  try{await loadPass();}catch(error){console.error("Fan Pass:",error);say("authMessage",error.message||"Unable to load your Fan Pass. Check that the Fan Pass database migration has been applied.");}
  finally{if(loadingUserId===session.user.id)loadingUserId=null;}
 }
+$("enableFanPass").addEventListener("click",async()=>{
+ const button=$("enableFanPass");button.disabled=true;say("enableMessage","Enabling your personal Fan Pass…");
+ try{
+  if(!currentUser)throw new Error("Please sign in again to enable your Fan Pass.");
+  let row=pass;
+  if(!row){
+   const preferred=String(currentUser.user_metadata?.display_name||"Tacoma Fan").trim().slice(0,60);
+   const {data,error}=await db.from("tn_fan_passes").insert({display_name:preferred.length>=2?preferred:"Tacoma Fan"}).select("user_id,fan_id,display_name,created_at,enabled_at").single();
+   if(error)throw error;row=data;
+  }
+  if(!row.enabled_at){
+   const {data,error}=await db.from("tn_fan_passes").update({enabled_at:new Date().toISOString()}).eq("user_id",currentUser.id).select("user_id,fan_id,display_name,created_at,enabled_at").single();
+   if(error)throw error;row=data;
+  }
+  pass=row;
+  await loadPass();
+  say("cardActionMessage","Your Digital Fan Pass is now enabled.");
+ }catch(error){say("enableMessage",error.message||"Unable to enable your Fan Pass.");}
+ finally{button.disabled=false;}
+});
 $("loginTab").addEventListener("click",()=>setMode("login"));
 $("signupTab").addEventListener("click",()=>setMode("signup"));
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector("button[type=submit]");b.disabled=true;say("authMessage","Signing in…");try{const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)throw error;await useSession(data.session);}catch(error){say("authMessage",error.message||"Unable to sign in.");}finally{b.disabled=false;}});
-$("signupForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector("button[type=submit]");b.disabled=true;say("authMessage","Creating your free account…");try{const {data,error}=await db.auth.signUp({email:$("signupEmail").value.trim(),password:$("signupPassword").value,options:{data:{display_name:$("signupName").value.trim(),tn_fan_pass_member:true},emailRedirectTo:location.href.split("#")[0]}});if(error)throw error;if(data.session){await useSession(data.session);}else{say("authMessage","Your account is created and your personalized Fan Pass has been reserved. Check your email to confirm your address, then return here and sign in to view and download your card.");}}catch(error){say("authMessage",error.message||"Unable to create your account.");}finally{b.disabled=false;}});
+$("signupForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.currentTarget.querySelector("button[type=submit]");b.disabled=true;say("authMessage","Creating your free account…");try{const {data,error}=await db.auth.signUp({email:$("signupEmail").value.trim(),password:$("signupPassword").value,options:{data:{display_name:$("signupName").value.trim()},emailRedirectTo:location.href.split("#")[0]}});if(error)throw error;if(data.session){await useSession(data.session);}else{say("authMessage","Your account is created. Check your email to confirm your address, then sign in. You will be asked whether you want to enable a Digital Fan Pass.");}}catch(error){say("authMessage",error.message||"Unable to create your account.");}finally{b.disabled=false;}});
 $("forgot").addEventListener("click",async()=>{const email=$("loginEmail").value.trim();if(!email){say("authMessage","Enter your email address first.");return;}try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0]});if(error)throw error;say("authMessage","If an account exists for that email, a password reset message has been sent.");}catch(error){say("authMessage",error.message||"Unable to request a password reset.");}});
 $("signout").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error){say("profileMessage",error.message);return;}followed.clear();await useSession(null);});
 $("saveName").addEventListener("click",async()=>{const button=$("saveName");button.disabled=true;say("profileMessage","Saving…");try{const name=$("displayName").value.trim();const {data,error}=await db.from("tn_fan_passes").update({display_name:name}).eq("user_id",currentUser.id).select("display_name").single();if(error)throw error;pass.display_name=data.display_name;renderPass();say("profileMessage","Your Fan Pass name has been updated.");}catch(error){say("profileMessage",error.message||"Unable to update your name.");}finally{button.disabled=false;}});
