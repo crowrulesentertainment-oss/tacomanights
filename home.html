@@ -1607,13 +1607,13 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
   <div class="hero-copy"><div class="hero-copy-inner fan-slide-copy">
     <p class="eyebrow">Tacoma Nights · Five recurring features</p>
     <h1>FIVE VOICES.<br><span>FIND YOUR</span><br>FAVORITE.</h1>
-    <p>Community, youth, culture, sports or local weather — there's a Tacoma Nights perspective waiting for you. Choose a segment, visit its page and become a fan to show your support.</p>
+    <p>Community, youth, culture, sports or local weather — there's a Tacoma Nights perspective waiting for you. Choose a segment to become a fan instantly. Your fan status is added here — you will not be taken to the segment page.</p>
     <div class="fan-slide-grid" aria-label="Choose a segment to become a fan">
-      <a href="segments/peoples-perspective.html"><span>01 · COMMUNITY</span><strong>THE PEOPLE'S PERSPECTIVE</strong><b>BECOME A FAN ↗</b></a>
-      <a href="segments/teenager-perspective.html"><span>02 · YOUTH</span><strong>THE TEENAGER PERSPECTIVE</strong><b>BECOME A FAN ↗</b></a>
-      <a href="segments/cool-perspective.html"><span>03 · CULTURE</span><strong>THE COOL PERSPECTIVE</strong><b>BECOME A FAN ↗</b></a>
-      <a href="segments/weekly-lineup.html"><span>04 · SPORTS</span><strong>THE WEEKLY LINEUP</strong><b>BECOME A FAN ↗</b></a>
-      <a href="segments/forecast-of-the-week.html"><span>05 · WEATHER</span><strong>FORECAST OF THE WEEK</strong><b>BECOME A FAN ↗</b></a>
+      <button type="button" data-slide-fan="peoples-perspective" aria-label="Become a fan of The People's Perspective"><span>01 · COMMUNITY</span><strong>THE PEOPLE'S PERSPECTIVE</strong><b>BECOME A FAN +</b></button>
+      <button type="button" data-slide-fan="teenager-perspective" aria-label="Become a fan of The Teenager Perspective"><span>02 · YOUTH</span><strong>THE TEENAGER PERSPECTIVE</strong><b>BECOME A FAN +</b></button>
+      <button type="button" data-slide-fan="cool-perspective" aria-label="Become a fan of The Cool Perspective"><span>03 · CULTURE</span><strong>THE COOL PERSPECTIVE</strong><b>BECOME A FAN +</b></button>
+      <button type="button" data-slide-fan="weekly-lineup" aria-label="Become a fan of The Weekly Lineup"><span>04 · SPORTS</span><strong>THE WEEKLY LINEUP</strong><b>BECOME A FAN +</b></button>
+      <button type="button" data-slide-fan="forecast-of-the-week" aria-label="Become a fan of Forecast of the Week"><span>05 · WEATHER</span><strong>FORECAST OF THE WEEK</strong><b>BECOME A FAN +</b></button>
     </div>
     <p class="fan-slide-note">Free to follow. Your support helps the voices and stories you love reach more people.</p>
   </div></div>
@@ -1758,6 +1758,39 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();roo
   });
   const paintUnavailable=()=>keys.forEach(key=>{const node=grid?.querySelector('[data-segment-fans="'+key+'"]');if(node){const target=node.querySelector('.fan-count-value');if(target)target.textContent='—';node.setAttribute('title','Live fan count is temporarily unavailable');}});
   const client=window.TACOMA_SUPABASE;
+  /* Slide 8 fan actions use the same membership and fan-count table as the homepage cards. */
+  document.querySelectorAll('[data-slide-fan]').forEach(button=>{
+    button.addEventListener('click',async event=>{
+      event.preventDefault();
+      const key=button.getAttribute('data-slide-fan');
+      const label=button.querySelector('strong')?.textContent||'this segment';
+      let status=button.querySelector('.slide-fan-status');
+      if(!status){status=document.createElement('small');status.className='slide-fan-status';status.setAttribute('role','status');button.appendChild(status);}
+      if(button.dataset.busy==='true')return;
+      if(!client||typeof client.from!=='function'){status.textContent='Fan actions are temporarily unavailable.';return;}
+      button.dataset.busy='true';button.disabled=true;status.textContent='Checking membership…';
+      try{
+        const {data:{user},error:authError}=await client.auth.getUser();
+        if(authError)throw authError;
+        if(!user){
+          const next=encodeURIComponent(location.pathname+location.search+'#segments');
+          location.href='membership.html?next='+next;
+          return;
+        }
+        const {data:existing,error:readError}=await client.from('tn_segment_fans')
+          .select('segment_key').eq('segment_key',key).eq('user_id',user.id).maybeSingle();
+        if(readError)throw readError;
+        if(existing){status.textContent='You are already a fan — thank you!';return;}
+        const {error:insertError}=await client.from('tn_segment_fans').insert({segment_key:key,user_id:user.id});
+        if(insertError&&insertError.code!=='23505')throw insertError;
+        status.textContent='You are now a fan of '+label+'!';
+        await load();
+      }catch(error){
+        console.error('Slide 8 become-a-fan action failed:',error);
+        status.textContent='Could not add your fan status. Please try again.';
+      }finally{button.dataset.busy='false';button.disabled=false;}
+    });
+  });
   if(!client||typeof client.from!=='function'){paintUnavailable();return;}
   let request=0;
   const load=async()=>{
