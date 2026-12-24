@@ -62,7 +62,7 @@ hint.textContent='Press START TRAILER to begin. Music is optional and starts onl
 render(0);
 // CrowRules TV resilient embed: the standalone channel is primary, while
 // the public Back Deck Live playlist remains available as an independent fallback.
-const crtvChannelUrl='https://crowrulesentertainment-oss.github.io/crowrulestv/channel.html?id=back-deck-live';
+const crtvChannelUrl='https://crowrulesentertainment-oss.github.io/crowrulestv/channel.html?id=back-deck-live&embed=1';
 const crtvPlaylistUrl='https://www.youtube-nocookie.com/embed/videoseries?list=PLKfh6Jm08P-c&rel=0';
 const crtvFrame=$('crtvChannelFrame'),crtvPlaylist=$('crtvPlaylistFrame');
 const crtvFallback=$('crtvFallback'),crtvStatus=$('crtvEmbedStatus');
