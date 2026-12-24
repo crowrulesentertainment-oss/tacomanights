@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a10"><meta name="robots" content="noindex,nofollow">
-<title>Digital Fan Pass v1.3 | Tacoma Nights</title>
+<title>Digital Fan Pass v1.4 | Tacoma Nights</title>
 <meta name="description" content="Your personal Tacoma Nights Digital Fan Pass. Manage your fan identity, download your pass, and follow community perspectives.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -174,10 +174,24 @@
   #fanCard .back-qr{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 </style>
-</head>
+<style>
+/* Fan Pass 1.4: member tools, follow progress, and responsive polish. */
+.segment-progress{margin:18px 0 8px;padding:14px 16px;border:1px solid #d6b67538;border-radius:10px;background:linear-gradient(110deg,#d6b6750d,#ffffff04)}
+.segment-progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#c9d0db;font-size:.65rem;font-weight:900;letter-spacing:.12em}
+.segment-progress-head strong{color:#f0d49c;font-variant-numeric:tabular-nums;white-space:nowrap}
+.segment-progress-track{height:8px;margin-top:10px;border-radius:99px;overflow:hidden;background:#ffffff18;box-shadow:inset 0 1px 3px #0008}
+.segment-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8d1831,#e34d67 65%,#e0c18a);box-shadow:0 0 14px #e34d6755;transition:width .3s ease}
+.controls .btn{flex:1 1 180px}
+.hub-shortcuts{display:flex;justify-content:space-between;gap:12px;margin:14px 2px 4px;font-size:.76rem;font-weight:800}
+.hub-shortcuts a{color:#dfc48e;text-decoration:none}
+.hub-shortcuts a:hover{text-decoration:underline;color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e4c88f!important;outline-offset:3px}
+@media(max-width:520px){.segment-progress{padding:12px}.segment-progress-head{font-size:.56rem;letter-spacing:.07em}.hub-shortcuts{flex-direction:column;gap:7px}.controls .btn{flex-basis:calc(50% - 8px)}}
+@media(prefers-reduced-motion:reduce){.segment-progress-track span{transition:none}}
+</style></head>
 <body>
 <div class="wrap">
-<header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 1.3</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
+<header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 1.4</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
 <section id="authPanel" class="panel auth">
 <div class="kicker">Free community membership</div><h1 style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Claim your <span style="color:var(--red2)">Fan Pass.</span></h1>
 <p class="muted">Create your free Tacoma Nights account or sign in to view your private Digital Fan Pass.</p>
@@ -237,10 +251,10 @@
 </div>
 </article>
 <nav class="hub-shortcuts" aria-label="Member navigation"><a href="../members.html">← Back to Member Hub</a><a href="../home.html">Tacoma Nights Home ↗</a></nav>
-<div class="controls"><button id="flipCard" class="btn primary" type="button" aria-pressed="false">Flip Card · View Back</button><button id="download" class="btn secondary" type="button">Download Fan Pass PNG</button><button id="print" class="btn secondary" type="button">Print Two-Sided / Save PDF</button><button id="copyFanId" class="btn secondary" type="button">Copy Fan ID</button></div>
+<div class="controls"><button id="flipCard" class="btn primary" type="button" aria-pressed="false">Flip Card · View Back</button><button id="download" class="btn secondary" type="button">Download Fan Pass PNG</button><button id="print" class="btn secondary" type="button">Print Two-Sided / Save PDF</button><button id="copyFanId" class="btn secondary" type="button">Copy Fan ID</button><button id="copyProfileLink" class="btn secondary" type="button">Copy Profile Link</button></div>
 <p id="cardActionMessage" class="message action-message" role="status" aria-live="polite">Your pass is ready. Download, print, or copy your Fan ID.</p>
 <section class="panel"><div class="kicker">Personal profile</div><h2 class="section-title" style="margin-top:5px">Your Fan Identity</h2><div class="profile-row"><div class="field" style="margin-bottom:0"><label for="displayName">Fan display name</label><input id="displayName" maxlength="60" minlength="2"></div><button id="saveName" class="btn primary" type="button">Save name</button></div><p id="profileMessage" class="message" role="status" aria-live="polite"></p><div class="privacy">Your Fan ID and membership record are private. Only aggregate segment fan counts are intended for public display.</div></section>
-<section><div class="kicker" style="margin-top:30px">Choose your affiliations</div><h2 class="section-title" style="margin-top:5px">Follow the five perspectives</h2><p class="muted">Follow or unfollow any segment at any time. These affiliations connect to the existing Tacoma Nights segment fan system.</p><div id="segments" class="segment-grid"></div><p id="segmentMessage" class="message" role="status" aria-live="polite"></p></section><section class="benefit-roadmap" aria-labelledby="benefitRoadmapTitle">
+<section><div class="kicker" style="margin-top:30px">Choose your affiliations</div><h2 class="section-title" style="margin-top:5px">Follow the five perspectives</h2><p class="muted">Follow or unfollow any segment at any time. These affiliations connect to the existing Tacoma Nights segment fan system.</p><div class="segment-progress" aria-label="Perspective follow progress"><div class="segment-progress-head"><span>YOUR COMMUNITY CONNECTIONS</span><strong id="segmentProgressLabel">0 OF 5 FOLLOWED</strong></div><div class="segment-progress-track" role="progressbar" aria-label="Perspectives followed" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="segmentProgressBar"><span id="segmentProgressFill"></span></div></div><div id="segments" class="segment-grid"></div><p id="segmentMessage" class="message" role="status" aria-live="polite"></p></section><section class="benefit-roadmap" aria-labelledby="benefitRoadmapTitle">
  <div class="benefit-roadmap-head">
   <div><div class="kicker">More than a digital card</div><h2 id="benefitRoadmapTitle">The Fan Benefit Roadmap</h2><p class="benefit-roadmap-intro">The Fan Pass is designed to grow with the Tacoma Nights community. Here is what your free membership already includes—and a look at additional experiences we would like to build.</p></div>
   <span class="benefit-status">Free community membership</span>
@@ -268,5 +282,5 @@
 <p class="fineprint">A Digital Fan Pass is a free community membership identity. It is not an event ticket, paid subscription, credential for entry, or guarantee of participation.</p>
 </div>
 </main></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script><script src="fan-pass.js?v=20261224-pass-v1-3"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script><script src="fan-pass.js?v=20261224-pass-v1-4"></script>
 </body></html>
