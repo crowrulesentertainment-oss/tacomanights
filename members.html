@@ -101,7 +101,47 @@
   .fanpass-card{border-radius:12px!important}
   .fanpass-card-value{font-size:2.35vw!important}
   .fanpass-card-date{font-size:2.05vw!important}
-}</style></head><body><div class="topline" id="topline"></div><header class="site-header"><div class="wrap nav"><a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="home.html">Home</a><a href="shows.html">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="crew.html">Crew</a><a href="partners.html">Partners</a><a href="about.html">About</a></nav></div></header><section class="members-hero"><div class="members-hero-inner"><p class="members-eyebrow">TACOMA · PIERCE COUNTY · SOUTH SOUND · THE 253</p><h1>YOUR COMMUNITY.<br><span>YOUR CONNECTIONS.</span></h1><p>One place to connect with neighbors, share ideas, find your people and help shape what happens across the 253.</p><div class="members-hero-meta">MEMBER COMMUNITY · LOCAL VOICES · SHARED MOMENTUM</div></div></section><main id="main-content" class="members-shell"><section class="members-welcome"><div><p class="eyebrow">MEMBERSHIP 3.0 · THE 253</p><h2>WELCOME TO THE MEMBER HUB</h2><p class="muted">Your community space for conversations, groups, events and regional collaboration.</p></div><a class="members-account-link" href="membership.html">Account settings ↗</a></section><section id="signedOut" class="panel hidden"><h2>Member access required</h2><p class="muted">Sign in to your Tacoma Nights account to join the community.</p><a class="btn" href="membership.html">Sign in / Join ↗</a></section><div id="app" class="layout hidden"><section>
+}</style>
+<style>
+/* Fan Pass field refinement: smaller typography and the official card's field anchors. */
+.fanpass-card-value{
+  top:74.5%!important;
+  font-family:"Barlow Condensed",sans-serif!important;
+  font-size:clamp(.58rem,1.25vw,1.1rem)!important;
+  line-height:1!important;
+  letter-spacing:.015em!important;
+  text-shadow:0 1px 3px #000,0 0 8px #000!important;
+}
+.fanpass-card-id{
+  left:20%!important;
+  width:29.6%!important;
+  text-align:left!important;
+}
+.fanpass-card-name{
+  left:35%!important;
+  top:76%!important;
+  width:29.6%!important;
+  transform:translateY(-50%)!important;
+  text-align:center!important;
+  font-size:clamp(.58rem,1.25vw,1.1rem)!important;
+}
+.fanpass-card-date{
+  left:77.8%!important;
+  top:74.5%!important;
+  width:17.4%!important;
+  text-align:left!important;
+  font-size:clamp(.48rem,1.02vw,.9rem)!important;
+}
+@media(max-width:850px){
+  .fanpass-card-value{font-size:clamp(.48rem,1.7vw,.82rem)!important}
+  .fanpass-card-date{font-size:clamp(.4rem,1.35vw,.68rem)!important}
+}
+@media(max-width:560px){
+  .fanpass-card-value{font-size:2vw!important}
+  .fanpass-card-date{font-size:1.7vw!important}
+}
+</style>
+</head><body><div class="topline" id="topline"></div><header class="site-header"><div class="wrap nav"><a class="brand" href="home.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="home.html">Home</a><a href="shows.html">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="community.html">Community</a><a href="crew.html">Crew</a><a href="partners.html">Partners</a><a href="about.html">About</a></nav></div></header><section class="members-hero"><div class="members-hero-inner"><p class="members-eyebrow">TACOMA · PIERCE COUNTY · SOUTH SOUND · THE 253</p><h1>YOUR COMMUNITY.<br><span>YOUR CONNECTIONS.</span></h1><p>One place to connect with neighbors, share ideas, find your people and help shape what happens across the 253.</p><div class="members-hero-meta">MEMBER COMMUNITY · LOCAL VOICES · SHARED MOMENTUM</div></div></section><main id="main-content" class="members-shell"><section class="members-welcome"><div><p class="eyebrow">MEMBERSHIP 3.0 · THE 253</p><h2>WELCOME TO THE MEMBER HUB</h2><p class="muted">Your community space for conversations, groups, events and regional collaboration.</p></div><a class="members-account-link" href="membership.html">Account settings ↗</a></section><section id="signedOut" class="panel hidden"><h2>Member access required</h2><p class="muted">Sign in to your Tacoma Nights account to join the community.</p><a class="btn" href="membership.html">Sign in / Join ↗</a></section><div id="app" class="layout hidden"><section>
 <div class="members-hub-stats" aria-label="Member hub highlights"><div class="members-hub-stat"><strong>THE 253</strong><span>Local community</span></div><div class="members-hub-stat"><strong>ONE HUB</strong><span>Shared connections</span></div><div class="members-hub-stat"><strong>YOUR VOICE</strong><span>Community powered</span></div></div>
 <section class="fanpass-hub" id="memberFanPass" aria-labelledby="memberFanPassTitle">
  <div class="fanpass-head"><div><div class="fanpass-kicker">TACOMA NIGHTS · MEMBER IDENTITY</div><h2 class="fanpass-title" id="memberFanPassTitle">Your Digital Fan Pass</h2><p class="fanpass-copy" id="memberFanPassCopy">Your free Tacoma Nights Fan Pass is optional. Enable it when you're ready to claim your place in the 253 community.</p></div><span class="fanpass-state" id="memberFanPassState">NOT ENABLED</span></div>
