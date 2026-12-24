@@ -1,7 +1,7 @@
 (()=>{"use strict";
 const page=document.body.dataset.page||"index";
 const pages=[
-["index","Home"],["about","About"],["categories","Categories"],["nominations","Nominations"],["nominees","Nominees"],["voting","Voting"],["judges","Judges"],["calendar","Calendar"],["award-show","Ceremony"],["archives","Winners"],["newsroom","Newsroom"],["faq","FAQ"]
+["index","Home"],["about","About"],["categories","Categories"],["nominations","Nominations"],["nominees","Nominees"],["voting","Voting"],["judges","Judges"],["calendar","Calendar"],["award-show","Ceremony"],["archives","Winners"],["newsroom","Newsroom"],["partners","Supporters"],["faq","FAQ"]
 ];
 const title=pages.find(x=>x[0]===page)?.[1]||"Golden Crow Awards";
 const link=(key,label)=>'<a href="'+key+'.html" '+(page===key?'class="active"':'')+'>'+label+'</a>';
