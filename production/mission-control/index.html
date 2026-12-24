@@ -318,10 +318,10 @@
 const $=id=>document.getElementById(id), sb=window.TACOMA_SUPABASE;
 const runtimeIssues=[];
 function reportRuntimeIssue(kind,detail){
- const message=String(detail||kind||"Unknown runtime issue").replace(/[\\u0000-\\u001f]/g," ").slice(0,240);
+ const message=String(detail||kind||"Unknown runtime issue").replace(/[\u0000-\u001f]/g," ").slice(0,240);
  runtimeIssues.push({kind,message,at:new Date().toISOString()});
  const badge=$("runtime-health");
- if(badge){badge.className="pill red";badge.textContent=runtimeIssues.length+" ISSUE"+(runtimeIssues.length===1?"":"S");badge.title=runtimeIssues.slice(-5).map(x=>x.kind+": "+x.message).join("\\n");}
+ if(badge){badge.className="pill red";badge.textContent=runtimeIssues.length+" ISSUE"+(runtimeIssues.length===1?"":"S");badge.title=runtimeIssues.slice(-5).map(x=>x.kind+": "+x.message).join("\n");}
  console.error("Mission Control runtime issue ["+kind+"]:",message);
 }
 window.addEventListener("error",event=>reportRuntimeIssue("JavaScript error",event.message||event.error?.message||"Script failed"));
