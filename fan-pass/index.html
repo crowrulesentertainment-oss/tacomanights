@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a10"><meta name="robots" content="noindex,nofollow">
-<title>Digital Fan Pass v3.9 | Tacoma Nights</title>
+<title>Digital Fan Pass v4.0 | Tacoma Nights</title>
 <meta name="description" content="Your personal Tacoma Nights Digital Fan Pass. Manage your fan identity, download your pass, and follow community perspectives.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -191,7 +191,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e4c8
 </style></head>
 <body>
 <div class="wrap">
-<header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 3.9</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
+<header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 4.0</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
 <section id="authPanel" class="panel auth">
 <div class="kicker">Free community membership</div><h1 style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Claim your <span style="color:var(--red2)">Fan Pass.</span></h1>
 <p class="muted">Create your free Tacoma Nights account or sign in to view your private Digital Fan Pass.</p>
@@ -251,8 +251,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e4c8
 </div>
 </article>
 <nav class="hub-shortcuts" aria-label="Member navigation"><a href="../members.html">← Back to Member Hub</a><a href="../home.html">Tacoma Nights Home ↗</a></nav>
-<div class="controls"><button id="flipCard" class="btn primary" type="button" aria-pressed="false">Flip Card · View Back</button><button id="download" class="btn secondary" type="button">Download Front PNG</button><button id="downloadBack" class="btn secondary" type="button">Download Back PNG</button><button id="print" class="btn secondary" type="button">Print Two-Sided / Save PDF</button><button id="copyFanId" class="btn secondary" type="button">Copy Fan ID</button><button id="copyProfileLink" class="btn secondary" type="button">Copy Profile Link</button><button id="shareFanPass" class="btn secondary" type="button">Share Fan Pass</button></div>
-<p id="cardActionMessage" class="message action-message" role="status" aria-live="polite">Your pass is ready. Download, print, or copy your Fan ID.</p>
+<div class="controls"><button id="flipCard" class="btn primary" type="button" aria-pressed="false">Flip Card · View Back</button><button id="print" class="btn secondary" type="button">Print Two-Sided / Save PDF</button><button id="copyFanId" class="btn secondary" type="button">Copy Fan ID</button><button id="copyProfileLink" class="btn secondary" type="button">Copy Profile Link</button><button id="shareFanPass" class="btn secondary" type="button">Share Fan Pass</button></div>
+<p id="cardActionMessage" class="message action-message" role="status" aria-live="polite">Your pass is ready. Print or save as PDF, flip the card, or copy your Fan ID.</p>
 <section class="panel"><div class="kicker">Personal profile</div><h2 class="section-title" style="margin-top:5px">Your Fan Identity</h2><div class="profile-row"><div class="field" style="margin-bottom:0"><label for="displayName">Fan display name</label><input id="displayName" maxlength="60" minlength="2"></div><button id="saveName" class="btn primary" type="button">Save name</button></div><p id="profileMessage" class="message" role="status" aria-live="polite"></p><div class="privacy">Your Fan ID and membership record are private. Only aggregate segment fan counts are intended for public display.</div></section>
 <section><div class="kicker" style="margin-top:30px">Choose your affiliations</div><h2 class="section-title" style="margin-top:5px">Follow the five perspectives</h2><p class="muted">Follow or unfollow any segment at any time. These affiliations connect to the existing Tacoma Nights segment fan system.</p><div class="segment-progress" aria-label="Perspective follow progress"><div class="segment-progress-head"><span>YOUR COMMUNITY CONNECTIONS</span><strong id="segmentProgressLabel">0 OF 5 FOLLOWED</strong></div><div class="segment-progress-track" role="progressbar" aria-label="Perspectives followed" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="segmentProgressBar"><span id="segmentProgressFill"></span></div></div><div id="segments" class="segment-grid"></div><p id="segmentMessage" class="message" role="status" aria-live="polite"></p></section><section class="benefit-roadmap" aria-labelledby="benefitRoadmapTitle">
  <div class="benefit-roadmap-head">
@@ -285,7 +285,4 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #e4c8
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script><script src="fan-pass.js?v=20261224-exact-two-sided"></script>
 </body></html>
 <style>
-/* v3.9: two independent, print-quality image exports. */
-.controls #download,.controls #downloadBack{min-width:180px}
-@media(max-width:480px){.controls #download,.controls #downloadBack{min-width:0}}
 </style>
