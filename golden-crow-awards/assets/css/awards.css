@@ -67,3 +67,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .gca-home-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.gca-home-foot{margin-top:58px;padding-top:17px;border-top:1px solid #d6ad5860;color:#e4c987;font-size:9px;letter-spacing:2px}
 .gca-home-caption{position:absolute;right:4%;bottom:32px;color:#e4c987;font-size:9px;letter-spacing:3px;writing-mode:vertical-rl}
 @media(max-width:700px){.gca-home-hero{min-height:650px;background-position:58% center}.gca-home-hero-inner{padding:78px 22px 82px}.gca-home-hero h1{font-size:clamp(48px,13vw,76px);letter-spacing:-1.6px}.gca-home-foot{font-size:8px;line-height:1.8}.gca-home-caption{display:none}}
+
+/* Dedicated About page hero banner */
+.gca-about-hero{min-height:clamp(500px,66vh,700px);background-position:center 45%}.gca-about-hero .gca-home-hero-inner{padding-top:clamp(65px,8vw,110px);padding-bottom:clamp(65px,8vw,110px)}.gca-about-hero h1{max-width:980px}.gca-about-hero .gca-home-foot{margin-top:44px}
+@media(max-width:700px){.gca-about-hero{min-height:570px;background-position:58% center}}
