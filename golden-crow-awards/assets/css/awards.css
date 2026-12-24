@@ -12,7 +12,7 @@ a{transition:color .2s ease,border-color .2s ease,background .2s ease,transform 
 .navlinks a.active{color:#fff0c7;border-bottom:1px solid var(--gold);padding-bottom:7px}
 .navcta,.btn{border-radius:2px;text-transform:uppercase;letter-spacing:1.3px;box-shadow:0 8px 28px #0004}
 .navcta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.hero{isolation:isolate;min-height:min(790px,calc(100vh - 70px));background-image:linear-gradient(90deg,rgba(5,6,10,.96) 0%,rgba(5,6,10,.78) 42%,rgba(5,6,10,.22) 100%),linear-gradient(0deg,#08090d 0%,transparent 28%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2400&q=88');background-position:center 48%;background-size:cover;border-bottom:1px solid #d6ad5838}
+.hero{isolation:isolate;min-height:min(790px,calc(100vh - 70px));background-image:linear-gradient(90deg,rgba(5,6,10,.96) 0%,rgba(5,6,10,.78) 42%,rgba(5,6,10,.22) 100%),linear-gradient(0deg,#08090d 0%,transparent 28%),url('https://images.pexels.com/photos/33980998/pexels-photo-33980998/free-photo-of-scenic-view-of-tacoma-waterfront-with-mount-rainier.jpeg?auto=compress&dpr=1&h=1100&w=1800');background-position:center 48%;background-size:cover;border-bottom:1px solid #d6ad5838}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 55%,#c89b4b25,transparent 40%),linear-gradient(110deg,transparent 55%,#0a0a0d70)}
 .hero-inner{max-width:1480px;padding:clamp(70px,10vw,145px) 5vw 90px}
 .hero-kicker{display:inline-block;margin-top:28px;color:#f2d69b;border-top:1px solid #d6ad58;border-bottom:1px solid #d6ad58;padding:8px 12px;font-size:10px;font-weight:800;letter-spacing:3px}
