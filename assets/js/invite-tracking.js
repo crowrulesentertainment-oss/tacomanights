@@ -6,24 +6,42 @@
   const EXCLUDE_KEY = "tn_invite_analytics_excluded";
   const client = window.TACOMA_SUPABASE;
 
-  // Mission Control and invite.html share this origin, but verify the signed-in
-  // administrator directly as a fallback instead of relying only on a flag
-  // written by Mission Control after its login check.
+  // Honor a verified exclusion already established in this browser.
   try {
     if (localStorage.getItem(EXCLUDE_KEY) === "1") return;
   } catch (_) {}
-  if (client?.auth?.getSession) {
+
+  // Mission Control and invite.html share the same GitHub Pages origin.
+  // Verify the signed-in account against both Tacoma Nights admin RPCs:
+  // tn_is_admin() (active administrator membership) and
+  // tn_is_site_admin() (the site-admin allowlist).
+  if (client?.auth?.getSession && client?.rpc) {
     try {
-      const { data, error } = await client.auth.getSession();
-      if (!error && data?.session?.user) {
-        const { data: isAdmin, error: adminError } = await client.rpc("tn_is_admin");
-        if (!adminError && isAdmin === true) {
+      let { data, error } = await client.auth.getSession();
+      let user = !error ? data?.session?.user : null;
+      if (!user && client.auth.getUser) {
+        const current = await client.auth.getUser();
+        if (!current.error) user = current.data?.user || null;
+      }
+      if (user) {
+        const checks = await Promise.all([
+          client.rpc("tn_is_admin"),
+          client.rpc("tn_is_site_admin")
+        ]);
+        const isAdmin = checks.some(result => !result.error && result.data === true);
+        if (isAdmin) {
           try { localStorage.setItem(EXCLUDE_KEY, "1"); } catch (_) {}
+          return;
+        }
+        // A failed RPC must not be treated as proof that the visitor is non-admin.
+        if (checks.every(result => result.error)) {
+          console.warn("Tacoma Nights admin analytics exclusion could not be verified; tracking was skipped for safety.");
           return;
         }
       }
     } catch (error) {
-      console.warn("Could not verify invitation analytics exclusion:", error);
+      console.warn("Could not verify invitation analytics exclusion; tracking was skipped for safety:", error);
+      return;
     }
   }
 
@@ -47,9 +65,9 @@
   const id = visitorId();
   if (id && client) {
     const params = new URLSearchParams(location.search);
-    const clean = (value, max=120) => String(value||"").replace(/[<>\u0000-\u001f]/g,"").trim().slice(0,max) || null;
+    const clean = (value, max=120) => String(value||"").replace(/[<>\\u0000-\\u001f]/g,"").trim().slice(0,max) || null;
     let referrerDomain = null;
-    try { if (document.referrer) referrerDomain = new URL(document.referrer).hostname.replace(/^www\./i,"").toLowerCase(); } catch (_) {}
+    try { if (document.referrer) referrerDomain = new URL(document.referrer).hostname.replace(/^www\\./i,"").toLowerCase(); } catch (_) {}
     const socialHosts = ["facebook.com","instagram.com","tiktok.com","youtube.com","youtu.be","x.com","twitter.com","linkedin.com","reddit.com","threads.net","pinterest.com"];
     const isSocial = referrerDomain && socialHosts.some(host => referrerDomain === host || referrerDomain.endsWith("."+host));
     const source = clean(params.get("utm_source"),80) || referrerDomain || "direct";
