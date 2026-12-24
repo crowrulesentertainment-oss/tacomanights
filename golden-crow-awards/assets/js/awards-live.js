@@ -19,14 +19,13 @@ async function boot(){
  const votingOpen=active.phase==="voting"&&inWindow(active.voting_open_at,active.voting_close_at);
  const [catRes,nomRes]=await Promise.all([
   db.from("community_golden_crow_categories").select("id,award_year,category_key,title,description,max_finalists").eq("award_year",year).order("title"),
-  db.from("community_golden_crow_public_nominations").select("id,award_year,award_category,nominee_name,statement,created_at").eq("award_year",year).order("created_at",{ascending:false})
+  db.from("community_golden_crow_public_nominations").select("id,award_year,award_category,nominee_name,statement,created_at,is_own_nominee").eq("award_year",year).order("created_at",{ascending:false})
  ]);
  if(catRes.error)throw catRes.error;if(nomRes.error)throw nomRes.error;
  const categories=catRes.data||[],nominations=nomRes.data||[],approved=nominations;
  const profiles={};
  let voteCounts={};const totals=await db.from("community_golden_crow_vote_totals").select("nomination_id,vote_count");if(!totals.error)(totals.data||[]).forEach(v=>voteCounts[v.nomination_id]=v.vote_count);
- let myVotes={};
- if(user){const own=await db.from("community_golden_crow_votes").select("nomination_id,award_category").eq("voter_user_id",user.id).eq("award_year",year);if(!own.error)(own.data||[]).forEach(v=>myVotes[v.award_category]=v.nomination_id)}
+ const myVotes={};
  const catByKey=Object.fromEntries(categories.map(c=>[c.category_key,c]));
  const nomineeCard=n=>{const p={display_name:n.nominee_name};return '<article class="tile"><small>'+esc(catByKey[n.award_category]?.title||n.award_category.replaceAll("_"," "))+'</small><h3>'+esc(profileName(p))+'</h3><p>'+esc(n.statement)+'</p><p class="muted">'+Number(voteCounts[n.id]||0)+' community votes</p></article>'};
  const statusText=active.title+" · "+String(active.phase||"draft").toUpperCase()+(active.description?" · "+active.description:"");
