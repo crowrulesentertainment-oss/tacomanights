@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a10"><meta name="robots" content="noindex,nofollow">
-<title>Digital Fan Pass v3.8 | Tacoma Nights</title>
+<title>Digital Fan Pass v1.1 | Tacoma Nights</title>
 <meta name="description" content="Your personal Tacoma Nights Digital Fan Pass. Manage your fan identity, download your pass, and follow community perspectives.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -75,78 +75,7 @@
 @media(max-width:480px){.card-flipper,.card-face{border-radius:12px}.card-back{padding:5%}.back-main{max-width:90%}.back-title{font-size:6.2vw}.back-copy{font-size:2.05vw}.back-details{margin-top:2.5%}.back-details small{font-size:1.45vw}.back-details strong{font-size:2.65vw}.back-edition,.back-bottom{font-size:1.35vw;letter-spacing:.08em}.back-brand{font-size:5vw}#flipCard{min-width:0}}
 @media(prefers-reduced-motion:reduce){.card-flipper{transition:none}}
 @media print{.card-shell{perspective:none!important}.card-flipper{transform:none!important}.card-back{display:none!important}.card-front{position:relative!important;backface-visibility:visible!important}}
-</style>\n</head>
-<body>
-<div class="wrap">
-<header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 1.0</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
-<section id="authPanel" class="panel auth">
-<div class="kicker">Free community membership</div><h1 style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Claim your <span style="color:var(--red2)">Fan Pass.</span></h1>
-<p class="muted">Create your free Tacoma Nights account or sign in to view your private Digital Fan Pass.</p>
-<div class="tabs"><button id="loginTab" type="button" aria-selected="true">Sign in</button><button id="signupTab" type="button" aria-selected="false">Create account</button></div>
-<form id="loginForm"><div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" required maxlength="254"></div><div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><button class="btn primary wide" type="submit">Sign in to your Fan Pass</button></form>
-<form id="signupForm" class="hidden"><div class="field"><label for="signupName">Fan display name</label><input id="signupName" required minlength="2" maxlength="60" autocomplete="name" placeholder="How your name appears on the pass"></div><div class="field"><label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" required maxlength="254"></div><div class="field"><label for="signupPassword">Password</label><input id="signupPassword" type="password" autocomplete="new-password" required minlength="8"></div><button class="btn primary wide" type="submit">Create free fan account</button></form>
-<button id="forgot" class="btn secondary wide" type="button" style="margin-top:10px">Forgot password?</button>
-<p id="authMessage" class="message" role="status" aria-live="polite"></p>
-<p class="fineprint">Free membership. No subscription or payment required. Your Fan Pass and profile are private unless you choose to share your downloaded card.</p>
-</section>
-<main id="app" class="hidden">
-<section id="enablePanel" class="panel auth hidden" aria-labelledby="enableTitle">
-  <div class="kicker">Your membership · Your choice</div>
-  <h1 id="enableTitle" style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Your Fan Pass is <span style="color:var(--red2)">not enabled.</span></h1>
-  <p class="muted">Your Tacoma Nights account does not automatically activate a Digital Fan Pass. Choose whether you want to create and activate your personal card.</p>
-  <div class="privacy">If you enable your Fan Pass, Tacoma Nights will create your unique Fan ID and display your fan name and account creation date on your private card. You can download or print it after activation. You can continue using your account without enabling a Fan Pass.</div>
-  <button id="enableFanPass" class="btn primary wide" type="button" style="margin-top:20px">Enable My Fan Pass</button>
-  <p id="enableMessage" class="message" role="status" aria-live="polite"></p>
-</section>
-<div id="memberArea" class="hidden">
-<div class="topline"><div><div class="kicker">Your official member identity</div><h1>YOUR DIGITAL FAN PASS</h1><p>One region. Many perspectives. Countless stories.</p></div><span class="kicker">FREE · PERSONAL · SHAREABLE</span></div>
-<article id="fanCard" class="card-shell" aria-label="Personalized Tacoma Nights Digital Fan Pass">
-<div id="cardFlipper" class="card-flipper">
- <div class="card-face card-front">
-  <div class="card-content">
-   <div class="meta"><div><small>Fan ID</small><strong id="cardFanId">TN-000000</strong></div><div class="fan-name-field"><strong id="cardName">Jonathan Riehle</strong></div><div><small>Member Since</small><strong id="cardDate">—</strong></div></div>
-   <div id="founderBadge" class="founder hidden">★ FOUNDING FAN 2027 ★</div>
-   <div class="card-footer"><span>COMMUNITY MEMBER</span><span>THE 253</span></div>
-  </div>
- </div>
- <div class="card-face card-back" aria-label="Back of Tacoma Nights Digital Fan Pass">
-  <div class="back-top"><span class="back-brand">TACOMA <b>NIGHTS</b></span><span class="back-edition">THE 253 · OFFICIAL MEMBER</span></div>
-  <div class="back-main">
-   <div class="back-kicker">ONE REGION. MANY PERSPECTIVES.</div>
-   <div class="back-title">YOUR COMMUNITY.<br><span>YOUR STORY.</span></div>
-   <p class="back-copy">This Digital Fan Pass represents your connection to the Tacoma Nights community — celebrating the people, places, ideas, and stories that make the 253 unique.</p>
-   <div class="benefits-heading">FAN BENEFIT IDEAS · COMMUNITY PERKS WE'RE EXPLORING</div>
-   <div class="benefit-grid">
-    <div class="benefit-item"><b>01</b><span>Fan polls &amp; topic voting</span></div>
-    <div class="benefit-item"><b>02</b><span>Early previews &amp; episode extras</span></div>
-    <div class="benefit-item"><b>03</b><span>Community spotlights &amp; badges</span></div>
-    <div class="benefit-item"><b>04</b><span>Local event &amp; partner perk alerts</span></div>
-   </div>
-   <div class="benefit-note">Ideas under consideration — availability and eligibility will be announced if introduced. No benefits are guaranteed by holding this pass.</div>
-   <div class="back-details">
-    <div><small>FAN ID</small><strong id="backFanId">TN-000000</strong></div>
-    <div><small>FAN NAME</small><strong id="backName">Tacoma Fan</strong></div>
-    <div><small>MEMBER SINCE</small><strong id="backDate">—</strong></div>
-   </div>
-  </div>
-  <a class="back-qr" id="profileQrLink" href="../member.html" target="_blank" rel="noopener" aria-label="Scan to view this member profile">
-   <span class="back-qr-code" id="profileQr" aria-hidden="true"></span>
-   <span class="back-qr-label">SCAN TO VIEW<br>MEMBER PROFILE</span>
-  </a>
-  <div class="back-bottom"><span>FREE · PERSONAL · COMMUNITY-DRIVEN</span><nav class="back-links" aria-label="Fan Pass navigation"><a href="../members.html">MEMBER HUB ↗</a><a href="../home.html">TACOMA NIGHTS HOME ↗</a></nav></div>
- </div>
-</div>
-</article>
-<nav class="hub-shortcuts" aria-label="Member navigation"><a href="../members.html">← Back to Member Hub</a><a href="../home.html">Tacoma Nights Home ↗</a></nav>
-<div class="controls"><button id="flipCard" class="btn primary" type="button" aria-pressed="false">Flip Card · View Back</button><button id="download" class="btn secondary" type="button">Download Fan Pass PNG</button><button id="print" class="btn secondary" type="button">Print / Save PDF</button><button id="copyFanId" class="btn secondary" type="button">Copy Fan ID</button></div>
-<p id="cardActionMessage" class="message action-message" role="status" aria-live="polite">Your pass is ready. Download, print, or copy your Fan ID.</p>
-<section class="panel"><div class="kicker">Personal profile</div><h2 class="section-title" style="margin-top:5px">Your Fan Identity</h2><div class="profile-row"><div class="field" style="margin-bottom:0"><label for="displayName">Fan display name</label><input id="displayName" maxlength="60" minlength="2"></div><button id="saveName" class="btn primary" type="button">Save name</button></div><p id="profileMessage" class="message" role="status" aria-live="polite"></p><div class="privacy">Your Fan ID and membership record are private. Only aggregate segment fan counts are intended for public display.</div></section>
-<section><div class="kicker" style="margin-top:30px">Choose your affiliations</div><h2 class="section-title" style="margin-top:5px">Follow the five perspectives</h2><p class="muted">Follow or unfollow any segment at any time. These affiliations connect to the existing Tacoma Nights segment fan system.</p><div id="segments" class="segment-grid"></div><p id="segmentMessage" class="message" role="status" aria-live="polite"></p></section>
-<p class="fineprint">A Digital Fan Pass is a free community membership identity. It is not an event ticket, paid subscription, credential for entry, or guarantee of participation.</p>
-</div>
-</main></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script><script src="fan-pass.js?v=20261224-qr-v1"></script>
-</body></html>\n<style>
+</style>\n<style>
 /* v3.8: member navigation and proposed community benefit showcase */
 .benefits-heading{margin-top:2.2%;color:#e4c88f;font-size:clamp(.32rem,.72vw,.66rem);font-weight:900;letter-spacing:.16em}
 .benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1% 2%;margin-top:1.2%;max-width:820px}
@@ -208,3 +137,96 @@
 @media(max-width:480px){.back-qr{right:3%;width:22%;gap:3px;padding:1.4%;border-radius:5px}.back-main{max-width:70%;margin-right:28%}.back-qr-label{font-size:1.35vw;letter-spacing:.035em}}
 @media print{.back-qr{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
+
+<style>
+/* Fan Pass 1.1: clean document structure and two-sided print/PDF output. */
+@media print{
+  @page{size:landscape;margin:8mm}
+  html,body{background:#fff!important;color:#111!important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{width:100%!important;max-width:none!important;padding:0!important}
+  .mast,.topline,.hub-shortcuts,.controls,.action-message,.panel,.fineprint{display:none!important}
+  #authPanel,#enablePanel{display:none!important}
+  #app{display:block!important}
+  #memberArea{display:block!important}
+  #memberArea>.topline{display:none!important}
+  #fanCard{display:block!important;width:100%!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;perspective:none!important}
+  #cardFlipper{display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;transform:none!important}
+  #fanCard .card-face{position:relative!important;inset:auto!important;display:flex!important;width:100%!important;height:auto!important;aspect-ratio:1672/941!important;transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;break-inside:avoid;page-break-inside:avoid}
+  #fanCard .card-front{break-after:page;page-break-after:always}
+  #fanCard .card-back{break-after:auto;page-break-after:auto}
+  #fanCard .back-qr{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 1.1</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
+<section id="authPanel" class="panel auth">
+<div class="kicker">Free community membership</div><h1 style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Claim your <span style="color:var(--red2)">Fan Pass.</span></h1>
+<p class="muted">Create your free Tacoma Nights account or sign in to view your private Digital Fan Pass.</p>
+<div class="tabs"><button id="loginTab" type="button" aria-selected="true">Sign in</button><button id="signupTab" type="button" aria-selected="false">Create account</button></div>
+<form id="loginForm"><div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" required maxlength="254"></div><div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div><button class="btn primary wide" type="submit">Sign in to your Fan Pass</button></form>
+<form id="signupForm" class="hidden"><div class="field"><label for="signupName">Fan display name</label><input id="signupName" required minlength="2" maxlength="60" autocomplete="name" placeholder="How your name appears on the pass"></div><div class="field"><label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" required maxlength="254"></div><div class="field"><label for="signupPassword">Password</label><input id="signupPassword" type="password" autocomplete="new-password" required minlength="8"></div><button class="btn primary wide" type="submit">Create free fan account</button></form>
+<button id="forgot" class="btn secondary wide" type="button" style="margin-top:10px">Forgot password?</button>
+<p id="authMessage" class="message" role="status" aria-live="polite"></p>
+<p class="fineprint">Free membership. No subscription or payment required. Your Fan Pass and profile are private unless you choose to share your downloaded card.</p>
+</section>
+<main id="app" class="hidden">
+<section id="enablePanel" class="panel auth hidden" aria-labelledby="enableTitle">
+  <div class="kicker">Your membership · Your choice</div>
+  <h1 id="enableTitle" style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Your Fan Pass is <span style="color:var(--red2)">not enabled.</span></h1>
+  <p class="muted">Your Tacoma Nights account does not automatically activate a Digital Fan Pass. Choose whether you want to create and activate your personal card.</p>
+  <div class="privacy">If you enable your Fan Pass, Tacoma Nights will create your unique Fan ID and display your fan name and account creation date on your private card. You can download or print it after activation. You can continue using your account without enabling a Fan Pass.</div>
+  <button id="enableFanPass" class="btn primary wide" type="button" style="margin-top:20px">Enable My Fan Pass</button>
+  <p id="enableMessage" class="message" role="status" aria-live="polite"></p>
+</section>
+<div id="memberArea" class="hidden">
+<div class="topline"><div><div class="kicker">Your official member identity</div><h1>YOUR DIGITAL FAN PASS</h1><p>One region. Many perspectives. Countless stories.</p></div><span class="kicker">FREE · PERSONAL · SHAREABLE</span></div>
+<article id="fanCard" class="card-shell" aria-label="Personalized Tacoma Nights Digital Fan Pass">
+<div id="cardFlipper" class="card-flipper">
+ <div class="card-face card-front">
+  <div class="card-content">
+   <div class="meta"><div><small>Fan ID</small><strong id="cardFanId">TN-000000</strong></div><div class="fan-name-field"><strong id="cardName">Jonathan Riehle</strong></div><div><small>Member Since</small><strong id="cardDate">—</strong></div></div>
+   <div id="founderBadge" class="founder hidden">★ FOUNDING FAN 2027 ★</div>
+   <div class="card-footer"><span>COMMUNITY MEMBER</span><span>THE 253</span></div>
+  </div>
+ </div>
+ <div class="card-face card-back" aria-label="Back of Tacoma Nights Digital Fan Pass">
+  <div class="back-top"><span class="back-brand">TACOMA <b>NIGHTS</b></span><span class="back-edition">THE 253 · OFFICIAL MEMBER</span></div>
+  <div class="back-main">
+   <div class="back-kicker">ONE REGION. MANY PERSPECTIVES.</div>
+   <div class="back-title">YOUR COMMUNITY.<br><span>YOUR STORY.</span></div>
+   <p class="back-copy">This Digital Fan Pass represents your connection to the Tacoma Nights community — celebrating the people, places, ideas, and stories that make the 253 unique.</p>
+   <div class="benefits-heading">FAN BENEFIT IDEAS · COMMUNITY PERKS WE'RE EXPLORING</div>
+   <div class="benefit-grid">
+    <div class="benefit-item"><b>01</b><span>Fan polls &amp; topic voting</span></div>
+    <div class="benefit-item"><b>02</b><span>Early previews &amp; episode extras</span></div>
+    <div class="benefit-item"><b>03</b><span>Community spotlights &amp; badges</span></div>
+    <div class="benefit-item"><b>04</b><span>Local event &amp; partner perk alerts</span></div>
+   </div>
+   <div class="benefit-note">Ideas under consideration — availability and eligibility will be announced if introduced. No benefits are guaranteed by holding this pass.</div>
+   <div class="back-details">
+    <div><small>FAN ID</small><strong id="backFanId">TN-000000</strong></div>
+    <div><small>FAN NAME</small><strong id="backName">Tacoma Fan</strong></div>
+    <div><small>MEMBER SINCE</small><strong id="backDate">—</strong></div>
+   </div>
+  </div>
+  <a class="back-qr" id="profileQrLink" href="../member.html" target="_blank" rel="noopener" aria-label="Scan to view this member profile">
+   <span class="back-qr-code" id="profileQr" aria-hidden="true"></span>
+   <span class="back-qr-label">SCAN TO VIEW<br>MEMBER PROFILE</span>
+  </a>
+  <div class="back-bottom"><span>FREE · PERSONAL · COMMUNITY-DRIVEN</span><nav class="back-links" aria-label="Fan Pass navigation"><a href="../members.html">MEMBER HUB ↗</a><a href="../home.html">TACOMA NIGHTS HOME ↗</a></nav></div>
+ </div>
+</div>
+</article>
+<nav class="hub-shortcuts" aria-label="Member navigation"><a href="../members.html">← Back to Member Hub</a><a href="../home.html">Tacoma Nights Home ↗</a></nav>
+<div class="controls"><button id="flipCard" class="btn primary" type="button" aria-pressed="false">Flip Card · View Back</button><button id="download" class="btn secondary" type="button">Download Fan Pass PNG</button><button id="print" class="btn secondary" type="button">Print Two-Sided / Save PDF</button><button id="copyFanId" class="btn secondary" type="button">Copy Fan ID</button></div>
+<p id="cardActionMessage" class="message action-message" role="status" aria-live="polite">Your pass is ready. Download, print, or copy your Fan ID.</p>
+<section class="panel"><div class="kicker">Personal profile</div><h2 class="section-title" style="margin-top:5px">Your Fan Identity</h2><div class="profile-row"><div class="field" style="margin-bottom:0"><label for="displayName">Fan display name</label><input id="displayName" maxlength="60" minlength="2"></div><button id="saveName" class="btn primary" type="button">Save name</button></div><p id="profileMessage" class="message" role="status" aria-live="polite"></p><div class="privacy">Your Fan ID and membership record are private. Only aggregate segment fan counts are intended for public display.</div></section>
+<section><div class="kicker" style="margin-top:30px">Choose your affiliations</div><h2 class="section-title" style="margin-top:5px">Follow the five perspectives</h2><p class="muted">Follow or unfollow any segment at any time. These affiliations connect to the existing Tacoma Nights segment fan system.</p><div id="segments" class="segment-grid"></div><p id="segmentMessage" class="message" role="status" aria-live="polite"></p></section>
+<p class="fineprint">A Digital Fan Pass is a free community membership identity. It is not an event ticket, paid subscription, credential for entry, or guarantee of participation.</p>
+</div>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-client.js"></script><script src="fan-pass.js?v=20261224-pass-v1-1"></script>
+</body></html>
