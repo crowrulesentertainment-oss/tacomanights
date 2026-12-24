@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090a10">
 <meta name="robots" content="noindex,nofollow">
-<title>Digital Fan Pass v3.1 | Tacoma Nights</title>
+<title>Digital Fan Pass v3.2 | Tacoma Nights</title>
 <meta name="description" content="Your personal Tacoma Nights Digital Fan Pass. Manage your fan identity, download your pass, and follow community perspectives.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -79,7 +79,7 @@ body{background:linear-gradient(180deg,rgba(7,10,17,.90),rgba(7,10,17,.98)),radi
 </head>
 <body>
 <div class="wrap">
- <header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 3.1</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
+ <header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 3.2</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
  <section id="authPanel" class="panel auth">
   <div class="kicker">Free community membership</div><h1 style="font:900 2.7rem/.95 'Barlow Condensed';text-transform:uppercase;margin:8px 0">Claim your <span style="color:var(--red2)">Fan Pass.</span></h1>
   <p class="muted">Create your free Tacoma Nights account or sign in to view your private Digital Fan Pass.</p>
@@ -94,7 +94,7 @@ body{background:linear-gradient(180deg,rgba(7,10,17,.90),rgba(7,10,17,.98)),radi
   <div class="topline"><div><div class="kicker">Your official member identity</div><h1>YOUR DIGITAL FAN PASS</h1><p>One region. Many perspectives. Countless stories.</p></div><span class="kicker">FREE · PERSONAL · SHAREABLE</span></div>
   <article id="fanCard" class="card-shell" aria-label="Personalized Tacoma Nights Digital Fan Pass">
    <div class="card-content">
-    <div class="meta"><div><small>Fan ID</small><strong id="cardFanId">TN-000000</strong></div><div><small>Fan Name</small><strong id="cardName">Tacoma Fan</strong></div><div><small>Member Since</small><strong id="cardDate">—</strong></div></div>
+    <div class="meta"><div><small>Fan ID</small><strong id="cardFanId">TN-000000</strong></div><div class="fan-name-field"><strong id="cardName">Jonathan Riehle</strong></div><div><small>Member Since</small><strong id="cardDate">—</strong></div></div>
     
     <div id="founderBadge" class="founder hidden">★ FOUNDING FAN 2027 ★</div>
     <div class="card-footer"><span>COMMUNITY MEMBER</span><span>THE 253</span></div>
@@ -141,4 +141,12 @@ body{background:linear-gradient(180deg,rgba(7,10,17,.90),rgba(7,10,17,.98)),radi
  .meta strong{font-size:2.35vw;letter-spacing:0}
  .meta>div:nth-child(3) strong{font-size:2.05vw}
 }
+</style>
+
+<style>
+/* v3.2: centered member name without a Fan Name caption. */
+.meta>.fan-name-field{top:75.5%;left:54.8%;width:29.6%;height:10.5%;display:flex;align-items:center;justify-content:center;text-align:center}
+.meta>.fan-name-field strong{width:100%;text-align:center;margin:0 auto;font-size:clamp(.72rem,1.9vw,1.68rem);letter-spacing:.025em}
+@media(max-width:780px){.meta>.fan-name-field strong{font-size:clamp(.52rem,2.1vw,1.05rem)}}
+@media(max-width:480px){.meta>.fan-name-field strong{font-size:2.45vw}}
 </style>
