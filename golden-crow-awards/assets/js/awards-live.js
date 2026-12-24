@@ -59,6 +59,8 @@ async function boot(){
   root.insertAdjacentHTML("beforeend",section("THE LEGACY","Golden Crow winners","Official results published by Mission Control.",resultMarkup(results)));
  }else if(page==="newsroom"){
   const [news,ann]=await Promise.all([getContent("news",year),getContent("announcement",year)]);root.insertAdjacentHTML("beforeend",section("OFFICIAL UPDATES","Golden Crow newsroom","News, announcements and official information from the awards team.",contentCards([...ann,...news])));
+ }else if(page==="partners"){
+  const rows=await getContent("sponsor",year);root.insertAdjacentHTML("beforeend",section("COMMUNITY SUPPORT","Partners & supporters","Recognizing the local organizations and community partners helping make the Golden Crow Awards possible.",contentCards(rows)));
  }else if(page==="red-carpet"){
   const rows=await getContent("red_carpet",year);root.insertAdjacentHTML("beforeend",section("ARRIVALS & MOMENTS","The red carpet","Celebrating the people, style and stories behind the evening.",contentCards(rows)));
  }else if(page==="presenters"||page==="performances"){
