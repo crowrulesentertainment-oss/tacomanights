@@ -39,7 +39,7 @@ h1{margin:26px 0 0;font:900 clamp(5rem,15vw,11.5rem)/.76 "Barlow Condensed",sans
 .schedule{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.slot{padding:22px;background:linear-gradient(145deg,#171a23e8,#090b11e8);border:1px solid var(--line);min-height:150px}.slot time{color:var(--gold);font-size:.63rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.slot h3{margin:11px 0 7px;font:800 1.65rem/.95 "Barlow Condensed",sans-serif;text-transform:uppercase}.slot p{margin:0;color:var(--muted);font-size:.79rem;line-height:1.65}
 .midnight{position:relative;overflow:hidden;text-align:center;padding:75px 24px;background:linear-gradient(120deg,#08090deF,#15131aE8),url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=1800") center/cover;border:1px solid #d7bd8250}.midnight h2{margin:10px 0;font:900 clamp(4rem,12vw,9rem)/.8 "Barlow Condensed",sans-serif;color:var(--gold);text-shadow:0 0 55px #d7bd8240}.midnight p{color:#d5d7dc;max-width:650px;margin:18px auto 0;line-height:1.8}.midnight-clock{margin-top:22px;font:800 clamp(1.7rem,5vw,3.5rem) "Barlow Condensed",sans-serif;letter-spacing:.08em}
 .connect-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.connect-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;background:#0d1018e8;border:1px solid var(--line);text-decoration:none;transition:.2s}.connect-card:hover{border-color:var(--gold);transform:translateY(-3px)}.connect-card .tag{color:var(--gold);font-size:.59rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.connect-card strong{font:800 2rem/.95 "Barlow Condensed",sans-serif;text-transform:uppercase}.connect-card span:last-child{color:var(--muted);font-size:.8rem;line-height:1.6}
-.fireworks-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;opacity:0;transition:opacity .8s}.fireworks-canvas.active{opacity:1}.fireworks-label{position:fixed;z-index:8;top:14%;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transform:translateY(-10px);transition:opacity .8s,transform .8s;color:#ffe6a8;font:900 clamp(2.2rem,8vw,6rem)/.9 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-shadow:0 0 22px #ffcf70,0 0 60px #d92e55}.fireworks-label.active{opacity:1;transform:translateY(0)}
+.midnight-countdown-screen{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#05060deF;opacity:0;visibility:hidden;transition:opacity .25s;pointer-events:none;text-align:center}.midnight-countdown-screen.active{opacity:1;visibility:visible}.midnight-countdown-inner{padding:24px}.midnight-countdown-kicker{color:#e1c38a;font-size:.72rem;font-weight:900;letter-spacing:.25em;text-transform:uppercase}.midnight-countdown-number{display:block;margin:12px 0;font:900 clamp(8rem,32vw,22rem)/.8 "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 0 25px #e1c38a,0 0 85px #c52d4b}.midnight-countdown-caption{color:#e1c38a;font-size:clamp(.8rem,2vw,1.1rem);font-weight:900;letter-spacing:.2em;text-transform:uppercase}\n.fireworks-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;opacity:0;transition:opacity .8s}.fireworks-canvas.active{opacity:1}.fireworks-label{position:fixed;z-index:8;top:14%;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transform:translateY(-10px);transition:opacity .8s,transform .8s;color:#ffe6a8;font:900 clamp(2.2rem,8vw,6rem)/.9 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-shadow:0 0 22px #ffcf70,0 0 60px #d92e55}.fireworks-label.active{opacity:1;transform:translateY(0)}
 .share-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:27px}.share-btn{cursor:pointer;border:1px solid #ffffff5c;background:#080a0fc9;color:#f5f3ef;padding:13px 17px;font:800 .65rem "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}.share-btn:hover{border-color:var(--gold);color:var(--gold)}
 footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase}footer .foot-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}footer strong{color:var(--gold)}
 
@@ -77,7 +77,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
 <body>
 <div id="sparkles" aria-hidden="true"></div>
 <canvas id="midnight-fireworks" class="fireworks-canvas" aria-hidden="true"></canvas>
-<div id="fireworks-label" class="fireworks-label" aria-hidden="true">HAPPY NEW YEAR · 2027</div>
+<div id="fireworks-label" class="fireworks-label" aria-hidden="true">HAPPY NEW YEAR · 2027</div>\n<div id="midnight-countdown-screen" class="midnight-countdown-screen" aria-hidden="true"><div class="midnight-countdown-inner"><span class="midnight-countdown-kicker">Tacoma Nights presents</span><span id="midnight-countdown-number" class="midnight-countdown-number">10</span><span class="midnight-countdown-caption">Seconds until 2027</span></div></div>
 <div class="page">
 <header class="wrap">
 <a class="brand" href="https://crowrulesentertainment-oss.github.io/tacomanights/" target="_blank" rel="noopener"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
@@ -91,7 +91,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
 <p class="hero-kicker">A new year. A new chapter. Welcome 2027.</p>
 <p class="hero-copy">Come together for a full 24-hour live-stream celebration filled with community, conversation, entertainment, memories and the moments that carry us into a brand-new year. Wherever you're watching from, there's a place for you here.</p>
 <div class="event-stamp">December 31, 2026 · Noon — January 1, 2027 · Noon · Pacific</div>
-<div class="actions"><a class="btn" href="#broadcast">▶ Watch the live stream</a><a class="btn outline" href="https://crowrulesentertainment-oss.github.io/tacomanights/invite.html" target="_blank" rel="noopener">Join Tacoma Nights · Sign up ↗</a><a class="btn outline" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">Visit @CrowRules_TV ↗</a></div>
+<div class="actions"><a class="btn" href="#broadcast">▶ Watch the live stream</a><a class="btn outline" href="https://crowrulesentertainment-oss.github.io/tacomanights/invite.html" target="_blank" rel="noopener">Join Tacoma Nights · Sign up ↗</a><a class="btn outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Tacoma+Nights+New+Year%27s+Eve+24-Hour+Celebration&dates=20261231T200000Z/20270101T200000Z&details=Join+Tacoma+Nights+for+the+24-hour+New+Year%27s+Eve+live+stream+and+midnight+fireworks.+https%3A%2F%2Fcrowrulesentertainment-oss.github.io%2Ftacomanights%2Fnye.html&location=Online" target="_blank" rel="noopener">＋ Add to calendar</a><a class="btn outline" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">Visit @CrowRules_TV ↗</a></div>
 </div>
 </section>
 <section class="countdown-section wrap" aria-label="Countdowns">
@@ -199,7 +199,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
  // Full-screen midnight fireworks timed to Pacific midnight welcoming 2027.
  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
   const canvas=$("midnight-fireworks"),ctx=canvas.getContext("2d"),label=$("fireworks-label");
-  let w=0,h=0,dpr=1,particles=[],active=false,lastLaunch=0,launches=0;
+  let w=0,h=0,dpr=1,particles=[],active=false,lastLaunch=0,launches=0,finale=false;
   const palette=["#ffe7a6","#ffffff","#e8bd69","#d93658","#9ed8ff","#f6f0dc","#c8a4ff"];
   function resize(){dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
   window.addEventListener("resize",resize,{passive:true});resize();
@@ -214,10 +214,10 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
   }
   function frame(now){
    ctx.clearRect(0,0,w,h);const time=Date.now();
-   if(time>=midnight&&time<midnight+120000){
+   if(time>=midnight&&time<midnight+180000){
     if(!active){active=true;canvas.classList.add("active");label.classList.add("active");salvo(now);lastLaunch=now-700}
-    if(now-lastLaunch>(launches<12?430:900))salvo(now);
-   }else if(active&&time>=midnight+120000){active=false;canvas.classList.remove("active");label.classList.remove("active");particles=[]}
+    if(now-lastLaunch>(launches<18?360:620))salvo(now);\n    if(time>=midnight+174000&&!finale){finale=true;for(let k=0;k<9;k++)burst(w*(.08+.105*k),h*(.12+Math.random()*.34),1.45)}
+   }else if(active&&time>=midnight+180000){active=false;canvas.classList.remove("active");label.classList.remove("active");particles=[]}
    if(active){ctx.globalCompositeOperation="lighter";
     for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.986;p.vy=p.vy*.986+.035;p.life--;ctx.globalAlpha=Math.max(0,p.life/120);ctx.fillStyle=p.color;ctx.shadowBlur=p.glow?14:0;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0||p.y>h+30)particles.splice(i,1)}
     ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.globalCompositeOperation="source-over";
