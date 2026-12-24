@@ -81,6 +81,37 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pa
 document.addEventListener('keydown',event=>{if(event.target.closest('button,a,input,textarea,select,[role="slider"]'))return;if(event.code==='Space'){event.preventDefault();playing?pause():start()}if(event.key.toLowerCase()==='r')jump(0,true)});
 render(0);if(music.readyState>=1&&Number.isFinite(music.duration))setDuration(music.duration);
 // Wait for an intentional visitor action before starting audio or motion.
+// CrowRules TV resilient embed: Tacoma Nights channel first, its Season 2 playlist as fallback.
+const crtvChannelUrl='https://crowrulesentertainment-oss.github.io/crowrulestv/channel.html?id=tacoma-nights&playlist=PLah6Md5LwAp8&embed=1';
+const crtvPlaylistUrl='https://www.youtube-nocookie.com/embed/videoseries?list=PLah6Md5LwAp8&rel=0';
+const crtvFrame=$('crtvChannelFrame'),crtvPlaylist=$('crtvPlaylistFrame');
+const crtvFallback=$('crtvFallback'),crtvStatus=$('crtvEmbedStatus');
+let crtvWatchdog=0;
+function crtvShowFallback(message){
+ if(crtvFallback)crtvFallback.hidden=false;
+ if($('crtvFallbackMessage'))$('crtvFallbackMessage').textContent=message||'The Tacoma Nights channel did not finish loading. You can still watch the Season 2 playlist directly.';
+ if(crtvStatus)crtvStatus.textContent='The Tacoma Nights channel is taking longer than expected. Its direct episode playlist is ready as an alternative.';
+}
+function crtvUsePlaylist(){
+ if(!crtvPlaylist||!crtvFrame)return;
+ clearTimeout(crtvWatchdog);crtvFrame.hidden=true;crtvFallback.hidden=true;crtvPlaylist.hidden=false;
+ if(!crtvPlaylist.src||crtvPlaylist.src==='about:blank')crtvPlaylist.src=crtvPlaylistUrl;
+ if(crtvStatus)crtvStatus.textContent='Playing the Tacoma Nights Season 2 playlist directly from YouTube.';
+}
+function crtvRetry(){
+ if(!crtvFrame)return;
+ clearTimeout(crtvWatchdog);if(crtvPlaylist){crtvPlaylist.hidden=true;crtvPlaylist.src='about:blank';}
+ crtvFrame.hidden=false;if(crtvFallback)crtvFallback.hidden=true;
+ if(crtvStatus)crtvStatus.textContent='Reconnecting to the Tacoma Nights channel on CrowRules TV…';
+ crtvFrame.src=crtvChannelUrl+'&refresh='+Date.now();crtvWatchdog=setTimeout(()=>crtvShowFallback(),18000);
+}
+if(crtvFrame){
+ crtvFrame.addEventListener('load',()=>{clearTimeout(crtvWatchdog);if(crtvStatus)crtvStatus.textContent='Tacoma Nights channel page loaded. If the player is blank, use the direct Season 2 playlist below.';});
+ crtvFrame.addEventListener('error',()=>crtvShowFallback('The Tacoma Nights channel could not be reached from this page. The direct Season 2 playlist is available instead.'));
+ crtvWatchdog=setTimeout(()=>crtvShowFallback(),18000);
+}
+['crtvUsePlaylist','crtvQuickPlaylist'].forEach(id=>$(id)?.addEventListener('click',crtvUsePlaylist));
+['crtvRetry','crtvQuickRetry'].forEach(id=>$(id)?.addEventListener('click',crtvRetry));
 const premiere=new Date('2027-01-15T19:00:00-08:00').getTime();
 function countdown(){
  let left=premiere-Date.now();
