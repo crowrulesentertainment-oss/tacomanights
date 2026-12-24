@@ -48,11 +48,25 @@ function observeCardSize(){
  cardResizeObserver.observe(card);
 }
 window.addEventListener("resize",()=>{if(pass)fitCardFields();},{passive:true});
+function fitCardFields(){
+ const fields=[["cardFanId",String(pass?.fan_id||""),30,8],["cardName",String(pass?.display_name||"Tacoma Fan"),32,8],["cardDate",pass?fmtDate(pass.created_at):"—",28,8]];
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+ for(const [id,value,max,min] of fields){
+  const el=$(id);if(!el)continue;el.textContent=value;
+  const available=Math.max(8,el.parentElement.clientWidth-14);let size=max;
+  while(size>min){ctx.font="800 "+size+'px "Barlow Condensed"';if(ctx.measureText(value).width<=available)break;size=Math.max(min,size-.5);}
+  el.style.fontSize=size+"px";el.title=value;el.setAttribute("aria-label",value);
+ }
+}
 function renderPass(){
+ $("cardFanId").textContent=pass.fan_id;
+ $("cardName").textContent=pass.display_name;
+ $("cardDate").textContent=fmtDate(pass.created_at);
  $("displayName").value=pass.display_name;
  const d=new Date(pass.created_at);
  const founder=d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z");
  $("founderBadge").classList.toggle("hidden",!founder);
+ requestAnimationFrame(fitCardFields);
 }
 async function loadPass(){
  const {data:existing,error:readError}=await db.from("tn_fan_passes").select("user_id,fan_id,display_name,created_at").eq("user_id",currentUser.id).maybeSingle();
@@ -92,7 +106,13 @@ $("download").addEventListener("click",async()=>{
   const img=new Image();img.src="pass.png";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
   ctx.drawImage(img,0,0,1600,900);
   const glow=ctx.createLinearGradient(0,0,0,430);glow.addColorStop(0,"rgba(0,0,0,.10)");glow.addColorStop(1,"rgba(0,0,0,.42)");ctx.fillStyle=glow;ctx.fillRect(40,40,1520,475);
-  await document.fonts.ready;ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=4;ctx.fillStyle="#fff";
+  await document.fonts.ready;ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=4;ctx.fillStyle="#fff";
+  const fields=[{label:"FAN ID",value:String(pass.fan_id),x:269,max:450,size:42},{label:"FAN NAME",value:String(pass.display_name||"Tacoma Fan"),x:877,max:450,size:42},{label:"MEMBER SINCE",value:fmtDate(pass.created_at),x:1301,max:260,size:36}];
+  for(const field of fields){
+   ctx.textAlign="center";ctx.fillStyle="#e7e8eb";ctx.font="800 17px 'DM Sans',sans-serif";ctx.fillText(field.label,field.x,640,field.max);
+   let size=field.size;ctx.font="800 "+size+"px 'Barlow Condensed',sans-serif";while(ctx.measureText(field.value).width>field.max&&size>12){size--;ctx.font="800 "+size+"px 'Barlow Condensed',sans-serif";}
+   ctx.fillStyle="#fff";ctx.fillText(field.value,field.x,682,field.max);
+  }
   ctx.shadowBlur=0;
   const d=new Date(pass.created_at);if(d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z")){ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 42px 'Barlow Condensed',sans-serif";ctx.fillText("★ FOUNDING FAN 2027 ★",800,800);}
   ctx.textAlign="left";ctx.font="800 20px 'DM Sans',sans-serif";ctx.fillStyle="#e5e5e8";ctx.fillText("COMMUNITY MEMBER",90,850);ctx.textAlign="right";ctx.fillText("THE 253",1510,850);
