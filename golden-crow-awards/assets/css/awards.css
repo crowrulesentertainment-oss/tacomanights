@@ -55,3 +55,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Mission Control-managed About page content */
 .about-content-item{min-width:0;padding:clamp(20px,3vw,34px);margin:0 0 20px;background:linear-gradient(145deg,#17171e,#101015);border:1px solid #8b704b55;border-radius:10px;box-shadow:0 14px 36px #0003}.about-content-item h3{font:500 clamp(23px,3vw,34px)/1.15 Georgia,serif;color:#f4e6c8;margin:12px 0}.about-content-image{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:7px;margin:0 0 22px}.about-content-item .about-summary{font-size:17px;line-height:1.7;color:#e2d6c1}.about-content-item .about-body{color:#c5c1c0;line-height:1.9;font-size:15px;white-space:normal;overflow-wrap:anywhere}.about-content-item .text-link{color:var(--gold);font-size:10px;letter-spacing:1.5px;font-weight:800}.about-content-item .eyebrow{margin-top:5px}
+
+/* Golden Crow Awards homepage cinematic hero banner */
+.gca-home-hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(560px,76vh,820px);display:flex;align-items:center;border-bottom:1px solid #d6ad5860;background:linear-gradient(90deg,rgba(5,6,10,.97) 0%,rgba(5,6,10,.78) 43%,rgba(5,6,10,.22) 100%),linear-gradient(0deg,#08090d 0%,transparent 28%),url('https://images.pexels.com/photos/33980998/pexels-photo-33980998/free-photo-of-scenic-view-of-tacoma-waterfront-with-mount-rainier.jpeg?auto=compress&dpr=1&h=1300&w=2200') center 48%/cover}
+.gca-home-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 76% 52%,#d6ad5830,transparent 42%),linear-gradient(110deg,transparent 58%,#08090d55)}
+.gca-home-hero-inner{width:min(1360px,100%);margin:auto;padding:clamp(76px,10vw,140px) clamp(22px,5vw,72px) 92px}
+.gca-home-kicker{display:inline-block;color:#f1d79f;border-top:1px solid #d6ad58;border-bottom:1px solid #d6ad58;padding:9px 12px;font-size:9px;font-weight:800;letter-spacing:2.7px}
+.gca-home-hero h1{max-width:920px;margin:28px 0 22px;font:500 clamp(56px,9.5vw,126px)/.88 Georgia,serif;letter-spacing:-3px;text-shadow:0 8px 35px #000b}
+.gca-home-hero h1 em{font-style:normal;background:linear-gradient(110deg,#fff2c9,#d5a955 55%,#fff0c1);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.gca-home-hero p{max-width:650px;color:#e5dfd4;font-size:clamp(16px,1.6vw,20px);line-height:1.8;text-shadow:0 2px 14px #000}
+.gca-home-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.gca-home-foot{margin-top:58px;padding-top:17px;border-top:1px solid #d6ad5860;color:#e4c987;font-size:9px;letter-spacing:2px}
+.gca-home-caption{position:absolute;right:4%;bottom:32px;color:#e4c987;font-size:9px;letter-spacing:3px;writing-mode:vertical-rl}
+@media(max-width:700px){.gca-home-hero{min-height:650px;background-position:58% center}.gca-home-hero-inner{padding:78px 22px 82px}.gca-home-hero h1{font-size:clamp(48px,13vw,76px);letter-spacing:-1.6px}.gca-home-foot{font-size:8px;line-height:1.8}.gca-home-caption{display:none}}
