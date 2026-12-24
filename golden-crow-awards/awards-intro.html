@@ -1,109 +1,92 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08080b">
-<meta name="description" content="The cinematic opening experience for the Golden Crow Awards — celebrating Tacoma and the South Sound.">
-<title>Golden Crow Awards — Opening Night</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07070a">
+<meta name="description" content="The First Annual Golden Crow Awards — coming in 2028. A Tacoma and South Sound celebration of excellence, creativity and community.">
+<title>Coming 2028 — The First Annual Golden Crow Awards</title>
 <style>
-:root{color-scheme:dark;--gold:#e8c77e;--gold2:#fff0c5;--crimson:#701c2b;--ink:#08080b}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}body{overflow:hidden}button,a{font:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
-#intro{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:#08090d}
-.scenery{position:absolute;inset:0;z-index:-5;background-image:linear-gradient(90deg,rgba(4,5,9,.82),rgba(4,5,9,.18) 60%,rgba(4,5,9,.45)),linear-gradient(0deg,#08080b 0%,transparent 38%,rgba(5,5,9,.2)),url('https://images.pexels.com/photos/33980998/pexels-photo-33980998/free-photo-of-scenic-view-of-tacoma-waterfront-with-mount-rainier.jpeg?auto=compress&dpr=1&h=1600&w=2400');background-size:cover;background-position:center 48%;transform:scale(1.08);filter:saturate(.8) contrast(1.08);animation:scenicDrift 26s ease-in-out infinite alternate}
-.scenery:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 68% 45%,#e5b95c28,transparent 40%),linear-gradient(180deg,#03040755,transparent 35%,#03040788)}
-@keyframes scenicDrift{to{transform:scale(1.17) translate3d(-1.2%,1%,0)}}
-.grain{position:absolute;inset:0;z-index:-1;opacity:.12;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
-.vignette{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px 55px #000b;pointer-events:none}
-#particles{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.topline{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:clamp(18px,3vw,38px) clamp(20px,5vw,76px);font-size:9px;letter-spacing:3px;color:#f4dfad;text-transform:uppercase}
-.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:34px;height:34px;border:1px solid #d7b36b;border-radius:50%;display:grid;place-items:center;color:#f3d99e;font:22px Georgia;box-shadow:0 0 22px #d9ad5844}
-.topline .edition{color:#ffffffa8;text-align:right}
-.center-stage{position:relative;z-index:2;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 22px 125px}
-.content{width:min(100%,1050px);opacity:0;transform:translateY(20px);transition:opacity 1.4s ease,transform 1.4s ease}
-.content.visible{opacity:1;transform:translateY(0)}
-.kicker{font-size:clamp(9px,1.2vw,12px);letter-spacing:clamp(3px,.6vw,7px);color:#f2d79c;text-transform:uppercase}
-.title{font:500 clamp(48px,9.3vw,122px)/.88 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:27px 0 17px;text-shadow:0 8px 40px #000b}
-.title span{display:block;background:linear-gradient(110deg,#fff3cf 0%,#d5a64f 35%,#fff0bc 58%,#9e6c2f 82%,#f8df9f);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 20px #0009)}
-.subline{margin:25px auto 0;color:#f6eee0;font:clamp(13px,1.7vw,18px)/1.7 Georgia,serif;letter-spacing:2.5px;text-transform:uppercase}
-.divider{width:min(360px,55vw);height:1px;margin:28px auto;background:linear-gradient(90deg,transparent,#e8c77e,transparent);position:relative}
-.divider:after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 12px;background:#17130f;color:#f5d994;font-size:13px}
-.tagline{font-size:10px;letter-spacing:3px;color:#ffffffb8;text-transform:uppercase}
-.actions{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap;margin-top:42px}
-.btn{border:1px solid #e7c67e;background:linear-gradient(135deg,#f2d99e,#b7833e);color:#17110a;padding:15px 25px;min-width:210px;font-size:10px;font-weight:850;letter-spacing:2px;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 45px #0008;transition:transform .25s,filter .25s}
-.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
-.btn.ghost{background:#08080b77;color:#f5e2b5;border-color:#e7c67e88;min-width:130px}
-.small-note{font-size:10px;color:#ffffff9c;letter-spacing:1px;margin-top:18px}
-.sound-state{display:inline-flex;align-items:center;gap:8px;margin-top:23px;color:#e9d5a9;font-size:9px;letter-spacing:2px;text-transform:uppercase}
-.sound-dot{width:6px;height:6px;border-radius:50%;background:#d5ad61;box-shadow:0 0 12px #e8c77e}
-.scene-label{position:absolute;left:clamp(20px,5vw,76px);bottom:34px;color:#ffffff9c;font-size:9px;letter-spacing:2px;text-transform:uppercase}
-.scene-label strong{display:block;color:#f1d79f;font-size:10px;margin-bottom:7px;letter-spacing:3px}
-.controls{position:absolute;right:clamp(20px,5vw,76px);bottom:29px;display:flex;gap:9px;align-items:center}
-.control{background:#07080ab3;border:1px solid #e5c57b66;color:#f6e4b8;padding:10px 13px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px)}
-.control:hover{background:#211b11}
-.progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:#ffffff22;z-index:5}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5b27,#fff0bc,#bd8c43);box-shadow:0 0 14px #f2d18b;transition:width .2s linear}
-#ravens{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.raven{position:absolute;width:clamp(90px,15vw,210px);height:auto;opacity:0;filter:drop-shadow(0 8px 18px #0009);animation:flyAcross 8s linear forwards}
-.raven path{fill:#08090b;stroke:#d9c18d;stroke-opacity:.12;stroke-width:.6}
-@keyframes flyAcross{0%{transform:translate3d(-25vw,0,0) scale(.5) rotate(-5deg);opacity:0}12%{opacity:.88}80%{opacity:.78}100%{transform:translate3d(125vw,-12vh,0) scale(1.25) rotate(4deg);opacity:0}}
-.blackout{position:absolute;inset:0;background:#020204;z-index:4;opacity:0;pointer-events:none;transition:opacity 1.2s}
-.blackout.on{opacity:1}
-@media(max-width:650px){.topline{padding:17px 18px}.topline .edition{max-width:125px;line-height:1.6}.center-stage{padding-top:105px;padding-bottom:130px}.title{font-size:clamp(48px,14vw,78px)}.subline{letter-spacing:1.4px}.actions{margin-top:30px}.btn{width:min(100%,280px)}.scene-label{bottom:75px}.controls{left:18px;right:18px;bottom:20px;justify-content:flex-end}.control{padding:9px 10px}.brand-mark{width:30px;height:30px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style>
-</head>
+:root{color-scheme:dark;--gold:#e8c77e;--gold2:#fff0c5;--red:#741f30;--black:#07070a}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--black);color:#fff;font-family:Inter,Arial,sans-serif}body{overflow:hidden}button,a{font:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+#trailer{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;background:#050507;isolation:isolate}
+.backdrop{position:absolute;inset:-3%;z-index:-5;background-size:cover;background-position:center;filter:brightness(.55) saturate(.8);transform:scale(1.04);transition:background-image .9s,opacity 1s,transform 8s ease;opacity:1}
+.backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#030307c9,#03030750 65%,#030307a6),linear-gradient(0deg,#030307 0%,transparent 38%,#03030788)}
+.backdrop.zoom{transform:scale(1.14)}
+.shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#0000 25%,#0009 100%),linear-gradient(180deg,#0008,transparent 24%,transparent 70%,#000b)}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px clamp(18px,4vw,58px);z-index:5;color:#f3dfb3;font-size:9px;letter-spacing:2.5px;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px}.sigil{width:31px;height:31px;border:1px solid #d7b66e;border-radius:50%;display:grid;place-items:center;font:20px Georgia;color:var(--gold2);box-shadow:0 0 22px #d8ad5b44}
+.top-right{text-align:right;color:#ffffffa8;line-height:1.7}
+.frame{position:absolute;inset:0;display:grid;place-items:center;padding:100px 22px 90px;text-align:center;z-index:2}
+.copy{width:min(100%,1100px);opacity:0;transform:translateY(18px) scale(.99);transition:opacity .85s ease,transform .85s ease}
+.copy.show{opacity:1;transform:translateY(0) scale(1)}
+.overline{color:var(--gold);font-size:clamp(9px,1.1vw,12px);letter-spacing:clamp(3px,.8vw,8px);text-transform:uppercase;font-weight:700}
+.headline{font:500 clamp(42px,8.8vw,112px)/.94 Georgia,serif;letter-spacing:-.045em;margin:23px 0;text-shadow:0 8px 35px #000}
+.headline .gold{display:block;background:linear-gradient(110deg,#fff1c9,#bd8b43 36%,#fff0bc 58%,#9d6b2d 83%,#f5dfa5);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 20px #000)}
+.copyline{font:clamp(13px,1.7vw,19px)/1.65 Georgia,serif;letter-spacing:1.5px;color:#f3eee5;max-width:780px;margin:0 auto}
+.rule{height:1px;width:min(300px,55vw);margin:24px auto;background:linear-gradient(90deg,transparent,#e8c77e,transparent)}
+.micro{color:#e9d9b9;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.corner{position:absolute;bottom:28px;left:clamp(18px,4vw,58px);z-index:5;color:#ffffff91;font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.corner strong{display:block;color:#e8c77e;font-size:10px;letter-spacing:3px;margin-bottom:6px}
+.controls{position:absolute;right:clamp(18px,4vw,58px);bottom:20px;z-index:8;display:flex;gap:8px}
+.control{background:#07070ab8;border:1px solid #d9b66c77;color:#f4e2b7;padding:10px 13px;font-size:9px;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px)}
+.control:hover{background:#302417}
+.progress{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#ffffff25;z-index:9}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8e5c29,#fff1bd,#b17c36);box-shadow:0 0 15px #e8c77e}
+#launch{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:#050507;padding:25px;transition:opacity .8s}
+#launch.hide{opacity:0;pointer-events:none}
+.launchbox{max-width:760px;text-align:center}
+.launchbox h1{font:clamp(40px,8vw,82px)/.98 Georgia,serif;margin:20px 0;color:var(--gold2)}
+.launchbox p{color:#d4c9b4;letter-spacing:1px;line-height:1.7;font-size:13px}
+.enter{margin-top:20px;border:1px solid #f0d391;background:linear-gradient(135deg,#f2d99e,#b7833e);color:#17110a;padding:16px 27px;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+#mute{position:absolute;top:24px;right:clamp(18px,4vw,58px);z-index:11}
+@media(max-width:600px){.topbar{padding:17px 16px}.top-right{font-size:8px;max-width:125px}.frame{padding:90px 18px 100px}.headline{font-size:clamp(43px,12vw,72px)}.copyline{letter-spacing:.6px}.corner{bottom:66px;left:17px}.controls{right:14px;bottom:14px}.control{padding:9px}.sigil{width:27px;height:27px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
 <body>
-<main id="intro" aria-label="Golden Crow Awards cinematic opening">
-<div class="scenery" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
-<canvas id="particles" aria-hidden="true"></canvas><div id="ravens" aria-hidden="true"></div>
-<header class="topline"><div class="brand"><span class="brand-mark">✦</span><span>CROWRULES ENTERTAINMENT</span></div><div class="edition">TACOMA · SOUTH SOUND<br>THE FIRST ANNUAL · 2028</div></header>
-<section class="center-stage">
-<div class="content" id="content">
-<div class="kicker" id="kicker">An evening of recognition · A celebration of community</div>
-<h1 class="title" id="title">THE GOLDEN<span>CROW AWARDS</span></h1>
-<div class="divider"></div>
-<p class="subline" id="subline">Where the South Sound shines</p>
-<div class="tagline" id="tagline">Celebrating excellence · Honoring community · Inspiring what's next</div>
-<div class="actions" id="actions"><button class="btn" id="start">▶ Enter the awards</button><a class="btn ghost" href="index.html">Skip to website</a></div>
-<div class="sound-state" id="sound-state"><span class="sound-dot"></span> Original orchestral-inspired score · Sound begins on entry</div>
-<div class="small-note" id="small-note">A cinematic welcome from CrowRules Entertainment</div>
-</div>
-</section>
-<div class="scene-label"><strong id="scene-name">THE OPENING NIGHT</strong><span id="scene-caption">A new tradition takes flight in the 253</span></div>
-<div class="controls"><button class="control" id="mute" type="button" aria-pressed="false">♪ Sound on</button><button class="control" id="replay" type="button">↻ Replay</button><button class="control" id="skip" type="button">Skip intro →</button></div>
-<div class="progress"><span id="progress"></span></div><div class="blackout" id="blackout"></div>
+<main id="trailer" aria-label="First Annual Golden Crow Awards trailer">
+<div class="backdrop" id="backdrop"></div><div class="shade"></div><canvas id="embers"></canvas>
+<header class="topbar"><div class="brand"><span class="sigil">✦</span><span>CROWRULES ENTERTAINMENT PRESENTS</span></div><div class="top-right">TACOMA · SOUTH SOUND<br>THE 253 · WASHINGTON</div></header>
+<button class="control" id="mute" type="button" aria-pressed="false">♪ SOUND ON</button>
+<section class="frame"><div class="copy show" id="copy"><div class="overline" id="overline">A new celebration is coming</div><h1 class="headline" id="headline">THE SOUTH SOUND<span class="gold">HAS A STORY.</span></h1><div class="rule"></div><p class="copyline" id="copyline">A region filled with creativity, heart, ambition and people making a difference.</p><p class="micro" id="micro">TACOMA · SOUTH SOUND · PACIFIC NORTHWEST</p></div></section>
+<div class="corner"><strong id="chapter">A NEW TRADITION BEGINS</strong><span id="chapterline">An announcement from CrowRules Entertainment</span></div>
+<div class="controls"><button class="control" id="replay" type="button">↻ REPLAY TRAILER</button><a class="control" href="index.html">AWARDS WEBSITE ↗</a></div>
+<div class="progress"><i id="bar"></i></div>
+<div id="launch"><div class="launchbox"><div class="overline">A cinematic announcement</div><h1>THE FIRST ANNUAL<br>GOLDEN CROW AWARDS</h1><p>A new celebration of excellence, creativity and community is on the horizon.<br>Watch the official announcement trailer.</p><button class="enter" id="play">▶ PLAY THE ANNOUNCEMENT</button><p>Sound begins when you press play · Approximately 45 seconds</p></div></div>
 </main>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let audioCtx=null,master=null,muted=false,playing=false,started=false,raf=0,startAt=0,sceneTimer=0,notesTimer=0;
-const duration=72000;
-const scenes=[
-{at:0,name:'THE OPENING NIGHT',caption:'A new tradition takes flight in the 253',kicker:'An evening of recognition · A celebration of community',sub:'Where the South Sound shines',tag:'Celebrating excellence · Honoring community · Inspiring what’s next'},
-{at:8500,name:'ROOTED IN THE SOUTH SOUND',caption:'One region. Countless stories. A community that shines.',kicker:'From the shores of Commencement Bay',sub:'This is Tacoma',tag:'The Pacific Northwest · The 253 · The South Sound'},
-{at:20500,name:'THE FLIGHT OF GOLD',caption:'Every voice has a story. Every story deserves to be seen.',kicker:'A symbol of vision, spirit and possibility',sub:'Let excellence take flight',tag:'Creativity · Character · Community'},
-{at:35500,name:'TONIGHT, WE CELEBRATE',caption:'Recognizing the people who make our region extraordinary.',kicker:'For the creators · The neighbors · The changemakers',sub:'This is your moment',tag:'A celebration made possible by community'},
-{at:50500,name:'THE GOLDEN CROW AWARDS',caption:'The beginning of a new South Sound tradition.',kicker:'CrowRules Entertainment proudly presents',sub:'The First Annual Golden Crow Awards',tag:'Tacoma · South Sound · Washington'},
-{at:65000,name:'WELCOME TO THE AWARDS',caption:'Celebrating excellence. Honoring community.',kicker:'The First Annual · 2028',sub:'The Golden Crow Awards',tag:'One company. One universe.'}
+const $=id=>document.getElementById(id),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const images=[
+"url('https://images.pexels.com/photos/33980998/pexels-photo-33980998/free-photo-of-scenic-view-of-tacoma-waterfront-with-mount-rainier.jpeg?auto=compress&dpr=1&h=1600&w=2400')",
+"url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85')",
+"url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=85')",
+"url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2200&q=85')",
+"url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2200&q=85')"
 ];
-function updateScene(ms){let s=scenes[0];for(const x of scenes){if(ms>=x.at)s=x} $('scene-name').textContent=s.name;$('scene-caption').textContent=s.caption;$('kicker').textContent=s.kicker;$('subline').textContent=s.sub;$('tagline').textContent=s.tag}
-function animate(now){if(!playing)return;const elapsed=now-startAt,ratio=Math.min(1,elapsed/duration);$('progress').style.width=(ratio*100)+'%';updateScene(elapsed);if(elapsed>=duration){finish();return}raf=requestAnimationFrame(animate)}
-function finish(){playing=false;cancelAnimationFrame(raf);$('progress').style.width='100%';$('scene-name').textContent='THE CELEBRATION BEGINS';$('scene-caption').textContent='Welcome to the Golden Crow Awards';$('kicker').textContent='The First Annual · 2028';$('subline').textContent='Celebrating excellence. Honoring community.';$('tagline').textContent='TACOMA · SOUTH SOUND · PACIFIC NORTHWEST';$('actions').innerHTML='<a class="btn" href="index.html">Enter the Golden Crow Awards ↗</a><button class="btn ghost" id="again">Replay intro</button>';$('again').addEventListener('click',start);$('small-note').textContent='Presented by CrowRules Entertainment';}
-function envelope(freq,time,dur,vol,type='sine',detune=0){if(!audioCtx||muted)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();o.type=type;o.frequency.setValueAtTime(freq,time);o.detune.value=detune;f.type='lowpass';f.frequency.setValueAtTime(type==='sawtooth'?1500:3400,time);g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),time+.12);g.gain.exponentialRampToValueAtTime(.0001,time+dur);o.connect(f);f.connect(g);g.connect(master);o.start(time);o.stop(time+dur+.04)}
-function chord(root,time,dur,vol){[root,root*1.25,root*1.5,root*2].forEach((n,i)=>{envelope(n,time,dur,vol/(i===0?1.2:2.2),i===0?'triangle':'sawtooth',i%2?4:-4)})}
-function bell(freq,time,vol){envelope(freq,time,2.1,vol,'sine');envelope(freq*2.01,time,.9,vol*.3,'sine')}
-function timpani(time,vol){if(!audioCtx||muted)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();o.type='sine';o.frequency.setValueAtTime(105,time);o.frequency.exponentialRampToValueAtTime(43,time+.8);f.type='lowpass';f.frequency.value=180;g.gain.setValueAtTime(vol,time);g.gain.exponentialRampToValueAtTime(.0001,time+1.5);o.connect(f);f.connect(g);g.connect(master);o.start(time);o.stop(time+1.6)}
-function score(){if(!audioCtx||muted)return;const t=audioCtx.currentTime;const progression=[[110,164.81,220],[98,146.83,196],[130.81,196,261.63],[87.31,130.81,174.61],[110,164.81,220],[146.83,220,293.66]];progression.forEach((c,i)=>{const at=t+i*2.3;chord(c[0],at,4.8,.025);chord(c[1],at,4.1,.012);if(i===0||i===3||i===5)timpani(at,.15);bell(c[2]*2,at+1.1,.018);bell(c[2]*2.5,at+2.0,.012)});const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,659.25,783.99,987.77,1046.5];melody.forEach((n,i)=>envelope(n,t+1.0+i*.78,1.15,.014,'sine'));if(playing)notesTimer=setTimeout(score,13800)}
-function initAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=new C();master=audioCtx.createGain();master.gain.value=muted?0:.72;const comp=audioCtx.createDynamicsCompressor();comp.threshold.value=-22;comp.knee.value=20;comp.ratio.value=5;master.connect(comp);comp.connect(audioCtx.destination);audioCtx.resume();score()}catch(e){console.warn('Audio unavailable',e)}}
-function setMute(){muted=!muted;$('mute').textContent=muted?'♪ Sound off':'♪ Sound on';$('mute').setAttribute('aria-pressed',String(muted));if(master)master.gain.setTargetAtTime(muted?0:.72,audioCtx.currentTime,.08);if(!muted&&playing&&!audioCtx) initAudio()}
-function flyRaven(delay=0){setTimeout(()=>{const wrap=$('ravens'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 240 110');svg.classList.add('raven');svg.style.top=(12+Math.random()*43)+'%';svg.style.animationDuration=(7+Math.random()*3)+'s';svg.innerHTML='<path d="M7 55 Q38 24 81 43 Q104 19 119 3 Q126 35 146 42 Q173 25 225 36 Q192 51 171 65 Q146 58 127 71 Q105 55 85 64 Q45 79 7 55Z"/><path d="M112 51 Q130 64 145 91 Q132 80 119 72 Q107 91 92 102 Q104 75 102 57Z"/><path d="M169 44 Q192 30 233 34 L211 49 Q187 49 169 54Z"/>';wrap.appendChild(svg);setTimeout(()=>svg.remove(),11000)},delay)}
-function start(){if(playing)return;started=true;playing=true;startAt=performance.now();$('content').classList.add('visible');$('actions').innerHTML='<button class="btn" id="enter" type="button">Continue to the awards</button>'; $('enter').addEventListener('click',skip);$('small-note').textContent='An original orchestral-inspired score composed in your browser';$('sound-state').innerHTML='<span class="sound-dot"></span> Original cinematic score · Use sound control to mute';$('blackout').classList.remove('on');$('progress').style.width='0%';if(!audioCtx)initAudio();else{audioCtx.resume();score()}if(!reduce){flyRaven(2500);flyRaven(11500);flyRaven(23500);flyRaven(38500);flyRaven(52000)}cancelAnimationFrame(raf);raf=requestAnimationFrame(animate)}
-function skip(){playing=false;cancelAnimationFrame(raf);clearTimeout(notesTimer);$('progress').style.width='100%';$('scene-name').textContent='WELCOME TO THE AWARDS';$('scene-caption').textContent='The celebration begins';$('kicker').textContent='The First Annual · 2028';$('subline').textContent='The Golden Crow Awards';$('tagline').textContent='Celebrating excellence · Honoring community · Inspiring what’s next';$('actions').innerHTML='<a class="btn" href="index.html">Enter the Golden Crow Awards ↗</a><button class="btn ghost" id="again">Replay intro</button>';$('again').addEventListener('click',start);$('small-note').textContent='Presented by CrowRules Entertainment'}
-$('start').addEventListener('click',start);$('skip').addEventListener('click',skip);$('replay').addEventListener('click',start);$('mute').addEventListener('click',setMute);
-const canvas=$('particles'),ctx=canvas.getContext('2d');let dots=[];function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);dots=Array.from({length:Math.min(115,Math.floor(innerWidth/10))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.4+Math.random()*1.6,v:.12+Math.random()*.38,a:.15+Math.random()*.55}))}function dust(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const p of dots){p.y-=p.v;p.x+=Math.sin(p.y*.01)*.15;if(p.y<0){p.y=innerHeight;p.x=Math.random()*innerWidth}ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(242,207,132,'+p.a+')';ctx.fill()}if(!reduce)requestAnimationFrame(dust)}addEventListener('resize',resize);resize();dust();
-$('content').classList.add('visible');
+const scenes=[
+{t:0,img:0,over:"A NEW CELEBRATION IS COMING",head:"THE SOUTH SOUND<span class='gold'>HAS A STORY.</span>",line:"A region filled with creativity, heart, ambition and people making a difference.",micro:"TACOMA · SOUTH SOUND · PACIFIC NORTHWEST",chapter:"A NEW TRADITION BEGINS",foot:"An announcement from CrowRules Entertainment"},
+{t:6500,img:1,over:"EVERY COMMUNITY HAS ITS CHAMPIONS",head:"THE PEOPLE.<span class='gold'>THE PASSION.</span>",line:"The artists. The creators. The independent businesses. The neighbors who lift us all.",micro:"REAL PEOPLE · REAL IMPACT · REAL COMMUNITY",chapter:"MORE THAN AN AWARD",foot:"A celebration of the people who make a difference"},
+{t:14500,img:2,over:"FROM TACOMA TO THE SOUTH SOUND",head:"IT'S TIME TO<span class='gold'>TAKE THE SPOTLIGHT.</span>",line:"A stage for extraordinary stories. A moment to recognize the voices and vision shaping our region.",micro:"ROOTED IN THE 253 · OPEN TO THE SOUTH SOUND",chapter:"THE SPOTLIGHT IS OURS",foot:"A regional celebration begins"},
+{t:23000,img:3,over:"CROWRULES ENTERTAINMENT PRESENTS",head:"THE FIRST ANNUAL<span class='gold'>GOLDEN CROW AWARDS</span>",line:"Honoring excellence. Celebrating creativity. Recognizing community.",micro:"THE INAUGURAL CELEBRATION · 2028",chapter:"THE GOLDEN CROW AWARDS",foot:"The inaugural year · 2028"},
+{t:32500,img:4,over:"THE COUNTDOWN TO A NEW TRADITION",head:"COMING<span class='gold'>2028.</span>",line:"Nominations open January 1, 2028. The South Sound's stories deserve to shine.",micro:"NOMINATIONS · JANUARY 1 – AUGUST 1, 2028",chapter:"COMING IN 2028",foot:"The First Annual Golden Crow Awards"},
+{t:40500,img:0,over:"THIS IS YOUR COMMUNITY. THIS IS YOUR MOMENT.",head:"LET EXCELLENCE<span class='gold'>TAKE FLIGHT.</span>",line:"The First Annual Golden Crow Awards. Tacoma and the South Sound. Coming 2028.",micro:"CELEBRATING EXCELLENCE · HONORING COMMUNITY",chapter:"THE FIRST ANNUAL · 2028",foot:"Visit the official Golden Crow Awards website"}
+];
+let ctx=null,master=null,muted=false,playing=false,startedAt=0,raf=0,audioTimers=[];
+const duration=49000;
+function setScene(s){$('copy').classList.remove('show');setTimeout(()=>{$('overline').textContent=s.over;$('headline').innerHTML=s.head;$('copyline').textContent=s.line;$('micro').textContent=s.micro;$('chapter').textContent=s.chapter;$('chapterline').textContent=s.foot;$('backdrop').style.backgroundImage=images[s.img];$('backdrop').classList.toggle('zoom');$('copy').classList.add('show')},reduced?0:420)}
+function tick(now){if(!playing)return;const elapsed=now-startedAt;$('bar').style.width=Math.min(100,elapsed/duration*100)+'%';let scene=scenes[0];for(const s of scenes)if(elapsed>=s.t)scene=s;if(scene!==current){current=scene;setScene(scene)}if(elapsed>=duration){end();return}raf=requestAnimationFrame(tick)}
+let current=null;
+function tone(freq,when,len,vol,wave='sine'){if(!ctx||muted)return;const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type=wave;o.frequency.setValueAtTime(freq,when);f.type='lowpass';f.frequency.value=wave==='sawtooth'?1200:2800;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(vol,when+.08);g.gain.exponentialRampToValueAtTime(.0001,when+len);o.connect(f);f.connect(g);g.connect(master);o.start(when);o.stop(when+len+.03)}
+function boom(when,vol){if(!ctx||muted)return;const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(95,when);o.frequency.exponentialRampToValueAtTime(32,when+.75);g.gain.setValueAtTime(vol,when);g.gain.exponentialRampToValueAtTime(.0001,when+1.5);o.connect(g);g.connect(master);o.start(when);o.stop(when+1.55)}
+function buildScore(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=new C();master=ctx.createGain();master.gain.value=muted?0:.78;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;master.connect(comp);comp.connect(ctx.destination);ctx.resume();const base=ctx.currentTime;
+const hits=[0,6.5,14.5,23,32.5,40.5];hits.forEach((x,i)=>{const t=base+x;boom(t,.19+i*.025);tone([110,98,130.8,87.3,110,146.8][i],t,3.2,.055,'triangle');tone([220,196,261.6,174.6,220,293.7][i],t+.2,3,.025,'sawtooth')});
+const motif=[392,493.9,587.3,659.3,587.3,783.99,880,987.8,1046.5];motif.forEach((n,i)=>tone(n,base+17+i*.48,1.15,.025));
+[0,6.5,14.5,23,32.5,40.5].forEach((x,i)=>{const t=base+x+1.1;tone([523,659,784,880,988,1046][i],t,1.8,.045);tone([784,988,1175,1318,1480,1568][i],t+.12,1.2,.018)});
+}
+function play(){if(playing)return;playing=true;startedAt=performance.now();$('launch').classList.add('hide');$('bar').style.width='0';current=null;scenes.forEach(s=>{const im=new Image();im.src=images[s.img].slice(5,-2)});if(!ctx)try{buildScore()}catch(e){console.warn('Audio unavailable',e)}else ctx.resume();raf=requestAnimationFrame(tick)}
+function end(){playing=false;cancelAnimationFrame(raf);$('bar').style.width='100%';current=null;setScene({over:'THE FIRST ANNUAL · 2028',head:'GOLDEN CROW<span class="gold">AWARDS</span>',line:'Nominations open January 1, 2028. Join us in celebrating the people and stories of the South Sound.',micro:'TACOMA · SOUTH SOUND · COMING 2028',chapter:'LET EXCELLENCE TAKE FLIGHT',foot:'The official announcement'});$('chapterline').textContent='The official announcement';}
+function replay(){playing=false;cancelAnimationFrame(raf);$('launch').classList.remove('hide');$('bar').style.width='0';current=null}
+$('play').addEventListener('click',play);$('replay').addEventListener('click',replay);
+$('mute').addEventListener('click',()=>{muted=!muted;$('mute').textContent=muted?'♪ SOUND OFF':'♪ SOUND ON';$('mute').setAttribute('aria-pressed',String(muted));if(master&&ctx)master.gain.setTargetAtTime(muted?0:.78,ctx.currentTime,.08)});
+const canvas=$('embers'),c=canvas.getContext('2d');let particles=[];function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;c.setTransform(d,0,0,d,0,0);particles=Array.from({length:Math.min(90,Math.floor(innerWidth/13))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.5+Math.random()*1.5,v:.12+Math.random()*.35,a:.12+Math.random()*.5}))}function dust(){c.clearRect(0,0,innerWidth,innerHeight);for(const p of particles){p.y-=p.v;if(p.y<0){p.y=innerHeight;p.x=Math.random()*innerWidth}c.beginPath();c.arc(p.x,p.y,p.r,0,Math.PI*2);c.fillStyle='rgba(240,203,125,'+p.a+')';c.fill()}if(!reduced)requestAnimationFrame(dust)}addEventListener('resize',resize);resize();dust();$('backdrop').style.backgroundImage=images[0];
 })();
-</script>
-</body>
-</html>
+</script></body></html>
