@@ -12,7 +12,14 @@ let currentUser=null,pass=null,followed=new Set(),busy=false,loadingUserId=null;
 const say=(id,message)=>$(id).textContent=message;
 const fmtDate=value=>new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(value));
 function setMode(mode){const signup=mode==="signup";$("loginForm").classList.toggle("hidden",signup);$("signupForm").classList.toggle("hidden",!signup);$("loginTab").setAttribute("aria-selected",String(!signup));$("signupTab").setAttribute("aria-selected",String(signup));say("authMessage","");}
-function renderSegments(){ $("segments").innerHTML=segments.map(s=>{const active=followed.has(s.key);return '<article class="segment"><div><strong>'+s.name+'</strong><small>'+s.desc+'</small></div><button type="button" data-segment="'+s.key+'" class="'+(active?"following":"")+'">'+(active?"✓ FOLLOWING":"＋ FOLLOW")+'</button></article>';}).join("");}
+function renderSegments(){
+ const count=followed.size;
+ const label=$("segmentProgressLabel"),bar=$("segmentProgressBar"),fill=$("segmentProgressFill");
+ if(label)label.textContent=count+" OF "+segments.length+" FOLLOWED";
+ if(bar)bar.setAttribute("aria-valuenow",String(count));
+ if(fill)fill.style.width=(count/segments.length*100)+"%";
+ $("segments").innerHTML=segments.map(s=>{const active=followed.has(s.key);return '<article class="segment"><div><strong>'+s.name+'</strong><small>'+s.desc+'</small></div><button type="button" data-segment="'+s.key+'" class="'+(active?"following":"")+'" aria-pressed="'+String(active)+'">'+(active?"✓ FOLLOWING":"＋ FOLLOW")+'</button></article>';}).join("");
+}
 function fitCardFields(){
  const fields=[
   ["cardFanId",String(pass?.fan_id||""),30,8],
@@ -199,6 +206,20 @@ $("download").addEventListener("click",async()=>{
   ctx.textAlign="left";ctx.font="800 20px 'DM Sans',sans-serif";ctx.fillStyle="#e5e5e8";ctx.fillText("COMMUNITY MEMBER",90,850);ctx.textAlign="right";ctx.fillText("THE 253",1510,850);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG export is not available in this browser.");const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=pass.fan_id.toLowerCase()+"-digital-fan-pass.png";a.click();URL.revokeObjectURL(url);
  }catch(error){console.error(error);say("profileMessage","Unable to download the card. Please try Print / Save PDF.");}finally{button.disabled=false;}
+});
+$("copyProfileLink").addEventListener("click",async()=>{
+ const button=$("copyProfileLink");button.disabled=true;
+ try{
+  if(!currentUser?.id)throw new Error("Sign in to access your member profile link.");
+  const url=new URL("../member.html?id="+encodeURIComponent(currentUser.id),window.location.href).href;
+  if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);}
+  else{
+   const helper=document.createElement("textarea");helper.value=url;helper.setAttribute("readonly","");helper.style.position="fixed";helper.style.opacity="0";document.body.appendChild(helper);helper.select();
+   const copied=document.execCommand("copy");helper.remove();if(!copied)throw new Error("Clipboard access is unavailable in this browser.");
+  }
+  say("cardActionMessage","Your member profile link has been copied. Share it only with people you choose.");
+ }catch(error){say("cardActionMessage",error.message||"Unable to copy your profile link.");}
+ finally{button.disabled=false;}
 });
 $("copyFanId").addEventListener("click",async()=>{
  const button=$("copyFanId");button.disabled=true;
