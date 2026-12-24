@@ -230,3 +230,26 @@
 .crtv-embed-shell{height:auto;min-height:0;max-height:none;aspect-ratio:16/9;overflow:hidden}
 .crtv-embed-shell iframe{width:100%;height:100%;min-height:0}
 @media(max-width:700px){.crtv-embed-shell{height:auto;min-height:0;aspect-ratio:16/9}.crtv-embed-shell iframe{min-height:0}}
+
+
+/* Tacoma Nights CrowRules TV integration: resilient player and accessible recovery controls. */
+.crtv-fallback{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 30%,#34202a,#08090d 72%)}
+.crtv-fallback[hidden]{display:none}
+.crtv-fallback-card{width:min(620px,100%);padding:clamp(24px,5vw,48px);border:1px solid #d7a3b077;background:#100d13ef;box-shadow:0 24px 70px #0009;text-align:center}
+.crtv-fallback-kicker{color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.2em}
+.crtv-fallback-card h3{margin:14px 0;font:900 clamp(2.3rem,5vw,4rem)/.9 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.crtv-fallback-card p{color:#c5bdc4;line-height:1.7;font-size:.88rem}
+.crtv-fallback-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}
+.crtv-fallback-actions button{min-height:46px;padding:12px 17px;border:1px solid var(--gold);background:var(--gold);color:#10130f;font-size:.65rem;font-weight:900;letter-spacing:.1em;cursor:pointer}
+.crtv-fallback-actions button+button{background:transparent;color:#f3eadb;border-color:#ffffff55}
+.crtv-fallback-actions button:hover{filter:brightness(1.12)}
+.crtv-embed-status{min-height:1.5em;margin:12px 0 0;color:#e0bdc6;font-size:.68rem;line-height:1.6}
+.crtv-recovery-controls{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:9px;margin-top:14px}
+.crtv-recovery-controls button,.crtv-recovery-controls a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 14px;border:1px solid #d7a3b088;background:#d7a3b0;color:#10130f;text-decoration:none;font-size:.6rem;font-weight:900;letter-spacing:.1em;cursor:pointer}
+.crtv-recovery-controls button+button{background:transparent;color:#f3eadb;border-color:#ffffff55}
+.crtv-recovery-controls a{background:transparent;color:#e8b9c5;border-color:#d7a3b055}
+.crtv-recovery-controls button:hover,.crtv-recovery-controls a:hover{filter:brightness(1.15)}
+.crtv-playlist-frame{display:block;width:100%;height:100%;border:0;background:#080a0d}
+.crtv-playlist-frame[hidden]{display:none}
+@media(max-width:700px){.crtv-fallback{padding:15px}.crtv-fallback-actions{flex-direction:column}.crtv-fallback-actions button{width:100%}}
+@media(max-width:600px){.crtv-recovery-controls{align-items:stretch;flex-direction:column}.crtv-recovery-controls>*{width:100%}}
