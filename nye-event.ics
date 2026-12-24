@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CrowRules Entertainment//Tacoma Nights NYE 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tacoma-nights-nye-2027@crowrulesentertainment.com
+DTSTAMP:20261224T235400Z
+DTSTART:20261231T200000Z
+DTEND:20270101T200000Z
+SUMMARY:Tacoma Nights New Year's Eve — 24-Hour Celebration
+DESCRIPTION:Join Tacoma Nights for the 24-hour New Year's Eve live stream and midnight fireworks. Event details: https://crowrulesentertainment-oss.github.io/tacomanights/nye.html
+LOCATION:Online
+URL:https://crowrulesentertainment-oss.github.io/tacomanights/nye.html
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
