@@ -48,7 +48,34 @@
 @media(max-width:780px){.meta>.fan-name-field strong{font-size:clamp(.52rem,2.1vw,1.05rem)}}
 @media(max-width:480px){.meta>.fan-name-field strong{font-size:2.45vw}}
 </style>
-</head>
+<style>
+/* v3.7: two-sided, accessible 3D Fan Pass */
+.card-shell{perspective:1400px;overflow:visible;background:none!important;border:0!important;box-shadow:none!important;isolation:isolate}
+.card-shell:after{display:none!important}
+.card-flipper{position:relative;width:100%;height:100%;aspect-ratio:1672/941;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.2,.72,.2,1);border-radius:17px}
+.card-shell.is-flipped .card-flipper{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;overflow:hidden;border-radius:17px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card-front{background:#080a10 url("pass.png") center/cover no-repeat;border:1px solid #d5d9e0;box-shadow:0 28px 90px #000b,0 0 0 1px #ffffff1c}
+.card-back{transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between;padding:5.2% 6%;border:1px solid #d7b878;background:radial-gradient(ellipse at 85% 8%,#8c1c35a8,transparent 42%),linear-gradient(135deg,#101722 0%,#090d15 55%,#1b1019 100%);box-shadow:inset 0 0 0 5px #ffffff09,inset 0 0 55px #0008,0 28px 90px #000b}
+.back-top,.back-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.back-brand{font:900 clamp(1rem,3.2vw,2.8rem)/.9 "Barlow Condensed";letter-spacing:.12em;color:#f6f3ed}
+.back-brand b{color:#f05a70}
+.back-edition,.back-bottom{font-size:clamp(.34rem,.75vw,.68rem);font-weight:800;letter-spacing:.16em;color:#d8c18f}
+.back-main{max-width:78%;margin:auto 0}
+.back-kicker{font-size:clamp(.35rem,.8vw,.72rem);font-weight:900;letter-spacing:.2em;color:#d8c18f}
+.back-title{font:900 clamp(1.5rem,5.4vw,4.6rem)/.82 "Barlow Condensed";letter-spacing:.02em;margin:1.2% 0 2%;color:#fff}
+.back-title span{color:#ee536b}
+.back-copy{max-width:690px;margin:0;color:#d2d6df;font-size:clamp(.46rem,1.05vw,.94rem);line-height:1.5}
+.back-details{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:3%;margin-top:3%;padding-top:2%;border-top:1px solid #ffffff35}
+.back-details>div{min-width:0}
+.back-details small{display:block;color:#d8c18f;font-size:clamp(.3rem,.65vw,.6rem);font-weight:900;letter-spacing:.15em}
+.back-details strong{display:block;color:#fff;font:800 clamp(.55rem,1.5vw,1.3rem)/1.1 "Barlow Condensed";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back-bottom{border-top:1px solid #ffffff25;padding-top:1.5%;color:#bfc4ce;font-size:clamp(.3rem,.62vw,.56rem)}
+#flipCard{min-width:180px}
+@media(max-width:480px){.card-flipper,.card-face{border-radius:12px}.card-back{padding:5%}.back-main{max-width:90%}.back-title{font-size:6.2vw}.back-copy{font-size:2.05vw}.back-details{margin-top:2.5%}.back-details small{font-size:1.45vw}.back-details strong{font-size:2.65vw}.back-edition,.back-bottom{font-size:1.35vw;letter-spacing:.08em}.back-brand{font-size:5vw}#flipCard{min-width:0}}
+@media(prefers-reduced-motion:reduce){.card-flipper{transition:none}}
+@media print{.card-shell{perspective:none!important}.card-flipper{transform:none!important}.card-back{display:none!important}.card-front{position:relative!important;backface-visibility:visible!important}}
+</style>\n</head>
 <body>
 <div class="wrap">
 <header class="mast"><div><div class="kicker">YOUR COMMUNITY MEMBERSHIP</div><div class="release-line"><span class="release-mark">DIGITAL FAN PASS</span><span class="release-version">VERSION 3.6</span></div></div><button id="signout" class="btn secondary hidden" type="button">Sign out</button></header>
@@ -74,12 +101,31 @@
 <div id="memberArea" class="hidden">
 <div class="topline"><div><div class="kicker">Your official member identity</div><h1>YOUR DIGITAL FAN PASS</h1><p>One region. Many perspectives. Countless stories.</p></div><span class="kicker">FREE · PERSONAL · SHAREABLE</span></div>
 <article id="fanCard" class="card-shell" aria-label="Personalized Tacoma Nights Digital Fan Pass">
-<div class="card-content">
-<div class="meta"><div><small>Fan ID</small><strong id="cardFanId">TN-000000</strong></div><div class="fan-name-field"><strong id="cardName">Jonathan Riehle</strong></div><div><small>Member Since</small><strong id="cardDate">—</strong></div></div>
-<div id="founderBadge" class="founder hidden">★ FOUNDING FAN 2027 ★</div>
-<div class="card-footer"><span>COMMUNITY MEMBER</span><span>THE 253</span></div>
-</div></article>
-<div class="controls"><button id="download" class="btn primary" type="button">Download Fan Pass PNG</button><button id="print" class="btn secondary" type="button">Print / Save PDF</button><button id="copyFanId" class="btn secondary" type="button">Copy Fan ID</button></div>
+<div id="cardFlipper" class="card-flipper">
+ <div class="card-face card-front">
+  <div class="card-content">
+   <div class="meta"><div><small>Fan ID</small><strong id="cardFanId">TN-000000</strong></div><div class="fan-name-field"><strong id="cardName">Jonathan Riehle</strong></div><div><small>Member Since</small><strong id="cardDate">—</strong></div></div>
+   <div id="founderBadge" class="founder hidden">★ FOUNDING FAN 2027 ★</div>
+   <div class="card-footer"><span>COMMUNITY MEMBER</span><span>THE 253</span></div>
+  </div>
+ </div>
+ <div class="card-face card-back" aria-label="Back of Tacoma Nights Digital Fan Pass">
+  <div class="back-top"><span class="back-brand">TACOMA <b>NIGHTS</b></span><span class="back-edition">THE 253 · OFFICIAL MEMBER</span></div>
+  <div class="back-main">
+   <div class="back-kicker">ONE REGION. MANY PERSPECTIVES.</div>
+   <div class="back-title">YOUR COMMUNITY.<br><span>YOUR STORY.</span></div>
+   <p class="back-copy">This Digital Fan Pass represents your connection to the Tacoma Nights community — celebrating the people, places, ideas, and stories that make the 253 unique.</p>
+   <div class="back-details">
+    <div><small>FAN ID</small><strong id="backFanId">TN-000000</strong></div>
+    <div><small>FAN NAME</small><strong id="backName">Tacoma Fan</strong></div>
+    <div><small>MEMBER SINCE</small><strong id="backDate">—</strong></div>
+   </div>
+  </div>
+  <div class="back-bottom"><span>FREE · PERSONAL · COMMUNITY-DRIVEN</span><span>crowrulesentertainment-oss.github.io/tacomanights</span></div>
+ </div>
+</div>
+</article>
+<div class="controls"><button id="flipCard" class="btn primary" type="button" aria-pressed="false">Flip Card · View Back</button><button id="download" class="btn secondary" type="button">Download Fan Pass PNG</button><button id="print" class="btn secondary" type="button">Print / Save PDF</button><button id="copyFanId" class="btn secondary" type="button">Copy Fan ID</button></div>
 <p id="cardActionMessage" class="message action-message" role="status" aria-live="polite">Your pass is ready. Download, print, or copy your Fan ID.</p>
 <section class="panel"><div class="kicker">Personal profile</div><h2 class="section-title" style="margin-top:5px">Your Fan Identity</h2><div class="profile-row"><div class="field" style="margin-bottom:0"><label for="displayName">Fan display name</label><input id="displayName" maxlength="60" minlength="2"></div><button id="saveName" class="btn primary" type="button">Save name</button></div><p id="profileMessage" class="message" role="status" aria-live="polite"></p><div class="privacy">Your Fan ID and membership record are private. Only aggregate segment fan counts are intended for public display.</div></section>
 <section><div class="kicker" style="margin-top:30px">Choose your affiliations</div><h2 class="section-title" style="margin-top:5px">Follow the five perspectives</h2><p class="muted">Follow or unfollow any segment at any time. These affiliations connect to the existing Tacoma Nights segment fan system.</p><div id="segments" class="segment-grid"></div><p id="segmentMessage" class="message" role="status" aria-live="polite"></p></section>
