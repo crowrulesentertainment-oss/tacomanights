@@ -73,8 +73,13 @@ $("download").addEventListener("click",async()=>{
   const img=new Image();img.src="pass.png";await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
   ctx.drawImage(img,0,0,1600,900);
   const glow=ctx.createLinearGradient(0,0,0,430);glow.addColorStop(0,"rgba(0,0,0,.10)");glow.addColorStop(1,"rgba(0,0,0,.42)");ctx.fillStyle=glow;ctx.fillRect(40,40,1520,475);
-  ctx.textAlign="left";ctx.shadowBlur=3;ctx.fillStyle="#d9dce2";ctx.font="800 24px 'DM Sans',sans-serif";ctx.fillText("FAN ID",90,610);ctx.fillText("FAN NAME",620,610);ctx.fillText("MEMBER SINCE",1120,610);
-  ctx.fillStyle="#fff";ctx.font="800 46px 'Barlow Condensed',sans-serif";ctx.fillText(pass.fan_id,90,670);const fit=(value,maxWidth,startSize,minSize)=>{let size=startSize;ctx.font='800 '+size+'px Barlow Condensed';while(ctx.measureText(value).width>maxWidth&&size>minSize){size-=2;ctx.font='800 '+size+'px Barlow Condensed';}return size;};const fanName=String(pass.display_name||'Tacoma Fan');ctx.font='800 '+fit(fanName,450,46,28)+'px Barlow Condensed';ctx.fillText(fanName,620,670);const memberDate=fmtDate(pass.created_at);ctx.font='800 '+fit(memberDate,390,46,25)+'px Barlow Condensed';ctx.fillText(memberDate,1120,670);
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.85)";ctx.shadowBlur=4;ctx.fillStyle="#fff";
+  const fit=(value,maxWidth,startSize,minSize)=>{let size=startSize;ctx.font="800 "+size+"px Barlow Condensed";while(ctx.measureText(value).width>maxWidth&&size>minSize){size--;ctx.font="800 "+size+"px Barlow Condensed";}return size;};
+  const fanName=String(pass.display_name||"Tacoma Fan"),memberDate=fmtDate(pass.created_at);
+  ctx.font="800 "+fit(String(pass.fan_id),470,46,20)+"px Barlow Condensed";ctx.fillText(pass.fan_id,276,670);
+  ctx.font="800 "+fit(fanName,470,46,18)+"px Barlow Condensed";ctx.fillText(fanName,916,670);
+  ctx.font="800 "+fit(memberDate,300,42,16)+"px Barlow Condensed";ctx.fillText(memberDate,1448,670);
+  ctx.shadowBlur=0;
   const d=new Date(pass.created_at);if(d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z")){ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 42px 'Barlow Condensed',sans-serif";ctx.fillText("★ FOUNDING FAN 2027 ★",800,800);}
   ctx.textAlign="left";ctx.font="800 20px 'DM Sans',sans-serif";ctx.fillStyle="#e5e5e8";ctx.fillText("COMMUNITY MEMBER",90,850);ctx.textAlign="right";ctx.fillText("THE 253",1510,850);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG export is not available in this browser.");const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=pass.fan_id.toLowerCase()+"-digital-fan-pass.png";a.click();URL.revokeObjectURL(url);
