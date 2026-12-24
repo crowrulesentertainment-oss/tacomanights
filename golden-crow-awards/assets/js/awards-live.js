@@ -76,7 +76,7 @@ async function boot(){
  }
  document.addEventListener("click",async e=>{const b=e.target.closest("[data-gca-vote]");if(!b)return;if(!user){location.href="/tacomanights/membership.html?next="+encodeURIComponent(location.pathname);return}if(!votingOpen||b.disabled)return;b.disabled=true;const r=await db.from("community_golden_crow_votes").insert({nomination_id:b.dataset.gcaVote,voter_user_id:user.id});if(r.error){status(r.error.code==="23505"?"You have already voted in this category.":r.error.message,true);b.disabled=false;return}status("Your vote has been recorded. Thank you.");b.textContent="VOTE RECORDED";});
  const admin=await db.rpc("tn_is_admin");if(admin.data===true){document.querySelectorAll(".gca-admin-link").forEach(x=>x.classList.remove("hidden"));const nav=$("desktop-nav"),mobile=$("mobile-nav");const a='<a class="gca-admin-link" href="/tacomanights/production/mission-control/?view=awards">MANAGEMENT ↗</a>';if(nav&&!nav.querySelector(".gca-admin-link"))nav.insertAdjacentHTML("beforeend",a);if(mobile&&!mobile.querySelector(".gca-admin-link"))mobile.insertAdjacentHTML("beforeend",a);}
- status(year?"Connected to "+season.title+" · "+phase+".":"Connected to the Golden Crow Awards database.");
+
 }
 boot().catch(e=>{console.error("Golden Crow Awards:",e);status("The awards information could not load: "+(e?.message||String(e)),true)});
 })();
