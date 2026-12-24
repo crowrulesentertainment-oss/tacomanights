@@ -39,6 +39,7 @@ h1{margin:26px 0 0;font:900 clamp(5rem,15vw,11.5rem)/.76 "Barlow Condensed",sans
 .schedule{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.slot{padding:22px;background:linear-gradient(145deg,#171a23e8,#090b11e8);border:1px solid var(--line);min-height:150px}.slot time{color:var(--gold);font-size:.63rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.slot h3{margin:11px 0 7px;font:800 1.65rem/.95 "Barlow Condensed",sans-serif;text-transform:uppercase}.slot p{margin:0;color:var(--muted);font-size:.79rem;line-height:1.65}
 .midnight{position:relative;overflow:hidden;text-align:center;padding:75px 24px;background:linear-gradient(120deg,#08090deF,#15131aE8),url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=1800") center/cover;border:1px solid #d7bd8250}.midnight h2{margin:10px 0;font:900 clamp(4rem,12vw,9rem)/.8 "Barlow Condensed",sans-serif;color:var(--gold);text-shadow:0 0 55px #d7bd8240}.midnight p{color:#d5d7dc;max-width:650px;margin:18px auto 0;line-height:1.8}.midnight-clock{margin-top:22px;font:800 clamp(1.7rem,5vw,3.5rem) "Barlow Condensed",sans-serif;letter-spacing:.08em}
 .connect-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.connect-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:26px;background:#0d1018e8;border:1px solid var(--line);text-decoration:none;transition:.2s}.connect-card:hover{border-color:var(--gold);transform:translateY(-3px)}.connect-card .tag{color:var(--gold);font-size:.59rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.connect-card strong{font:800 2rem/.95 "Barlow Condensed",sans-serif;text-transform:uppercase}.connect-card span:last-child{color:var(--muted);font-size:.8rem;line-height:1.6}
+.fireworks-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;opacity:0;transition:opacity .8s}.fireworks-canvas.active{opacity:1}.fireworks-label{position:fixed;z-index:8;top:14%;left:0;right:0;text-align:center;pointer-events:none;opacity:0;transform:translateY(-10px);transition:opacity .8s,transform .8s;color:#ffe6a8;font:900 clamp(2.2rem,8vw,6rem)/.9 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-shadow:0 0 22px #ffcf70,0 0 60px #d92e55}.fireworks-label.active{opacity:1;transform:translateY(0)}
 .share-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:27px}.share-btn{cursor:pointer;border:1px solid #ffffff5c;background:#080a0fc9;color:#f5f3ef;padding:13px 17px;font:800 .65rem "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}.share-btn:hover{border-color:var(--gold);color:var(--gold)}
 footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase}footer .foot-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}footer strong{color:var(--gold)}
 
@@ -75,10 +76,12 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
 </head>
 <body>
 <div id="sparkles" aria-hidden="true"></div>
+<canvas id="midnight-fireworks" class="fireworks-canvas" aria-hidden="true"></canvas>
+<div id="fireworks-label" class="fireworks-label" aria-hidden="true">HAPPY NEW YEAR · 2027</div>
 <div class="page">
 <header class="wrap">
 <a class="brand" href="https://crowrulesentertainment-oss.github.io/tacomanights/" target="_blank" rel="noopener"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a>
-<nav class="toplinks" aria-label="Event navigation"><a href="#broadcast">Watch live</a><a href="#schedule">The 24 hours</a><a href="#connect">Connect</a></nav>
+<nav class="toplinks" aria-label="Event navigation"><a href="#broadcast">Watch live</a><a href="#schedule">The 24 hours</a><a href="#connect">Connect</a><a href="https://crowrulesentertainment-oss.github.io/tacomanights/invite.html" target="_blank" rel="noopener">Sign up ↗</a></nav>
 </header>
 <main>
 <section class="hero wrap">
@@ -88,7 +91,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
 <p class="hero-kicker">A new year. A new chapter. Welcome 2027.</p>
 <p class="hero-copy">Come together for a full 24-hour live-stream celebration filled with community, conversation, entertainment, memories and the moments that carry us into a brand-new year. Wherever you're watching from, there's a place for you here.</p>
 <div class="event-stamp">December 31, 2026 · Noon — January 1, 2027 · Noon · Pacific</div>
-<div class="actions"><a class="btn" href="#broadcast">▶ Watch the live stream</a><a class="btn outline" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">Visit @CrowRules_TV ↗</a></div>
+<div class="actions"><a class="btn" href="#broadcast">▶ Watch the live stream</a><a class="btn outline" href="https://crowrulesentertainment-oss.github.io/tacomanights/invite.html" target="_blank" rel="noopener">Join Tacoma Nights · Sign up ↗</a><a class="btn outline" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">Visit @CrowRules_TV ↗</a></div>
 </div>
 </section>
 <section class="countdown-section wrap" aria-label="Countdowns">
@@ -165,6 +168,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
 <div class="section-heading"><p class="eyebrow">Stay connected</p><h2>BE PART OF THE MOMENT</h2><p>Keep the celebration close. Visit Tacoma Nights, follow the CrowRules TV channel and share this event with someone you'd like to welcome into 2027.</p></div>
 <div class="connect-grid">
 <a class="connect-card" href="https://crowrulesentertainment-oss.github.io/tacomanights/" target="_blank" rel="noopener"><span class="tag">The official website</span><strong>Tacoma Nights ↗</strong><span>Visit the Tacoma Nights live website, explore the community and stay connected.</span></a>
+<a class="connect-card" href="https://crowrulesentertainment-oss.github.io/tacomanights/invite.html" target="_blank" rel="noopener"><span class="tag">Free community membership</span><strong>Sign Up · Join Tacoma Nights ↗</strong><span>Create your Tacoma Nights account and become part of the community. Opens the sign-up page in a new tab.</span></a>
 <a class="connect-card" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener"><span class="tag">The broadcast channel</span><strong>@CrowRules_TV ↗</strong><span>Watch the celebration and find the official CrowRules TV channel on YouTube.</span></a>
 </div>
 <div class="share-row"><button class="share-btn" id="share-event" type="button">↗ Share this event</button><button class="share-btn" id="copy-link" type="button">Copy event link</button></div>
@@ -192,6 +196,36 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
   else $("midnight-clock").textContent="WELCOME TO 2027 · THE NEW YEAR HAS ARRIVED";
  }
  tick();setInterval(tick,1000);$("year").textContent=new Date().getFullYear();
+ // Full-screen midnight fireworks timed to Pacific midnight welcoming 2027.
+ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const canvas=$("midnight-fireworks"),ctx=canvas.getContext("2d"),label=$("fireworks-label");
+  let w=0,h=0,dpr=1,particles=[],active=false,lastLaunch=0,launches=0;
+  const palette=["#ffe7a6","#ffffff","#e8bd69","#d93658","#9ed8ff","#f6f0dc","#c8a4ff"];
+  function resize(){dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+  window.addEventListener("resize",resize,{passive:true});resize();
+  function burst(x,y,power=1){
+   const color=palette[Math.floor(Math.random()*palette.length)],count=Math.floor(125*power);
+   for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.12,s=(2+Math.random()*5.5)*power;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:75+Math.random()*45,size:1+Math.random()*2.5,color,glow:Math.random()>.3})}
+  }
+  function salvo(now){
+   burst(w*(.12+Math.random()*.76),h*(.14+Math.random()*.4),.9+Math.random()*.7);
+   if(launches%2===0)burst(w*(.12+Math.random()*.76),h*(.12+Math.random()*.38),.85+Math.random()*.55);
+   launches++;lastLaunch=now;
+  }
+  function frame(now){
+   ctx.clearRect(0,0,w,h);const time=Date.now();
+   if(time>=midnight&&time<midnight+120000){
+    if(!active){active=true;canvas.classList.add("active");label.classList.add("active");salvo(now);lastLaunch=now-700}
+    if(now-lastLaunch>(launches<12?430:900))salvo(now);
+   }else if(active&&time>=midnight+120000){active=false;canvas.classList.remove("active");label.classList.remove("active");particles=[]}
+   if(active){ctx.globalCompositeOperation="lighter";
+    for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.986;p.vy=p.vy*.986+.035;p.life--;ctx.globalAlpha=Math.max(0,p.life/120);ctx.fillStyle=p.color;ctx.shadowBlur=p.glow?14:0;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0||p.y>h+30)particles.splice(i,1)}
+    ctx.globalAlpha=1;ctx.shadowBlur=0;ctx.globalCompositeOperation="source-over";
+   }
+   requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+ }
  const pageUrl=location.href;
  $("share-event").addEventListener("click",async()=>{const data={title:"New Year's Eve 2027 — Tacoma Nights",text:"Join Tacoma Nights for a 24-hour New Year's Eve live stream as we welcome 2027.",url:pageUrl};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(pageUrl);$("share-status").textContent="Event link copied. Share it with your friends!"}}catch(e){if(e.name!=="AbortError")$("share-status").textContent="Sharing isn't available here. Use Copy event link instead."}});
  $("copy-link").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(pageUrl);$("share-status").textContent="Event link copied to your clipboard."}catch(e){$("share-status").textContent="Copy is unavailable in this browser. You can copy the page address from your browser bar."}});
