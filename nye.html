@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
 @media(max-width:720px){.toplinks{gap:10px}.toplinks a{font-size:.55rem}.hero{min-height:640px;padding:65px 0}.countdown-section{margin:0 auto 60px}.schedule{grid-template-columns:repeat(2,1fr)}.player-caption{flex-direction:column;align-items:flex-start}.wrap{width:min(100% - 30px,1160px)}}
 @media(max-width:500px){header{height:70px}.brand{font-size:1.12rem}.brand-mark{width:36px;height:36px}.toplinks a:first-child{display:none}.eyebrow{font-size:.55rem;letter-spacing:.15em}.eyebrow:before,.eyebrow:after{width:18px}.hero{min-height:610px}.countdown{gap:6px}.unit{padding:16px 3px 13px}.num{font-size:clamp(2.5rem,12vw,3.7rem)}.unit-label{font-size:.48rem;letter-spacing:.1em}.schedule{grid-template-columns:1fr}.connect-grid{grid-template-columns:1fr}.section{padding:60px 0}footer .foot-inner{flex-direction:column;text-align:center;line-height:1.8}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-</style>
+.broadcast-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.8fr);gap:16px;align-items:stretch}.player-column{min-width:0}.live-chat-panel{min-width:0;display:flex;flex-direction:column;padding:12px;background:linear-gradient(145deg,#171a23ed,#090b11ed);border:1px solid #d7bd8252;box-shadow:0 18px 55px #0006}.live-chat-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 3px 12px;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.12em}.live-chat-heading span:first-child{color:#f5e9d0}.live-chat-frame{height:100%;min-height:430px;background:#050609;border:1px solid #ffffff25}.live-chat-frame iframe{width:100%;height:100%;min-height:430px;border:0}.live-chat-note{margin:11px 2px;color:#aeb5bf;font-size:.68rem;line-height:1.6}.live-chat-open{align-self:flex-start;color:var(--gold);font-size:.66rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}.live-chat-open:hover{color:#fff}@media(max-width:900px){.broadcast-layout{grid-template-columns:1fr}.live-chat-frame,.live-chat-frame iframe{height:480px;min-height:480px}}\n</style>
 </head>
 <body>
 <div id="sparkles" aria-hidden="true"></div>
@@ -106,8 +106,18 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
 <section class="section" id="broadcast">
 <div class="wrap">
 <div class="section-heading"><p class="eyebrow">The celebration, together</p><h2>WATCH THE LIVE STREAM</h2><p>Join the broadcast here, or open the official CrowRules TV YouTube channel. If the stream has not started yet, check back when the event begins.</p></div>
+<div class="broadcast-layout">
+<div class="player-column">
 <div class="player-shell"><div class="player"><iframe src="https://www.youtube-nocookie.com/embed/ti_Nmt7RLzk?rel=0" title="Tacoma Nights New Year's Eve 24-hour live stream" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="player-caption"><span><i class="live-dot"></i>New Year's Eve special broadcast</span><span>December 31 · Noon Pacific</span></div></div>
 <div class="actions"><a class="btn red" href="https://www.youtube.com/watch?v=ti_Nmt7RLzk" target="_blank" rel="noopener">Open live stream on YouTube ↗</a><a class="btn outline" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener">Subscribe / visit channel ↗</a></div>
+</div>
+<aside class="live-chat-panel" aria-label="YouTube live chat">
+<div class="live-chat-heading"><span><i class="live-dot"></i> LIVE CHAT</span><span>JOIN THE CONVERSATION</span></div>
+<div class="live-chat-frame"><iframe src="https://www.youtube.com/live_chat?v=ti_Nmt7RLzk&embed_domain=crowrulesentertainment-oss.github.io" title="Tacoma Nights YouTube live chat" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="live-chat-note">Chat appears when the YouTube broadcast is live and live chat is enabled. Sign in to YouTube to send messages. Be respectful and keep the conversation welcoming.</p>
+<a class="live-chat-open" href="https://www.youtube.com/live_chat?v=ti_Nmt7RLzk" target="_blank" rel="noopener">Open chat on YouTube ↗</a>
+</aside>
+</div>
 </div>
 </section>
 <section class="section" id="schedule">
