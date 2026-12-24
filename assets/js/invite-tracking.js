@@ -3,6 +3,8 @@
   "use strict";
   const REFERRAL_KEY = "tn_invite_referral";
   const VISITOR_KEY = "tn_invite_visitor_id";
+  const EXCLUDE_KEY = "tn_invite_analytics_excluded";
+  try { if (localStorage.getItem(EXCLUDE_KEY) === "1") return; } catch (_) {}
   try { localStorage.setItem(REFERRAL_KEY, "invite.html"); } catch (_) {}
   function visitorId() {
     try {
