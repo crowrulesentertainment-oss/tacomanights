@@ -65,6 +65,17 @@ function renderPass(){
  $("backFanId").textContent=pass.fan_id;
  $("backName").textContent=pass.display_name;
  $("backDate").textContent=fmtDate(currentUser?.created_at||pass.created_at);
+ const profileUrl=new URL("../member.html?id="+encodeURIComponent(currentUser.id),window.location.href).href;
+ const qrLink=$("profileQrLink"),qrTarget=$("profileQr");
+ if(qrLink)qrLink.href=profileUrl;
+ if(qrTarget){
+  qrTarget.replaceChildren();
+  if(window.QRCode){
+   new QRCode(qrTarget,{text:profileUrl,width:320,height:320,colorDark:"#080a10",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});
+  }else{
+   const fallback=document.createElement("span");fallback.textContent="QR UNAVAILABLE";fallback.style.cssText="display:grid;place-items:center;width:100%;height:100%;color:#111;font:900 10px sans-serif;text-align:center";qrTarget.appendChild(fallback);
+  }
+ }
  $("displayName").value=pass.display_name;
  const d=new Date(currentUser?.created_at||pass.created_at);
  const founder=d>=new Date("2027-01-01T00:00:00Z")&&d<new Date("2028-01-01T00:00:00Z");
