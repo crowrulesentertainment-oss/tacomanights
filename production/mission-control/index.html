@@ -637,8 +637,10 @@ async function loadTacomaAudienceIntel(){
   $("audience-traffic-list").innerHTML=traffic.slice(0,10).map(row=>'<div class="item"><b>'+esc(String(row[ti]||"Other").replaceAll("_"," ").toLowerCase())+'</b><span class="pill">'+(Number(row[tv])||0).toLocaleString()+" views</span></div>").join("")||empty("No traffic-source rows were returned.");
   const daily=analytics.days?.rows||[],dh=analytics.days?.columnHeaders||[],di=dh.findIndex(h=>h.name==="day"),dv=dh.findIndex(h=>h.name==="views"),dm=dh.findIndex(h=>h.name==="estimatedMinutesWatched");
   $("audience-daily-trend").innerHTML=daily.slice(-10).reverse().map(row=>'<div class="item"><b>'+esc(row[di]||"")+'</b><span class="pill">'+(Number(row[dv])||0).toLocaleString()+" views · "+Math.round(Number(row[dm])||0).toLocaleString()+" min</span></div>").join("")||empty("No daily viewing data returned.");
-  const viewer=analytics.viewerTypes?.rows||[],vh=analytics.viewerTypes?.columnHeaders||[],vi=vh.findIndex(h=>h.name==="viewerType"),vv=vh.findIndex(h=>h.name==="views");
-  $("audience-viewer-types").innerHTML=viewer.map(row=>'<div class="item"><b>'+esc(String(row[vi]||"").replaceAll("_"," ").toLowerCase())+'</b><span class="pill">'+(Number(row[vv])||0).toLocaleString()+" views</span></div>").join("")||empty("YouTube did not return viewer-type data for this period.");
+  const viewer=analytics.viewerTypes?.rows||[],vh=analytics.viewerTypes?.columnHeaders||[],vi=vh.findIndex(h=>h.name==="viewerType"),vv=vh.findIndex(h=>h.name==="uniqueViewers");
+  const returning=viewer.find(row=>String(row[vi]).toUpperCase()==="RETURNING"),returnCount=returning?Number(returning[vv])||0:null;
+  $("audience-returning").textContent=returnCount==null?"Unavailable":returnCount.toLocaleString("en-US");
+  $("audience-viewer-types").innerHTML=viewer.map(row=>'<div class="item"><b>'+esc(String(row[vi]||"").replaceAll("_"," ").toLowerCase())+'</b><span class="pill">'+(Number(row[vv])||0).toLocaleString()+" unique viewers</span></div>").join("")||empty("YouTube did not return viewer-type data for this period.");
   if(status)status.textContent="Connected to "+esc(analytics.channel)+". Reports cover "+analytics.period.start+" through "+analytics.period.end+". Geography and traffic source are YouTube-reported aggregates.";
  }else{
   $("audience-watch-time").textContent="Not connected";$("audience-average-viewed").textContent="Not connected";
