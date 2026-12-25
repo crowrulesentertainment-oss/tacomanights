@@ -67,7 +67,8 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
 .resolution-meta time{color:#9098a4;font-size:.58rem;font-weight:600;letter-spacing:0}
 .resolution-delete{margin-top:10px;padding:5px 8px;border:1px solid #ffffff35;background:transparent;color:#c6c9d0;font-size:.58rem;cursor:pointer}
 .resolution-empty,.resolution-status{padding:18px;border:1px solid #ffffff20;color:#b9bec8;font-size:.8rem;line-height:1.7;text-align:center}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.resolution-search{display:flex;gap:8px;margin:0 0 14px}.resolution-search input{flex:1;min-width:0;border:1px solid #ffffff38;background:#080a10;color:#fff;padding:11px 12px;font:500 .78rem "DM Sans",sans-serif;outline:none}.resolution-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7bd8220}.resolution-search button{border:1px solid #ffffff45;background:#11141c;color:#e5d4ae;padding:0 12px;cursor:pointer;font:800 .58rem "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}.resolution-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.resolution-share{padding:5px 8px;border:1px solid #d7bd8266;background:#15120d;color:#e8d5ad;font-size:.58rem;cursor:pointer}.resolution-share:hover,.resolution-delete:hover{border-color:var(--gold);color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.resolution-search{display:flex;gap:8px;margin:0 0 14px}.resolution-search input{flex:1;min-width:0;border:1px solid #ffffff38;background:#080a10;color:#fff;padding:11px 12px;font:500 .78rem "DM Sans",sans-serif;outline:none}.resolution-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d7bd8220}.resolution-search button{border:1px solid #ffffff45;background:#11141c;color:#e5d4ae;padding:0 12px;cursor:pointer;font:800 .58rem "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase}.resolution-prompts{margin:13px 0 3px}.resolution-prompts-label{display:block;margin-bottom:9px;color:#aeb5bf;font-size:.56rem;font-weight:900;letter-spacing:.12em}.resolution-prompt-list{display:flex;flex-wrap:wrap;gap:7px}.resolution-prompt-list button{border:1px solid #d7bd8255;background:#11141c;color:#e8d5ad;padding:8px 10px;cursor:pointer;font:700 .62rem "DM Sans",sans-serif;transition:.18s}.resolution-prompt-list button:hover,.resolution-prompt-list button:focus-visible{border-color:var(--gold);background:#292116;color:#fff;outline:none;transform:translateY(-1px)}
+.resolution-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.resolution-share{padding:5px 8px;border:1px solid #d7bd8266;background:#15120d;color:#e8d5ad;font-size:.58rem;cursor:pointer}.resolution-share:hover,.resolution-delete:hover{border-color:var(--gold);color:#fff}
 .resolution-status{min-height:48px;margin-top:12px;padding:12px;color:var(--gold)}
 @media(max-width:760px){.resolution-board{grid-template-columns:1fr}.resolution-form,.resolution-feed{padding:20px}.resolution-list{max-height:none}}
 
@@ -160,6 +161,14 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
 <input id="resolution-name" name="display_name" maxlength="40" minlength="2" autocomplete="nickname" required placeholder="How should we credit you?">
 <label for="resolution-text">My 2027 resolution</label>
 <textarea id="resolution-text" name="resolution" minlength="8" maxlength="500" required placeholder="In 2027, I want to..."></textarea>
+<div class="resolution-prompts"><span class="resolution-prompts-label">NEED A LITTLE INSPIRATION? CHOOSE A STARTER</span><div class="resolution-prompt-list">
+<button type="button" data-prompt="In 2027, I will make more time for…">Make more time</button>
+<button type="button" data-prompt="One thing I want to learn this year is…">Learn something</button>
+<button type="button" data-prompt="A goal I’m ready to work toward is…">Reach a goal</button>
+<button type="button" data-prompt="I want to bring more kindness into the world by…">Spread kindness</button>
+<button type="button" data-prompt="This year, I’m going to be brave enough to…">Be brave</button>
+<button type="button" data-prompt="By the end of 2027, I hope I can say…">Look ahead</button>
+</div></div>
 <div class="resolution-toolbar"><span id="resolution-charcount">0 / 500</span><span>Keep it kind and constructive.</span></div>
 <button class="btn" id="resolution-submit" type="submit">Post my resolution ↗</button>
 <p class="resolution-help">Your resolution will be visible to visitors. Please don't include private contact information or sensitive personal details. You can delete your own post.</p>
@@ -328,6 +337,14 @@ footer{border-top:1px solid var(--line);padding:25px 0 32px;color:#9ea5b1;font-s
   channel=client.channel("nye-resolution-wall").on("postgres_changes",{event:"*",schema:"public",table:"tn_nye_resolutions"},()=>loadRows()).subscribe();
  }
  $("resolution-text").addEventListener("input",()=>{$("resolution-charcount").textContent=$("resolution-text").value.length+" / 500"});
+ document.querySelectorAll("[data-prompt]").forEach(button=>button.addEventListener("click",()=>{
+  const field=$("resolution-text"),starter=button.dataset.prompt;
+  field.value=starter;
+  $("resolution-charcount").textContent=field.value.length+" / 500";
+  field.focus();
+  field.setSelectionRange(field.value.length,field.value.length);
+  say("A writing starter has been added. Make it your own before posting.");
+ }));
  form.addEventListener("submit",async event=>{
   event.preventDefault();
   if(!currentUser){say("Please sign in before posting.");return}
