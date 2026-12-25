@@ -742,6 +742,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .segment-card[aria-busy="true"]{opacity:.72;pointer-events:none}
 .segment-card .fan-action-status{display:block;margin-top:10px;color:#b8d8c0;font-size:.68rem;font-weight:800;line-height:1.4}
 @media(max-width:560px){.segment-fan-count{margin-top:9px}}
+
+/* Christmas 2026 homepage celebration */
+.christmas-greeting{position:relative;isolation:isolate;overflow:hidden;padding:clamp(34px,5vw,62px) 0;background:radial-gradient(ellipse at 15% 50%,#a51f3938,transparent 42%),radial-gradient(ellipse at 85% 20%,#d3b27620,transparent 38%),linear-gradient(115deg,#10151e,#171018 52%,#0c1418);border-bottom:1px solid #d3b27675}
+.christmas-greeting:before,.christmas-greeting:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.christmas-greeting:before{background:linear-gradient(90deg,transparent,#ffffff08,transparent);transform:translateX(-100%);animation:christmas-shimmer 8s ease-in-out infinite}
+.christmas-greeting:after{background:radial-gradient(circle at 8% 18%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 82% 30%,#d3b276aa 0 1px,transparent 2px),radial-gradient(circle at 66% 78%,#fff9 0 1px,transparent 2px);background-size:170px 130px,230px 170px,190px 150px;opacity:.55;animation:christmas-twinkle 4s ease-in-out infinite alternate}
+.christmas-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.christmas-copy{max-width:850px}
+.christmas-kicker{display:flex;align-items:center;gap:10px;color:#e7c98e;font-size:.67rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.christmas-kicker:before,.christmas-kicker:after{content:"";width:26px;height:1px;background:#d3b276}
+.christmas-greeting h2{margin:12px 0 9px;font:900 clamp(3.1rem,7vw,6rem)/.85 "Barlow Condensed",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.christmas-greeting h2 span{color:#e4b96e;text-shadow:0 0 28px #d3b27635}
+.christmas-greeting p{max-width:720px;margin:0;color:#e1e4e9;font-size:clamp(.88rem,1.4vw,1rem);line-height:1.75}
+.christmas-signoff{margin-top:13px!important;color:#e6c88f!important;font-size:.68rem!important;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.christmas-ornament{flex:0 0 auto;width:116px;height:116px;display:grid;place-items:center;border:1px solid #d3b27680;border-radius:50%;background:radial-gradient(circle,#d3b27622,#a51f3918 65%,transparent 67%);color:#f0d49c;font-size:3.2rem;box-shadow:0 0 45px #d3b27618,inset 0 0 28px #d3b27612;animation:christmas-glow 3.5s ease-in-out infinite alternate}
+.christmas-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.christmas-flake{position:absolute;top:-18px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:var(--alpha);filter:drop-shadow(0 0 4px #fff9);animation:christmas-fall var(--duration) linear var(--delay) infinite}
+.christmas-dismiss{position:absolute;right:18px;top:15px;border:1px solid #ffffff50;background:#08090d88;color:#fff;padding:6px 10px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.christmas-dismiss:hover{border-color:var(--gold);color:var(--gold)}
+@keyframes christmas-fall{to{transform:translate3d(var(--drift),110vh,0)}}
+@keyframes christmas-shimmer{50%,100%{transform:translateX(100%)}}
+@keyframes christmas-twinkle{from{opacity:.22}to{opacity:.72}}
+@keyframes christmas-glow{from{transform:rotate(-5deg) scale(.97);box-shadow:0 0 25px #d3b27618}to{transform:rotate(5deg) scale(1.03);box-shadow:0 0 55px #d3b27635}}
+@media(max-width:680px){.christmas-inner{align-items:flex-start}.christmas-ornament{width:68px;height:68px;font-size:2rem;margin-top:10px}.christmas-greeting{padding:38px 0 34px}.christmas-greeting h2{font-size:clamp(2.7rem,12vw,4.3rem)}.christmas-dismiss{right:10px;top:8px}.christmas-copy{padding-top:13px}}
+@media(prefers-reduced-motion:reduce){.christmas-greeting:before,.christmas-greeting:after,.christmas-ornament,.christmas-flake{animation:none!important}.christmas-flake{display:none}}
+
 </style>
 </head>
 <body>
@@ -1483,6 +1509,21 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
 </div>
 </header>
 
+<section class="christmas-greeting" id="christmasGreeting" aria-labelledby="christmasTitle">
+  <div class="christmas-snow" id="christmasSnow" aria-hidden="true"></div>
+  <button class="christmas-dismiss" id="christmasDismiss" type="button" aria-label="Dismiss Christmas greeting">Dismiss ×</button>
+  <div class="wrap christmas-inner">
+    <div class="christmas-copy">
+      <div class="christmas-kicker">A Christmas greeting from the 253</div>
+      <h2 id="christmasTitle">Merry <span>Christmas!</span></h2>
+      <p>From our Tacoma Nights family to yours, may your holiday be filled with warmth, laughter, good company and moments worth remembering. Thank you for being part of this community and sharing your stories with us.</p>
+      <p class="christmas-signoff">Your city · Your stories · Your world. &nbsp;♥</p>
+    </div>
+    <div class="christmas-ornament" aria-hidden="true">✦</div>
+  </div>
+</section>
+
+
 
 
 <div class="hero" id="main-content" tabindex="-1">
@@ -1837,4 +1878,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();roo
 
 <script src="assets/js/platform-shell.js" defer></script>
 <script src="assets/js/global-nav.js?v=20261222-1" defer></script>
+
+<script>
+(()=>{const section=document.getElementById('christmasGreeting');if(!section)return;const snow=document.getElementById('christmasSnow');const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(snow&&!reduced){const count=window.innerWidth<600?22:48;const frag=document.createDocumentFragment();for(let i=0;i<count;i++){const f=document.createElement('i');f.className='christmas-flake';f.style.setProperty('--x',((i*37)%100)+'%');f.style.setProperty('--size',(2+(i%4)*1.2)+'px');f.style.setProperty('--alpha',(.25+(i%6)*.11).toFixed(2));f.style.setProperty('--duration',(9+(i%11)*1.3)+'s');f.style.setProperty('--delay',(-((i*7)%22))+'s');f.style.setProperty('--drift',(((i*13)%90)-45)+'px');frag.appendChild(f)}snow.appendChild(frag)}const close=document.getElementById('christmasDismiss');if(close)close.addEventListener('click',()=>{section.remove()})})();
+</script>
+
 </body></html>
