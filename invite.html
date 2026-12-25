@@ -102,15 +102,38 @@ main{display:block;min-height:0;padding:clamp(28px,4vw,54px) 20px 30px;backgroun
 }
 @media(max-width:420px){.intro-actions{align-items:flex-start;flex-direction:column;gap:12px}.intro-actions .join-button{width:100%;justify-content:center}.member-goal-stats{flex-direction:column}.control-row{flex-wrap:wrap}.time-label{margin-left:auto}}
 
+
+/* Christmas greeting and restrained seasonal atmosphere */
+.christmas-greeting{position:relative;isolation:isolate;overflow:hidden;margin:0 0 28px;padding:clamp(25px,4vw,42px);border:1px solid #d3b27670;border-radius:14px;background:radial-gradient(ellipse at 12% 0%,#a51f3940,transparent 48%),linear-gradient(115deg,#17131a,#101720 70%);box-shadow:0 20px 65px #0008;text-align:center}
+.christmas-greeting:before,.christmas-greeting:after{content:"✦";position:absolute;z-index:-1;color:#d3b27622;font-size:clamp(5rem,13vw,10rem);line-height:1}
+.christmas-greeting:before{left:4%;top:-20px}.christmas-greeting:after{right:4%;bottom:-45px}
+.christmas-greeting .christmas-kicker{margin:0 0 8px;color:var(--gold);font-size:.64rem;font-weight:900;letter-spacing:.25em;text-transform:uppercase}
+.christmas-greeting h2{margin:0;font:900 clamp(2.8rem,7vw,5.6rem)/.88 "Barlow Condensed";text-transform:uppercase}
+.christmas-greeting h2 em{font-style:normal;color:var(--hot)}
+.christmas-greeting p:last-child{max-width:720px;margin:15px auto 0;color:#e0e2e7;font-size:clamp(.82rem,1.4vw,.98rem);line-height:1.8}
+.christmas-lights{position:absolute;z-index:35;top:0;left:0;right:0;height:9px;pointer-events:none;display:flex;justify-content:space-around;overflow:hidden}
+.christmas-lights i{width:7px;height:10px;border-radius:50% 50% 45% 45%;background:#e04d68;box-shadow:0 0 12px currentColor;animation:christmasGlow 2.4s ease-in-out infinite alternate}
+.christmas-lights i:nth-child(3n){background:#d3b276;animation-delay:.7s}.christmas-lights i:nth-child(3n + 1){background:#8abf9a;animation-delay:1.3s}
+#christmasSnow{position:fixed;inset:0;z-index:29;width:100%;height:100%;pointer-events:none;opacity:.72}
+@keyframes christmasGlow{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+@media(prefers-reduced-motion:reduce){.christmas-lights i{animation:none}#christmasSnow{display:none}}
 </style>
 </head>
 <body>
+<div class="christmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<canvas id="christmasSnow" aria-hidden="true"></canvas>
 <header class="top">
 <div class="brand" aria-label="Tacoma Nights">Tacoma Nights<small>Your City · Your Stories · Your World</small></div>
 <nav><a href="#invitation">The invitation</a><a href="#new-year">New Year special</a><a class="nav-join" href="membership.html">Join free <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main>
 <div class="wrap">
+<section class="christmas-greeting" aria-labelledby="christmasGreetingTitle">
+<p class="christmas-kicker">A holiday message from Tacoma Nights</p>
+<h2 id="christmasGreetingTitle">MERRY <em>CHRISTMAS,</em><br>253!</h2>
+<p>From our Tacoma Nights family to yours, may your Christmas be filled with warmth, kindness, laughter, and moments worth remembering. Thank you for being part of this community and for bringing your stories, your perspectives, and your heart to the 253. Wherever you are celebrating, you belong here. Wishing you peace, joy, and a bright holiday season.</p>
+</section>
+
 <section class="member-goal" aria-labelledby="memberGoalTitle">
 <div class="member-goal-grid">
 <div><p class="eyebrow">A CHRISTMAS WISH FOR OUR COMMUNITY</p><h2 id="memberGoalTitle">100 MEMBERS.<br><em>ONE BIG 253 FAMILY.</em></h2><p class="member-goal-copy">This Christmas, our wish is to welcome 100 members into the Tacoma Nights community by New Year’s Eve. Every new voice brings another story, another perspective, and another reason to celebrate the 253. Help us reach the goal—then bring someone along.</p><div class="free-membership"><span class="free-icon" aria-hidden="true">✓</span><div><strong>100% FREE. ALWAYS.</strong><span>It costs nothing—ever—to be a Tacoma Nights member. No membership fees. No dues. No subscriptions. Just a community you can be part of.</span></div></div></div>
@@ -163,6 +186,19 @@ main{display:block;min-height:0;padding:clamp(28px,4vw,54px) 20px 30px;backgroun
 <footer class="invite-footer"><div class="footer-brand">TACOMA NIGHTS<span>YOUR CITY · YOUR STORIES · YOUR WORLD</span></div><p>A community built around real people, local stories, and the many voices of Tacoma, Pierce County, and the South Sound.</p><div><a href="membership.html">Join free</a></div><small>Membership is always free. No fees, dues, or subscriptions.</small></footer>
 </div>
 </main>
+<script>
+(() => {
+  const canvas=document.getElementById("christmasSnow");
+  if(!canvas||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const ctx=canvas.getContext("2d");if(!ctx)return;
+  let flakes=[],width=0,height=0,frame=0,active=!document.hidden;
+  const count=Math.min(95,Math.max(35,Math.round(window.innerWidth/14)));
+  function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);width=window.innerWidth;height=window.innerHeight;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,r:1+Math.random()*2.3,v:.35+Math.random()*.8,w:(Math.random()-.5)*.45,a:.28+Math.random()*.48,phase:Math.random()*6.28}));}
+  function draw(){if(!active)return;ctx.clearRect(0,0,width,height);for(const f of flakes){f.y+=f.v;f.x+=f.w+Math.sin(f.phase+=.012)*.22;if(f.y>height+5){f.y=-5;f.x=Math.random()*width;}if(f.x< -5)f.x=width+5;if(f.x>width+5)f.x=-5;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,"+f.a+")";ctx.fill();}frame=requestAnimationFrame(draw);}
+  resize();if(active)draw();window.addEventListener("resize",resize,{passive:true});
+  document.addEventListener("visibilitychange",()=>{active=!document.hidden;if(active){cancelAnimationFrame(frame);draw();}else cancelAnimationFrame(frame);});
+})();
+</script>
 <script>
 (() => {
   const scenes = [
