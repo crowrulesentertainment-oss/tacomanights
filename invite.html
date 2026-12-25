@@ -117,6 +117,21 @@ main{display:block;min-height:0;padding:clamp(28px,4vw,54px) 20px 30px;backgroun
 #christmasSnow{position:fixed;inset:0;z-index:29;width:100%;height:100%;pointer-events:none;opacity:.72}
 @keyframes christmasGlow{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
 @media(prefers-reduced-motion:reduce){.christmas-lights i{animation:none}#christmasSnow{display:none}}
+
+/* Extra Christmas Eve experience */
+.christmas-greeting{padding-bottom:30px}
+.christmas-greeting:after{content:"❄";font-size:clamp(4rem,10vw,8rem);right:5%;bottom:-28px;color:#dcecff12;animation:holidayFloat 7s ease-in-out infinite}
+.christmas-countdown{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:22px auto 0}
+.christmas-countdown-label{width:100%;color:#d3b276;font-size:.58rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.christmas-time{min-width:66px;padding:10px 12px;border:1px solid #ffffff24;border-radius:8px;background:#080a10b8}
+.christmas-time strong{display:block;font:900 1.9rem/.9 "Barlow Condensed";color:#fff;font-variant-numeric:tabular-nums}
+.christmas-time span{display:block;margin-top:6px;color:#aeb5bf;font-size:.52rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.christmas-tools{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:17px}
+.christmas-tools button{border:1px solid #d3b27666;border-radius:99px;background:#080a10a8;color:#f4e6c7;padding:9px 14px;font-size:.6rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.christmas-tools button:hover{background:#d3b276;color:#101116}
+.christmas-signoff{margin-top:19px!important;color:#d3b276!important;font-size:.66rem!important;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+@keyframes holidayFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}}
+@media(max-width:520px){.christmas-time{min-width:58px;padding:9px 8px}.christmas-time strong{font-size:1.6rem}.christmas-greeting{padding-left:16px;padding-right:16px}}
 </style>
 </head>
 <body>
@@ -132,6 +147,14 @@ main{display:block;min-height:0;padding:clamp(28px,4vw,54px) 20px 30px;backgroun
 <p class="christmas-kicker">A holiday message from Tacoma Nights</p>
 <h2 id="christmasGreetingTitle">MERRY <em>CHRISTMAS,</em><br>253!</h2>
 <p>From our Tacoma Nights family to yours, may your Christmas be filled with warmth, kindness, laughter, and moments worth remembering. Thank you for being part of this community and for bringing your stories, your perspectives, and your heart to the 253. Wherever you are celebrating, you belong here. Wishing you peace, joy, and a bright holiday season.</p>
+<div class="christmas-countdown" aria-live="off">
+<span class="christmas-countdown-label" id="christmasCountdownLabel">Christmas Day is almost here</span>
+<div class="christmas-time"><strong id="xmasHours">--</strong><span>Hours</span></div>
+<div class="christmas-time"><strong id="xmasMinutes">--</strong><span>Minutes</span></div>
+<div class="christmas-time"><strong id="xmasSeconds">--</strong><span>Seconds</span></div>
+</div>
+<div class="christmas-tools"><button id="snowToggle" type="button" aria-pressed="true">❄ Snowfall: on</button><span class="christmas-kicker">Sending holiday cheer across the 253</span></div>
+<p class="christmas-signoff">With gratitude · Tacoma Nights</p>
 </section>
 
 <section class="member-goal" aria-labelledby="memberGoalTitle">
@@ -189,6 +212,16 @@ main{display:block;min-height:0;padding:clamp(28px,4vw,54px) 20px 30px;backgroun
 <script>
 (() => {
   const canvas=document.getElementById("christmasSnow");
+  const snowToggle=document.getElementById("snowToggle");
+  const countdownLabel=document.getElementById("christmasCountdownLabel");
+  const countdownNodes={h:document.getElementById("xmasHours"),m:document.getElementById("xmasMinutes"),s:document.getElementById("xmasSeconds")};
+  function updateChristmasCountdown(){
+    const now=new Date(), target=new Date(now.getFullYear(),11,25,0,0,0,0);
+    if(now>=target){countdownLabel.textContent="Christmas Day is here — Merry Christmas, 253!";countdownNodes.h.textContent="00";countdownNodes.m.textContent="00";countdownNodes.s.textContent="00";return;}
+    const left=Math.max(0,target-now), hours=Math.floor(left/3600000), minutes=Math.floor(left%3600000/60000), seconds=Math.floor(left%60000/1000);
+    countdownNodes.h.textContent=String(hours).padStart(2,"0");countdownNodes.m.textContent=String(minutes).padStart(2,"0");countdownNodes.s.textContent=String(seconds).padStart(2,"0");
+  }
+  updateChristmasCountdown();window.setInterval(updateChristmasCountdown,1000);
   if(!canvas||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const ctx=canvas.getContext("2d");if(!ctx)return;
   let flakes=[],width=0,height=0,frame=0,active=!document.hidden;
@@ -196,6 +229,7 @@ main{display:block;min-height:0;padding:clamp(28px,4vw,54px) 20px 30px;backgroun
   function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);width=window.innerWidth;height=window.innerHeight;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+"px";canvas.style.height=height+"px";ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,r:1+Math.random()*2.3,v:.35+Math.random()*.8,w:(Math.random()-.5)*.45,a:.28+Math.random()*.48,phase:Math.random()*6.28}));}
   function draw(){if(!active)return;ctx.clearRect(0,0,width,height);for(const f of flakes){f.y+=f.v;f.x+=f.w+Math.sin(f.phase+=.012)*.22;if(f.y>height+5){f.y=-5;f.x=Math.random()*width;}if(f.x< -5)f.x=width+5;if(f.x>width+5)f.x=-5;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,"+f.a+")";ctx.fill();}frame=requestAnimationFrame(draw);}
   resize();if(active)draw();window.addEventListener("resize",resize,{passive:true});
+  if(snowToggle){snowToggle.addEventListener("click",()=>{active=!active;snowToggle.setAttribute("aria-pressed",String(active));snowToggle.textContent=active?"❄ Snowfall: on":"❄ Snowfall: off";if(active){cancelAnimationFrame(frame);draw();}else cancelAnimationFrame(frame);});}
   document.addEventListener("visibilitychange",()=>{active=!document.hidden;if(active){cancelAnimationFrame(frame);draw();}else cancelAnimationFrame(frame);});
 })();
 </script>
