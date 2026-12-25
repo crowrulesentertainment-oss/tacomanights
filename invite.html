@@ -132,6 +132,28 @@ main{display:block;min-height:0;padding:clamp(28px,4vw,54px) 20px 30px;backgroun
 .christmas-signoff{margin-top:19px!important;color:#d3b276!important;font-size:.66rem!important;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
 @keyframes holidayFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}}
 @media(max-width:520px){.christmas-time{min-width:58px;padding:9px 8px}.christmas-time strong{font-size:1.6rem}.christmas-greeting{padding-left:16px;padding-right:16px}}
+
+/* Christmas Experience 3.0 — Tacoma Nights Holiday Wonderland */
+.holiday-wonderland{position:relative;isolation:isolate;overflow:hidden;margin:0 0 clamp(42px,6vw,76px);padding:clamp(24px,4vw,42px);border:1px solid #d3b27666;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#a51f3930,transparent 52%),linear-gradient(145deg,#111923,#090d13 72%);box-shadow:0 28px 90px #0009}
+.holiday-wonderland:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#fff9 1px,transparent 1.5px),radial-gradient(#d3b27688 1px,transparent 1.5px);background-size:73px 73px,113px 113px;background-position:0 0,34px 48px;opacity:.25;animation:holidayDrift 18s linear infinite}
+.holiday-heading{text-align:center;margin:0 auto 22px;max-width:720px}.holiday-heading h2{font:900 clamp(2.6rem,6vw,4.8rem)/.88 "Barlow Condensed";text-transform:uppercase;margin:10px 0}.holiday-heading h2 em{font-style:normal;color:var(--hot)}.holiday-heading p:last-child{color:#cbd0d9;font-size:.85rem}
+.holiday-scene{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(18px,4vw,48px);max-width:920px;margin:0 auto 28px;padding:20px;border:1px solid #ffffff1c;border-radius:14px;background:linear-gradient(120deg,#ffffff08,#0003)}
+.holiday-tree-stage{position:relative;min-height:310px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#d3b27620,transparent 60%)}
+.holiday-tree{position:relative;width:210px;height:275px;filter:drop-shadow(0 12px 24px #0009);animation:treeSway 5s ease-in-out infinite;transform-origin:50% 95%}
+.tree-star{position:absolute;top:0;left:calc(50% - 15px);z-index:5;color:#f8d98b;font-size:30px;text-shadow:0 0 10px #f8d98b,0 0 28px #d3b276;animation:starPulse 2s ease-in-out infinite alternate}
+.tree-layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #174d3b;filter:drop-shadow(0 5px 3px #0005)}
+.tree-layer.one{top:34px;--w:58px;--h:82px}.tree-layer.two{top:78px;--w:80px;--h:105px;border-bottom-color:#15513c}.tree-layer.three{top:128px;--w:103px;--h:116px;border-bottom-color:#103d32}
+.tree-trunk{position:absolute;bottom:0;left:calc(50% - 12px);width:24px;height:38px;background:linear-gradient(90deg,#4d2918,#9a6335,#4d2918)}
+.tree-ornament{position:absolute;z-index:4;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#e9a9a0 20%,#c52f4e 60%,#6d142a);box-shadow:0 0 13px #e04d6888;animation:ornamentGlow 2.8s ease-in-out infinite alternate}
+.tree-ornament.gold{background:radial-gradient(circle at 32% 28%,#fff6d6,#f1cf78 24%,#b78635 68%,#67451c);box-shadow:0 0 13px #d3b27688}.tree-ornament.o1{top:88px;left:91px}.tree-ornament.o2{top:132px;left:55px;animation-delay:.5s}.tree-ornament.o3{top:150px;left:135px;animation-delay:1s}.tree-ornament.o4{top:190px;left:80px;animation-delay:1.4s}.tree-ornament.o5{top:210px;left:145px;animation-delay:.8s}.tree-ornament.o6{top:112px;left:145px;animation-delay:1.8s}
+.tree-gift{position:absolute;bottom:12px;width:54px;height:39px;border:1px solid #f0d18c;background:linear-gradient(135deg,#a51f39,#6d142a);box-shadow:0 7px 14px #0008}.tree-gift:before{content:"";position:absolute;left:22px;top:0;bottom:0;width:8px;background:#e2bd70}.tree-gift:after{content:"";position:absolute;left:15px;top:-9px;width:22px;height:10px;border:4px solid #e2bd70;border-bottom:0;border-radius:15px 15px 0 0}.tree-gift.g1{left:12px;transform:rotate(-5deg)}.tree-gift.g2{right:10px;bottom:7px;transform:rotate(5deg);background:linear-gradient(135deg,#174d3b,#0b3027);border-color:#d3b276}
+.holiday-skyline{position:absolute;bottom:0;left:0;width:100%;height:70px;opacity:.6;pointer-events:none}
+.host-note{padding:clamp(20px,3vw,32px);border-left:3px solid var(--gold);background:#080a10a8}.host-note .eyebrow{margin:0 0 8px}.host-note h3{font:800 clamp(1.6rem,3vw,2.2rem)/1 "Barlow Condensed";text-transform:uppercase;margin:0 0 12px}.host-note p{color:#d6dae1;font-size:.84rem;line-height:1.8;margin:0}.host-signature{display:block;margin-top:14px;color:var(--gold);font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.greeting-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.greeting-card{min-height:132px;padding:18px 16px;text-align:left;border:1px solid #ffffff24;border-radius:10px;background:linear-gradient(145deg,#ffffff0d,#ffffff04);color:var(--white);cursor:pointer;transition:transform .25s,border-color .25s,background .25s}.greeting-card:hover,.greeting-card[aria-expanded=true]{transform:translateY(-3px);border-color:#d3b276a8;background:linear-gradient(145deg,#d3b27618,#ffffff05)}.greeting-card:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.greeting-card .card-icon{display:block;color:var(--gold);font-size:1.35rem;margin-bottom:10px}.greeting-card strong{display:block;font:800 1.25rem "Barlow Condensed";text-transform:uppercase}.greeting-card small{display:block;color:#aeb5bf;font-size:.68rem;margin-top:4px}.greeting-message{display:none;margin-top:12px;padding:16px 18px;border:1px solid #d3b27655;border-radius:9px;background:#07090dcc;color:#e4e6eb;font-size:.82rem;line-height:1.75}.greeting-message.show{display:block;animation:fadein .35s ease}.holiday-footer{text-align:center;color:#aeb5bf;font-size:.68rem;margin:22px 0 0;letter-spacing:.08em}.holiday-footer strong{color:var(--gold)}
+@keyframes treeSway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}@keyframes starPulse{from{transform:scale(.9);filter:brightness(.9)}to{transform:scale(1.15);filter:brightness(1.4)}}@keyframes ornamentGlow{from{filter:brightness(.9)}to{filter:brightness(1.4);box-shadow:0 0 18px currentColor}}@keyframes holidayDrift{from{background-position:0 0,34px 48px}to{background-position:0 160px,34px 208px}}
+@media(max-width:680px){.holiday-scene{grid-template-columns:1fr;padding:14px}.holiday-tree-stage{min-height:275px}.host-note{padding:20px}.greeting-cards{grid-template-columns:1fr}.greeting-card{min-height:0;display:grid;grid-template-columns:34px 1fr;align-items:center;column-gap:12px}.greeting-card .card-icon{grid-row:span 2;margin:0}.greeting-card small{margin-top:2px}}
+@media(prefers-reduced-motion:reduce){.holiday-wonderland:before,.holiday-tree,.tree-star,.tree-ornament{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -155,6 +177,39 @@ main{display:block;min-height:0;padding:clamp(28px,4vw,54px) 20px 30px;backgroun
 </div>
 <div class="christmas-tools"><button id="snowToggle" type="button" aria-pressed="true">❄ Snowfall: on</button><span class="christmas-kicker">Sending holiday cheer across the 253</span></div>
 <p class="christmas-signoff">With gratitude · Tacoma Nights</p>
+</section>
+
+
+<section class="holiday-wonderland" aria-labelledby="holidayWonderlandTitle">
+  <div class="holiday-heading">
+    <p class="eyebrow">A little Christmas magic from the 253</p>
+    <h2 id="holidayWonderlandTitle">WELCOME TO OUR <em>HOLIDAY WONDERLAND.</em></h2>
+    <p>Take a moment, enjoy the lights, and open a little holiday cheer from Tacoma Nights.</p>
+  </div>
+  <div class="holiday-scene">
+    <div class="holiday-tree-stage" role="img" aria-label="Animated evergreen Christmas tree with glowing red and gold ornaments, a shining star and presents">
+      <div class="holiday-tree" aria-hidden="true">
+        <span class="tree-star">★</span><i class="tree-layer one"></i><i class="tree-layer two"></i><i class="tree-layer three"></i>
+        <i class="tree-ornament o1"></i><i class="tree-ornament gold o2"></i><i class="tree-ornament o3"></i><i class="tree-ornament gold o4"></i><i class="tree-ornament o5"></i><i class="tree-ornament gold o6"></i><i class="tree-trunk"></i><i class="tree-gift g1"></i><i class="tree-gift g2"></i>
+      </div>
+      <svg class="holiday-skyline" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V52h28V36h12v16h18V27h16v25h23V43h20V19h18v33h22V35h22v17h20V8h16v44h28V30h17v22h22V40h24v12h20V24h18v28h26V37h17v15h24V18h18v34h25V43h20v47Z" fill="#05090d"/><path d="M0 90H600" stroke="#d3b276" stroke-opacity=".45" stroke-width="2"/></svg>
+    </div>
+    <div class="host-note">
+      <p class="eyebrow">A Christmas message from your host</p>
+      <h3>To our Tacoma Nights family,</h3>
+      <p>Christmas is a reminder that the best things we build are built together. Thank you for welcoming this community, sharing your perspectives, and making room for one another. Whether this season finds you surrounded by family, connecting with friends, or taking a quiet moment for yourself, I hope you feel appreciated and included. From my heart to yours, Merry Christmas—and thank you for being part of our story. I look forward to what we will create together in the year ahead.</p>
+      <span class="host-signature">— Jonathan · Host, Tacoma Nights</span>
+    </div>
+  </div>
+  <div class="greeting-cards" aria-label="Interactive Christmas greeting cards">
+    <button class="greeting-card" type="button" aria-expanded="false" aria-controls="holidayMessage1" data-holiday-card="1"><span class="card-icon" aria-hidden="true">✦</span><strong>A wish for joy</strong><small>Open your first holiday card</small></button>
+    <button class="greeting-card" type="button" aria-expanded="false" aria-controls="holidayMessage2" data-holiday-card="2"><span class="card-icon" aria-hidden="true">❄</span><strong>A wish for peace</strong><small>Open your second holiday card</small></button>
+    <button class="greeting-card" type="button" aria-expanded="false" aria-controls="holidayMessage3" data-holiday-card="3"><span class="card-icon" aria-hidden="true">♡</span><strong>A wish for community</strong><small>Open your third holiday card</small></button>
+  </div>
+  <div class="greeting-message" id="holidayMessage1" role="region" aria-live="polite">May your home be filled with laughter, your days with little surprises, and your season with memories that stay with you long after the lights come down. Merry Christmas!</div>
+  <div class="greeting-message" id="holidayMessage2" role="region" aria-live="polite">Wherever this season finds you, may you find a moment to breathe, a reason to hope, and the comfort of knowing that you matter. Wishing you peace this Christmas.</div>
+  <div class="greeting-message" id="holidayMessage3" role="region" aria-live="polite">Every voice adds something special to the 253. Thank you for helping make Tacoma Nights a place where people and stories belong. Here's to more connection in the year ahead!</div>
+  <p class="holiday-footer"><strong>ONE CITY. MANY STORIES. ONE COMMUNITY.</strong> · Merry Christmas from Tacoma Nights</p>
 </section>
 
 <section class="member-goal" aria-labelledby="memberGoalTitle">
@@ -209,6 +264,27 @@ main{display:block;min-height:0;padding:clamp(28px,4vw,54px) 20px 30px;backgroun
 <footer class="invite-footer"><div class="footer-brand">TACOMA NIGHTS<span>YOUR CITY · YOUR STORIES · YOUR WORLD</span></div><p>A community built around real people, local stories, and the many voices of Tacoma, Pierce County, and the South Sound.</p><div><a href="membership.html">Join free</a></div><small>Membership is always free. No fees, dues, or subscriptions.</small></footer>
 </div>
 </main>
+
+<script>
+(() => {
+  const cards = [...document.querySelectorAll("[data-holiday-card]")];
+  cards.forEach(card => card.addEventListener("click", () => {
+    const id = card.getAttribute("aria-controls");
+    const panel = document.getElementById(id);
+    const wasOpen = card.getAttribute("aria-expanded") === "true";
+    cards.forEach(other => {
+      other.setAttribute("aria-expanded", "false");
+      const otherPanel = document.getElementById(other.getAttribute("aria-controls"));
+      if (otherPanel) otherPanel.classList.remove("show");
+    });
+    if (!wasOpen && panel) {
+      card.setAttribute("aria-expanded", "true");
+      panel.classList.add("show");
+    }
+  }));
+})();
+</script>
+
 <script>
 (() => {
   const canvas=document.getElementById("christmasSnow");
