@@ -1623,7 +1623,7 @@ $("record-form").addEventListener("submit",async e=>{
  if(kind==="communityProfiles")payload.interests=String(payload.interests||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,15);
  if(!id&&(kind==="shows"||kind==="segments"||kind==="episodes"||kind==="calendar"))payload.created_by=user.id;
  if(kind==="ticker"&&!id)payload.created_by=user.id;
- if(kind==="sections")payload.updated_by=user.id;
+ if(kind==="sections"){payload.updated_by=user.id;if(payload.annual_schedule_enabled){const validMMDD=v=>typeof v==="string"&&/^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$/.test(v);if(!validMMDD(payload.annual_start_mmdd)||!validMMDD(payload.annual_end_mmdd)){msg("modal-status","Automatic scheduling needs both dates in MM-DD format (for example, 12-26).");return;}if(!payload.annual_timezone)payload.annual_timezone="America/Los_Angeles";}}
  if(kind==="newsroom"){payload.updated_by=user.id;if(!id)payload.created_by=user.id;if(payload.status==="published"&&!payload.published_at)payload.published_at=new Date().toISOString();}
  if(kind==="approvals"){payload.submitted_by=user.id;}
  $("modal-save").disabled=true;msg("modal-status","Saving…");
