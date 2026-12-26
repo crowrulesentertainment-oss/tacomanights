@@ -28,6 +28,38 @@
 .submission-preview a{display:inline-block;margin:8px 0;color:inherit}
 @media(max-width:640px){.media-actions .btn{width:100%}}
 </style>
+<style id="remote-portal-upgrade">
+:root{--portal-glow:rgba(227,74,96,.22)}
+body{background:radial-gradient(ellipse at 82% 5%,rgba(189,38,59,.13),transparent 34%),#08090d}
+.topbar{border-bottom-color:rgba(215,182,108,.22)}
+.brand{letter-spacing:.075em}
+.hero{min-height:410px;background-image:linear-gradient(90deg,#08090df7 0%,#08090ddc 44%,#08090d45 100%),linear-gradient(0deg,#08090d 0%,transparent 48%),url("https://images.pexels.com/photos/35759714/pexels-photo-35759714/free-photo-of-majestic-view-of-mount-rainier-across-puget-sound.jpeg?auto=compress&dpr=1&h=1200&w=2200");background-position:center 48%;border-bottom:1px solid rgba(215,182,108,.24)}
+.hero-inner{max-width:900px}
+.hero h1{text-shadow:0 12px 42px #000}
+.hero-stamp{border-color:rgba(215,182,108,.42);box-shadow:0 10px 35px #0006}
+main.wrap{padding-top:44px}
+.panel,.metric-group,.assignment,.upload-card,.help-card{box-shadow:0 18px 55px rgba(0,0,0,.22)}
+.metric-group{background:linear-gradient(135deg,rgba(24,24,33,.96),rgba(10,11,16,.96));border-color:rgba(215,182,108,.18)}
+.stat{background:linear-gradient(145deg,#191a23,#101117);border-color:rgba(255,255,255,.1)}
+.stat strong{font-size:2.65rem}
+.tabs{position:sticky;top:76px;z-index:10;padding:12px 0;background:rgba(8,9,13,.92);backdrop-filter:blur(16px)}
+.tab{transition:background .2s,border-color .2s,transform .2s}
+.tab:hover{border-color:rgba(215,182,108,.55);transform:translateY(-1px)}
+.section-panel.active{animation:portalIn .28s ease both}
+@keyframes portalIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#panel-admin-downloads>p{max-width:760px}
+#panel-admin-downloads>.panel{border-color:rgba(215,182,108,.3);background:linear-gradient(135deg,#1c171b,#101117)}
+#admin-download-list .upload-card{position:relative;overflow:hidden;border-color:rgba(255,255,255,.12);background:linear-gradient(145deg,#191a22,#101117);transition:border-color .2s,transform .2s}
+#admin-download-list .upload-card:hover{border-color:rgba(215,182,108,.48);transform:translateY(-2px)}
+#admin-download-list .upload-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--red2),var(--gold));opacity:.8}
+#admin-download-list .media-actions{padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+#admin-download-list .media-actions .btn{min-width:145px}
+#admin-download-list .upload-link{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(131,201,155,.35);border-radius:7px;background:rgba(38,103,62,.13);color:#a8e4b9}
+#admin-download-list .status.success,#submission-list .status.success{color:var(--green)}
+#admin-download-search{flex:1;min-width:min(100%,280px)}
+@media(max-width:760px){.tabs{top:64px}.hero{min-height:350px}.hero-inner{padding:54px 0}.nav-right{gap:10px}.nav-right a{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="../../preview/index.html">TACOMA <b>NIGHTS</b><small>REMOTE PRODUCTION PORTAL</small></a><div class="nav-right"><a href="../../preview/index.html">PUBLIC SITE ↗</a><a href="../mission-control/">MISSION CONTROL</a><button id="signout" class="hidden">SIGN OUT ↗</button></div></div></header>
@@ -392,6 +424,24 @@ $("year").textContent=new Date().getFullYear();
  history.replaceState(null,document.title,location.pathname+location.search);
 })();
 
+async function startMediaDownload(item,note){
+ const result=await mediaRequest("create-download",{upload_id:item.id});
+ if(!result?.signedUrl)throw new Error("The secure download URL was not returned.");
+ const response=await fetch(result.signedUrl,{mode:"cors",credentials:"omit"});
+ if(!response.ok)throw new Error("The media server returned HTTP "+response.status+".");
+ const blob=await response.blob();
+ if(!blob.size)throw new Error("The downloaded file was empty.");
+ const objectUrl=URL.createObjectURL(blob);
+ const anchor=document.createElement("a");
+ anchor.href=objectUrl;
+ anchor.download=item.original_filename||item.title||"tacoma-nights-submission";
+ anchor.style.display="none";
+ document.body.appendChild(anchor);
+ anchor.click();
+ anchor.remove();
+ setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+ if(note){note.textContent="Download started · "+(item.original_filename||"your file")+" · secure link expires in 15 minutes.";note.classList.add("success");}
+}
 function setStatus(id,message,type=""){const el=$(id);el.textContent=message||"";el.className="status"+(type?" "+type:"");}
 function show(id){$(id).classList.remove("hidden")}function hide(id){$(id).classList.add("hidden")}
 function safe(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
@@ -557,10 +607,11 @@ async function renderUploads(){
    catch(error){b.disabled=false;b.textContent="DELETE MY SUBMISSION";setStatus("submission-status","Could not delete your submission: "+friendlyError(error),"error");}
   }));
   box.querySelectorAll("[data-download]").forEach(b=>b.addEventListener("click",async()=>{
-  const x=uploads.find(v=>v.id===b.dataset.download);if(!x)return;b.disabled=true;b.textContent="PREPARING DOWNLOAD…";
+  const x=uploads.find(v=>v.id===b.dataset.download);if(!x)return;
+  b.disabled=true;b.textContent="STARTING DOWNLOAD…";
   const note=$("download-"+x.id);
-  try{const r=await mediaRequest("create-download",{upload_id:x.id});const a=document.createElement("a");a.href=r.signedUrl;a.target="_blank";a.rel="noopener";a.download=x.original_filename||"tacoma-nights-submission";a.textContent="Open secure download (link expires in 15 minutes)";a.className="upload-link";note.replaceChildren(a);}
-  catch(error){note.textContent="Could not create a download link: "+friendlyError(error);}
+  try{await startMediaDownload(x,note);}
+  catch(error){note.textContent="Download could not start: "+friendlyError(error);}
   finally{b.disabled=false;b.textContent="DOWNLOAD FILE ↗";}
  }));
 }
@@ -601,10 +652,11 @@ function renderAdminDownloads(){
   finally{b.disabled=false;b.textContent="PREVIEW FILE";}
  }));
  box.querySelectorAll("[data-admin-download]").forEach(b=>b.addEventListener("click",async()=>{
-  const x=adminUploads.find(v=>v.id===b.dataset.adminDownload);if(!x)return;b.disabled=true;b.textContent="PREPARING DOWNLOAD…";
+  const x=adminUploads.find(v=>v.id===b.dataset.adminDownload);if(!x)return;
+  b.disabled=true;b.textContent="STARTING DOWNLOAD…";
   const note=$("admin-download-note-"+x.id);
-  try{const r=await mediaRequest("create-download",{upload_id:x.id});const a=document.createElement("a");a.href=r.signedUrl;a.target="_blank";a.rel="noopener";a.download=x.original_filename||"tacoma-nights-submission";a.textContent="Open secure download · expires in 15 minutes";a.className="upload-link";note.replaceChildren(a);}
-  catch(error){note.textContent="Could not create download link: "+friendlyError(error);}
+  try{await startMediaDownload(x,note);}
+  catch(error){note.textContent="Download could not start: "+friendlyError(error);}
   finally{b.disabled=false;b.textContent="DOWNLOAD FILE ↗";}
  }));
 }
