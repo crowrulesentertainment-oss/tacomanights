@@ -1,0 +1,24 @@
+-- Tacoma Nights annual seasonal homepage library.
+-- All templates start disabled; edit and enable each one from Mission Control.
+alter table public.tn_homepage_sections
+  drop constraint if exists tn_homepage_sections_layout_check;
+alter table public.tn_homepage_sections
+  add constraint tn_homepage_sections_layout_check
+  check (layout in ('standard','wide','cards','feature','banner','split','grid','holiday'));
+
+insert into public.tn_homepage_sections
+  (section_key,title,eyebrow,description,body,layout,sort_order,is_enabled)
+values
+('new-year-greeting','Happy New Year, Tacoma!','A NEW YEAR · A NEW CHAPTER · THE 253','Here is to fresh starts, shared stories and the people who make our community shine.','As a new year begins, we celebrate every neighbor, creator, volunteer, family and friend who makes Tacoma stronger. Thank you for being part of our story. May the year ahead bring new possibilities, meaningful connections and plenty of reasons to come together. YOUR CITY · YOUR STORIES · YOUR WORLD.','holiday',16,false),
+('valentines-greeting','Love Looks Good on Tacoma','A LITTLE MORE KINDNESS · A LITTLE MORE CONNECTION','Celebrate the people, places and small acts of kindness that make our community feel like home.','This season is a reminder that love shows up in many ways: friendship, family, neighbors helping neighbors, and the everyday kindness that brings people together. Send someone a little appreciation today. YOUR CITY · YOUR STORIES · YOUR WORLD.','holiday',17,false),
+('spring-greeting','A Fresh Season in the 253','SPRINGTIME IN TACOMA · NEW SEASON, NEW STORIES','Longer days bring fresh energy, new beginnings and more chances to connect across our community.','Here is to brighter days, neighborhood discoveries and the people who make the South Sound such a special place to call home. Get outside, support local and make room for a new story. YOUR CITY · YOUR STORIES · YOUR WORLD.','holiday',18,false),
+('memorial-day-greeting','Remembering and Honoring','MEMORIAL DAY · WITH GRATITUDE AND REMEMBRANCE','Today we pause to remember the service members who gave their lives in service to our country.','We honor their memory and recognize the families and communities who carry their legacy. May this day be marked with reflection, gratitude and care for one another.','holiday',19,false),
+('summer-greeting','Summer Starts Here, Tacoma','SUMMER IN THE 253 · YOUR CITY, YOUR SEASON','Make room for local adventures, community gatherings and the stories waiting just around the corner.','From waterfront days to neighborhood events, summer is a chance to explore, reconnect and celebrate everything that makes Tacoma and the South Sound unique. Support local, look out for one another and enjoy the season. YOUR CITY · YOUR STORIES · YOUR WORLD.','holiday',20,false),
+('independence-day-greeting','Celebrate the Fourth, Tacoma!','JULY 4 · COMMUNITY · SUMMER · CELEBRATION','Wishing our neighbors a safe, joyful Independence Day filled with community and connection.','As we mark the holiday, we celebrate the people and communities that make this country home. Please look out for neighbors, pets and one another, and follow local safety guidance during celebrations.','holiday',21,false),
+('back-to-school-greeting','A New School Year Begins','BACK TO SCHOOL · ROOTED IN THE 253','Cheering on students, families, educators and school staff as a new year of learning begins.','To every student starting a new chapter, every family preparing for the year ahead, and every educator showing up for our community: we are cheering you on. Here is to curiosity, confidence, new friendships and a successful school year.','holiday',22,false),
+('halloween-greeting','A Spooktacular Tacoma Night','HALLOWEEN IN THE 253 · HAVE FUN, STAY SAFE','Wishing Tacoma families and neighbors a fun-filled Halloween with plenty of treats and community spirit.','Enjoy the costumes, creativity and neighborhood traditions. Keep an eye out for little ones, use safe routes and look out for neighbors as everyone enjoys the evening. YOUR CITY · YOUR STORIES · YOUR WORLD.','holiday',23,false),
+('thanksgiving-greeting','Grateful for Our Tacoma Community','THANKSGIVING · GRATITUDE IN THE 253','Today we are grateful for the neighbors, creators, volunteers and local organizations who make our community stronger.','Thank you for sharing your stories, welcoming new voices and showing up for one another. However you spend today, we hope it brings connection, comfort and a moment to appreciate the people around you. YOUR CITY · YOUR STORIES · YOUR WORLD.','holiday',24,false)
+on conflict (section_key) do update set
+ title=excluded.title, eyebrow=excluded.eyebrow, description=excluded.description,
+ body=excluded.body, layout=excluded.layout, sort_order=excluded.sort_order,
+ is_enabled=false, updated_at=now();
