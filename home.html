@@ -743,52 +743,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .segment-card .fan-action-status{display:block;margin-top:10px;color:#b8d8c0;font-size:.68rem;font-weight:800;line-height:1.4}
 @media(max-width:560px){.segment-fan-count{margin-top:9px}}
 
-/* Christmas 2026 homepage celebration */
-.christmas-greeting{position:relative;isolation:isolate;overflow:hidden;padding:clamp(34px,5vw,62px) 0;background:radial-gradient(ellipse at 15% 50%,#a51f3938,transparent 42%),radial-gradient(ellipse at 85% 20%,#d3b27620,transparent 38%),linear-gradient(115deg,#10151e,#171018 52%,#0c1418);border-bottom:1px solid #d3b27675}
-.christmas-greeting:before,.christmas-greeting:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
-.christmas-greeting:before{background:linear-gradient(90deg,transparent,#ffffff08,transparent);transform:translateX(-100%);animation:christmas-shimmer 8s ease-in-out infinite}
-.christmas-greeting:after{background:radial-gradient(circle at 8% 18%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 82% 30%,#d3b276aa 0 1px,transparent 2px),radial-gradient(circle at 66% 78%,#fff9 0 1px,transparent 2px);background-size:170px 130px,230px 170px,190px 150px;opacity:.55;animation:christmas-twinkle 4s ease-in-out infinite alternate}
-.christmas-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}
-.christmas-copy{max-width:850px}
-.christmas-kicker{display:flex;align-items:center;gap:10px;color:#e7c98e;font-size:.67rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
-.christmas-kicker:before,.christmas-kicker:after{content:"";width:26px;height:1px;background:#d3b276}
-.christmas-greeting h2{margin:12px 0 9px;font:900 clamp(3.1rem,7vw,6rem)/.85 "Barlow Condensed",sans-serif;letter-spacing:-.02em;text-transform:uppercase}
-.christmas-greeting h2 span{color:#e4b96e;text-shadow:0 0 28px #d3b27635}
-.christmas-greeting p{max-width:720px;margin:0;color:#e1e4e9;font-size:clamp(.88rem,1.4vw,1rem);line-height:1.75}
-.christmas-signoff{margin-top:13px!important;color:#e6c88f!important;font-size:.68rem!important;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
-.christmas-ornament{flex:0 0 auto;width:116px;height:116px;display:grid;place-items:center;border:1px solid #d3b27680;border-radius:50%;background:radial-gradient(circle,#d3b27622,#a51f3918 65%,transparent 67%);color:#f0d49c;font-size:3.2rem;box-shadow:0 0 45px #d3b27618,inset 0 0 28px #d3b27612;animation:christmas-glow 3.5s ease-in-out infinite alternate}
-.christmas-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
-.christmas-flake{position:absolute;top:-18px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:var(--alpha);filter:drop-shadow(0 0 4px #fff9);animation:christmas-fall var(--duration) linear var(--delay) infinite}
-.christmas-dismiss{position:absolute;right:18px;top:15px;border:1px solid #ffffff50;background:#08090d88;color:#fff;padding:6px 10px;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.christmas-dismiss:hover{border-color:var(--gold);color:var(--gold)}
-@keyframes christmas-fall{to{transform:translate3d(var(--drift),110vh,0)}}
-@keyframes christmas-shimmer{50%,100%{transform:translateX(100%)}}
-@keyframes christmas-twinkle{from{opacity:.22}to{opacity:.72}}
-@keyframes christmas-glow{from{transform:rotate(-5deg) scale(.97);box-shadow:0 0 25px #d3b27618}to{transform:rotate(5deg) scale(1.03);box-shadow:0 0 55px #d3b27635}}
-@media(max-width:680px){.christmas-inner{align-items:flex-start}.christmas-ornament{width:68px;height:68px;font-size:2rem;margin-top:10px}.christmas-greeting{padding:38px 0 34px}.christmas-greeting h2{font-size:clamp(2.7rem,12vw,4.3rem)}.christmas-dismiss{right:10px;top:8px}.christmas-copy{padding-top:13px}}
-@media(prefers-reduced-motion:reduce){.christmas-greeting:before,.christmas-greeting:after,.christmas-ornament,.christmas-flake{animation:none!important}.christmas-flake{display:none}}
-
-
-/* Expanded Christmas message presentation */
-.christmas-copy{max-width:900px}
-.christmas-edition{margin:10px 0 0!important;color:#c6a96f!important;font-size:.59rem!important;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
-.christmas-greeting h2{max-width:900px;font-size:clamp(3.4rem,7.5vw,6.6rem);line-height:.82;margin:15px 0 17px}
-.christmas-greeting h2 span{display:block}
-.christmas-greeting .christmas-lead{max-width:800px;margin:0 0 16px;color:#f5e8ce;font:600 clamp(1.05rem,1.9vw,1.42rem)/1.5 "DM Sans",sans-serif}
-.christmas-greeting .christmas-copy>p:not(.christmas-edition):not(.christmas-lead):not(.christmas-signoff){max-width:820px;margin:12px 0;color:#d5dbe3;font-size:.88rem;line-height:1.8}
-.christmas-greeting .christmas-copy strong{color:#f2d59b}
-.christmas-wish{max-width:760px;margin:19px 0 15px;padding:13px 17px;border-left:2px solid #d3b276;background:linear-gradient(90deg,#d3b27616,transparent);color:#f0d9ad;font-size:.9rem;font-style:italic;letter-spacing:.015em}
-.christmas-wish span{padding-right:7px;color:#e7b96d;font-size:1.4rem}
-.christmas-greeting .christmas-signoff{margin:15px 0 0!important;color:#e6c88f!important;font-size:.68rem!important;line-height:1.8;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
-.christmas-greeting .christmas-signoff strong{font-size:.82rem;color:#fff}
-.christmas-tagline{margin-top:14px;color:#aeb8c5;font-size:.55rem;font-weight:900;letter-spacing:.2em}
-.christmas-tagline i{padding:0 5px;color:#d3b276;font-style:normal}
-.christmas-ornament{position:relative;width:142px;height:142px;border-radius:50%;border:1px solid #d3b276a6;background:radial-gradient(circle at 35% 30%,#fff4,transparent 18%),radial-gradient(circle,#d3b27632,#a51f3922 58%,#0a1018 70%);box-shadow:0 0 0 8px #d3b2760b,0 0 55px #d3b27625,inset 0 0 30px #d3b27622}
-.christmas-ornament:before,.christmas-ornament:after{content:"";position:absolute;inset:10px;border:1px solid #d3b27645;border-radius:50%;transform:rotate(45deg) scaleX(.55)}
-.christmas-ornament:after{transform:rotate(-45deg) scaleX(.55)}
-.christmas-ornament span{font-size:3.8rem;text-shadow:0 0 24px #f0d49caa}
-.christmas-ornament small{position:absolute;bottom:25px;font-size:.55rem;font-weight:900;letter-spacing:.25em}
-@media(max-width:680px){.christmas-inner{gap:12px}.christmas-ornament{width:58px;height:58px;min-width:58px;font-size:1.3rem}.christmas-ornament span{font-size:1.8rem}.christmas-ornament small{bottom:7px;font-size:.4rem}.christmas-greeting .christmas-lead{font-size:1rem}.christmas-greeting .christmas-copy>p:not(.christmas-edition):not(.christmas-lead):not(.christmas-signoff){font-size:.8rem;line-height:1.7}.christmas-wish{font-size:.78rem;padding:10px 12px}.christmas-edition{font-size:.49rem!important;letter-spacing:.1em}.christmas-tagline{font-size:.47rem;letter-spacing:.12em}}
+.christmas-ornament{width:58px;height:58px;min-width:58px;font-size:1.3rem}.christmas-ornament span{font-size:1.8rem}.christmas-ornament small{bottom:7px;font-size:.4rem}.christmas-greeting .christmas-lead{font-size:1rem}.christmas-greeting .christmas-copy>p:not(.christmas-edition):not(.christmas-lead):not(.christmas-signoff){font-size:.8rem;line-height:1.7}.christmas-wish{font-size:.78rem;padding:10px 12px}.christmas-edition{font-size:.49rem!important;letter-spacing:.1em}.christmas-tagline{font-size:.47rem;letter-spacing:.12em}}
 
 </style>
 </head>
@@ -1531,24 +1486,6 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
 </div>
 </header>
 
-<section class="christmas-greeting" id="christmasGreeting" aria-labelledby="christmasTitle">
-  <div class="christmas-snow" id="christmasSnow" aria-hidden="true"></div>
-  <button class="christmas-dismiss" id="christmasDismiss" type="button" aria-label="Dismiss Christmas greeting">Dismiss ×</button>
-  <div class="wrap christmas-inner">
-    <div class="christmas-copy">
-      <div class="christmas-kicker"><span aria-hidden="true">✦</span> A holiday message from the heart of the 253 <span aria-hidden="true">✦</span></div>
-      <p class="christmas-edition">DECEMBER 24, 2026 &nbsp;·&nbsp; TACOMA, WASHINGTON</p>
-      <h2 id="christmasTitle">Merry <span>Christmas, Tacoma!</span></h2>
-      <p class="christmas-lead">May the lights shine a little brighter, the laughter last a little longer, and the people who matter most be close.</p>
-      <p>To our neighbors across Tacoma, Pierce County and the South Sound — thank you for welcoming us into your community. To every viewer, creator, guest, volunteer, family and friend who has shared a story, offered encouragement or simply tuned in: <strong>you are part of what makes Tacoma Nights special.</strong></p>
-      <p>However you celebrate, we hope this season brings you peace, comfort, renewed hope and a reminder that even the smallest acts of kindness can make a lasting difference. May the year ahead bring new stories to tell, new connections to make and more reasons to come together.</p>
-      <div class="christmas-wish"><span aria-hidden="true">❝</span> One community. Many voices. A little more light for everyone.</div>
-      <p class="christmas-signoff">With gratitude and warmest wishes,<br><strong>Your Tacoma Nights family</strong></p>
-      <div class="christmas-tagline">YOUR CITY <i>·</i> YOUR STORIES <i>·</i> YOUR WORLD.</div>
-    </div>
-    <div class="christmas-ornament" aria-hidden="true"><span>✦</span><small>253</small></div>
-  </div>
-</section>
 
 
 
@@ -1907,7 +1844,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();roo
 <script src="assets/js/global-nav.js?v=20261222-1" defer></script>
 
 <script>
-(()=>{const section=document.getElementById('christmasGreeting');if(!section)return;const snow=document.getElementById('christmasSnow');const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(snow&&!reduced){const count=window.innerWidth<600?22:48;const frag=document.createDocumentFragment();for(let i=0;i<count;i++){const f=document.createElement('i');f.className='christmas-flake';f.style.setProperty('--x',((i*37)%100)+'%');f.style.setProperty('--size',(2+(i%4)*1.2)+'px');f.style.setProperty('--alpha',(.25+(i%6)*.11).toFixed(2));f.style.setProperty('--duration',(9+(i%11)*1.3)+'s');f.style.setProperty('--delay',(-((i*7)%22))+'s');f.style.setProperty('--drift',(((i*13)%90)-45)+'px');frag.appendChild(f)}snow.appendChild(frag)}const close=document.getElementById('christmasDismiss');if(close)close.addEventListener('click',()=>{section.remove()})})();
 </script>
 
 </body></html>
