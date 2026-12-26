@@ -107,6 +107,23 @@
     partners: { id: "partners", title: ".partner-band h2", description: ".partner-band .wrap>p:not(.eyebrow)", eyebrow: ".partner-band .eyebrow" }
   };
   const addCustomSection = item => {
+    if (item.layout === "holiday") {
+      const section = document.createElement("section");
+      section.id = item.section_key;
+      section.className = "content managed-custom-section managed-holiday-section";
+      section.dataset.homeSection = item.section_key;
+      const style = document.createElement("style");
+      style.textContent = ".managed-holiday-section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(38px,5vw,68px) 0;background:radial-gradient(ellipse at 15% 50%,#a51f3938,transparent 42%),radial-gradient(ellipse at 85% 20%,#d3b27620,transparent 38%),linear-gradient(115deg,#10151e,#171018 52%,#0c1418);border-block:1px solid #d3b27675}.managed-holiday-section:before{content:'✦  ✧  ✦';position:absolute;right:5%;top:12%;color:#d3b27655;font-size:clamp(2rem,7vw,5rem);letter-spacing:.35em;pointer-events:none}.managed-holiday-inner{width:min(1120px,calc(100% - 48px));margin:auto;position:relative}.managed-holiday-section .eyebrow{color:#e7c98e}.managed-holiday-section h2{max-width:900px;margin:15px 0 17px;font:900 clamp(3.2rem,7vw,6.2rem)/.86 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}.managed-holiday-section .holiday-description{max-width:800px;color:#f5e8ce;font-size:clamp(1.05rem,1.9vw,1.4rem);line-height:1.55}.managed-holiday-section .holiday-body{max-width:820px;color:#d5dbe3;line-height:1.85;white-space:pre-line}.managed-holiday-section .holiday-ornament{position:absolute;right:0;top:50%;transform:translateY(-50%);width:116px;height:116px;display:grid;place-items:center;border:1px solid #d3b27680;border-radius:50%;background:radial-gradient(circle,#d3b27622,#a51f3918 65%,transparent 67%);color:#f0d49c;font-size:3rem;box-shadow:0 0 45px #d3b27618,inset 0 0 28px #d3b27612}@media(max-width:680px){.managed-holiday-section .holiday-ornament{display:none}.managed-holiday-inner{width:calc(100% - 32px)}}";
+      const wrap = document.createElement("div"); wrap.className = "managed-holiday-inner";
+      if (item.eyebrow) { const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = item.eyebrow; wrap.append(eyebrow); }
+      const title = document.createElement("h2"); title.textContent = item.title; wrap.append(title);
+      if (item.description) { const desc = document.createElement("p"); desc.className = "holiday-description"; desc.textContent = item.description; wrap.append(desc); }
+      if (item.body) { const body = document.createElement("p"); body.className = "holiday-body"; body.textContent = item.body; wrap.append(body); }
+      const ornament = document.createElement("div"); ornament.className = "holiday-ornament"; ornament.setAttribute("aria-hidden","true"); ornament.textContent = "253"; wrap.append(ornament);
+      section.append(style,wrap);
+      return section;
+    }
+
     let section = document.getElementById(item.section_key);
     if (section) return section;
     section = document.createElement("section");
