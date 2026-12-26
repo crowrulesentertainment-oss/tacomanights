@@ -427,7 +427,9 @@ $("year").textContent=new Date().getFullYear();
 async function startMediaDownload(item,note){
  const result=await mediaRequest("create-download",{upload_id:item.id});
  if(!result?.signedUrl)throw new Error("The secure download URL was not returned.");
- const response=await fetch(result.signedUrl,{mode:"cors",credentials:"omit"});
+ const signedUrl=new URL(result.signedUrl);
+ signedUrl.searchParams.set("download",item.original_filename||item.title||"tacoma-nights-submission");
+ const response=await fetch(signedUrl.toString(),{mode:"cors",credentials:"omit"});
  if(!response.ok)throw new Error("The media server returned HTTP "+response.status+".");
  const blob=await response.blob();
  if(!blob.size)throw new Error("The downloaded file was empty.");
