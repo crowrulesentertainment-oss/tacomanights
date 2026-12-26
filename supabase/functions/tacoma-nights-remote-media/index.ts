@@ -67,18 +67,18 @@ Deno.serve(async(req:Request)=>{
   }
   if(action==="create-download"){
    const uploadId=String(body.upload_id||"");
-   const uploadRes=await sourceRequest("/rest/v1/tn_production_uploads?id=eq."+encodeURIComponent(uploadId)+"&select=id,uploader_id,storage_path",token);
+   const uploadRes=await sourceRequest("/rest/v1/tn_production_uploads?id=eq."+encodeURIComponent(uploadId)+"&select=id,uploader_id,storage_path,original_filename",token);
    if(!uploadRes.ok)return json({error:"Could not verify submission access."},403);
    const rows=await uploadRes.json();if(!rows?.length)return json({error:"Submission not found or access denied."},404);
    const row=rows[0];
    if(row.uploader_id!==user.id&&!["producer","admin"].includes(role))return json({error:"You cannot access this submission."},403);
    if(String(row.storage_path||"").startsWith("public-inbox/")){
-    const signed=await media.storage.from(BUCKET).createSignedUrl(row.storage_path,900);
+    const signed=await media.storage.from(BUCKET).createSignedUrl(row.storage_path,900,{download:row.original_filename||true});
     if(signed.error)return json({error:signed.error.message},502);
     return json({signedUrl:signed.data.signedUrl,expiresIn:900,storage:"crowrules"});
    }
    const sourceMedia=createClient(SOURCE_URL,SOURCE_ANON,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
-   const legacy=await sourceMedia.storage.from("tn-production-private").createSignedUrl(row.storage_path,900);
+   const legacy=await sourceMedia.storage.from("tn-production-private").createSignedUrl(row.storage_path,900,{download:row.original_filename||true});
    if(legacy.error)return json({error:legacy.error.message},502);
    return json({signedUrl:legacy.data.signedUrl,expiresIn:900,storage:"tacoma-nights-legacy"});
   }
