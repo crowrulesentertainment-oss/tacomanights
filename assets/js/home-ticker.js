@@ -268,7 +268,7 @@
         section.style.backgroundPosition = "center";
       }
       section.querySelectorAll(".managed-extra-copy").forEach(node => node.remove());
-      if (item.body) {
+      if (item.body && item.layout !== "holiday") {
         const extra = document.createElement("p");
         extra.className = "managed-extra-copy";
         extra.textContent = item.body;
