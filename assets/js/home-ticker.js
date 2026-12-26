@@ -119,6 +119,23 @@
         "back-to-school": { label:"BACK TO SCHOOL · 253", icon:"✎", effect:"confetti", tint:"#34506b", scene:"morning" },
         "halloween": { label:"HALLOWEEN IN THE 253", icon:"☾", effect:"embers", tint:"#56331f", scene:"twilight" },
         "thanksgiving": { label:"THANKSGIVING IN TACOMA", icon:"🍂", effect:"leaves", tint:"#704329", scene:"autumn" },
+        "mlk-day": { label:"SERVICE & COMMUNITY", icon:"✦", effect:"glow", tint:"#293f55", scene:"dawn" },
+        "black-history-month": { label:"BLACK HISTORY · THE 253", icon:"✦", effect:"glow", tint:"#563d27", scene:"golden" },
+        "womens-history-month": { label:"WOMEN SHAPING OUR COMMUNITY", icon:"✿", effect:"petals", tint:"#70405c", scene:"spring" },
+        "253-day": { label:"253 DAY · TACOMA", icon:"253", effect:"confetti", tint:"#8a4c2e", scene:"golden" },
+        "earth-day": { label:"EARTH DAY · SOUTH SOUND", icon:"✿", effect:"blossoms", tint:"#315a43", scene:"spring" },
+        "mothers-day": { label:"WITH LOVE & GRATITUDE", icon:"♥", effect:"petals", tint:"#74465b", scene:"sunset" },
+        "aapi-heritage-month": { label:"AAPI HERITAGE · MANY STORIES", icon:"✦", effect:"petals", tint:"#66503a", scene:"golden" },
+        "pride-month": { label:"BELONGING IN THE 253", icon:"✦", effect:"confetti", tint:"#68405e", scene:"golden" },
+        "juneteenth": { label:"FREEDOM · REFLECTION · PROGRESS", icon:"✦", effect:"embers", tint:"#633d28", scene:"golden" },
+        "fathers-day": { label:"CELEBRATING CARE & GUIDANCE", icon:"✦", effect:"glow", tint:"#35536c", scene:"summer" },
+        "labor-day": { label:"THE PEOPLE WHO KEEP TACOMA MOVING", icon:"✦", effect:"glow", tint:"#78532d", scene:"golden" },
+        "hispanic-heritage-month": { label:"HISPANIC HERITAGE · SOUTH SOUND", icon:"✿", effect:"confetti", tint:"#8a4c2e", scene:"golden" },
+        "indigenous-peoples-day": { label:"HONORING INDIGENOUS PEOPLES", icon:"✦", effect:"leaves", tint:"#3d5947", scene:"autumn" },
+        "small-business-saturday": { label:"SHOP LOCAL · SUPPORT THE 253", icon:"✦", effect:"confetti", tint:"#73502c", scene:"golden" },
+        "world-kindness-day": { label:"KINDNESS STARTS CLOSE TO HOME", icon:"♥", effect:"petals", tint:"#6a4852", scene:"golden" },
+        "veterans-day": { label:"WITH RESPECT & GRATITUDE", icon:"✦", effect:"glow", tint:"#34465c", scene:"dawn" },
+        "international-volunteer-day": { label:"CELEBRATING COMMUNITY SERVICE", icon:"✦", effect:"glow", tint:"#31594b", scene:"winter" },
         "christmas": { label:"CHRISTMAS IN THE 253", icon:"❄", effect:"snow", tint:"#203d51", scene:"winter" }
       };
       const theme = themes[season] || { label:"TACOMA · THROUGH EVERY SEASON", icon:"✦", effect:"glow", tint:"#263747", scene:"golden" };
