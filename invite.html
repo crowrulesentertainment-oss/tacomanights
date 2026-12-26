@@ -39,9 +39,42 @@ main{min-height:100svh;display:grid;place-items:center;padding:100px 18px 40px;b
 .member-goal-status.error{color:#ff9aa9}
 @media(max-width:640px){.member-goal{padding:24px 20px}.member-goal-grid{grid-template-columns:1fr;gap:20px}.member-goal-count{justify-self:start;min-width:145px}.member-goal-progress{margin-top:22px}.member-goal-stats{flex-direction:column}}
 
+
+/* New Year's Eve seasonal treatment — active for the Dec 26–Jan 3 celebration window */
+body.nye-season{background:#060910}
+body.nye-season:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(circle at 12% 18%,rgba(211,178,118,.20) 0 1px,transparent 2px),
+ radial-gradient(circle at 76% 12%,rgba(255,255,255,.22) 0 1px,transparent 2px),
+ radial-gradient(circle at 88% 42%,rgba(224,77,104,.22) 0 2px,transparent 3px),
+ radial-gradient(ellipse at 50% 0%,rgba(137,45,69,.28),transparent 54%),
+ radial-gradient(ellipse at 50% 100%,rgba(42,67,99,.25),transparent 58%),
+ #060910;background-size:180px 180px,230px 230px,270px 270px,auto,auto,auto;animation:nye-sky-glow 9s ease-in-out infinite alternate}
+body.nye-season:after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.22;background:
+ radial-gradient(circle at 18% 24%,transparent 0 34px,rgba(211,178,118,.24) 35px,transparent 37px),
+ radial-gradient(circle at 18% 24%,transparent 0 68px,rgba(224,77,104,.14) 69px,transparent 71px),
+ radial-gradient(circle at 82% 18%,transparent 0 27px,rgba(255,255,255,.22) 28px,transparent 30px),
+ radial-gradient(circle at 82% 18%,transparent 0 58px,rgba(211,178,118,.13) 59px,transparent 61px);
+ animation:nye-firework-pulse 5.5s ease-in-out infinite}
+body.nye-season main{background:radial-gradient(ellipse at 50% 0%,#76253b36,transparent 48%),radial-gradient(ellipse at 50% 100%,#1b35513d,transparent 50%),transparent}
+.nye-season .top{border-bottom-color:#d3b27645;background:linear-gradient(180deg,#05060bf2,#05060b70,transparent)}
+.nye-season .member-goal{border-color:#d3b27688;background:radial-gradient(ellipse at 88% 10%,#e04d6840,transparent 42%),radial-gradient(ellipse at 10% 100%,#d3b27618,transparent 48%),linear-gradient(120deg,#19131d,#0b111c 70%);box-shadow:0 22px 75px #000a,0 0 45px #d3b27612}
+.nye-season .intro .eyebrow:before{content:"✦  ";color:var(--hot)}
+.nye-season .intro .eyebrow:after{content:"  ✦";color:var(--gold)}
+.nye-season .player{border-color:#d3b27680;box-shadow:0 30px 100px #000b,0 0 42px #a51f3930}
+.nye-season .nye-feature{position:relative;border-color:#d3b27688;background:radial-gradient(ellipse at 85% 15%,#d3b27620,transparent 42%),linear-gradient(125deg,#21131d,#0b111c 68%);box-shadow:0 22px 75px #000a,0 0 48px #a51f3925}
+.nye-season .nye-feature:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff09 48%,transparent 68%);transform:translateX(-100%);animation:nye-card-sheen 9s ease-in-out infinite}
+.nye-season .nye-art{position:relative;background-image:linear-gradient(0deg,#08090df0,transparent 70%),linear-gradient(110deg,#07101b30,#a51f3940),url("https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=1600");background-position:center;background-size:cover}
+.nye-season .nye-copy h2 em{color:var(--gold)}
+.nye-season .nye-details span{border-left-color:var(--gold);background:linear-gradient(90deg,#d3b27612,#ffffff06)}
+.nye-season .join-button{background:linear-gradient(110deg,#8f1d38,#bd304c);border-color:#e5bd79;box-shadow:0 12px 40px #a51f3955,0 0 22px #d3b27620}
+@keyframes nye-sky-glow{from{filter:brightness(.88)}to{filter:brightness(1.13)}}
+@keyframes nye-firework-pulse{0%,100%{opacity:.12;transform:scale(.99)}50%{opacity:.34;transform:scale(1.015)}}
+@keyframes nye-card-sheen{0%,65%,100%{transform:translateX(-100%)}82%{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){body.nye-season:before,body.nye-season:after,.nye-season .nye-feature:after{animation:none!important}}
+
 </style>
 </head>
-<body>
+<body class="nye-season">
 <header class="top">
 <div class="brand" aria-label="Tacoma Nights">Tacoma Nights<small>Your City · Your Stories · Your World</small></div>
 <nav><a href="membership.html">Become a member</a></nav>
@@ -68,7 +101,7 @@ main{min-height:100svh;display:grid;place-items:center;padding:100px 18px 40px;b
 </section>
 
 <section class="intro">
-<p class="eyebrow">A personal invitation to the 253</p>
+<p class="eyebrow">NEW YEAR’S EVE SEASON · A PERSONAL INVITATION TO THE 253</p>
 <h1>YOU'RE NOT JUST <span>WELCOME.</span><br>YOU BELONG.</h1>
 <p>Take a moment. Experience the invitation. Then come be part of Tacoma Nights.</p>
 </section>
