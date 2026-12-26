@@ -21,6 +21,24 @@ main{min-height:100svh;display:grid;place-items:center;padding:100px 18px 40px;b
 .end-card{position:absolute;inset:0;z-index:6;display:none;place-items:center;text-align:center;padding:28px;background:linear-gradient(135deg,#08090deF,#10141be8);backdrop-filter:blur(8px)}.end-card.show{display:grid;animation:fadein .8s ease}.end-inner{max-width:690px}.end-inner .eyebrow{margin-bottom:10px}.end-inner h2{font:900 clamp(3.2rem,8vw,7.2rem)/.82 "Barlow Condensed";text-transform:uppercase;margin:0 0 18px}.end-inner h2 span{color:var(--gold)}.end-inner p{color:#d9dce2;max-width:550px;margin:0 auto 22px}.join-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 24px;background:var(--red);border:1px solid var(--hot);color:white;font-size:.68rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;box-shadow:0 12px 40px #a51f3955;transition:.2s}.join-button:hover{transform:translateY(-3px);background:#c12d49}.replay{display:block;margin:16px auto 0;border:0;background:none;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
 .under-player{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px;color:#9da5b1;font-size:.65rem}.under-player strong{color:var(--gold);letter-spacing:.1em}.nye-feature{display:grid;grid-template-columns:.9fr 1.1fr;margin:34px 0 0;border:1px solid #ffffff30;background:linear-gradient(125deg,#17121a,#0c1018 65%);box-shadow:0 22px 65px #0008;overflow:hidden}.nye-art{min-height:340px;display:flex;align-items:flex-end;padding:26px;background:linear-gradient(0deg,#08090de8,transparent 65%),url("https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover}.nye-art span{font-size:.62rem;font-weight:900;letter-spacing:.17em;color:#fff;text-shadow:0 2px 12px #000}.nye-copy{padding:clamp(24px,4vw,48px)}.nye-copy h2{font:900 clamp(2.7rem,5vw,4.8rem)/.86 "Barlow Condensed";margin:10px 0 16px}.nye-copy h2 em{font-style:normal;color:var(--hot)}.nye-copy>p:not(.eyebrow){color:#c7cbd3;font-size:.86rem;line-height:1.75}.nye-details{display:grid;gap:9px;margin:20px 0;color:#cdd1d8;font-size:.72rem}.nye-details span{padding:10px 12px;border-left:2px solid var(--red);background:#ffffff08}.nye-details b{color:var(--gold);letter-spacing:.08em;margin-right:8px}.nye-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}.nye-secondary{color:var(--gold);font-size:.66rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.nye-footnote{font-size:.64rem!important;color:#89919e!important;margin-top:18px}.note{text-align:center;color:#727b88;font-size:.62rem;margin:28px auto 0}.note a{color:var(--gold)}
 @keyframes fadein{from{opacity:0}to{opacity:1}}@media(max-width:640px){.top{padding:16px}.top nav{gap:12px;font-size:.58rem}.brand{font-size:1.2rem}.intro{margin-bottom:16px}.intro p{font-size:.78rem}.player{aspect-ratio:4/5;min-height:480px}.player:after{background:linear-gradient(90deg,#05060bc9,#05060b55),linear-gradient(0deg,#05060bf0,transparent 70%)}.scene-copy{top:44%;transform:translateY(-35%)}.scene-title{font-size:clamp(3.4rem,15vw,5.5rem)}.scene-line{font-size:.88rem}.scene-index{top:17px}.player-brand{bottom:100px}.controls{padding:18px 14px 14px}.control-row{gap:8px}.control-button{width:35px;height:35px}.play-label{font-size:.55rem}.audio-toggle{font-size:.52rem;padding:7px 8px}.under-player{align-items:flex-start;flex-direction:column;gap:5px}.nye-feature{grid-template-columns:1fr}.nye-art{min-height:220px}.nye-copy{padding:24px 20px}.nye-actions{align-items:flex-start;flex-direction:column;gap:14px}.end-inner h2{font-size:4rem}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Live community goal counter — evergreen Tacoma Nights styling */
+.member-goal{position:relative;isolation:isolate;overflow:hidden;margin:0 0 clamp(38px,5vw,64px);padding:clamp(24px,4vw,46px);border:1px solid #d3b27655;border-radius:14px;background:radial-gradient(ellipse at 88% 10%,#a51f3938,transparent 42%),linear-gradient(120deg,#17131a,#0c1018 70%);box-shadow:0 22px 65px #0008}
+.member-goal-grid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px}
+.member-goal h2{font:900 clamp(2.6rem,5vw,4.8rem)/.86 "Barlow Condensed";text-transform:uppercase;margin:10px 0 14px}
+.member-goal h2 em{font-style:normal;color:var(--hot)}
+.member-goal-copy{max-width:650px;color:#c7cbd3;font-size:.88rem;line-height:1.75;margin:0}
+.member-goal-count{text-align:center;min-width:180px;padding:20px 24px;border:1px solid #d3b27655;background:#07090dbb}
+.member-goal-count strong{display:block;font:900 clamp(3.8rem,7vw,5.8rem)/.85 "Barlow Condensed";color:var(--gold);font-variant-numeric:tabular-nums}
+.member-goal-count span{display:block;margin-top:9px;color:#d9dce2;font-size:.62rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.member-goal-progress{height:12px;margin:28px 0 10px;background:#ffffff1c;border:1px solid #ffffff20;overflow:hidden}
+.member-goal-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--red),var(--hot),var(--gold));box-shadow:0 0 18px #e04d6877;transition:width .7s ease}
+.member-goal-stats{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#aeb5c0;font-size:.68rem}
+.member-goal-stats strong{color:var(--white);font-variant-numeric:tabular-nums}
+.member-goal-status{min-height:1.2em;margin:14px 0 0;color:var(--gold);font-size:.62rem;letter-spacing:.08em}
+.member-goal-status.error{color:#ff9aa9}
+@media(max-width:640px){.member-goal{padding:24px 20px}.member-goal-grid{grid-template-columns:1fr;gap:20px}.member-goal-count{justify-self:start;min-width:145px}.member-goal-progress{margin-top:22px}.member-goal-stats{flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -30,6 +48,25 @@ main{min-height:100svh;display:grid;place-items:center;padding:100px 18px 40px;b
 </header>
 <main>
 <div class="wrap">
+
+<section class="member-goal" aria-labelledby="memberGoalTitle">
+  <div class="member-goal-grid">
+    <div>
+      <p class="eyebrow">OUR COMMUNITY. OUR 253.</p>
+      <h2 id="memberGoalTitle">100 MEMBERS.<br><em>ONE BIG 253 FAMILY.</em></h2>
+      <p class="member-goal-copy">We're building a community for the people, stories, and perspectives that make Tacoma and the South Sound what they are. Help us welcome 100 members by New Year's Eve. Every new voice makes this community stronger.</p>
+    </div>
+    <div class="member-goal-count" aria-label="Current member count"><strong id="memberGoalCount">—</strong><span>Members so far</span></div>
+  </div>
+  <div class="member-goal-progress" role="progressbar" aria-label="Progress toward 100 Tacoma Nights members" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="memberGoalProgress"><span id="memberGoalFill"></span></div>
+  <div class="member-goal-stats">
+    <span><strong id="memberGoalPercent">Loading</strong> of our 100-member goal</span>
+    <span><strong id="memberGoalRemaining">—</strong> more to reach 100</span>
+    <span>GOAL DATE · <strong>DECEMBER 31, 2026</strong></span>
+  </div>
+  <p class="member-goal-status" id="memberGoalStatus" role="status" aria-live="polite">Connecting to the live member count…</p>
+</section>
+
 <section class="intro">
 <p class="eyebrow">A personal invitation to the 253</p>
 <h1>YOU'RE NOT JUST <span>WELCOME.</span><br>YOU BELONG.</h1>
@@ -111,6 +148,56 @@ main{min-height:100svh;display:grid;place-items:center;padding:100px 18px 40px;b
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-client.js"></script>
+
+<script>
+(() => {
+  "use strict";
+  const goal = 100;
+  const $ = id => document.getElementById(id);
+  const countEl = $("memberGoalCount");
+  const fill = $("memberGoalFill");
+  const progress = $("memberGoalProgress");
+  const percentEl = $("memberGoalPercent");
+  const remainingEl = $("memberGoalRemaining");
+  const status = $("memberGoalStatus");
+  let lastCount = null;
+  async function refreshMemberGoal() {
+    const db = window.TACOMA_SUPABASE;
+    if (!db) {
+      status.textContent = "Live member count is temporarily unavailable. Please refresh in a moment.";
+      status.classList.add("error");
+      return;
+    }
+    try {
+      const { data, error } = await db.from("tn_public_member_goal").select("member_count").single();
+      if (error) throw error;
+      const count = Math.max(0, Number(data.member_count) || 0);
+      const pct = Math.min(100, count / goal * 100);
+      countEl.textContent = count.toLocaleString();
+      fill.style.width = pct + "%";
+      progress.setAttribute("aria-valuenow", String(Math.min(goal, count)));
+      percentEl.textContent = Math.floor(pct) + "%";
+      remainingEl.textContent = Math.max(0, goal - count).toLocaleString();
+      status.classList.remove("error");
+      status.textContent = count >= goal
+        ? "GOAL REACHED — THANK YOU, 253!"
+        : "LIVE MEMBER COUNT · AUTOMATICALLY REFRESHES AS OUR COMMUNITY GROWS";
+      lastCount = count;
+    } catch (error) {
+      console.error("Tacoma Nights member goal could not refresh:", error);
+      status.textContent = lastCount === null
+        ? "Live member count is temporarily unavailable. Please refresh in a moment."
+        : "Showing the latest available count. Automatic refresh will retry.";
+      status.classList.add("error");
+    }
+  }
+  refreshMemberGoal();
+  window.setInterval(refreshMemberGoal, 30000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshMemberGoal();
+  });
+})();
+</script>
 <script src="assets/js/invite-tracking.js"></script>
 </body>
 </html>
