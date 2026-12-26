@@ -746,6 +746,31 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .christmas-ornament{width:58px;height:58px;min-width:58px;font-size:1.3rem}.christmas-ornament span{font-size:1.8rem}.christmas-ornament small{bottom:7px;font-size:.4rem}.christmas-greeting .christmas-lead{font-size:1rem}.christmas-greeting .christmas-copy>p:not(.christmas-edition):not(.christmas-lead):not(.christmas-signoff){font-size:.8rem;line-height:1.7}.christmas-wish{font-size:.78rem;padding:10px 12px}.christmas-edition{font-size:.49rem!important;letter-spacing:.1em}.christmas-tagline{font-size:.47rem;letter-spacing:.12em}}
 
 </style>
+<style>
+/* SLIDE 1 — cinematic Tacoma opener; headline copy intentionally omitted. */
+#heroRotator>.slide-home:before{
+  background-image:url("https://upload.wikimedia.org/wikipedia/commons/7/7c/Tacoma_skyline_from_Thea_Foss_Waterway.jpg")!important;
+  background-position:center 48%!important;background-size:cover!important;
+  filter:saturate(.9) contrast(1.08)!important;transform:scale(1.035);
+}
+#heroRotator>.slide-home:after{
+  background:linear-gradient(90deg,rgba(4,7,12,.88) 0%,rgba(4,7,12,.42) 48%,rgba(4,7,12,.12) 100%),linear-gradient(0deg,rgba(4,7,12,.82) 0%,transparent 42%,rgba(4,7,12,.18) 100%)!important;
+}
+#heroRotator>.slide-home .hero-copy{position:relative;z-index:3;display:flex;align-items:center;min-height:100%;}
+#heroRotator>.slide-home .hero-copy-inner{max-width:1040px!important;padding:34px 0 70px!important;}
+#heroRotator>.slide-home .slide-home-mark{width:clamp(170px,25vw,290px);aspect-ratio:1;display:grid;place-items:center;position:relative;margin:0 0 26px 2px;border:1px solid rgba(220,190,132,.55);border-radius:50%;background:radial-gradient(circle,rgba(211,178,118,.2),rgba(7,12,19,.28) 62%,transparent 70%);box-shadow:0 0 75px rgba(211,178,118,.15),inset 0 0 38px rgba(255,255,255,.08);}
+#heroRotator>.slide-home .slide-home-mark span{font:900 clamp(4.2rem,10vw,7.4rem)/.8 'Barlow Condensed',sans-serif;letter-spacing:-.06em;color:#fff;text-shadow:0 8px 34px #000,0 0 30px rgba(211,178,118,.42)}
+#heroRotator>.slide-home .slide-home-mark i,#heroRotator>.slide-home .slide-home-mark b{position:absolute;inset:12%;border:1px solid rgba(255,255,255,.18);border-radius:50%;transform:rotate(-24deg) scaleX(1.18)}
+#heroRotator>.slide-home .slide-home-mark b{inset:22%;transform:rotate(34deg) scaleX(1.35);border-color:rgba(211,178,118,.35)}
+#heroRotator>.slide-home .actions{display:flex;flex-wrap:wrap;gap:12px;margin:0!important}
+#heroRotator>.slide-home .actions .btn{min-height:50px;padding:13px 20px;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+#heroRotator>.slide-home .actions .btn:first-child{background:linear-gradient(115deg,#9e2039,#d04760);border-color:#e35b73}
+#heroRotator>.slide-home .actions .btn.ghost{background:rgba(5,9,15,.72);border-color:rgba(255,255,255,.52);backdrop-filter:blur(12px)}
+#heroRotator>.slide-home .hero-foot{z-index:6}
+@media(max-width:780px){#heroRotator>.slide-home .hero-copy-inner{padding:22px 0 85px!important}#heroRotator>.slide-home .slide-home-mark{width:190px;margin-bottom:24px}}
+@media(max-width:560px){#heroRotator>.slide-home .hero-copy-inner{padding:10px 0 92px!important}#heroRotator>.slide-home .slide-home-mark{width:155px;margin-bottom:21px}#heroRotator>.slide-home .actions .btn{flex:1 1 100%;min-height:46px}}
+@media(prefers-reduced-motion:reduce){#heroRotator>.slide-home:before{transform:none!important}}
+</style>
 </head>
 <body>
 <div class="topline" id="topline" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
@@ -1492,12 +1517,12 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
 
 <div class="hero" id="main-content" tabindex="-1">
 <div class="hero-rotator is-rotating" id="heroRotator" aria-label="Tacoma Nights featured stories">
-<section class="hero-slide slide-intro is-active" data-slide="1" aria-label="Slide 1 of 5: Welcome to Tacoma Nights">
-<div class="hero-copy"><div class="hero-copy-inner">
-
-<div class="actions"><a class="btn" href="about.html">Discover Tacoma Nights ↗</a><a class="btn ghost" href="#shows">Explore our shows ↗</a></div>
-</div></div>
-<div class="wrap hero-foot"><span><strong>ONE COMMUNITY. MANY PERSPECTIVES.</strong> Your city · Your stories · Your world.</span><span>Tacoma · Pierce County · South Sound · 253</span></div>
+<section class="hero-slide slide-intro slide-home is-active" data-slide="1" aria-label="Slide 1 of 9: Explore Tacoma Nights" aria-hidden="false">
+  <div class="hero-copy"><div class="hero-copy-inner">
+    <div class="slide-home-mark" aria-hidden="true"><span>253</span><i></i><b></b></div>
+    <div class="actions" aria-label="Explore Tacoma Nights"><a class="btn" href="about.html">Discover Tacoma Nights <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#shows">Explore our shows <span aria-hidden="true">↗</span></a><a class="btn ghost" href="community.html">Join the community <span aria-hidden="true">↗</span></a></div>
+  </div></div>
+  <div class="wrap hero-foot"><span><strong>ONE COMMUNITY. MANY PERSPECTIVES.</strong> Your city · Your stories · Your world.</span><span>Tacoma · Pierce County · South Sound · 253</span></div>
 </section>
 <section class="hero-slide slide-construction" data-slide="2" aria-label="Slide 2 of 5: Service Marketplace">
   <div class="volunteer-banner">
@@ -1641,7 +1666,7 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
   </div></div>
   <div class="wrap hero-foot"><span><strong>CONNECT WITH US. BE PART OF THE STORY.</strong> Your community is online.</span><span>Tacoma Nights · CrowRules Entertainment</span></div>
 </section>
-<div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1: Introduction to Tacoma Nights" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2: Volunteer section under construction"></button><button class="hero-dot" type="button" data-go="2" aria-label="Show slide 3: Current Tacoma weather"></button><button class="hero-dot" type="button" data-go="3" aria-label="Show slide 4: Become a remote host"></button><button class="hero-dot" type="button" data-go="4" aria-label="Show slide 5: CrowRules TV 5,000 subscriber goal"></button><button class="hero-dot" type="button" data-go="5" aria-label="Show slide 6: Official shop and support Tacoma Nights"></button><button class="hero-dot" type="button" data-go="6" aria-label="Show slide 7: New Year's Eve 24-hour live stream welcoming 2027"></button><button class="hero-dot" type="button" data-go="7" aria-label="Show slide 8: Become a fan of a Tacoma Nights segment"></button><button class="hero-dot" type="button" data-go="8" aria-label="Show slide 9: Official Tacoma Nights and CrowRules Entertainment social channels"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 09</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
+<div class="hero-controls" role="group" aria-label="Hero banner controls"><button class="hero-arrow" type="button" data-prev aria-label="Previous slide">‹</button><div class="hero-dots"><button class="hero-dot is-active" type="button" data-go="0" aria-label="Show slide 1: Explore Tacoma Nights" aria-current="true"></button><button class="hero-dot" type="button" data-go="1" aria-label="Show slide 2: Volunteer section under construction"></button><button class="hero-dot" type="button" data-go="2" aria-label="Show slide 3: Current Tacoma weather"></button><button class="hero-dot" type="button" data-go="3" aria-label="Show slide 4: Become a remote host"></button><button class="hero-dot" type="button" data-go="4" aria-label="Show slide 5: CrowRules TV 5,000 subscriber goal"></button><button class="hero-dot" type="button" data-go="5" aria-label="Show slide 6: Official shop and support Tacoma Nights"></button><button class="hero-dot" type="button" data-go="6" aria-label="Show slide 7: New Year's Eve 24-hour live stream welcoming 2027"></button><button class="hero-dot" type="button" data-go="7" aria-label="Show slide 8: Become a fan of a Tacoma Nights segment"></button><button class="hero-dot" type="button" data-go="8" aria-label="Show slide 9: Official Tacoma Nights and CrowRules Entertainment social channels"></button></div><span class="hero-count" aria-live="polite"><b data-current>01</b> / 09</span><button class="hero-arrow" type="button" data-next aria-label="Next slide">›</button><button class="hero-pause" type="button" data-pause aria-label="Pause automatic rotation">Ⅱ</button></div>
 <div class="hero-progress" aria-hidden="true"><span></span></div>
 </div>
 
@@ -1836,7 +1861,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();roo
 
 
 <script src="assets/js/youtube-subscribers.js" defer></script>
-<script src="assets/js/home-ticker.js?v=20261226-remove-hero-intro-copy" defer></script>
+<script src="assets/js/home-ticker.js?v=20261226-slide1-cinematic-repair" defer></script>
 
 <script src="assets/js/platform-shell.js" defer></script>
 <script src="assets/js/global-nav.js?v=20261222-1" defer></script>
