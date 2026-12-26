@@ -809,7 +809,7 @@ async function loadExecutiveAnalytics(){
   ["Episodes in production",()=>count("tn_production_episodes",q=>q.in("status",["idea","planning","pre_production","in_production","post_production"])),"Ideas, planning, recording and editing"],
   ["Page views · 30 days",async()=>{const r=await sb.rpc("tn_get_page_analytics",{p_days:30});if(r.error)throw r.error;return Number(r.data?.page_views||0);},"Recorded public website page loads"],
   ["Unique visitors · 30 days",async()=>{const r=await sb.rpc("tn_get_page_analytics",{p_days:30});if(r.error)throw r.error;return Number(r.data?.unique_visitors||0);},"Distinct visitor estimate"],
-  ["Upcoming calendar events",()=>count("tn_production_calendar","starts_at"),"Scheduled production and broadcast events"],
+  ["Upcoming calendar events",()=>count("tn_production_calendar",q=>q.gte("starts_at",new Date().toISOString()).neq("status","cancelled")),"Future scheduled and confirmed events"],
   ["Items awaiting review",async()=>{const [a,b]=await Promise.all([count("tn_submissions",q=>q.in("status",["pending","in_review"])),count("tn_community_partner_applications",q=>q.in("status",["received","reviewing","needs_info"]))]);return a+b;},"Community submissions + partner applications"],
   ["Fan Pass activation",async()=>{const [all,on]=await Promise.all([count("tn_fan_passes"),count("tn_fan_passes",q=>q.not("enabled_at","is",null))]);return on+" / "+all;},"Enabled passes / registered passes"]
  ];
