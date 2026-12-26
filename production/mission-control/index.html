@@ -802,9 +802,9 @@ async function loadExecutiveAnalytics(){
  const host=$("executive-analytics-grid"),status=$("executive-analytics-status");if(!host||!user||!sb)return;
  if(status)status.textContent="Refreshing executive analytics…";
  const since=new Date(Date.now()-30*86400000).toISOString();
- const count=async(table,filter)=>{let q=sb.from(table).select("id",{count:"exact",head:true});if(filter)q=filter(q);const r=await q;if(r.error)throw r.error;return Number(r.count||0);};
+ const count=async(table,filter,column="id")=>{let q=sb.from(table).select(column,{count:"exact",head:true});if(filter)q=filter(q);const r=await q;if(r.error)throw r.error;return Number(r.count||0);};
  const jobs=[
-  ["Member signups · 30 days",()=>count("member_profiles",q=>q.gte("created_at",since)),"New member profiles · rolling 30 days"],
+  ["Member signups · 30 days",()=>count("member_profiles",q=>q.gte("created_at",since),"user_id"),"New member profiles · rolling 30 days"],
   ["Published episodes",()=>count("tn_production_episodes",q=>q.eq("status","published")),"Episodes marked published"],
   ["Episodes in production",()=>count("tn_production_episodes",q=>q.in("status",["idea","planning","pre_production","in_production","post_production"])),"Ideas, planning, recording and editing"],
   ["Page views · 30 days",async()=>{const r=await sb.rpc("tn_get_page_analytics",{p_days:30});if(r.error)throw r.error;return Number(r.data?.page_views||0);},"Recorded public website page loads"],
