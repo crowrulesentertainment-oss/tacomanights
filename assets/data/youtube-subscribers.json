@@ -1,6 +1,6 @@
 {
   "goal": 5000,
-  "updatedAt": "2026-12-26T15:49:38.047Z",
+  "updatedAt": "2026-12-26T21:18:43.502Z",
   "channels": [
     {
       "key": "tv",
@@ -16,7 +16,7 @@
       "handle": "@CrowRulesEntertainment",
       "title": "CrowRules Entertainment",
       "url": "https://www.youtube.com/@CrowRulesEntertainment",
-      "subscribers": 16,
+      "subscribers": 15,
       "channelId": "UC03D_GFGP1NqtnXwt1uXusA",
       "hiddenSubscriberCount": false
     }
