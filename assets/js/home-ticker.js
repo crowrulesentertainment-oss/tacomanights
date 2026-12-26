@@ -108,19 +108,81 @@
   };
   const addCustomSection = item => {
     if (item.layout === "holiday") {
+      const season = String(item.section_key || "seasonal").replace(/-greeting$/, "");
+      const themes = {
+        "new-year": { label:"NEW YEAR IN THE 253", icon:"✦", effect:"fireworks", tint:"#173b55", scene:"night" },
+        "valentines": { label:"LOVE IN THE 253", icon:"♥", effect:"petals", tint:"#6f263e", scene:"sunset" },
+        "spring": { label:"SPRING IN THE SOUTH SOUND", icon:"✿", effect:"blossoms", tint:"#365b46", scene:"morning" },
+        "memorial-day": { label:"REMEMBERING IN TACOMA", icon:"✧", effect:"embers", tint:"#26384b", scene:"dawn" },
+        "summer": { label:"SUMMER ON THE SOUND", icon:"☀", effect:"sunlight", tint:"#84602c", scene:"golden" },
+        "independence-day": { label:"INDEPENDENCE DAY · TACOMA", icon:"✦", effect:"fireworks", tint:"#253c66", scene:"night" },
+        "back-to-school": { label:"BACK TO SCHOOL · 253", icon:"✎", effect:"confetti", tint:"#34506b", scene:"morning" },
+        "halloween": { label:"HALLOWEEN IN THE 253", icon:"☾", effect:"embers", tint:"#56331f", scene:"twilight" },
+        "thanksgiving": { label:"THANKSGIVING IN TACOMA", icon:"🍂", effect:"leaves", tint:"#704329", scene:"autumn" },
+        "christmas": { label:"CHRISTMAS IN THE 253", icon:"❄", effect:"snow", tint:"#203d51", scene:"winter" }
+      };
+      const theme = themes[season] || { label:"TACOMA · THROUGH EVERY SEASON", icon:"✦", effect:"glow", tint:"#263747", scene:"golden" };
       const section = document.createElement("section");
       section.id = item.section_key;
-      section.className = "content managed-custom-section managed-holiday-section";
+      section.className = "content managed-custom-section managed-holiday-section season-" + season;
       section.dataset.homeSection = item.section_key;
+      section.dataset.season = season;
+      section.dataset.effect = theme.effect;
+      section.style.setProperty("--season-tint", theme.tint);
+      section.style.setProperty("--season-scene", theme.scene);
       const style = document.createElement("style");
-      style.textContent = ".managed-holiday-section{position:relative;isolation:isolate;overflow:hidden;padding:clamp(38px,5vw,68px) 0;background:radial-gradient(ellipse at 15% 50%,#a51f3938,transparent 42%),radial-gradient(ellipse at 85% 20%,#d3b27620,transparent 38%),linear-gradient(115deg,#10151e,#171018 52%,#0c1418);border-block:1px solid #d3b27675}.managed-holiday-section:before{content:'✦  ✧  ✦';position:absolute;right:5%;top:12%;color:#d3b27655;font-size:clamp(2rem,7vw,5rem);letter-spacing:.35em;pointer-events:none}.managed-holiday-inner{width:min(1120px,calc(100% - 48px));margin:auto;position:relative}.managed-holiday-section .eyebrow{color:#e7c98e}.managed-holiday-section h2{max-width:900px;margin:15px 0 17px;font:900 clamp(3.2rem,7vw,6.2rem)/.86 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}.managed-holiday-section .holiday-description{max-width:800px;color:#f5e8ce;font-size:clamp(1.05rem,1.9vw,1.4rem);line-height:1.55}.managed-holiday-section .holiday-body{max-width:820px;color:#d5dbe3;line-height:1.85;white-space:pre-line}.managed-holiday-section .holiday-ornament{position:absolute;right:0;top:50%;transform:translateY(-50%);width:116px;height:116px;display:grid;place-items:center;border:1px solid #d3b27680;border-radius:50%;background:radial-gradient(circle,#d3b27622,#a51f3918 65%,transparent 67%);color:#f0d49c;font-size:3rem;box-shadow:0 0 45px #d3b27618,inset 0 0 28px #d3b27612}@media(max-width:680px){.managed-holiday-section .holiday-ornament{display:none}.managed-holiday-inner{width:calc(100% - 32px)}}";
+      style.textContent = `
+        .managed-holiday-section{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(430px,48vw,610px);display:flex;align-items:center;padding:clamp(58px,8vw,100px) 0;background:#09121b;border-block:1px solid #d3b27665}
+        .managed-holiday-section:before{content:"";position:absolute;inset:0;z-index:-3;background-image:linear-gradient(90deg,rgba(4,8,14,.93) 0%,rgba(5,11,18,.76) 42%,rgba(5,10,17,.27) 100%),linear-gradient(0deg,rgba(4,8,14,.72),transparent 55%),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mount_Rainier_at_the_Tacoma_Narrows_Bridge_%2818402622459%29.jpg/1920px-Mount_Rainier_at_the_Tacoma_Narrows_Bridge_%2818402622459%29.jpg");background-size:cover;background-position:center 48%;transform:scale(1.025);animation:seasonal-scenic-drift 28s ease-in-out infinite alternate;filter:saturate(.92) contrast(1.08)}
+        .managed-holiday-section:after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 78% 36%,color-mix(in srgb,var(--season-tint) 55%,transparent),transparent 52%),linear-gradient(110deg,transparent 40%,rgba(255,255,255,.07) 72%,transparent 100%);mix-blend-mode:screen}
+        .managed-holiday-inner{width:min(1120px,calc(100% - 48px));margin:auto;position:relative;z-index:2;padding:clamp(25px,4vw,48px) 0}
+        .managed-holiday-section .season-kicker{display:inline-flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid rgba(255,255,255,.32);border-radius:99px;background:rgba(5,10,17,.48);backdrop-filter:blur(12px);color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.19em;text-transform:uppercase;box-shadow:0 8px 30px #0004}
+        .managed-holiday-section .season-kicker span{color:var(--gold);font-size:1rem}
+        .managed-holiday-section h2{max-width:900px;margin:20px 0 17px;font:900 clamp(3.3rem,8vw,7.2rem)/.82 'Barlow Condensed',sans-serif;letter-spacing:-.025em;text-transform:uppercase;color:#fff;text-shadow:0 8px 42px #000b}
+        .managed-holiday-section .holiday-description{max-width:780px;color:#fff;font-size:clamp(1.05rem,2vw,1.45rem);line-height:1.55;text-shadow:0 2px 18px #000b}
+        .managed-holiday-section .holiday-body{max-width:790px;color:#e3e8ed;line-height:1.8;white-space:pre-line;text-shadow:0 2px 14px #000a}
+        .managed-holiday-section .season-signature{position:absolute;right:clamp(20px,7vw,100px);top:50%;transform:translateY(-50%);width:clamp(100px,15vw,190px);aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(255,255,255,.38);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.17),var(--season-tint),transparent 72%);color:#fff;font-size:clamp(2.8rem,6vw,5.5rem);text-shadow:0 0 35px #fff8;box-shadow:0 0 80px color-mix(in srgb,var(--season-tint) 65%,transparent),inset 0 0 40px #fff2;animation:season-signature-pulse 5s ease-in-out infinite}
+        .season-particles{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+        .season-particle{position:absolute;left:var(--x);top:-12%;font-size:var(--size);opacity:0;color:#fff;text-shadow:0 2px 15px #fff8;animation:season-fall var(--duration) linear var(--delay) infinite}
+        .season-particle:nth-child(3n){left:calc(var(--x) + 4%)}.season-particle:nth-child(4n){filter:blur(1px)}
+        .season-fireworks{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 78% 26%,rgba(255,214,125,.72) 0 1px,transparent 3px),radial-gradient(circle at 85% 32%,rgba(255,255,255,.75) 0 1px,transparent 3px),radial-gradient(circle at 68% 20%,rgba(230,76,103,.7) 0 1px,transparent 3px);animation:season-firework-glow 3.8s ease-in-out infinite}
+        .season-light-leak{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.09) 48%,transparent 58%);transform:translateX(-45%);animation:season-light-sweep 12s ease-in-out infinite}
+        .season-snow .season-particle{color:#fff}.season-blossoms .season-particle{color:#ffd7e5}.season-leaves .season-particle{color:#d69a4d}.season-petals .season-particle{color:#ffb6ca}.season-confetti .season-particle{color:#f4d27b}
+        .season-memorial-day .season-signature{font-size:clamp(2.2rem,4vw,4rem);color:#f1d9c0}
+        @keyframes seasonal-scenic-drift{from{transform:scale(1.025) translateX(-.4%)}to{transform:scale(1.11) translateX(.4%)}}
+        @keyframes season-signature-pulse{0%,100%{transform:translateY(-50%) scale(.97);filter:brightness(.92)}50%{transform:translateY(-50%) scale(1.04);filter:brightness(1.18)}}
+        @keyframes season-fall{0%{transform:translate3d(0,-8vh,0) rotate(0);opacity:0}10%{opacity:.8}85%{opacity:.65}100%{transform:translate3d(var(--drift),115vh,0) rotate(620deg);opacity:0}}
+        @keyframes season-firework-glow{0%,100%{opacity:.2;filter:blur(1px)}50%{opacity:1;filter:blur(5px)}}
+        @keyframes season-light-sweep{0%,100%{transform:translateX(-60%);opacity:0}35%,65%{opacity:.55}50%{transform:translateX(60%);opacity:.2}}
+        @media(max-width:760px){.managed-holiday-section{min-height:490px}.managed-holiday-inner{width:calc(100% - 34px)}.managed-holiday-section .season-signature{right:22px;top:35%;width:82px;opacity:.6}.managed-holiday-section h2{max-width:95%;font-size:clamp(3.1rem,15vw,5.4rem)}.managed-holiday-section .holiday-description,.managed-holiday-section .holiday-body{max-width:94%}}
+        @media(prefers-reduced-motion:reduce){.managed-holiday-section:before,.managed-holiday-section .season-signature,.season-particle,.season-fireworks,.season-light-leak{animation:none!important}.managed-holiday-section:before{transform:none}}
+      `;
       const wrap = document.createElement("div"); wrap.className = "managed-holiday-inner";
-      if (item.eyebrow) { const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = item.eyebrow; wrap.append(eyebrow); }
+      const kicker = document.createElement("p"); kicker.className = "season-kicker"; kicker.innerHTML = "<span aria-hidden='true'>" + theme.icon + "</span>"; kicker.append(document.createTextNode(theme.label)); wrap.append(kicker);
+      if (item.eyebrow) { const eyebrow = document.createElement("p"); eyebrow.className = "eyebrow"; eyebrow.textContent = item.eyebrow; eyebrow.style.marginTop = "18px"; wrap.append(eyebrow); }
       const title = document.createElement("h2"); title.textContent = item.title; wrap.append(title);
       if (item.description) { const desc = document.createElement("p"); desc.className = "holiday-description"; desc.textContent = item.description; wrap.append(desc); }
       if (item.body) { const body = document.createElement("p"); body.className = "holiday-body"; body.textContent = item.body; wrap.append(body); }
-      const ornament = document.createElement("div"); ornament.className = "holiday-ornament"; ornament.setAttribute("aria-hidden","true"); ornament.textContent = "253"; wrap.append(ornament);
-      section.append(style,wrap);
+      const signature = document.createElement("div"); signature.className = "season-signature"; signature.setAttribute("aria-hidden","true"); signature.textContent = theme.icon; wrap.append(signature);
+      const particles = document.createElement("div"); particles.className = "season-particles season-" + theme.effect; particles.setAttribute("aria-hidden","true");
+      const particleSets = {
+        snow:["❄","✧","❅"], petals:["♥","✿","❀"], blossoms:["✿","❀","✧"], leaves:["🍂","🍁","✦"], confetti:["✦","✧","●"], embers:["✦","•","✧"], fireworks:["✦","✧","•"], sunlight:["✧","☀","✦"], glow:["✧","✦","•"]
+      };
+      const symbols = particleSets[theme.effect] || particleSets.glow;
+      if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        for (let i=0;i<24;i++) {
+          const particle = document.createElement("span"); particle.className = "season-particle"; particle.textContent = symbols[i % symbols.length];
+          particle.style.setProperty("--x", (3 + (i * 37) % 94) + "%");
+          particle.style.setProperty("--size", (10 + (i % 5) * 5) + "px");
+          particle.style.setProperty("--duration", (10 + (i % 9) * 1.8) + "s");
+          particle.style.setProperty("--delay", (-1 * (i % 16) * 1.2) + "s");
+          particle.style.setProperty("--drift", ((i % 2 ? 1 : -1) * (15 + (i % 6) * 12)) + "px");
+          particles.append(particle);
+        }
+      }
+      const fireworks = document.createElement("div"); fireworks.className = "season-fireworks";
+      const light = document.createElement("div"); light.className = "season-light-leak";
+      section.append(style,fireworks,light,particles,wrap);
       return section;
     }
 
