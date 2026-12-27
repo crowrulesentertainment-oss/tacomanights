@@ -20,7 +20,13 @@ if not exist node_modules (
   )
 )
 echo.
-echo Starting local companion. Keep this window open.
+echo Starting local companion with automatic crash recovery.
+echo Keep this window open during the broadcast.
+echo Close this window or press Ctrl+C to stop the companion.
 echo.
+:restart
 call npm start
-pause
+echo.
+echo Companion stopped unexpectedly. Restarting in 5 seconds...
+timeout /t 5 /nobreak >nul
+goto restart
