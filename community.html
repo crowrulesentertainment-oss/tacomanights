@@ -302,6 +302,19 @@ const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,
 const safeUrl=v=>{try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return""}};
 const fmt=v=>{if(!v)return"";const d=new Date(v);return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"America/Los_Angeles"}).format(d)+" PT"};
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);let user=null,profile=null,profiles={},posts=[],polls=[],events=[],activePeer=null,realtimeChannel=null;
+ document.addEventListener("click",e=>{
+  const trigger=e.target.closest('[data-open="post-form"]');
+  if(!trigger)return;
+  e.preventDefault();
+  const form=$("post-form");
+  if(!form){console.error("Tacoma Nights: discussion form #post-form was not found.");return;}
+  const willOpen=form.classList.contains("community-hidden");
+  form.classList.remove("community-hidden");
+  if(!user)status("post-status","Sign in from the My Profile tab before publishing. You can prepare your discussion here.","error");
+  else status("post-status","Write your discussion below, then publish it.");
+  if(willOpen)requestAnimationFrame(()=>{form.scrollIntoView({behavior:"smooth",block:"center"});form.querySelector('input[name="title"]')?.focus({preventScroll:true});});
+ });
+
 async function reportContent(targetType,targetId){if(!requireUser("auth-indicator")){tab("profile");return}const reason=prompt("Why are you reporting this "+targetType+"?");if(!reason||!reason.trim())return;const payload={reporter_id:user.id,reason:reason.trim().slice(0,1000)};if(targetType==="post")payload.post_id=targetId;else if(targetType==="comment")payload.comment_id=targetId;else return;const {error}=await db.from("community_reports").insert(payload);if(error){alert("Unable to submit report: "+error.message);return}alert("Thank you. Your report has been sent to the moderation team.")}
 function status(id,msg,type=""){const el=$(id);if(el){el.textContent=msg;el.className="community-status"+(type?" "+type:"")}}
 function requireUser(id){if(!user){status(id,"Please sign in from the My Profile tab to use this feature.","error");return false}return true}
@@ -357,7 +370,7 @@ $("volunteer-shifts-refresh").addEventListener("click",loadVolunteerShifts);
 $("volunteer-shift-form").addEventListener("submit",async e=>{e.preventDefault();if(!requireUser("volunteer-shift-admin-status"))return;const f=e.currentTarget,start=new Date(f.elements.starts_at.value),end=new Date(f.elements.ends_at.value),hours=(end-start)/3600000,capacity=f.elements.capacity.value?Number(f.elements.capacity.value):null;if(!Number.isFinite(hours)||hours<=0||hours>24||Math.round(hours*4)!==hours*4){status("volunteer-shift-admin-status","Shift duration must be positive, no more than 24 hours, and in 15-minute increments.","error");return}if(capacity!==null&&(!Number.isInteger(capacity)||capacity<1||capacity>10000)){status("volunteer-shift-admin-status","Enter a valid capacity between 1 and 10,000.","error");return}const {error}=await db.from("volunteer_opportunities").insert({title:f.elements.title.value.trim(),description:f.elements.description.value.trim(),organization:f.elements.organization.value.trim(),starts_at:start.toISOString(),ends_at:end.toISOString(),location:f.elements.location.value.trim(),slots:capacity,instructions:f.elements.instructions.value.trim(),is_published:f.elements.is_published.checked,status:f.elements.is_published.checked?"open":"draft",created_by:user.id});if(error){status("volunteer-shift-admin-status",error.message,"error");return}f.reset();f.elements.is_published.checked=true;status("volunteer-shift-admin-status","Volunteer shift saved.","success");await loadVolunteerShifts()});
 function tab(name){document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));document.querySelectorAll("[data-panel]").forEach(p=>p.classList.toggle("community-hidden",p.dataset.panel!==name));if(name==="feed")loadPosts();if(name==="members")loadMembers();if(name==="polls")loadPolls();if(name==="spotlights")loadSpotlights();if(name==="events")loadEvents();if(name==="profile")loadProfile();if(name==="messages")loadMessages();if(name==="notifications")loadNotifications();if(name==="moderation")loadModeration();if(name==="awards")loadAwards();if(name==="impact")loadImpact();if(name==="volunteer-shifts")loadVolunteerShifts()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
-document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{if(!requireUser("auth-indicator")){tab("profile");return}const f=$(b.dataset.open);f.classList.toggle("community-hidden");f.scrollIntoView({behavior:"smooth",block:"nearest"})}));
+document.querySelectorAll("[data-open]:not([data-open=\"post-form\"])").forEach(b=>b.addEventListener("click",()=>{if(!requireUser("auth-indicator")){tab("profile");return}const f=$(b.dataset.open);if(!f)return;f.classList.toggle("community-hidden");f.scrollIntoView({behavior:"smooth",block:"nearest"})}));
 async function loadProfile(){if(!user){$("profile-form").classList.add("community-hidden");$("profile-auth-prompt").textContent="Sign in to create and manage your profile.";return}
 const {data,error}=await db.from("community_profiles").select("*").eq("id",user.id).maybeSingle();if(error){status("profile-auth-prompt","Could not load your profile: "+error.message,"error");return}
 profile=data;$("profile-form").classList.remove("community-hidden");$("profile-auth-prompt").textContent="Your profile is private by default. Choose public visibility when you're ready.";
