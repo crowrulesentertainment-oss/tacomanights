@@ -745,6 +745,55 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 .christmas-ornament{width:58px;height:58px;min-width:58px;font-size:1.3rem}.christmas-ornament span{font-size:1.8rem}.christmas-ornament small{bottom:7px;font-size:.4rem}.christmas-greeting .christmas-lead{font-size:1rem}.christmas-greeting .christmas-copy>p:not(.christmas-edition):not(.christmas-lead):not(.christmas-signoff){font-size:.8rem;line-height:1.7}.christmas-wish{font-size:.78rem;padding:10px 12px}.christmas-edition{font-size:.49rem!important;letter-spacing:.1em}.christmas-tagline{font-size:.47rem;letter-spacing:.12em}}
 
+
+/* SLIDE 1 — year-end website readiness notice */
+#heroRotator>.slide-home .site-readiness-notice{
+  width:min(690px,100%);
+  margin:clamp(18px,2.2vw,27px) 0 0;
+  padding:15px 19px 14px;
+  position:relative;
+  border:1px solid #d3b27688;
+  border-left:4px solid var(--gold);
+  background:linear-gradient(115deg,#080b12ed,#151923df 72%,#1b1118df);
+  box-shadow:0 16px 42px #0008, inset 0 1px #ffffff12;
+  backdrop-filter:blur(12px);
+}
+#heroRotator>.slide-home .site-readiness-kicker,
+#heroRotator>.slide-home .site-readiness-thanks{
+  display:block;
+  color:#e7c987;
+  font-size:.55rem;
+  font-weight:900;
+  letter-spacing:.16em;
+  line-height:1.5;
+}
+#heroRotator>.slide-home .site-readiness-notice strong{
+  display:block;
+  margin:5px 0 4px;
+  color:#fff;
+  font:800 clamp(1.15rem,2vw,1.55rem)/1.05 "Barlow Condensed",sans-serif;
+  letter-spacing:.035em;
+}
+#heroRotator>.slide-home .site-readiness-notice p{
+  max-width:650px!important;
+  margin:0 0 7px!important;
+  color:#dce1e8!important;
+  font-size:clamp(.72rem,.9vw,.82rem)!important;
+  line-height:1.55!important;
+}
+#heroRotator>.slide-home .site-readiness-thanks{color:#b9c3cf;font-size:.49rem}
+@media(max-width:780px){
+  #heroRotator>.slide-home .site-readiness-notice{margin-top:17px;padding:13px 15px}
+  #heroRotator>.slide-home .site-readiness-notice p{font-size:.76rem!important}
+}
+@media(max-width:560px){
+  #heroRotator>.slide-home .site-readiness-notice{margin-top:14px;padding:11px 12px}
+  #heroRotator>.slide-home .site-readiness-kicker{font-size:.48rem;letter-spacing:.12em}
+  #heroRotator>.slide-home .site-readiness-notice strong{font-size:1.2rem}
+  #heroRotator>.slide-home .site-readiness-notice p{font-size:.69rem!important;line-height:1.42!important}
+  #heroRotator>.slide-home .site-readiness-thanks{font-size:.43rem;letter-spacing:.1em}
+}
+
 </style>
 <style>
 /* SLIDE 1 — cinematic Tacoma opener; headline copy intentionally omitted. */
@@ -1520,6 +1569,12 @@ body{background:#080d13;color:#f5f7f8;letter-spacing:.005em}
 <section class="hero-slide slide-intro slide-home is-active" data-slide="1" aria-label="Slide 1 of 9: Explore Tacoma Nights" aria-hidden="false">
   <div class="hero-copy"><div class="hero-copy-inner">
     <div class="slide-home-mark" aria-hidden="true"><span>253</span><i></i><b></b></div>
+    <aside class="site-readiness-notice" aria-label="Website update notice">
+      <span class="site-readiness-kicker">A QUICK NOTE BEFORE THE NEW YEAR</span>
+      <strong>WE’RE STILL PUTTING THE FINISHING TOUCHES ON.</strong>
+      <p>Tacoma Nights is a work in progress. Some pages, features, content and website functions may still be updated, improved or adjusted before January 1, 2027. Thank you for your patience as we get everything ready for the year ahead.</p>
+      <span class="site-readiness-thanks">MORE UPDATES ARE COMING · THANK YOU FOR BEING HERE</span>
+    </aside>
     <div class="actions" aria-label="Explore Tacoma Nights"><a class="btn" href="about.html">Discover Tacoma Nights <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#shows">Explore our shows <span aria-hidden="true">↗</span></a><a class="btn ghost" href="community.html">Join the community <span aria-hidden="true">↗</span></a></div>
   </div></div>
   <div class="wrap hero-foot"><span><strong>ONE COMMUNITY. MANY PERSPECTIVES.</strong> Your city · Your stories · Your world.</span><span>Tacoma · Pierce County · South Sound · 253</span></div>
