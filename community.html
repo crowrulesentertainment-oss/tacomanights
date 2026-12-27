@@ -894,4 +894,38 @@ refreshAuth();const requestedTab=new URLSearchParams(window.location.search).get
 })();
 </script><script src="assets/js/community-v3.js" defer></script><script src="assets/js/platform-shell.js" defer></script>
 <script src="assets/js/global-nav.js?v=20261219-4" defer></script>
+
+<!-- Independent discussion-form control: deliberately separate from the community app script. -->
+<script>
+(function () {
+  document.addEventListener("click", function (event) {
+    var button = event.target && event.target.closest
+      ? event.target.closest('button[data-open="post-form"]')
+      : null;
+    if (!button) return;
+
+    event.preventDefault();
+    var form = document.getElementById("post-form");
+    if (!form) {
+      console.error("Tacoma Nights: #post-form is missing.");
+      return;
+    }
+
+    form.classList.remove("community-hidden");
+    form.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+
+    var status = document.getElementById("post-status");
+    if (status && !status.classList.contains("success")) {
+      status.textContent = "Sign in from the My Profile tab before publishing. You can prepare your discussion here.";
+    }
+
+    form.scrollIntoView({ behavior: "smooth", block: "center" });
+    window.setTimeout(function () {
+      var title = form.querySelector('input[name="title"]');
+      if (title) title.focus({ preventScroll: true });
+    }, 150);
+  }, true);
+})();
+</script>
 </body></html>
