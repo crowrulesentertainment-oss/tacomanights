@@ -952,7 +952,7 @@ async function loadOverviewPopularityPeriods(){
   const {data:pageData,error:pageError}=await sb.rpc("tn_get_page_popularity_periods");if(pageError)throw pageError;
   const pageTile=(label,item)=>{const p=item&&item.page_path?item:null;return '<article class="overview-popularity-tile"><span>'+esc(label)+'</span><strong>'+esc(p?pageDisplayName(p.page_path):"No page views yet")+'</strong><small>'+(p?Number(p.views||0).toLocaleString()+" views · "+esc(p.page_path):"No visits recorded in this period")+'</small></article>';};
   const {data:{session:authSession}}=await sb.auth.getSession();
-  let videoRankings=null,episodeRows=[],showRows=[],backDeckRows=[],rows=[],headers=[],analytics=null,segmentRows=[],segmentCountRows=[];
+  let videoRankings=null,episodeRows=[],showRows=[],backDeckRows=[],rows=[],headers=[],analytics=null,segmentRows=[],segmentCountRows=[],idIndex=-1,viewsIndex=-1;
   if(authSession?.access_token){
    const endpoint="https://tmcdmxolvsawgfnqirmy.supabase.co/functions/v1/tacoma-youtube-analytics";
    const [analyticsRes,episodesRes,showsRes,backRes,segmentsRes,segmentCountsRes]=await Promise.all([
@@ -965,7 +965,7 @@ async function loadOverviewPopularityPeriods(){
    ]);
    analytics=await analyticsRes.json();if(!analyticsRes.ok)throw new Error(analytics.error||"YouTube Analytics is unavailable.");
    if(episodesRes.error)throw episodesRes.error;if(showsRes.error)throw showsRes.error;if(backRes.error)throw backRes.error;if(segmentsRes.error)throw segmentsRes.error;if(segmentCountsRes.error)throw segmentCountsRes.error;
-   rows=analytics.episodeVideos?.rows||[];headers=analytics.episodeVideos?.columnHeaders||[];const idIndex=headers.findIndex(x=>x.name==="video"),viewsIndex=headers.findIndex(x=>x.name==="views");
+   rows=analytics.episodeVideos?.rows||[];headers=analytics.episodeVideos?.columnHeaders||[];idIndex=headers.findIndex(x=>x.name==="video");viewsIndex=headers.findIndex(x=>x.name==="views");
    videoRankings=new Map(rows.map(r=>[String(r[idIndex]||""),Number(r[viewsIndex])||0]));
    episodeRows=episodesRes.data||[];showRows=showsRes.data||[];backDeckRows=backRes.data||[];segmentRows=segmentsRes.data||[];segmentCountRows=segmentCountsRes.data||[];
   }
