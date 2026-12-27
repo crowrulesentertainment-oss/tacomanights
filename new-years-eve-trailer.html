@@ -14,12 +14,11 @@
 .backdrop{position:absolute;inset:-2%;background-position:center;background-size:cover;transform:scale(1.04);transition:transform 10s ease}
 .active .backdrop{transform:scale(1.14)}
 .backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#030610c9,#03061040 50%,#030610c9),linear-gradient(0deg,#030610 0%,transparent 50%,#03061070)}
-.skyline{background-image:linear-gradient(180deg,#070c20 0%,#1c2943 50%,#101521 100%)}
-.skyline:before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,transparent,#050914 82%),repeating-linear-gradient(90deg,transparent 0 46px,#111a2b 47px 52px,transparent 53px 91px);clip-path:polygon(0 50%,4% 50%,4% 33%,7% 33%,7% 52%,11% 52%,11% 21%,14% 21%,14% 50%,18% 50%,18% 39%,21% 39%,21% 55%,26% 55%,26% 30%,29% 30%,29% 52%,34% 52%,34% 12%,37% 12%,37% 52%,42% 52%,42% 35%,46% 35%,46% 53%,51% 53%,51% 27%,55% 27%,55% 53%,60% 53%,60% 39%,64% 39%,64% 54%,69% 54%,69% 22%,72% 22%,72% 53%,78% 53%,78% 35%,82% 35%,82% 52%,87% 52%,87% 28%,91% 28%,91% 52%,96% 52%,96% 40%,100% 40%,100% 100%,0 100%)}
-.waterfront{background:radial-gradient(ellipse at 50% 68%,#a73549,#24243d 28%,#070b18 72%)}
-.waterfront:before{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(180deg,#0d1829,#050812);clip-path:polygon(0 18%,15% 18%,19% 5%,24% 18%,38% 18%,43% 0,49% 18%,61% 18%,67% 6%,73% 18%,100% 18%,100% 100%,0 100%)}
-.rainier{background:linear-gradient(180deg,#060a19,#1a2943 58%,#080d19)}
-.rainier:before{content:"";position:absolute;bottom:15%;left:0;right:0;height:60%;background:linear-gradient(160deg,transparent 0 31%,#d8e0eb 31.2% 33%,#52647c 33.2% 45%,#101c31 45.2%);clip-path:polygon(0 100%,10% 76%,20% 84%,32% 49%,42% 60%,51% 0,61% 52%,71% 37%,82% 77%,91% 60%,100% 100%)}
+.skyline{background-image:url("https://tacomaconventioncenter.org/media/dynamic/files/472_CityofTacoma_EveningView.jpg")}
+.waterfront{background-image:url("https://www.cityof.com/uploads/media/city_background/0002/50/thumb_149859_city_background_normal.jpeg")}
+.rainier{background-image:url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400")}
+.skyline:before,.waterfront:before,.rainier:before{content:none;display:none}
+.backdrop:after{background:linear-gradient(90deg,#02040bd9 0%,#05071155 48%,#02040bd9 100%),linear-gradient(0deg,#050711 0%,#05071125 48%,#05071185 100%),linear-gradient(135deg,#ed263c22,#0000 55%,#ffd58a18)}
 .copy{position:relative;z-index:4;width:min(88vw,1500px);padding:3vw;text-shadow:0 10px 40px #000}
 .kicker{font-size:clamp(12px,1.3vw,25px);letter-spacing:.45em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:3vh}
 .brand{font-size:clamp(64px,10vw,170px);line-height:.8;letter-spacing:-.07em;font-weight:950;text-transform:uppercase}
@@ -28,8 +27,11 @@
 .gold{color:var(--gold)}
 .sub{font-size:clamp(13px,1.8vw,30px);line-height:1.5;letter-spacing:.2em;text-transform:uppercase;margin-top:3vh;color:#f1e8e4}
 .rule{width:9vw;max-width:170px;height:4px;background:var(--red);margin:4vh auto}
-.year{font-size:clamp(150px,24vw,390px);line-height:.8;font-weight:950;letter-spacing:-.09em;color:transparent;-webkit-text-stroke:3px #fff;text-shadow:0 0 80px #ffd58a88}
-.count{font-size:clamp(200px,28vw,440px);line-height:.9;font-weight:950;letter-spacing:-.07em;color:#fff;text-shadow:0 0 70px #ed263c99}
+.year{font-size:clamp(150px,24vw,390px);line-height:.8;font-weight:950;letter-spacing:-.09em;background:linear-gradient(180deg,#fff9e8 8%,#ffd58a 42%,#b97831 58%,#fff1c5 78%,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-stroke:1px #fff8;text-shadow:0 0 55px #ffd58a99,0 0 130px #ed263c55;filter:drop-shadow(0 18px 22px #000)}
+.count{font-size:clamp(200px,28vw,440px);line-height:.9;font-weight:950;letter-spacing:-.07em;color:#fff;text-shadow:0 0 30px #fff,0 0 75px #ed263c,0 0 150px #ed263c99;animation:countPulse .95s ease-in-out infinite alternate}
+@keyframes countPulse{from{transform:scale(.94);opacity:.82}to{transform:scale(1.04);opacity:1}}
+.scene[data-start="59"] .copy{animation:revealRise 1.4s cubic-bezier(.16,1,.3,1) both}
+@keyframes revealRise{from{transform:translateY(45px) scale(.94);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 .small{font-size:clamp(12px,1.5vw,24px);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:3vh}
 #fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 #vignette{position:absolute;inset:0;z-index:5;pointer-events:none;box-shadow:inset 0 0 12vw 4vw #000b}
@@ -51,9 +53,9 @@
   <section class="scene" data-start="18" data-end="29"><div class="backdrop waterfront"></div><div class="copy"><div class="kicker">New Year's Eve Special</div><div class="headline">24 hours<br><span class="gold">live with Tacoma.</span></div><div class="sub">December 31 · Noon — January 1 · Noon<br>Pacific Time</div></div></section>
   <section class="scene" data-start="29" data-end="39"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">The whole city. The whole moment.</div><div class="headline">Memories made.<br><span class="gold">New beginnings.</span></div><div class="sub">Join us as we turn the page together.</div></div></section>
   <section class="scene" data-start="39" data-end="49"><div class="backdrop rainier"></div><div class="copy"><div class="kicker">The countdown begins</div><div class="headline">Tacoma…<br>Are you ready?</div><div class="sub">A fresh chapter is just seconds away.</div></div></section>
-  <section class="scene" data-start="49" data-end="59"><div class="backdrop waterfront"></div><div class="copy"><div class="kicker">Together, we count it down</div><div class="count" id="countNum">10</div><div class="small">Tacoma Nights · New Year's Eve</div></div></section>
+  <section class="scene" data-start="49" data-end="59"><div class="backdrop waterfront"></div><div class="copy"><div class="kicker">Together, we count it down</div><div class="count" id="countNum">10</div><div class="small">Tacoma Nights · New Year's Eve</div><div class="sub" style="font-size:clamp(14px,1.7vw,28px);color:#fff">THE SOUTH SOUND IS READY.</div></div></section>
   <section class="scene" data-start="59" data-end="72"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">A new chapter starts now</div><div class="year">2027</div><div class="headline" style="font-size:clamp(38px,5vw,76px);margin-top:3vh">WELCOME, TACOMA.</div><div class="sub">Happy New Year from Tacoma Nights.</div></div></section>
-  <section class="scene" data-start="72" data-end="82"><div class="backdrop waterfront"></div><div class="copy"><div class="brand" style="font-size:clamp(60px,9vw,150px)">Tacoma<span>Nights</span></div><div class="rule"></div><div class="headline" style="font-size:clamp(30px,4vw,66px)">Your 253. Your stories.</div><div class="sub">A CrowRules Entertainment production</div></div></section>
+  <section class="scene" data-start="72" data-end="82"><div class="backdrop waterfront"></div><div class="copy"><div class="brand" style="font-size:clamp(60px,9vw,150px)">Tacoma<span>Nights</span></div><div class="rule"></div><div class="headline" style="font-size:clamp(30px,4vw,66px)">Your 253. Your stories.</div><div class="sub">A CrowRules Entertainment production</div><div style="margin-top:18px;color:#ffffff99;font-size:11px;letter-spacing:2px">TACOMA WATERFRONT PHOTOGRAPHY · WILLIAM JACOBS / PEXELS</div></div></section>
  </div>
  <canvas id="fireworks"></canvas><div id="vignette"></div><div id="progress"></div><div id="hint">Tacoma Nights · 2027</div>
  <div id="start"><h1>TACOMA NIGHTS</h1><p>New Year's Eve · 2027 cinematic trailer</p><button id="go" type="button">▶ Start Trailer</button><p style="font-size:10px;letter-spacing:.15em">Click once to enable soundtrack playback</p></div>
@@ -67,7 +69,7 @@
   const i=scenes.findIndex(s=>t>=Number(s.dataset.start)&&t<Number(s.dataset.end));
   if(i!==last){scenes.forEach((s,n)=>s.classList.toggle('active',n===i));last=i}
   progress.style.width=Math.min(100,t/duration*100)+'%';
-  if(t>=49&&t<59)document.getElementById('countNum').textContent=String(Math.max(1,10-Math.floor(t-49)));
+  if(t>=49&&t<59){const n=Math.max(1,10-Math.floor(t-49));const el=document.getElementById('countNum');if(el.textContent!==String(n)){el.textContent=String(n);el.animate([{transform:'scale(1.22)',opacity:.25},{transform:'scale(1)',opacity:1}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'})}}
  }
  function frame(){paint(audio.currentTime);if(audio.currentTime<duration&&!audio.paused)raf=requestAnimationFrame(frame)}
  document.getElementById('go').addEventListener('click',async()=>{
@@ -82,12 +84,12 @@
  const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,particles=[],rockets=[],lastLaunch=0;
  function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
  addEventListener('resize',resize);resize();
- const colors=['#ffd58a','#ed263c','#ffffff','#a9c8ff'];
+ const colors=['#ffd58a','#ed263c','#ffffff','#a9c8ff','#ff6b7d','#fff0c2'];
  function launch(){rockets.push({x:w*(.15+Math.random()*.7),y:h+8,tx:w*(.15+Math.random()*.7),ty:h*(.12+Math.random()*.42),speed:5+Math.random()*3,color:colors[Math.floor(Math.random()*colors.length)]})}
- function burst(x,y,color){for(let i=0;i<66;i++){const a=Math.PI*2*i/66,s=1+Math.random()*4.5;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*30,max:95,color,size:1+Math.random()*2})}}
+ function burst(x,y,color){for(let i=0;i<112;i++){const a=Math.PI*2*i/112+(Math.random()-.5)*.08,s=1.2+Math.random()*6.2;particles.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*42,max:107,color,size:.8+Math.random()*2.5,twinkle:Math.random()})}}
  function fireworks(t){ctx.clearRect(0,0,w,h);if(t-lastLaunch>750+Math.random()*850){launch();lastLaunch=t}
-  rockets=rockets.filter(r=>{const dx=r.tx-r.x,dy=r.ty-r.y,dist=Math.hypot(dx,dy);if(dist<r.speed){burst(r.tx,r.ty,r.color);return false}r.x+=dx/dist*r.speed;r.y+=dy/dist*r.speed;ctx.fillStyle=r.color;ctx.fillRect(r.x,r.y,2,7);return true});
-  particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.986;p.vy*=.986;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(fireworks)}
+  rockets=rockets.filter(r=>{const dx=r.tx-r.x,dy=r.ty-r.y,dist=Math.hypot(dx,dy);if(dist<r.speed){burst(r.tx,r.ty,r.color);return false}r.x+=dx/dist*r.speed;r.y+=dy/dist*r.speed;ctx.globalAlpha=.7;ctx.strokeStyle=r.color;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(r.x,r.y+20);ctx.lineTo(r.x-dx/dist*18,r.y-dy/dist*18);ctx.stroke();ctx.globalAlpha=1;return true});
+  particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.986;p.vy*=.986;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();if(p.twinkle>.7){ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,1.8,1.8)}});ctx.globalAlpha=1;requestAnimationFrame(fireworks)}
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(fireworks);
 })();
 </script>
