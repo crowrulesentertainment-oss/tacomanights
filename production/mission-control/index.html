@@ -968,8 +968,9 @@ async function loadOverviewPopularityPeriods(){
   }
   const showById=new Map(showRows.map(s=>[s.id,s]));
   const best=(items)=>items.filter(x=>x.youtube_video_id&&videoRankings?.has(x.youtube_video_id)).map(x=>({...x,views:videoRankings.get(x.youtube_video_id)})).sort((a,b)=>b.views-a.views)[0]||null;
-  const tn=best(episodeRows.filter(x=>{const s=showById.get(x.show_id);return s?.show_key==="tacoma-nights"||String(s?.title||"").toLowerCase()==="tacoma nights";}));
-  const bd=best(backDeckRows);
+  const apiVideos=rows.map(r=>({youtube_video_id:String(r[idIndex]||""),views:Number(r[viewsIndex])||0,title:analytics.episodeVideoDetails?.[String(r[idIndex]||"")]||""})).filter(x=>x.youtube_video_id);
+  const tn=best(episodeRows.filter(x=>{const s=showById.get(x.show_id);return s?.show_key==="tacoma-nights"||String(s?.title||"").toLowerCase()==="tacoma nights";}))||apiVideos.filter(x=>/tacoma nights/i.test(x.title)).sort((a,b)=>b.views-a.views)[0]||null;
+  const bd=best(backDeckRows)||apiVideos.filter(x=>/back deck live/i.test(x.title)).sort((a,b)=>b.views-a.views)[0]||null;
   const episodeTile=(label,item,show)=>{const name=item?(show==="Tacoma Nights"?(item.episode_number?item.episode_number+" · ":"")+item.title:item.title):"No episode views yet";return '<article class="overview-popularity-tile"><span>'+esc(label)+'</span><strong>'+(item?'<a href="https://www.youtube.com/watch?v='+encodeURIComponent(item.youtube_video_id)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>':esc(name))+'</strong><small>'+(item?Number(item.views||0).toLocaleString()+" lifetime YouTube views":"Published episode views will appear after YouTube Analytics records them.")+'</small></article>';};
   host.innerHTML=pageTile("Most Popular Page · Today",pageData?.today)+pageTile("Most Popular Page · This Month",pageData?.month)+pageTile("Most Popular Page · This Year",pageData?.year)+episodeTile("Most Popular Tacoma Nights Episode",tn,"Tacoma Nights")+episodeTile("Most Popular Back Deck Live Episode",bd,"Back Deck Live");
   status.textContent="Page rankings as of "+(pageData?.as_of||"today")+" · Episode rankings use lifetime YouTube views through "+(analytics?.period?.end||"the latest available reporting date")+".";
