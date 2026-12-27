@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<title>Tacoma Nights | New Year's Eve 2027 Trailer</title>
+<style>
+:root{--red:#ed263c;--gold:#ffd58a;--white:#fffaf5}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050711;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#050711}
+.scene{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;visibility:hidden;transition:opacity 1.15s ease;overflow:hidden}
+.scene.active{opacity:1;visibility:visible}
+.backdrop{position:absolute;inset:-2%;background-position:center;background-size:cover;transform:scale(1.04);transition:transform 10s ease}
+.active .backdrop{transform:scale(1.14)}
+.backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#030610c9,#03061040 50%,#030610c9),linear-gradient(0deg,#030610 0%,transparent 50%,#03061070)}
+.skyline{background-image:linear-gradient(180deg,#070c20 0%,#1c2943 50%,#101521 100%)}
+.skyline:before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,transparent,#050914 82%),repeating-linear-gradient(90deg,transparent 0 46px,#111a2b 47px 52px,transparent 53px 91px);clip-path:polygon(0 50%,4% 50%,4% 33%,7% 33%,7% 52%,11% 52%,11% 21%,14% 21%,14% 50%,18% 50%,18% 39%,21% 39%,21% 55%,26% 55%,26% 30%,29% 30%,29% 52%,34% 52%,34% 12%,37% 12%,37% 52%,42% 52%,42% 35%,46% 35%,46% 53%,51% 53%,51% 27%,55% 27%,55% 53%,60% 53%,60% 39%,64% 39%,64% 54%,69% 54%,69% 22%,72% 22%,72% 53%,78% 53%,78% 35%,82% 35%,82% 52%,87% 52%,87% 28%,91% 28%,91% 52%,96% 52%,96% 40%,100% 40%,100% 100%,0 100%)}
+.waterfront{background:radial-gradient(ellipse at 50% 68%,#a73549,#24243d 28%,#070b18 72%)}
+.waterfront:before{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(180deg,#0d1829,#050812);clip-path:polygon(0 18%,15% 18%,19% 5%,24% 18%,38% 18%,43% 0,49% 18%,61% 18%,67% 6%,73% 18%,100% 18%,100% 100%,0 100%)}
+.rainier{background:linear-gradient(180deg,#060a19,#1a2943 58%,#080d19)}
+.rainier:before{content:"";position:absolute;bottom:15%;left:0;right:0;height:60%;background:linear-gradient(160deg,transparent 0 31%,#d8e0eb 31.2% 33%,#52647c 33.2% 45%,#101c31 45.2%);clip-path:polygon(0 100%,10% 76%,20% 84%,32% 49%,42% 60%,51% 0,61% 52%,71% 37%,82% 77%,91% 60%,100% 100%)}
+.copy{position:relative;z-index:4;width:min(88vw,1500px);padding:3vw;text-shadow:0 10px 40px #000}
+.kicker{font-size:clamp(12px,1.3vw,25px);letter-spacing:.45em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:3vh}
+.brand{font-size:clamp(64px,10vw,170px);line-height:.8;letter-spacing:-.07em;font-weight:950;text-transform:uppercase}
+.brand span{display:block;color:var(--red);font-size:.52em;letter-spacing:.24em;margin-top:3vh}
+.headline{font-size:clamp(48px,7vw,112px);line-height:.94;letter-spacing:-.045em;text-transform:uppercase;font-weight:950}
+.gold{color:var(--gold)}
+.sub{font-size:clamp(13px,1.8vw,30px);line-height:1.5;letter-spacing:.2em;text-transform:uppercase;margin-top:3vh;color:#f1e8e4}
+.rule{width:9vw;max-width:170px;height:4px;background:var(--red);margin:4vh auto}
+.year{font-size:clamp(150px,24vw,390px);line-height:.8;font-weight:950;letter-spacing:-.09em;color:transparent;-webkit-text-stroke:3px #fff;text-shadow:0 0 80px #ffd58a88}
+.count{font-size:clamp(200px,28vw,440px);line-height:.9;font-weight:950;letter-spacing:-.07em;color:#fff;text-shadow:0 0 70px #ed263c99}
+.small{font-size:clamp(12px,1.5vw,24px);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:3vh}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#vignette{position:absolute;inset:0;z-index:5;pointer-events:none;box-shadow:inset 0 0 12vw 4vw #000b}
+#progress{position:absolute;z-index:9;bottom:0;left:0;height:4px;background:var(--red);width:0;box-shadow:0 0 18px var(--red)}
+#start{position:absolute;inset:0;z-index:20;background:radial-gradient(ellipse at center,#252037,#050711 68%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;text-align:center;padding:24px}
+#start h1{font-size:clamp(35px,6vw,76px);letter-spacing:.12em;margin:0}
+#start p{font-size:clamp(11px,1.3vw,19px);letter-spacing:.28em;color:#c9c7d0;text-transform:uppercase}
+#start button{border:0;background:var(--red);color:#fff;padding:20px 38px;font-size:clamp(12px,1.3vw,20px);font-weight:900;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+#start button:hover{background:#ff4058}
+#hint{position:absolute;z-index:10;bottom:16px;right:22px;color:#ffffff80;font-size:10px;letter-spacing:.25em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.backdrop{transition:none}.scene{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="scenes">
+  <section class="scene active" data-start="0" data-end="9"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">From the heart of the South Sound</div><div class="brand">Tacoma<span>Nights</span></div><div class="rule"></div><div class="sub">A new year is rising.</div></div></section>
+  <section class="scene" data-start="9" data-end="18"><div class="backdrop rainier"></div><div class="copy"><div class="kicker">One city · One community</div><div class="headline">Our stories.<br><span class="gold">Our voices.</span><br>Our next chapter.</div><div class="sub">Rooted in the 253. Ready for what's next.</div></div></section>
+  <section class="scene" data-start="18" data-end="29"><div class="backdrop waterfront"></div><div class="copy"><div class="kicker">New Year's Eve Special</div><div class="headline">24 hours<br><span class="gold">live with Tacoma.</span></div><div class="sub">December 31 · Noon — January 1 · Noon<br>Pacific Time</div></div></section>
+  <section class="scene" data-start="29" data-end="39"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">The whole city. The whole moment.</div><div class="headline">Memories made.<br><span class="gold">New beginnings.</span></div><div class="sub">Join us as we turn the page together.</div></div></section>
+  <section class="scene" data-start="39" data-end="49"><div class="backdrop rainier"></div><div class="copy"><div class="kicker">The countdown begins</div><div class="headline">Tacoma…<br>Are you ready?</div><div class="sub">A fresh chapter is just seconds away.</div></div></section>
+  <section class="scene" data-start="49" data-end="59"><div class="backdrop waterfront"></div><div class="copy"><div class="kicker">Together, we count it down</div><div class="count" id="countNum">10</div><div class="small">Tacoma Nights · New Year's Eve</div></div></section>
+  <section class="scene" data-start="59" data-end="72"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">A new chapter starts now</div><div class="year">2027</div><div class="headline" style="font-size:clamp(38px,5vw,76px);margin-top:3vh">WELCOME, TACOMA.</div><div class="sub">Happy New Year from Tacoma Nights.</div></div></section>
+  <section class="scene" data-start="72" data-end="82"><div class="backdrop waterfront"></div><div class="copy"><div class="brand" style="font-size:clamp(60px,9vw,150px)">Tacoma<span>Nights</span></div><div class="rule"></div><div class="headline" style="font-size:clamp(30px,4vw,66px)">Your 253. Your stories.</div><div class="sub">A CrowRules Entertainment production</div></div></section>
+ </div>
+ <canvas id="fireworks"></canvas><div id="vignette"></div><div id="progress"></div><div id="hint">Tacoma Nights · 2027</div>
+ <div id="start"><h1>TACOMA NIGHTS</h1><p>New Year's Eve · 2027 cinematic trailer</p><button id="go" type="button">▶ Start Trailer</button><p style="font-size:10px;letter-spacing:.15em">Click once to enable soundtrack playback</p></div>
+</div>
+<audio id="music" src="nights.mp3" preload="auto"></audio>
+<script>
+(()=> {
+ const scenes=[...document.querySelectorAll('.scene')],audio=document.getElementById('music'),start=document.getElementById('start'),progress=document.getElementById('progress');
+ const duration=82;let begun=false,last=-1,raf=0;
+ function paint(t){
+  const i=scenes.findIndex(s=>t>=Number(s.dataset.start)&&t<Number(s.dataset.end));
+  if(i!==last){scenes.forEach((s,n)=>s.classList.toggle('active',n===i));last=i}
+  progress.style.width=Math.min(100,t/duration*100)+'%';
+  if(t>=49&&t<59)document.getElementById('countNum').textContent=String(Math.max(1,10-Math.floor(t-49)));
+ }
+ function frame(){paint(audio.currentTime);if(audio.currentTime<duration&&!audio.paused)raf=requestAnimationFrame(frame)}
+ document.getElementById('go').addEventListener('click',async()=>{
+  if(begun)return;begun=true;
+  try{await audio.play();start.style.display='none';frame()}
+  catch(e){begun=false;start.querySelector('p:last-child').textContent='Audio could not start. Check that nights.mp3 is beside this page.'}
+ });
+ audio.addEventListener('ended',()=>{cancelAnimationFrame(raf);paint(duration-.01)});
+ // Restart cleanly if the browser source is refreshed.
+ audio.addEventListener('play',()=>{cancelAnimationFrame(raf);frame()});
+ // Particle fireworks: original canvas animation, scaled to the browser-source dimensions.
+ const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,particles=[],rockets=[],lastLaunch=0;
+ function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+ addEventListener('resize',resize);resize();
+ const colors=['#ffd58a','#ed263c','#ffffff','#a9c8ff'];
+ function launch(){rockets.push({x:w*(.15+Math.random()*.7),y:h+8,tx:w*(.15+Math.random()*.7),ty:h*(.12+Math.random()*.42),speed:5+Math.random()*3,color:colors[Math.floor(Math.random()*colors.length)]})}
+ function burst(x,y,color){for(let i=0;i<66;i++){const a=Math.PI*2*i/66,s=1+Math.random()*4.5;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*30,max:95,color,size:1+Math.random()*2})}}
+ function fireworks(t){ctx.clearRect(0,0,w,h);if(t-lastLaunch>750+Math.random()*850){launch();lastLaunch=t}
+  rockets=rockets.filter(r=>{const dx=r.tx-r.x,dy=r.ty-r.y,dist=Math.hypot(dx,dy);if(dist<r.speed){burst(r.tx,r.ty,r.color);return false}r.x+=dx/dist*r.speed;r.y+=dy/dist*r.speed;ctx.fillStyle=r.color;ctx.fillRect(r.x,r.y,2,7);return true});
+  particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.986;p.vy*=.986;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(fireworks)}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(fireworks);
+})();
+</script>
+</body>
+</html>
