@@ -84,6 +84,37 @@ body.nye-season main{background:radial-gradient(ellipse at 50% 0%,#76253b36,tran
 .nye-invite-heading h2{margin:0;font:900 clamp(2.35rem,6vw,5rem)/.9 "Barlow Condensed";letter-spacing:-.025em;text-transform:uppercase;text-shadow:0 8px 35px #000b}
 .nye-invite-heading h2 span{color:var(--hot)}
 .nye-invite-rule{width:clamp(70px,12vw,130px);height:3px;margin:17px auto 0;background:linear-gradient(90deg,var(--red),var(--gold),var(--hot));box-shadow:0 0 18px #d3b27655}
+
+/* New Year's resolution wall */
+.resolution-wall{margin:clamp(42px,6vw,72px) 0 36px;padding:clamp(22px,4vw,42px);border:1px solid #d3b27688;background:radial-gradient(ellipse at 90% 0%,#e04d6825,transparent 42%),linear-gradient(130deg,#19131d,#0b111c 72%);box-shadow:0 24px 75px #0009}
+.resolution-wall-heading{text-align:center;max-width:760px;margin:0 auto 28px}
+.resolution-wall-heading .eyebrow{margin:0 0 8px}
+.resolution-wall-heading h2{font:900 clamp(2.7rem,6vw,5rem)/.88 "Barlow Condensed";margin:0;text-transform:uppercase}
+.resolution-wall-heading h2 span{color:var(--gold)}
+.resolution-wall-heading p:last-child{color:#c7cbd3;font-size:.86rem;line-height:1.7;margin:12px auto 0}
+.resolution-wall-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:18px;align-items:start}
+.resolution-wall-form,.resolution-wall-feed{padding:clamp(18px,3vw,28px);border:1px solid #ffffff24;background:#080b12d9;min-width:0}
+.resolution-wall-form h3,.resolution-wall-feed h3{font:900 1.9rem/.95 "Barlow Condensed";margin:0 0 8px;text-transform:uppercase}
+.resolution-wall-form>p,.resolution-wall-feed>p{color:#aeb5c0;font-size:.78rem;line-height:1.65;margin:0 0 16px}
+.resolution-wall-form label{display:block;margin:13px 0 6px;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.resolution-wall-form input,.resolution-wall-form textarea{width:100%;border:1px solid #ffffff38;background:#05070d;color:#fff;padding:12px 13px;font:500 .86rem "DM Sans",sans-serif;outline:none;border-radius:2px}
+.resolution-wall-form input:focus,.resolution-wall-form textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d3b27620}
+.resolution-wall-form textarea{min-height:125px;resize:vertical;line-height:1.6}
+.resolution-wall-form .join-button{width:100%;cursor:pointer;margin-top:14px}
+.resolution-wall-form .join-button:disabled{opacity:.55;cursor:wait}
+.resolution-wall-help{color:#8993a1;font-size:.65rem;line-height:1.6;margin:10px 0 0}
+.resolution-wall-status{min-height:1.3em;color:var(--gold);font-size:.72rem;margin:12px 0 0}
+.resolution-wall-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;color:#aeb5c0;font-size:.66rem}
+.resolution-wall-toolbar button{border:1px solid #ffffff48;background:#0b0e16;color:var(--gold);padding:8px 11px;font-size:.6rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.resolution-wall-list{display:grid;gap:10px;max-height:540px;overflow:auto;padding-right:3px}
+.resolution-wall-card{padding:15px;background:linear-gradient(120deg,#111620,#0a0d14);border:1px solid #ffffff20;border-left:3px solid var(--gold)}
+.resolution-wall-card p{margin:0;color:#f0eff0;font-size:.83rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.resolution-wall-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px;color:var(--gold);font-size:.62rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.resolution-wall-meta time{color:#87909d;font-size:.58rem;font-weight:600;letter-spacing:0}
+.resolution-wall-empty{padding:20px;text-align:center;border:1px dashed #ffffff30;color:#aeb5c0;font-size:.78rem;line-height:1.7}
+.resolution-wall-delete{margin-top:10px;padding:6px 9px;border:1px solid #ffffff35;background:transparent;color:#cbd0d8;font-size:.58rem;cursor:pointer}
+@media(max-width:760px){.resolution-wall-grid{grid-template-columns:1fr}.resolution-wall-list{max-height:none}}
+
 </style>
 </head>
 <body class="nye-season">
@@ -132,6 +163,37 @@ body.nye-season main{background:radial-gradient(ellipse at 50% 0%,#76253b36,tran
     referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </section>
 <div class="under-player"><span><strong>TACOMA NIGHTS</strong> · A COMMUNITY INVITATION</span><span>Free to join · Announcement emails are optional</span></div>
+
+<section class="resolution-wall" id="resolution-wall" aria-labelledby="resolutionWallTitle">
+  <div class="resolution-wall-heading">
+    <p class="eyebrow">A fresh start · A shared future</p>
+    <h2 id="resolutionWallTitle">YOUR 2027 <span>RESOLUTION WALL</span></h2>
+    <p>What are you hoping to do, learn, change, or experience in the year ahead? Share your resolution and let the Tacoma Nights community start the new year with inspiration.</p>
+  </div>
+  <div class="resolution-wall-grid">
+    <div class="resolution-wall-form">
+      <h3>SHARE YOUR RESOLUTION</h3>
+      <p>Everyone is welcome. You don't need a Tacoma Nights account to add your resolution.</p>
+      <form id="guestResolutionForm">
+        <label for="guestResolutionName">Your name or display name</label>
+        <input id="guestResolutionName" name="display_name" minlength="2" maxlength="40" autocomplete="nickname" required placeholder="How should we credit you?">
+        <label for="guestResolutionText">My resolution for 2027</label>
+        <textarea id="guestResolutionText" name="resolution" minlength="8" maxlength="500" required placeholder="In 2027, I want to…"></textarea>
+        <div class="resolution-wall-toolbar"><span id="guestResolutionCount">0 / 500</span><span>Keep it positive and kind.</span></div>
+        <button class="join-button" id="guestResolutionSubmit" type="submit">ADD MY RESOLUTION <span aria-hidden="true">↗</span></button>
+        <p class="resolution-wall-help">Your name and resolution will be visible publicly on this wall. Please don't include private contact information or sensitive personal details.</p>
+      </form>
+      <p class="resolution-wall-status" id="guestResolutionStatus" role="status" aria-live="polite">Loading the community wall…</p>
+    </div>
+    <div class="resolution-wall-feed">
+      <h3>THE COMMUNITY'S 2027 GOALS</h3>
+      <p>Small steps, big dreams, and fresh beginnings from people near and far.</p>
+      <div class="resolution-wall-toolbar"><span id="guestResolutionTotal">Loading resolutions…</span><button type="button" id="guestResolutionRefresh">↻ Refresh</button></div>
+      <div class="resolution-wall-list" id="guestResolutionList" aria-live="polite"><div class="resolution-wall-empty">Gathering resolutions…</div></div>
+    </div>
+  </div>
+</section>
+
 <section class="nye-feature" aria-labelledby="nyeTitle"><div class="nye-art" role="img" aria-label="New Year's Eve fireworks over a city at night"><span>ONE NIGHT. TWENTY-FOUR HOURS. ONE COMMUNITY.</span></div><div class="nye-copy"><p class="eyebrow">SPECIAL LIVE EVENT · DECEMBER 31, 2026 – JANUARY 1, 2027</p><h2 id="nyeTitle">RING IN 2027<br><em>WITH TACOMA NIGHTS.</em></h2><p>Keep the celebration going with the Tacoma Nights 24-Hour New Year's Eve Live Stream. Join us for a full day of live programming as we celebrate the people, places and stories that connect our community—and count down together into 2027.</p><div class="nye-details"><span><b>24 HOURS</b> of special live programming</span><span><b>THE 253</b> at the heart of the celebration</span><span><b>ALL ARE WELCOME</b> wherever you're watching from</span></div><div class="nye-actions"><a class="join-button" href="membership.html">Join the community <span aria-hidden="true">↗</span></a></div><p class="nye-footnote">Broadcast details and the live viewing link will be shared through official Tacoma Nights announcements. All times Pacific.</p></div></section>
 <p class="note">A community built around real people, local stories, and the many voices of Tacoma, Pierce County, and the South Sound. <a href="membership.html">Explore membership →</a></p>
 </div>
