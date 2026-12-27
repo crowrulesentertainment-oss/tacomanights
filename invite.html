@@ -78,6 +78,12 @@ body.nye-season main{background:radial-gradient(ellipse at 50% 0%,#76253b36,tran
 .trailer-embed{position:relative;overflow:hidden;aspect-ratio:16/9;min-height:280px;background:#050711}
 .trailer-embed iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;background:#050711}
 @media(max-width:640px){.trailer-embed{aspect-ratio:16/9;min-height:220px}}
+
+.nye-invite-heading{text-align:center;margin:clamp(24px,4vw,42px) auto 20px;padding:8px 14px 2px}
+.nye-invite-heading p{margin:0 0 7px;color:var(--gold);font-size:.7rem;font-weight:900;letter-spacing:.3em;text-transform:uppercase}
+.nye-invite-heading h2{margin:0;font:900 clamp(2.35rem,6vw,5rem)/.9 "Barlow Condensed";letter-spacing:-.025em;text-transform:uppercase;text-shadow:0 8px 35px #000b}
+.nye-invite-heading h2 span{color:var(--hot)}
+.nye-invite-rule{width:clamp(70px,12vw,130px);height:3px;margin:17px auto 0;background:linear-gradient(90deg,var(--red),var(--gold),var(--hot));box-shadow:0 0 18px #d3b27655}
 </style>
 </head>
 <body class="nye-season">
@@ -110,6 +116,11 @@ body.nye-season main{background:radial-gradient(ellipse at 50% 0%,#76253b36,tran
 <p class="eyebrow">NEW YEAR’S EVE SEASON · A PERSONAL INVITATION TO THE 253</p>
 <h1>YOU'RE NOT JUST <span>WELCOME.</span><br>YOU BELONG.</h1>
 <p>Take a moment. Experience the invitation. Then come be part of Tacoma Nights.</p>
+</section>
+<section class="nye-invite-heading" aria-label="New Year's Eve celebration invitation">
+  <p>NEW YEAR'S EVE</p>
+  <h2>COME CELEBRATE <span>WITH US!</span></h2>
+  <div class="nye-invite-rule" aria-hidden="true"></div>
 </section>
 <section class="player trailer-embed" id="invitePlayer" aria-label="Tacoma Nights New Year's Eve 2027 trailer">
   <iframe
