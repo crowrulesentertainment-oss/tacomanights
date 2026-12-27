@@ -786,8 +786,8 @@ async function loadCommandCenterMetrics(){
  status.textContent="Counting current production activity and recent updates…";
  if(stamp)stamp.textContent="REFRESHING";
  const now=Date.now(),since30=new Date(now-30*86400000).toISOString(),since7=new Date(now-7*86400000).toISOString();
- const count=async(table,column,since)=>{
-  let q=sb.from(table).select("id",{count:"exact",head:true});
+ const count=async(table,column,since,keyColumn="id")=>{
+  let q=sb.from(table).select(keyColumn,{count:"exact",head:true});
   if(since)q=q.gte(column,since);
   const r=await q;
   if(r.error)throw r.error;
@@ -808,7 +808,7 @@ async function loadCommandCenterMetrics(){
   ]],
   ["command-partner-fan-metrics",[
    ["Partner accounts",async()=>{const r=await sb.rpc("tn_get_partner_analytics",{p_days:0});if(r.error)throw r.error;return Number(r.data?.summary?.total_accounts||0);}],
-   ["Fan Pass registrations",()=>count("tn_fan_passes","created_at",null)],
+   ["Fan Pass registrations",()=>count("tn_fan_passes","created_at",null,"user_id")],
    ["Fan Pass activated",async()=>{const r=await sb.from("tn_fan_passes").select("user_id",{count:"exact",head:true}).not("enabled_at","is",null);if(r.error)throw r.error;return Number(r.count||0);}],
    ["Fan Pass not enabled",async()=>{const r=await sb.from("tn_fan_passes").select("user_id",{count:"exact",head:true}).is("enabled_at",null);if(r.error)throw r.error;return Number(r.count||0);}]
   ]]
@@ -842,7 +842,7 @@ async function loadExecutiveAnalytics(){
   ["Unique visitors · 30 days",async()=>{const r=await sb.rpc("tn_get_page_analytics",{p_days:30});if(r.error)throw r.error;return Number(r.data?.unique_visitors||0);},"Distinct visitor estimate"],
   ["Upcoming calendar events",()=>count("tn_production_calendar",q=>q.gte("starts_at",new Date().toISOString()).neq("status","cancelled")),"Future scheduled and confirmed events"],
   ["Items awaiting review",async()=>{const [a,b]=await Promise.all([count("tn_submissions",q=>q.in("status",["pending","in_review"])),count("tn_community_partner_applications",q=>q.in("status",["received","reviewing","needs_info"]))]);return a+b;},"Community submissions + partner applications"],
-  ["Fan Pass activation",async()=>{const [all,on]=await Promise.all([count("tn_fan_passes"),count("tn_fan_passes",q=>q.not("enabled_at","is",null))]);return on+" / "+all;},"Enabled passes / registered passes"]
+  ["Fan Pass activation",async()=>{const [all,on]=await Promise.all([count("tn_fan_passes",null,"user_id"),count("tn_fan_passes",q=>q.not("enabled_at","is",null),"user_id")]);return on+" / "+all;},"Enabled passes / registered passes"]
  ];
  const results=await Promise.all(jobs.map(async(j)=>{try{return await j[1]();}catch(e){console.warn("Executive metric unavailable:",j[0],e);return null;}}));
  host.innerHTML=jobs.map((j,i)=>'<article class="executive-tile"><span class="tile-accent"></span><span class="tile-label">'+esc(j[0])+'</span><strong>'+(results[i]===null?'—':typeof results[i]==="number"?results[i].toLocaleString("en-US"):esc(results[i]))+'</strong><small>'+(results[i]===null?'Source unavailable · verify access':esc(j[2]))+'</small></article>').join("");
