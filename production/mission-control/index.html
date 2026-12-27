@@ -955,7 +955,7 @@ async function loadOverviewPopularityPeriods(){
   if(authSession?.access_token){
    const endpoint="https://tmcdmxolvsawgfnqirmy.supabase.co/functions/v1/tacoma-youtube-analytics";
    const [analyticsRes,episodesRes,showsRes,backRes]=await Promise.all([
-    fetch(endpoint,{headers:{Authorization:"Bearer "+authSession.access_token,apikey:SUPABASE_KEY},cache:"no-store"}),
+    fetch(endpoint,{headers:{Authorization:"Bearer "+authSession.access_token},cache:"no-store"}),
     sb.from("tn_production_episodes").select("title,episode_number,youtube_video_id,show_id"),
     sb.from("tn_shows").select("id,show_key,title"),
     sb.from("back_deck_live_broadcasts").select("title,youtube_video_id,status")
