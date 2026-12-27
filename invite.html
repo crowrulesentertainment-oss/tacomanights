@@ -251,6 +251,73 @@ body.nye-season main{background:radial-gradient(ellipse at 50% 0%,#76253b36,tran
   });
 })();
 </script>
+
+<script>
+(() => {
+  "use strict";
+  const db=window.TACOMA_SUPABASE;
+  const $=id=>document.getElementById(id);
+  const form=$("guestResolutionForm"),nameField=$("guestResolutionName"),textField=$("guestResolutionText");
+  const submit=$("guestResolutionSubmit"),status=$("guestResolutionStatus"),list=$("guestResolutionList"),total=$("guestResolutionTotal");
+  let currentUser=null,rows=[];
+  const node=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el};
+  const say=message=>{status.textContent=message};
+  const date=value=>{try{return new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(new Date(value))}catch(_){return "Just shared"}};
+  async function load(){
+    if(!db){list.replaceChildren(node("div","resolution-wall-empty","The resolution wall is temporarily unavailable. Please try again later."));total.textContent="Board unavailable";return}
+    total.textContent="Refreshing…";
+    const {data,error}=await db.from("tn_nye_resolutions").select("id,author_id,display_name,resolution,created_at").eq("is_hidden",false).order("created_at",{ascending:false}).limit(60);
+    if(error){console.error("Resolution wall load:",error);list.replaceChildren(node("div","resolution-wall-empty","We couldn't load the wall. Please refresh in a moment."));total.textContent="Unable to load";return}
+    rows=data||[];render();
+  }
+  function render(){
+    list.replaceChildren();total.textContent=rows.length+" "+(rows.length===1?"resolution":"resolutions")+" shared";
+    if(!rows.length){list.append(node("div","resolution-wall-empty","The wall is waiting for its first resolution. Be the first to share your hopes for 2027!"));return}
+    rows.forEach(row=>{
+      const card=node("article","resolution-wall-card"),meta=node("div","resolution-wall-meta");
+      meta.append(node("span","",row.display_name),node("time","",date(row.created_at)));
+      card.append(meta,node("p","",row.resolution));
+      if(currentUser&&row.author_id===currentUser.id){
+        const del=node("button","resolution-wall-delete","Delete my post");del.type="button";
+        del.addEventListener("click",async()=>{
+          if(!confirm("Delete your resolution from the wall?"))return;
+          del.disabled=true;
+          const {error}=await db.from("tn_nye_resolutions").delete().eq("id",row.id).eq("author_id",currentUser.id);
+          if(error){say("We couldn't delete that post. Please try again.");del.disabled=false;return}
+          say("Your resolution has been deleted.");await load();
+        });
+        card.append(del);
+      }
+      list.append(card);
+    });
+  }
+  textField.addEventListener("input",()=>{$("guestResolutionCount").textContent=textField.value.length+" / 500"});
+  $("guestResolutionRefresh").addEventListener("click",load);
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    const display_name=nameField.value.trim(),resolution=textField.value.trim();
+    if(display_name.length<2||display_name.length>40||resolution.length<8||resolution.length>500){say("Please enter a name (2–40 characters) and a resolution (8–500 characters).");return}
+    if(!db){say("The board connection is unavailable. Please refresh and try again.");return}
+    submit.disabled=true;submit.textContent="ADDING YOUR RESOLUTION…";
+    const {error}=await db.from("tn_nye_resolutions").insert({author_id:currentUser?.id||null,display_name,resolution});
+    submit.disabled=false;submit.innerHTML='ADD MY RESOLUTION <span aria-hidden="true">↗</span>';
+    if(error){console.error("Resolution submission:",error);say("Your resolution couldn't be added right now. Please try again.");return}
+    textField.value="";$("guestResolutionCount").textContent="0 / 500";
+    say("Your resolution is on the wall. Here's to a hopeful 2027!");
+    await load();
+  });
+  async function init(){
+    if(!db){say("The board connection couldn't start. Please refresh the page.");await load();return}
+    try{const {data}=await db.auth.getUser();currentUser=data?.user||null}catch(_){currentUser=null}
+    const suggested=currentUser?.user_metadata?.display_name||currentUser?.user_metadata?.full_name||currentUser?.user_metadata?.name||"";
+    if(suggested)nameField.value=String(suggested).slice(0,40);
+    await load();
+    window.setInterval(()=>{if(!document.hidden)load()},30000);
+  }
+  init();
+})();
+</script>
+
 <script src="assets/js/invite-tracking.js"></script>
 </body>
 </html>
