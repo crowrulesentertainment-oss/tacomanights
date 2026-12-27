@@ -74,6 +74,10 @@ body.nye-season main{background:radial-gradient(ellipse at 50% 0%,#76253b36,tran
 @keyframes nye-card-sheen{0%,65%,100%{transform:translateX(-100%)}82%{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){body.nye-season:before,body.nye-season:after,.nye-season .nye-feature:after{animation:none!important}}
 
+
+.trailer-embed{position:relative;overflow:hidden;aspect-ratio:16/9;min-height:280px;background:#050711}
+.trailer-embed iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;background:#050711}
+@media(max-width:640px){.trailer-embed{aspect-ratio:16/9;min-height:220px}}
 </style>
 </head>
 <body class="nye-season">
@@ -107,80 +111,21 @@ body.nye-season main{background:radial-gradient(ellipse at 50% 0%,#76253b36,tran
 <h1>YOU'RE NOT JUST <span>WELCOME.</span><br>YOU BELONG.</h1>
 <p>Take a moment. Experience the invitation. Then come be part of Tacoma Nights.</p>
 </section>
-<section class="player" id="invitePlayer" aria-label="Tacoma Nights cinematic membership invitation">
-<div class="scene-bg" id="sceneBg" role="img" aria-label="Cinematic Pacific Northwest city and community imagery"></div>
-<div class="film-grain"></div>
-<div class="scene-index"><b id="sceneNumber">01</b> / 07</div>
-<div class="scene-copy" id="sceneCopy" aria-live="polite">
-<p class="scene-kicker" id="sceneKicker">A PLACE TO BELONG</p>
-<h2 class="scene-title" id="sceneTitle">THIS IS <em>YOUR</em> COMMUNITY.</h2>
-<p class="scene-line" id="sceneLine">Across Tacoma and the 253, there are stories worth sharing and people worth knowing.</p>
-</div>
-<div class="player-brand">TACOMA NIGHTS<span>YOUR VOICE · YOUR VIEW · OUR 253</span></div>
-<div class="controls">
-<div class="progress" aria-label="Invitation progress"><span id="progressFill"></span></div>
-<div class="control-row">
-<button class="control-button" id="playPause" type="button" aria-label="Play invitation">▶</button>
-<span class="play-label" id="playLabel">Play invitation</span>
-<button class="control-button" id="restart" type="button" aria-label="Restart invitation">↺</button>
-<button class="audio-toggle" id="voiceToggle" type="button" aria-pressed="false">Voiceover: off</button>
-<span class="time-label" id="timeLabel">00:00 / 00:49</span>
-</div>
-</div>
-<div class="end-card" id="endCard">
-<div class="end-inner">
-<p class="eyebrow">The invitation is yours</p>
-<h2>THE 253 IS BETTER <span>TOGETHER.</span></h2>
-<p>Join Tacoma Nights. Meet your community. Share your perspective. Help make the next chapter ours.</p>
-<a class="join-button" href="membership.html">Become a member <span aria-hidden="true">↗</span></a>
-<button class="replay" id="replay" type="button">↺ Watch again</button>
-</div>
-</div>
+<section class="player trailer-embed" id="invitePlayer" aria-label="Tacoma Nights New Year's Eve 2027 trailer">
+  <iframe
+    src="https://crowrulesentertainment-oss.github.io/tacomanights/new-years-eve-trailer.html"
+    title="Tacoma Nights New Year's Eve 2027 cinematic trailer"
+    allow="autoplay; fullscreen; picture-in-picture"
+    allowfullscreen
+    loading="eager"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </section>
 <div class="under-player"><span><strong>TACOMA NIGHTS</strong> · A COMMUNITY INVITATION</span><span>Free to join · Announcement emails are optional</span></div>
 <section class="nye-feature" aria-labelledby="nyeTitle"><div class="nye-art" role="img" aria-label="New Year's Eve fireworks over a city at night"><span>ONE NIGHT. TWENTY-FOUR HOURS. ONE COMMUNITY.</span></div><div class="nye-copy"><p class="eyebrow">SPECIAL LIVE EVENT · DECEMBER 31, 2026 – JANUARY 1, 2027</p><h2 id="nyeTitle">RING IN 2027<br><em>WITH TACOMA NIGHTS.</em></h2><p>Keep the celebration going with the Tacoma Nights 24-Hour New Year's Eve Live Stream. Join us for a full day of live programming as we celebrate the people, places and stories that connect our community—and count down together into 2027.</p><div class="nye-details"><span><b>24 HOURS</b> of special live programming</span><span><b>THE 253</b> at the heart of the celebration</span><span><b>ALL ARE WELCOME</b> wherever you're watching from</span></div><div class="nye-actions"><a class="join-button" href="membership.html">Join the community <span aria-hidden="true">↗</span></a></div><p class="nye-footnote">Broadcast details and the live viewing link will be shared through official Tacoma Nights announcements. All times Pacific.</p></div></section>
 <p class="note">A community built around real people, local stories, and the many voices of Tacoma, Pierce County, and the South Sound. <a href="membership.html">Explore membership →</a></p>
 </div>
 </main>
-<script>
-(() => {
-  const scenes = [
-    {kicker:"A PLACE TO BELONG",title:"THIS IS <em>YOUR</em><br>COMMUNITY.",line:"Across Tacoma and the 253, there are stories worth sharing and people worth knowing.",image:"https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400",alt:"City skyline at dusk",voice:"Across Tacoma and the two five three, there are stories worth sharing, and people worth knowing."},
-    {kicker:"MORE THAN A SHOW",title:"A CITY FULL OF <em>STORIES.</em>",line:"From neighborhood moments to big ideas, every voice adds something to the story of our region.",image:"https://images.pexels.com/photos/36250510/pexels-photo-36250510.jpeg?auto=compress&cs=tinysrgb&w=2200",alt:"Pacific Northwest city street",voice:"From neighborhood moments to big ideas, every voice adds something to the story of our region."},
-    {kicker:"REAL PEOPLE. REAL PERSPECTIVES.",title:"YOUR VOICE <em>MATTERS.</em>",line:"Share what you care about. Join the conversation. Let people see the 253 through your eyes.",image:"https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=2200",alt:"People and community in an urban setting",voice:"Share what you care about. Join the conversation. Let people see the two five three through your eyes."},
-    {kicker:"FIND YOUR WAY TO GET INVOLVED",title:"LISTEN. SHARE. <em>CONNECT.</em>",line:"Discover community conversations, meet fellow members, support local voices, and find opportunities to participate.",image:"https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400",alt:"City lights at twilight",voice:"Discover community conversations, meet fellow members, support local voices, and find opportunities to participate."},
-    {kicker:"OPEN TO THE WHOLE 253",title:"THERE'S A PLACE <em>FOR YOU.</em>",line:"Whether you've lived here all your life or you're just finding your place, you're welcome here.",image:"https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=2200",alt:"Community gathering atmosphere",voice:"Whether you've lived here all your life, or you're just finding your place, you're welcome here."},
-    {kicker:"YOUR VOICE · YOUR VIEW · OUR 253",title:"DON'T JUST WATCH.<br><em>BELONG.</em>",line:"Join Tacoma Nights. Be part of the community. Help shape the stories still to come.",image:"https://images.pexels.com/photos/36250510/pexels-photo-36250510.jpeg?auto=compress&cs=tinysrgb&w=2200",alt:"Evening city lights",voice:"Join Tacoma Nights. Be part of the community. Help shape the stories still to come."},
-    {kicker:"A 24-HOUR NEW YEAR'S EVE SPECIAL",title:"COUNT DOWN TO <em>2027.</em>",line:"Join Tacoma Nights for a 24-hour New Year's Eve live stream—celebrating our community, sharing the moment, and welcoming the new year together.",image:"https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=2200",alt:"Fireworks lighting the night sky",voice:"Join Tacoma Nights for a twenty-four hour New Year's Eve live stream. Celebrating our community, sharing the moment, and welcoming the new year together."}
-  ];
-  const duration = 7000, total = scenes.length * duration;
-  const $ = id => document.getElementById(id);
-  const bg=$("sceneBg"), copy=$("sceneCopy"), kicker=$("sceneKicker"), title=$("sceneTitle"), line=$("sceneLine");
-  const number=$("sceneNumber"), fill=$("progressFill"), time=$("timeLabel"), play=$("playPause"), playLabel=$("playLabel"), end=$("endCard"), voiceToggle=$("voiceToggle");
-  let index=0, elapsed=0, startedAt=0, raf=0, playing=false, voiceOn=false, utterance=null;
-  const fmt = ms => {const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
-  function setVoice(text){if(!voiceOn||!("speechSynthesis" in window))return;window.speechSynthesis.cancel();utterance=new SpeechSynthesisUtterance(text);utterance.rate=.92;utterance.pitch=1;utterance.volume=1;window.speechSynthesis.speak(utterance)}
-  function renderScene(i){
-    index=Math.max(0,Math.min(scenes.length-1,i));const s=scenes[index];
-    copy.classList.add("out");bg.classList.add("changing");
-    window.setTimeout(()=>{kicker.textContent=s.kicker;title.innerHTML=s.title;line.textContent=s.line;number.textContent=String(index+1).padStart(2,"0");bg.style.backgroundImage='url("'+s.image+'")';bg.setAttribute("aria-label",s.alt);copy.classList.remove("out");bg.classList.remove("changing");},260);
-    if(voiceOn)setVoice(s.voice);
-  }
-  function stopVoice(){if("speechSynthesis" in window)window.speechSynthesis.cancel()}
-  function updateUI(){fill.style.width=(elapsed/total*100)+"%";time.textContent=fmt(elapsed)+" / "+fmt(total)}
-  function tick(now){if(!playing)return;elapsed=Math.min(total,now-startedAt);const next=Math.min(scenes.length-1,Math.floor(elapsed/duration));if(next!==index)renderScene(next);updateUI();if(elapsed>=total){finish();return}raf=requestAnimationFrame(tick)}
-  function start(){if(elapsed>=total){elapsed=0;renderScene(0)}playing=true;end.classList.remove("show");startedAt=performance.now()-elapsed;play.textContent="Ⅱ";play.setAttribute("aria-label","Pause invitation");playLabel.textContent="Playing";raf=requestAnimationFrame(tick);if(voiceOn)setVoice(scenes[index].voice)}
-  function pause(){playing=false;cancelAnimationFrame(raf);play.textContent="▶";play.setAttribute("aria-label","Play invitation");playLabel.textContent="Paused";stopVoice()}
-  function finish(){playing=false;cancelAnimationFrame(raf);elapsed=total;updateUI();play.textContent="▶";play.setAttribute("aria-label","Replay invitation");playLabel.textContent="Invitation complete";stopVoice();end.classList.add("show")}
-  function reset(){pause();elapsed=0;renderScene(0);updateUI();end.classList.remove("show");playLabel.textContent="Play invitation"}
-  play.addEventListener("click",()=>playing?pause():start());
-  $("restart").addEventListener("click",reset);
-  $("replay").addEventListener("click",()=>{reset();start()});
-  voiceToggle.addEventListener("click",()=>{voiceOn=!voiceOn;voiceToggle.setAttribute("aria-pressed",String(voiceOn));voiceToggle.textContent="Voiceover: "+(voiceOn?"on":"off");if(!voiceOn)stopVoice();else if(playing)setVoice(scenes[index].voice)});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)pause()});
-  renderScene(0);updateUI();
-})();
-</script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-client.js"></script>
 
