@@ -1009,7 +1009,8 @@ async function loadOverviewPageAnalytics(){
   setText("member-visit-total-count",memberViews.toLocaleString());
   setText("member-visit-top-count",memberVisitRows.length?Number(Math.max(...memberVisitRows.map(m=>Number(m.views)||0))).toLocaleString():"0");
   renderMemberVisitRankings();
-  await loadMemberLivePages();\n  await loadOverviewPopularityPeriods();
+  await loadMemberLivePages();
+  await loadOverviewPopularityPeriods();
   const memberStatus=$("overview-member-visits-status");
   if(memberStatus)memberStatus.textContent=memberVisitRows.length?memberVisitRows.length+" members with signed-in visits · last 30 days · refreshed "+new Date().toLocaleTimeString()+".":"No signed-in member visits recorded in this reporting window yet.";
  }catch(err){
