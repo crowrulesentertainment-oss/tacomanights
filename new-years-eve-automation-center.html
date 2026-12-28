@@ -90,7 +90,18 @@
 \n
 
 
-<section class="panel wide" id="liveSegmentLog">
+<section class="panel wide" id="guestReadinessLog">
+ <div class="eyebrow">Remote contributor coordination · manual verification</div><h2>GUEST & CONTRIBUTOR READINESS</h2>
+ <p class="small muted">Track guest check-ins before bringing someone on air. These are operator-entered observations, not automatic connection tests, invitations, recordings or consent collection.</p>
+ <div class="row"><div class="field"><label for="guestName">Guest / contributor name</label><input id="guestName" maxlength="140" placeholder="Name or display name"></div><div class="field"><label for="guestRole">Role / segment</label><input id="guestRole" maxlength="160" placeholder="Guest, co-host, interview subject..."></div></div>
+ <div class="row"><div class="field"><label for="guestConnection">Connection check</label><select id="guestConnection"><option>Not checked</option><option>Connected and stable</option><option>Connected — unstable</option><option>Unable to connect</option><option>Not required</option></select></div><div class="field"><label for="guestAudio">Audio check</label><select id="guestAudio"><option>Not checked</option><option>Clear and confirmed</option><option>Needs adjustment</option><option>Not working</option><option>Not required</option></select></div></div>
+ <div class="row"><div class="field"><label for="guestVideo">Video check</label><select id="guestVideo"><option>Not checked</option><option>Clear and confirmed</option><option>Needs adjustment</option><option>Not working</option><option>Audio-only / not required</option></select></div><div class="field"><label for="guestConsent">Release / permission status</label><select id="guestConsent"><option>Not verified</option><option>Confirmed through production process</option><option>Pending — do not bring on air</option><option>Not applicable</option></select></div></div>
+ <div class="row"><div class="field"><label for="guestStatus">Readiness</label><select id="guestStatus"><option>Not ready / not checked</option><option>Ready for producer review</option><option>Ready to bring on air</option><option>Hold — needs follow-up</option><option>Check-in complete / finished</option></select></div><div class="field"><label for="guestOperator">Checked by</label><input id="guestOperator" maxlength="100" placeholder="Operator / producer"></div></div>
+ <div class="field"><label for="guestNotes">Notes / follow-up</label><textarea id="guestNotes" rows="3" maxlength="2500" placeholder="Preferred name pronunciation, timing notes, technical adjustments, producer follow-up..."></textarea></div>
+ <div class="actions"><button class="btn" id="saveGuestCheck" type="button">Save guest check-in</button><button class="btn alt" id="exportGuestChecks" type="button">Export guest log CSV</button><button class="btn alt" id="clearGuestChecks" type="button">Clear guest log</button></div>
+ <div class="metrics" style="margin-top:12px"><div class="metric"><div class="num" id="guestCheckCount">0</div><div class="label">Check-ins recorded</div></div><div class="metric"><div class="num" id="guestReadyCount">0</div><div class="label">Marked ready for air</div></div><div class="metric"><div class="num" id="guestLatestName">—</div><div class="label">Latest guest</div></div></div>
+ <div id="guestCheckHistory" class="small muted" aria-live="polite" style="margin-top:12px;max-height:280px;overflow:auto">No guest check-ins recorded.</div>
+</section>\n<section class="panel wide" id="liveSegmentLog">
  <div class="eyebrow">As-aired record · operator entered</div><h2>LIVE SEGMENT & CONTENT LOG</h2>
  <p class="small muted">Record what actually aired. Enter actual times yourself; this is not a scheduled rundown and never triggers a scene change or cue.</p>
  <div class="row"><div class="field"><label for="segmentTitle">Segment / activity</label><input id="segmentTitle" maxlength="160" placeholder="Segment title or activity"></div><div class="field"><label for="segmentType">Content type</label><select id="segmentType"><option>Show segment</option><option>Guest interview</option><option>Community spotlight</option><option>Music / performance</option><option>Break / standby</option><option>Technical recovery</option><option>Special event</option><option>Other</option></select></div></div>
@@ -314,7 +325,7 @@
  $('saveHandoff').addEventListener('click',save);
  $('copyHandoff').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('handoffStatusMessage').textContent='Handoff summary copied.'}catch(e){$('handoffStatusMessage').textContent='Clipboard unavailable. Use Export full session backup.'}});
  $('exportSession').addEventListener('click',()=>{
-  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
+  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
   keys.forEach(k=>{try{data.localData[k]=JSON.parse(localStorage.getItem(k)||'null')}catch{data.localData[k]=null}});
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-nye-session-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   $('handoffStatusMessage').textContent='Session backup exported. Store it somewhere safe; it may contain operational notes.';
@@ -327,7 +338,7 @@
  // TacomaNyeBackupRestoreHandler
  const input=document.getElementById('importSessionBackup'),status=document.getElementById('importSessionStatus');
  if(!input||!status)return;
- const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1'];
+ const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1'];
  input.addEventListener('change',async()=>{
   const file=input.files&&input.files[0];if(!file)return;
   try{
@@ -351,6 +362,8 @@
    if(shifts!==null&&shifts!==undefined){if(!Array.isArray(shifts)||shifts.length>2000)throw new Error('Operator shift log is invalid or too large.');clean[allowed[6]]=shifts.map(e=>{if(!e||typeof e!=='object')throw new Error('Operator shift entry is invalid.');return{at:String(e.at||''),operator:String(e.operator||'').slice(0,100),role:String(e.role||'').slice(0,100),action:String(e.action||'').slice(0,100),status:String(e.status||'').slice(0,150),notes:String(e.notes||'').slice(0,3000)}})}
    const segments=data.localData[allowed[7]];
    if(segments!==null&&segments!==undefined){if(!Array.isArray(segments)||segments.length>3000)throw new Error('Live segment log is invalid or too large.');clean[allowed[7]]=segments.map(e=>{if(!e||typeof e!=='object')throw new Error('Segment entry is invalid.');return{at:String(e.at||''),title:String(e.title||'').slice(0,160),type:String(e.type||'').slice(0,100),start:String(e.start||'').slice(0,40),end:String(e.end||'').slice(0,40),host:String(e.host||'').slice(0,180),platforms:String(e.platforms||'').slice(0,100),notes:String(e.notes||'').slice(0,3000)}})}
+   const guests=data.localData[allowed[8]];
+   if(guests!==null&&guests!==undefined){if(!Array.isArray(guests)||guests.length>2000)throw new Error('Guest readiness log is invalid or too large.');clean[allowed[8]]=guests.map(e=>{if(!e||typeof e!=='object')throw new Error('Guest check-in entry is invalid.');return{at:String(e.at||''),name:String(e.name||'').slice(0,140),role:String(e.role||'').slice(0,160),connection:String(e.connection||'').slice(0,100),audio:String(e.audio||'').slice(0,100),video:String(e.video||'').slice(0,100),consent:String(e.consent||'').slice(0,120),status:String(e.status||'').slice(0,120),operator:String(e.operator||'').slice(0,100),notes:String(e.notes||'').slice(0,2500)}})}
    const count=Object.keys(clean).length;if(!count)throw new Error('The backup contains no supported session data.');
    if(!confirm('Import '+count+' saved data sections? This will replace those sections in this browser. Export your current session first if you may need it.'))return;
    for(const k of Object.keys(clean))localStorage.setItem(k,JSON.stringify(clean[k]));
@@ -496,6 +509,27 @@
  });
  $('exportSegmentLog').addEventListener('click',()=>{const cols=['logged_at','segment','content_type','actual_start_local','actual_end_local','host_guest','platforms','notes'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...entries.map(e=>[e.at,e.title,e.type,e.start,e.end,e.host,e.platforms,e.notes].map(q).join(','))].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-live-segment-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
  $('clearSegmentLog').addEventListener('click',()=>{if(!confirm('Clear all locally saved segment entries? Export them first if needed.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
+ render();
+})();
+</script><script>
+(()=> {
+ const key='cr_tacoma_nye_guest_checks_v1', $=id=>document.getElementById(id);
+ let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entries))entries=[]}catch{}
+ function render(){
+  $('guestCheckCount').textContent=String(entries.length);
+  $('guestReadyCount').textContent=String(entries.filter(e=>e.status==='Ready to bring on air').length);
+  $('guestLatestName').textContent=entries[0]?entries[0].name:'—';
+  const box=$('guestCheckHistory');box.textContent='';if(!entries.length){box.textContent='No guest check-ins recorded.';return}
+  entries.slice(0,40).forEach(e=>{const item=document.createElement('div');item.style.cssText='padding:10px 0;border-bottom:1px solid #ffffff20';const head=document.createElement('b');head.textContent=e.name+' · '+e.status;const time=document.createElement('small');time.style.cssText='display:block;color:var(--gold)';time.textContent=new Date(e.at).toLocaleString()+' · '+e.role+' · Checked by '+(e.operator||'—');const detail=document.createElement('div');detail.textContent='Connection: '+e.connection+' · Audio: '+e.audio+' · Video: '+e.video+' · Permission: '+e.consent+' · '+(e.notes||'No notes');item.append(head,time,detail);box.append(item)});
+ }
+ $('saveGuestCheck').addEventListener('click',()=>{
+  const name=$('guestName').value.trim();if(!name){alert('Enter the guest or contributor name.');$('guestName').focus();return}
+  entries.unshift({at:new Date().toISOString(),name,role:$('guestRole').value.trim(),connection:$('guestConnection').value,audio:$('guestAudio').value,video:$('guestVideo').value,consent:$('guestConsent').value,status:$('guestStatus').value,operator:$('guestOperator').value.trim(),notes:$('guestNotes').value.trim()});
+  try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){entries.shift();alert('Could not save in this browser. Export or clear older entries.');return}
+  ['guestName','guestRole','guestOperator','guestNotes'].forEach(id=>$(id).value='');render();
+ });
+ $('exportGuestChecks').addEventListener('click',()=>{const cols=['timestamp','guest','role','connection','audio','video','permission_status','readiness','checked_by','notes'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...entries.map(e=>[e.at,e.name,e.role,e.connection,e.audio,e.video,e.consent,e.status,e.operator,e.notes].map(q).join(','))].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-guest-readiness-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+ $('clearGuestChecks').addEventListener('click',()=>{if(!confirm('Clear all locally saved guest check-ins? Export them first if needed.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
  render();
 })();
 </script></body></html>
