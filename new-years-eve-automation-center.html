@@ -76,7 +76,7 @@
  document.addEventListener('visibilitychange',()=>{if(enabled&&!document.hidden&&!lock)acquire()});
  window.addEventListener('pageshow',()=>{if(enabled&&!lock)acquire()});
 })();
-<script>
+</script><script>
 (()=> {
  const $=id=>document.getElementById(id);
  const monitor=()=>{
@@ -89,8 +89,8 @@
   if(!online&&window.__crForceReconnect)window.__crForceReconnect()
  };
  watchdogTimer=setInterval(monitor,3000);
- window.addEventListener('online',()=>{if(ageEl)ageEl.textContent='Network restored · reconnecting';if(window.__crForceReconnect)window.__crForceReconnect()});
- window.addEventListener('offline',()=>{if(ageEl)ageEl.textContent='Network offline'});
+ window.addEventListener('online',()=>{const a=$('heartbeatAge');if(a)a.textContent='Network restored · reconnecting';if(window.__crForceReconnect)window.__crForceReconnect()});
+ window.addEventListener('offline',()=>{const a=$('heartbeatAge');if(a)a.textContent='Network offline'});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)monitor()});
  monitor();
 })();
