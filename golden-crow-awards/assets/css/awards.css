@@ -197,3 +197,35 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px var(--gca-gold-glow
 .gca-editorial-grid .tile:hover .gca-editorial-image img{transform:scale(1.035)}
 .gca-editorial-link{display:inline-flex;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:1.2px;padding:8px 0}
 @media(max-width:700px){.gca-season-strip{margin:18px;border-radius:10px;padding:22px 16px}.gca-season-strip-top{display:block}.gca-season-strip-top>.pill{margin-top:14px}.gca-phase-track{grid-template-columns:repeat(2,minmax(0,1fr))}.gca-phase-step{padding:9px}.gca-editorial-image{margin-left:-18px;margin-right:-18px}}
+
+
+/* Golden Crow Awards ceremony + Hall of Fame */
+.gca-ceremony-hero{position:relative;isolation:isolate;overflow:hidden;min-height:650px;display:grid;place-items:center;text-align:center;padding:76px 22px;background:radial-gradient(ellipse at 50% 30%,#55311f99 0,transparent 35%),radial-gradient(ellipse at 50% 100%,#6b142b55,transparent 50%),linear-gradient(135deg,#08080c,#171016 52%,#08080c);border-bottom:1px solid #b18a4c55}
+.gca-ceremony-hero:before,.gca-ceremony-hero:after{content:"";position:absolute;z-index:-1;inset:24px;border:1px solid #c6a15b33;pointer-events:none}
+.gca-ceremony-hero:after{inset:36px;border-color:#c6a15b18}
+.gca-ceremony-hero-inner{max-width:900px;width:100%;margin:auto}
+.gca-ceremony-kicker,.gca-ceremony-date span,.gca-ceremony-footer{font-size:10px;letter-spacing:3px;color:#e0bd79;font-weight:800}
+.gca-ceremony-emblem{font-size:50px;color:#e4bd70;text-shadow:0 0 28px #d7a84c66;margin:18px 0}
+.gca-ceremony-hero h1,.gca-hall-hero h1{font-size:clamp(42px,8vw,88px);line-height:.94;letter-spacing:-3px;margin:0;color:#fff;font-weight:950}
+.gca-ceremony-hero h1 em,.gca-hall-hero h1 em{font-style:normal;color:#e2bc76;text-shadow:0 4px 32px #b37c3040}
+.gca-ceremony-hero p,.gca-hall-hero p{color:#d2c5c8;font-size:clamp(14px,2vw,18px);max-width:650px;margin:22px auto;line-height:1.7}
+.gca-ceremony-date{display:grid;gap:7px;margin:25px auto 12px;padding:17px 22px;max-width:560px;border-top:1px solid #b48a4c77;border-bottom:1px solid #b48a4c77}
+.gca-ceremony-date strong{font-size:clamp(17px,3vw,24px);color:#fff}.gca-ceremony-date small{font-size:10px;letter-spacing:2px;color:#bdb1b6}
+.gca-countdown{display:flex;justify-content:center;gap:10px;margin:22px auto 28px}.gca-countdown div{min-width:74px;padding:12px 10px;background:#ffffff09;border:1px solid #d2ad6c44;border-radius:7px}.gca-countdown b{display:block;font-size:27px;color:#f3dca9;font-variant-numeric:tabular-nums}.gca-countdown small{font-size:9px;letter-spacing:1.4px;color:#b8aeb4}
+.gca-ceremony-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}.gca-ceremony-footer{margin-top:40px}
+#gca-reveals,#gca-program{scroll-margin-top:100px}
+.gca-reveal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gca-reveal-card{position:relative;overflow:hidden;padding:24px 20px;min-height:190px;border:1px solid #51414a;border-radius:12px;background:linear-gradient(145deg,#211820,#111116 72%);box-shadow:0 16px 40px #0004}
+.gca-reveal-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#d9b36d,#a5233d)}
+.gca-reveal-card.is-winner{border-color:#b28a4d;background:radial-gradient(ellipse at 100% 0,#61451f66,transparent 60%),linear-gradient(145deg,#292019,#151218)}
+.gca-reveal-card>span{font-size:9px;letter-spacing:1.6px;color:#e2bd79;font-weight:850}.gca-reveal-card h3{font-size:23px;line-height:1.2;margin:17px 0 7px;color:#fff}.gca-reveal-card p{font-size:12px;color:#c8bdc2;margin:0}
+.gca-winner-mark{display:inline-block;margin-top:17px;color:#e6c37f;font-size:10px;letter-spacing:2px}
+.gca-program{display:grid;gap:0;border-top:1px solid #4a3c43}
+.gca-program-row{display:grid;grid-template-columns:150px 42px minmax(0,1fr);gap:18px;padding:21px 12px;border-bottom:1px solid #383039;align-items:start}
+.gca-program-time{font-size:12px;color:#e2bd79;font-weight:800}.gca-program-index{font-size:12px;color:#8d8189;font-weight:900}
+.gca-program-row span{font-size:9px;letter-spacing:1.4px;color:#d2aa65}.gca-program-row h3{margin:5px 0;font-size:18px}.gca-program-row p{font-size:12px;color:#bfb5bb;margin:4px 0}.gca-program-row small{font-size:9px;color:#d9c5a3;letter-spacing:1px}
+.gca-hall-hero{padding:85px 22px;text-align:center;background:radial-gradient(ellipse at 50% 0,#4b2833 0,transparent 55%),linear-gradient(135deg,#0b0a0e,#1a1118 55%,#09090d);border-bottom:1px solid #b18a4c55}
+.gca-hall-hero .eyebrow{color:#e2bd79;letter-spacing:3px}.gca-hall-hero h1{margin:20px auto}.gca-hall-year{max-width:1180px;margin:45px auto;padding:0 22px}
+.gca-hall-year-head{display:flex;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid #80623c;padding-bottom:13px;margin-bottom:18px}
+.gca-hall-year-head span{font-size:9px;letter-spacing:2px;color:#d5ad69}.gca-hall-year-head h2{font-size:36px;margin:0;color:#fff}.gca-hall-year-head small{margin-left:auto;color:#c6b5a2;font-size:10px;letter-spacing:1px}
+@media(max-width:760px){.gca-reveal-grid{grid-template-columns:1fr}.gca-program-row{grid-template-columns:1fr 28px;gap:8px}.gca-program-time{grid-column:1/-1}.gca-countdown{gap:5px}.gca-countdown div{min-width:60px;padding:10px 5px}.gca-countdown b{font-size:22px}.gca-ceremony-hero{min-height:590px;padding:60px 18px}.gca-hall-hero{padding:65px 18px}}
