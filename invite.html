@@ -127,6 +127,21 @@ body.nye-season main{background:radial-gradient(ellipse at 50% 0%,#76253b36,tran
 .resolution-wall-delete{margin-top:10px;padding:6px 9px;border:1px solid #ffffff35;background:transparent;color:#cbd0d8;font-size:.58rem;cursor:pointer}
 @media(max-width:760px){.resolution-wall-grid{grid-template-columns:1fr}.resolution-wall-list{max-height:none}}
 
+
+/* Refined live-goal composition: smaller photographic landmark, content always foreground */
+.member-sky{background:none!important;z-index:0}
+.member-sky:before{content:"";position:absolute;z-index:0;top:7%;right:0;bottom:5%;width:58%;background-image:linear-gradient(90deg,#07090d 0%,#07090d22 30%,transparent 70%),linear-gradient(0deg,#07090d66,transparent 38%),url("https://images.unsplash.com/photo-1694115663820-ffd21154647b?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000");background-position:center,center,center 38%;background-size:cover;background-repeat:no-repeat;opacity:.72;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 100%)}
+.member-sky canvas{z-index:1;opacity:.82}
+.member-goal-grid{position:relative;z-index:2}
+.member-goal-copy{z-index:2}
+.member-goal-count{position:relative;z-index:4;background:#07090de8;border:1px solid #d3b276a8;box-shadow:0 10px 36px #000d,0 0 22px #d3b27620;backdrop-filter:blur(10px)}
+.member-goal-progress,.member-goal-stats,.member-goal-status{position:relative;z-index:2}
+@media(max-width:640px){
+ .member-sky:before{top:4%;right:0;bottom:8%;width:78%;background-position:center,center,58% center;opacity:.58}
+ .member-sky canvas{opacity:.7}
+ .member-goal-count{justify-self:start;z-index:4}
+}
+
 </style>
 </head>
 <body class="nye-season">
