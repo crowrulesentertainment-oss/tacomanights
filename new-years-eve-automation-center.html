@@ -83,7 +83,7 @@
  $('armAutomation').onclick=()=>alert('Manual-only mode: scheduled automation is disabled.');
  $('disarmAutomation').onclick=()=>log('Manual-only mode is already disarmed.');
  $('emergencyStop').onclick=()=>log('Manual-only mode: no scheduled scene changes are running.');
- $('restoreMain').onclick=()=>{if(confirm('Disarm automation and switch to the configured Main Program scene?'))send('restore')};
+ $('restoreMain').onclick=()=>{if(confirm('Switch Streamlabs to the selected Main Program scene?'))send('switch',{scene:$('mainSceneSelect').value})};
  $('testSceneButton').onclick=()=>send('switch',{scene:$('testSceneSelect').value});$('masterStandby').onclick=()=>{const standby=$('standbySceneSelect').value;if(standby)send('switch',{scene:standby})};
 })();
 </script><script>
