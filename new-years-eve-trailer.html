@@ -41,7 +41,7 @@
 .mast-cap{position:absolute;left:50%;top:0;width:clamp(70px,8vw,145px);height:12px;transform:translateX(-50%);background:linear-gradient(#fff,#687887 45%,#171e2a);border-radius:50%;box-shadow:0 0 22px #fff9}
 .mast-light{position:absolute;left:50%;top:0;width:clamp(110px,12vw,220px);height:100%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#ffd58a12 48%,transparent)}
 .drop-ball{--drop-progress:0;--ball-rotation:0deg;position:absolute;left:50%;top:5vh;width:clamp(150px,18vw,310px);height:clamp(150px,18vw,310px);transform:translateX(-50%) translateY(var(--drop-progress)) rotate(var(--ball-rotation));filter:drop-shadow(0 18px 24px #000b) drop-shadow(0 0 24px #ffd58a66);z-index:3;will-change:transform}
-.ball-shell{position:absolute;inset:8%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 28% 17%,#fff 0%,#fffef0 3%,#eaf5ff 8%,#a9c3d8 14%,#617e99 25%,#263b55 43%,#101b2b 62%,#030711 82%);border:clamp(4px,.55vw,9px) solid #e9d4a3;box-shadow:inset 12px 14px 24px #fff9,inset -24px -28px 42px #000e,0 0 0 2px #fff9,0 0 22px #d9eaffaa,0 0 60px #ffd58a55}
+.ball-shell{position:absolute;inset:8%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 28% 17%,#fff 0%,#fffef0 3%,#eaf5ff 8%,#a9c3d8 14%,#617e99 25%,#263b55 43%,#101b2b 62%,#030711 82%);border:clamp(4px,.55vw,9px) solid #e9d4a3;box-shadow:inset 12px 14px 24px #fff9,inset -24px -28px 42px #000e,inset 0 0 55px #8cc8ff55,0 0 0 2px #fff9,0 0 22px #d9eaffaa,0 0 60px #ffd58a77}
 .ball-shell:before{content:"";position:absolute;inset:4%;border-radius:50%;border:2px solid #fff9;box-shadow:inset 0 0 20px #fff7,0 0 18px #fff8}
 .ball-shell:after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 4deg at 50% 50%,#fff0 0deg 13deg,#fff9 13.4deg 14deg,#17283c77 14.5deg 15deg,#fff0 15.5deg 30deg);mix-blend-mode:screen;opacity:.78;animation:crystalTurn 22s linear infinite}
 .ball-facet{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#fff9,#fff0 28%,#91b6d966 46%,#fff0 61%,#ffd58a66);mix-blend-mode:screen;animation:facetGlint 5s ease-in-out infinite alternate}
@@ -91,7 +91,7 @@
   if(i!==last){scenes.forEach((s,n)=>s.classList.toggle('active',n===i));last=i}
   progress.style.width=Math.min(100,t/duration*100)+'%';
   const finalScene=scenes[scenes.length-1],finalStart=Number(finalScene.dataset.start),finalEnd=Number(finalScene.dataset.end);
-  if(t>=finalStart){const p=Math.max(0,Math.min(1,(t-finalStart)/(finalEnd-finalStart)));const ball=document.getElementById('dropBall'),spark=document.getElementById('dropSpark');const descent=Math.min(1,Math.max(0,(p-.04)/.78));const eased=descent<.5?4*descent*descent*descent:1-Math.pow(-2*descent+2,3)/2;ball.style.setProperty('--drop-progress',String(eased*68)+'vh');ball.style.setProperty('--ball-rotation',String(p*18)+'deg');if(p>.84){spark.style.opacity=String(Math.min(.95,(p-.84)*6));spark.style.transform='translate(-50%,-50%) scale('+String(1+(p-.84)*2.2)+')';if(!finaleBurstDone&&p>.91){finaleBurstDone=true;for(let j=0;j<5;j++)launch(1.6+j*.12);}}else spark.style.opacity='0';}
+  if(t>=finalStart){const p=Math.max(0,Math.min(1,(t-finalStart)/(finalEnd-finalStart)));const ball=document.getElementById('dropBall'),spark=document.getElementById('dropSpark');const descent=Math.min(1,Math.max(0,(p-.04)/.78));const eased=descent<.5?4*descent*descent*descent:1-Math.pow(-2*descent+2,3)/2;const settle=descent>.94?Math.sin((descent-.94)/.06*Math.PI)*.8:0;ball.style.setProperty('--drop-progress',String(eased*68+settle)+'vh');ball.style.setProperty('--ball-rotation',String(p*18)+'deg');if(p>.84){spark.style.opacity=String(Math.min(.95,(p-.84)*6));spark.style.transform='translate(-50%,-50%) scale('+String(1+(p-.84)*2.2)+')';if(!finaleBurstDone&&p>.91){finaleBurstDone=true;for(let j=0;j<5;j++)launch(1.6+j*.12);}}else spark.style.opacity='0';}
 
   const elapsed=t-countdownStart;if(elapsed>=0&&elapsed<10){const n=Math.max(1,10-Math.floor(elapsed));const el=document.getElementById('countNum');if(n!==lastCount){lastCount=n;el.textContent=String(n);el.animate([{transform:'translateY(22px) scale(.78)',opacity:0,filter:'blur(10px)'},{transform:'translateY(0) scale(1.12)',opacity:1,filter:'blur(0)'},{transform:'translateY(0) scale(1)',opacity:1,filter:'blur(0)'}],{duration:680,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'})}}
  }
@@ -123,7 +123,7 @@
  const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
  let w=0,h=0,dpr=1,particles=[],rockets=[],lastLaunch=0,lastBeat=0,lastTempoBeat=0,
      previousBass=0,averageBass=0,musicLevel=0,lastFrame=0,frameNo=0,
-     beatMs=850,tempoFactor=.08,fireworksRAF=0,pendingLaunches=[],finaleBurstDone=false;
+     previousPulse=0,averagePulse=0,beatMs=850,tempoFactor=.08,fireworksRAF=0,pendingLaunches=[],finaleBurstDone=false;
  const MAX_PARTICLES=2300,MAX_ROCKETS=22;
  const colors=['#ffd58a','#ed263c','#fff7e8','#a9c8ff','#ff6b7d','#fff0c2','#9fffe0'];
  const rand=(a,b)=>a+Math.random()*(b-a);
@@ -149,7 +149,7 @@
    tx,ty,color:colors[Math.floor(Math.random()*colors.length)],power,age:0});
  }
  function burst(x,y,color,power=1){
-  const count=Math.min(220,Math.round(rand(112,145)*Math.min(1.55,power)));
+  const count=Math.min(220,Math.round(rand(92,126)*Math.min(1.7,power)));
   const style=Math.random(),base=rand(2.8,4.0)*Math.min(1.65,.9+power*.2);
   for(let i=0;i<count;i++){
    const a=Math.PI*2*i/count+rand(-.018,.018);
@@ -188,6 +188,10 @@
   ctx.globalAlpha=Math.min(.22,.105*dt);ctx.fillStyle='#000';
   ctx.fillRect(0,0,w,h);ctx.restore();
 
+  // The fireworks crescendo follows the trailer's actual playback position.
+  const playProgress=duration>0?Math.max(0,Math.min(1,audio.currentTime/duration)):0;
+  const crescendo=playProgress*playProgress*(3-2*playProgress);
+  const showIntensity=.035+.965*crescendo;
   let bass=0,mid=0,high=0;
   if(analyser&&frequencyData){
    analyser.getByteFrequencyData(frequencyData);
@@ -195,35 +199,39 @@
    for(let i=15;i<55;i++)mid+=frequencyData[i];mid/=40;
    for(let i=55;i<125;i++)high+=frequencyData[i];high/=70;
    const energy=Math.min(1,(bass*.45+mid*.35+high*.20)/132);
-   musicLevel+=(energy-musicLevel)*(energy>musicLevel?.14:.035);
-   const rise=bass-previousBass;averageBass=averageBass*.96+bass*.04;
-   const hit=bass>Math.max(25,averageBass*1.06)&&rise>Math.max(7,averageBass*.16)&&t-lastBeat>230;
+   musicLevel+=(energy-musicLevel)*(energy>musicLevel?.16:.045);
+   // Detect accents from a weighted low/mid/high pulse, not bass alone.
+   const pulse=bass*.52+mid*.32+high*.16;
+   const rise=pulse-previousPulse;
+   averagePulse=averagePulse*.95+pulse*.05;
+   averageBass=averageBass*.96+bass*.04;
+   const hit=pulse>Math.max(18,averagePulse*1.075)&&rise>Math.max(5,averagePulse*.095)&&t-lastBeat>245;
    if(hit){
     lastBeat=t;
     if(lastTempoBeat){const interval=t-lastTempoBeat;if(interval>=280&&interval<=1500)beatMs=beatMs*.72+interval*.28;}
     lastTempoBeat=t;
     const bpm=Math.max(55,Math.min(180,60000/beatMs));
     tempoFactor=Math.max(0,Math.min(1,(bpm-65)/85));
-    const strength=Math.min(1,Math.max(0,(rise-4)/44)*.48+musicLevel*.48);
+    const strength=Math.min(1,Math.max(0,(rise-3)/52)*.52+musicLevel*.48);
     const peak=Math.max(musicLevel,energy);
-    const power=1+peak*1.65+strength*.8;
-    const salvo=1+(tempoFactor>.72?2:tempoFactor>.38?1:0)+(peak>.72?1:0);
-    for(let i=0;i<salvo;i++)launch(power*rand(.88,1.12));
-    if(tempoFactor>.68&&peak>.35)pendingLaunches.push({at:t+145,power:power*1.08});
+    const power=(.72+showIntensity*.9)+peak*(.9+showIntensity*.9)+strength*.7;
+    const salvo=1+Math.floor(crescendo*1.4)+(tempoFactor>.72&&crescendo>.35?1:0)+(peak>.78&&crescendo>.48?1:0);
+    for(let i=0;i<salvo;i++)launch(power*rand(.86,1.12));
+    if(crescendo>.42&&tempoFactor>.62&&peak>.3)pendingLaunches.push({at:t+125,power:power*1.12});
    }
-   previousBass=bass;
+   previousPulse=pulse;previousBass=bass;
   }
   // Delayed beat accents are scheduled in this loop (no timer pile-up).
   for(let i=pendingLaunches.length-1;i>=0;i--){
    if(t>=pendingLaunches[i].at){launch(pendingLaunches[i].power);pendingLaunches.splice(i,1)}
   }
-  // Tempo controls the sky's overall pace: sparse during slow passages,
-  // progressively busier as the detected beat accelerates.
-  const interval=1900-tempoFactor*1050-musicLevel*260;
+  // Start with a near-empty sky, then steadily build launch density and power.
+  // Fast passages add extra launches, while slow passages retain breathing room.
+  const interval=5200-showIntensity*2850-tempoFactor*(260+showIntensity*620)-musicLevel*180;
   if(t-lastLaunch>interval){
-   launch(.92+musicLevel*.9+tempoFactor*.45);lastLaunch=t;
-   if(tempoFactor>.58&&Math.random()<.32+tempoFactor*.35)launch(1.05+musicLevel+tempoFactor*.5);
-   if(tempoFactor>.82&&Math.random()<.24)launch(1.25+musicLevel);
+   launch((.38+showIntensity*.8)+musicLevel*(.35+showIntensity*.8)+tempoFactor*showIntensity*.38);lastLaunch=t;
+   if(crescendo>.22&&Math.random()<showIntensity*(.08+tempoFactor*.42))launch(.72+showIntensity+musicLevel*.5);
+   if(crescendo>.62&&tempoFactor>.68&&Math.random()<.2+tempoFactor*.24)launch(1.1+musicLevel);
   }
   rockets=rockets.filter(r=>{
    r.age+=dt;r.px=r.x;r.py=r.y;for(let s=0;s<steps;s++){r.x+=r.vx*step;r.y+=r.vy*step;r.vy+=.016*step;}
