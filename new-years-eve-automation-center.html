@@ -253,4 +253,35 @@
  });
 })();
 </script>
+
+<script>
+(()=> {
+ // TacomaNyeBackupRestoreHandler
+ const input=document.getElementById('importSessionBackup'),status=document.getElementById('importSessionStatus');
+ if(!input||!status)return;
+ const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1'];
+ input.addEventListener('change',async()=>{
+  const file=input.files&&input.files[0];if(!file)return;
+  try{
+   if(file.size>2*1024*1024)throw new Error('Backup file is larger than 2 MB.');
+   const data=JSON.parse(await file.text());
+   if(!data||data.product!=='Tacoma Nights NYE Broadcast Session Backup'||!data.localData||typeof data.localData!=='object'||Array.isArray(data.localData))throw new Error('This is not a recognized Tacoma Nights session backup.');
+   const clean={};
+   const pre=data.localData[allowed[0]];
+   if(pre!==null&&pre!==undefined){if(typeof pre!=='object'||Array.isArray(pre))throw new Error('Preflight data is invalid.');const valid=['youtube','twitch','kick','scenes','audio','schedule','companion','power','network','operator'];clean[allowed[0]]={};for(const k of valid)if(k in pre){if(typeof pre[k]!=='boolean')throw new Error('Preflight value is invalid.');clean[allowed[0]][k]=pre[k]}}
+   const receipts=data.localData[allowed[1]];
+   if(receipts!==null&&receipts!==undefined){if(typeof receipts!=='object'||Array.isArray(receipts))throw new Error('Platform receipt data is invalid.');clean[allowed[1]]={};for(const k of ['youtube','twitch','kick'])if(k in receipts){const v=receipts[k];if(!v||typeof v.ok!=='boolean')throw new Error('Platform receipt entry is invalid.');clean[allowed[1]][k]={ok:v.ok,at:v.at||null}}}
+   const incidents=data.localData[allowed[2]];
+   if(incidents!==null&&incidents!==undefined){if(!Array.isArray(incidents)||incidents.length>1000)throw new Error('Incident log is invalid or too large.');clean[allowed[2]]=incidents.map(e=>{if(!e||typeof e!=='object')throw new Error('Incident entry is invalid.');return{at:String(e.at||''),type:String(e.type||'Operator note').slice(0,100),platform:String(e.platform||'All platforms').slice(0,100),note:String(e.note||'').slice(0,5000)}})}
+   const handoff=data.localData[allowed[3]];
+   if(handoff!==null&&handoff!==undefined){if(typeof handoff!=='object'||Array.isArray(handoff))throw new Error('Handoff data is invalid.');clean[allowed[3]]={};for(const k of ['handoffFrom','handoffTo','handoffStatus','handoffNotes','updatedAt'])if(k in handoff)clean[allowed[3]][k]=String(handoff[k]).slice(0,5000)}
+   const count=Object.keys(clean).length;if(!count)throw new Error('The backup contains no supported session data.');
+   if(!confirm('Import '+count+' saved data sections? This will replace those sections in this browser. Export your current session first if you may need it.'))return;
+   for(const k of Object.keys(clean))localStorage.setItem(k,JSON.stringify(clean[k]));
+   status.textContent='Backup imported. Reloading the dashboard…';setTimeout(()=>location.reload(),500);
+  }catch(e){status.textContent='Import failed: '+e.message}
+  finally{input.value=''}
+ });
+})();
+</script>
 </body></html>
