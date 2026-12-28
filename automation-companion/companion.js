@@ -187,6 +187,7 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
     socket.onopen = async () => {
       try {
         await rpc('TcpServerService', 'auth', token);
+        slConnected = true;
         const sceneList = await rpc('ScenesService', 'getScenes');
         scenes = Array.isArray(sceneList) ? sceneList : [];
         slConnected = true;
@@ -319,7 +320,7 @@ async function handle(client, message) {
       }
 
       case 'restore': {
-        const scene = await switchScene(String(message.scene || message.mainScene || ''));
+        const scene = await switchScene(String(message.scene || message.mainScene || 'Main Program'));
         record('success', 'Main program scene restored manually.');
         reply('restored', { scene });
         return;
