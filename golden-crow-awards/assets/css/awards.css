@@ -174,3 +174,26 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px var(--gca-gold-glow
 @media(max-width:900px){.season-announcement-inner{grid-template-columns:1fr}.season-dates{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.section{padding:58px 18px}.season-announcement-inner{padding:0 18px}.season-dates{grid-template-columns:1fr}.tile:hover,.panel:hover,.card:hover{transform:none}.hero,.gca-home-hero{min-height:540px}}
 @media(prefers-reduced-motion:reduce){.tile,.panel,.card,.btn,.navcta{transition:none}}
+
+/* Season control strip and editorial imagery */
+.gca-season-strip{max-width:var(--max);margin:28px auto;padding:28px clamp(18px,4vw,42px);border:1px solid #8d7043;border-radius:14px;background:radial-gradient(ellipse at 100% 0%,#72532935,transparent 42%),linear-gradient(135deg,#1c1a17,#11141b);box-shadow:0 20px 55px #0005}
+.gca-season-strip-top{display:flex;align-items:flex-start;justify-content:space-between;gap:22px}
+.gca-season-strip h2{font:500 clamp(25px,3vw,38px)/1.1 Georgia,serif;margin:10px 0}
+.gca-season-strip p{max-width:780px;color:#c8c3b9;line-height:1.7;margin:0}
+.gca-phase-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:28px 0 22px;position:relative}
+.gca-phase-step{position:relative;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #ffffff1b;border-radius:8px;background:#080a0e}
+.gca-phase-step>span{width:26px;height:26px;display:grid;place-items:center;border:1px solid #666;color:#aaa;border-radius:50%;font-size:11px;flex:0 0 auto}
+.gca-phase-step small{color:#aaa;font-size:10px;letter-spacing:.7px}
+.gca-phase-step.is-complete{border-color:#8f713f;background:#211d15}
+.gca-phase-step.is-complete>span{background:linear-gradient(145deg,#f0d89c,#b68743);border-color:#f0d89c;color:#17120b;font-weight:900}
+.gca-phase-step.is-complete small{color:#f0d89c}
+.gca-phase-step.is-current{box-shadow:0 0 0 2px #d6ad5830}
+.gca-season-strip-dates{display:flex;gap:30px;flex-wrap:wrap;padding-top:17px;border-top:1px solid #ffffff1c}
+.gca-season-strip-dates span{color:#aaa;font-size:9px;letter-spacing:1.2px}
+.gca-season-strip-dates b{display:block;color:#e9d4a5;font-size:12px;letter-spacing:0;margin-top:6px}
+.gca-editorial-grid .tile{padding-top:0}
+.gca-editorial-image{display:block;margin:0 -23px 20px;overflow:hidden;aspect-ratio:16/9;background:#08090d}
+.gca-editorial-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.gca-editorial-grid .tile:hover .gca-editorial-image img{transform:scale(1.035)}
+.gca-editorial-link{display:inline-flex;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:1.2px;padding:8px 0}
+@media(max-width:700px){.gca-season-strip{margin:18px;border-radius:10px;padding:22px 16px}.gca-season-strip-top{display:block}.gca-season-strip-top>.pill{margin-top:14px}.gca-phase-track{grid-template-columns:repeat(2,minmax(0,1fr))}.gca-phase-step{padding:9px}.gca-editorial-image{margin-left:-18px;margin-right:-18px}}
