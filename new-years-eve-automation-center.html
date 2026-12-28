@@ -47,6 +47,29 @@
  <div class="metrics"><div class="metric"><div class="num" id="platformVerifiedCount">0 / 3</div><div class="label">Destinations verified</div></div><div class="metric"><div class="num" id="platformVerifiedState">NOT VERIFIED</div><div class="label">Operator receipt status</div></div><div class="metric"><div class="num" id="platformLastCheck">—</div><div class="label">Last verification</div></div></div>
  <div class="note warn">A checked box records your confirmation only. If a platform stops receiving the stream, uncheck it, troubleshoot that destination in Streamlabs, and verify it again.</div>
 </section>
+<section class="panel wide" id="operatorHandoff">
+ <div class="eyebrow">24-hour broadcast continuity</div><h2>OPERATOR HANDOFF & SESSION BACKUP</h2>
+ <p class="small muted">Use this when taking a break or handing the broadcast to another operator. This creates a written handoff only; it never changes scenes or stream settings.</p>
+ <div class="row">
+  <div class="field"><label for="handoffFrom">Outgoing operator</label><input id="handoffFrom" placeholder="Name / initials"></div>
+  <div class="field"><label for="handoffTo">Incoming operator</label><input id="handoffTo" placeholder="Name / initials"></div>
+ </div>
+ <div class="field"><label for="handoffStatus">Current broadcast status</label><select id="handoffStatus"><option>Live on all three platforms</option><option>Live on YouTube and Twitch</option><option>Live on YouTube and Kick</option><option>Live on Twitch and Kick</option><option>Live on one platform only</option><option>Temporarily offline / recovering</option><option>Standby / not yet live</option></select></div>
+ <div class="field"><label for="handoffNotes">What the next operator needs to know</label><textarea id="handoffNotes" rows="4" placeholder="Current scene, next planned segment, audio status, platform issues, guest status, moderation notes..."></textarea></div>
+ <div class="actions"><button class="btn" id="saveHandoff" type="button">Save handoff note</button><button class="btn alt" id="copyHandoff" type="button">Copy handoff summary</button><button class="btn alt" id="exportSession" type="button">Export full session backup</button></div>
+ <div class="small muted" id="handoffStatusMessage" role="status" style="margin-top:10px">Handoff notes stay in this browser until exported.</div>
+ <div class="note">Before transferring control: confirm who is monitoring chat, who can access Streamlabs, whether each platform is still live, and how to contact the outgoing operator. Do not share stream keys or API tokens in handoff notes.</div>
+</section>
+<section class="panel wide" id="recoveryPlaybook">
+ <div class="eyebrow">Manual recovery guide · no automatic actions</div><h2>IF SOMETHING GOES WRONG</h2>
+ <p class="small muted">Use this operator playbook when one destination, the local connection or the full broadcast has a problem. Check each platform independently before changing anything.</p>
+ <div class="cue"><time>ONE PLATFORM</time><div><b>Only one destination drops</b><small>Check the platform's live page, destination status in Streamlabs / multistream service, account connection and platform-specific stream settings. Keep the other destinations running if they remain healthy.</small></div><span class="pill">ISOLATE</span></div>
+ <div class="cue"><time>ALL THREE</time><div><b>All destinations stop receiving video</b><small>Check Streamlabs output status, encoder load, local recording, upload bandwidth, router and ISP. Avoid repeatedly starting and stopping the stream; identify the failure first.</small></div><span class="pill">DIAGNOSE</span></div>
+ <div class="cue"><time>NO AUDIO</time><div><b>Picture works but audio is missing or distorted</b><small>Check microphone and desktop audio meters, mute states, monitoring devices, guest sources and a short local recording. Verify the actual public stream after correcting it.</small></div><span class="pill">AUDIO</span></div>
+ <div class="cue"><time>COMPANION</time><div><b>Automation Center loses its local companion</b><small>Operate scenes directly in Streamlabs. Check that the companion window is still open, then reconnect manually. A companion outage does not necessarily mean the live broadcast has stopped.</small></div><span class="pill">LOCAL</span></div>
+ <div class="cue"><time>PC / POWER</time><div><b>Computer, power or internet fails</b><small>Restore power and network, reopen Streamlabs, inspect the live status on each platform, then decide whether to resume or create a new broadcast. A web dashboard cannot keep a PC or stream alive through an outage.</small></div><span class="pill">RECOVER</span></div>
+ <div class="note warn">Do not assume a green local connection means all three platforms are live. Confirm the public player on each destination after recovery.</div>
+</section>
 <section class="panel wide" id="incidentLog">
  <div class="eyebrow">Manual operator notes · local to this browser</div><h2>BROADCAST INCIDENT & HANDOFF LOG</h2>
  <p class="small muted">Record dropouts, audio issues, reconnects, moderation handoffs or operator changes. Entries are saved in this browser and are not sent to the streaming platforms.</p>
@@ -194,6 +217,23 @@
  $('exportIncidents').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-broadcast-log.json';a.click();URL.revokeObjectURL(url)});
  $('clearIncidents').addEventListener('click',()=>{if(!confirm('Clear all locally saved incident entries?'))return;entries=[];save()});
  render();
+})();
+</script>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id), key='cr_tacoma_nye_handoff_v1';
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+ ['handoffFrom','handoffTo','handoffStatus','handoffNotes'].forEach(id=>{if(saved[id]!==undefined)$(id).value=saved[id]});
+ function summary(){return ['TACOMA NIGHTS · 24-HOUR BROADCAST HANDOFF','Timestamp: '+new Date().toLocaleString(),'Outgoing operator: '+$('handoffFrom').value,'Incoming operator: '+$('handoffTo').value,'Broadcast status: '+$('handoffStatus').value,'Notes: '+$('handoffNotes').value].join('\n')}
+ function save(){saved={handoffFrom:$('handoffFrom').value,handoffTo:$('handoffTo').value,handoffStatus:$('handoffStatus').value,handoffNotes:$('handoffNotes').value,updatedAt:new Date().toISOString()};try{localStorage.setItem(key,JSON.stringify(saved));$('handoffStatusMessage').textContent='Handoff note saved locally · '+new Date().toLocaleTimeString()}catch(e){$('handoffStatusMessage').textContent='Could not save locally. Export the session backup instead.'}}
+ $('saveHandoff').addEventListener('click',save);
+ $('copyHandoff').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('handoffStatusMessage').textContent='Handoff summary copied.'}catch(e){$('handoffStatusMessage').textContent='Clipboard unavailable. Use Export full session backup.'}});
+ $('exportSession').addEventListener('click',()=>{
+  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
+  keys.forEach(k=>{try{data.localData[k]=JSON.parse(localStorage.getItem(k)||'null')}catch{data.localData[k]=null}});
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-nye-session-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('handoffStatusMessage').textContent='Session backup exported. Store it somewhere safe; it may contain operational notes.';
+ });
 })();
 </script>
 </body></html>
