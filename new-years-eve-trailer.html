@@ -150,7 +150,8 @@
  }
  function fireworks(t){
   if(document.hidden){fireworksRAF=0;lastFrame=0;return}
-  const dt=lastFrame?Math.min(1.35,Math.max(.5,(t-lastFrame)/16.667)):1;\n  const steps=Math.max(1,Math.ceil(dt/.45)),step=dt/steps;
+  const dt=lastFrame?Math.min(1.35,Math.max(.5,(t-lastFrame)/16.667)):1;
+  const steps=Math.max(1,Math.ceil(dt/.45)),step=dt/steps;
   lastFrame=t;frameNo++;
   // A single translucent wash gives trails a smooth, consistent decay.
   ctx.save();ctx.globalCompositeOperation='destination-out';
@@ -170,7 +171,8 @@
    if(hit){
     lastBeat=t;
     const strength=Math.min(1,Math.max(0,(rise-5)/48)*.55+musicLevel*.55);
-    const peak=Math.max(musicLevel,energy);\n    const power=1+peak*2.35+strength*1.15;
+    const peak=Math.max(musicLevel,energy);
+    const power=1+peak*2.35+strength*1.15;
     const salvo=1+Math.round(peak*3.5+strength*2.5);
     for(let i=0;i<salvo;i++)launch(power*rand(.9,1.12));
     if(peak>.48){pendingLaunches.push({at:t+145,power:power*1.12});pendingLaunches.push({at:t+310,power:power*1.2});}
