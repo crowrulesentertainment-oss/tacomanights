@@ -114,7 +114,7 @@
  audio.addEventListener('loadedmetadata',()=>{syncTimeline();paint(audio.currentTime||0)});if(audio.readyState>=1)syncTimeline();
  audio.addEventListener('play',()=>{cancelAnimationFrame(raf);frame()});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startTrailer,{once:true});else startTrailer();
- audio.addEventListener('ended',()=>{cancelAnimationFrame(raf);paint(duration-.01)});
+ audio.addEventListener('ended',()=>{cancelAnimationFrame(raf);last=-1;lastCount=-1;finaleBurstDone=false;audio.currentTime=0;const ball=document.getElementById('dropBall'),spark=document.getElementById('dropSpark');ball.style.setProperty('--drop-progress','0vh');ball.style.setProperty('--ball-rotation','0deg');spark.style.opacity='0';spark.style.transform='translate(-50%,-100%)';paint(0);audio.play().then(()=>{frame()}).catch(e=>console.warn('Trailer loop playback was blocked by the browser.',e));});
  // Restart cleanly if the browser source is refreshed.
  audio.addEventListener('play',()=>{cancelAnimationFrame(raf);frame()});
  // Performance-safe canvas fireworks: bounded particle count, lightweight drawing,
