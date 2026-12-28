@@ -229,3 +229,30 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px var(--gca-gold-glow
 .gca-hall-year-head{display:flex;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid #80623c;padding-bottom:13px;margin-bottom:18px}
 .gca-hall-year-head span{font-size:9px;letter-spacing:2px;color:#d5ad69}.gca-hall-year-head h2{font-size:36px;margin:0;color:#fff}.gca-hall-year-head small{margin-left:auto;color:#c6b5a2;font-size:10px;letter-spacing:1px}
 @media(max-width:760px){.gca-reveal-grid{grid-template-columns:1fr}.gca-program-row{grid-template-columns:1fr 28px;gap:8px}.gca-program-time{grid-column:1/-1}.gca-countdown{gap:5px}.gca-countdown div{min-width:60px;padding:10px 5px}.gca-countdown b{font-size:22px}.gca-ceremony-hero{min-height:590px;padding:60px 18px}.gca-hall-hero{padding:65px 18px}}
+
+
+/* Expanded Golden Crow live ceremony and archive */
+.gca-stage-card{position:relative;overflow:hidden;padding:clamp(24px,4vw,42px);border:1px solid #9b7544;border-radius:15px;background:radial-gradient(ellipse at 90% 0,#6a3b2455,transparent 42%),linear-gradient(135deg,#21161c,#111116 68%);box-shadow:0 22px 60px #0005}
+.gca-stage-card.is-live{border-color:#bd4256;background:radial-gradient(ellipse at 90% 0,#8c1f3855,transparent 42%),linear-gradient(135deg,#28131b,#111116 68%)}
+.gca-stage-status{display:inline-flex;align-items:center;gap:9px;color:#f0ce8d;font-size:10px;font-weight:900;letter-spacing:2px}
+.gca-stage-status i{width:8px;height:8px;border-radius:50%;background:#d7a74d;box-shadow:0 0 0 5px #d7a74d20}
+.gca-stage-card.is-live .gca-stage-status i{background:#ed4f68;box-shadow:0 0 0 5px #ed4f6824,0 0 16px #ed4f68;animation:gca-live-pulse 1.5s infinite}
+@keyframes gca-live-pulse{50%{box-shadow:0 0 0 9px #ed4f680c,0 0 22px #ed4f68}}
+.gca-stage-kicker{margin-top:25px;color:#d9b779;font-size:9px;letter-spacing:2px;font-weight:800}
+.gca-stage-card h3{font:700 clamp(27px,5vw,44px) Georgia,serif;color:#fff;margin:10px 0}
+.gca-stage-card>p{max-width:740px;color:#cfc3c9;font-size:14px;line-height:1.7}
+.gca-stage-presenter{font-size:10px;letter-spacing:1.3px;color:#b9a9ae;margin:18px 0}.gca-stage-presenter b{color:#f2d79d}
+.gca-stage-timer{display:grid;grid-template-columns:170px minmax(0,1fr);gap:20px;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid #ffffff1b}
+.gca-stage-timer b{display:block;color:#f0d59e;font-size:21px;font-variant-numeric:tabular-nums}.gca-stage-timer small{font-size:9px;letter-spacing:1.4px;color:#b3a7ae}
+.gca-stage-progress{height:7px;border-radius:20px;background:#ffffff16;overflow:hidden}.gca-stage-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#a5233d,#e5bf78);border-radius:20px;transition:width .8s linear}
+.gca-results-toolbar,.gca-hall-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:10px;align-items:end;margin:0 0 18px}
+.gca-results-toolbar label{grid-column:1/-1;margin:0;color:#d8b878;font-size:9px;letter-spacing:1.6px}
+.gca-results-toolbar input,.gca-results-toolbar select,.gca-hall-controls input,.gca-hall-controls select{width:100%;min-width:0;background:#111116;border:1px solid #574a4c;color:#f7f2e9;border-radius:7px;padding:12px}
+.gca-hall-controls{grid-template-columns:minmax(0,1fr) 180px 190px;max-width:1100px;margin:0 auto 28px}
+.gca-hall-stats{display:flex;justify-content:center;gap:clamp(20px,5vw,60px);flex-wrap:wrap;margin-top:28px}
+.gca-hall-stats div{display:grid;gap:5px}.gca-hall-stats b{font-size:30px;color:#f0d59e}.gca-hall-stats small{font-size:9px;letter-spacing:1.3px;color:#c0b0b8}
+.gca-program-row.is-current{background:linear-gradient(90deg,#541d2b55,transparent);border-left:3px solid #c34a60}
+.gca-program-time small{display:block;margin-top:5px;color:#9d9299;font-size:9px;letter-spacing:1px}
+.gca-program-admin-summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 15px;margin:8px 0 12px;border:1px solid #6a4b36;border-radius:8px;background:linear-gradient(120deg,#261c19,#17151a);font-size:10px;letter-spacing:1px;color:#e7c98e}
+[data-result-card][hidden],[data-hall-card][hidden],[data-hall-year][hidden]{display:none!important}
+@media(max-width:760px){.gca-stage-timer{grid-template-columns:1fr;gap:12px}.gca-results-toolbar,.gca-hall-controls{grid-template-columns:1fr}.gca-hall-stats{gap:18px}.gca-hall-stats b{font-size:24px}}
