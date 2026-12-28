@@ -884,6 +884,7 @@ async function loadCrewChat(){
  const result=await sb.from("tn_production_chat_messages").select("id,sender_id,body,created_at").order("created_at",{ascending:true}).limit(150);
  if(result.error){box.innerHTML='<div class="empty"><strong>CHAT COULD NOT LOAD</strong>'+safe(friendlyError(result.error))+'</div>';setStatus("crew-chat-status","Could not load crew chat: "+friendlyError(result.error),"error");return;}
  await loadCrewChatNames(result.data||[]);
+ crewChatSeenIds=new Set((result.data||[]).map(message=>message.id));
  renderCrewChat(result.data||[]);
 }
 function updateActiveChatters(){
@@ -899,7 +900,7 @@ function connectCrewChat(){
   .on("presence",{event:"sync"},updateActiveChatters)
   .on("presence",{event:"join"},updateActiveChatters)
   .on("presence",{event:"leave"},updateActiveChatters)
-  .on("postgres_changes",{event:"INSERT",schema:"public",table:"tn_production_chat_messages"},payload=>{
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"tn_production_chat_messages"},async payload=>{
    const box=$("crew-chat-messages");
    const nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<110;
    const message=payload.new;
