@@ -36,6 +36,32 @@
   }
 
   try { localStorage.setItem(REFERRAL_KEY, "invite.html"); } catch (_) {}
+  // Capture a member referral separately from general invitation analytics.
+  // First-touch attribution is retained for 30 days.
+  try {
+    const incoming = new URLSearchParams(location.search).get("ref");
+    if (incoming && /^[A-Fa-f0-9]{10}$/.test(incoming)) {
+      const existingAt = Number(localStorage.getItem("tn_member_referral_captured_at") || 0);
+      const existingCode = localStorage.getItem("tn_member_referral_code") || "";
+      if (!existingCode || !existingAt || Date.now() - existingAt > 30*24*60*60*1000) {
+        localStorage.setItem("tn_member_referral_code", incoming.toUpperCase());
+        localStorage.setItem("tn_member_referral_captured_at", String(Date.now()));
+      }
+    }
+    const savedCode = localStorage.getItem("tn_member_referral_code") || "";
+    if (/^[A-F0-9]{10}$/.test(savedCode)) {
+      document.querySelectorAll('a[href*="membership.html"]').forEach(link => {
+        try {
+          const target = new URL(link.href, location.href);
+          if (target.origin === location.origin) {
+            target.searchParams.set("ref", savedCode);
+            link.href = target.href;
+          }
+        } catch (_) {}
+      });
+    }
+  } catch (_) {}
+
   function visitorId() {
     try {
       let id = localStorage.getItem(VISITOR_KEY);
