@@ -88,7 +88,22 @@
  <div class="note warn">Do not rely on this page as a broadcast watchdog or failover encoder. It cannot keep Streamlabs running, restore internet/power, or guarantee that any platform remains live.</div>
 </section>
 \n
-<section class="panel wide" id="healthCheckLog">
+
+<section class="panel wide" id="platformStatusBoard">
+ <div class="eyebrow">Manual destination-by-destination verification</div><h2>THREE-PLATFORM STATUS BOARD</h2>
+ <p class="small muted">Record what you personally observe on each public stream. Save a timestamped snapshot after checking the feeds. This board does not query YouTube, Twitch or Kick.</p>
+ <div class="row">
+  <div class="field"><label for="statusYoutube">YouTube · CrowRules TV</label><select id="statusYoutube"><option>Not checked</option><option>Receiving clean picture + audio</option><option>Picture issue</option><option>Audio issue</option><option>Offline / not receiving</option><option>Recovering / reconnecting</option></select></div>
+  <div class="field"><label for="statusTwitch">Twitch · @crowrules_tv</label><select id="statusTwitch"><option>Not checked</option><option>Receiving clean picture + audio</option><option>Picture issue</option><option>Audio issue</option><option>Offline / not receiving</option><option>Recovering / reconnecting</option></select></div>
+ </div>
+ <div class="field"><label for="statusKick">Kick · crowrules-tv</label><select id="statusKick"><option>Not checked</option><option>Receiving clean picture + audio</option><option>Picture issue</option><option>Audio issue</option><option>Offline / not receiving</option><option>Recovering / reconnecting</option></select></div>
+ <div class="field"><label for="platformStatusNotes">Operator notes</label><textarea id="platformStatusNotes" rows="2" maxlength="2000" placeholder="What did you see on each public feed? Include any corrective action..."></textarea></div>
+ <div class="actions"><button class="btn" id="savePlatformSnapshot" type="button">Save status snapshot</button><button class="btn alt" id="exportPlatformSnapshots" type="button">Export status history CSV</button><button class="btn alt" id="clearPlatformSnapshots" type="button">Clear history</button></div>
+ <div class="metrics" style="margin-top:12px"><div class="metric"><div class="num" id="platformHealthyNow">0 / 3</div><div class="label">Clean feeds in latest snapshot</div></div><div class="metric"><div class="num" id="platformSnapshotTime">—</div><div class="label">Latest snapshot</div></div><div class="metric"><div class="num" id="platformSnapshotCount">0</div><div class="label">Snapshots saved</div></div></div>
+ <div id="platformSnapshotHistory" class="small muted" aria-live="polite" style="margin-top:12px;max-height:260px;overflow:auto">No platform snapshots recorded.</div>
+ <div class="note warn">A clean local preview or a single platform's confirmation does not prove the other destinations are healthy. Verify each public stream separately after every recovery.</div>
+</section>
+\n<section class="panel wide" id="healthCheckLog">
  <div class="eyebrow">Manual spot checks · operator-entered readings</div><h2>STREAM HEALTH CHECK LOG</h2>
  <p class="small muted">Record the values you see in Streamlabs or your multistream service during the event. Nothing here reads encoder or platform metrics automatically, and no timer or scheduled check is created.</p>
  <div class="metrics" style="margin:12px 0">
@@ -272,7 +287,7 @@
  $('saveHandoff').addEventListener('click',save);
  $('copyHandoff').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('handoffStatusMessage').textContent='Handoff summary copied.'}catch(e){$('handoffStatusMessage').textContent='Clipboard unavailable. Use Export full session backup.'}});
  $('exportSession').addEventListener('click',()=>{
-  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
+  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
   keys.forEach(k=>{try{data.localData[k]=JSON.parse(localStorage.getItem(k)||'null')}catch{data.localData[k]=null}});
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-nye-session-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   $('handoffStatusMessage').textContent='Session backup exported. Store it somewhere safe; it may contain operational notes.';
@@ -285,7 +300,7 @@
  // TacomaNyeBackupRestoreHandler
  const input=document.getElementById('importSessionBackup'),status=document.getElementById('importSessionStatus');
  if(!input||!status)return;
- const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1'];
+ const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1'];
  input.addEventListener('change',async()=>{
   const file=input.files&&input.files[0];if(!file)return;
   try{
@@ -303,6 +318,8 @@
    if(handoff!==null&&handoff!==undefined){if(typeof handoff!=='object'||Array.isArray(handoff))throw new Error('Handoff data is invalid.');clean[allowed[3]]={};for(const k of ['handoffFrom','handoffTo','handoffStatus','handoffNotes','updatedAt'])if(k in handoff)clean[allowed[3]][k]=String(handoff[k]).slice(0,5000)}
    const health=data.localData[allowed[4]];
    if(health!==null&&health!==undefined){if(!Array.isArray(health)||health.length>2000)throw new Error('Health check log is invalid or too large.');clean[allowed[4]]=health.map(e=>{if(!e||typeof e!=='object')throw new Error('Health check entry is invalid.');return{at:String(e.at||''),status:String(e.status||'Healthy').slice(0,100),scope:String(e.scope||'All three platforms').slice(0,100),bitrate:String(e.bitrate||'').slice(0,40),dropped:String(e.dropped||'').slice(0,40),cpu:String(e.cpu||'').slice(0,40),upload:String(e.upload||'').slice(0,40),notes:String(e.notes||'').slice(0,2000)}})}
+   const snapshots=data.localData[allowed[5]];
+   if(snapshots!==null&&snapshots!==undefined){if(!Array.isArray(snapshots)||snapshots.length>2000)throw new Error('Platform status history is invalid or too large.');const valid=['Not checked','Receiving clean picture + audio','Picture issue','Audio issue','Offline / not receiving','Recovering / reconnecting'];clean[allowed[5]]=snapshots.map(e=>{if(!e||typeof e!=='object')throw new Error('Platform snapshot entry is invalid.');for(const k of ['youtube','twitch','kick'])if(!valid.includes(e[k]))throw new Error('Platform snapshot status is invalid.');return{at:String(e.at||''),youtube:e.youtube,twitch:e.twitch,kick:e.kick,notes:String(e.notes||'').slice(0,2000)}})}
    const count=Object.keys(clean).length;if(!count)throw new Error('The backup contains no supported session data.');
    if(!confirm('Import '+count+' saved data sections? This will replace those sections in this browser. Export your current session first if you may need it.'))return;
    for(const k of Object.keys(clean))localStorage.setItem(k,JSON.stringify(clean[k]));
@@ -351,6 +368,45 @@
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-stream-health-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
  $('clearHealthChecks').addEventListener('click',()=>{if(!confirm('Clear all locally saved health check entries? Export the log first if you may need it.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
+ render();
+})();
+</script>
+
+<script>
+(()=> {
+ const key='cr_tacoma_nye_platform_snapshots_v1', $=id=>document.getElementById(id);
+ const ids=['statusYoutube','statusTwitch','statusKick'];
+ let history=[];try{history=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(history))history=[]}catch{}
+ const labels=['YouTube','Twitch','Kick'], clean='Receiving clean picture + audio';
+ function render(){
+  const latest=history[0],n=latest?ids.filter((id,i)=>latest[['youtube','twitch','kick'][i]]===clean).length:0;
+  $('platformHealthyNow').textContent=n+' / 3';
+  $('platformHealthyNow').style.color=n===3?'var(--green)':n?'var(--amber)':'var(--muted)';
+  $('platformSnapshotTime').textContent=latest?new Date(latest.at).toLocaleTimeString():'—';
+  $('platformSnapshotCount').textContent=String(history.length);
+  const box=$('platformSnapshotHistory');box.textContent='';
+  if(!history.length){box.textContent='No platform snapshots recorded.';return}
+  history.slice(0,30).forEach(e=>{
+   const item=document.createElement('div');item.style.cssText='padding:9px 0;border-bottom:1px solid #ffffff20';
+   const head=document.createElement('b');head.textContent=new Date(e.at).toLocaleString();
+   const detail=document.createElement('div');detail.textContent=labels.map((name,i)=>name+': '+e[['youtube','twitch','kick'][i]]).join(' · ');
+   const notes=document.createElement('div');notes.textContent=e.notes||'No notes';
+   item.append(head,detail,notes);box.append(item);
+  });
+ }
+ $('savePlatformSnapshot').addEventListener('click',()=>{
+  const entry={at:new Date().toISOString(),youtube:$('statusYoutube').value,twitch:$('statusTwitch').value,kick:$('statusKick').value,notes:$('platformStatusNotes').value.trim()};
+  history.unshift(entry);
+  try{localStorage.setItem(key,JSON.stringify(history))}catch(e){history.shift();alert('Could not save this snapshot in the browser. Export or clear older history.');return}
+  $('platformStatusNotes').value='';render();
+ });
+ $('exportPlatformSnapshots').addEventListener('click',()=>{
+  const cols=['timestamp','youtube','twitch','kick','notes'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=[cols.join(','),...history.map(e=>[e.at,e.youtube,e.twitch,e.kick,e.notes].map(q).join(','))].join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-platform-status-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ $('clearPlatformSnapshots').addEventListener('click',()=>{if(!confirm('Clear all saved platform status snapshots? Export them first if needed.'))return;history=[];try{localStorage.removeItem(key)}catch{}render()});
  render();
 })();
 </script>
