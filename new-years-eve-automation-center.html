@@ -8,6 +8,30 @@
 <section class="hero"><div class="wrap"><div class="eyebrow">Windows 11 · Streamlabs Desktop companion</div><h1>24-HOUR <span>AUTOMATION.</span></h1><p class="muted">A timed show caller, scene rotation planner, break scheduler and recovery checklist for the December 31, 2026 noon – January 1, 2027 noon Pacific broadcast. Your Control Room rundown can be sent here as an editable cue plan.</p><div class="actions" style="margin-top:16px"><button class="btn" id="startClock">Start cue clock</button><button class="btn alt" id="pauseClock">Pause cue clock</button><button class="btn alt" id="testAlert">Test cue alert</button><button class="btn alt" id="export">Export schedule</button><button class="btn alt" id="importBtn">Import schedule</button><input id="importFile" type="file" accept="application/json" hidden></div><p class="small muted" id="clockMode">Cue clock is stopped. Your browser must remain open for on-screen alerts.</p>
 <div class="actions" style="margin-top:10px"><button class="btn alt" id="keepAwakeBtn" type="button">Enable keep-awake mode</button><span class="small muted" id="keepAwakeStatus" role="status">Keep-awake mode is off</span></div><p class="small muted">Keep-awake mode requests that supported browsers prevent this display from sleeping while the page is open. Keep Windows power settings, Streamlabs and the companion running; no webpage can prevent a closed browser, PC shutdown, network outage or forced tab suspension.</p></div></section>
 <section class="wrap master" aria-label="Master event dashboard"><div class="master-grid"><div class="master-card"><div class="eyebrow">Master event status</div><div class="master-status"><i class="status-dot offline" id="masterDot"></i><div><div class="master-state" id="masterState">OFFLINE</div><div class="small muted" id="masterDetail">Windows companion is not connected</div></div></div><div class="actions master-actions"><button class="btn warn" id="masterEmergency" type="button">Emergency stop</button><button class="btn alt" id="masterStandby" type="button">Disarm + standby</button></div></div><div class="master-card"><div class="label">Current segment</div><div class="value" id="masterCurrent">Awaiting event</div><div class="small muted" id="masterCurrentDetail">Current scheduled block</div></div><div class="master-card"><div class="label">Next segment</div><div class="value" id="masterNext">No cue loaded</div><div class="small muted" id="masterNextDetail">Next scheduled block</div></div><div class="master-card"><div class="label">Remaining in event</div><div class="value" id="masterRemaining">24:00:00</div><div class="small muted" id="masterProgressText">Event window · Dec 31 noon – Jan 1 noon Pacific</div></div></div><div class="operator-line"><div><div class="label">Connection uptime</div><strong id="connectionUptime">—</strong></div><div><div class="label">Browser network</div><strong id="networkState">CHECKING</strong></div><div><div class="label">Last companion heartbeat</div><strong id="heartbeatAge">Waiting</strong></div><div><div class="label">Automation engine</div><strong id="masterAutomation">DISARMED</strong></div><div><div class="label">Schedule storage</div><strong id="masterStorage">Browser autosave enabled</strong></div><div><div class="label">Completed cues</div><strong id="masterCompleted">0 / 0</strong></div></div></section><main class="wrap"><div class="grid">
+
+<section class="panel wide" id="preflightPanel" aria-labelledby="preflightTitle">
+ <div class="eyebrow">Before going live · operator safety</div>
+ <h2 id="preflightTitle">24-HOUR BROADCAST PREFLIGHT</h2>
+ <p class="small muted">Confirm each item on this PC before arming scheduled scene changes. Your confirmations are saved in this browser. Recheck them after any restart, scene edit or equipment change.</p>
+ <div class="metrics" style="margin:12px 0">
+  <div class="metric"><div class="num" id="preflightCount">0 / 8</div><div class="label">Checks confirmed</div></div>
+  <div class="metric"><div class="num" id="preflightState">NOT READY</div><div class="label">Arm readiness</div></div>
+  <div class="metric"><div class="num" id="preflightSaved">NOT SAVED</div><div class="label">Local checklist</div></div>
+ </div>
+ <div class="progress"><i id="preflightProgress"></i></div>
+ <div id="preflightChecks">
+  <label class="check"><input type="checkbox" data-preflight="stream"><span><b>Streamlabs is open and the correct account/channel is selected</b><small>Confirm the intended stream destination before going live.</small></span></label>
+  <label class="check"><input type="checkbox" data-preflight="scenes"><span><b>Every scheduled scene exists and has been tested</b><small>Scene names match exactly; test transitions while not live.</small></span></label>
+  <label class="check"><input type="checkbox" data-preflight="audio"><span><b>Microphone, desktop audio and guest audio are working</b><small>Check meters and make a short local recording or private test.</small></span></label>
+  <label class="check"><input type="checkbox" data-preflight="schedule"><span><b>The 24-hour cue schedule and break durations are correct</b><small>Review times, scene assignments, cue order and return-to-program behavior.</small></span></label>
+  <label class="check"><input type="checkbox" data-preflight="companion"><span><b>Windows companion is connected and Streamlabs heartbeat is healthy</b><small>Confirm the dashboard shows the companion connected and scenes loaded.</small></span></label>
+  <label class="check"><input type="checkbox" data-preflight="power"><span><b>Windows sleep, hibernation and automatic restart are disabled for the event</b><small>Keep the PC plugged into reliable power and prevent scheduled restarts.</small></span></label>
+  <label class="check"><input type="checkbox" data-preflight="network"><span><b>Internet connection and backup recovery plan are ready</b><small>Know how to recover if the ISP, router or PC loses connectivity.</small></span></label>
+  <label class="check"><input type="checkbox" data-preflight="operator"><span><b>An operator can monitor the broadcast and respond to alerts</b><small>Keep the live stream, chat and local companion visible or monitored.</small></span></label>
+ </div>
+ <div class="actions" style="margin-top:12px"><button class="btn alt" id="preflightReset" type="button">Reset all checks</button><button class="btn alt" id="preflightPrint" type="button">Print checklist</button></div>
+ <div class="note warn" id="preflightNotice" role="status">Complete all eight checks to enable the dashboard's Arm Automation button. This checklist is an operator aid, not a guarantee of uninterrupted streaming.</div>
+</section>
 <section class="panel wide" id="companionPanel"><div class="eyebrow">Windows 11 local automation bridge</div><h2>STREAMLABS DESKTOP CONNECTION</h2><p class="small muted">Run the local companion on your PC, connect it here, then send and arm the cue plan. Your API token is sent only to localhost and held in memory.</p><p class="small"><a href="https://github.com/crowrulesentertainment-oss/tacomanights/tree/main/automation-companion" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">Open Windows companion files and installation guide ↗</a> · Requires Node.js LTS on Windows 11.</p>
 <div class="row"><div class="field"><label for="companionToken">Streamlabs Remote Control API token</label><input id="companionToken" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Type or paste the token here"><div class="actions"><button class="btn alt" id="toggleToken" type="button">Show token</button><button class="btn alt" id="clearToken" type="button">Clear token</button></div><small class="muted">You do not need to save it. If Streamlabs will not let you copy it, read it from the Remote Control screen and type it here. You can also click this field and press Ctrl+V if copying becomes available. The token stays in this page's memory and is sent only to your local PC companion.</small></div><div class="field"><label for="companionPort">Streamlabs API port</label><input id="companionPort" type="number" min="1" max="65535" value="59650"></div></div>
 <div class="row"><div class="field"><label for="companionAddress">Local companion address</label><input id="companionAddress" value="ws://127.0.0.1:8765"></div><div class="field"><label>Automation connection</label><div class="metric"><div class="num" id="companionStatus">OFFLINE</div><div class="label" id="companionStatusDetail">Start the Windows companion first</div></div></div></div><div class="field"><label>Actual Streamlabs broadcast status</label><div class="metric"><div class="num" id="broadcastStatus">UNKNOWN</div><div class="label" id="broadcastStatusDetail">Waiting for Streamlabs status event</div></div></div>
@@ -94,4 +118,29 @@
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)monitor()});
  monitor();
 })();
-</script></body></html>
+</script>
+<script>
+(()=> {
+ const checks=[...document.querySelectorAll('[data-preflight]')],arm=document.getElementById('armAutomation');
+ const count=document.getElementById('preflightCount'),state=document.getElementById('preflightState'),saved=document.getElementById('preflightSaved'),bar=document.getElementById('preflightProgress'),notice=document.getElementById('preflightNotice');
+ const key='cr_tacoma_nye_preflight_v1';
+ let ready=false;
+ try{const prior=JSON.parse(localStorage.getItem(key)||'{}');checks.forEach(c=>c.checked=prior[c.dataset.preflight]===true)}catch{}
+ function refresh(){
+  const done=checks.filter(c=>c.checked).length;ready=done===checks.length;
+  count.textContent=done+' / '+checks.length;state.textContent=ready?'READY':'NOT READY';state.style.color=ready?'var(--green)':'var(--amber)';
+  bar.style.width=(done/checks.length*100)+'%';saved.textContent='SAVED LOCALLY';
+  notice.textContent=ready?'All eight operator checks are confirmed. Verify the live scene and cue plan one final time before arming.':'Complete all '+checks.length+' checks before arming. '+(checks.length-done)+' remaining.';
+  if(arm){const companionReady=window.__crCompanionConnected===true;arm.disabled=!ready||!companionReady;arm.title=!ready?'Complete the broadcast preflight first':!companionReady?'Connect the Streamlabs companion first':'Preflight complete';}
+ }
+ checks.forEach(c=>c.addEventListener('change',()=>{const data={};checks.forEach(x=>data[x.dataset.preflight]=x.checked);try{localStorage.setItem(key,JSON.stringify(data))}catch{}refresh()}));
+ document.getElementById('preflightReset').onclick=()=>{if(!confirm('Reset all eight preflight confirmations?'))return;checks.forEach(c=>c.checked=false);try{localStorage.removeItem(key)}catch{}refresh()};
+ document.getElementById('preflightPrint').onclick=()=>window.print();
+ if(arm)arm.addEventListener('click',e=>{if(!ready){e.preventDefault();e.stopImmediatePropagation();alert('Complete all eight broadcast preflight checks before arming automation.')}},true);
+ const originalState=document.getElementById('companionStatus');
+ const updateCompanion=()=>{window.__crCompanionConnected=!!originalState&&originalState.textContent==='CONNECTED';refresh()};
+ if(originalState)new MutationObserver(updateCompanion).observe(originalState,{childList:true,characterData:true,subtree:true});
+ refresh();updateCompanion();
+})();
+</script>
+</body></html>
