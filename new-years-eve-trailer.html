@@ -94,7 +94,7 @@
  let w=0,h=0,dpr=1,particles=[],rockets=[],lastLaunch=0,lastBeat=0,
      previousBass=0,averageBass=0,musicLevel=0,lastFrame=0,frameNo=0,
      fireworksRAF=0,pendingLaunches=[];
- const MAX_PARTICLES=2300,MAX_ROCKETS=22;
+ const MAX_PARTICLES=950,MAX_ROCKETS=12;
  const colors=['#ffd58a','#ed263c','#fff7e8','#a9c8ff','#ff6b7d','#fff0c2','#9fffe0'];
  const rand=(a,b)=>a+Math.random()*(b-a);
  function resize(){
@@ -120,7 +120,7 @@
  }
  function burst(x,y,color,power=1){
   // Mix spherical peonies, crisp rings, fine chrysanthemums and long golden willows.
-  const style=Math.random(),count=Math.min(250,Math.round(rand(125,158)*Math.min(1.58,power)));
+  const style=Math.random(),count=Math.min(145,Math.round(rand(78,102)*Math.min(1.45,power)));
   const base=rand(2.7,3.8)*Math.min(1.7,.9+power*.2);
   addParticle({x,y,px:x,py:y,life:8,max:8,size:rand(15,23)*Math.min(1.5,power),
    color:'#fff8e8',twinkle:0,gravity:0,drag:1,flash:true});
@@ -137,7 +137,7 @@
     secondary:Math.random()>(willow?.91:.95),flicker:rand(.7,1.25)});
   }
   // Fine delayed crackles break up the edge of the main burst.
-  for(let i=0;i<Math.min(42,Math.round(19*power));i++){
+  for(let i=0;i<Math.min(22,Math.round(10*power));i++){
    const a=rand(0,Math.PI*2),s=rand(1.2,3.1);
    addParticle({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,
     life:rand(58,90),max:90,color:'#fff4cf',size:rand(.65,1.05),twinkle:Math.random(),
@@ -147,7 +147,7 @@
  function drawRocket(r){
   ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
   ctx.strokeStyle=r.color;ctx.lineWidth=2.2;ctx.globalAlpha=.92;
-  ctx.shadowBlur=12;ctx.shadowColor=r.color;ctx.beginPath();
+  ctx.shadowBlur=0;ctx.beginPath();
   ctx.moveTo(r.px,r.py);ctx.lineTo(r.x,r.y);ctx.stroke();
   const g=ctx.createRadialGradient(r.x,r.y,0,r.x,r.y,8);
   g.addColorStop(0,'#fff');g.addColorStop(.3,r.color);g.addColorStop(1,'transparent');
@@ -156,8 +156,7 @@
  }
  function fireworks(t){
   if(document.hidden){fireworksRAF=0;lastFrame=0;return}
-  const dt=lastFrame?Math.min(1.35,Math.max(.5,(t-lastFrame)/16.667)):1;
-  const steps=Math.max(1,Math.ceil(dt/.45)),step=dt/steps;
+  const dt=lastFrame?Math.min(1.5,Math.max(.5,(t-lastFrame)/16.667)):1;
   lastFrame=t;frameNo++;
   // A single translucent wash gives trails a smooth, consistent decay.
   ctx.save();ctx.globalCompositeOperation='destination-out';
@@ -189,13 +188,13 @@
   for(let i=pendingLaunches.length-1;i>=0;i--){
    if(t>=pendingLaunches[i].at){launch(pendingLaunches[i].power);pendingLaunches.splice(i,1)}
   }
-  const interval=950-musicLevel*520;
+  const interval=1150-musicLevel*500;
   if(t-lastLaunch>interval){
    launch(1.05+musicLevel*1.8);lastLaunch=t;
-   if(musicLevel>.48&&Math.random()<musicLevel*.82){launch(1.2+musicLevel*1.65);if(musicLevel>.76)launch(1.5+musicLevel*1.5);}
+   if(musicLevel>.55&&Math.random()<musicLevel*.58){launch(1.2+musicLevel*1.65);if(musicLevel>.76)launch(1.5+musicLevel*1.5);}
   }
   rockets=rockets.filter(r=>{
-   r.age+=dt;r.px=r.x;r.py=r.y;for(let s=0;s<steps;s++){r.vx+=r.wind*step;r.vy+=.018*step;r.x+=r.vx*step;r.y+=r.vy*step;}
+   r.age+=dt;r.px=r.x;r.py=r.y;r.vx+=r.wind*dt;r.vy+=.018*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;
    if(frameNo%4===0){
     addParticle({x:r.x,y:r.y,px:r.x,py:r.y,vx:rand(-.25,.25),vy:rand(-.35,.1),
      life:rand(12,22),max:22,color:r.color,size:rand(.7,1.1),gravity:.025,drag:.97,twinkle:.5});
@@ -207,21 +206,18 @@
   particles=particles.filter(p=>{
    if(p.delay>0){p.delay-=dt;return true}
    p.px=p.x;p.py=p.y;
-   // Smaller physics steps keep the sparks smooth when frame timing fluctuates.
-   for(let s=0;s<steps;s++){
-    p.x+=p.vx*step;p.y+=p.vy*step;
-    p.vx*=Math.pow(p.drag||.986,step);
-    p.vy+=(p.gravity||.05)*step;
-   }
+   // One bounded integration step per frame keeps the effect responsive on modest PCs.
+   p.x+=p.vx*dt;p.y+=p.vy*dt;
+   p.vx*=Math.pow(p.drag||.986,dt);
+   p.vy+=(p.gravity||.05)*dt;
    p.life-=dt;
    if(p.life<=0)return false;
    const fade=Math.max(0,Math.min(1,p.life/(p.max*(p.flash?.72:.28))));
    ctx.globalCompositeOperation='lighter';
    if(p.flash){
-    const radius=p.size*(1-p.life/p.max);
-    const glow=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,Math.max(1,radius));
-    glow.addColorStop(0,'rgba(255,255,255,.9)');glow.addColorStop(.22,'rgba(255,238,195,.55)');glow.addColorStop(1,'rgba(255,210,130,0)');
-    ctx.globalAlpha=fade*.7;ctx.fillStyle=glow;ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fill();
+    const radius=Math.max(1,p.size*(1-p.life/p.max));
+    ctx.globalAlpha=fade*.55;ctx.fillStyle='#fff2cf';
+    ctx.fillRect(p.x-radius*.5,p.y-radius*.5,radius,radius);
     return true;
    }
    const flicker=p.flicker||1;
