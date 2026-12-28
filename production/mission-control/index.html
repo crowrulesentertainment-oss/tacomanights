@@ -592,7 +592,7 @@ async function loadGoldenCrowAwards(){
  $("gca-mc-delete-season").classList.toggle("hidden",!isAdmin);
  $("gca-owner-season-editor").classList.toggle("hidden",!isAdmin);
  $("gca-mc-finalize").classList.toggle("hidden",!isAdmin);
- $("gca-ceremony-manager").classList.toggle("hidden",!isAdmin);
+ $("gca-ceremony-manager").classList.toggle("hidden",!isAdmin);$("gca-broadcast-control").classList.toggle("hidden",!isAdmin);
  const res=await sb.from("community_golden_crow_seasons").select("*").order("award_year",{ascending:false});
  if(res.error)throw res.error;
  gcaMcSeasons=res.data||[];
@@ -650,7 +650,84 @@ async function loadGoldenCrowSeason(year){
  const metricRows=[["Categories",gcaMcCategories.length],["Total nominations",gcaMcNominations.length],["Awaiting review",pendingCount],["Assigned judges",gcaMcAssignedJudges.length],["Judging scorecards",scoreCount],["Community votes",voteCount]];
  $("gca-season-live-stats").innerHTML=metricRows.map(([label,value])=>cardStats([label,value])).join("");
  await loadGcaCeremonySchedule(year);
+ await loadGcaBroadcastControl(year);
 }
+let gcaMcBroadcastRows=[],gcaMcBroadcastResults=[],gcaMcBroadcastState={show_status:"standby",current_segment_id:null,featured_result_id:null};
+function gcaBroadcastPaint(){
+ const state=gcaMcBroadcastState||{},status=String(state.show_status||"standby").toUpperCase(),badge=$("gca-broadcast-state");
+ if(badge){badge.className="gca-broadcast-live-state"+(status==="LIVE"?" is-live":status==="PAUSED"?" is-paused":"");badge.querySelector("span").textContent=status}
+ const segment=gcaMcBroadcastRows.find(x=>x.id===state.current_segment_id),result=gcaMcBroadcastResults.find(x=>x.id===state.featured_result_id);
+ $("gca-broadcast-current").textContent=result?"✦ "+gcaBroadcastResultLabel(result):segment?.title||"Select a ceremony segment to prepare the stage.";
+ $("gca-broadcast-subline").textContent=result?"FEATURED REVEAL · "+(segment?.title||"GOLDEN CROW AWARDS"):segment?(segment.presenter? "WITH "+segment.presenter+" · ":"")+new Date(segment.starts_at).toLocaleString("en-US",{timeZone:"America/Los_Angeles",dateStyle:"medium",timeStyle:"short"})+" PT":"WHERE EXCELLENCE TAKES FLIGHT";
+}
+function gcaBroadcastResultLabel(r){
+ const n=gcaMcNominations.find(x=>x.id===r.nomination_id),cat=gcaMcCategories.find(x=>x.category_key===n?.award_category),p=gcaMcProfiles[n?.nominee_user_id]||{};
+ return (Number(r.final_rank)===1?"GOLDEN CROW WINNER":"FINALIST #"+Number(r.final_rank))+" · "+(cat?.title||n?.award_category||"Award")+" · "+(p.display_name||p.username||"Honoree");
+}
+async function loadGcaBroadcastControl(year){
+ const host=$("gca-broadcast-control");if(!host||!year||!isAdmin)return;
+ const [stateRes,scheduleRes,resultRes]=await Promise.all([
+  sb.from("community_golden_crow_broadcast_control").select("*").eq("award_year",year).maybeSingle(),
+  sb.from("community_golden_crow_ceremony_schedule").select("id,starts_at,title,presenter,segment_type,status,sort_order,duration_minutes").eq("award_year",year).in("status",["confirmed","completed"]).order("sort_order").order("starts_at"),
+  sb.from("community_golden_crow_results").select("id,nomination_id,final_rank,is_published,announced_at").eq("award_year",year).order("final_rank").order("created_at")
+ ]);
+ if(stateRes.error||scheduleRes.error||resultRes.error){gcaMcStatus("gca-broadcast-status",(stateRes.error||scheduleRes.error||resultRes.error).message);return}
+ gcaMcBroadcastState=stateRes.data||{award_year:year,show_status:"standby",current_segment_id:null,featured_result_id:null};
+ gcaMcBroadcastRows=scheduleRes.data||[];gcaMcBroadcastResults=resultRes.data||[];
+ const seg=$("gca-broadcast-segment"),priorSeg=seg.value||gcaMcBroadcastState.current_segment_id||"";
+ seg.innerHTML='<option value="">Choose a confirmed segment…</option>'+gcaMcBroadcastRows.map((x,i)=>'<option value="'+esc(x.id)+'">'+String(i+1).padStart(2,"0")+' · '+esc(x.title)+' · '+Number(x.duration_minutes||15)+' min</option>').join("");
+ seg.value=gcaMcBroadcastRows.some(x=>x.id===priorSeg)?priorSeg:"";
+ const result=$("gca-broadcast-result"),priorResult=result.value||"";
+ result.innerHTML='<option value="">Choose a finalist or winner…</option>'+gcaMcBroadcastResults.map(x=>'<option value="'+esc(x.id)+'">'+esc(gcaBroadcastResultLabel(x))+(x.is_published?" · ALREADY PUBLIC":" · NOT REVEALED")+'</option>').join("");
+ result.value=gcaMcBroadcastResults.some(x=>x.id===priorResult)?priorResult:"";
+ const link=$("gca-broadcast-screen-link");if(link)link.href="../../golden-crow-awards/presentation.html?year="+year;
+ gcaBroadcastPaint();
+ gcaMcStatus("gca-broadcast-status",gcaMcBroadcastRows.length+" confirmed segments · "+gcaMcBroadcastResults.filter(x=>!x.is_published&&Number(x.final_rank)===1).length+" unrevealed winners ready.");
+}
+async function saveGcaBroadcastState(patch){
+ const payload={award_year:gcaMcYear(),show_status:gcaMcBroadcastState.show_status||"standby",current_segment_id:gcaMcBroadcastState.current_segment_id||null,featured_result_id:gcaMcBroadcastState.featured_result_id||null,...patch,updated_by:user.id,updated_at:new Date().toISOString()};
+ const {data,error}=await sb.from("community_golden_crow_broadcast_control").upsert(payload,{onConflict:"award_year"}).select("*").single();
+ if(error){gcaMcStatus("gca-broadcast-status",error.message);return false}
+ gcaMcBroadcastState=data;gcaBroadcastPaint();gcaMcStatus("gca-broadcast-status","Control state synchronized to the public presentation screen.");return true;
+}
+async function revealGcaResult(row){
+ if(!row)return false;
+ if(!row.is_published){const {error}=await sb.from("community_golden_crow_results").update({is_published:true,announced_at:new Date().toISOString()}).eq("id",row.id);if(error){gcaMcStatus("gca-broadcast-status",error.message);return false}row.is_published=true;row.announced_at=new Date().toISOString()}
+ const ok=await saveGcaBroadcastState({featured_result_id:row.id});
+ if(ok){await loadGcaBroadcastControl(gcaMcYear());gcaMcStatus("gca-broadcast-status","✦ "+gcaBroadcastResultLabel(row)+" is now featured on the public presentation screen.");}
+ return ok;
+}
+$("gca-broadcast-control").addEventListener("click",async e=>{
+ const b=e.target.closest("[data-gca-broadcast-action]");if(!b||!isAdmin)return;
+ const action=b.dataset.gcaBroadcastAction,year=gcaMcYear();if(!year)return;
+ b.disabled=true;
+ try{
+  if(action==="refresh"){await loadGcaBroadcastControl(year);return}
+  if(action==="start"){
+   const id=$("gca-broadcast-segment").value||gcaMcBroadcastRows[0]?.id;if(!id){gcaMcStatus("gca-broadcast-status","Add and confirm a ceremony segment before starting the show.");return}
+   await saveGcaBroadcastState({show_status:"live",current_segment_id:id});
+  }else if(action==="set-stage"){
+   const id=$("gca-broadcast-segment").value;if(!id){gcaMcStatus("gca-broadcast-status","Choose a segment first.");return}
+   await saveGcaBroadcastState({current_segment_id:id});
+  }else if(action==="next"){
+   const current=gcaMcBroadcastRows.findIndex(x=>x.id===gcaMcBroadcastState.current_segment_id),next=gcaMcBroadcastRows[current+1]||gcaMcBroadcastRows[0];
+   if(!next){gcaMcStatus("gca-broadcast-status","No confirmed ceremony segments are available.");return}
+   $("gca-broadcast-segment").value=next.id;await saveGcaBroadcastState({show_status:"live",current_segment_id:next.id});
+  }else if(action==="pause"){await saveGcaBroadcastState({show_status:"paused"})}
+  else if(action==="resume"){await saveGcaBroadcastState({show_status:"live"})}
+  else if(action==="end"){if(!confirm("End the public ceremony presentation now?"))return;await saveGcaBroadcastState({show_status:"complete"})}
+  else if(action==="reveal-selected"){
+   const row=gcaMcBroadcastResults.find(x=>x.id===$("gca-broadcast-result").value);if(!row){gcaMcStatus("gca-broadcast-status","Choose a finalist or winner to reveal.");return}
+   if(!row.is_published&&!confirm("Reveal "+gcaBroadcastResultLabel(row)+" on the public site and Hall of Fame?"))return;
+   await revealGcaResult(row);
+  }else if(action==="reveal-next"){
+   const row=gcaMcBroadcastResults.find(x=>Number(x.final_rank)===1&&!x.is_published);
+   if(!row){gcaMcStatus("gca-broadcast-status","All generated category winners have already been revealed.");return}
+   if(!confirm("Reveal the next Golden Crow winner: "+gcaBroadcastResultLabel(row)+"?"))return;
+   await revealGcaResult(row);
+  }else if(action==="clear-reveal"){await saveGcaBroadcastState({featured_result_id:null})}
+ }catch(err){gcaMcStatus("gca-broadcast-status",err.message||"Broadcast control action failed.")}finally{b.disabled=false}
+});
 async function loadGcaCeremonySchedule(year){
  const host=$("gca-ceremony-items");if(!host)return;
  const r=await sb.from("community_golden_crow_ceremony_schedule").select("id,starts_at,title,segment_type,presenter,description,media_url,sort_order,status,duration_minutes").eq("award_year",year).order("sort_order").order("starts_at");
