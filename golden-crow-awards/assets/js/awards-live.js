@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id),root=$("page-content"),page=document.bod
 const db=window.TACOMA_SUPABASE;
 const status=(message,error=false)=>{let el=$("gca-live-status");if(!el){el=document.createElement("div");el.id="gca-live-status";el.className="notice";root?.prepend(el)}el.textContent=message||"";el.classList.toggle("error",error)};
 const fmt=v=>v?new Date(v).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"To be announced";
+const fmtPT=v=>v?new Intl.DateTimeFormat("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Los_Angeles",timeZoneName:"short"}).format(new Date(v)):"To be announced";
 const fmtCeremony=v=>v?new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/Los_Angeles",timeZoneName:"short"}).format(new Date(v)):"To be announced";
 const card=(eyebrow,title,body,extra="")=>'<article class="tile"><small>'+esc(eyebrow)+'</small><h3>'+esc(title)+'</h3><p>'+esc(body||"")+'</p>'+extra+'</article>';
 const empty=t=>'<div class="empty">'+esc(t)+'</div>';
