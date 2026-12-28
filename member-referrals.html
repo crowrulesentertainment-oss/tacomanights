@@ -47,6 +47,21 @@
 .community-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .community-button{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;background:var(--red);border:1px solid var(--red);border-radius:3px;color:#fff;text-decoration:none;font:900 .68rem "DM Sans";letter-spacing:.1em;text-transform:uppercase}
 @media(max-width:620px){.community-hero{padding:46px 0 34px}.community-hero h1{font-size:clamp(3.4rem,16vw,5.2rem)}}
+
+.referral-top-ten{margin-top:26px;background:linear-gradient(145deg,#1b1820,#0c0e13);border-top:2px solid var(--gold)}
+.referral-top-ten-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.referral-top-ten-head h3{margin:8px 0 6px;font:900 clamp(2rem,4vw,2.8rem)/.95 "Barlow Condensed";letter-spacing:.02em}
+.referral-top-ten-head p{max-width:690px;margin:0;color:#c0c5ce;font-size:.82rem;line-height:1.65}
+.referral-top-ten-tag{padding:8px 10px;border:1px solid #745d34;background:#2a2115;color:#f0d28e;font-size:.58rem;font-weight:900;letter-spacing:.12em}
+.referral-leaderboard{display:grid;gap:8px}
+.referral-leader{display:grid;grid-template-columns:44px minmax(0,1fr) 76px;align-items:center;gap:13px;padding:13px 15px;background:linear-gradient(100deg,#21161e,#11131a);border:1px solid #ffffff20;border-radius:4px}
+.referral-leader-rank{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#39212b;border:1px solid #714050;color:var(--gold);font:900 1rem "Barlow Condensed"}
+.referral-leader-info{min-width:0}.referral-leader-info strong{display:block;color:#fff;font-size:.84rem;overflow-wrap:anywhere}.referral-leader-info small{display:block;margin-top:4px;color:#aeb2bd;font-size:.67rem}
+.referral-leader-meter{height:5px;margin-top:8px;background:#39333d;border-radius:10px;overflow:hidden}.referral-leader-meter span{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:10px}
+.referral-leader-count{text-align:right;color:var(--gold);font:900 1.8rem/.9 "Barlow Condensed";font-variant-numeric:tabular-nums}.referral-leader-count small{display:block;margin-top:5px;color:var(--muted);font:700 .55rem "DM Sans";letter-spacing:.08em;text-transform:uppercase}
+.referral-leader-empty{padding:24px;text-align:center;border:1px dashed #62525a;color:#c0c5ce;font-size:.8rem}
+.referral-top-ten-foot{margin:15px 0 0!important;color:#969ba7!important;font-size:.68rem!important}
+@media(max-width:620px){.referral-top-ten{padding:18px}.referral-leader{grid-template-columns:36px minmax(0,1fr) 58px;gap:9px;padding:11px}.referral-leader-rank{width:32px;height:32px}.referral-leader-count{font-size:1.5rem}.referral-top-ten-tag{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -73,6 +88,11 @@
    <section class="referral-stat"><strong id="pendingReferrals">—</strong><small>Awaiting email confirmation</small></section>
   </aside>
  </div>
+ <section class="referral-panel referral-top-ten" aria-labelledby="referralTopTenTitle">
+  <div class="referral-top-ten-head"><div><div class="community-meta">COMMUNITY LEADERBOARD</div><h3 id="referralTopTenTitle">TOP 10 MEMBER REFERRERS</h3><p>Recognizing members helping Tacoma Nights grow. Rankings reflect attributed signups; confirmed members are shown separately.</p></div><span class="referral-top-ten-tag">THE 253 · COMMUNITY GROWTH</span></div>
+  <div id="publicReferralLeaderboard" class="referral-leaderboard" aria-live="polite"><div class="referral-leader-empty">Loading the community leaderboard…</div></div>
+  <p class="referral-top-ten-foot" id="publicReferralLeaderboardStatus">Only publicly visible member profiles appear here. No referred-member names or email addresses are displayed.</p>
+ </section>
  <p class="referral-status" id="referralStatus" role="status" aria-live="polite">Checking your member account…</p>
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-bottom"><span>© 2026 CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · THE COMMUNITY NETWORK</span></div></div></footer>
@@ -83,6 +103,25 @@
 const client=window.TACOMA_SUPABASE,el=id=>document.getElementById(id),status=el("referralStatus");
 const say=value=>status.textContent=value;
 let summary=null;
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function loadPublicLeaderboard(){
+ const host=el("publicReferralLeaderboard"),note=el("publicReferralLeaderboardStatus");
+ if(!client||!host)return;
+ try{
+  const {data,error}=await client.rpc("tn_get_member_referral_leaderboard");
+  if(error)throw error;
+  const leaders=data||[],max=Number(leaders[0]?.referral_count)||1;
+  host.innerHTML=leaders.map((member,index)=>{
+   const total=Number(member.referral_count)||0,confirmed=Number(member.confirmed_count)||0;
+   return '<article class="referral-leader"><span class="referral-leader-rank">'+String(index+1).padStart(2,"0")+'</span><div class="referral-leader-info"><strong>'+escapeHtml(member.member_name||"Tacoma Nights member")+'</strong><div class="referral-leader-meter"><span style="width:'+Math.max(4,total/max*100)+'%"></span></div><small>'+confirmed.toLocaleString()+' confirmed · '+Math.max(0,total-confirmed).toLocaleString()+' pending</small></div><strong class="referral-leader-count">'+total.toLocaleString()+'<small>referrals</small></strong></article>';
+  }).join("")||'<div class="referral-leader-empty">The leaderboard is ready for its first member referrals. Invite someone and help grow the 253.</div>';
+  if(note)note.textContent="Showing "+leaders.length+" publicly visible member"+(leaders.length===1?"":"s")+". Counts include attributed signups; confirmed and pending are distinguished above.";
+ }catch(error){
+  host.innerHTML='<div class="referral-leader-empty">The community leaderboard is temporarily unavailable. Your personal referral link and statistics are unaffected.</div>';
+  if(note)note.textContent="Leaderboard could not be loaded right now.";
+  console.warn("Member referral leaderboard:",error);
+ }
+}
 async function load(){
  if(!client){say("Membership services are unavailable. Refresh and try again.");return;}
  const {data:{user},error:authError}=await client.auth.getUser();
@@ -97,6 +136,7 @@ async function load(){
  el("confirmedReferrals").textContent=Number(summary.confirmed_referrals||0).toLocaleString();
  el("pendingReferrals").textContent=Number(summary.pending_referrals||0).toLocaleString();
  say("Your referral link is active. Share it with friends and community members.");
+ await loadPublicLeaderboard();
 }
 async function copy(value,label){
  if(!value){say("Your referral information is not ready yet.");return;}
