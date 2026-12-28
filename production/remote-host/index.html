@@ -854,20 +854,15 @@ $("tracker-status").addEventListener("change",renderAssignmentTracker);
 
 let crewChatChannel=null,crewChatSeenIds=new Set(),crewChatNames=new Map();
 function crewChatTime(value){return new Date(value).toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});}
-async function loadCrewChatNames(rows){
- const ids=[...new Set((rows||[]).map(message=>message.sender_id).filter(Boolean))];
- if(!ids.length)return;
- const result=await sb.from("tn_production_profiles").select("id,display_name").in("id",ids);
- if(!result.error)(result.data||[]).forEach(profile=>{if(profile.display_name)crewChatNames.set(profile.id,profile.display_name);});
+async function loadCrewChatNames(){
+ const result=await sb.rpc("tn_get_crew_chat_directory");
+ if(!result.error)(result.data||[]).forEach(profile=>{if(profile.id&&profile.display_name)crewChatNames.set(profile.id,profile.display_name);});
 }
 async function resolveCrewChatName(senderId){
  if(!senderId)return "Unknown crew member";
  if(senderId===currentUser?.id)return currentProfile?.display_name||"You";
- if(crewChatNames.has(senderId))return crewChatNames.get(senderId);
- const result=await sb.from("tn_production_profiles").select("id,display_name").eq("id",senderId).maybeSingle();
- const name=result.data?.display_name||"Crew member";
- if(result.data?.display_name)crewChatNames.set(senderId,result.data.display_name);
- return name;
+ if(!crewChatNames.size)await loadCrewChatNames();
+ return crewChatNames.get(senderId)||"Crew member";
 }
 function renderCrewChat(rows){
  const box=$("crew-chat-messages"),wasNearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<90;
@@ -883,7 +878,7 @@ async function loadCrewChat(){
  const box=$("crew-chat-messages");
  const result=await sb.from("tn_production_chat_messages").select("id,sender_id,body,created_at").order("created_at",{ascending:true}).limit(150);
  if(result.error){box.innerHTML='<div class="empty"><strong>CHAT COULD NOT LOAD</strong>'+safe(friendlyError(result.error))+'</div>';setStatus("crew-chat-status","Could not load crew chat: "+friendlyError(result.error),"error");return;}
- await loadCrewChatNames(result.data||[]);
+ await loadCrewChatNames();
  crewChatSeenIds=new Set((result.data||[]).map(message=>message.id));
  renderCrewChat(result.data||[]);
 }
