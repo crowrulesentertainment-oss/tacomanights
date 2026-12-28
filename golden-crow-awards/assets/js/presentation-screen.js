@@ -17,7 +17,7 @@ function render(){
   clock.textContent="";progress.style.width="0%";return;
  }
  if(featured){
-  root.innerHTML='<div class="kicker">THE GOLDEN CROW AWARDS · OFFICIAL REVEAL</div><div class="emblem">✦</div><div class="winner-intro">AND THE GOLDEN CROW GOES TO</div><h1 class="winner-name">'+esc(featured.nominee_name)+'</h1><div class="winner-category">'+esc(featured.category_title)+'</div><div class="winner-laurel">✦ &nbsp; ✦ &nbsp; ✦</div><p class="description">A moment of recognition. A story worth remembering. Congratulations.</p>';
+  root.innerHTML='<div class="kicker">THE GOLDEN CROW AWARDS · OFFICIAL REVEAL</div><div class="emblem">✦</div><div class="winner-intro">'+(Number(featured.final_rank)===1?"AND THE GOLDEN CROW GOES TO":"RECOGNIZING AN OUTSTANDING FINALIST")+'</div><h1 class="winner-name">'+esc(featured.nominee_name)+'</h1><div class="winner-category">'+esc(featured.category_title)+'</div><div class="winner-laurel">✦ &nbsp; ✦ &nbsp; ✦</div><p class="description">A moment of recognition. A story worth remembering. Congratulations.</p>';
   if(lastFeatured!==featured.id){document.body.classList.remove("is-revealing");void document.body.offsetWidth;document.body.classList.add("is-revealing");lastFeatured=featured.id}
   clock.textContent="GOLDEN CROW WINNER · "+year;progress.style.width="100%";return;
  }
@@ -60,6 +60,6 @@ async function connect(){
 $("fullscreen").addEventListener("click",()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});
 $("reconnect").addEventListener("click",()=>connect().catch(e=>$("connection").textContent=e.message));
 connect().catch(e=>{$("connection").textContent="CONNECTION ERROR · "+e.message;status("OFFLINE","")});
-tick=window.setInterval(()=>{if(state.show_status==="live"&&segment&&!featured)render()},1000);
+tick=window.setInterval(()=>{if(state.show_status!=="live"||!segment||featured)return;const start=new Date(segment.starts_at).getTime(),duration=Number(segment.duration_minutes||15)*60000,left=Math.max(0,duration-(Date.now()-start)),secs=Math.ceil(left/1000),c=$("stage-clock-live"),p=$("stage-progress-live");if(c)c.textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0")+" REMAINING";if(p)p.style.width=Math.min(100,Math.max(0,(Date.now()-start)/duration*100))+"%"},1000);
 window.addEventListener("beforeunload",()=>{if(channel)db.removeChannel(channel);if(tick)clearInterval(tick)});
 })();
