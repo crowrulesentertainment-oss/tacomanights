@@ -543,7 +543,7 @@ const gcaMcIsoDate=value=>value?new Date(value).toISOString():null;
 async function loadGoldenCrowAwards(){
  if(!can("awards","view")){$("gca-admin-stats").innerHTML=cardStats(["Access","Restricted"]);return}
  $("gca-season-create-card").classList.toggle("hidden",!isAdmin);
- $("gca-judge-assign-card").classList.toggle("hidden",!isAdmin);
+ $("gca-judge-assign-card").classList.toggle("hidden",!isAdmin);$("gca-mc-category-create").classList.toggle("hidden",!isAdmin);
  $("gca-mc-save-phase").classList.toggle("hidden",!isAdmin);
  $("gca-mc-delete-season").classList.toggle("hidden",!isAdmin);
  $("gca-owner-season-editor").classList.toggle("hidden",!isAdmin);
