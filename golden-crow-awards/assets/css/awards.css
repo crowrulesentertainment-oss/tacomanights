@@ -75,3 +75,40 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Golden Crow Awards categories hero */
 .gca-categories-hero{min-height:clamp(500px,66vh,700px);background-position:center 46%}.gca-categories-hero .gca-home-hero-inner{padding-top:clamp(65px,8vw,110px);padding-bottom:clamp(65px,8vw,110px)}.gca-categories-hero h1{max-width:980px}.gca-categories-hero .gca-home-foot{margin-top:44px}
 @media(max-width:700px){.gca-categories-hero{min-height:570px;background-position:58% center}}
+
+
+/* 2026-12-27 sitewide quality, accessibility and small-screen refinements */
+:root{scroll-padding-top:86px}
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe,svg{max-width:100%}
+main{overflow-wrap:anywhere}
+.skip-link{position:fixed;left:16px;top:-80px;z-index:1000;padding:12px 16px;background:#f4dfad;color:#100e0a;border:2px solid #d6ad58;font-weight:800}
+.skip-link:focus{top:12px}
+.navtoggle{min-height:42px;min-width:48px;border-radius:3px;cursor:pointer}
+.navlinks a,.mobilemenu a,.footer a{min-height:28px}
+.mobilemenu{padding-top:14px}
+.mobilemenu.open{display:flex;max-height:min(70vh,560px);overflow-y:auto;overscroll-behavior:contain}
+.mobilemenu a{padding:9px 10px;border:1px solid #ffffff16;border-radius:2px}
+.mobilemenu a[aria-current=page]{color:#fff0c7;border-color:#d6ad58;background:#d6ad5812}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f4dfad;outline-offset:3px}
+button,input,select,textarea{max-width:100%}
+input,select,textarea{font-size:16px}
+textarea{line-height:1.6}
+.actions>*{min-height:44px}
+@media(max-width:700px){
+ .navwrap{width:100%;min-width:0}
+ .brand{flex:1;gap:9px}
+ .brand strong{letter-spacing:1.5px}
+ .brand small{letter-spacing:1.2px}
+ .mobilemenu{padding-left:16px;padding-right:16px;gap:8px}
+ .mobilemenu a{flex:1 1 42%;white-space:normal;line-height:1.4}
+ .hero,.gca-home-hero{overflow:hidden}
+ .hero-meta span{flex:1 1 135px;line-height:1.6}
+ .actions .btn{flex:1 1 180px}
+ .item{flex-wrap:wrap}
+ .formgrid>*{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
