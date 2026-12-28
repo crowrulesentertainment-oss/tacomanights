@@ -29,11 +29,11 @@ main{min-height:100svh;display:grid;place-items:center;padding:100px 18px 40px;b
 .member-goal{isolation:isolate}
 .member-sky{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.98}
 .member-sky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.member-sky svg{position:absolute;right:clamp(115px,19vw,250px);bottom:-2px;width:clamp(145px,23vw,285px);height:92%;max-height:310px;opacity:.62;filter:drop-shadow(0 0 14px #d3b27635)}
+.member-sky svg{position:absolute;right:clamp(95px,16vw,230px);bottom:-5px;width:clamp(210px,31vw,390px);height:108%;max-height:480px;opacity:.9;filter:drop-shadow(0 0 22px #d3b27655) drop-shadow(0 12px 18px #000b)}
 .member-goal-grid{position:relative;z-index:1}
 .member-goal-count{position:relative;z-index:2;backdrop-filter:blur(7px);box-shadow:0 8px 30px #0008}
 .member-goal-copy{position:relative;text-shadow:0 2px 12px #07090d}
-@media(max-width:640px){.member-sky svg{right:8px;width:150px;height:52%;opacity:.35}.member-sky canvas{opacity:.85}.member-goal-count{backdrop-filter:blur(9px)}}
+@media(max-width:640px){.member-sky svg{right:8px;width:190px;height:68%;opacity:.62}.member-sky canvas{opacity:.85}.member-goal-count{backdrop-filter:blur(9px)}}
 @media(prefers-reduced-motion:reduce){.member-sky canvas{display:none}}
 
 /* Live community goal counter — evergreen Tacoma Nights styling */
@@ -140,23 +140,46 @@ body.nye-season main{background:radial-gradient(ellipse at 50% 0%,#76253b36,tran
 <section class="member-goal" aria-labelledby="memberGoalTitle">
   <div class="member-sky" aria-hidden="true">
     <canvas id="memberSkyFireworks"></canvas>
-    <svg viewBox="0 0 260 420" xmlns="http://www.w3.org/2000/svg">
+    <svg class="space-needle-hero" viewBox="0 0 420 620" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="needleMetal" x1="0" x2="1"><stop stop-color="#6c7888"/><stop offset=".28" stop-color="#f2dfb5"/><stop offset=".55" stop-color="#aeb8c5"/><stop offset=".82" stop-color="#596777"/><stop offset="1" stop-color="#d3b276"/></linearGradient>
-        <linearGradient id="needleDeck" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff0cf"/><stop offset=".5" stop-color="#b78e59"/><stop offset="1" stop-color="#354252"/></linearGradient>
-        <filter id="needleGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="snTower" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#263746"/><stop offset=".16" stop-color="#a6b7c5"/><stop offset=".31" stop-color="#f1dfbd"/><stop offset=".48" stop-color="#526779"/><stop offset=".68" stop-color="#d9dce0"/><stop offset=".84" stop-color="#43586a"/><stop offset="1" stop-color="#172735"/></linearGradient>
+        <linearGradient id="snDeck" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff4d9"/><stop offset=".18" stop-color="#c5a77c"/><stop offset=".45" stop-color="#35495a"/><stop offset=".8" stop-color="#111f2d"/><stop offset="1" stop-color="#080f18"/></linearGradient>
+        <radialGradient id="snWindow"><stop stop-color="#ffe9b3"/><stop offset=".48" stop-color="#e6ad62"/><stop offset="1" stop-color="#704b35"/></radialGradient>
+        <linearGradient id="snGlass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff0c7" stop-opacity=".9"/><stop offset=".25" stop-color="#6f9baa" stop-opacity=".55"/><stop offset="1" stop-color="#122333" stop-opacity=".95"/></linearGradient>
+        <filter id="snGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="snShadow"><feGaussianBlur stdDeviation="8"/></filter>
       </defs>
-      <path d="M128 32 L119 139 L137 139 Z" fill="url(#needleMetal)" stroke="#f4dfb8"/>
-      <path d="M126 32 L130 10 L134 32" fill="none" stroke="#e9d4ae" stroke-width="2"/>
-      <path d="M105 142 Q130 119 155 142 L181 160 Q130 177 79 160 Z" fill="url(#needleDeck)" stroke="#e8d3aa" stroke-width="2"/>
-      <path d="M87 153 Q130 135 173 153 L164 177 Q130 190 96 177 Z" fill="#273747" stroke="#d8bd8e" stroke-width="2"/>
-      <path d="M98 160 Q130 146 162 160" fill="none" stroke="#f6dfb4" stroke-width="3" filter="url(#needleGlow)"/>
-      <path d="M119 180 L141 180 L155 390 L105 390 Z" fill="url(#needleMetal)" stroke="#d8c29c"/>
-      <path d="M130 182 L130 390" stroke="#f9e6c4" stroke-opacity=".65" stroke-width="2"/>
-      <path d="M104 390 L156 390 L168 405 L92 405 Z" fill="#34404d" stroke="#d3b276"/>
-      <path d="M0 407 Q45 396 88 406 T176 405 T260 404 L260 420 L0 420Z" fill="#182330"/>
-      <path d="M15 404 L15 376 L33 376 L33 404 M42 405 L42 358 L58 358 L58 405 M187 405 L187 370 L206 370 L206 405 M214 405 L214 348 L232 348 L232 405" fill="#263746" stroke="#b9a27d" stroke-opacity=".55"/>
-      <g fill="#f2c97e"><path d="M21 382h4v5h-4zM48 365h4v6h-4zM52 380h4v6h-4zM194 378h4v6h-4zM220 357h4v6h-4z"/></g>
+      <ellipse cx="210" cy="578" rx="82" ry="17" fill="#000" opacity=".65" filter="url(#snShadow)"/>
+      <!-- Needle spire and antenna -->
+      <path d="M207 27 L210 3 L213 27 L214 88 L206 88Z" fill="#d9e1e8" stroke="#fff0d0" stroke-width="1.5"/>
+      <path d="M210 4V-4" stroke="#fff3d2" stroke-width="2" filter="url(#snGlow)"/>
+      <path d="M208 29L212 29M207 39L213 39M207 52L213 52" stroke="#f9dca7" stroke-width="1.5"/>
+      <!-- Upper mast -->
+      <path d="M204 83L216 83L221 154L199 154Z" fill="url(#snTower)" stroke="#d6dce1" stroke-width="1"/>
+      <path d="M208 86L210 151M214 86L216 151" stroke="#fff0d0" stroke-opacity=".5"/>
+      <!-- Flying saucer roof -->
+      <path d="M117 185Q137 150 210 147Q283 150 303 185L326 208Q210 236 94 208Z" fill="url(#snDeck)" stroke="#f4dfbd" stroke-width="2"/>
+      <path d="M132 184Q210 157 288 184L301 198Q210 222 119 198Z" fill="url(#snGlass)" stroke="#f8e4bd" stroke-width="2"/>
+      <path d="M147 185Q210 165 273 185L281 197Q210 215 139 197Z" fill="#e8b879" opacity=".2"/>
+      <path d="M158 180Q210 168 262 180" fill="none" stroke="#fff2d5" stroke-width="3" filter="url(#snGlow)"/>
+      <path d="M100 208Q210 241 320 208L312 227Q210 258 108 227Z" fill="#182b3a" stroke="#d6bd97" stroke-width="2"/>
+      <path d="M111 211Q210 238 309 211" fill="none" stroke="#ffdfa8" stroke-width="4" filter="url(#snGlow)"/>
+      <path d="M119 220Q210 246 301 220" fill="none" stroke="#8aa9ba" stroke-opacity=".65" stroke-width="2"/>
+      <!-- Restaurant / observation deck window bands -->
+      <path d="M137 191Q210 168 283 191" fill="none" stroke="#fff0c5" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <g fill="#ffe5a8" filter="url(#snGlow)"><circle cx="150" cy="194" r="2.4"/><circle cx="166" cy="189" r="2.2"/><circle cx="184" cy="185" r="2"/><circle cx="210" cy="182" r="2.5"/><circle cx="236" cy="185" r="2"/><circle cx="254" cy="189" r="2.2"/><circle cx="270" cy="194" r="2.4"/></g>
+      <!-- Main tapered concrete/steel support -->
+      <path d="M198 238L222 238L266 564Q210 581 154 564Z" fill="url(#snTower)" stroke="#e4d7c2" stroke-width="1.5"/>
+      <path d="M204 244L210 566M216 244L250 566" fill="none" stroke="#fff0d5" stroke-opacity=".46" stroke-width="2"/>
+      <path d="M198 250L222 250M200 278L226 278M204 310L231 310M208 345L236 345M212 383L241 383M217 423L247 423M222 465L253 465M228 510L260 510" stroke="#172b3a" stroke-width="2" opacity=".8"/>
+      <path d="M188 300L230 300M193 340L235 340M199 382L241 382M205 426L247 426M211 472L253 472M217 520L259 520" stroke="#e8d7bd" stroke-opacity=".42" stroke-width="1"/>
+      <path d="M153 562Q210 579 267 562L280 586Q210 610 140 586Z" fill="#263b4b" stroke="#d7c19e" stroke-width="2"/>
+      <!-- City skyline silhouette and window lights -->
+      <path d="M0 590L0 540L26 540L26 511L49 511L49 558L69 558L69 526L92 526L92 580L117 580L117 545L139 545L139 590Z" fill="#0b1723"/>
+      <path d="M281 590L281 550L304 550L304 518L327 518L327 560L348 560L348 500L373 500L373 544L395 544L395 526L420 526L420 590Z" fill="#0a1622"/>
+      <g fill="#f5c77f" opacity=".85"><path d="M9 550h4v7H9zM33 520h4v8h-4zM76 536h4v8h-4zM102 552h4v7h-4zM296 560h4v8h-4zM316 529h4v8h-4zM355 512h4v8h-4zM381 553h4v7h-4zM403 535h4v8h-4z"/></g>
+      <path d="M0 590Q100 580 210 594T420 590V620H0Z" fill="#07111b"/>
+      <path d="M0 595Q100 585 210 599T420 595" fill="none" stroke="#c3a779" stroke-opacity=".3"/>
     </svg>
   </div>
   <div class="member-goal-grid">
