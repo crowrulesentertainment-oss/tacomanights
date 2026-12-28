@@ -2,7 +2,7 @@
   "name": "tacoma-nights-streamlabs-companion",
   "version": "1.0.0",
   "private": true,
-  "description": "Local Windows companion for Tacoma Nights Streamlabs Desktop cue automation",
+  "description": "Manual-only local Windows companion for Tacoma Nights Streamlabs Desktop scene control and connection monitoring",
   "main": "companion.js",
   "scripts": {
     "start": "node companion.js"
