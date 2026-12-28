@@ -65,8 +65,8 @@ async function boot(){
   const items=await schedule();root.insertAdjacentHTML("beforeend",seasonBanner+section("SAVE THE DATES","Season calendar","Ceremony dates are displayed in Pacific Time for Tacoma, Washington. Season deadlines follow their published timestamps.",calendarMarkup+(items.length?'<h3 style="margin-top:30px">Ceremony schedule</h3><div class="list">'+items.map(x=>'<article class="item"><div><span class="schedule-time">'+fmt(x.starts_at)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.description)+'</p><small>'+esc(x.presenter||"")+'</small></div><span class="pill">'+esc(x.segment_type)+'</span></article>').join("")+'</div>':"")));
  }else if(page==="award-show"){
   const items=await schedule(),published=results.filter(r=>Number(r.award_year)===year),now=Date.now();
-  const active=items.find(x=>new Date(x.starts_at).getTime()<=now&&now<new Date(x.starts_at).getTime()+Number(x.duration_minutes||15)*60000);
-  const next=items.filter(x=>new Date(x.starts_at).getTime()>now).sort((x,y)=>new Date(x.starts_at)-new Date(y.starts_at))[0];
+  const active=items.find(x=>x.status==="confirmed"&&new Date(x.starts_at).getTime()<=now&&now<new Date(x.starts_at).getTime()+Number(x.duration_minutes||15)*60000);
+  const next=items.filter(x=>x.status==="confirmed"&&new Date(x.starts_at).getTime()>now).sort((x,y)=>new Date(x.starts_at)-new Date(y.starts_at))[0];
   const spotlight=active||next,mode=active?"LIVE NOW":next?"UP NEXT":"PROGRAM COMPLETE";
   const dateBlock=season?.ceremony_at?'<div class="gca-ceremony-date"><span>THE FIRST ANNUAL CEREMONY</span><strong>'+esc(fmtCeremony(season.ceremony_at))+'</strong><small>TACOMA, WASHINGTON · PACIFIC TIME</small></div>':'<div class="gca-ceremony-date"><span>OFFICIAL CEREMONY</span><strong>DATE TO BE ANNOUNCED</strong><small>TACOMA, WASHINGTON</small></div>';
   const countdown=season?.ceremony_at?'<div class="gca-countdown" data-gca-countdown="'+esc(season.ceremony_at)+'"><div><b data-days>—</b><small>DAYS</small></div><div><b data-hours>—</b><small>HOURS</small></div><div><b data-minutes>—</b><small>MINUTES</small></div><div><b data-seconds>—</b><small>SECONDS</small></div></div>':"";
