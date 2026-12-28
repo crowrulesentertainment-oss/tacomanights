@@ -89,7 +89,24 @@
 </section>
 \n
 
-<section class="panel wide" id="platformStatusBoard">
+
+<section class="panel wide" id="operatorShiftLog">
+ <div class="eyebrow">Crew continuity · manual check-in</div><h2>OPERATOR SHIFT & RELIEF LOG</h2>
+ <p class="small muted">Use this when an operator takes over, steps away, or returns. Record who is actively responsible and what must not be missed. This is a manual record only; it does not schedule relief or send alerts.</p>
+ <div class="row">
+  <div class="field"><label for="shiftOperator">Operator / moderator</label><input id="shiftOperator" maxlength="100" placeholder="Name or initials"></div>
+  <div class="field"><label for="shiftRole">Role</label><select id="shiftRole"><option>Broadcast operator</option><option>Producer / show caller</option><option>Chat moderator</option><option>Technical support</option><option>Relief operator</option><option>Other crew</option></select></div>
+ </div>
+ <div class="row">
+  <div class="field"><label for="shiftAction">Check-in type</label><select id="shiftAction"><option>Taking over</option><option>Relief / break started</option><option>Returning from break</option><option>Shift completed</option><option>Additional crew joining</option></select></div>
+  <div class="field"><label for="shiftStatus">Broadcast status observed</label><select id="shiftStatus"><option>Live on all three platforms</option><option>One or more platforms need attention</option><option>Temporarily offline / recovering</option><option>Standby / not yet live</option></select></div>
+ </div>
+ <div class="field"><label for="shiftNotes">Handoff notes / outstanding tasks</label><textarea id="shiftNotes" rows="3" maxlength="3000" placeholder="Current scene, next segment, guest status, audio/video concerns, moderation issues, pending follow-ups..."></textarea></div>
+ <div class="actions"><button class="btn" id="saveShiftEntry" type="button">Save crew check-in</button><button class="btn alt" id="exportShiftLog" type="button">Export shift log CSV</button><button class="btn alt" id="clearShiftLog" type="button">Clear shift log</button></div>
+ <div class="metrics" style="margin-top:12px"><div class="metric"><div class="num" id="shiftEntryCount">0</div><div class="label">Crew entries</div></div><div class="metric"><div class="num" id="shiftLatestOperator">—</div><div class="label">Latest operator</div></div><div class="metric"><div class="num" id="shiftLatestTime">—</div><div class="label">Latest check-in</div></div></div>
+ <div id="shiftHistory" class="small muted" aria-live="polite" style="margin-top:12px;max-height:260px;overflow:auto">No crew check-ins recorded.</div>
+</section>
+\n<section class="panel wide" id="platformStatusBoard">
  <div class="eyebrow">Manual destination-by-destination verification</div><h2>THREE-PLATFORM STATUS BOARD</h2>
  <p class="small muted">Record what you personally observe on each public stream. Save a timestamped snapshot after checking the feeds. This board does not query YouTube, Twitch or Kick.</p>
  <div class="row">
@@ -287,7 +304,7 @@
  $('saveHandoff').addEventListener('click',save);
  $('copyHandoff').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('handoffStatusMessage').textContent='Handoff summary copied.'}catch(e){$('handoffStatusMessage').textContent='Clipboard unavailable. Use Export full session backup.'}});
  $('exportSession').addEventListener('click',()=>{
-  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
+  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
   keys.forEach(k=>{try{data.localData[k]=JSON.parse(localStorage.getItem(k)||'null')}catch{data.localData[k]=null}});
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-nye-session-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   $('handoffStatusMessage').textContent='Session backup exported. Store it somewhere safe; it may contain operational notes.';
@@ -300,7 +317,7 @@
  // TacomaNyeBackupRestoreHandler
  const input=document.getElementById('importSessionBackup'),status=document.getElementById('importSessionStatus');
  if(!input||!status)return;
- const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1'];
+ const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1'];
  input.addEventListener('change',async()=>{
   const file=input.files&&input.files[0];if(!file)return;
   try{
@@ -320,6 +337,8 @@
    if(health!==null&&health!==undefined){if(!Array.isArray(health)||health.length>2000)throw new Error('Health check log is invalid or too large.');clean[allowed[4]]=health.map(e=>{if(!e||typeof e!=='object')throw new Error('Health check entry is invalid.');return{at:String(e.at||''),status:String(e.status||'Healthy').slice(0,100),scope:String(e.scope||'All three platforms').slice(0,100),bitrate:String(e.bitrate||'').slice(0,40),dropped:String(e.dropped||'').slice(0,40),cpu:String(e.cpu||'').slice(0,40),upload:String(e.upload||'').slice(0,40),notes:String(e.notes||'').slice(0,2000)}})}
    const snapshots=data.localData[allowed[5]];
    if(snapshots!==null&&snapshots!==undefined){if(!Array.isArray(snapshots)||snapshots.length>2000)throw new Error('Platform status history is invalid or too large.');const valid=['Not checked','Receiving clean picture + audio','Picture issue','Audio issue','Offline / not receiving','Recovering / reconnecting'];clean[allowed[5]]=snapshots.map(e=>{if(!e||typeof e!=='object')throw new Error('Platform snapshot entry is invalid.');for(const k of ['youtube','twitch','kick'])if(!valid.includes(e[k]))throw new Error('Platform snapshot status is invalid.');return{at:String(e.at||''),youtube:e.youtube,twitch:e.twitch,kick:e.kick,notes:String(e.notes||'').slice(0,2000)}})}
+   const shifts=data.localData[allowed[6]];
+   if(shifts!==null&&shifts!==undefined){if(!Array.isArray(shifts)||shifts.length>2000)throw new Error('Operator shift log is invalid or too large.');clean[allowed[6]]=shifts.map(e=>{if(!e||typeof e!=='object')throw new Error('Operator shift entry is invalid.');return{at:String(e.at||''),operator:String(e.operator||'').slice(0,100),role:String(e.role||'').slice(0,100),action:String(e.action||'').slice(0,100),status:String(e.status||'').slice(0,150),notes:String(e.notes||'').slice(0,3000)}})}
    const count=Object.keys(clean).length;if(!count)throw new Error('The backup contains no supported session data.');
    if(!confirm('Import '+count+' saved data sections? This will replace those sections in this browser. Export your current session first if you may need it.'))return;
    for(const k of Object.keys(clean))localStorage.setItem(k,JSON.stringify(clean[k]));
@@ -407,6 +426,41 @@
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-platform-status-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
  $('clearPlatformSnapshots').addEventListener('click',()=>{if(!confirm('Clear all saved platform status snapshots? Export them first if needed.'))return;history=[];try{localStorage.removeItem(key)}catch{}render()});
+ render();
+})();
+</script>
+
+<script>
+(()=> {
+ const key='cr_tacoma_nye_operator_shifts_v1', $=id=>document.getElementById(id);
+ let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entries))entries=[]}catch{}
+ function render(){
+  $('shiftEntryCount').textContent=String(entries.length);
+  const latest=entries[0];$('shiftLatestOperator').textContent=latest?latest.operator:'—';
+  $('shiftLatestTime').textContent=latest?new Date(latest.at).toLocaleTimeString():'—';
+  const box=$('shiftHistory');box.textContent='';
+  if(!entries.length){box.textContent='No crew check-ins recorded.';return}
+  entries.slice(0,40).forEach(e=>{
+   const item=document.createElement('div');item.style.cssText='padding:9px 0;border-bottom:1px solid #ffffff20';
+   const head=document.createElement('b');head.textContent=(e.operator||'Crew member')+' · '+e.action;
+   const time=document.createElement('small');time.style.cssText='display:block;color:var(--gold)';time.textContent=new Date(e.at).toLocaleString()+' · '+e.role;
+   const detail=document.createElement('div');detail.textContent='Broadcast: '+e.status+' · '+(e.notes||'No handoff notes');
+   item.append(head,time,detail);box.append(item);
+  });
+ }
+ $('saveShiftEntry').addEventListener('click',()=>{
+  const operator=$('shiftOperator').value.trim();if(!operator){alert('Enter the operator or moderator name/initials.');$('shiftOperator').focus();return}
+  entries.unshift({at:new Date().toISOString(),operator,role:$('shiftRole').value,action:$('shiftAction').value,status:$('shiftStatus').value,notes:$('shiftNotes').value.trim()});
+  try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){entries.shift();alert('Could not save in this browser. Export or clear older entries.');return}
+  $('shiftNotes').value='';render();
+ });
+ $('exportShiftLog').addEventListener('click',()=>{
+  const cols=['timestamp','operator','role','action','broadcast_status','notes'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=[cols.join(','),...entries.map(e=>[e.at,e.operator,e.role,e.action,e.status,e.notes].map(q).join(','))].join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-operator-shift-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ $('clearShiftLog').addEventListener('click',()=>{if(!confirm('Clear all locally saved operator shift entries? Export them first if needed.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
  render();
 })();
 </script>
