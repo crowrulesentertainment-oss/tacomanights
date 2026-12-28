@@ -837,7 +837,7 @@ function renderMemberReferralReport(){
  const confirmed=rows.filter(x=>x.email_confirmed===true).length,pending=rows.length-confirmed;
  $("member-referral-stats").innerHTML=[["Successful referrals",rows.length],["Confirmed signups",confirmed],["Awaiting confirmation",pending]].map(cardStats).join("");
  const ranking=new Map();
- rows.forEach(x=>{const key=x.referrer_name||"Tacoma Nights member";const item=ranking.get(key)||{name:key,total:0,confirmed:0};item.total++;if(x.email_confirmed===true)item.confirmed++;ranking.set(key,item);});
+ rows.forEach(x=>{const key=x.referrer_id||x.referrer_name||"Tacoma Nights member";const item=ranking.get(key)||{name:key,total:0,confirmed:0};item.total++;if(x.email_confirmed===true)item.confirmed++;ranking.set(key,item);});
  const leaders=[...ranking.values()].sort((a,b)=>b.total-a.total||b.confirmed-a.confirmed||a.name.localeCompare(b.name)).slice(0,10);
  $("member-referral-leaderboard").innerHTML=leaders.map((x,i)=>'<article class="item"><div><b>#'+(i+1)+' · '+esc(x.name)+'</b><p>'+x.total+' referred signup'+(x.total===1?'':'s')+' · '+x.confirmed+' confirmed</p></div><span class="pill gold">'+x.total+'</span></article>').join("")||empty("No referrals have been recorded yet.");
  const q=($("member-referrals-search")?.value||"").trim().toLowerCase(),filter=$("member-referrals-status")?.value||"";
