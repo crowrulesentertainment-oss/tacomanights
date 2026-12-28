@@ -9,82 +9,65 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/platform.css">
 <link rel="stylesheet" href="assets/css/v3.css">
+<link rel="stylesheet" href="assets/css/platform.css">
 <style>
-:root{--ref-line:#ffffff20;--ref-muted:#aeb5bf;--ref-gold:#d3b276;--ref-red:#a51f39;--ref-hot:#df526a}
-*{box-sizing:border-box}
-body{min-height:100vh;overflow-x:hidden;background:#08090d;color:#f7f5f2;font-family:"DM Sans",sans-serif}
-.ref-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:370px;padding:70px 24px;border-bottom:1px solid var(--ref-line);background:linear-gradient(90deg,#06101cf5 0%,#081725d4 58%,#08172565 100%),linear-gradient(0deg,#080d14 0%,transparent 65%),url("https://images.pexels.com/photos/35759714/pexels-photo-35759714.jpeg?auto=compress&cs=tinysrgb&w=2200") center 54%/cover}
-.ref-hero-inner{width:min(100%,1240px);margin:auto}
-.ref-kicker{color:#e9c477;font-size:.68rem;font-weight:900;letter-spacing:.22em;text-transform:uppercase}
-.ref-hero h1{max-width:900px;margin:18px 0 18px;font:900 clamp(3.8rem,9vw,7.4rem)/.82 "Barlow Condensed";letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 8px 36px #0009}
-.ref-hero h1 span{background:linear-gradient(90deg,#ff7584,#f3c66f 55%,#83d7c4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ref-hero p{max-width:680px;margin:0;color:#d6e0e8;font-size:1rem;line-height:1.85}
-.ref-hero-meta{margin-top:24px;color:#e6c77f;font-size:.62rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase}
-.ref-shell{width:min(100% - 40px,1240px);margin:auto;padding:38px 0 84px}
-.ref-welcome{display:flex;align-items:end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:22px;padding:23px 26px;background:linear-gradient(110deg,#171e29,#10151e 68%,#25131b);border:1px solid var(--ref-line);border-left:3px solid #c32b49;box-shadow:0 16px 42px #0003}
-.ref-welcome h2{margin:6px 0 0;font:800 clamp(2rem,4vw,3.3rem)/.95 "Barlow Condensed";text-transform:uppercase}
-.ref-welcome p{max-width:610px;margin:9px 0 0;color:var(--ref-muted);font-size:.85rem;line-height:1.7}
-.ref-overview{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:20px;align-items:stretch}
-.ref-panel{min-width:0;padding:clamp(20px,3vw,30px);background:linear-gradient(145deg,#172431f2,#101720f5);border:1px solid var(--ref-line);border-radius:3px;box-shadow:0 16px 38px #0003}
-.ref-panel h3{margin:0 0 8px;color:#e9c477;font:800 1.55rem/1 "Barlow Condensed";text-transform:uppercase}
-.ref-panel p{color:var(--ref-muted);font-size:.84rem;line-height:1.75}
-.ref-url-label{display:block;margin:22px 0 8px;color:#e4c77f;font-size:.65rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
-.ref-link-row{display:flex;gap:10px;align-items:stretch}
-.ref-link-row input{flex:1;min-width:0;width:100%;padding:13px 14px;background:#09121b;border:1px solid #ffffff30;border-radius:0;color:#f6f8fa;font: .78rem/1.4 "DM Sans",sans-serif}
-.ref-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-.ref-btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:11px 16px;background:var(--ref-red);border:1px solid var(--ref-hot);border-radius:0;color:#fff;font:900 .64rem "DM Sans";letter-spacing:.11em;text-transform:uppercase;cursor:pointer;transition:transform .2s,filter .2s}
-.ref-btn:hover{transform:translateY(-2px);filter:brightness(1.13)}
-.ref-btn.secondary{background:transparent;border-color:#d3b27688;color:#f0cc80}
-.ref-code-block{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:25px;padding:17px 18px;background:#080d14;border:1px solid #d3b27655}
-.ref-code-label{color:var(--ref-muted);font-size:.62rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
-.ref-code{margin-top:5px;color:var(--ref-gold);font:900 clamp(1.7rem,4vw,2.5rem)/1 "Barlow Condensed";letter-spacing:.2em;overflow-wrap:anywhere}
-.ref-stats{display:grid;grid-template-columns:1fr;gap:10px}
-.ref-stat{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:94px;padding:18px 20px;background:linear-gradient(110deg,#172431,#101720);border:1px solid var(--ref-line);border-left:2px solid #a51f39}
-.ref-stat strong{display:block;color:#f3d18d;font:900 2.55rem/.9 "Barlow Condensed";font-variant-numeric:tabular-nums}
-.ref-stat small{display:block;max-width:160px;color:#c0c8d0;font-size:.62rem;font-weight:900;letter-spacing:.1em;line-height:1.5;text-align:right;text-transform:uppercase}
-.ref-footnote{margin-top:20px;padding:17px 19px;background:#0c1119;border:1px solid var(--ref-line);border-left:2px solid #d3b276}
-.ref-footnote p{margin:0;color:#aebbc6;font-size:.76rem;line-height:1.75}
-.ref-status{min-height:24px;margin:14px 0 0;color:#e9c477;font-size:.78rem}
-.ref-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:24px max(20px,calc((100% - 1240px)/2));border-top:1px solid var(--ref-line);background:#070b10;color:#9baab5;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:850px){.ref-overview{grid-template-columns:1fr}.ref-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.ref-stat{display:block;min-height:105px}.ref-stat small{text-align:left;margin-top:9px}}
-@media(max-width:620px){.ref-hero{min-height:315px;padding:52px 18px}.ref-shell{width:calc(100% - 28px);padding:25px 0 55px}.ref-welcome{padding:19px}.ref-panel{padding:18px}.ref-link-row{flex-direction:column}.ref-link-row .ref-btn{width:100%}.ref-stats{grid-template-columns:1fr}.ref-stat{display:flex;min-height:78px}.ref-stat small{text-align:right;margin-top:0}.ref-code-block{align-items:flex-start;flex-direction:column}.ref-footer{padding:20px 15px;flex-direction:column}}
+.referral-shell{width:min(100% - 36px,1320px);margin:auto;padding:clamp(28px,4vw,52px) 0 88px}
+.referral-intro{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin:0 0 22px;padding:20px 22px;background:linear-gradient(120deg,#171a23,#0c0e13);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:5px}
+.referral-intro h2{margin:5px 0 0;font:800 clamp(2rem,4vw,3rem)/.95 "Barlow Condensed";text-transform:uppercase}
+.referral-intro p{max-width:720px;margin:8px 0 0;color:var(--muted);font-size:.84rem;line-height:1.7}
+.referral-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.referral-main{min-width:0;display:grid;gap:20px}
+.referral-panel{min-width:0;padding:25px;background:linear-gradient(145deg,#171a23,#0c0e13);border:1px solid var(--line);border-radius:5px;box-shadow:0 12px 36px #0003}
+.referral-panel h3{margin:0 0 10px;font:800 2rem/1 "Barlow Condensed";text-transform:uppercase}
+.referral-panel p{color:#c0c5ce;font-size:.88rem;line-height:1.7}
+.referral-label{display:block;margin:20px 0 7px;color:var(--gold);font-size:.65rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.referral-link-row{display:flex;gap:8px;align-items:stretch;min-width:0}
+.referral-link-row input{flex:1;min-width:0;width:100%;padding:12px;background:#07090e;color:#fff;border:1px solid #ffffff30;border-radius:2px;font:500 .82rem "DM Sans"}
+.referral-button{min-height:42px;padding:11px 15px;background:var(--red);border:1px solid var(--red);border-radius:3px;color:#fff;font:900 .66rem "DM Sans";letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.referral-button.ghost{background:#151821;border-color:#ffffff35;color:#e8e9ed}
+.referral-button:hover{filter:brightness(1.12)}
+.referral-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.referral-code-box{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:22px;padding:16px;background:#0a0c12;border:1px solid #ffffff24;border-left:3px solid var(--gold)}
+.referral-code-label{color:var(--muted);font-size:.63rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.referral-code{margin-top:5px;color:var(--gold);font:900 clamp(1.7rem,4vw,2.5rem)/1 "Barlow Condensed";letter-spacing:.18em;overflow-wrap:anywhere}
+.referral-sidebar{display:grid;gap:14px;min-width:0}
+.referral-stat{padding:18px;background:linear-gradient(145deg,#171a23,#0c0e13);border:1px solid var(--line);border-left:2px solid var(--red);border-radius:4px}
+.referral-stat strong{display:block;color:#fff;font:900 2.8rem/.95 "Barlow Condensed";font-variant-numeric:tabular-nums}
+.referral-stat small{display:block;margin-top:7px;color:var(--muted);font-size:.65rem;font-weight:900;letter-spacing:.09em;line-height:1.5;text-transform:uppercase}
+.referral-note{margin-top:20px;padding:16px 18px;background:#11141b;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px;color:#c0c5ce;font-size:.78rem;line-height:1.7}
+.referral-status{min-height:24px;margin:14px 0 0;color:var(--gold);font-size:.78rem}
+@media(max-width:1000px){.referral-layout{grid-template-columns:1fr}.referral-sidebar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.referral-shell{width:min(100% - 28px,1320px);padding:26px 0 58px}.referral-panel{padding:17px}.referral-sidebar{grid-template-columns:1fr}.referral-link-row{flex-direction:column}.referral-link-row .referral-button{width:100%}.referral-code-box{align-items:flex-start;flex-direction:column}.referral-intro{padding:17px}}
 </style>
 </head>
 <body>
-<section class="ref-hero">
- <div class="ref-hero-inner">
-  <p class="ref-kicker">Tacoma Nights · Community Growth</p>
-  <h1>Bring someone<br>into the <span>253.</span></h1>
-  <p>Good communities grow through people. Invite a friend to join Tacoma Nights and help bring more voices, stories, and perspectives into the conversation.</p>
-  <div class="ref-hero-meta">YOUR CITY · YOUR STORIES · YOUR WORLD</div>
- </div>
-</section>
-<main class="ref-shell">
- <section class="ref-welcome">
-  <div><div class="eyebrow">Member referral center</div><h2>Your invitation dashboard</h2><p>Your personal link connects new signups to your member account. Referral credit is recorded once when a new account is created and confirmed after its email address is verified.</p></div>
-  <a class="ref-btn secondary" href="members.html">Back to member hub</a>
- </section>
- <div class="ref-overview">
-  <section class="ref-panel">
-   <h3>Share your personal invitation</h3>
-   <p>Copy your link or use your device’s share feature to invite someone directly to Tacoma Nights.</p>
-   <label class="ref-url-label" for="referralUrl">Your unique referral link</label>
-   <div class="ref-link-row"><input id="referralUrl" type="text" readonly aria-label="Your referral link" value="Loading your secure referral link…"><button class="ref-btn" id="copyLink" type="button">Copy link</button></div>
-   <div class="ref-actions"><button class="ref-btn secondary" id="shareLink" type="button">Share invitation</button><button class="ref-btn secondary" id="copyCode" type="button">Copy referral code</button></div>
-   <div class="ref-code-block"><div><div class="ref-code-label">Your member referral code</div><div class="ref-code" id="referralCode">──────────</div></div><span class="eyebrow">Unique to your account</span></div>
-  </section>
-  <aside class="ref-stats" aria-label="Your referral statistics">
-   <div class="ref-stat"><strong id="totalReferrals">—</strong><small>Attributed signups</small></div>
-   <div class="ref-stat"><strong id="confirmedReferrals">—</strong><small>Confirmed members</small></div>
-   <div class="ref-stat"><strong id="pendingReferrals">—</strong><small>Awaiting email confirmation</small></div>
+<div class="topline" id="topline"></div>
+<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span>TACOMA NIGHTS<small>YOUR CITY · YOUR STORIES · YOUR WORLD</small></span></a><button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰ MENU</button><nav class="nav-links" id="primaryNav" aria-label="Primary navigation"><a href="index.html#shows">Shows</a><a href="schedule.html">Schedule</a><a href="segments.html">Segments</a><a href="episodes.html">Episodes</a><a href="community.html">Community</a><a href="partners.html">Partners</a><a href="volunteer-center.html">Volunteer Center</a><a href="about.html">About</a></nav></div></header>
+<section class="community-hero"><div class="wrap"><p class="eyebrow">Tacoma · Pierce County · South Sound</p><h1>BRING SOMEONE<br>INTO THE <span style="color:var(--red2)">253.</span></h1><p>Good communities grow through people. Invite a friend to join Tacoma Nights and help bring more voices, stories, and perspectives into the conversation.</p><div class="community-actions"><a class="btn" href="#referral-dashboard">YOUR INVITATION DASHBOARD ↓</a><a class="btn ghost" href="community.html">EXPLORE THE COMMUNITY</a></div></div></section>
+<main class="referral-shell" id="referral-dashboard">
+ <section class="referral-intro"><div><p class="eyebrow">Member referral center</p><h2>Your invitation dashboard</h2><p>Your personal link connects new signups to your member account. Referral credit is recorded once when a new account is created and confirmed after its email address is verified.</p></div><a class="community-button" href="members.html">BACK TO MEMBER HUB</a></section>
+ <div class="referral-layout">
+  <div class="referral-main">
+   <section class="referral-panel">
+    <div class="community-meta">YOUR PERSONAL INVITATION</div><h3>Share your link. Grow the 253.</h3>
+    <p>Copy your link or use your device’s share feature to invite someone directly to Tacoma Nights.</p>
+    <label class="referral-label" for="referralUrl">Your unique referral link</label>
+    <div class="referral-link-row"><input id="referralUrl" type="text" readonly aria-label="Your referral link" value="Loading your secure referral link…"><button class="referral-button" id="copyLink" type="button">Copy link</button></div>
+    <div class="referral-actions"><button class="referral-button ghost" id="shareLink" type="button">Share invitation</button><button class="referral-button ghost" id="copyCode" type="button">Copy referral code</button></div>
+    <div class="referral-code-box"><div><div class="referral-code-label">Your member referral code</div><div class="referral-code" id="referralCode">──────────</div></div><span class="eyebrow">Unique to your account</span></div>
+   </section>
+   <div class="referral-note">Referral credit is recorded at account creation and cannot be changed by editing the invitation URL afterward. Only one member can receive credit for each signup. Self-referrals and invalid codes are not credited. Partner accounts are not counted as community referrals.</div>
+  </div>
+  <aside class="referral-sidebar" aria-label="Your referral statistics">
+   <section class="referral-stat"><strong id="totalReferrals">—</strong><small>Attributed signups</small></section>
+   <section class="referral-stat"><strong id="confirmedReferrals">—</strong><small>Confirmed members</small></section>
+   <section class="referral-stat"><strong id="pendingReferrals">—</strong><small>Awaiting email confirmation</small></section>
   </aside>
  </div>
- <section class="ref-footnote"><p>Referral credit is recorded at account creation and cannot be changed by editing the invitation URL afterward. Only one member can receive credit for each signup. Self-referrals and invalid codes are not credited. Partner accounts are not counted as community referrals.</p></section>
- <p class="ref-status" id="referralStatus" role="status" aria-live="polite">Checking your member account…</p>
+ <p class="referral-status" id="referralStatus" role="status" aria-live="polite">Checking your member account…</p>
 </main>
-<footer class="ref-footer"><span>Tacoma Nights · Community-powered storytelling</span><span>One company. One universe. · CrowRules Entertainment</span></footer>
+<footer class="site-footer"><div class="wrap"><div class="footer-bottom"><span>© 2026 CrowRules Entertainment. All rights reserved.</span><span>TACOMA NIGHTS · THE COMMUNITY NETWORK</span></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/supabase-client.js"></script>
 <script>
