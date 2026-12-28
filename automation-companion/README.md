@@ -42,6 +42,7 @@ The token is sent over the local loopback connection and held in memory only. Th
 
 ## Safety behavior
 - Automation starts disarmed and never arms itself after restart.
+- The Automation Center includes an eight-item broadcast preflight. Its Arm Automation button stays disabled until all checks are confirmed and the companion is connected; confirmations are saved in that browser.
 - Scene names are validated against Streamlabs before arming.
 - A failed cue attempts the configured Standby scene, then disarms.
 - Break cues automatically restore the configured Main Program scene after the cue duration.
