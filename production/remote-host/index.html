@@ -852,14 +852,29 @@ $("tracker-refresh").addEventListener("click",loadAssignmentTracker);
 $("tracker-search").addEventListener("input",renderAssignmentTracker);
 $("tracker-status").addEventListener("change",renderAssignmentTracker);
 
-let crewChatChannel=null,crewChatSeenIds=new Set();
+let crewChatChannel=null,crewChatSeenIds=new Set(),crewChatNames=new Map();
 function crewChatTime(value){return new Date(value).toLocaleTimeString("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});}
+async function loadCrewChatNames(rows){
+ const ids=[...new Set((rows||[]).map(message=>message.sender_id).filter(Boolean))];
+ if(!ids.length)return;
+ const result=await sb.from("tn_production_profiles").select("id,display_name").in("id",ids);
+ if(!result.error)(result.data||[]).forEach(profile=>{if(profile.display_name)crewChatNames.set(profile.id,profile.display_name);});
+}
+async function resolveCrewChatName(senderId){
+ if(!senderId)return "Unknown crew member";
+ if(senderId===currentUser?.id)return currentProfile?.display_name||"You";
+ if(crewChatNames.has(senderId))return crewChatNames.get(senderId);
+ const result=await sb.from("tn_production_profiles").select("id,display_name").eq("id",senderId).maybeSingle();
+ const name=result.data?.display_name||"Crew member";
+ if(result.data?.display_name)crewChatNames.set(senderId,result.data.display_name);
+ return name;
+}
 function renderCrewChat(rows){
  const box=$("crew-chat-messages"),wasNearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<90;
  if(!rows.length){box.innerHTML='<div class="empty"><strong>THE ROOM IS OPEN</strong>No messages yet. Start the conversation with your crew.</div>';return;}
  box.innerHTML=rows.map(message=>{
   const mine=message.sender_id===currentUser?.id;
-  const name=mine?(currentProfile?.display_name||"You"):"Crew member";
+  const name=mine?(currentProfile?.display_name||"You"):(crewChatNames.get(message.sender_id)||"Crew member");
   return '<article style="max-width:min(88%,680px);align-self:'+(mine?'flex-end':'flex-start')+';background:'+(mine?'#351722':'#191a22')+';border:1px solid '+(mine?'#8c3448':'#ffffff1c')+';border-radius:12px;padding:11px 13px"><div style="display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:6px"><strong style="font-size:.72rem;color:'+(mine?'#f09aaa':'var(--gold)')+'">'+safe(name)+'</strong><time style="font-size:.62rem;color:#999">'+safe(crewChatTime(message.created_at))+'</time></div><div style="font-size:.86rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere">'+safe(message.body)+'</div></article>';
  }).join("");
  if(wasNearBottom)box.scrollTop=box.scrollHeight;
@@ -868,6 +883,7 @@ async function loadCrewChat(){
  const box=$("crew-chat-messages");
  const result=await sb.from("tn_production_chat_messages").select("id,sender_id,body,created_at").order("created_at",{ascending:true}).limit(150);
  if(result.error){box.innerHTML='<div class="empty"><strong>CHAT COULD NOT LOAD</strong>'+safe(friendlyError(result.error))+'</div>';setStatus("crew-chat-status","Could not load crew chat: "+friendlyError(result.error),"error");return;}
+ await loadCrewChatNames(result.data||[]);
  renderCrewChat(result.data||[]);
 }
 function updateActiveChatters(){
@@ -891,7 +907,7 @@ function connectCrewChat(){
     crewChatSeenIds.add(message.id);
     if(box.querySelector(".empty"))box.innerHTML="";
     const mine=message.sender_id===currentUser?.id;
-    const name=mine?(currentProfile?.display_name||"You"):"Crew member";
+    const name=await resolveCrewChatName(message.sender_id);
     const article=document.createElement("article");
     article.style.cssText="max-width:min(88%,680px);align-self:"+(mine?"flex-end":"flex-start")+";background:"+(mine?"#351722":"#191a22")+";border:1px solid "+(mine?"#8c3448":"#ffffff1c")+";border-radius:12px;padding:11px 13px";
     const head=document.createElement("div");head.style.cssText="display:flex;gap:12px;justify-content:space-between;margin-bottom:6px";
