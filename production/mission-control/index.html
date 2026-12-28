@@ -705,14 +705,14 @@ $("gca-broadcast-control").addEventListener("click",async e=>{
   if(action==="refresh"){await loadGcaBroadcastControl(year);return}
   if(action==="start"){
    const id=$("gca-broadcast-segment").value||gcaMcBroadcastRows[0]?.id;if(!id){gcaMcStatus("gca-broadcast-status","Add and confirm a ceremony segment before starting the show.");return}
-   await saveGcaBroadcastState({show_status:"live",current_segment_id:id});
+   await saveGcaBroadcastState({show_status:"live",current_segment_id:id,featured_result_id:null});
   }else if(action==="set-stage"){
    const id=$("gca-broadcast-segment").value;if(!id){gcaMcStatus("gca-broadcast-status","Choose a segment first.");return}
-   await saveGcaBroadcastState({current_segment_id:id});
+   await saveGcaBroadcastState({current_segment_id:id,featured_result_id:null});
   }else if(action==="next"){
    const current=gcaMcBroadcastRows.findIndex(x=>x.id===gcaMcBroadcastState.current_segment_id),next=gcaMcBroadcastRows[current+1]||gcaMcBroadcastRows[0];
    if(!next){gcaMcStatus("gca-broadcast-status","No confirmed ceremony segments are available.");return}
-   $("gca-broadcast-segment").value=next.id;await saveGcaBroadcastState({show_status:"live",current_segment_id:next.id});
+   $("gca-broadcast-segment").value=next.id;await saveGcaBroadcastState({show_status:"live",current_segment_id:next.id,featured_result_id:null});
   }else if(action==="pause"){await saveGcaBroadcastState({show_status:"paused"})}
   else if(action==="resume"){await saveGcaBroadcastState({show_status:"live"})}
   else if(action==="end"){if(!confirm("End the public ceremony presentation now?"))return;await saveGcaBroadcastState({show_status:"complete"})}
