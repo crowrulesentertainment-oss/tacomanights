@@ -90,6 +90,17 @@
 \n
 
 
+
+<section class="panel wide" id="operatorActionJournal">
+ <div class="eyebrow">Live operations · operator-entered record</div><h2>MANUAL OPERATOR ACTION JOURNAL</h2>
+ <p class="small muted">Keep a time-stamped record of important actions you personally take during the broadcast. This is an audit note, not a remote control: it never changes Streamlabs, scenes, audio, platform settings or stream state.</p>
+ <div class="row"><div class="field"><label for="actionType">Action category</label><select id="actionType"><option>Scene switched manually</option><option>Audio adjusted</option><option>Microphone / source checked</option><option>Stream started / confirmed</option><option>Stream status checked</option><option>Break started / ended manually</option><option>Platform setting changed</option><option>Guest brought on / taken off</option><option>Moderator instruction</option><option>Technical recovery action</option><option>Other operator action</option></select></div><div class="field"><label for="actionPlatform">Platform / production area</label><select id="actionPlatform"><option>All platforms / Streamlabs</option><option>YouTube</option><option>Twitch</option><option>Kick</option><option>Local production / PC</option><option>Audio / microphone</option><option>Video / scene</option><option>Guest / green room</option><option>Other</option></select></div></div>
+ <div class="row"><div class="field"><label for="actionOperator">Operator</label><input id="actionOperator" maxlength="120" placeholder="Name or initials"></div><div class="field"><label for="actionResult">Result</label><select id="actionResult"><option>Completed successfully</option><option>Completed — verify later</option><option>Attempted — not resolved</option><option>Escalated to another operator</option><option>Cancelled / not needed</option></select></div></div>
+ <div class="field"><label for="actionDetails">Action details</label><textarea id="actionDetails" rows="3" maxlength="1800" placeholder="What you did and what you observed. Do not include passwords, stream keys or private guest details."></textarea></div>
+ <div class="actions"><button class="btn" id="saveOperatorAction" type="button">Log manual action</button><button class="btn alt" id="exportOperatorActions" type="button">Export action journal CSV</button><button class="btn alt" id="clearOperatorActions" type="button">Clear action journal</button></div>
+ <div class="metrics" style="margin-top:12px"><div class="metric"><div class="num" id="actionEntryCount">0</div><div class="label">Actions logged</div></div><div class="metric"><div class="num" id="actionIssueCount">0</div><div class="label">Unresolved / verify</div></div><div class="metric"><div class="num" id="actionLatestTime">—</div><div class="label">Most recent action</div></div></div>
+ <div id="operatorActionHistory" class="small muted" aria-live="polite" style="margin-top:12px;max-height:340px;overflow:auto">No operator actions logged.</div>
+</section>
 <section class="panel wide" id="audienceModerationLog">
  <div class="eyebrow">Community safety · operator-entered records</div><h2>LIVE CHAT & AUDIENCE MODERATION LOG</h2>
  <p class="small muted">Keep a consistent record of chat issues and moderation decisions across YouTube, Twitch and Kick. This is a manual log only; it does not read chats, moderate accounts or apply platform actions.</p>
@@ -358,7 +369,7 @@
  $('saveHandoff').addEventListener('click',save);
  $('copyHandoff').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('handoffStatusMessage').textContent='Handoff summary copied.'}catch(e){$('handoffStatusMessage').textContent='Clipboard unavailable. Use Export full session backup.'}});
  $('exportSession').addEventListener('click',()=>{
-  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1','cr_tacoma_nye_highlight_log_v1','cr_tacoma_nye_moderation_log_v1','cr_tacoma_nye_asset_checks_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
+  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1','cr_tacoma_nye_highlight_log_v1','cr_tacoma_nye_moderation_log_v1','cr_tacoma_nye_asset_checks_v1','cr_tacoma_nye_operator_actions_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
   keys.forEach(k=>{try{data.localData[k]=JSON.parse(localStorage.getItem(k)||'null')}catch{data.localData[k]=null}});
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-nye-session-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   $('handoffStatusMessage').textContent='Session backup exported. Store it somewhere safe; it may contain operational notes.';
@@ -371,7 +382,7 @@
  // TacomaNyeBackupRestoreHandler
  const input=document.getElementById('importSessionBackup'),status=document.getElementById('importSessionStatus');
  if(!input||!status)return;
- const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1','cr_tacoma_nye_highlight_log_v1','cr_tacoma_nye_moderation_log_v1','cr_tacoma_nye_asset_checks_v1'];
+ const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1','cr_tacoma_nye_highlight_log_v1','cr_tacoma_nye_moderation_log_v1','cr_tacoma_nye_asset_checks_v1','cr_tacoma_nye_operator_actions_v1'];
  input.addEventListener('change',async()=>{
   const file=input.files&&input.files[0];if(!file)return;
   try{
@@ -403,6 +414,8 @@
    if(moderation!==null&&moderation!==undefined){if(!Array.isArray(moderation)||moderation.length>5000)throw new Error('Moderation log is invalid or too large.');clean[allowed[10]]=moderation.map(e=>{if(!e||typeof e!=='object')throw new Error('Moderation entry is invalid.');return{at:String(e.at||''),platform:String(e.platform||'').slice(0,100),category:String(e.category||'').slice(0,120),action:String(e.action||'').slice(0,120),operator:String(e.operator||'').slice(0,120),handle:String(e.handle||'').slice(0,120),outcome:String(e.outcome||'').slice(0,100),notes:String(e.notes||'').slice(0,1800)}})}
    const assets=data.localData[allowed[11]];
    if(assets!==null&&assets!==undefined){if(!Array.isArray(assets)||assets.length>5000)throw new Error('Media readiness log is invalid or too large.');clean[allowed[11]]=assets.map(e=>{if(!e||typeof e!=='object')throw new Error('Media readiness entry is invalid.');return{at:String(e.at||''),name:String(e.name||'').slice(0,180),type:String(e.type||'').slice(0,100),status:String(e.status||'').slice(0,100),location:String(e.location||'').slice(0,240),operator:String(e.operator||'').slice(0,120),fallback:String(e.fallback||'').slice(0,100),notes:String(e.notes||'').slice(0,1800)}})}
+   const actions=data.localData[allowed[12]];
+   if(actions!==null&&actions!==undefined){if(!Array.isArray(actions)||actions.length>10000)throw new Error('Operator action journal is invalid or too large.');clean[allowed[12]]=actions.map(e=>{if(!e||typeof e!=='object')throw new Error('Operator action entry is invalid.');return{at:String(e.at||''),type:String(e.type||'').slice(0,120),platform:String(e.platform||'').slice(0,120),operator:String(e.operator||'').slice(0,120),result:String(e.result||'').slice(0,120),details:String(e.details||'').slice(0,1800)}})}
    const count=Object.keys(clean).length;if(!count)throw new Error('The backup contains no supported session data.');
    if(!confirm('Import '+count+' saved data sections? This will replace those sections in this browser. Export your current session first if you may need it.'))return;
    for(const k of Object.keys(clean))localStorage.setItem(k,JSON.stringify(clean[k]));
@@ -634,6 +647,42 @@
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-media-asset-readiness.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
  $('clearAssetChecks').addEventListener('click',()=>{if(!confirm('Clear all locally saved media and asset checks? Export them first if needed.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
+ render();
+})();
+</script>
+
+<script>
+(()=> {
+ const key='cr_tacoma_nye_operator_actions_v1', $=id=>document.getElementById(id);
+ let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entries))entries=[]}catch{}
+ function render(){
+  $('actionEntryCount').textContent=String(entries.length);
+  $('actionIssueCount').textContent=String(entries.filter(e=>['Completed — verify later','Attempted — not resolved','Escalated to another operator'].includes(e.result)).length);
+  $('actionLatestTime').textContent=entries[0]?new Date(entries[0].at).toLocaleTimeString():'—';
+  const box=$('operatorActionHistory');box.textContent='';
+  if(!entries.length){box.textContent='No operator actions logged.';return}
+  entries.slice(0,80).forEach(e=>{
+   const item=document.createElement('div');item.style.cssText='padding:10px 0;border-bottom:1px solid #ffffff20';
+   const head=document.createElement('b');head.textContent=e.type+' · '+e.result;
+   const time=document.createElement('small');time.style.cssText='display:block;color:var(--gold)';time.textContent=new Date(e.at).toLocaleString()+' · '+e.platform+' · '+(e.operator||'Operator not entered');
+   const detail=document.createElement('div');detail.textContent=e.details||'No details entered';
+   item.append(head,time,detail);box.append(item);
+  });
+ }
+ $('saveOperatorAction').addEventListener('click',()=>{
+  const details=$('actionDetails').value.trim(),operator=$('actionOperator').value.trim();
+  if(!details){alert('Enter a brief description of the action.');$('actionDetails').focus();return}
+  entries.unshift({at:new Date().toISOString(),type:$('actionType').value,platform:$('actionPlatform').value,operator,result:$('actionResult').value,details});
+  try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){entries.shift();alert('Could not save locally. Export or clear older entries.');return}
+  $('actionDetails').value='';render();
+ });
+ $('exportOperatorActions').addEventListener('click',()=>{
+  const cols=['timestamp','action_category','production_area','operator','result','details'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=[cols.join(','),...entries.map(e=>[e.at,e.type,e.platform,e.operator,e.result,e.details].map(q).join(','))].join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-manual-operator-action-journal.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ $('clearOperatorActions').addEventListener('click',()=>{if(!confirm('Clear all locally saved operator action records? Export them first if needed.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
  render();
 })();
 </script>
