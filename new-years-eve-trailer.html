@@ -33,6 +33,31 @@
 @keyframes revealRise{from{transform:translateY(45px) scale(.94);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 .small{font-size:clamp(12px,1.5vw,24px);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:3vh}
 #fireworks{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen}
+/* Tacoma's crystal New Year ball: a polished, illuminated sphere descending a lit mast. */
+.ball-scene .backdrop:after{background:linear-gradient(90deg,#02040bc9,#02040b50 50%,#02040bc9),linear-gradient(0deg,#02040bd9 0%,#02040b25 58%,#02040b80)}
+.ball-drop-world{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;perspective:1000px}
+.drop-mast{position:absolute;left:50%;top:-2%;height:106%;width:clamp(8px,.8vw,15px);transform:translateX(-50%);background:linear-gradient(90deg,#161a24,#d9e4ed 18%,#fff 34%,#687887 53%,#f8dca2 72%,#202633);box-shadow:0 0 18px #d9eaff88,0 0 60px #ffd58a55}
+.mast-rail{position:absolute;left:50%;top:0;height:100%;width:clamp(28px,3vw,58px);transform:translateX(-50%);border-left:2px solid #e7edf0aa;border-right:2px solid #e7edf0aa;box-shadow:inset 0 0 12px #fff3}
+.mast-cap{position:absolute;left:50%;top:0;width:clamp(70px,8vw,145px);height:12px;transform:translateX(-50%);background:linear-gradient(#fff,#687887 45%,#171e2a);border-radius:50%;box-shadow:0 0 22px #fff9}
+.mast-light{position:absolute;left:50%;top:0;width:clamp(110px,12vw,220px);height:100%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#ffd58a12 48%,transparent)}
+.drop-ball{--drop-progress:0;position:absolute;left:50%;top:0;width:clamp(150px,18vw,310px);height:clamp(150px,18vw,310px);transform:translate(-50%,calc(-100% + var(--drop-progress)*115vh));filter:drop-shadow(0 18px 24px #000b) drop-shadow(0 0 34px #ffd58a99);z-index:3}
+.ball-shell{position:absolute;inset:8%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 30% 18%,#fff 0%,#fff7df 5%,#dce8f4 13%,#8d9eb3 22%,#28394d 42%,#111a2a 60%,#030712 78%);border:clamp(4px,.55vw,9px) solid #f5d99b;box-shadow:inset 10px 12px 20px #fff9,inset -18px -24px 36px #000e,0 0 0 3px #fff8,0 0 30px #ffd58a,0 0 90px #ffd58a88}
+.ball-shell:before{content:"";position:absolute;inset:4%;border-radius:50%;border:2px solid #fff9;box-shadow:inset 0 0 20px #fff7,0 0 18px #fff8}
+.ball-shell:after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 4deg at 50% 50%,#fff0 0deg 13deg,#fff8 13.4deg 14deg,#17283c66 14.5deg 15deg,#fff0 15.5deg 30deg);mix-blend-mode:screen;opacity:.65}
+.ball-facet{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#fff9,#fff0 28%,#91b6d966 46%,#fff0 61%,#ffd58a66);mix-blend-mode:screen}
+.facet-a{transform:rotate(28deg) scale(.88,.98)}.facet-b{transform:rotate(82deg) scale(.82,.96);opacity:.55}.facet-c{transform:rotate(145deg) scale(.9,.98);opacity:.48}.facet-d{transform:rotate(210deg) scale(.78,.94);opacity:.6}
+.ball-highlight{position:absolute;z-index:2;left:17%;top:10%;width:34%;height:22%;border-radius:50%;background:linear-gradient(120deg,#fff 0%,#fff9 22%,#fff0 100%);filter:blur(4px);transform:rotate(-32deg)}
+.ball-core{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,#fff9 0%,#ffd58a55 24%,#ed263c22 55%,transparent 72%);filter:blur(8px)}
+.ball-lettering{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff9e9;font-weight:900;font-size:clamp(22px,3vw,48px);letter-spacing:.08em;text-shadow:0 2px 8px #000,0 0 15px #fff9;line-height:.9}
+.ball-lettering span{font-size:.48em;letter-spacing:.28em;color:#ffd58a}
+.ball-crown{position:absolute;left:50%;top:-4%;width:35%;height:14%;transform:translateX(-50%);background:linear-gradient(90deg,#7a552a,#fff0c2 28%,#fff 50%,#b77b36 75%,#fff0c2);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);filter:drop-shadow(0 0 8px #ffd58a)}
+.ball-ring{position:absolute;inset:3%;border:2px solid #fff9;border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 15px #fff9}
+.ring-two{inset:10%;transform:rotateY(68deg);border-color:#ffd58a}
+.drop-spark{position:absolute;left:50%;top:0;width:clamp(210px,23vw,390px);height:clamp(210px,23vw,390px);border-radius:50%;transform:translate(-50%,-100%);background:radial-gradient(circle,#fff 0%,#fff9 8%,#ffd58a66 24%,#ed263c22 48%,transparent 72%);opacity:0;z-index:2}
+.ball-copy{position:absolute;left:5%;top:50%;transform:translateY(-50%);width:min(40vw,680px);text-align:left;text-shadow:0 8px 35px #000}
+.ball-copy .kicker{letter-spacing:.24em}.ball-copy .headline{font-size:clamp(34px,5.2vw,86px)}.ball-copy .sub{letter-spacing:.08em;font-size:clamp(12px,1.2vw,20px)}.ball-copy .small{letter-spacing:.2em}
+@media(max-width:700px){.ball-copy{left:4%;top:64%;width:92%;text-align:center}.ball-copy .headline{font-size:clamp(30px,8vw,52px)}.ball-copy .sub{margin-top:1vh}.drop-ball{width:clamp(130px,36vw,210px);height:clamp(130px,36vw,210px)}}
+
 #vignette{position:absolute;inset:0;z-index:5;pointer-events:none;box-shadow:inset 0 0 12vw 4vw #000b}
 #progress{position:absolute;z-index:9;bottom:0;left:0;height:4px;background:var(--red);width:0;box-shadow:0 0 18px var(--red)}
 #hint{position:absolute;z-index:10;bottom:16px;right:22px;color:#ffffff80;font-size:10px;letter-spacing:.25em;text-transform:uppercase}
@@ -49,7 +74,7 @@
   <section class="scene" data-start="39" data-end="49"><div class="backdrop rainier"></div><div class="copy"><div class="kicker">The countdown begins</div><div class="headline">Tacoma…<br>Are you ready?</div><div class="sub">A fresh chapter is just seconds away.</div></div></section>
   <section class="scene" data-start="49" data-end="59"><div class="backdrop waterfront"></div><div class="copy"><div class="kicker">Together, we count it down</div><div class="count" id="countNum">10</div><div class="small">Tacoma Nights · New Year's Eve</div><div class="sub" style="font-size:clamp(14px,1.7vw,28px);color:#fff">THE SOUTH SOUND IS READY.</div></div></section>
   <section class="scene" data-start="59" data-end="72"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">A new chapter starts now</div><div class="year">2027</div><div class="headline gold" style="font-size:clamp(48px,6.5vw,100px);margin-top:3vh">HAPPY 2027!</div><div class="sub">A new year. A new chapter. Together.</div></div></section>
-  <section class="scene" data-start="72" data-end="82"><div class="backdrop waterfront"></div><div class="copy"><div class="brand" style="font-size:clamp(60px,9vw,150px)">Tacoma<span>Nights</span></div><div class="rule"></div><div class="headline" style="font-size:clamp(30px,4vw,66px)">Your 253. Your stories.</div><div class="sub">A CrowRules Entertainment production</div><div style="margin-top:18px;color:#ffffff99;font-size:11px;letter-spacing:2px">TACOMA WATERFRONT PHOTOGRAPHY · WILLIAM JACOBS / PEXELS</div></div></section>
+  <section class="scene ball-scene" data-start="72" data-end="82"><div class="backdrop waterfront"></div><div class="ball-drop-world" aria-hidden="true"><div class="drop-mast"><div class="mast-cap"></div><div class="mast-rail"></div><div class="mast-light"></div></div><div class="drop-ball" id="dropBall"><div class="ball-crown"></div><div class="ball-shell"><div class="ball-facet facet-a"></div><div class="ball-facet facet-b"></div><div class="ball-facet facet-c"></div><div class="ball-facet facet-d"></div><div class="ball-highlight"></div><div class="ball-core"></div><div class="ball-lettering">253<br><span>2027</span></div></div><div class="ball-ring ring-one"></div><div class="ball-ring ring-two"></div></div><div class="drop-spark" id="dropSpark"></div></div><div class="copy ball-copy"><div class="kicker">The moment we've been waiting for</div><div class="headline">Tacoma's<br><span class="gold">New Year</span><br>begins now.</div><div class="sub">One city. One community. A brand-new chapter.</div><div class="small">HAPPY NEW YEAR · 2027</div></div></section>
  </div>
  <canvas id="fireworks"></canvas><div id="vignette"></div><div id="progress"></div><div id="hint">Tacoma Nights · 2027</div>
 </div>
@@ -63,6 +88,9 @@
   const i=scenes.findIndex(s=>t>=Number(s.dataset.start)&&t<Number(s.dataset.end));
   if(i!==last){scenes.forEach((s,n)=>s.classList.toggle('active',n===i));last=i}
   progress.style.width=Math.min(100,t/duration*100)+'%';
+  const finalScene=scenes[scenes.length-1],finalStart=Number(finalScene.dataset.start),finalEnd=Number(finalScene.dataset.end);
+  if(t>=finalStart){const p=Math.max(0,Math.min(1,(t-finalStart)/(finalEnd-finalStart)));const ball=document.getElementById('dropBall'),spark=document.getElementById('dropSpark');ball.style.setProperty('--drop-progress',String(1-Math.pow(1-p,1.45)));if(p>.88){spark.style.opacity=String(Math.min(.9,(p-.88)*7.5));spark.style.transform='translate(-50%,-50%) scale('+String(1+(p-.88)*2)+')';}else spark.style.opacity='0';}
+
   const elapsed=t-countdownStart;if(elapsed>=0&&elapsed<10){const n=Math.max(1,10-Math.floor(elapsed));const el=document.getElementById('countNum');if(n!==lastCount){lastCount=n;el.textContent=String(n);el.animate([{transform:'translateY(22px) scale(.78)',opacity:0,filter:'blur(10px)'},{transform:'translateY(0) scale(1.12)',opacity:1,filter:'blur(0)'},{transform:'translateY(0) scale(1)',opacity:1,filter:'blur(0)'}],{duration:680,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'})}}
  }
  function frame(){paint(audio.currentTime);if(audio.currentTime<duration&&!audio.paused)raf=requestAnimationFrame(frame)}
