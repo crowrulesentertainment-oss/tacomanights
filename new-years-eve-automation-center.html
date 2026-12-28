@@ -56,7 +56,7 @@
  </div>
  <div class="field"><label for="handoffStatus">Current broadcast status</label><select id="handoffStatus"><option>Live on all three platforms</option><option>Live on YouTube and Twitch</option><option>Live on YouTube and Kick</option><option>Live on Twitch and Kick</option><option>Live on one platform only</option><option>Temporarily offline / recovering</option><option>Standby / not yet live</option></select></div>
  <div class="field"><label for="handoffNotes">What the next operator needs to know</label><textarea id="handoffNotes" rows="4" placeholder="Current scene, next planned segment, audio status, platform issues, guest status, moderation notes..."></textarea></div>
- <div class="actions"><button class="btn" id="saveHandoff" type="button">Save handoff note</button><button class="btn alt" id="copyHandoff" type="button">Copy handoff summary</button><button class="btn alt" id="exportSession" type="button">Export full session backup</button></div>
+ <div class="actions"><button class="btn" id="saveHandoff" type="button">Save handoff note</button><button class="btn alt" id="copyHandoff" type="button">Copy handoff summary</button><button class="btn alt" id="exportSession" type="button">Export full session backup</button><label class="btn alt" for="importSessionBackup" style="cursor:pointer">Import session backup</label><input id="importSessionBackup" type="file" accept="application/json,.json" hidden><span class="small muted" id="importSessionStatus" role="status"></span></div>
  <div class="small muted" id="handoffStatusMessage" role="status" style="margin-top:10px">Handoff notes stay in this browser until exported.</div>
  <div class="note">Before transferring control: confirm who is monitoring chat, who can access Streamlabs, whether each platform is still live, and how to contact the outgoing operator. Do not share stream keys or API tokens in handoff notes.</div>
 </section>
@@ -70,7 +70,24 @@
  <div class="cue"><time>PC / POWER</time><div><b>Computer, power or internet fails</b><small>Restore power and network, reopen Streamlabs, inspect the live status on each platform, then decide whether to resume or create a new broadcast. A web dashboard cannot keep a PC or stream alive through an outage.</small></div><span class="pill">RECOVER</span></div>
  <div class="note warn">Do not assume a green local connection means all three platforms are live. Confirm the public player on each destination after recovery.</div>
 </section>
-<section class="panel wide" id="incidentLog">
+
+<section class="panel wide" id="manualRunbook">
+ <div class="eyebrow">Operator-controlled sequence · no automation</div><h2>MANUAL BROADCAST RUNBOOK</h2>
+ <p class="small muted">A practical sequence for starting, monitoring and ending the 24-hour show. These are reminders only: every action remains in your hands.</p>
+ <div class="row">
+  <div class="metric"><h3>BEFORE GOING LIVE</h3>
+   <ol class="small"><li>Open Streamlabs and confirm the correct scene and audio sources.</li><li>Start a short local test recording; review picture, microphone, desktop and guest audio.</li><li>Confirm all three destinations are selected in your multistream setup.</li><li>Start the broadcast manually, then verify the public feed on YouTube, Twitch and Kick.</li><li>Tell viewers the show is live only after all intended destinations are confirmed.</li></ol>
+  </div>
+  <div class="metric"><h3>WHILE ON AIR</h3>
+   <ol class="small"><li>Keep the Streamlabs output status and public streams within reach.</li><li>Check audio meters, encoder health, upload stability and chat moderation regularly.</li><li>Make every scene, break and return manually in Streamlabs.</li><li>Log outages, fixes and operator handoffs with timestamps.</li><li>After a recovery, verify picture and sound on each affected platform again.</li></ol>
+  </div>
+ </div>
+ <div class="metric" style="margin-top:10px"><h3>ENDING THE EVENT</h3>
+  <ol class="small"><li>Announce the final segment and ending to viewers.</li><li>Confirm the intended final scene and audio manually.</li><li>Stop the stream from Streamlabs only when you are ready to end the broadcast.</li><li>Check each platform to confirm the live session has ended.</li><li>Export the incident log and full session backup; save them outside this browser.</li></ol>
+ </div>
+ <div class="note warn">Do not rely on this page as a broadcast watchdog or failover encoder. It cannot keep Streamlabs running, restore internet/power, or guarantee that any platform remains live.</div>
+</section>
+\n<section class="panel wide" id="incidentLog">
  <div class="eyebrow">Manual operator notes · local to this browser</div><h2>BROADCAST INCIDENT & HANDOFF LOG</h2>
  <p class="small muted">Record dropouts, audio issues, reconnects, moderation handoffs or operator changes. Entries are saved in this browser and are not sent to the streaming platforms.</p>
  <div class="row"><div class="field"><label for="incidentType">Entry type</label><select id="incidentType"><option>Operator note</option><option>Platform dropout</option><option>Audio / video issue</option><option>Network issue</option><option>Reconnect / recovery</option><option>Moderation handoff</option><option>Operator handoff</option></select></div><div class="field"><label for="incidentPlatform">Platform</label><select id="incidentPlatform"><option>All platforms</option><option>YouTube</option><option>Twitch</option><option>Kick</option><option>Local / Streamlabs</option></select></div></div>
