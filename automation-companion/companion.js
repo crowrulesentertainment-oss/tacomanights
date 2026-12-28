@@ -57,5 +57,23 @@ wss.on('connection',c=>{clients.add(c);c.on('message',raw=>{try{handle(c,JSON.pa
 server.listen(PORT,HOST,()=>{console.log('\nTACOMA NIGHTS · STREAMLABS COMPANION\nLocal control socket: ws://'+HOST+':'+PORT+'\nHealth check: http://'+HOST+':'+PORT+'/health\nKeep this window open during the event. Press Ctrl+C to stop.\n')});
 const scheduler=setInterval(tick,500);
 const statusHeartbeat=setInterval(()=>{if(slConnected)sendState()},2000);
-function shutdown(){armed=false;clearInterval(scheduler);clearInterval(statusHeartbeat);closeSL();server.close(()=>process.exit(0))}
+// Probe Streamlabs itself to detect half-open connections.
+let streamProbeBusy=false;
+const streamProbe=setInterval(async()=>{
+  if(!slConnected||streamProbeBusy)return;
+  streamProbeBusy=true;
+  try{
+    const activeId=await rpc('ScenesService','activeSceneId');
+    const found=scenes.find(s=>s.id===activeId);
+    if(found)currentScene=found.name;
+    sendState();
+  }catch(err){
+    record('warning','Streamlabs heartbeat probe failed: '+err.message);
+    const oldSocket=slSocket;
+    closeSL();
+    try{oldSocket?.close()}catch{}
+    scheduleSLReconnect();
+  }finally{streamProbeBusy=false}
+},15000);
+function shutdown(){armed=false;clearInterval(scheduler);clearInterval(statusHeartbeat);clearInterval(streamProbe);reconnectEnabled=false;if(reconnectTimer)clearTimeout(reconnectTimer);closeSL();server.close(()=>process.exit(0))}
 process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);
