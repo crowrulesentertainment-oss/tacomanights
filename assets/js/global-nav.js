@@ -47,6 +47,7 @@
     <a class="tn-signin" href="${url('membership.html?mode=login')}">Sign in</a>
     <a class="tn-join" href="${url('membership.html?mode=signup')}">Join free</a>
     <a class="tn-member-hub" href="${url('members.html')}" hidden>Member hub</a>
+    <a class="tn-member-referrals" href="${url('member-referrals.html')}" hidden>Invite friends</a>
     <button class="tn-signout" type="button" hidden>Sign out</button>`;
 
   function renderNavigation() {
@@ -148,6 +149,7 @@
     memberNav.querySelector('.tn-signin').hidden = signedIn;
     memberNav.querySelector('.tn-join').hidden = signedIn;
     memberNav.querySelector('.tn-member-hub').hidden = !signedIn;
+    memberNav.querySelector('.tn-member-referrals').hidden = !signedIn;
     memberNav.querySelector('.tn-signout').hidden = !signedIn;
   }
   let supabasePromise = null;
