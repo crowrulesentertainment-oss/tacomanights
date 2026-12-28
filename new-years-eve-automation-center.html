@@ -90,7 +90,18 @@
 \n
 
 
-<section class="panel wide" id="guestReadinessLog">
+<section class="panel wide" id="highlightCaptureLog">
+ <div class="eyebrow">Post-production · manual capture notes</div><h2>HIGHLIGHT & CLIP CAPTURE LOG</h2>
+ <p class="small muted">Mark moments worth clipping from the live broadcast. Enter the timestamp shown in your recording or platform replay. This log does not create clips, download recordings or publish content.</p>
+ <div class="row"><div class="field"><label for="clipTitle">Moment / clip title</label><input id="clipTitle" maxlength="180" placeholder="Describe the moment"></div><div class="field"><label for="clipPlatform">Source platform</label><select id="clipPlatform"><option>YouTube</option><option>Twitch</option><option>Kick</option><option>Local Streamlabs recording</option><option>Multiple sources</option></select></div></div>
+ <div class="row"><div class="field"><label for="clipTimestamp">Recording timestamp / timecode</label><input id="clipTimestamp" maxlength="80" placeholder="Example: 03:14:22 or 11:42 PM PT"></div><div class="field"><label for="clipCategory">Highlight type</label><select id="clipCategory"><option>Community moment</option><option>Guest / interview</option><option>Funny / memorable moment</option><option>Performance / music</option><option>Milestone / countdown</option><option>Behind the scenes</option><option>Technical issue / review</option><option>Other</option></select></div></div>
+ <div class="row"><div class="field"><label for="clipOwner">Clip / edit assigned to</label><input id="clipOwner" maxlength="120" placeholder="Editor or crew member"></div><div class="field"><label for="clipStatus">Post-production status</label><select id="clipStatus"><option>Needs review</option><option>Approved to clip</option><option>Editing</option><option>Ready for review</option><option>Published</option><option>Do not use</option></select></div></div>
+ <div class="field"><label for="clipLink">Replay / source link (optional)</label><input id="clipLink" type="url" maxlength="1000" placeholder="https://..."></div>
+ <div class="field"><label for="clipNotes">Context / edit notes</label><textarea id="clipNotes" rows="3" maxlength="2500" placeholder="Start/end timecode, people to credit, context, editing notes..."></textarea></div>
+ <div class="actions"><button class="btn" id="saveClipEntry" type="button">Save highlight</button><button class="btn alt" id="exportClipLog" type="button">Export highlight log CSV</button><button class="btn alt" id="clearClipLog" type="button">Clear highlight log</button></div>
+ <div class="metrics" style="margin-top:12px"><div class="metric"><div class="num" id="clipEntryCount">0</div><div class="label">Highlights captured</div></div><div class="metric"><div class="num" id="clipPendingCount">0</div><div class="label">Still in post-production</div></div><div class="metric"><div class="num" id="clipLatestTitle">—</div><div class="label">Latest highlight</div></div></div>
+ <div id="clipHistory" class="small muted" aria-live="polite" style="margin-top:12px;max-height:300px;overflow:auto">No highlights recorded.</div>
+</section>\n<section class="panel wide" id="guestReadinessLog">
  <div class="eyebrow">Remote contributor coordination · manual verification</div><h2>GUEST & CONTRIBUTOR READINESS</h2>
  <p class="small muted">Track guest check-ins before bringing someone on air. These are operator-entered observations, not automatic connection tests, invitations, recordings or consent collection.</p>
  <div class="row"><div class="field"><label for="guestName">Guest / contributor name</label><input id="guestName" maxlength="140" placeholder="Name or display name"></div><div class="field"><label for="guestRole">Role / segment</label><input id="guestRole" maxlength="160" placeholder="Guest, co-host, interview subject..."></div></div>
@@ -325,7 +336,7 @@
  $('saveHandoff').addEventListener('click',save);
  $('copyHandoff').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('handoffStatusMessage').textContent='Handoff summary copied.'}catch(e){$('handoffStatusMessage').textContent='Clipboard unavailable. Use Export full session backup.'}});
  $('exportSession').addEventListener('click',()=>{
-  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
+  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1','cr_tacoma_nye_highlight_log_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
   keys.forEach(k=>{try{data.localData[k]=JSON.parse(localStorage.getItem(k)||'null')}catch{data.localData[k]=null}});
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-nye-session-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   $('handoffStatusMessage').textContent='Session backup exported. Store it somewhere safe; it may contain operational notes.';
@@ -338,7 +349,7 @@
  // TacomaNyeBackupRestoreHandler
  const input=document.getElementById('importSessionBackup'),status=document.getElementById('importSessionStatus');
  if(!input||!status)return;
- const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1'];
+ const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1','cr_tacoma_nye_highlight_log_v1'];
  input.addEventListener('change',async()=>{
   const file=input.files&&input.files[0];if(!file)return;
   try{
@@ -364,6 +375,8 @@
    if(segments!==null&&segments!==undefined){if(!Array.isArray(segments)||segments.length>3000)throw new Error('Live segment log is invalid or too large.');clean[allowed[7]]=segments.map(e=>{if(!e||typeof e!=='object')throw new Error('Segment entry is invalid.');return{at:String(e.at||''),title:String(e.title||'').slice(0,160),type:String(e.type||'').slice(0,100),start:String(e.start||'').slice(0,40),end:String(e.end||'').slice(0,40),host:String(e.host||'').slice(0,180),platforms:String(e.platforms||'').slice(0,100),notes:String(e.notes||'').slice(0,3000)}})}
    const guests=data.localData[allowed[8]];
    if(guests!==null&&guests!==undefined){if(!Array.isArray(guests)||guests.length>2000)throw new Error('Guest readiness log is invalid or too large.');clean[allowed[8]]=guests.map(e=>{if(!e||typeof e!=='object')throw new Error('Guest check-in entry is invalid.');return{at:String(e.at||''),name:String(e.name||'').slice(0,140),role:String(e.role||'').slice(0,160),connection:String(e.connection||'').slice(0,100),audio:String(e.audio||'').slice(0,100),video:String(e.video||'').slice(0,100),consent:String(e.consent||'').slice(0,120),status:String(e.status||'').slice(0,120),operator:String(e.operator||'').slice(0,100),notes:String(e.notes||'').slice(0,2500)}})}
+   const clips=data.localData[allowed[9]];
+   if(clips!==null&&clips!==undefined){if(!Array.isArray(clips)||clips.length>3000)throw new Error('Highlight log is invalid or too large.');clean[allowed[9]]=clips.map(e=>{if(!e||typeof e!=='object')throw new Error('Highlight entry is invalid.');return{at:String(e.at||''),title:String(e.title||'').slice(0,180),platform:String(e.platform||'').slice(0,100),timestamp:String(e.timestamp||'').slice(0,80),category:String(e.category||'').slice(0,100),owner:String(e.owner||'').slice(0,120),status:String(e.status||'').slice(0,100),link:String(e.link||'').slice(0,1000),notes:String(e.notes||'').slice(0,2500)}})}
    const count=Object.keys(clean).length;if(!count)throw new Error('The backup contains no supported session data.');
    if(!confirm('Import '+count+' saved data sections? This will replace those sections in this browser. Export your current session first if you may need it.'))return;
    for(const k of Object.keys(clean))localStorage.setItem(k,JSON.stringify(clean[k]));
@@ -530,6 +543,28 @@
  });
  $('exportGuestChecks').addEventListener('click',()=>{const cols=['timestamp','guest','role','connection','audio','video','permission_status','readiness','checked_by','notes'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...entries.map(e=>[e.at,e.name,e.role,e.connection,e.audio,e.video,e.consent,e.status,e.operator,e.notes].map(q).join(','))].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-guest-readiness-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
  $('clearGuestChecks').addEventListener('click',()=>{if(!confirm('Clear all locally saved guest check-ins? Export them first if needed.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
+ render();
+})();
+</script><script>
+(()=> {
+ const key='cr_tacoma_nye_highlight_log_v1', $=id=>document.getElementById(id);
+ let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entries))entries=[]}catch{}
+ function render(){
+  $('clipEntryCount').textContent=String(entries.length);
+  $('clipPendingCount').textContent=String(entries.filter(e=>!['Published','Do not use'].includes(e.status)).length);
+  $('clipLatestTitle').textContent=entries[0]?entries[0].title:'—';
+  const box=$('clipHistory');box.textContent='';if(!entries.length){box.textContent='No highlights recorded.';return}
+  entries.slice(0,50).forEach(e=>{const item=document.createElement('div');item.style.cssText='padding:10px 0;border-bottom:1px solid #ffffff20';const head=document.createElement('b');head.textContent=e.title+' · '+e.status;const time=document.createElement('small');time.style.cssText='display:block;color:var(--gold)';time.textContent=new Date(e.at).toLocaleString()+' · '+e.platform+' · '+e.timestamp;const detail=document.createElement('div');detail.textContent=e.category+' · Assigned: '+(e.owner||'Unassigned')+' · '+(e.notes||'No notes');item.append(head,time,detail);if(e.link){const link=document.createElement('a');link.href=e.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open source link';link.style.display='inline-block';item.append(link)}box.append(item)});
+ }
+ $('saveClipEntry').addEventListener('click',()=>{
+  const title=$('clipTitle').value.trim();if(!title){alert('Enter a moment or clip title.');$('clipTitle').focus();return}
+  const link=$('clipLink').value.trim();if(link){try{const u=new URL(link);if(!['http:','https:'].includes(u.protocol))throw 0}catch{alert('Enter a valid http or https source link.');return}}
+  entries.unshift({at:new Date().toISOString(),title,platform:$('clipPlatform').value,timestamp:$('clipTimestamp').value.trim(),category:$('clipCategory').value,owner:$('clipOwner').value.trim(),status:$('clipStatus').value,link,notes:$('clipNotes').value.trim()});
+  try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){entries.shift();alert('Could not save in this browser. Export or clear older entries.');return}
+  ['clipTitle','clipTimestamp','clipOwner','clipLink','clipNotes'].forEach(id=>$(id).value='');render();
+ });
+ $('exportClipLog').addEventListener('click',()=>{const cols=['logged_at','title','source_platform','recording_timecode','category','assigned_to','status','source_link','notes'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...entries.map(e=>[e.at,e.title,e.platform,e.timestamp,e.category,e.owner,e.status,e.link,e.notes].map(q).join(','))].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-highlight-capture-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+ $('clearClipLog').addEventListener('click',()=>{if(!confirm('Clear all locally saved highlight entries? Export them first if needed.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
  render();
 })();
 </script></body></html>
