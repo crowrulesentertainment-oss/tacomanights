@@ -100,7 +100,19 @@
  <div class="actions"><button class="btn" id="saveModEntry" type="button">Save moderation entry</button><button class="btn alt" id="exportModLog" type="button">Export moderation CSV</button><button class="btn alt" id="clearModLog" type="button">Clear moderation log</button></div>
  <div class="metrics" style="margin-top:12px"><div class="metric"><div class="num" id="modEntryCount">0</div><div class="label">Logged interactions</div></div><div class="metric"><div class="num" id="modFollowCount">0</div><div class="label">Need follow-up / escalation</div></div><div class="metric"><div class="num" id="modLatestPlatform">—</div><div class="label">Latest platform</div></div></div>
  <div id="modHistory" class="small muted" aria-live="polite" style="margin-top:12px;max-height:300px;overflow:auto">No moderation entries recorded.</div>
-</section>\n<section class="panel wide" id="highlightCaptureLog">
+</section>\n
+<section class="panel wide" id="mediaReadinessCenter">
+ <div class="eyebrow">Production assurance · manual verification</div><h2>MEDIA & ASSET READINESS</h2>
+ <p class="small muted">Track whether show graphics, videos, music, lower thirds, countdown media and backup assets have been checked before use. This is an operator checklist only; it does not scan files, verify licenses or play media.</p>
+ <div class="row"><div class="field"><label for="assetName">Asset / media name</label><input id="assetName" maxlength="180" placeholder="Example: New Year countdown video"></div><div class="field"><label for="assetType">Asset type</label><select id="assetType"><option>Show graphic / lower third</option><option>Video / trailer</option><option>Music / audio</option><option>Countdown media</option><option>Guest media / photo</option><option>Scene / overlay</option><option>Backup / fallback asset</option><option>Other</option></select></div></div>
+ <div class="row"><div class="field"><label for="assetStatus">Manual verification result</label><select id="assetStatus"><option>Not checked</option><option>Verified — ready</option><option>Verified — issue found</option><option>Needs replacement</option><option>Not approved for use</option><option>Not applicable</option></select></div><div class="field"><label for="assetLocation">File location / source label</label><input id="assetLocation" maxlength="240" placeholder="Local folder, drive label or source name — no credentials"></div></div>
+ <div class="row"><div class="field"><label for="assetOperator">Checked by</label><input id="assetOperator" maxlength="120" placeholder="Operator initials"></div><div class="field"><label for="assetFallback">Fallback available?</label><select id="assetFallback"><option>Not checked</option><option>Yes — tested manually</option><option>Available — not tested</option><option>No fallback</option><option>Not applicable</option></select></div></div>
+ <div class="field"><label for="assetNotes">Notes / follow-up</label><textarea id="assetNotes" rows="3" maxlength="1800" placeholder="Record playback, audio, aspect ratio, spelling, approval or replacement notes."></textarea></div>
+ <div class="actions"><button class="btn" id="saveAssetCheck" type="button">Save asset check</button><button class="btn alt" id="exportAssetChecks" type="button">Export asset CSV</button><button class="btn alt" id="clearAssetChecks" type="button">Clear asset history</button></div>
+ <div class="metrics" style="margin-top:12px"><div class="metric"><div class="num" id="assetCheckCount">0</div><div class="label">Checks logged</div></div><div class="metric"><div class="num" id="assetReadyCount">0</div><div class="label">Verified ready</div></div><div class="metric"><div class="num" id="assetIssueCount">0</div><div class="label">Issues / replacements</div></div></div>
+ <div id="assetCheckHistory" class="small muted" aria-live="polite" style="margin-top:12px;max-height:320px;overflow:auto">No media checks recorded.</div>
+</section>
+<section class="panel wide" id="highlightCaptureLog">
  <div class="eyebrow">Post-production · manual capture notes</div><h2>HIGHLIGHT & CLIP CAPTURE LOG</h2>
  <p class="small muted">Mark moments worth clipping from the live broadcast. Enter the timestamp shown in your recording or platform replay. This log does not create clips, download recordings or publish content.</p>
  <div class="row"><div class="field"><label for="clipTitle">Moment / clip title</label><input id="clipTitle" maxlength="180" placeholder="Describe the moment"></div><div class="field"><label for="clipPlatform">Source platform</label><select id="clipPlatform"><option>YouTube</option><option>Twitch</option><option>Kick</option><option>Local Streamlabs recording</option><option>Multiple sources</option></select></div></div>
@@ -346,7 +358,7 @@
  $('saveHandoff').addEventListener('click',save);
  $('copyHandoff').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('handoffStatusMessage').textContent='Handoff summary copied.'}catch(e){$('handoffStatusMessage').textContent='Clipboard unavailable. Use Export full session backup.'}});
  $('exportSession').addEventListener('click',()=>{
-  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1','cr_tacoma_nye_highlight_log_v1','cr_tacoma_nye_moderation_log_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
+  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1','cr_tacoma_nye_highlight_log_v1','cr_tacoma_nye_moderation_log_v1','cr_tacoma_nye_asset_checks_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
   keys.forEach(k=>{try{data.localData[k]=JSON.parse(localStorage.getItem(k)||'null')}catch{data.localData[k]=null}});
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-nye-session-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   $('handoffStatusMessage').textContent='Session backup exported. Store it somewhere safe; it may contain operational notes.';
@@ -359,7 +371,7 @@
  // TacomaNyeBackupRestoreHandler
  const input=document.getElementById('importSessionBackup'),status=document.getElementById('importSessionStatus');
  if(!input||!status)return;
- const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1','cr_tacoma_nye_highlight_log_v1','cr_tacoma_nye_moderation_log_v1'];
+ const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1','cr_tacoma_nye_guest_checks_v1','cr_tacoma_nye_highlight_log_v1','cr_tacoma_nye_moderation_log_v1','cr_tacoma_nye_asset_checks_v1'];
  input.addEventListener('change',async()=>{
   const file=input.files&&input.files[0];if(!file)return;
   try{
@@ -389,6 +401,8 @@
    if(clips!==null&&clips!==undefined){if(!Array.isArray(clips)||clips.length>3000)throw new Error('Highlight log is invalid or too large.');clean[allowed[9]]=clips.map(e=>{if(!e||typeof e!=='object')throw new Error('Highlight entry is invalid.');return{at:String(e.at||''),title:String(e.title||'').slice(0,180),platform:String(e.platform||'').slice(0,100),timestamp:String(e.timestamp||'').slice(0,80),category:String(e.category||'').slice(0,100),owner:String(e.owner||'').slice(0,120),status:String(e.status||'').slice(0,100),link:String(e.link||'').slice(0,1000),notes:String(e.notes||'').slice(0,2500)}})}
    const moderation=data.localData[allowed[10]];
    if(moderation!==null&&moderation!==undefined){if(!Array.isArray(moderation)||moderation.length>5000)throw new Error('Moderation log is invalid or too large.');clean[allowed[10]]=moderation.map(e=>{if(!e||typeof e!=='object')throw new Error('Moderation entry is invalid.');return{at:String(e.at||''),platform:String(e.platform||'').slice(0,100),category:String(e.category||'').slice(0,120),action:String(e.action||'').slice(0,120),operator:String(e.operator||'').slice(0,120),handle:String(e.handle||'').slice(0,120),outcome:String(e.outcome||'').slice(0,100),notes:String(e.notes||'').slice(0,1800)}})}
+   const assets=data.localData[allowed[11]];
+   if(assets!==null&&assets!==undefined){if(!Array.isArray(assets)||assets.length>5000)throw new Error('Media readiness log is invalid or too large.');clean[allowed[11]]=assets.map(e=>{if(!e||typeof e!=='object')throw new Error('Media readiness entry is invalid.');return{at:String(e.at||''),name:String(e.name||'').slice(0,180),type:String(e.type||'').slice(0,100),status:String(e.status||'').slice(0,100),location:String(e.location||'').slice(0,240),operator:String(e.operator||'').slice(0,120),fallback:String(e.fallback||'').slice(0,100),notes:String(e.notes||'').slice(0,1800)}})}
    const count=Object.keys(clean).length;if(!count)throw new Error('The backup contains no supported session data.');
    if(!confirm('Import '+count+' saved data sections? This will replace those sections in this browser. Export your current session first if you may need it.'))return;
    for(const k of Object.keys(clean))localStorage.setItem(k,JSON.stringify(clean[k]));
@@ -588,4 +602,39 @@
  $('exportModLog').addEventListener('click',()=>{const cols=['logged_at','platform','category','action','moderator','public_username','outcome','notes'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...entries.map(e=>[e.at,e.platform,e.category,e.action,e.operator,e.handle,e.outcome,e.notes].map(q).join(','))].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-moderation-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
  $('clearModLog').addEventListener('click',()=>{if(!confirm('Clear all locally saved moderation entries? Export them first if needed.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});render();
 })();
-</script></body></html>
+</script>
+<script>
+(()=> {
+ const key='cr_tacoma_nye_asset_checks_v1', $=id=>document.getElementById(id);
+ let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entries))entries=[]}catch{}
+ function render(){
+  $('assetCheckCount').textContent=String(entries.length);
+  $('assetReadyCount').textContent=String(entries.filter(e=>e.status==='Verified — ready').length);
+  $('assetIssueCount').textContent=String(entries.filter(e=>['Verified — issue found','Needs replacement','Not approved for use'].includes(e.status)).length);
+  const box=$('assetCheckHistory');box.textContent='';
+  if(!entries.length){box.textContent='No media checks recorded.';return}
+  entries.slice(0,60).forEach(e=>{
+   const item=document.createElement('div');item.style.cssText='padding:10px 0;border-bottom:1px solid #ffffff20';
+   const head=document.createElement('b');head.textContent=e.name+' · '+e.status;
+   const time=document.createElement('small');time.style.cssText='display:block;color:var(--gold)';time.textContent=new Date(e.at).toLocaleString()+' · '+e.type+' · Checked by '+(e.operator||'—');
+   const detail=document.createElement('div');detail.textContent='Source: '+(e.location||'Not entered')+' · Fallback: '+e.fallback+' · '+(e.notes||'No notes');
+   item.append(head,time,detail);box.append(item);
+  });
+ }
+ $('saveAssetCheck').addEventListener('click',()=>{
+  const name=$('assetName').value.trim();if(!name){alert('Enter an asset or media name.');$('assetName').focus();return}
+  entries.unshift({at:new Date().toISOString(),name,type:$('assetType').value,status:$('assetStatus').value,location:$('assetLocation').value.trim(),operator:$('assetOperator').value.trim(),fallback:$('assetFallback').value,notes:$('assetNotes').value.trim()});
+  try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){entries.shift();alert('Could not save locally. Export or clear older entries.');return}
+  ['assetName','assetLocation','assetOperator','assetNotes'].forEach(id=>$(id).value='');render();
+ });
+ $('exportAssetChecks').addEventListener('click',()=>{
+  const cols=['timestamp','asset','type','verification_status','file_location_or_source','checked_by','fallback_status','notes'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=[cols.join(','),...entries.map(e=>[e.at,e.name,e.type,e.status,e.location,e.operator,e.fallback,e.notes].map(q).join(','))].join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-media-asset-readiness.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ $('clearAssetChecks').addEventListener('click',()=>{if(!confirm('Clear all locally saved media and asset checks? Export them first if needed.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
+ render();
+})();
+</script>
+</body></html>
