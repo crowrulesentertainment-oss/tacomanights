@@ -57,6 +57,8 @@ The token is sent over the local loopback connection and held in memory only. Th
 - Test all scenes and audio routes before going live.
 - The cue plan runs locally after it has been sent and armed; the browser tab can be closed.
 - If Streamlabs restarts or disconnects, automation disarms. Reconnect, verify, resend the schedule, and re-arm manually.
+- The companion probes Streamlabs every 15 seconds. If the connection appears stuck, it closes the stale connection and retries with backoff (up to 30 seconds).
+- The browser dashboard also monitors companion heartbeats. A reconnect never automatically re-arms scene automation; verify the live scene and schedule first.
 
 ## Troubleshooting
 - Cannot connect: confirm Remote Control is enabled, the token is current, and the port matches Streamlabs.
