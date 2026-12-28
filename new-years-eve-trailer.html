@@ -98,7 +98,7 @@
  const colors=['#ffd58a','#ed263c','#fff7e8','#a9c8ff','#ff6b7d','#fff0c2','#9fffe0'];
  const rand=(a,b)=>a+Math.random()*(b-a);
  function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;
+  dpr=Math.min(window.devicePixelRatio||1,1.25);w=innerWidth;h=innerHeight;
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
  }
@@ -150,11 +150,11 @@
  }
  function fireworks(t){
   if(document.hidden){fireworksRAF=0;lastFrame=0;return}
-  const dt=lastFrame?Math.min(1.8,Math.max(.5,(t-lastFrame)/16.667)):1;
+  const dt=lastFrame?Math.min(1.35,Math.max(.5,(t-lastFrame)/16.667)):1;\n  const steps=Math.max(1,Math.ceil(dt/.45)),step=dt/steps;
   lastFrame=t;frameNo++;
   // A single translucent wash gives trails a smooth, consistent decay.
   ctx.save();ctx.globalCompositeOperation='destination-out';
-  ctx.globalAlpha=Math.min(.34,.115*dt);ctx.fillStyle='#000';
+  ctx.globalAlpha=Math.min(.22,.105*dt);ctx.fillStyle='#000';
   ctx.fillRect(0,0,w,h);ctx.restore();
 
   let bass=0,mid=0,high=0;
@@ -187,7 +187,7 @@
    if(musicLevel>.68&&Math.random()<musicLevel*.55)launch(1+musicLevel);
   }
   rockets=rockets.filter(r=>{
-   r.age+=dt;r.px=r.x;r.py=r.y;r.x+=r.vx*dt;r.y+=r.vy*dt;r.vy+=.016*dt;
+   r.age+=dt;r.px=r.x;r.py=r.y;for(let s=0;s<steps;s++){r.x+=r.vx*step;r.y+=r.vy*step;r.vy+=.016*step;}
    if(frameNo%4===0){
     addParticle({x:r.x,y:r.y,px:r.x,py:r.y,vx:rand(-.25,.25),vy:rand(-.35,.1),
      life:rand(12,22),max:22,color:r.color,size:rand(.7,1.1),gravity:.025,drag:.97,twinkle:.5});
