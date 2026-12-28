@@ -90,7 +90,17 @@
 \n
 
 
-<section class="panel wide" id="operatorShiftLog">
+<section class="panel wide" id="liveSegmentLog">
+ <div class="eyebrow">As-aired record · operator entered</div><h2>LIVE SEGMENT & CONTENT LOG</h2>
+ <p class="small muted">Record what actually aired. Enter actual times yourself; this is not a scheduled rundown and never triggers a scene change or cue.</p>
+ <div class="row"><div class="field"><label for="segmentTitle">Segment / activity</label><input id="segmentTitle" maxlength="160" placeholder="Segment title or activity"></div><div class="field"><label for="segmentType">Content type</label><select id="segmentType"><option>Show segment</option><option>Guest interview</option><option>Community spotlight</option><option>Music / performance</option><option>Break / standby</option><option>Technical recovery</option><option>Special event</option><option>Other</option></select></div></div>
+ <div class="row"><div class="field"><label for="segmentStart">Actual start time (local)</label><input id="segmentStart" type="datetime-local"></div><div class="field"><label for="segmentEnd">Actual end time (local)</label><input id="segmentEnd" type="datetime-local"></div></div>
+ <div class="row"><div class="field"><label for="segmentHost">Host / guest / contributor</label><input id="segmentHost" maxlength="180" placeholder="Names or initials"></div><div class="field"><label for="segmentPlatforms">Platforms carried</label><select id="segmentPlatforms"><option>All three platforms</option><option>YouTube only</option><option>Twitch only</option><option>Kick only</option><option>YouTube + Twitch</option><option>YouTube + Kick</option><option>Twitch + Kick</option><option>Not broadcast / off-air note</option></select></div></div>
+ <div class="field"><label for="segmentNotes">Production notes / follow-up</label><textarea id="segmentNotes" rows="3" maxlength="3000" placeholder="Notable moments, technical issues, clips to save, follow-up required..."></textarea></div>
+ <div class="actions"><button class="btn" id="saveSegmentEntry" type="button">Log segment as aired</button><button class="btn alt" id="exportSegmentLog" type="button">Export segment log CSV</button><button class="btn alt" id="clearSegmentLog" type="button">Clear segment log</button></div>
+ <div class="metrics" style="margin-top:12px"><div class="metric"><div class="num" id="segmentEntryCount">0</div><div class="label">Segments logged</div></div><div class="metric"><div class="num" id="segmentLatestTitle">—</div><div class="label">Latest logged item</div></div><div class="metric"><div class="num" id="segmentLatestTime">—</div><div class="label">Last log entry</div></div></div>
+ <div id="segmentHistory" class="small muted" aria-live="polite" style="margin-top:12px;max-height:300px;overflow:auto">No segments logged yet.</div>
+</section>\n<section class="panel wide" id="operatorShiftLog">
  <div class="eyebrow">Crew continuity · manual check-in</div><h2>OPERATOR SHIFT & RELIEF LOG</h2>
  <p class="small muted">Use this when an operator takes over, steps away, or returns. Record who is actively responsible and what must not be missed. This is a manual record only; it does not schedule relief or send alerts.</p>
  <div class="row">
@@ -304,7 +314,7 @@
  $('saveHandoff').addEventListener('click',save);
  $('copyHandoff').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('handoffStatusMessage').textContent='Handoff summary copied.'}catch(e){$('handoffStatusMessage').textContent='Clipboard unavailable. Use Export full session backup.'}});
  $('exportSession').addEventListener('click',()=>{
-  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
+  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
   keys.forEach(k=>{try{data.localData[k]=JSON.parse(localStorage.getItem(k)||'null')}catch{data.localData[k]=null}});
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-nye-session-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   $('handoffStatusMessage').textContent='Session backup exported. Store it somewhere safe; it may contain operational notes.';
@@ -317,7 +327,7 @@
  // TacomaNyeBackupRestoreHandler
  const input=document.getElementById('importSessionBackup'),status=document.getElementById('importSessionStatus');
  if(!input||!status)return;
- const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1'];
+ const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1','cr_tacoma_nye_platform_snapshots_v1','cr_tacoma_nye_operator_shifts_v1','cr_tacoma_nye_segment_log_v1'];
  input.addEventListener('change',async()=>{
   const file=input.files&&input.files[0];if(!file)return;
   try{
@@ -339,6 +349,8 @@
    if(snapshots!==null&&snapshots!==undefined){if(!Array.isArray(snapshots)||snapshots.length>2000)throw new Error('Platform status history is invalid or too large.');const valid=['Not checked','Receiving clean picture + audio','Picture issue','Audio issue','Offline / not receiving','Recovering / reconnecting'];clean[allowed[5]]=snapshots.map(e=>{if(!e||typeof e!=='object')throw new Error('Platform snapshot entry is invalid.');for(const k of ['youtube','twitch','kick'])if(!valid.includes(e[k]))throw new Error('Platform snapshot status is invalid.');return{at:String(e.at||''),youtube:e.youtube,twitch:e.twitch,kick:e.kick,notes:String(e.notes||'').slice(0,2000)}})}
    const shifts=data.localData[allowed[6]];
    if(shifts!==null&&shifts!==undefined){if(!Array.isArray(shifts)||shifts.length>2000)throw new Error('Operator shift log is invalid or too large.');clean[allowed[6]]=shifts.map(e=>{if(!e||typeof e!=='object')throw new Error('Operator shift entry is invalid.');return{at:String(e.at||''),operator:String(e.operator||'').slice(0,100),role:String(e.role||'').slice(0,100),action:String(e.action||'').slice(0,100),status:String(e.status||'').slice(0,150),notes:String(e.notes||'').slice(0,3000)}})}
+   const segments=data.localData[allowed[7]];
+   if(segments!==null&&segments!==undefined){if(!Array.isArray(segments)||segments.length>3000)throw new Error('Live segment log is invalid or too large.');clean[allowed[7]]=segments.map(e=>{if(!e||typeof e!=='object')throw new Error('Segment entry is invalid.');return{at:String(e.at||''),title:String(e.title||'').slice(0,160),type:String(e.type||'').slice(0,100),start:String(e.start||'').slice(0,40),end:String(e.end||'').slice(0,40),host:String(e.host||'').slice(0,180),platforms:String(e.platforms||'').slice(0,100),notes:String(e.notes||'').slice(0,3000)}})}
    const count=Object.keys(clean).length;if(!count)throw new Error('The backup contains no supported session data.');
    if(!confirm('Import '+count+' saved data sections? This will replace those sections in this browser. Export your current session first if you may need it.'))return;
    for(const k of Object.keys(clean))localStorage.setItem(k,JSON.stringify(clean[k]));
@@ -464,4 +476,26 @@
  render();
 })();
 </script>
-</body></html>
+<script>
+(()=> {
+ const key='cr_tacoma_nye_segment_log_v1', $=id=>document.getElementById(id);
+ let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entries))entries=[]}catch{}
+ const fmt=v=>{if(!v)return'Not entered';const d=new Date(v);return Number.isNaN(d.getTime())?v:d.toLocaleString()};
+ function render(){
+  $('segmentEntryCount').textContent=String(entries.length);const latest=entries[0];
+  $('segmentLatestTitle').textContent=latest?latest.title:'—';$('segmentLatestTime').textContent=latest?new Date(latest.at).toLocaleTimeString():'—';
+  const box=$('segmentHistory');box.textContent='';if(!entries.length){box.textContent='No segments logged yet.';return}
+  entries.slice(0,50).forEach(e=>{const item=document.createElement('div');item.style.cssText='padding:10px 0;border-bottom:1px solid #ffffff20';const head=document.createElement('b');head.textContent=e.title+' · '+e.type;const time=document.createElement('small');time.style.cssText='display:block;color:var(--gold)';time.textContent='Logged '+new Date(e.at).toLocaleString()+' · Actual: '+fmt(e.start)+' → '+fmt(e.end);const detail=document.createElement('div');detail.textContent='Host/guest: '+(e.host||'—')+' · Platforms: '+e.platforms+' · '+(e.notes||'No notes');item.append(head,time,detail);box.append(item)});
+ }
+ $('saveSegmentEntry').addEventListener('click',()=>{
+  const title=$('segmentTitle').value.trim();if(!title){alert('Enter a segment title or activity.');$('segmentTitle').focus();return}
+  const start=$('segmentStart').value,end=$('segmentEnd').value;if(start&&end&&new Date(end)<new Date(start)){alert('The actual end time cannot be earlier than the start time.');return}
+  entries.unshift({at:new Date().toISOString(),title,type:$('segmentType').value,start,end,host:$('segmentHost').value.trim(),platforms:$('segmentPlatforms').value,notes:$('segmentNotes').value.trim()});
+  try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){entries.shift();alert('Could not save locally. Export or clear older entries.');return}
+  ['segmentTitle','segmentStart','segmentEnd','segmentHost','segmentNotes'].forEach(id=>$(id).value='');render();
+ });
+ $('exportSegmentLog').addEventListener('click',()=>{const cols=['logged_at','segment','content_type','actual_start_local','actual_end_local','host_guest','platforms','notes'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...entries.map(e=>[e.at,e.title,e.type,e.start,e.end,e.host,e.platforms,e.notes].map(q).join(','))].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-live-segment-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+ $('clearSegmentLog').addEventListener('click',()=>{if(!confirm('Clear all locally saved segment entries? Export them first if needed.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
+ render();
+})();
+</script></body></html>
