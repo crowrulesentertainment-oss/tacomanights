@@ -87,6 +87,32 @@
  </div>
  <div class="note warn">Do not rely on this page as a broadcast watchdog or failover encoder. It cannot keep Streamlabs running, restore internet/power, or guarantee that any platform remains live.</div>
 </section>
+\n
+<section class="panel wide" id="healthCheckLog">
+ <div class="eyebrow">Manual spot checks · operator-entered readings</div><h2>STREAM HEALTH CHECK LOG</h2>
+ <p class="small muted">Record the values you see in Streamlabs or your multistream service during the event. Nothing here reads encoder or platform metrics automatically, and no timer or scheduled check is created.</p>
+ <div class="metrics" style="margin:12px 0">
+  <div class="metric"><div class="num" id="healthCheckCount">0</div><div class="label">Checks recorded</div></div>
+  <div class="metric"><div class="num" id="healthLastTime">—</div><div class="label">Latest check</div></div>
+  <div class="metric"><div class="num" id="healthLastStatus">NOT LOGGED</div><div class="label">Latest operator status</div></div>
+ </div>
+ <div class="row">
+  <div class="field"><label for="healthStatus">Overall status</label><select id="healthStatus"><option>Healthy</option><option>Warning / investigate</option><option>Degraded</option><option>Recovering</option></select></div>
+  <div class="field"><label for="healthPlatform">Scope checked</label><select id="healthPlatform"><option>All three platforms</option><option>YouTube</option><option>Twitch</option><option>Kick</option><option>Streamlabs / local PC</option><option>Network</option></select></div>
+ </div>
+ <div class="row">
+  <div class="field"><label for="healthBitrate">Bitrate (kbps, optional)</label><input id="healthBitrate" type="number" min="0" max="1000000" placeholder="e.g. 6000"></div>
+  <div class="field"><label for="healthDropped">Dropped frames (% or count, optional)</label><input id="healthDropped" type="text" maxlength="40" placeholder="e.g. 0.2% or 12"></div>
+ </div>
+ <div class="row">
+  <div class="field"><label for="healthCpu">CPU usage % (optional)</label><input id="healthCpu" type="number" min="0" max="100" placeholder="e.g. 42"></div>
+  <div class="field"><label for="healthUpload">Upload speed Mbps (optional)</label><input id="healthUpload" type="number" min="0" max="100000" step="0.1" placeholder="e.g. 18.5"></div>
+ </div>
+ <div class="field"><label for="healthNotes">Notes / what you observed</label><textarea id="healthNotes" rows="2" maxlength="2000" placeholder="Picture/audio status, encoder warnings, platform observations..."></textarea></div>
+ <div class="actions"><button class="btn" id="addHealthCheck" type="button">Save manual health check</button><button class="btn alt" id="exportHealthChecks" type="button">Export health log CSV</button><button class="btn alt" id="clearHealthChecks" type="button">Clear health log</button></div>
+ <div id="healthCheckEntries" class="small muted" aria-live="polite" style="margin-top:12px;max-height:260px;overflow:auto">No health checks recorded.</div>
+ <div class="note">Use the same units each time when comparing readings. A good local bitrate or CPU reading does not prove that all three public platforms are receiving a clean stream; verify each public feed separately.</div>
+</section>
 \n<section class="panel wide" id="incidentLog">
  <div class="eyebrow">Manual operator notes · local to this browser</div><h2>BROADCAST INCIDENT & HANDOFF LOG</h2>
  <p class="small muted">Record dropouts, audio issues, reconnects, moderation handoffs or operator changes. Entries are saved in this browser and are not sent to the streaming platforms.</p>
@@ -246,7 +272,7 @@
  $('saveHandoff').addEventListener('click',save);
  $('copyHandoff').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('handoffStatusMessage').textContent='Handoff summary copied.'}catch(e){$('handoffStatusMessage').textContent='Clipboard unavailable. Use Export full session backup.'}});
  $('exportSession').addEventListener('click',()=>{
-  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
+  const keys=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_health_checks_v1',key],data={product:'Tacoma Nights NYE Broadcast Session Backup',exportedAt:new Date().toISOString(),localData:{}};
   keys.forEach(k=>{try{data.localData[k]=JSON.parse(localStorage.getItem(k)||'null')}catch{data.localData[k]=null}});
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-nye-session-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   $('handoffStatusMessage').textContent='Session backup exported. Store it somewhere safe; it may contain operational notes.';
@@ -259,7 +285,7 @@
  // TacomaNyeBackupRestoreHandler
  const input=document.getElementById('importSessionBackup'),status=document.getElementById('importSessionStatus');
  if(!input||!status)return;
- const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1'];
+ const allowed=['cr_tacoma_nye_preflight_v1','cr_tacoma_nye_platform_receipts_v1','cr_tacoma_nye_incidents_v1','cr_tacoma_nye_handoff_v1','cr_tacoma_nye_health_checks_v1'];
  input.addEventListener('change',async()=>{
   const file=input.files&&input.files[0];if(!file)return;
   try{
@@ -282,6 +308,48 @@
   }catch(e){status.textContent='Import failed: '+e.message}
   finally{input.value=''}
  });
+})();
+</script>
+
+<script>
+(()=> {
+ const key='cr_tacoma_nye_health_checks_v1', $=id=>document.getElementById(id);
+ const ids=['healthStatus','healthPlatform','healthBitrate','healthDropped','healthCpu','healthUpload','healthNotes'];
+ let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entries))entries=[]}catch{}
+ const safe=v=>String(v??'');
+ function render(){
+  $('healthCheckCount').textContent=String(entries.length);
+  const latest=entries[0];
+  $('healthLastTime').textContent=latest?new Date(latest.at).toLocaleTimeString():'—';
+  $('healthLastStatus').textContent=latest?latest.status.toUpperCase():'NOT LOGGED';
+  $('healthLastStatus').style.color=latest&&latest.status==='Healthy'?'var(--green)':latest?'var(--amber)':'var(--muted)';
+  const box=$('healthCheckEntries');box.textContent='';
+  if(!entries.length){box.textContent='No health checks recorded.';return}
+  entries.slice(0,30).forEach(e=>{
+   const item=document.createElement('div');item.style.cssText='padding:9px 0;border-bottom:1px solid #ffffff20';
+   const head=document.createElement('b');head.textContent=e.status+' · '+e.scope;
+   const time=document.createElement('small');time.style.cssText='display:block;color:var(--gold)';time.textContent=new Date(e.at).toLocaleString();
+   const detail=document.createElement('div');detail.textContent=['Bitrate: '+(e.bitrate||'—')+' kbps','Dropped frames: '+(e.dropped||'—'),'CPU: '+(e.cpu||'—')+'%','Upload: '+(e.upload||'—')+' Mbps','Notes: '+(e.notes||'—')].join(' · ');
+   item.append(head,time,detail);box.append(item);
+  });
+ }
+ $('addHealthCheck').addEventListener('click',()=>{
+  const bitrate=$('healthBitrate').value.trim(),cpu=$('healthCpu').value.trim(),upload=$('healthUpload').value.trim();
+  if(bitrate&&(!Number.isFinite(Number(bitrate))||Number(bitrate)<0||Number(bitrate)>1000000)){alert('Enter a valid bitrate in kbps.');return}
+  if(cpu&&(!Number.isFinite(Number(cpu))||Number(cpu)<0||Number(cpu)>100)){alert('CPU usage must be between 0 and 100%.');return}
+  if(upload&&(!Number.isFinite(Number(upload))||Number(upload)<0||Number(upload)>100000)){alert('Enter a valid upload speed in Mbps.');return}
+  entries.unshift({at:new Date().toISOString(),status:$('healthStatus').value,scope:$('healthPlatform').value,bitrate,dropped:$('healthDropped').value.trim(),cpu,upload,notes:$('healthNotes').value.trim()});
+  try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){alert('Could not save in this browser. Export or clear older records.');return}
+  ['healthBitrate','healthDropped','healthCpu','healthUpload','healthNotes'].forEach(id=>$(id).value='');render();
+ });
+ $('exportHealthChecks').addEventListener('click',()=>{
+  const cols=['at','status','scope','bitrate_kbps','dropped_frames','cpu_percent','upload_mbps','notes'];
+  const quote=v=>'"'+safe(v).replace(/"/g,'""')+'"';
+  const csv=[cols.join(','),...entries.map(e=>[e.at,e.status,e.scope,e.bitrate,e.dropped,e.cpu,e.upload,e.notes].map(quote).join(','))].join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-stream-health-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ $('clearHealthChecks').addEventListener('click',()=>{if(!confirm('Clear all locally saved health check entries? Export the log first if you may need it.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
+ render();
 })();
 </script>
 </body></html>
