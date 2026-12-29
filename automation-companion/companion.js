@@ -60,6 +60,7 @@ let lastConnectAt = 0;
 const CONNECT_COOLDOWN_MS = 5000;
 const MAX_CLIENTS = 4;
 const MAX_MESSAGE_BYTES = 8192;
+const MAX_CLIENT_BUFFERED_BYTES = 1024 * 1024;
 const COMMAND_WINDOW_MS = 60000;
 const MAX_COMMANDS_PER_WINDOW = 30;
 let lastSceneSyncAt = null;
@@ -76,11 +77,32 @@ const clients = new Set();
 const log = [];
 const MAX_LOG = 150;
 
+function safeSend(client, packet) {
+  if (!client || client.readyState !== WebSocket.OPEN) return false;
+  if (client.bufferedAmount > MAX_CLIENT_BUFFERED_BYTES) {
+    record('warning', 'Closing a slow dashboard connection to protect companion memory.');
+    clients.delete(client);
+    try { client.close(1013, 'Dashboard is not keeping up'); } catch {}
+    return false;
+  }
+  try {
+    client.send(packet, error => {
+      if (error) {
+        clients.delete(client);
+        try { client.terminate(); } catch {}
+      }
+    });
+    return true;
+  } catch {
+    clients.delete(client);
+    try { client.terminate(); } catch {}
+    return false;
+  }
+}
+
 function emit(type, data = {}) {
   const packet = JSON.stringify({ type, ...data, at: new Date().toISOString() });
-  for (const client of clients) {
-    if (client.readyState === WebSocket.OPEN) client.send(packet);
-  }
+  for (const client of clients) safeSend(client, packet);
 }
 
 function record(level, message) {
@@ -391,7 +413,7 @@ async function switchScene(sceneName) {
 
 async function handle(client, message) {
   const reply = (type, data = {}) => {
-    if (client.readyState === WebSocket.OPEN) client.send(JSON.stringify({ type, ...data, at: new Date().toISOString() }));
+    safeSend(client, JSON.stringify({ type, ...data, at: new Date().toISOString() }));
   };
 
   try {
@@ -543,14 +565,22 @@ webSocketServer.on('connection', client => {
       return;
     }
     client.commandTimes.push(now);
-    try {
-      void handle(client, JSON.parse(raw.toString()));
-    } catch {
-      client.send(JSON.stringify({ type: 'error', message: 'Invalid JSON message.' }));
+    if (client.commandBusy) {
+      safeSend(client, JSON.stringify({ type: 'error', message: 'A previous command is still processing. Wait for its response before sending another.' }));
+      return;
     }
+    let message;
+    try {
+      message = JSON.parse(raw.toString());
+    } catch {
+      safeSend(client, JSON.stringify({ type: 'error', message: 'Invalid JSON message.' }));
+      return;
+    }
+    client.commandBusy = true;
+    void handle(client, message).finally(() => { client.commandBusy = false; });
   });
   client.on('close', () => clients.delete(client));
-  client.send(JSON.stringify({ type: 'state', ...state() }));
+  safeSend(client, JSON.stringify({ type: 'state', ...state() }));
 });
 
 server.on('error', error => {
