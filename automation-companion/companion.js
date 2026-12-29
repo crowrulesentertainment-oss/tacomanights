@@ -1,6 +1,7 @@
 'use strict';
 
 const http = require('http');
+const os = require('os');
 const { WebSocketServer, WebSocket } = require('ws');
 const SockJS = require('sockjs-client');
 
@@ -15,6 +16,15 @@ const PERFORMANCE_MODE = String(process.env.COMPANION_PERFORMANCE_MODE || 'balan
 const CLIENT_HEARTBEAT_MS = PERFORMANCE_MODE === 'gaming' ? 45000 : 20000;
 const STATUS_HEARTBEAT_MS = PERFORMANCE_MODE === 'gaming' ? 15000 : 5000;
 const STREAM_PROBE_MS = PERFORMANCE_MODE === 'gaming' ? 45000 : 15000;
+let priorityMode = 'unchanged';
+if (PERFORMANCE_MODE === 'gaming' && process.platform === 'win32') {
+  try {
+    os.setPriority(process.pid, os.constants.priority.PRIORITY_BELOW_NORMAL);
+    priorityMode = 'below-normal';
+  } catch (error) {
+    priorityMode = 'unchanged (' + error.message + ')';
+  }
+}
 const ALLOWED_ORIGINS = new Set([
   'https://crowrulesentertainment-oss.github.io',
   'http://localhost:8765',
@@ -76,6 +86,7 @@ function state() {
     companionUptimeSeconds: Math.floor(process.uptime()),
     connectedDashboardClients: clients.size,
     performanceMode: PERFORMANCE_MODE,
+    companionProcessPriority: priorityMode,
     backgroundIntervalsMs: { clientHeartbeat: CLIENT_HEARTBEAT_MS, statusHeartbeat: STATUS_HEARTBEAT_MS, streamProbe: STREAM_PROBE_MS },
     runtime: {
       nodeVersion: process.version,
@@ -526,7 +537,7 @@ server.listen(PORT, HOST, () => {
     '\nTACOMA NIGHTS · STREAMLABS COMPANION\n' +
     'Manual-only local control: ws://' + HOST + ':' + PORT + '\n' +
     'Health check: http://' + HOST + ':' + PORT + '/health\n' +
-    'Performance mode: ' + PERFORMANCE_MODE.toUpperCase() + '.\n' +
+    'Performance mode: ' + PERFORMANCE_MODE.toUpperCase() + '. Companion priority: ' + priorityMode + '.\n' +
     'No cue scheduler, virtual camera, or automatic scene changes.\n' +
     'Keep this window open during the broadcast. Press Ctrl+C to stop.\n'
   );
