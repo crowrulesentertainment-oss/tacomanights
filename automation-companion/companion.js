@@ -59,6 +59,8 @@ let lastSuccessfulProbeAt = null;
 let consecutiveProbeFailures = 0;
 let lastStreamlabsError = '';
 let sceneChangeInProgress = false;
+let lastManualSceneCommandAt = 0;
+const MANUAL_SCENE_COOLDOWN_MS = 1500;
 
 const pending = new Map();
 const clients = new Set();
@@ -106,6 +108,8 @@ function state() {
     consecutiveProbeFailures,
     lastStreamlabsError,
     sceneChangeInProgress,
+    lastManualSceneChangeAt: lastManualSceneCommandAt ? new Date(lastManualSceneCommandAt).toISOString() : null,
+    manualSceneCooldownMs: MANUAL_SCENE_COOLDOWN_MS,
     manualOnly: true,
     automationEnabled: false,
     virtualCameraRequired: false,
@@ -357,6 +361,10 @@ async function switchScene(sceneName) {
   if (typeof sceneName !== 'string' || !sceneName.trim()) throw new Error('Choose a scene from the Streamlabs scene list.');
   const scene = scenes.find(item => item.name === sceneName.trim());
   if (!scene) throw new Error('Scene not found in Streamlabs: ' + sceneName);
+  const now = Date.now();
+  const remaining = MANUAL_SCENE_COOLDOWN_MS - (now - lastManualSceneCommandAt);
+  if (remaining > 0) throw new Error('Please wait ' + (remaining / 1000).toFixed(1) + ' seconds before another scene change.');
+  lastManualSceneCommandAt = now;
   sceneChangeInProgress = true;
   sendState();
   try {
