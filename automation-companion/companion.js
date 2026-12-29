@@ -297,7 +297,10 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
     socket.onclose = () => {
       const wasConnected = slConnected;
       rejectPendingRequests('Streamlabs socket closed before the request completed.');
+      if (slSocket === socket) slSocket = null;
       slConnected = false;
+      streamlabsConnectedAt = null;
+      lastSuccessfulProbeAt = null;
       streamStatus = 'unknown';
       scenes = [];
       currentScene = '';
