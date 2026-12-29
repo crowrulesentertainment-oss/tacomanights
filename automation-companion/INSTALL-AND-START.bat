@@ -10,6 +10,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+if not defined COMPANION_PORT set "COMPANION_PORT=8765"
 if not exist node_modules (
   echo Installing companion dependencies...
   call npm install
@@ -26,7 +27,7 @@ echo Close this window or press Ctrl+C to stop the companion.
 echo.
 :restart
 REM Do not enter a restart loop if another process already owns the companion port.
-netstat -ano -p TCP | findstr ":8765" | findstr "LISTENING" >nul
+netstat -ano -p TCP | findstr ":%COMPANION_PORT%" | findstr "LISTENING" >nul
 if not errorlevel 1 goto port_in_use
 
 call npm start
@@ -41,9 +42,9 @@ goto restart
 
 :port_in_use
 echo.
-echo ERROR: TCP port 8765 is already in use.
+echo ERROR: TCP port %COMPANION_PORT% is already in use.
 echo Another companion instance or another application may be using it.
-echo Close that process, or set COMPANION_PORT to a free port before starting.
+echo Close that process, or change COMPANION_PORT to a free port before starting.
 echo The launcher will not repeatedly restart while the port is occupied.
 pause
 exit /b 1
