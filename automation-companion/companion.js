@@ -6,6 +6,10 @@ const SockJS = require('sockjs-client');
 
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.COMPANION_PORT || 8765);
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
+  console.error('Invalid COMPANION_PORT. Set it to a whole number between 1 and 65535.');
+  process.exit(1);
+}
 const DEFAULT_STREAMLABS_PORT = 59650;
 const ALLOWED_ORIGINS = new Set([
   'https://crowrulesentertainment-oss.github.io',
@@ -67,6 +71,12 @@ function state() {
     connected: slConnected,
     companionUptimeSeconds: Math.floor(process.uptime()),
     connectedDashboardClients: clients.size,
+    runtime: {
+      nodeVersion: process.version,
+      platform: process.platform,
+      memoryUsedMb: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),
+      memoryTotalMb: Math.round(process.memoryUsage().heapTotal / 1024 / 1024)
+    },
     reconnectAttempt,
     reconnectEnabled,
     lastSceneSyncAt: lastSceneSyncAt || null,
@@ -520,11 +530,16 @@ const clientHeartbeat = setInterval(() => {
   for (const client of clients) {
     if (client.isAlive === false) {
       clients.delete(client);
-      client.terminate();
+      try { client.terminate(); } catch {}
       continue;
     }
     client.isAlive = false;
-    try { client.ping(); } catch { clients.delete(client); }
+    try {
+      client.ping();
+    } catch {
+      clients.delete(client);
+      try { client.terminate(); } catch {}
+    }
   }
 }, 20000);
 
