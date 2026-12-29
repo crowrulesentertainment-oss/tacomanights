@@ -73,6 +73,7 @@ let lastManualSceneCommandAt = 0;
 const MANUAL_SCENE_COOLDOWN_MS = 1500;
 
 const pending = new Map();
+const MAX_PENDING_RPC_REQUESTS = 16;
 const clients = new Set();
 const log = [];
 const MAX_LOG = 150;
@@ -123,6 +124,8 @@ function state() {
       : (lastProbeAgeMs <= (STREAM_PROBE_MS * 2 + 10000) ? 'healthy' : 'delayed'));
   return {
     connected: slConnected,
+    pendingStreamlabsRequests: pending.size,
+    maxPendingStreamlabsRequests: MAX_PENDING_RPC_REQUESTS,
     streamProbeHealth: probeHealth,
     lastSuccessfulProbeAgeSeconds: lastProbeAgeMs === null ? null : Math.floor(lastProbeAgeMs / 1000),
     companionUptimeSeconds: Math.floor(process.uptime()),
@@ -171,6 +174,10 @@ function rpc(resource, method, ...args) {
   return new Promise((resolve, reject) => {
     if (!slSocket || (!slConnected && method !== 'auth')) {
       reject(new Error('Streamlabs Desktop is not connected.'));
+      return;
+    }
+    if (pending.size >= MAX_PENDING_RPC_REQUESTS) {
+      reject(new Error('Streamlabs request limit reached. Wait for existing requests to finish before trying again.'));
       return;
     }
     const id = rpcId++;
