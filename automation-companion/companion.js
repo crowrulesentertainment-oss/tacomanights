@@ -114,8 +114,17 @@ function record(level, message) {
 }
 
 function state() {
+  const lastProbeTime = lastSuccessfulProbeAt ? Date.parse(lastSuccessfulProbeAt) : 0;
+  const lastProbeAgeMs = lastProbeTime ? Math.max(0, Date.now() - lastProbeTime) : null;
+  const probeHealth = !slConnected
+    ? 'disconnected'
+    : (lastProbeAgeMs === null
+      ? 'awaiting-first-probe'
+      : (lastProbeAgeMs <= (STREAM_PROBE_MS * 2 + 10000) ? 'healthy' : 'delayed'));
   return {
     connected: slConnected,
+    streamProbeHealth: probeHealth,
+    lastSuccessfulProbeAgeSeconds: lastProbeAgeMs === null ? null : Math.floor(lastProbeAgeMs / 1000),
     companionUptimeSeconds: Math.floor(process.uptime()),
     connectedDashboardClients: clients.size,
     performanceMode: PERFORMANCE_MODE,
