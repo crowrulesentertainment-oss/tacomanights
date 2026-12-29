@@ -27,7 +27,7 @@ echo Close this window or press Ctrl+C to stop the companion.
 echo.
 :restart
 REM Do not enter a restart loop if another process already owns the companion port.
-netstat -ano -p TCP | findstr ":%COMPANION_PORT%" | findstr "LISTENING" >nul
+netstat -ano -p TCP | findstr /R /C:":%COMPANION_PORT% .*LISTENING" >nul
 if not errorlevel 1 goto port_in_use
 
 call npm start
