@@ -16,6 +16,8 @@ const PERFORMANCE_MODE = String(process.env.COMPANION_PERFORMANCE_MODE || 'balan
 const CLIENT_HEARTBEAT_MS = PERFORMANCE_MODE === 'gaming' ? 45000 : 20000;
 const STATUS_HEARTBEAT_MS = PERFORMANCE_MODE === 'gaming' ? 15000 : 5000;
 const STREAM_PROBE_MS = PERFORMANCE_MODE === 'gaming' ? 45000 : 15000;
+// Require repeated failed probes before treating a temporary RPC timeout as a lost connection.
+const STREAM_PROBE_FAILURE_THRESHOLD = 3;
 let priorityMode = 'unchanged';
 if (PERFORMANCE_MODE === 'gaming' && process.platform === 'win32') {
   try {
@@ -106,6 +108,7 @@ function state() {
     streamlabsConnectedAt: streamlabsConnectedAt || null,
     lastSuccessfulProbeAt: lastSuccessfulProbeAt || null,
     consecutiveProbeFailures,
+    streamProbeFailureThreshold: STREAM_PROBE_FAILURE_THRESHOLD,
     lastStreamlabsError,
     sceneChangeInProgress,
     lastManualSceneChangeAt: lastManualSceneCommandAt ? new Date(lastManualSceneCommandAt).toISOString() : null,
@@ -593,7 +596,14 @@ const streamProbe = setInterval(async () => {
   } catch (error) {
     consecutiveProbeFailures += 1;
     lastStreamlabsError = error.message || 'Unknown Streamlabs connection error';
-    record('warning', 'Streamlabs connection check failed: ' + error.message);
+    if (consecutiveProbeFailures < STREAM_PROBE_FAILURE_THRESHOLD) {
+      record('warning', 'Streamlabs probe ' + consecutiveProbeFailures + '/' +
+        STREAM_PROBE_FAILURE_THRESHOLD + ' failed; keeping the current connection while checking for recovery.');
+      sendState();
+      return;
+    }
+    record('error', 'Streamlabs probe failure threshold reached (' +
+      STREAM_PROBE_FAILURE_THRESHOLD + '). Reconnecting without changing scenes or broadcast state.');
     const oldSocket = slSocket;
     closeStreamlabsConnection();
     try { oldSocket?.close(); } catch {}
