@@ -3,272 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b16">
-<title>Tacoma Nights | New Year's Eve 2027 Trailer</title>
+<meta name="theme-color" content="#050711">
+<title>Tacoma Nights | Welcome 2027</title>
 <style>
-:root{--red:#ed263c;--gold:#ffd58a;--white:#fffaf5}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050711;color:var(--white);font-family:Arial,Helvetica,sans-serif}
-#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#050711}
+:root{--red:#b91532;--gold:#f2c875;--white:#fffaf2;--ink:#050711}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:var(--ink);isolation:isolate}
 .scene{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;visibility:hidden;transition:opacity 1.15s ease;overflow:hidden}
 .scene.active{opacity:1;visibility:visible}
-.backdrop{position:absolute;inset:-2%;background-position:center;background-size:cover;transform:scale(1.04);transition:transform 10s ease}
-.active .backdrop{transform:scale(1.14)}
-.backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#030610c9,#03061040 50%,#030610c9),linear-gradient(0deg,#030610 0%,transparent 50%,#03061070)}
+.backdrop{position:absolute;inset:-3%;background-position:center;background-size:cover;transform:scale(1.02);transition:transform 12s cubic-bezier(.2,.65,.25,1)}
+.scene.active .backdrop{transform:scale(1.14)}
+.backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#02040bd9 0%,#05071155 48%,#02040bd9 100%),linear-gradient(0deg,#050711 0%,#05071120 48%,#0507118c 100%)}
 .skyline{background-image:url("https://tacomaconventioncenter.org/media/dynamic/files/472_CityofTacoma_EveningView.jpg")}
 .waterfront{background-image:url("https://www.cityof.com/uploads/media/city_background/0002/50/thumb_149859_city_background_normal.jpeg")}
 .rainier{background-image:url("https://images.pexels.com/photos/33980998/pexels-photo-33980998.jpeg?auto=compress&cs=tinysrgb&w=2400")}
-.skyline:before,.waterfront:before,.rainier:before{content:none;display:none}
-.backdrop:after{background:linear-gradient(90deg,#02040bd9 0%,#05071155 48%,#02040bd9 100%),linear-gradient(0deg,#050711 0%,#05071125 48%,#05071185 100%),linear-gradient(135deg,#ed263c22,#0000 55%,#ffd58a18)}
-.copy{position:relative;z-index:4;width:min(88vw,1500px);padding:3vw;text-shadow:0 10px 40px #000}
-.kicker{font-size:clamp(12px,1.3vw,25px);letter-spacing:.45em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:3vh}
+.copy{position:relative;z-index:4;width:min(90vw,1500px);padding:3vw;text-shadow:0 10px 40px #000}
+.kicker{font-size:clamp(11px,1.15vw,22px);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:3vh}
 .brand{font-size:clamp(64px,10vw,170px);line-height:.8;letter-spacing:-.07em;font-weight:950;text-transform:uppercase}
-.brand span{display:block;color:var(--red);font-size:.52em;letter-spacing:.24em;margin-top:3vh}
-.headline{font-size:clamp(48px,7vw,112px);line-height:.94;letter-spacing:-.045em;text-transform:uppercase;font-weight:950}
+.brand span{display:block;color:var(--red);font-size:.5em;letter-spacing:.28em;margin-top:3vh}
+.headline{font-size:clamp(43px,7vw,112px);line-height:.96;letter-spacing:-.045em;text-transform:uppercase;font-weight:950}
 .gold{color:var(--gold)}
-.sub{font-size:clamp(13px,1.8vw,30px);line-height:1.5;letter-spacing:.2em;text-transform:uppercase;margin-top:3vh;color:#f1e8e4}
-.rule{width:9vw;max-width:170px;height:4px;background:var(--red);margin:4vh auto}
-.year{font-size:clamp(150px,24vw,390px);line-height:.8;font-weight:950;letter-spacing:-.09em;background:linear-gradient(180deg,#fff9e8 8%,#ffd58a 42%,#b97831 58%,#fff1c5 78%,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-stroke:1px #fff8;text-shadow:0 0 55px #ffd58a99,0 0 130px #ed263c55;filter:drop-shadow(0 18px 22px #000)}
-.count{font-size:clamp(200px,28vw,440px);line-height:.9;font-weight:950;letter-spacing:-.07em;color:#fff;text-shadow:0 0 30px #fff,0 0 75px #ed263c,0 0 150px #ed263c99;transform:translateZ(0);will-change:transform,opacity}
-.scene[data-start="59"] .copy{animation:revealRise 1.4s cubic-bezier(.16,1,.3,1) both}
-@keyframes revealRise{from{transform:translateY(45px) scale(.94);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
-.small{font-size:clamp(12px,1.5vw,24px);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:3vh}
-#fireworks{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen}
-/* Tacoma's crystal New Year ball: a polished, illuminated sphere descending a lit mast. */
-.ball-scene .backdrop:after{background:linear-gradient(90deg,#02040bc9,#02040b50 50%,#02040bc9),linear-gradient(0deg,#02040bd9 0%,#02040b25 58%,#02040b80)}
-.ball-drop-world{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;perspective:1000px}
-.drop-mast{position:absolute;left:50%;top:-2%;height:106%;width:clamp(8px,.8vw,15px);transform:translateX(-50%);background:linear-gradient(90deg,#161a24,#d9e4ed 18%,#fff 34%,#687887 53%,#f8dca2 72%,#202633);box-shadow:0 0 18px #d9eaff88,0 0 60px #ffd58a55}
-.mast-rail{position:absolute;left:50%;top:0;height:100%;width:clamp(28px,3vw,58px);transform:translateX(-50%);border-left:2px solid #e7edf0aa;border-right:2px solid #e7edf0aa;box-shadow:inset 0 0 12px #fff3}
-.mast-cap{position:absolute;left:50%;top:0;width:clamp(70px,8vw,145px);height:12px;transform:translateX(-50%);background:linear-gradient(#fff,#687887 45%,#171e2a);border-radius:50%;box-shadow:0 0 22px #fff9}
-.mast-light{position:absolute;left:50%;top:0;width:clamp(110px,12vw,220px);height:100%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#ffd58a12 48%,transparent)}
-.drop-ball{--drop-progress:0;--ball-rotation:0deg;position:absolute;left:50%;top:5vh;width:clamp(150px,18vw,310px);height:clamp(150px,18vw,310px);transform:translateX(-50%) translateY(var(--drop-progress)) rotate(var(--ball-rotation));filter:drop-shadow(0 18px 24px #000b) drop-shadow(0 0 24px #ffd58a66);z-index:3;will-change:transform}
-.ball-shell{position:absolute;inset:8%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 28% 17%,#fff 0%,#fffef0 3%,#eaf5ff 8%,#a9c3d8 14%,#617e99 25%,#263b55 43%,#101b2b 62%,#030711 82%);border:clamp(4px,.55vw,9px) solid #e9d4a3;box-shadow:inset 12px 14px 24px #fff9,inset -24px -28px 42px #000e,inset 0 0 55px #8cc8ff55,0 0 0 2px #fff9,0 0 22px #d9eaffaa,0 0 60px #ffd58a77}
-.ball-shell:before{content:"";position:absolute;inset:4%;border-radius:50%;border:2px solid #fff9;box-shadow:inset 0 0 20px #fff7,0 0 18px #fff8}
-.ball-shell:after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 4deg at 50% 50%,#fff0 0deg 13deg,#fff9 13.4deg 14deg,#17283c77 14.5deg 15deg,#fff0 15.5deg 30deg);mix-blend-mode:screen;opacity:.78;animation:crystalTurn 22s linear infinite}
-.ball-facet{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#fff9,#fff0 28%,#91b6d966 46%,#fff0 61%,#ffd58a66);mix-blend-mode:screen;animation:facetGlint 5s ease-in-out infinite alternate}
-.facet-a{transform:rotate(28deg) scale(.88,.98)}.facet-b{transform:rotate(82deg) scale(.82,.96);opacity:.55;animation-delay:-1s}.facet-c{transform:rotate(145deg) scale(.9,.98);opacity:.48;animation-delay:-2s}.facet-d{transform:rotate(210deg) scale(.78,.94);opacity:.6;animation-delay:-3s}
-@keyframes crystalTurn{to{transform:rotate(360deg)}}@keyframes facetGlint{from{filter:brightness(.78)}to{filter:brightness(1.28)}}
-.ball-highlight{position:absolute;z-index:2;left:17%;top:10%;width:34%;height:22%;border-radius:50%;background:linear-gradient(120deg,#fff 0%,#fff9 22%,#fff0 100%);filter:blur(4px);transform:rotate(-32deg)}
-.ball-core{position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,#fff9 0%,#ffd58a55 24%,#ed263c22 55%,transparent 72%);filter:blur(8px)}
-.ball-lettering{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff9e9;font-weight:900;font-size:clamp(22px,3vw,48px);letter-spacing:.08em;text-shadow:0 2px 8px #000,0 0 15px #fff9;line-height:.9}
-.ball-lettering span{font-size:.48em;letter-spacing:.28em;color:#ffd58a}
-.ball-crown{position:absolute;left:50%;top:-8%;width:45%;height:20%;transform:translateX(-50%);background:linear-gradient(90deg,#51432f,#e5c98d 20%,#fff 48%,#b88d50 76%,#f8e5b9);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);filter:drop-shadow(0 0 8px #ffd58a)}
-.drop-ball:before{content:"";position:absolute;left:50%;top:-3%;width:52%;height:12%;transform:translateX(-50%);border:3px solid #e6d5ad;border-bottom:0;border-radius:50% 50% 0 0;background:linear-gradient(90deg,#273444,#fff,#53677c);box-shadow:0 0 12px #fff8;z-index:2}
-.ball-ring{position:absolute;inset:3%;border:2px solid #fff9;border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 15px #fff9}
-.ring-two{inset:10%;transform:rotateY(68deg);border-color:#ffd58a}
-.drop-spark{position:absolute;left:50%;top:0;width:clamp(210px,23vw,390px);height:clamp(210px,23vw,390px);border-radius:50%;transform:translate(-50%,-100%);background:radial-gradient(circle,#fff 0%,#fff9 8%,#ffd58a66 24%,#ed263c22 48%,transparent 72%);opacity:0;z-index:2}
-.ball-copy{position:absolute;z-index:5;left:5%;top:50%;transform:translateY(-50%);width:min(40vw,680px);text-align:left;text-shadow:0 8px 35px #000}
-.ball-copy .kicker{letter-spacing:.24em}.ball-copy .headline{font-size:clamp(34px,5.2vw,86px)}.ball-copy .sub{letter-spacing:.08em;font-size:clamp(12px,1.2vw,20px)}.ball-copy .small{letter-spacing:.2em}
-@media(max-width:700px){.ball-copy{left:4%;top:64%;width:92%;text-align:center}.ball-copy .headline{font-size:clamp(30px,8vw,52px)}.ball-copy .sub{margin-top:1vh}.drop-ball{width:clamp(130px,36vw,210px);height:clamp(130px,36vw,210px)}}
-
-#vignette{position:absolute;inset:0;z-index:5;pointer-events:none;box-shadow:inset 0 0 12vw 4vw #000b}
-#progress{position:absolute;z-index:9;bottom:0;left:0;height:4px;background:var(--red);width:0;box-shadow:0 0 18px var(--red)}
-#hint{position:absolute;z-index:10;bottom:16px;right:22px;color:#ffffff80;font-size:10px;letter-spacing:.25em;text-transform:uppercase}
-@media(prefers-reduced-motion:reduce){.backdrop{transition:none}.scene{transition:none}}
+.sub{font-size:clamp(13px,1.7vw,29px);line-height:1.5;letter-spacing:.16em;text-transform:uppercase;margin-top:3vh;color:#f1e8e4}
+.rule{width:10vw;max-width:170px;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));margin:4vh auto;box-shadow:0 0 20px #ed263c88}
+.year{font-size:clamp(150px,25vw,410px);line-height:.8;font-weight:950;letter-spacing:-.09em;background:linear-gradient(180deg,#fffdf5 8%,#ffd58a 42%,#b97831 62%,#fff1c5 82%,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-stroke:1px #fff8;filter:drop-shadow(0 18px 22px #000) drop-shadow(0 0 45px #ffd58a88)}
+.count{font-size:clamp(190px,28vw,440px);line-height:.9;font-weight:950;letter-spacing:-.07em;color:#fff;text-shadow:0 0 30px #fff,0 0 75px var(--red),0 0 150px #ed263c99}
+.small{font-size:clamp(11px,1.3vw,23px);letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-top:3vh}
+#fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:screen}
+#vignette{position:absolute;inset:0;z-index:5;pointer-events:none;box-shadow:inset 0 0 13vw 4vw #000b}
+#progress{position:absolute;z-index:9;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold));width:0;box-shadow:0 0 18px var(--red)}
+#startSlate{position:absolute;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#172033 0%,#080d1a 48%,#03050b 100%);transition:opacity .8s ease,visibility .8s ease}
+#startSlate.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.start-inner{padding:32px;max-width:900px}
+.start-kicker{color:var(--gold);font-size:12px;letter-spacing:.45em;text-transform:uppercase;margin-bottom:26px}
+.start-title{font-size:clamp(54px,9vw,130px);font-weight:950;line-height:.8;letter-spacing:-.07em}
+.start-title span{display:block;color:var(--red);font-size:.52em;letter-spacing:.25em;margin-top:22px}
+#startButton{margin-top:44px;border:1px solid #f2c87599;background:linear-gradient(135deg,#a80f2b,#4e0a1b);color:#fff;padding:17px 30px;border-radius:2px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px;cursor:pointer;box-shadow:0 12px 40px #0008,0 0 28px #ed263c33}
+#startButton:hover{filter:brightness(1.2)}
+#startNote{margin-top:18px;color:#c8cbd3;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+#replay{position:absolute;z-index:21;right:22px;bottom:18px;border:1px solid #ffffff45;background:#070a13aa;color:#fff;padding:9px 13px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none}
+#replay.visible{opacity:.7;pointer-events:auto}
+@media(max-width:700px){.kicker{letter-spacing:.24em}.sub{letter-spacing:.1em}.copy{width:96vw}.brand{font-size:clamp(54px,14vw,100px)}}
+@media(prefers-reduced-motion:reduce){.backdrop,.scene,#startSlate{transition:none}}
 </style>
 </head>
 <body>
-<div id="stage">
- <div id="scenes">
-  <section class="scene active" data-start="0" data-end="9"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">From the heart of the South Sound</div><div class="brand">Tacoma<span>Nights</span></div><div class="rule"></div><div class="sub">A new year is rising.</div></div></section>
-  <section class="scene" data-start="9" data-end="18"><div class="backdrop rainier"></div><div class="copy"><div class="kicker">One city · One community</div><div class="headline">Our stories.<br><span class="gold">Our voices.</span><br>Our next chapter.</div><div class="sub">Rooted in the 253. Ready for what's next.</div></div></section>
-  <section class="scene" data-start="18" data-end="29"><div class="backdrop waterfront"></div><div class="copy"><div class="kicker">New Year's Eve Special</div><div class="headline"><span class="gold">Tacoma Nights</span><br>24 Hours Live</div><div class="sub">December 31 · Noon — January 1 · Noon<br>Pacific Time</div></div></section>
-  <section class="scene" data-start="29" data-end="39"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">The whole city. The whole moment.</div><div class="headline">Memories made.<br><span class="gold">New beginnings.</span></div><div class="sub">Join us as we turn the page together.</div></div></section>
-  <section class="scene" data-start="39" data-end="49"><div class="backdrop rainier"></div><div class="copy"><div class="kicker">The countdown begins</div><div class="headline">Tacoma…<br>Are you ready?</div><div class="sub">A fresh chapter is just seconds away.</div></div></section>
-  <section class="scene" data-start="49" data-end="59"><div class="backdrop waterfront"></div><div class="copy"><div class="kicker">Together, we count it down</div><div class="count" id="countNum">10</div><div class="small">Tacoma Nights · New Year's Eve</div><div class="sub" style="font-size:clamp(14px,1.7vw,28px);color:#fff">THE SOUTH SOUND IS READY.</div></div></section>
-  <section class="scene" data-start="59" data-end="72"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">A new chapter starts now</div><div class="year">2027</div><div class="headline gold" style="font-size:clamp(48px,6.5vw,100px);margin-top:3vh">HAPPY 2027!</div><div class="sub">A new year. A new chapter. Together.</div></div></section>
-  <section class="scene ball-scene" data-start="72" data-end="82"><div class="backdrop waterfront"></div><div class="ball-drop-world" aria-hidden="true"><div class="drop-mast"><div class="mast-cap"></div><div class="mast-rail"></div><div class="mast-light"></div></div><div class="drop-ball" id="dropBall"><div class="ball-crown"></div><div class="ball-shell"><div class="ball-facet facet-a"></div><div class="ball-facet facet-b"></div><div class="ball-facet facet-c"></div><div class="ball-facet facet-d"></div><div class="ball-highlight"></div><div class="ball-core"></div><div class="ball-lettering">253<br><span>2027</span></div></div><div class="ball-ring ring-one"></div><div class="ball-ring ring-two"></div></div><div class="drop-spark" id="dropSpark"></div></div><div class="copy ball-copy"><div class="kicker">The moment we've been waiting for</div><div class="headline">Tacoma's<br><span class="gold">New Year</span><br>begins now.</div><div class="sub">One city. One community. A brand-new chapter.</div><div class="small">HAPPY NEW YEAR · 2027</div></div></section>
- </div>
- <canvas id="fireworks"></canvas><div id="vignette"></div><div id="progress"></div><div id="hint">Tacoma Nights · 2027</div>
-</div>
-<audio id="music" src="nights.mp3" preload="auto" autoplay playsinline></audio>
+<main id="stage" aria-label="Tacoma Nights New Year's Eve cinematic introduction">
+ <section class="scene active" data-scene="0"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">From the heart of the South Sound</div><div class="brand">Tacoma<span>Nights</span></div><div class="rule"></div><div class="sub">A new year is rising.</div></div></section>
+ <section class="scene" data-scene="1"><div class="backdrop rainier"></div><div class="copy"><div class="kicker">One city · One community</div><div class="headline">Our stories.<br><span class="gold">Our voices.</span><br>Our next chapter.</div><div class="sub">Rooted in the 253. Ready for what's next.</div></div></section>
+ <section class="scene" data-scene="2"><div class="backdrop waterfront"></div><div class="copy"><div class="kicker">A moment for all of us</div><div class="headline"><span class="gold">It's almost time.</span><br>Are you ready?</div><div class="sub">The next chapter begins together.</div></div></section>
+ <section class="scene" data-scene="3"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">Pass the invitation along</div><div class="headline">Invite your<br><span class="gold">friends.</span><br>Share the moment.</div><div class="sub">Bring your people. Bring your neighbors.</div></div></section>
+ <section class="scene" data-scene="4"><div class="backdrop rainier"></div><div class="copy"><div class="kicker">The 253 comes together</div><div class="headline">One community.<br><span class="gold">One new beginning.</span></div><div class="sub">Wherever you're watching from, you're part of this.</div></div></section>
+ <section class="scene" data-scene="5"><div class="backdrop waterfront"></div><div class="copy"><div class="kicker">The countdown begins</div><div class="count" id="countNum">10</div><div class="small">Tacoma Nights · The 253</div></div></section>
+ <section class="scene" data-scene="6"><div class="backdrop skyline"></div><div class="copy"><div class="kicker">A new chapter starts now</div><div class="year">2027</div><div class="headline gold" style="font-size:clamp(42px,6vw,96px);margin-top:3vh">WELCOME, 2027</div><div class="sub">Let's bring in the New Year as a community.</div></div></section>
+ <canvas id="fireworks" aria-hidden="true"></canvas><div id="vignette"></div><div id="progress"></div>
+ <div id="startSlate"><div class="start-inner"><div class="start-kicker">A New Year's Eve special</div><div class="start-title">TACOMA<span>NIGHTS</span></div><button id="startButton" type="button">Play cinematic intro · sound on</button><div id="startNote">Best experienced full screen · 1920 × 1080</div></div></div>
+ <button id="replay" type="button">Replay intro</button>
+</main>
+<audio id="music" src="./nights.mp3" preload="auto" playsinline></audio>
 <script>
 (()=> {
- const scenes=[...document.querySelectorAll('.scene')],audio=document.getElementById('music'),progress=document.getElementById('progress');
- let duration=82;const baseDuration=82;let countdownStart=49*(duration-10)/72;let begun=false,last=-1,lastCount=-1,raf=0,audioCtx=null,analyser=null,frequencyData=null;
- function syncTimeline(){const actual=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:baseDuration;duration=actual;const scale=Math.max(.01,(duration-10)/72);countdownStart=49*scale;scenes.forEach(s=>{const a=Number(s.dataset.start),b=Number(s.dataset.end);let start,end;if(a<49){start=a*scale;end=b*scale}else if(a<59){start=49*scale;end=start+10}else{start=49*scale+10+(a-59)*scale;end=49*scale+10+(b-59)*scale}s.dataset.start=String(start);s.dataset.end=String(end)});}
- function paint(t){
-  const i=scenes.findIndex(s=>t>=Number(s.dataset.start)&&t<Number(s.dataset.end));
-  if(i!==last){scenes.forEach((s,n)=>s.classList.toggle('active',n===i));last=i}
-  progress.style.width=Math.min(100,t/duration*100)+'%';
-  const finalScene=scenes[scenes.length-1],finalStart=Number(finalScene.dataset.start),finalEnd=Number(finalScene.dataset.end);
-  if(t>=finalStart){const p=Math.max(0,Math.min(1,(t-finalStart)/(finalEnd-finalStart)));const ball=document.getElementById('dropBall'),spark=document.getElementById('dropSpark');const descent=Math.min(1,Math.max(0,(p-.04)/.78));const eased=descent<.5?4*descent*descent*descent:1-Math.pow(-2*descent+2,3)/2;const settle=descent>.94?Math.sin((descent-.94)/.06*Math.PI)*.8:0;ball.style.setProperty('--drop-progress',String(eased*68+settle)+'vh');ball.style.setProperty('--ball-rotation',String(p*18)+'deg');if(p>.84){spark.style.opacity=String(Math.min(.95,(p-.84)*6));spark.style.transform='translate(-50%,-50%) scale('+String(1+(p-.84)*2.2)+')';if(!finaleBurstDone&&p>.91){finaleBurstDone=true;for(let j=0;j<5;j++)launch(1.6+j*.12);}}else spark.style.opacity='0';}
-
-  const elapsed=t-countdownStart;if(elapsed>=0&&elapsed<10){const n=Math.max(1,10-Math.floor(elapsed));const el=document.getElementById('countNum');if(n!==lastCount){lastCount=n;el.textContent=String(n);el.animate([{transform:'translateY(22px) scale(.78)',opacity:0,filter:'blur(10px)'},{transform:'translateY(0) scale(1.12)',opacity:1,filter:'blur(0)'},{transform:'translateY(0) scale(1)',opacity:1,filter:'blur(0)'}],{duration:680,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'})}}
+ const audio=document.getElementById('music'),scenes=[...document.querySelectorAll('.scene')],progress=document.getElementById('progress'),startSlate=document.getElementById('startSlate'),startButton=document.getElementById('startButton'),replay=document.getElementById('replay'),countNum=document.getElementById('countNum');
+ let duration=0,started=false,finished=false,lastScene=-1,lastCount=-1,raf=0,fireworksRAF=0,finaleBurst=false;
+ const sceneRanges=[[0,.14],[.14,.29],[.29,.44],[.44,.59],[.59,.74],[.74,.9],[.9,1]];
+ function sceneAt(t){const p=duration>0?t/duration:0;return sceneRanges.findIndex((r,i)=>p>=r[0]&&(p<r[1]||i===sceneRanges.length-1));}
+ function paint(){
+  if(!duration)return;
+  const t=audio.currentTime,p=Math.max(0,Math.min(1,t/duration)),idx=sceneAt(t);
+  if(idx!==lastScene){scenes.forEach((s,i)=>s.classList.toggle('active',i===idx));lastScene=idx;}
+  progress.style.width=(p*100)+'%';
+  const countdownAt=Math.max(0,duration-10);
+  if(t>=countdownAt&&t<duration-1.0){
+   const n=Math.max(1,10-Math.floor(t-countdownAt));
+   if(n!==lastCount){lastCount=n;countNum.textContent=String(n);countNum.animate([{transform:'translateY(24px) scale(.76)',opacity:0,filter:'blur(9px)'},{transform:'translateY(0) scale(1.1)',opacity:1,filter:'blur(0)'},{transform:'scale(1)',opacity:1}],{duration:650,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});}
+  }
+  if(p>.9&&!finaleBurst){finaleBurst=true;for(let i=0;i<7;i++)launch(1.25+i*.13);}
  }
- function frame(){paint(audio.currentTime);if(audio.currentTime<duration&&!audio.paused)raf=requestAnimationFrame(frame)}
- async function startTrailer(){
-  if(begun)return;begun=true;
+ function tick(){if(!started||finished)return;paint();if(!audio.paused&&!audio.ended)raf=requestAnimationFrame(tick);}
+ async function begin(){
+  if(started&&!finished)return;
+  started=true;finished=false;lastScene=-1;lastCount=-1;finaleBurst=false;
+  startButton.disabled=true;startButton.textContent='Loading soundtrack…';
   try{
-   audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-   analyser=audioCtx.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.72;
-   frequencyData=new Uint8Array(analyser.frequencyBinCount);
-   const source=audioCtx.createMediaElementSource(audio);source.connect(analyser);analyser.connect(audioCtx.destination);
-   await audioCtx.resume();await audio.play();frame();
-  }catch(e){
-   // Browsers may block audible autoplay until a user gesture. Keep the trailer visuals running.
-   console.warn('Soundtrack autoplay was blocked by the browser. Enable autoplay audio for this Browser Source.',e);
-   if(!analyser){try{analyser=null;frequencyData=null;await audio.play()}catch(_){/* Browser autoplay policy prevents playback. */}}
-   frame();
-  }
+   if(!Number.isFinite(audio.duration)||audio.duration===Infinity){await new Promise((resolve,reject)=>{const ok=()=>{clean();resolve()},bad=()=>{clean();reject(new Error('Could not load soundtrack metadata'))},clean=()=>{audio.removeEventListener('loadedmetadata',ok);audio.removeEventListener('error',bad)};audio.addEventListener('loadedmetadata',ok,{once:true});audio.addEventListener('error',bad,{once:true});audio.load();});}
+   duration=audio.duration;
+   if(!Number.isFinite(duration)||duration<=0)throw new Error('Soundtrack duration is unavailable');
+   audio.currentTime=0;await audio.play();startSlate.classList.add('hidden');replay.classList.remove('visible');cancelAnimationFrame(raf);tick();
+  }catch(err){started=false;startButton.disabled=false;startButton.textContent='Try again · sound on';document.getElementById('startNote').textContent='Soundtrack could not start. Check that nights.mp3 is beside this HTML file.';console.error(err);}
  }
- audio.addEventListener('loadedmetadata',()=>{syncTimeline();paint(audio.currentTime||0)});if(audio.readyState>=1)syncTimeline();
- audio.addEventListener('play',()=>{cancelAnimationFrame(raf);frame()});
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startTrailer,{once:true});else startTrailer();
- audio.addEventListener('ended',()=>{cancelAnimationFrame(raf);last=-1;lastCount=-1;finaleBurstDone=false;audio.currentTime=0;const ball=document.getElementById('dropBall'),spark=document.getElementById('dropSpark');ball.style.setProperty('--drop-progress','0vh');ball.style.setProperty('--ball-rotation','0deg');spark.style.opacity='0';spark.style.transform='translate(-50%,-100%)';paint(0);audio.play().then(()=>{frame()}).catch(e=>console.warn('Trailer loop playback was blocked by the browser.',e));});
- // Restart cleanly if the browser source is refreshed.
- audio.addEventListener('play',()=>{cancelAnimationFrame(raf);frame()});
- // Performance-safe canvas fireworks: bounded particle count, lightweight drawing,
- // one animation loop, and frame-time-based motion to prevent slowdowns/freezes.
- const canvas=document.getElementById('fireworks');
- const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
- let w=0,h=0,dpr=1,particles=[],rockets=[],lastLaunch=0,lastBeat=0,lastTempoBeat=0,
-     previousBass=0,averageBass=0,musicLevel=0,lastFrame=0,frameNo=0,
-     previousPulse=0,averagePulse=0,beatMs=850,tempoFactor=.08,fireworksRAF=0,pendingLaunches=[],finaleBurstDone=false;
- const MAX_PARTICLES=2300,MAX_ROCKETS=22;
- const colors=['#ffd58a','#ed263c','#fff7e8','#a9c8ff','#ff6b7d','#fff0c2','#9fffe0'];
- const rand=(a,b)=>a+Math.random()*(b-a);
- function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,1.25);w=innerWidth;h=innerHeight;
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
- }
- addEventListener('resize',resize,{passive:true});resize();
- function addParticle(p){
-  if(particles.length>=MAX_PARTICLES){
-   // Drop the oldest/weakest tail instead of allowing an ever-growing workload.
-   particles.splice(0,Math.max(1,Math.floor(MAX_PARTICLES*.08)));
-  }
-  particles.push(p);
- }
- function launch(power=1){
-  if(rockets.length>=MAX_ROCKETS)return;
-  const x=w*rand(.12,.88),tx=w*rand(.16,.84),ty=h*rand(.12,.43);
-  const dx=tx-x,dy=ty-(h+10),distance=Math.hypot(dx,dy);
-  const speed=rand(6.2,8.1)*Math.min(1.3,.95+power*.11);
-  rockets.push({x,y:h+12,px:x,py:h+12,vx:dx/distance*speed,vy:dy/distance*speed,
-   tx,ty,color:colors[Math.floor(Math.random()*colors.length)],power,age:0});
- }
- function burst(x,y,color,power=1){
-  const count=Math.min(220,Math.round(rand(92,126)*Math.min(1.7,power)));
-  const style=Math.random(),base=rand(2.8,4.0)*Math.min(1.65,.9+power*.2);
-  for(let i=0;i<count;i++){
-   const a=Math.PI*2*i/count+rand(-.018,.018);
-   const shape=style<.25?(i%2?1.18:.62):style<.5?rand(.72,1.24):rand(.82,1.16);
-   const speed=base*shape*rand(.78,1.22),willow=style>.72;
-   addParticle({x,y,px:x,py:y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
-    life:willow?rand(75,112):rand(48,82),max:willow?112:82,color,
-    size:rand(1.0,2.0)*Math.min(1.35,.9+power*.12),twinkle:Math.random(),gravity:willow?.072:.052,
-    drag:willow?.992:.986,secondary:Math.random()>.94});
-  }
-  // A small delayed crackle layer adds sparkle without flooding the canvas.
-  for(let i=0;i<Math.min(34,Math.round(16*power));i++){
-   const a=rand(0,Math.PI*2),s=rand(1.1,2.8);
-   addParticle({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,
-    life:rand(62,92),max:92,color:'#fff4cf',size:.8,twinkle:Math.random(),
-    gravity:.06,drag:.99,secondary:true,delay:rand(5,14)});
-  }
- }
- function drawRocket(r){
-  ctx.save();ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
-  ctx.strokeStyle=r.color;ctx.lineWidth=3;ctx.globalAlpha=1;
-  ctx.shadowBlur=16;ctx.shadowColor=r.color;ctx.beginPath();
-  ctx.moveTo(r.px,r.py);ctx.lineTo(r.x,r.y);ctx.stroke();
-  const g=ctx.createRadialGradient(r.x,r.y,0,r.x,r.y,8);
-  g.addColorStop(0,'#fff');g.addColorStop(.3,r.color);g.addColorStop(1,'transparent');
-  ctx.globalAlpha=1;ctx.fillStyle=g;ctx.beginPath();ctx.arc(r.x,r.y,8,0,Math.PI*2);ctx.fill();
-  ctx.restore();
- }
- function fireworks(t){
-  if(document.hidden){fireworksRAF=0;lastFrame=0;return}
-  const dt=lastFrame?Math.min(1.35,Math.max(.5,(t-lastFrame)/16.667)):1;
-  const steps=Math.max(1,Math.ceil(dt/.45)),step=dt/steps;
-  lastFrame=t;frameNo++;
-  // A single translucent wash gives trails a smooth, consistent decay.
-  ctx.save();ctx.globalCompositeOperation='destination-out';
-  ctx.globalAlpha=Math.min(.22,.105*dt);ctx.fillStyle='#000';
-  ctx.fillRect(0,0,w,h);ctx.restore();
+ startButton.addEventListener('click',begin);
+ replay.addEventListener('click',()=>{audio.pause();audio.currentTime=0;startSlate.classList.remove('hidden');replay.classList.remove('visible');started=false;finished=false;lastScene=-1;lastCount=-1;progress.style.width='0%';startButton.disabled=false;startButton.textContent='Play cinematic intro · sound on';});
+ audio.addEventListener('ended',()=>{finished=true;cancelAnimationFrame(raf);progress.style.width='100%';scenes.forEach((s,i)=>s.classList.toggle('active',i===6));replay.classList.add('visible');});
 
-  // The fireworks crescendo follows the trailer's actual playback position.
-  const playProgress=duration>0?Math.max(0,Math.min(1,audio.currentTime/duration)):0;
-  const crescendo=playProgress*playProgress*(3-2*playProgress);
-  const showIntensity=.035+.965*crescendo;
-  let bass=0,mid=0,high=0;
-  if(analyser&&frequencyData){
-   analyser.getByteFrequencyData(frequencyData);
-   for(let i=2;i<15;i++)bass+=frequencyData[i];bass/=13;
-   for(let i=15;i<55;i++)mid+=frequencyData[i];mid/=40;
-   for(let i=55;i<125;i++)high+=frequencyData[i];high/=70;
-   const energy=Math.min(1,(bass*.45+mid*.35+high*.20)/132);
-   musicLevel+=(energy-musicLevel)*(energy>musicLevel?.16:.045);
-   // Detect accents from a weighted low/mid/high pulse, not bass alone.
-   const pulse=bass*.52+mid*.32+high*.16;
-   const rise=pulse-previousPulse;
-   averagePulse=averagePulse*.95+pulse*.05;
-   averageBass=averageBass*.96+bass*.04;
-   const hit=pulse>Math.max(18,averagePulse*1.075)&&rise>Math.max(5,averagePulse*.095)&&t-lastBeat>245;
-   if(hit){
-    lastBeat=t;
-    if(lastTempoBeat){const interval=t-lastTempoBeat;if(interval>=280&&interval<=1500)beatMs=beatMs*.72+interval*.28;}
-    lastTempoBeat=t;
-    const bpm=Math.max(55,Math.min(180,60000/beatMs));
-    tempoFactor=Math.max(0,Math.min(1,(bpm-65)/85));
-    const strength=Math.min(1,Math.max(0,(rise-3)/52)*.52+musicLevel*.48);
-    const peak=Math.max(musicLevel,energy);
-    const power=(.72+showIntensity*.9)+peak*(.9+showIntensity*.9)+strength*.7;
-    const salvo=1+Math.floor(crescendo*1.4)+(tempoFactor>.72&&crescendo>.35?1:0)+(peak>.78&&crescendo>.48?1:0);
-    for(let i=0;i<salvo;i++)launch(power*rand(.86,1.12));
-    if(crescendo>.42&&tempoFactor>.62&&peak>.3)pendingLaunches.push({at:t+125,power:power*1.12});
-   }
-   previousPulse=pulse;previousBass=bass;
-  }
-  // Delayed beat accents are scheduled in this loop (no timer pile-up).
-  for(let i=pendingLaunches.length-1;i>=0;i--){
-   if(t>=pendingLaunches[i].at){launch(pendingLaunches[i].power);pendingLaunches.splice(i,1)}
-  }
-  // Start with a near-empty sky, then steadily build launch density and power.
-  // Fast passages add extra launches, while slow passages retain breathing room.
-  const interval=5200-showIntensity*2850-tempoFactor*(260+showIntensity*620)-musicLevel*180;
-  if(t-lastLaunch>interval){
-   launch((.38+showIntensity*.8)+musicLevel*(.35+showIntensity*.8)+tempoFactor*showIntensity*.38);lastLaunch=t;
-   if(crescendo>.22&&Math.random()<showIntensity*(.08+tempoFactor*.42))launch(.72+showIntensity+musicLevel*.5);
-   if(crescendo>.62&&tempoFactor>.68&&Math.random()<.2+tempoFactor*.24)launch(1.1+musicLevel);
-  }
-  rockets=rockets.filter(r=>{
-   r.age+=dt;r.px=r.x;r.py=r.y;for(let s=0;s<steps;s++){r.x+=r.vx*step;r.y+=r.vy*step;r.vy+=.016*step;}
-   if(frameNo%4===0){
-    addParticle({x:r.x,y:r.y,px:r.x,py:r.y,vx:rand(-.25,.25),vy:rand(-.35,.1),
-     life:rand(12,22),max:22,color:r.color,size:rand(.7,1.1),gravity:.025,drag:.97,twinkle:.5});
-   }
-   drawRocket(r);
-   if(r.y<=r.ty||r.vy>0){burst(r.x,r.y,r.color,r.power*(1+musicLevel*.48));return false}
-   return true;
-  });
-  particles=particles.filter(p=>{
-   if(p.delay>0){p.delay-=dt;return true}
-   p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;
-   p.vx*=Math.pow(p.drag||.986,dt);p.vy+=(p.gravity||.05)*dt;p.life-=dt;
-   if(p.life<=0)return false;
-   const fade=Math.max(0,Math.min(1,p.life/(p.max*.25)));
-   ctx.globalCompositeOperation='lighter';ctx.globalAlpha=fade*(p.twinkle>.9?rand(.55,1):.86);
-   ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.lineCap='round';
-   ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
-   if(p.secondary&&frameNo%3===0){
-    ctx.globalAlpha=fade*.55;ctx.fillStyle='#fff4cf';
-    ctx.fillRect(p.x,p.y,1.4,1.4);
-   }
-   return true;
-  });
-  ctx.globalAlpha=1;
-  fireworksRAF=requestAnimationFrame(fireworks);
+ // Fireworks are generated locally on canvas; no video or external animation library is required.
+ const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d',{alpha:true});
+ let w=0,h=0,dpr=1,particles=[],rockets=[],lastLaunch=0,lastFrame=0;
+ const colors=['#ffd58a','#ed263c','#fff7e8','#a9c8ff','#ff7185','#fff0c2'];
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+ addEventListener('resize',resize,{passive:true});resize();
+ function launch(power=1){if(rockets.length>18)return;const x=rand(w*.12,w*.88),tx=rand(w*.15,w*.85),ty=rand(h*.12,h*.48),dx=tx-x,dy=ty-h,speed=rand(6,8)*Math.min(1.35,.9+power*.12),len=Math.hypot(dx,dy);rockets.push({x,y:h+8,px:x,py:h+8,vx:dx/len*speed,vy:dy/len*speed,ty,color:colors[Math.floor(Math.random()*colors.length)],power});}
+ function burst(x,y,color,power){const n=Math.min(190,Math.round(rand(75,110)*Math.min(1.7,power))),base=rand(2.5,4)*Math.min(1.6,.9+power*.2);for(let i=0;i<n;i++){const a=Math.PI*2*i/n+rand(-.02,.02),s=base*rand(.75,1.2);particles.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(45,85),max:85,color,size:rand(1,2),gravity:.05,drag:.986});}}
+ function draw(t){if(document.hidden){fireworksRAF=0;lastFrame=0;return;}const dt=lastFrame?Math.min(1.5,Math.max(.5,(t-lastFrame)/16.67)):1;lastFrame=t;ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=.12;ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;ctx.globalCompositeOperation='lighter';
+  const p=duration?audio.currentTime/duration:0,intensity=.12+p*.88,interval=3500-p*2600;
+  if(started&&!finished&&t-lastLaunch>interval){launch(.7+p*1.1);if(p>.45&&Math.random()<p*.65)launch(1+p);lastLaunch=t;}
+  rockets=rockets.filter(r=>{r.px=r.x;r.py=r.y;r.x+=r.vx*dt;r.y+=r.vy*dt;r.vy+=.018*dt;ctx.strokeStyle=r.color;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(r.px,r.py);ctx.lineTo(r.x,r.y);ctx.stroke();if(r.y<=r.ty||r.vy>0){burst(r.x,r.y,r.color,r.power);return false;}return true;});
+  particles=particles.filter(q=>{q.px=q.x;q.py=q.y;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=Math.pow(q.drag,dt);q.vy+=q.gravity*dt;q.life-=dt;if(q.life<=0)return false;ctx.globalAlpha=Math.max(0,Math.min(1,q.life/22));ctx.strokeStyle=q.color;ctx.lineWidth=q.size;ctx.beginPath();ctx.moveTo(q.px,q.py);ctx.lineTo(q.x,q.y);ctx.stroke();return true;});ctx.globalAlpha=1;fireworksRAF=requestAnimationFrame(draw);
  }
- function startFireworks(){
-  if(!fireworksRAF&&!document.hidden)fireworksRAF=requestAnimationFrame(fireworks);
- }
- document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){cancelAnimationFrame(fireworksRAF);fireworksRAF=0;lastFrame=0}
-  else startFireworks();
- });
- startFireworks();
+ function startFireworks(){if(!fireworksRAF&&!document.hidden)fireworksRAF=requestAnimationFrame(draw);}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(fireworksRAF);fireworksRAF=0;lastFrame=0;}else startFireworks();});startFireworks();
+ audio.addEventListener('error',()=>{startButton.disabled=false;startButton.textContent='Try again · sound on';document.getElementById('startNote').textContent='Unable to load ./nights.mp3. Confirm the file is in the repository root.';});
 })();
 </script>
 </body>
