@@ -382,6 +382,8 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
     };
 
     socket.onclose = () => {
+      // A late close event from a replaced socket must not clear a newer connection.
+      if (slSocket !== socket) return;
       const wasConnected = slConnected;
       rejectPendingRequests('Streamlabs socket closed before the request completed.');
       if (slSocket === socket) slSocket = null;
