@@ -53,6 +53,7 @@ echo Starting local companion in %COMPANION_PERFORMANCE_MODE% mode with crash re
 echo Keep this window open during the broadcast.
 echo Close this window or press Ctrl+C to stop the companion.
 echo.
+set "RESTART_DELAY=5"
 :restart
 REM Do not enter a restart loop if another process already owns the companion port.
 netstat -ano -p TCP | findstr /R /C:":%COMPANION_PORT% .*LISTENING" >nul
@@ -64,8 +65,13 @@ if errorlevel 1 (
   echo Companion exited with an error. Checking the port before retrying...
 )
 echo.
-echo Companion stopped. Restarting in 5 seconds...
-timeout /t 5 /nobreak >nul
+echo Companion stopped. Next restart attempt in %RESTART_DELAY% seconds.
+echo Press Ctrl+C to stop recovery and close this window.
+timeout /t %RESTART_DELAY% /nobreak >nul
+if %RESTART_DELAY% LSS 30 (
+  set /a RESTART_DELAY+=5
+  if %RESTART_DELAY% GTR 30 set "RESTART_DELAY=30"
+)
 goto restart
 
 :port_in_use
