@@ -40,6 +40,7 @@ let streamlabsConnectedAt = null;
 let lastSuccessfulProbeAt = null;
 let consecutiveProbeFailures = 0;
 let lastStreamlabsError = '';
+let sceneChangeInProgress = false;
 
 const pending = new Map();
 const clients = new Set();
@@ -73,6 +74,7 @@ function state() {
     lastSuccessfulProbeAt: lastSuccessfulProbeAt || null,
     consecutiveProbeFailures,
     lastStreamlabsError,
+    sceneChangeInProgress,
     manualOnly: true,
     automationEnabled: false,
     virtualCameraRequired: false,
@@ -305,15 +307,22 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
 
 async function switchScene(sceneName) {
   if (!slConnected) throw new Error('Connect to Streamlabs Desktop first.');
+  if (sceneChangeInProgress) throw new Error('A manual scene change is already being processed. Wait for it to finish.');
   if (typeof sceneName !== 'string' || !sceneName.trim()) throw new Error('Choose a scene from the Streamlabs scene list.');
   const scene = scenes.find(item => item.name === sceneName.trim());
   if (!scene) throw new Error('Scene not found in Streamlabs: ' + sceneName);
-  await rpc('ScenesService', 'makeSceneActive', scene.id);
-  currentScene = scene.name;
-  lastSceneSyncAt = new Date().toISOString();
-  record('success', 'MANUAL SCENE CHANGE: ' + scene.name);
+  sceneChangeInProgress = true;
   sendState();
-  return scene.name;
+  try {
+    await rpc('ScenesService', 'makeSceneActive', scene.id);
+    currentScene = scene.name;
+    lastSceneSyncAt = new Date().toISOString();
+    record('success', 'MANUAL SCENE CHANGE: ' + scene.name);
+    return scene.name;
+  } finally {
+    sceneChangeInProgress = false;
+    sendState();
+  }
 }
 
 async function handle(client, message) {
