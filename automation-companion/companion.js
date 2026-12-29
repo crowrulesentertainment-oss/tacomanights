@@ -74,6 +74,8 @@ const MANUAL_SCENE_COOLDOWN_MS = 1500;
 
 const pending = new Map();
 const MAX_PENDING_RPC_REQUESTS = 16;
+// Lifetime RPC diagnostics for this companion process; these counters never control the broadcast.
+const rpcMetrics = { sent: 0, succeeded: 0, remoteErrors: 0, timedOut: 0, sendErrors: 0, interrupted: 0, rejected: 0 };
 const clients = new Set();
 const log = [];
 const MAX_LOG = 150;
@@ -126,6 +128,7 @@ function state() {
     connected: slConnected,
     pendingStreamlabsRequests: pending.size,
     maxPendingStreamlabsRequests: MAX_PENDING_RPC_REQUESTS,
+    streamlabsRpcMetrics: { ...rpcMetrics },
     streamProbeHealth: probeHealth,
     lastSuccessfulProbeAgeSeconds: lastProbeAgeMs === null ? null : Math.floor(lastProbeAgeMs / 1000),
     companionUptimeSeconds: Math.floor(process.uptime()),
@@ -173,19 +176,23 @@ function sendState() {
 function rpc(resource, method, ...args) {
   return new Promise((resolve, reject) => {
     if (!slSocket || (!slConnected && method !== 'auth')) {
+      rpcMetrics.rejected += 1;
       reject(new Error('Streamlabs Desktop is not connected.'));
       return;
     }
     if (pending.size >= MAX_PENDING_RPC_REQUESTS) {
+      rpcMetrics.rejected += 1;
       reject(new Error('Streamlabs request limit reached. Wait for existing requests to finish before trying again.'));
       return;
     }
     const id = rpcId++;
     const timeout = setTimeout(() => {
       pending.delete(id);
+      rpcMetrics.timedOut += 1;
       reject(new Error('Streamlabs request timed out: ' + method));
     }, 8000);
     pending.set(id, { resolve, reject, timeout });
+    rpcMetrics.sent += 1;
     try {
       slSocket.send(JSON.stringify({
         jsonrpc: '2.0',
@@ -196,6 +203,7 @@ function rpc(resource, method, ...args) {
     } catch (error) {
       clearTimeout(timeout);
       pending.delete(id);
+      rpcMetrics.sendErrors += 1;
       reject(error);
     }
   });
@@ -205,6 +213,7 @@ function rejectPendingRequests(reason = 'Streamlabs connection closed.') {
   for (const [id, request] of pending) {
     clearTimeout(request.timeout);
     pending.delete(id);
+    rpcMetrics.interrupted += 1;
     request.reject(new Error(reason));
   }
 }
@@ -349,8 +358,13 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
         const request = pending.get(message.id);
         pending.delete(message.id);
         clearTimeout(request.timeout);
-        if (message.error) request.reject(new Error(message.error.message || JSON.stringify(message.error)));
-        else request.resolve(message.result);
+        if (message.error) {
+          rpcMetrics.remoteErrors += 1;
+          request.reject(new Error(message.error.message || JSON.stringify(message.error)));
+        } else {
+          rpcMetrics.succeeded += 1;
+          request.resolve(message.result);
+        }
       }
 
       const result = message.result;
