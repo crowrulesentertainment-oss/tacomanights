@@ -175,6 +175,11 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
   if (shuttingDown) throw new Error('The companion is shutting down.');
   connectInProgress = true;
   try {
+  const now = Date.now();
+  if (now - lastConnectAt < CONNECT_COOLDOWN_MS) {
+    throw new Error('Please wait a few seconds before trying another Streamlabs connection.');
+  }
+  lastConnectAt = now;
   if (typeof nextToken !== 'string' || nextToken.trim().length < 8) {
     throw new Error('Enter the Remote Control API token from Streamlabs Desktop.');
   }
@@ -201,15 +206,17 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
     const socket = new SockJS('http://' + HOST + ':' + slPort + '/api');
     slSocket = socket;
     let settled = false;
+    let authTimer = null;
 
     const fail = error => {
       if (settled) return;
       settled = true;
+      if (authTimer) clearTimeout(authTimer);
       closeStreamlabsConnection();
       reject(error instanceof Error ? error : new Error(String(error || 'Connection failed.')));
     };
 
-    const authTimer = setTimeout(() => {
+    authTimer = setTimeout(() => {
       fail(new Error('Streamlabs connection timed out. Check Remote Control and port ' + slPort + '.'));
     }, 12000);
 
