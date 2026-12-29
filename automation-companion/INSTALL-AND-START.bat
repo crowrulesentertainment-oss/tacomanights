@@ -25,8 +25,25 @@ echo Keep this window open during the broadcast.
 echo Close this window or press Ctrl+C to stop the companion.
 echo.
 :restart
+REM Do not enter a restart loop if another process already owns the companion port.
+netstat -ano -p TCP | findstr ":8765" | findstr "LISTENING" >nul
+if not errorlevel 1 goto port_in_use
+
 call npm start
+if errorlevel 1 (
+  echo.
+  echo Companion exited with an error. Checking the port before retrying...
+)
 echo.
-echo Companion stopped unexpectedly. Restarting in 5 seconds...
+echo Companion stopped. Restarting in 5 seconds...
 timeout /t 5 /nobreak >nul
 goto restart
+
+:port_in_use
+echo.
+echo ERROR: TCP port 8765 is already in use.
+echo Another companion instance or another application may be using it.
+echo Close that process, or set COMPANION_PORT to a free port before starting.
+echo The launcher will not repeatedly restart while the port is occupied.
+pause
+exit /b 1
