@@ -36,6 +36,10 @@ const MAX_MESSAGE_BYTES = 8192;
 const COMMAND_WINDOW_MS = 60000;
 const MAX_COMMANDS_PER_WINDOW = 30;
 let lastSceneSyncAt = null;
+let streamlabsConnectedAt = null;
+let lastSuccessfulProbeAt = null;
+let consecutiveProbeFailures = 0;
+let lastStreamlabsError = '';
 
 const pending = new Map();
 const clients = new Set();
@@ -65,6 +69,10 @@ function state() {
     reconnectAttempt,
     reconnectEnabled,
     lastSceneSyncAt: lastSceneSyncAt || null,
+    streamlabsConnectedAt: streamlabsConnectedAt || null,
+    lastSuccessfulProbeAt: lastSuccessfulProbeAt || null,
+    consecutiveProbeFailures,
+    lastStreamlabsError,
     manualOnly: true,
     automationEnabled: false,
     virtualCameraRequired: false,
@@ -110,6 +118,7 @@ function rpc(resource, method, ...args) {
 
 function closeStreamlabsConnection() {
   slConnected = false;
+  streamlabsConnectedAt = null;
   streamStatus = 'unknown';
   scenes = [];
   currentScene = '';
@@ -209,6 +218,10 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
         const sceneList = await rpc('ScenesService', 'getScenes');
         scenes = Array.isArray(sceneList) ? sceneList : [];
         slConnected = true;
+        streamlabsConnectedAt = new Date().toISOString();
+        lastSuccessfulProbeAt = streamlabsConnectedAt;
+        consecutiveProbeFailures = 0;
+        lastStreamlabsError = '';
         try {
           const activeId = await rpc('ScenesService', 'activeSceneId');
           currentScene = scenes.find(scene => scene.id === activeId)?.name || '';
@@ -494,10 +507,15 @@ const streamProbe = setInterval(async () => {
   streamProbeBusy = true;
   try {
     const activeId = await rpc('ScenesService', 'activeSceneId');
+    lastSuccessfulProbeAt = new Date().toISOString();
+    consecutiveProbeFailures = 0;
+    lastStreamlabsError = '';
     const activeScene = scenes.find(scene => scene.id === activeId);
     if (activeScene) currentScene = activeScene.name;
     sendState();
   } catch (error) {
+    consecutiveProbeFailures += 1;
+    lastStreamlabsError = error.message || 'Unknown Streamlabs connection error';
     record('warning', 'Streamlabs connection check failed: ' + error.message);
     const oldSocket = slSocket;
     closeStreamlabsConnection();
