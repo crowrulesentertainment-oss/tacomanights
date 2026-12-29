@@ -1120,7 +1120,7 @@ async function loadOverview(){
  $("overview-attention").innerHTML=[...a.filter(x=>["pending","in_review"].includes(x.status)).slice(0,4).map(x=>row(x.title,x.submitter_name+" · "+x.submission_type,x.status)),...p.filter(x=>["received","reviewing","needs_info"].includes(x.status)).slice(0,4).map(x=>row(x.organization_name,x.contact_name,x.status))].join("")||empty("Nothing is waiting for review.");
  await loadOverviewLiveStats();
  startOverviewFanRealtime();
- await Promise.allSettled([loadCommandCenterMetrics(),loadExecutiveAnalytics(),loadOpsHealth(),loadOpsActivity(),loadOverviewPageAnalytics(),loadOverviewMostActiveMember(),loadOverviewCommunityActivityRecords(),loadPartnerAnalytics(30),loadOverviewFanAnalytics(),loadTacomaAudienceIntel()]);
+ await Promise.allSettled([loadCommandCenterMetrics(),loadExecutiveAnalytics(),loadOpsHealth(),loadOpsActivity(),loadOverviewPageAnalytics(),loadVisitorRecords(),loadOverviewMostActiveMember(),loadOverviewCommunityActivityRecords(),loadPartnerAnalytics(30),loadOverviewFanAnalytics(),loadTacomaAudienceIntel()]);
 }
 let partnerAnalyticsDays=30,partnerAnalyticsBusy=false,partnerAnalyticsRows=[];
 function renderPartnerDailyChart(rows){
@@ -1287,7 +1287,7 @@ async function loadOverviewPageAnalytics(){
   setText("member-visit-total-count",memberViews.toLocaleString());
   setText("member-visit-top-count",memberVisitRows.length?Number(Math.max(...memberVisitRows.map(m=>Number(m.views)||0))).toLocaleString():"0");
   renderMemberVisitRankings();
-  Promise.allSettled([loadMemberLivePages(),loadOverviewPopularityPeriods(),loadVisitorRecords()]);
+  Promise.allSettled([loadMemberLivePages(),loadOverviewPopularityPeriods()]);
   const memberStatus=$("overview-member-visits-status");
   if(memberStatus)memberStatus.textContent=memberVisitRows.length?memberVisitRows.length+" members with signed-in visits · last 30 days · refreshed "+new Date().toLocaleTimeString()+".":"No signed-in member visits recorded in this reporting window yet.";
  }catch(err){
