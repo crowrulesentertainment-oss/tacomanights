@@ -561,7 +561,7 @@ webSocketServer.on('connection', client => {
     const now = Date.now();
     client.commandTimes = client.commandTimes.filter(time => now - time < COMMAND_WINDOW_MS);
     if (client.commandTimes.length >= MAX_COMMANDS_PER_WINDOW) {
-      client.send(JSON.stringify({ type: 'error', message: 'Command rate limit reached. Wait one minute and try again.' }));
+      safeSend(client, JSON.stringify({ type: 'error', message: 'Command rate limit reached. Wait one minute and try again.' }));
       return;
     }
     client.commandTimes.push(now);
@@ -580,7 +580,16 @@ webSocketServer.on('connection', client => {
     void handle(client, message).finally(() => { client.commandBusy = false; });
   });
   client.on('close', () => clients.delete(client));
+  client.on('error', error => {
+    clients.delete(client);
+    record('warning', 'Dashboard WebSocket client error: ' + (error?.message || 'Unknown socket error') + '. The affected dashboard connection was removed.');
+    try { client.terminate(); } catch {}
+  });
   safeSend(client, JSON.stringify({ type: 'state', ...state() }));
+});
+
+webSocketServer.on('error', error => {
+  record('error', 'Dashboard WebSocket server error: ' + (error?.message || 'Unknown server error'));
 });
 
 server.on('error', error => {
