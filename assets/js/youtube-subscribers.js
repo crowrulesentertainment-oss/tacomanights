@@ -59,6 +59,8 @@
     }, 6500);
   }
 
+  let hasLoadedCount = false;
+
   async function refreshSubscriberCount() {
     try {
       const response = await fetch(DATA_URL + '?t=' + Date.now(), {
@@ -81,6 +83,7 @@
       const remaining = nextMilestone - subscribers;
       const progressWithinMilestone = ((subscribers - highestMilestoneReached) / MILESTONE_STEP) * 100;
 
+      hasLoadedCount = true;
       countEl.textContent = number(subscribers);
       remainingEl.textContent = number(remaining) + ' more to reach ' + number(nextMilestone);
       if (milestoneEl) milestoneEl.textContent = number(nextMilestone);
@@ -105,16 +108,24 @@
       const panel = countEl.closest('.goal-live-panel');
       if (panel) panel.setAttribute('aria-label', updatedLabel);
     } catch (error) {
-      countEl.textContent = 'Count unavailable';
-      remainingEl.textContent = 'The latest YouTube count could not be loaded.';
-      progressEl.style.width = '0%';
-      captionEl.textContent = 'Milestones every 1,000 subscribers';
-      if (updatedEl) updatedEl.textContent = 'Live count temporarily unavailable. Please check back soon.';
-      if (trackEl) trackEl.setAttribute('aria-valuenow', '0');
+      if (!hasLoadedCount) {
+        countEl.textContent = 'Count unavailable';
+        remainingEl.textContent = 'Waiting for the latest YouTube count.';
+        progressEl.style.width = '0%';
+        captionEl.textContent = 'Milestones every 1,000 subscribers';
+        if (trackEl) trackEl.setAttribute('aria-valuenow', '0');
+      }
+      if (updatedEl) updatedEl.textContent = hasLoadedCount
+        ? 'Refresh delayed — showing the last successful YouTube update.'
+        : 'Live count temporarily unavailable. Retrying automatically.';
       console.warn('CrowRules TV subscriber counter:', error);
     }
   }
 
   refreshSubscriberCount();
-  window.setInterval(refreshSubscriberCount, 15 * 60 * 1000);
+  window.setInterval(refreshSubscriberCount, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshSubscriberCount();
+  });
+  window.addEventListener('focus', refreshSubscriberCount);
 })();
