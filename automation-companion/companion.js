@@ -92,7 +92,11 @@ function state() {
       nodeVersion: process.version,
       platform: process.platform,
       memoryUsedMb: Math.round(process.memoryUsage().heapUsed / 1024 / 1024),
-      memoryTotalMb: Math.round(process.memoryUsage().heapTotal / 1024 / 1024)
+      memoryTotalMb: Math.round(process.memoryUsage().heapTotal / 1024 / 1024),
+      processRssMb: Math.round(process.memoryUsage().rss / 1024 / 1024),
+      systemFreeMemoryMb: Math.round(os.freemem() / 1024 / 1024),
+      systemTotalMemoryMb: Math.round(os.totalmem() / 1024 / 1024),
+      processUptimeSeconds: Math.floor(process.uptime())
     },
     reconnectAttempt,
     reconnectEnabled,
