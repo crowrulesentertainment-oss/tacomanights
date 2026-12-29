@@ -118,17 +118,21 @@ function rpc(resource, method, ...args) {
   });
 }
 
+function rejectPendingRequests(reason = 'Streamlabs connection closed.') {
+  for (const [id, request] of pending) {
+    clearTimeout(request.timeout);
+    pending.delete(id);
+    request.reject(new Error(reason));
+  }
+}
+
 function closeStreamlabsConnection() {
   slConnected = false;
   streamlabsConnectedAt = null;
   streamStatus = 'unknown';
   scenes = [];
   currentScene = '';
-  for (const [id, request] of pending) {
-    clearTimeout(request.timeout);
-    request.reject(new Error('Streamlabs connection closed.'));
-    pending.delete(id);
-  }
+  rejectPendingRequests();
   const socket = slSocket;
   slSocket = null;
   try { socket?.close(); } catch {}
@@ -292,6 +296,7 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
 
     socket.onclose = () => {
       const wasConnected = slConnected;
+      rejectPendingRequests('Streamlabs socket closed before the request completed.');
       slConnected = false;
       streamStatus = 'unknown';
       scenes = [];
@@ -487,6 +492,14 @@ webSocketServer.on('connection', client => {
   });
   client.on('close', () => clients.delete(client));
   client.send(JSON.stringify({ type: 'state', ...state() }));
+});
+
+server.on('error', error => {
+  const detail = error.code === 'EADDRINUSE'
+    ? 'Port ' + PORT + ' is already in use. Close the other companion instance or choose a different COMPANION_PORT.'
+    : error.message;
+  console.error('TACOMA NIGHTS COMPANION STARTUP ERROR: ' + detail);
+  process.exit(1);
 });
 
 server.listen(PORT, HOST, () => {
