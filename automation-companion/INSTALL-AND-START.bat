@@ -21,7 +21,15 @@ if not exist node_modules (
   )
 )
 echo.
-echo Starting local companion with automatic crash recovery.
+echo.
+echo Select a companion performance profile:
+echo   1 - Roblox + Live (lower background polling)
+echo   2 - Balanced (more frequent status checks)
+set "COMPANION_PERFORMANCE_MODE=gaming"
+set /p "PERF_CHOICE=Choose 1 or 2 [1]: "
+if "%PERF_CHOICE%"=="2" set "COMPANION_PERFORMANCE_MODE=balanced"
+echo.
+echo Starting local companion in %COMPANION_PERFORMANCE_MODE% mode with crash recovery.
 echo Keep this window open during the broadcast.
 echo Close this window or press Ctrl+C to stop the companion.
 echo.
