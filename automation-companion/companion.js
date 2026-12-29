@@ -1,5 +1,12 @@
 'use strict';
 
+// Match package.json engines even when the companion is launched outside the Windows batch file.
+const NODE_MAJOR_VERSION = Number(process.versions.node.split('.')[0]);
+if (!Number.isInteger(NODE_MAJOR_VERSION) || NODE_MAJOR_VERSION < 20) {
+  console.error('This companion requires Node.js 20 or newer. Installed: ' + process.version);
+  process.exit(1);
+}
+
 const http = require('http');
 const os = require('os');
 const { WebSocketServer, WebSocket } = require('ws');
@@ -499,6 +506,13 @@ const server = http.createServer((request, response) => {
   response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
   response.end('Not found. Use GET /health for companion status.');
 });
+
+
+// Bound idle/request handling so abandoned local connections cannot accumulate indefinitely.
+server.headersTimeout = 5000;
+server.requestTimeout = 10000;
+server.keepAliveTimeout = 5000;
+server.maxConnections = 16;
 
 const webSocketServer = new WebSocketServer({
   server,
