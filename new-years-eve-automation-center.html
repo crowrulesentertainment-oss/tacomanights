@@ -219,7 +219,20 @@
  <div class="actions"><button class="btn" id="saveClipEntry" type="button">Save highlight</button><button class="btn alt" id="exportClipLog" type="button">Export highlight log CSV</button><button class="btn alt" id="clearClipLog" type="button">Clear highlight log</button></div>
  <div class="metrics" style="margin-top:12px"><div class="metric"><div class="num" id="clipEntryCount">0</div><div class="label">Highlights captured</div></div><div class="metric"><div class="num" id="clipPendingCount">0</div><div class="label">Still in post-production</div></div><div class="metric"><div class="num" id="clipLatestTitle">—</div><div class="label">Latest highlight</div></div></div>
  <div id="clipHistory" class="small muted" aria-live="polite" style="margin-top:12px;max-height:300px;overflow:auto">No highlights recorded.</div>
-</section>\n<section class="panel wide" id="guestReadinessLog">
+</section>\n<section class="panel wide" id="recordedSectionLibrary">
+<div class="eyebrow">Post-production · saved recording segments</div><h2>RECORDED SECTION LIBRARY</h2>
+<p class="small muted">Save exact in/out timecodes for a section of an existing Streamlabs recording or platform replay. Entries stay in this browser and can be exported as a section manifest. This saves edit instructions and source references; it does not trim or create a video file.</p>
+<div class="row"><div class="field"><label for="sectionTitle">Section title</label><input id="sectionTitle" maxlength="180" placeholder="Opening community welcome"></div><div class="field"><label for="sectionPlatform">Recording source</label><select id="sectionPlatform"><option>Local Streamlabs recording</option><option>YouTube replay</option><option>Twitch VOD</option><option>Kick replay</option><option>Other recording</option></select></div></div>
+<div class="row"><div class="field"><label for="sectionStart">Start timecode</label><input id="sectionStart" maxlength="40" placeholder="00:12:35"></div><div class="field"><label for="sectionEnd">End timecode</label><input id="sectionEnd" maxlength="40" placeholder="00:18:42"></div></div>
+<div class="field"><label for="sectionSource">Recording filename / source label</label><input id="sectionSource" maxlength="240" placeholder="NYE-Live-Full-Recording.mp4"></div>
+<div class="field"><label for="sectionLink">Replay / source URL (optional)</label><input id="sectionLink" type="url" maxlength="1000" placeholder="https://..."></div>
+<div class="field"><label for="sectionNotes">Edit notes / context</label><textarea id="sectionNotes" rows="3" maxlength="2000" placeholder="What to keep, remove, credit, or review."></textarea></div>
+<div class="actions"><button class="btn" id="saveRecordedSection" type="button">Save recorded section</button><button class="btn alt" id="exportRecordedSections" type="button">Export section manifest JSON</button><button class="btn alt" id="clearRecordedSections" type="button">Clear saved sections</button></div>
+<div class="metrics" style="margin-top:12px"><div class="metric"><div class="num" id="recordedSectionCount">0</div><div class="label">Sections saved</div></div><div class="metric"><div class="num" id="recordedSectionLatest">—</div><div class="label">Latest saved section</div></div></div>
+<div id="recordedSectionHistory" class="small muted" aria-live="polite" style="margin-top:12px;max-height:340px;overflow:auto">No recorded sections saved.</div>
+<p class="small muted" id="recordedSectionStatus" role="status" aria-live="polite">Saved sections are stored locally in this browser. Export the manifest to keep a portable copy.</p>
+</section>
+<section class="panel wide" id="guestReadinessLog">
  <div class="eyebrow">Remote contributor coordination · manual verification</div><h2>GUEST & CONTRIBUTOR READINESS</h2>
  <p class="small muted">Track guest check-ins before bringing someone on air. These are operator-entered observations, not automatic connection tests, invitations, recordings or consent collection.</p>
  <div class="row"><div class="field"><label for="guestName">Guest / contributor name</label><input id="guestName" maxlength="140" placeholder="Name or display name"></div><div class="field"><label for="guestRole">Role / segment</label><input id="guestRole" maxlength="160" placeholder="Guest, co-host, interview subject..."></div></div>
@@ -829,6 +842,24 @@
 })();
 </script>
 
+<script id="TacomaNightsRecordedSectionLibraryV1">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),key='cr_tacoma_nye_recorded_sections_v1';
+let entries=[];try{const v=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(v))entries=v}catch{}
+const status=message=>{const el=$('recordedSectionStatus');if(el)el.textContent=message};
+function render(){
+$('recordedSectionCount').textContent=String(entries.length);$('recordedSectionLatest').textContent=entries[0]?.title||'—';
+const box=$('recordedSectionHistory');box.replaceChildren();if(!entries.length){box.textContent='No recorded sections saved.';return}
+entries.slice(0,100).forEach(entry=>{const item=document.createElement('div');item.style.cssText='padding:10px 0;border-bottom:1px solid #ffffff20';const title=document.createElement('b');title.textContent=entry.title;const time=document.createElement('small');time.style.cssText='display:block;color:var(--gold)';time.textContent=entry.start+' → '+entry.end+' · '+entry.platform+' · '+new Date(entry.at).toLocaleString();const detail=document.createElement('div');detail.textContent=(entry.source||'Source not labelled')+(entry.notes?' · '+entry.notes:'');item.append(title,time,detail);if(entry.link){const link=document.createElement('a');link.href=entry.link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open recording source';link.style.display='inline-block';item.append(link)}const remove=document.createElement('button');remove.type='button';remove.className='btn alt';remove.style.cssText='margin-top:7px;padding:5px 9px';remove.textContent='Remove entry';remove.addEventListener('click',()=>{if(!confirm('Remove this saved section entry?'))return;entries=entries.filter(e=>e.id!==entry.id);persist('Section entry removed')});item.append(remove);box.append(item)});
+}
+function persist(message){try{localStorage.setItem(key,JSON.stringify(entries));render();status(message+' · '+new Date().toLocaleTimeString());return true}catch{status('Browser storage is full or unavailable. Export existing entries and try again.');return false}}
+$('saveRecordedSection').addEventListener('click',()=>{const title=$('sectionTitle').value.trim(),start=$('sectionStart').value.trim(),end=$('sectionEnd').value.trim(),link=$('sectionLink').value.trim();if(!title||!start||!end){status('Enter a title, start timecode, and end timecode before saving.');return}if(link){try{const u=new URL(link);if(!['http:','https:'].includes(u.protocol))throw 0}catch{status('Enter a valid http or https recording URL, or leave it blank.');return}}
+entries.unshift({id:String(Date.now())+'-'+Math.random().toString(36).slice(2),at:new Date().toISOString(),title,platform:$('sectionPlatform').value,start,end,source:$('sectionSource').value.trim(),link,notes:$('sectionNotes').value.trim()});if(!persist('Recorded section saved locally'))return;['sectionTitle','sectionStart','sectionEnd','sectionSource','sectionLink','sectionNotes'].forEach(id=>$(id).value='')});
+$('exportRecordedSections').addEventListener('click',()=>{const manifest={product:'Tacoma Nights Recorded Section Manifest',exportedAt:new Date().toISOString(),note:'Timecode edit instructions and source references only; no video media is embedded.',sections:entries};const blob=new Blob([JSON.stringify(manifest,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-recorded-sections-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Section manifest exported.')});
+$('clearRecordedSections').addEventListener('click',()=>{if(!confirm('Clear every saved recorded-section entry from this browser? Export the manifest first if needed.'))return;entries=[];try{localStorage.removeItem(key);render();status('Saved section library cleared.')}catch{status('Could not clear local section history.')}});
+render();
+})();
+</script>
 <script id="TacomaNightsBroadcastAnalyticsV1">
 (()=>{'use strict';
  const $=id=>document.getElementById(id);
