@@ -228,6 +228,10 @@
   <div class="field"><label for="healthCpu">CPU usage % (optional)</label><input id="healthCpu" type="number" min="0" max="100" placeholder="e.g. 42"></div>
   <div class="field"><label for="healthUpload">Upload speed Mbps (optional)</label><input id="healthUpload" type="number" min="0" max="100000" step="0.1" placeholder="e.g. 18.5"></div>
  </div>
+ <div class="row">
+  <div class="field"><label for="healthRobloxFps">Roblox FPS (manual reading)</label><input id="healthRobloxFps" type="number" min="0" max="1000" placeholder="e.g. 60"></div>
+  <div class="field"><label for="healthGpu">GPU usage % (optional)</label><input id="healthGpu" type="number" min="0" max="100" placeholder="e.g. 78"></div>
+ </div>
  <div class="field"><label for="healthNotes">Notes / what you observed</label><textarea id="healthNotes" rows="2" maxlength="2000" placeholder="Picture/audio status, encoder warnings, platform observations..."></textarea></div>
  <div class="actions"><button class="btn" id="addHealthCheck" type="button">Save manual health check</button><button class="btn alt" id="exportHealthChecks" type="button">Export health log CSV</button><button class="btn alt" id="clearHealthChecks" type="button">Clear health log</button></div>
  <div id="healthCheckEntries" class="small muted" aria-live="polite" style="margin-top:12px;max-height:260px;overflow:auto">No health checks recorded.</div>
@@ -443,7 +447,7 @@
 <script>
 (()=> {
  const key='cr_tacoma_nye_health_checks_v1', $=id=>document.getElementById(id);
- const ids=['healthStatus','healthPlatform','healthBitrate','healthDropped','healthCpu','healthUpload','healthNotes'];
+ const ids=['healthStatus','healthPlatform','healthBitrate','healthDropped','healthCpu','healthUpload','healthRobloxFps','healthGpu','healthNotes'];
  let entries=[];try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entries))entries=[]}catch{}
  const safe=v=>String(v??'');
  function render(){
@@ -458,23 +462,25 @@
    const item=document.createElement('div');item.style.cssText='padding:9px 0;border-bottom:1px solid #ffffff20';
    const head=document.createElement('b');head.textContent=e.status+' · '+e.scope;
    const time=document.createElement('small');time.style.cssText='display:block;color:var(--gold)';time.textContent=new Date(e.at).toLocaleString();
-   const detail=document.createElement('div');detail.textContent=['Bitrate: '+(e.bitrate||'—')+' kbps','Dropped frames: '+(e.dropped||'—'),'CPU: '+(e.cpu||'—')+'%','Upload: '+(e.upload||'—')+' Mbps','Notes: '+(e.notes||'—')].join(' · ');
+   const detail=document.createElement('div');detail.textContent=['Bitrate: '+(e.bitrate||'—')+' kbps','Dropped frames: '+(e.dropped||'—'),'CPU: '+(e.cpu||'—')+'%','GPU: '+(e.gpu||'—')+'%','Roblox FPS: '+(e.robloxFps||'—'),'Upload: '+(e.upload||'—')+' Mbps','Notes: '+(e.notes||'—')].join(' · ');
    item.append(head,time,detail);box.append(item);
   });
  }
  $('addHealthCheck').addEventListener('click',()=>{
-  const bitrate=$('healthBitrate').value.trim(),cpu=$('healthCpu').value.trim(),upload=$('healthUpload').value.trim();
+  const bitrate=$('healthBitrate').value.trim(),cpu=$('healthCpu').value.trim(),gpu=$('healthGpu').value.trim(),robloxFps=$('healthRobloxFps').value.trim(),upload=$('healthUpload').value.trim();
   if(bitrate&&(!Number.isFinite(Number(bitrate))||Number(bitrate)<0||Number(bitrate)>1000000)){alert('Enter a valid bitrate in kbps.');return}
   if(cpu&&(!Number.isFinite(Number(cpu))||Number(cpu)<0||Number(cpu)>100)){alert('CPU usage must be between 0 and 100%.');return}
+  if(gpu&&(!Number.isFinite(Number(gpu))||Number(gpu)<0||Number(gpu)>100)){alert('GPU usage must be between 0 and 100%.');return}
+  if(robloxFps&&(!Number.isFinite(Number(robloxFps))||Number(robloxFps)<0||Number(robloxFps)>1000)){alert('Enter a valid Roblox FPS reading.');return}
   if(upload&&(!Number.isFinite(Number(upload))||Number(upload)<0||Number(upload)>100000)){alert('Enter a valid upload speed in Mbps.');return}
-  entries.unshift({at:new Date().toISOString(),status:$('healthStatus').value,scope:$('healthPlatform').value,bitrate,dropped:$('healthDropped').value.trim(),cpu,upload,notes:$('healthNotes').value.trim()});
+  entries.unshift({at:new Date().toISOString(),status:$('healthStatus').value,scope:$('healthPlatform').value,bitrate,dropped:$('healthDropped').value.trim(),cpu,gpu,robloxFps,upload,notes:$('healthNotes').value.trim()});
   try{localStorage.setItem(key,JSON.stringify(entries))}catch(e){alert('Could not save in this browser. Export or clear older records.');return}
-  ['healthBitrate','healthDropped','healthCpu','healthUpload','healthNotes'].forEach(id=>$(id).value='');render();
+  ['healthBitrate','healthDropped','healthCpu','healthGpu','healthRobloxFps','healthUpload','healthNotes'].forEach(id=>$(id).value='');render();
  });
  $('exportHealthChecks').addEventListener('click',()=>{
-  const cols=['at','status','scope','bitrate_kbps','dropped_frames','cpu_percent','upload_mbps','notes'];
+  const cols=['at','status','scope','bitrate_kbps','dropped_frames','cpu_percent','gpu_percent','roblox_fps','upload_mbps','notes'];
   const quote=v=>'"'+safe(v).replace(/"/g,'""')+'"';
-  const csv=[cols.join(','),...entries.map(e=>[e.at,e.status,e.scope,e.bitrate,e.dropped,e.cpu,e.upload,e.notes].map(quote).join(','))].join('\r\n');
+  const csv=[cols.join(','),...entries.map(e=>[e.at,e.status,e.scope,e.bitrate,e.dropped,e.cpu,e.gpu,e.robloxFps,e.upload,e.notes].map(quote).join(','))].join('\r\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tacoma-nights-stream-health-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
  $('clearHealthChecks').addEventListener('click',()=>{if(!confirm('Clear all locally saved health check entries? Export the log first if you may need it.'))return;entries=[];try{localStorage.removeItem(key)}catch{}render()});
