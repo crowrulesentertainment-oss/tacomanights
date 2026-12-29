@@ -11,6 +11,10 @@ if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) {
   process.exit(1);
 }
 const DEFAULT_STREAMLABS_PORT = 59650;
+const PERFORMANCE_MODE = String(process.env.COMPANION_PERFORMANCE_MODE || 'balanced').toLowerCase() === 'gaming' ? 'gaming' : 'balanced';
+const CLIENT_HEARTBEAT_MS = PERFORMANCE_MODE === 'gaming' ? 45000 : 20000;
+const STATUS_HEARTBEAT_MS = PERFORMANCE_MODE === 'gaming' ? 15000 : 5000;
+const STREAM_PROBE_MS = PERFORMANCE_MODE === 'gaming' ? 45000 : 15000;
 const ALLOWED_ORIGINS = new Set([
   'https://crowrulesentertainment-oss.github.io',
   'http://localhost:8765',
@@ -71,6 +75,8 @@ function state() {
     connected: slConnected,
     companionUptimeSeconds: Math.floor(process.uptime()),
     connectedDashboardClients: clients.size,
+    performanceMode: PERFORMANCE_MODE,
+    backgroundIntervalsMs: { clientHeartbeat: CLIENT_HEARTBEAT_MS, statusHeartbeat: STATUS_HEARTBEAT_MS, streamProbe: STREAM_PROBE_MS },
     runtime: {
       nodeVersion: process.version,
       platform: process.platform,
@@ -520,6 +526,7 @@ server.listen(PORT, HOST, () => {
     '\nTACOMA NIGHTS · STREAMLABS COMPANION\n' +
     'Manual-only local control: ws://' + HOST + ':' + PORT + '\n' +
     'Health check: http://' + HOST + ':' + PORT + '/health\n' +
+    'Performance mode: ' + PERFORMANCE_MODE.toUpperCase() + '.\n' +
     'No cue scheduler, virtual camera, or automatic scene changes.\n' +
     'Keep this window open during the broadcast. Press Ctrl+C to stop.\n'
   );
@@ -541,12 +548,12 @@ const clientHeartbeat = setInterval(() => {
       try { client.terminate(); } catch {}
     }
   }
-}, 20000);
+}, CLIENT_HEARTBEAT_MS);
 
 // Keep the dashboard informed while connected; this does not control the broadcast.
 const statusHeartbeat = setInterval(() => {
   if (slConnected) sendState();
-}, 5000);
+}, STATUS_HEARTBEAT_MS);
 
 // Check the active scene periodically to detect a half-open Streamlabs connection.
 const streamProbe = setInterval(async () => {
@@ -571,7 +578,7 @@ const streamProbe = setInterval(async () => {
   } finally {
     streamProbeBusy = false;
   }
-}, 15000);
+}, STREAM_PROBE_MS);
 
 function shutdown() {
   if (shuttingDown) return;
