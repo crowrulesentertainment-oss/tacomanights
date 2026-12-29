@@ -27,6 +27,15 @@ let reconnectTimer = null;
 let reconnectAttempt = 0;
 let intentionalClose = false;
 let streamProbeBusy = false;
+let connectInProgress = false;
+let shuttingDown = false;
+let lastConnectAt = 0;
+const CONNECT_COOLDOWN_MS = 5000;
+const MAX_CLIENTS = 4;
+const MAX_MESSAGE_BYTES = 8192;
+const COMMAND_WINDOW_MS = 60000;
+const MAX_COMMANDS_PER_WINDOW = 30;
+let lastSceneSyncAt = null;
 
 const pending = new Map();
 const clients = new Set();
@@ -51,6 +60,11 @@ function record(level, message) {
 function state() {
   return {
     connected: slConnected,
+    companionUptimeSeconds: Math.floor(process.uptime()),
+    connectedDashboardClients: clients.size,
+    reconnectAttempt,
+    reconnectEnabled,
+    lastSceneSyncAt: lastSceneSyncAt || null,
     manualOnly: true,
     automationEnabled: false,
     virtualCameraRequired: false,
@@ -146,6 +160,10 @@ async function subscribeToEvents() {
 }
 
 async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, isRetry = false) {
+  if (connectInProgress) throw new Error('A Streamlabs connection attempt is already in progress.');
+  if (shuttingDown) throw new Error('The companion is shutting down.');
+  connectInProgress = true;
+  try {
   if (typeof nextToken !== 'string' || nextToken.trim().length < 8) {
     throw new Error('Enter the Remote Control API token from Streamlabs Desktop.');
   }
@@ -194,6 +212,7 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
         try {
           const activeId = await rpc('ScenesService', 'activeSceneId');
           currentScene = scenes.find(scene => scene.id === activeId)?.name || '';
+      lastSceneSyncAt = new Date().toISOString();
         } catch (error) {
           record('warning', 'Connected, but the active scene could not be read: ' + error.message);
         }
@@ -226,6 +245,7 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
 
       if (result.resourceId === 'ScenesService.sceneSwitched') {
         currentScene = result.data?.name || '';
+        lastSceneSyncAt = new Date().toISOString();
         record('info', 'Active Streamlabs scene: ' + (currentScene || 'not reported') + '.');
         sendState();
       }
@@ -265,6 +285,9 @@ async function connectStreamlabs(nextToken, nextPort = DEFAULT_STREAMLABS_PORT, 
   });
 
   return state();
+  } finally {
+    connectInProgress = false;
+  }
 }
 
 async function switchScene(sceneName) {
@@ -274,6 +297,7 @@ async function switchScene(sceneName) {
   if (!scene) throw new Error('Scene not found in Streamlabs: ' + sceneName);
   await rpc('ScenesService', 'makeSceneActive', scene.id);
   currentScene = scene.name;
+  lastSceneSyncAt = new Date().toISOString();
   record('success', 'MANUAL SCENE CHANGE: ' + scene.name);
   sendState();
   return scene.name;
@@ -349,6 +373,9 @@ async function handle(client, message) {
 const server = http.createServer((request, response) => {
   const origin = request.headers.origin || '';
   const allowed = !origin || ALLOWED_ORIGINS.has(origin);
+  response.setHeader('x-content-type-options', 'nosniff');
+  response.setHeader('referrer-policy', 'no-referrer');
+  response.setHeader('x-frame-options', 'DENY');
 
   if (request.url === '/health') {
     if (!allowed) {
@@ -390,12 +417,14 @@ const server = http.createServer((request, response) => {
     return;
   }
 
-  response.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
-  response.end('Tacoma Nights Streamlabs Companion is running on this PC.');
+  response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' });
+  response.end('Not found. Use GET /health for companion status.');
 });
 
 const webSocketServer = new WebSocketServer({
   server,
+  maxPayload: MAX_MESSAGE_BYTES,
+  perMessageDeflate: false,
   verifyClient: (info, done) => {
     const origin = info?.origin || '';
     if (!origin || ALLOWED_ORIGINS.has(origin)) return done(true);
@@ -405,8 +434,22 @@ const webSocketServer = new WebSocketServer({
 });
 
 webSocketServer.on('connection', client => {
+  if (clients.size >= MAX_CLIENTS) {
+    client.close(1013, 'Dashboard client limit reached');
+    return;
+  }
+  client.isAlive = true;
+  client.commandTimes = [];
   clients.add(client);
+  client.on('pong', () => { client.isAlive = true; });
   client.on('message', raw => {
+    const now = Date.now();
+    client.commandTimes = client.commandTimes.filter(time => now - time < COMMAND_WINDOW_MS);
+    if (client.commandTimes.length >= MAX_COMMANDS_PER_WINDOW) {
+      client.send(JSON.stringify({ type: 'error', message: 'Command rate limit reached. Wait one minute and try again.' }));
+      return;
+    }
+    client.commandTimes.push(now);
     try {
       void handle(client, JSON.parse(raw.toString()));
     } catch {
@@ -426,6 +469,19 @@ server.listen(PORT, HOST, () => {
     'Keep this window open during the broadcast. Press Ctrl+C to stop.\n'
   );
 });
+
+// Keep dashboard clients alive and detect stale browser connections.
+const clientHeartbeat = setInterval(() => {
+  for (const client of clients) {
+    if (client.isAlive === false) {
+      clients.delete(client);
+      client.terminate();
+      continue;
+    }
+    client.isAlive = false;
+    try { client.ping(); } catch { clients.delete(client); }
+  }
+}, 20000);
 
 // Keep the dashboard informed while connected; this does not control the broadcast.
 const statusHeartbeat = setInterval(() => {
@@ -453,11 +509,14 @@ const streamProbe = setInterval(async () => {
 }, 15000);
 
 function shutdown() {
+  if (shuttingDown) return;
+  shuttingDown = true;
   reconnectEnabled = false;
   if (reconnectTimer) clearTimeout(reconnectTimer);
   reconnectTimer = null;
   clearInterval(statusHeartbeat);
   clearInterval(streamProbe);
+  clearInterval(clientHeartbeat);
   intentionalClose = true;
   closeStreamlabsConnection();
   for (const client of clients) {
