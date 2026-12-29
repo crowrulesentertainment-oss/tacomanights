@@ -6,7 +6,27 @@ echo  TACOMA NIGHTS - STREAMLABS COMPANION
 echo ==============================================
 where node >nul 2>nul
 if errorlevel 1 (
-  echo Node.js was not found. Install Node.js LTS from https://nodejs.org/
+  echo Node.js was not found. Install Node.js 20 LTS or newer from https://nodejs.org/
+  pause
+  exit /b 1
+)
+for /f "tokens=1 delims=." %%V in ('node -p "process.versions.node"') do set "NODE_MAJOR=%%V"
+if not defined NODE_MAJOR (
+  echo ERROR: Could not determine the installed Node.js version.
+  pause
+  exit /b 1
+)
+if %NODE_MAJOR% LSS 20 (
+  echo ERROR: This companion requires Node.js 20 or newer.
+  echo Installed version:
+  node --version
+  echo Install the current Node.js LTS release, then run this launcher again.
+  pause
+  exit /b 1
+)
+where npm >nul 2>nul
+if errorlevel 1 (
+  echo ERROR: npm was not found. Reinstall Node.js with npm included.
   pause
   exit /b 1
 )
