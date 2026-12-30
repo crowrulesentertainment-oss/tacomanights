@@ -1262,7 +1262,7 @@ $("upload-form").addEventListener("submit",async e=>{
   completedBytes+=file.size;$("upload-progress").style.width=(totalBytes?Math.round(completedBytes/totalBytes*100):100)+"%";
  }
  btn.disabled=false;
- if(succeeded.length){$("upload-form").reset();clearSegmentPreview();await loadWorkspace();switchTab("submissions");}
+ if(succeeded.length){$("upload-form").reset();$("upload-assignment").dispatchEvent(new Event("change"));clearSegmentPreview();await loadWorkspace();switchTab("submissions");}
  $("upload-progress-label").textContent=succeeded.length+" of "+files.length+" file(s) submitted.";
  if(failed.length)setStatus("upload-status",succeeded.length+" file(s) submitted. "+failed.length+" failed: "+failed.join(" | "),"error");
  else setStatus("upload-status","All "+succeeded.length+" file(s) were submitted successfully for this segment.","success");
