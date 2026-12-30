@@ -118,13 +118,31 @@ body{background:var(--wl-bg);color:var(--wl-paper)}
 @media(max-width:850px){.wl-hero-inner,.wl-scenic-grid,.wl-coast,.wl-fan-card,.wl-archive-grid,.wl-perspective{grid-template-columns:1fr;gap:28px}.wl-scorecard{width:min(100%,580px)}.wl-photo{min-height:340px;order:-1}.wl-coast-photo{min-height:330px}.wl-perspective-photo{order:-1;min-height:280px}.wl-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.wl-wrap{width:calc(100% - 34px)}.wl-hero{min-height:0}.wl-hero-inner{padding:85px 0 65px}.wl-hero h1{font-size:clamp(4rem,17vw,6.8rem)}.wl-facts{grid-template-columns:1fr}.wl-facts article{border-right:0;border-bottom:1px solid var(--wl-line);padding:16px 19px}.wl-facts article:last-child{border:0}.wl-section{padding:62px 0}.wl-grid{grid-template-columns:1fr}.wl-topic{min-height:0}.wl-form{grid-template-columns:1fr}.wl-form .wide{grid-column:auto}.wl-score-columns,.wl-score-row{grid-template-columns:minmax(0,1fr) 54px 78px;padding-inline:11px}.wl-team{gap:7px}.wl-team strong{font-size:.76rem}.wl-team small{font-size:.44rem}.wl-score-value{font-size:1.25rem}.wl-score-state{font-size:.45rem}.wl-score-foot{font-size:.44rem;padding-inline:11px}.wl-score-note{padding-inline:11px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.wl-hero:before,.wl-live-dot{animation:none}.wl-topic,.wl-btn,.wl-track i{transition:none}}
+
+.wl-ssu{padding:clamp(68px,8vw,100px) 0;background:radial-gradient(ellipse at 12% 20%,#164e4a55,transparent 42%),linear-gradient(135deg,#101923,#0a1018);border-block:1px solid #35b8ad55}
+.wl-ssu-card{display:grid;grid-template-columns:1fr .82fr;gap:36px;align-items:center;padding:clamp(28px,5vw,54px);border:1px solid #4fc9bf66;background:linear-gradient(145deg,#13232aee,#0b1119f5);box-shadow:0 24px 70px #0008}
+.wl-ssu-brand{display:inline-flex;align-items:center;gap:10px;color:#8ce4d9;font-size:.68rem;font-weight:950;letter-spacing:.17em;text-transform:uppercase}
+.wl-ssu-brand:before{content:"";width:10px;height:10px;border-radius:50%;background:#65d8c9;box-shadow:0 0 16px #65d8c9}
+.wl-ssu h2{font-size:clamp(2.5rem,5.5vw,4.8rem);line-height:.9;letter-spacing:-.065em;text-transform:uppercase;margin:16px 0}
+.wl-ssu h2 em{font-style:normal;color:#71d8cb}
+.wl-ssu-copy{color:#c3d0d2;line-height:1.8;max-width:680px}
+.wl-ssu-points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:23px 0}
+.wl-ssu-points span{padding:12px;border:1px solid #ffffff20;background:#ffffff08;color:#e4efed;font-size:.78rem}
+.wl-ssu-side{padding:26px;background:#081117;border:1px solid #ffffff20}
+.wl-ssu-side small{color:#8ce4d9;font-size:.62rem;font-weight:950;letter-spacing:.15em}
+.wl-ssu-side h3{font-size:1.5rem;line-height:1.1;margin:12px 0}
+.wl-ssu-side p{color:#b7c6c8;font-size:.88rem;line-height:1.7}
+.wl-btn-ssu{background:#167d78;border-color:#43c8bd;color:#fff}
+@media(max-width:850px){.wl-ssu-card{grid-template-columns:1fr}}
+@media(max-width:600px){.wl-ssu-points{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="../index.html">TACOMA <span>NIGHTS</span></a>
 <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav class="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html" aria-current="page">Segments</a><a href="../community.html">Community</a><a href="../about.html">About</a><a class="nav-cta" href="../membership.html">Join the community</a></nav>
+<nav class="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html" aria-current="page">Segments</a><a href="#soda-sports-united">Soda &amp; Sports United</a><a href="../community.html">Community</a><a href="../about.html">About</a><a class="nav-cta" href="../membership.html">Join the community</a></nav>
 </div></header>
 <main>
 <section class="wl-hero"><div class="wl-wrap wl-hero-inner">
@@ -180,6 +198,24 @@ body{background:var(--wl-bg);color:var(--wl-paper)}
 <article class="wl-topic"><small>06 / DEBATE</small><h3>PREDICTIONS &amp; QUESTIONS</h3><p>Friendly debate, bold calls, fan questions and the next conversation to watch.</p></article>
 </div>
 </div></section>
+
+<section class="wl-ssu" id="soda-sports-united"><div class="wl-wrap wl-ssu-card">
+<div>
+<span class="wl-ssu-brand">Sports media · Community · Connections</span>
+<h2>MEET <em>SODA &amp;<br>SPORTS UNITED.</em></h2>
+<p class="wl-ssu-copy">The sports conversation extends beyond The Weekly Lineup. Soda &amp; Sports United is an independent sports media organization focused on sports journalism, podcasting, collaborative storytelling and community engagement—rooted in Washington sports and building toward national coverage.</p>
+<p class="wl-ssu-copy">Explore reporting and analysis, follow sports stories across the country, and discover ways to contribute your voice. Its guiding idea—Family, Community &amp; Connections—fits the spirit of bringing fans together around the games and stories they care about.</p>
+<div class="wl-ssu-points"><span>Washington sports coverage</span><span>National sports conversations in development</span><span>Journalism &amp; podcasting</span><span>Contributor opportunities</span></div>
+<a class="wl-btn wl-btn-ssu" href="https://sodasportsunited.com/" target="_blank" rel="noopener noreferrer">VISIT SODA &amp; SPORTS UNITED ↗</a>
+</div>
+<aside class="wl-ssu-side">
+<small>FAMILY · COMMUNITY · CONNECTIONS</small>
+<h3>Different perspectives. Every sport worth discussing. One united conversation.</h3>
+<p>Discover the organization, its newsroom, community initiatives and opportunities to get involved directly on the Soda &amp; Sports United website.</p>
+<a class="wl-btn wl-btn-ghost" href="https://sodasportsunited.com/" target="_blank" rel="noopener noreferrer">EXPLORE THE WEBSITE ↗</a>
+</aside>
+</div></section>
+
 <section class="wl-section" style="padding-top:0"><div class="wl-wrap wl-perspective">
 <div class="wl-perspective-photo" role="img" aria-label="Golden-hour California mountain and open landscape"></div>
 <div><p class="wl-kicker">MEET THE SEGMENT VOICE</p><h2>KENNETH<br>WARNERSHOOK.</h2>
@@ -222,7 +258,7 @@ body{background:var(--wl-bg);color:var(--wl-paper)}
 <div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:45px"><a class="wl-btn wl-btn-ghost" href="../segments.html">← EXPLORE ALL SEGMENTS</a><a class="wl-btn wl-btn-ghost" href="../shows.html">BACK TO THE SHOWS ↗</a></div>
 </div></section>
 </main>
-<footer class="wl-footer"><div class="wl-wrap"><div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><strong style="color:#fff;letter-spacing:.13em">TACOMA NIGHTS</strong><p>One city. One community. Many stories.</p></div><div class="wl-footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="../membership.html">Membership</a><a href="../community.html">Community</a></div></div><p>© <span data-year></span> CROW RULES ENTERTAINMENT · CALIFORNIA &amp; THE 253</p><p>California scenic photography via Unsplash. <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>.</p></div></footer>
+<footer class="wl-footer"><div class="wl-wrap"><div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><strong style="color:#fff;letter-spacing:.13em">TACOMA NIGHTS</strong><p>One city. One community. Many stories.</p></div><div class="wl-footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="#soda-sports-united">Soda &amp; Sports United</a><a href="../membership.html">Membership</a><a href="../community.html">Community</a></div></div><p>© <span data-year></span> CROW RULES ENTERTAINMENT · CALIFORNIA &amp; THE 253</p><p>California scenic photography via Unsplash. <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>.</p></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/js/supabase-client.js"></script>
 <script>
