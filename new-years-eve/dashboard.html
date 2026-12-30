@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
  <div class="eyebrow">CROWRULES ENTERTAINMENT · COMMUNITY VIDEO INTAKE</div>
  <h2>PUT YOUR VOICE IN THE 24-HOUR CELEBRATION</h2>
  <p>Send a greeting, neighborhood check-in, New Year wish, family message, or a quick look at what makes your corner of the 253 special. Videos are uploaded privately and reviewed by the production team before any broadcast use.</p>
- <div class="upload-hint"><strong>Accepted:</strong> MP4, WebM, MOV · <strong>Maximum:</strong> 150 MB · <strong>Deadline:</strong> January 1, 2027 at 12:00 PM Pacific. One video per submission. Keep it between 15 seconds and 2 minutes when possible.</div>
+ <div class="upload-hint"><strong>Accepted:</strong> MP4, WebM, MOV · <strong>Maximum:</strong> 50 GB · <strong>Deadline:</strong> January 1, 2027 at 12:00 PM Pacific. One video per submission. Keep it between 15 seconds and 2 minutes when possible.</div>
  <form id="videoUploadForm">
   <div class="upload-grid">
    <div class="upload-field"><label for="videoName">Your name *</label><input id="videoName" name="name" maxlength="120" autocomplete="name" required></div>
@@ -118,14 +118,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
    <label class="consent-item"><input id="videoWallConsent" type="checkbox"><span>I separately agree that my approved name/title may appear on the public community resolution wall. (Optional.)</span></label>
   </div>
   <button class="upload-submit" id="videoUploadSubmit" type="submit">UPLOAD MY VIDEO ↗</button>
-  <div class="upload-status" id="videoUploadStatus" role="status" aria-live="polite"></div>
+  <div class="upload-status" id="videoUploadStatus" role="status" aria-live="polite"></div><progress id="videoUploadProgress" value="0" max="100" style="display:none;width:100%;height:12px;accent-color:#ffd982"></progress><div class="file-meta" id="videoUploadProgressText" aria-live="polite"></div>
  </form>
  <p class="file-meta">Your video is stored in private CrowRules Entertainment Supabase Storage. The public dashboard never displays the file or your contact details. Production reviews each submission in Mission Control. Please submit only content you own or have permission to share.</p>
 </div>
 </div></section>
 </main>
 <footer><div class="wrap"><strong>TACOMA NIGHTS · CROWRULES ENTERTAINMENT</strong><div class="footerlinks"><a href="../new-years-eve.html">Event overview</a><a href="goals.html">Community goals</a><a href="community.html">Get involved</a><a href="schedule.html">Broadcast schedule</a><a href="watch.html">Watch live</a><a href="../home.html">Tacoma Nights home</a></div><p>Watching and participating are free. Donations are optional.</p></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 <script>
 (()=>{"use strict";
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("en-US");
@@ -135,24 +135,47 @@ async function refresh(){ $("connectionStatus").textContent="Refreshing live act
 async function submitCommunityVideo(e){
  e.preventDefault();
  const form=$("videoUploadForm"),button=$("videoUploadSubmit"),status=$("videoUploadStatus"),file=$("videoFile").files[0];
+ const progress=$("videoUploadProgress"),progressText=$("videoUploadProgressText");
  const sayStatus=(message,error=false)=>{status.textContent=message;status.classList.toggle("error",error)};
  const deadline=Date.parse("2027-01-01T20:00:00Z");
  if(Date.now()>=deadline){sayStatus("The community video submission window has closed (January 1 at noon Pacific).",true);return}
  if(!file){sayStatus("Choose a video file before submitting.",true);return}
  const ext=(file.name.split(".").pop()||"").toLowerCase();
  if(!["mp4","webm","mov"].includes(ext)){sayStatus("Please choose an MP4, WebM, or MOV video.",true);return}
- if(file.size<1||file.size>157286400){sayStatus("Your video must be between 1 byte and 150 MB.",true);return}
+ const maxBytes=50*1024*1024*1024;
+ if(file.size<1||file.size>maxBytes){sayStatus("Your video must be between 1 byte and 50 GB.",true);return}
  const mimeMap={mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime"};
  if(file.type&&file.type!==mimeMap[ext]&&!(ext==="mov"&&file.type==="application/octet-stream")){sayStatus("The file type does not match its extension. Please choose a valid video.",true);return}
  if(!$("videoAgeConsent").checked||!$("videoBroadcastConsent").checked){sayStatus("Please confirm the age/guardian and broadcast permissions to continue.",true);return}
- button.disabled=true;button.textContent="UPLOADING…";sayStatus("Uploading your video securely. Please keep this page open.");
+ if(!window.tus||!window.tus.Upload){sayStatus("The resumable upload service did not load. Refresh the page and try again.",true);return}
+ button.disabled=true;button.textContent="UPLOADING…";progress.style.display="block";progress.value=0;progressText.textContent="Preparing secure resumable upload…";sayStatus("Large video uploads use resumable 6 MB chunks. Keep this page open while the upload runs.");
  const safeName=crypto.randomUUID()+"."+ext;
  const path="community-inbox/"+safeName;
  let uploaded=false;
  try{
-  const {error:uploadError}=await db.storage.from("tacoma-nights-submissions").upload(path,file,{cacheControl:"3600",upsert:false,contentType:mimeMap[ext]});
-  if(uploadError)throw uploadError;
-  uploaded=true;
+  await new Promise((resolve,reject)=>{
+   const upload=new tus.Upload(file,{
+    endpoint:"https://cevylpnoexugwgygvtgu.storage.supabase.co/storage/v1/upload/resumable",
+    headers:{apikey:"sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-",authorization:"Bearer sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-"},
+    metadata:{bucketName:"tacoma-nights-submissions",objectName:path,contentType:mimeMap[ext],cacheControl:"3600"},
+    chunkSize:6*1024*1024,
+    retryDelays:[0,3000,5000,10000,20000],
+    uploadDataDuringCreation:true,
+    removeFingerprintOnSuccess:true,
+    onError:error=>reject(error),
+    onProgress:(bytesUploaded,bytesTotal)=>{
+     const pct=bytesTotal?bytesUploaded/bytesTotal*100:0;
+     progress.value=pct;
+     progressText.textContent=pct.toFixed(1)+"% · "+(bytesUploaded/1073741824).toFixed(2)+" GB of "+(bytesTotal/1073741824).toFixed(2)+" GB uploaded";
+     sayStatus("Uploading securely in resumable chunks…");
+    },
+    onSuccess:()=>{uploaded=true;progress.value=100;progressText.textContent="100% · Video securely uploaded.";resolve()}
+   });
+   upload.findPreviousUploads().then(previous=>{
+    if(previous.length)upload.resumeFromPreviousUpload(previous[0]);
+    upload.start();
+   }).catch(reject);
+  });
   const payload={
    submission_type:"video_greeting",
    submitter_name:$("videoName").value.trim(),
@@ -160,6 +183,7 @@ async function submitCommunityVideo(e){
    title:$("videoTitle").value.trim(),
    description:$("videoDescription").value.trim()||null,
    display_location:$("videoLocation").value.trim()||null,
+   asset_url:null,
    media_files:[{bucket:"tacoma-nights-submissions",path,filename:file.name,size:file.size,mime_type:mimeMap[ext]}],
    consent_confirmed:true,
    consent_broadcast:true,
@@ -175,7 +199,7 @@ async function submitCommunityVideo(e){
   await refresh();
  }catch(err){
   console.error("Community video upload:",err);
-  sayStatus(uploaded?"The video file uploaded, but its submission record could not be saved. Please contact CrowRules Entertainment with your video title so production can locate it.":"Upload failed: "+(err.message||"Please try again later."),true);
+  sayStatus(uploaded?"Your video uploaded, but the production submission record could not be saved. Contact CrowRules Entertainment and provide your video title.":"Upload failed: "+(err.message||"Please try again later."),true);
  }finally{button.disabled=false;button.textContent="UPLOAD MY VIDEO ↗"}
 }
 $("videoUploadForm").addEventListener("submit",submitCommunityVideo);
