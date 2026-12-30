@@ -26,16 +26,27 @@ Deno.serve(async(req:Request)=>{
   const media=createClient(DEST_URL,DEST_SERVICE,{auth:{persistSession:false,autoRefreshToken:false}});
   if(action==="create-upload"){
    const assignmentId=String(body.assignment_id||"");
-   const assignmentRes=await sourceRequest("/rest/v1/tn_production_assignments?id=eq."+encodeURIComponent(assignmentId)+"&assignee_id=eq."+encodeURIComponent(user.id)+"&select=id,episode_id,status",token);
-   if(!assignmentRes.ok)return json({error:"Could not verify this assignment."},403);
-   const rows=await assignmentRes.json();
-   if(!rows?.length||["complete","cancelled"].includes(rows[0].status))return json({error:"This assignment is unavailable for uploads."},403);
+   let episodeId="";
+   if(assignmentId){
+    const assignmentRes=await sourceRequest("/rest/v1/tn_production_assignments?id=eq."+encodeURIComponent(assignmentId)+"&assignee_id=eq."+encodeURIComponent(user.id)+"&select=id,episode_id,status",token);
+    if(!assignmentRes.ok)return json({error:"Could not verify this assignment."},403);
+    const rows=await assignmentRes.json();
+    if(!rows?.length||["complete","cancelled"].includes(rows[0].status))return json({error:"This assignment is unavailable for uploads."},403);
+    episodeId=String(rows[0].episode_id||"");
+   }else{
+    episodeId=String(body.episode_id||"");
+    if(!episodeId)return json({error:"Choose an episode for your Other segment."},400);
+    const episodeRes=await sourceRequest("/rest/v1/tn_production_episodes?id=eq."+encodeURIComponent(episodeId)+"&select=id",token);
+    if(!episodeRes.ok)return json({error:"Could not verify the selected episode."},403);
+    const episodeRows=await episodeRes.json();
+    if(!episodeRows?.length)return json({error:"The selected episode is unavailable."},404);
+   }
    const mime=String(body.mime_type||"").toLowerCase(),size=Number(body.file_size||0);
    const allowed=["video/mp4","video/webm","video/quicktime","video/x-m4v","audio/aac","audio/mp3","audio/mp4","audio/mpeg","audio/ogg","audio/wav","audio/webm","audio/x-m4a","audio/x-wav","image/jpeg","image/png","image/webp"];
    if(!Number.isFinite(size)||size<=0||size>50*1024*1024*1024)return json({error:"Uploads must be between 1 byte and 50 GB."},413);
    if(!allowed.includes(mime))return json({error:"This file type is not supported by the Tacoma Nights media vault. Use MP4, WebM, MOV, M4V, supported audio, JPG, PNG or WebP."},415);
    const clean=String(body.filename||"segment-file").normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"").slice(-120)||"segment-file";
-   const path="public-inbox/"+user.id+"/"+rows[0].episode_id+"/"+crypto.randomUUID()+"-"+clean;
+   const path="public-inbox/"+user.id+"/"+episodeId+"/"+crypto.randomUUID()+"-"+clean;
    const signed=await media.storage.from(BUCKET).createSignedUploadUrl(path,{upsert:false});
    if(signed.error)return json({error:signed.error.message},502);
    return json({path,token:signed.data.token,bucket:BUCKET});
