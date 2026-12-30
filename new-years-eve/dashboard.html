@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080719">
+<meta name="description" content="Live community participation dashboard for Tacoma Nights New Year's Eve — video submissions, messages, neighborhood check-ins, hopes and more.">
+<link rel="canonical" href="https://crowrulesentertainment-oss.github.io/tacomanights/new-years-eve/dashboard.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Live Community Dashboard | Tacoma Nights</title>
+<style>
+:root{color-scheme:dark;--bg:#070817;--panel:#11132b;--panel2:#191a36;--gold:#ffd982;--pink:#ff648e;--cyan:#79e5f2;--white:#fffaff;--muted:#c2bfd5;--line:#ffffff25;--max:1160px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#28214d 0,transparent 48%),var(--bg);color:var(--white);font:16px/1.65 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 38px));margin:auto}
+.topbar{position:sticky;top:0;z-index:10;background:#080719ed;border-bottom:1px solid #ffd98245;backdrop-filter:blur(15px)}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font:900 1.35rem "Barlow Condensed";letter-spacing:.12em}.brand small{display:block;font:700 .62rem "DM Sans";letter-spacing:.16em;color:var(--gold)}.navlinks{display:flex;align-items:center;gap:17px;flex-wrap:wrap;font-size:.78rem;font-weight:800}.navlinks a:hover{color:var(--gold)}
+.invite{padding:15px 0;background:linear-gradient(100deg,#241b38,#18243a);border-bottom:1px solid #ffd98255}.invite-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}.invite strong{display:block;font:800 1.1rem "Barlow Condensed";letter-spacing:.04em}.invite span{font-size:.75rem;color:var(--muted)}.invite a,.btn{display:inline-flex;justify-content:center;align-items:center;padding:10px 15px;border-radius:7px;background:var(--gold);color:#191427;font-weight:900;font-size:.75rem;letter-spacing:.06em}
+.hero{padding:65px 0 38px;text-align:center}.eyebrow{color:var(--gold);font-size:.7rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.hero h1{margin:8px 0;font:900 clamp(2.5rem,7vw,5rem)/.96 "Barlow Condensed";letter-spacing:.015em}.hero h1 span{display:block;color:var(--gold)}.hero p{max-width:720px;margin:16px auto;color:var(--muted)}
+.live-strip{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--cyan);font-size:.72rem;font-weight:900;letter-spacing:.12em}.dot{width:8px;height:8px;border-radius:50%;background:#65e8b2;box-shadow:0 0 12px #65e8b2}
+.section{padding:30px 0 64px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.section-head h2{margin:0;font:800 2rem "Barlow Condensed"}.section-head p{margin:0;color:var(--muted);font-size:.78rem;max-width:550px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#171832,#101225);border:1px solid var(--line);border-radius:15px;padding:21px;min-width:0;box-shadow:0 16px 40px #0003}.card.featured{border-color:#ffd98275;background:linear-gradient(145deg,#27203b,#11152a)}.card-label{font-size:.68rem;color:var(--gold);font-weight:900;letter-spacing:.13em;text-transform:uppercase}.number{font:900 clamp(2.6rem,6vw,4.1rem)/1 "Barlow Condensed";margin:10px 0 4px;font-variant-numeric:tabular-nums}.card p{color:var(--muted);font-size:.8rem;margin:4px 0}.substats{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.pill{padding:6px 9px;border-radius:20px;background:#ffffff0c;border:1px solid #ffffff1c;color:#e8e5f3;font-size:.68rem}.pill b{color:var(--gold)}
+.progress{height:7px;background:#ffffff18;border-radius:9px;overflow:hidden;margin-top:13px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:9px;transition:width .3s}
+.breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mini{background:#11132b;border:1px solid var(--line);border-radius:12px;padding:15px}.mini b{display:block;font:800 1.9rem "Barlow Condensed";color:var(--white)}.mini span{font-size:.7rem;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn.secondary{background:transparent;border:1px solid #ffd98280;color:var(--gold)}.statusline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;color:var(--muted);font-size:.72rem}.statusline button{background:transparent;border:1px solid #ffffff30;color:var(--white);padding:8px 12px;border-radius:7px;font:800 .68rem "DM Sans";cursor:pointer}.notice{padding:15px 17px;border-left:3px solid var(--cyan);background:#79e5f20c;color:var(--muted);font-size:.78rem;border-radius:0 9px 9px 0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.72rem}.footerlinks{display:flex;gap:15px;flex-wrap:wrap;margin-top:9px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.breakdown{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:8px}.nav{align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{gap:12px}.invite-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.hero{padding-top:45px}.breakdown{gap:8px}.mini{padding:12px}.number{font-size:3.2rem}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="../new-years-eve.html">TACOMA NIGHTS<small>ONE COMMUNITY · ONE COUNTDOWN</small></a><nav class="navlinks" aria-label="New Year's Eve pages"><a href="../new-years-eve.html">Overview</a><a href="goals.html">Goals</a><a href="community.html">Community</a><a href="dashboard.html" aria-current="page">Live activity</a><a href="schedule.html">Schedule</a><a href="watch.html">Watch live</a><a href="../home.html">Home</a></nav></div></header>
+<section class="invite"><div class="wrap invite-inner"><div><strong>THE COMMUNITY GROWS WHEN YOU INVITE SOMEONE</strong><span>Help us reach 1,000 subscribers + 5,000 Tacoma Nights members.</span></div><a href="goals.html">SEE THE GOALS ↗</a></div></section>
+<main>
+<section class="hero"><div class="wrap"><div class="live-strip"><i class="dot"></i> COMMUNITY ACTIVITY · AUTO-REFRESHING</div><p class="eyebrow">Tacoma · 253 · Pacific Northwest</p><h1>THE COMMUNITY <span>IN MOTION.</span></h1><p>See the participation coming in for Tacoma Nights' 24-hour New Year's Eve celebration. Every video, check-in, hope, shout-out, and idea helps tell the story of our community.</p><div class="actions" style="justify-content:center"><a class="btn" href="../new-years-eve.html#video">SUBMIT A VIDEO ↗</a><a class="btn secondary" href="../new-years-eve.html#message">SEND A COMMUNITY MESSAGE ↗</a></div></div></section>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>LIVE PARTICIPATION TOTALS</h2><p>Counts update automatically every 30 seconds. Names, email addresses, and unapproved submissions are never shown here.</p></div>
+<div class="grid">
+<article class="card featured"><div class="card-label">Community video submissions</div><div class="number" id="videoTotal">—</div><p>Total videos received by production</p><div class="substats"><span class="pill"><b id="videoPending">—</b> awaiting review</span><span class="pill"><b id="videoApproved">—</b> approved / scheduled</span></div></article>
+<article class="card featured"><div class="card-label">Community participation</div><div class="number" id="participationTotal">—</div><p>Messages, roll calls, hopes, polls and contributions</p><div class="substats"><span class="pill"><b id="participationPending">—</b> awaiting review</span><span class="pill"><b id="participationApproved">—</b> approved</span></div></article>
+<article class="card"><div class="card-label">Total community activity</div><div class="number" id="combinedTotal">—</div><p>Videos plus all recorded community participation.</p><div class="progress"><span id="activityFill"></span></div><p id="activityCaption">Activity received for this event.</p></article>
+</div>
+<div class="section-head" style="margin-top:38px"><h2>WHAT THE COMMUNITY IS SHARING</h2><p>These category totals include new submissions awaiting moderation. Individual content remains private until reviewed.</p></div>
+<div class="breakdown">
+<div class="mini"><b id="rollcallCount">—</b><span>Neighborhood check-ins</span></div>
+<div class="mini"><b id="hopeCount">—</b><span>2027 hopes</span></div>
+<div class="mini"><b id="shoutoutCount">—</b><span>Thank-yous & shout-outs</span></div>
+<div class="mini"><b id="questionCount">—</b><span>Questions for the show</span></div>
+<div class="mini"><b id="storyCount">—</b><span>Stories & photo ideas</span></div>
+<div class="mini"><b id="pollCount">—</b><span>Community poll votes</span></div>
+<div class="mini"><b id="contributorCount">—</b><span>Contributor interest</span></div>
+<div class="mini"><b id="updatedAt">—</b><span>Last refreshed</span></div>
+</div>
+<div class="statusline"><span id="connectionStatus" role="status" aria-live="polite">Connecting to CrowRules Entertainment…</span><button type="button" id="refreshBtn">REFRESH NOW ↻</button></div>
+<div class="notice">Privacy first: this dashboard displays aggregate counts only. Video files and contact details stay in the CrowRules Entertainment review system. Publicly featured messages require production approval.</div>
+</div></section>
+</main>
+<footer><div class="wrap"><strong>TACOMA NIGHTS · CROWRULES ENTERTAINMENT</strong><div class="footerlinks"><a href="../new-years-eve.html">Event overview</a><a href="goals.html">Community goals</a><a href="community.html">Get involved</a><a href="schedule.html">Broadcast schedule</a><a href="watch.html">Watch live</a><a href="../home.html">Tacoma Nights home</a></div><p>Watching and participating are free. Donations are optional.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{"use strict";
+const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("en-US");
+const db=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-",{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+async function refresh(){ $("connectionStatus").textContent="Refreshing live activity…";try{const {data,error}=await db.rpc("tacoma_nye_public_activity");if(error)throw error;if(!data||!data.videos||!data.participation)throw new Error("Dashboard data unavailable");const v=data.videos,p=data.participation,t=p.byType||{},total=Number(v.total||0)+Number(p.total||0);$("videoTotal").textContent=fmt(v.total);$("videoPending").textContent=fmt(v.pending);$("videoApproved").textContent=fmt(v.approved);$("participationTotal").textContent=fmt(p.total);$("participationPending").textContent=fmt(p.pending);$("participationApproved").textContent=fmt(p.approved);$("combinedTotal").textContent=fmt(total);$("activityFill").style.width=Math.min(100,total/100*100)+"%";$("activityCaption").textContent=fmt(total)+" recorded community actions so far.";const vals={rollcallCount:t.rollcall,hopeCount:t.hope,shoutoutCount:t.shoutout,questionCount:t.question,storyCount:t.story_photo,pollCount:Number(t.poll_hope||0)+Number(t.poll_coverage||0),contributorCount:t.contributor};Object.entries(vals).forEach(([id,n])=>$(id).textContent=fmt(n));$("updatedAt").textContent=new Date(data.generatedAt||Date.now()).toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"});$("connectionStatus").textContent="Connected · updated "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});$("connectionStatus").style.color="#79e5f2";}catch(e){console.error("Tacoma NYE dashboard:",e);$("connectionStatus").textContent="Live totals temporarily unavailable. Retrying automatically."; $("connectionStatus").style.color="#ff9aae";}}
+$("refreshBtn").addEventListener("click",refresh);refresh();setInterval(()=>{if(!document.hidden)refresh()},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+})();
+</script>
+</body></html>
