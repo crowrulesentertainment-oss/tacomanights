@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>NYE Community Video Review | Tacoma Nights Mission Control</title>
+<link rel="stylesheet" href="../../assets/css/platform.css">
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#141419;--panel2:#1d1d24;--line:#34343d;--text:#f5f3f0;--muted:#aaa5af;--red:#a5233d;--gold:#d6ad59;--green:#64bd8a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}a{color:var(--gold);text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:16px 24px}.brand{font-weight:900;letter-spacing:1.5px}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px}h1{font-size:clamp(28px,4vw,42px);margin:7px 0}h2{font-size:18px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.55}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}.btn{border:1px solid #713044;background:var(--red);color:#fff;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:800}.btn.secondary{background:var(--panel2);border-color:var(--line)}.btn.gold{background:#5c4824;border-color:#9d7b3c;color:#ffe3a1}.btn.danger{background:#421b27;border-color:#743244}.btn:disabled{opacity:.5;cursor:not-allowed}input,textarea,select{width:100%;background:#0b0b0f;border:1px solid #41414a;color:white;border-radius:7px;padding:11px}label{display:block;color:var(--gold);font-size:11px;margin:12px 0 5px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}.status{min-height:22px;color:var(--gold);font-size:12px}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);padding:13px;border:1px solid var(--line);border-radius:9px}.stat strong{display:block;font-size:25px;margin-top:5px}.video-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;padding:17px;border:1px solid var(--line);background:var(--panel);border-radius:12px;margin:14px 0}.video-card video{width:100%;max-height:380px;background:#000;border-radius:8px}.meta{font-size:12px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}.meta strong{color:#fff}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.note{width:100%;min-height:66px;margin-top:10px}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#302b35;font-size:10px}.pill.green{background:#173426;color:#9ce0b7}.pill.gold{background:#3d321d;color:#f3d38b}.pill.red{background:#421b27;color:#ffb8c4}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #45434a;border-radius:9px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}.toolbar input{max-width:280px}.auth{max-width:430px;margin:9vh auto}.foot{color:#777;font-size:10px;text-align:center;padding:25px}
+@media(max-width:760px){.wrap{padding:14px}.grid,.video-card{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:14px}.video-card video{max-height:260px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../../"><span>TACOMA NIGHTS</span><small>MISSION CONTROL · COMMUNITY VIDEO REVIEW</small></a><div class="actions" style="margin:0"><a class="btn secondary" href="index.html">← Mission Control</a><button class="btn secondary hidden" id="signout" type="button">Sign out</button></div></header>
+<main class="wrap">
+<section id="auth" class="card auth">
+ <p class="eyebrow">CROWRULES ENTERTAINMENT · SECURE REVIEW</p><h1>COMMUNITY VIDEO INBOX</h1>
+ <p class="muted">Sign in with an account that has the CrowRules Entertainment administrator role. This review workspace connects directly to the CrowRules Entertainment Supabase project.</p>
+ <form id="login-form"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button class="btn" id="login-button">Sign in</button></div></form>
+ <div class="status" id="auth-status" role="status"></div>
+</section>
+<section id="workspace" class="hidden">
+ <div class="card"><p class="eyebrow">DECEMBER 31, 2026 – JANUARY 1, 2027</p><h1>NEW YEAR'S EVE VIDEO SUBMISSIONS</h1><p class="muted">Review incoming community videos, preview the private upload, and decide which submissions are approved for the 24-hour broadcast.</p><div class="stats"><div class="stat"><span class="muted">Total submissions</span><strong id="count-total">0</strong></div><div class="stat"><span class="muted">New</span><strong id="count-new">0</strong></div><div class="stat"><span class="muted">Approved / scheduled</span><strong id="count-approved">0</strong></div><div class="stat"><span class="muted">Rejected</span><strong id="count-rejected">0</strong></div></div><div class="toolbar"><input id="search" type="search" placeholder="Search name, title, email or city"><select id="filter"><option value="">All statuses</option><option value="new">New</option><option value="reviewing">Reviewing</option><option value="approved">Approved</option><option value="scheduled">Scheduled</option><option value="published">Published</option><option value="rejected">Rejected</option><option value="archived">Archived</option></select><button class="btn secondary" id="refresh" type="button">↻ Refresh</button></div><div class="status" id="load-status" role="status"></div></div>
+ <div id="videos"><div class="empty">Loading submissions…</div></div>
+</section>
+</main>
+<footer class="foot">Private video files remain in CrowRules Entertainment Supabase Storage. Only authorized staff can preview them.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(()=>{"use strict";
+const URL="https://cevylpnoexugwgygvtgu.supabase.co";
+const KEY="sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-";
+const BUCKET="tacoma-nights-submissions";
+const db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let records=[];
+function say(id,message){$(id).textContent=message||""}
+function signInUI(on){$("auth").classList.toggle("hidden",!on);$("workspace").classList.toggle("hidden",on);$("signout").classList.toggle("hidden",on)}
+async function authorize(user){
+ const {data,error}=await db.from("hub_admins").select("role").eq("user_id",user.id).maybeSingle();
+ if(error)throw error;
+ if(String(data?.role||"").toLowerCase()!=="admin")throw new Error("This CrowRules Entertainment account is not listed as an administrator.");
+}
+async function boot(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session?.user){signInUI(true);return}
+ try{await authorize(session.user);signInUI(false);await load()}catch(e){await db.auth.signOut();signInUI(true);say("auth-status",e.message||"Administrator access could not be verified.")}
+}
+async function load(){
+ say("load-status","Loading submissions from CrowRules Entertainment Supabase…");
+ const {data,error}=await db.from("tacoma_nye_submissions").select("*").order("created_at",{ascending:false});
+ if(error){say("load-status","Could not load submissions: "+error.message);return}
+ records=data||[];
+ $("count-total").textContent=records.length;
+ $("count-new").textContent=records.filter(x=>x.status==="new").length;
+ $("count-approved").textContent=records.filter(x=>["approved","scheduled","published"].includes(x.status)).length;
+ $("count-rejected").textContent=records.filter(x=>x.status==="rejected").length;
+ say("load-status","Last refreshed "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+".");
+ await render();
+}
+async function render(){
+ const q=$("search").value.trim().toLowerCase(),status=$("filter").value;
+ const items=records.filter(x=>(!status||x.status===status)&&(!q||[x.submitter_name,x.submitter_email,x.title,x.description,x.display_location].join(" ").toLowerCase().includes(q)));
+ if(!items.length){$("videos").innerHTML='<div class="empty">No video submissions match this filter.</div>';return}
+ const cards=await Promise.all(items.map(async x=>{
+  const files=Array.isArray(x.media_files)?x.media_files:[];
+  const file=files.find(f=>f&&f.path);
+  let video="";
+  if(file){const {data}=await db.storage.from(file.bucket||BUCKET).createSignedUrl(file.path,3600);if(data?.signedUrl)video='<video controls preload="metadata" playsinline src="'+esc(data.signedUrl)+'"></video>';else video='<div class="empty">Private preview unavailable. Check staff Storage access.</div>'}
+  else if(x.asset_url&&/^https:\/\//i.test(x.asset_url))video='<video controls preload="metadata" playsinline src="'+esc(x.asset_url)+'"></video>';
+  else video='<div class="empty">No video file is attached.</div>';
+  const date=x.created_at?new Date(x.created_at).toLocaleString():"";
+  return '<article class="video-card"><div>'+video+'</div><div><div class="actions" style="margin-top:0"><span class="pill '+(x.status==="approved"||x.status==="scheduled"||x.status==="published"?"green":x.status==="rejected"?"red":"gold")+'">'+esc(x.status)+'</span><span class="pill">'+esc(x.submission_type)+'</span></div><h2 style="margin-top:12px">'+esc(x.title)+'</h2><div class="meta"><strong>'+esc(x.submitter_name||"Name not provided")+'</strong> · '+esc(x.submitter_email||"No email")+'<br>'+esc(x.display_location||"Location not provided")+'<br>Submitted: '+esc(date)+'<br>Video: '+esc(file?.filename||file?.path?.split("/").pop()||"Not attached")+' · '+(file?.size?Math.round(file.size/1048576)+" MB":"")+'</div><p class="muted">'+esc(x.description||"No description provided.")+'</p><label for="note-'+esc(x.id)+'">Producer notes</label><textarea class="note" id="note-'+esc(x.id)+'" placeholder="Internal review notes…">'+esc(x.reviewer_notes||"")+'</textarea><div class="actions"><button class="btn secondary" data-save="'+esc(x.id)+'" type="button">Save notes</button><button class="btn gold" data-status="approved" data-id="'+esc(x.id)+'" type="button">Approve</button><button class="btn secondary" data-status="reviewing" data-id="'+esc(x.id)+'" type="button">Mark reviewing</button><button class="btn secondary" data-status="scheduled" data-id="'+esc(x.id)+'" type="button">Schedule</button><button class="btn danger" data-status="rejected" data-id="'+esc(x.id)+'" type="button">Reject</button><button class="btn secondary" data-status="archived" data-id="'+esc(x.id)+'" type="button">Archive</button></div></div></article>';
+ }));
+ $("videos").innerHTML=cards.join("");
+}
+async function updateRecord(id,patch){
+ const {data,error}=await db.from("tacoma_nye_submissions").update({...patch,reviewed_by:(await db.auth.getUser()).data.user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();
+ if(error||!data){say("load-status",error?.message||"No record updated. Check administrator permissions.");return}
+ await load();
+}
+$("login-form").addEventListener("submit",async e=>{e.preventDefault();const b=$("login-button");b.disabled=true;say("auth-status","Signing in…");try{const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;const {data:{user}}=await db.auth.getUser();await authorize(user);signInUI(false);await load()}catch(err){await db.auth.signOut();signInUI(true);say("auth-status",err.message||"Sign-in failed.")}finally{b.disabled=false}});
+$("signout").addEventListener("click",async()=>{await db.auth.signOut();records=[];signInUI(true);say("auth-status","Signed out.")});
+$("refresh").addEventListener("click",load);
+$("search").addEventListener("input",render);
+$("filter").addEventListener("change",render);
+$("videos").addEventListener("click",async e=>{
+ const status=e.target.closest("[data-status]"),save=e.target.closest("[data-save]");
+ if(status){const id=status.dataset.id;await updateRecord(id,{status:status.dataset.status});return}
+ if(save){const id=save.dataset.save;const note=$("note-"+id).value;const {data,error}=await db.from("tacoma_nye_submissions").update({reviewer_notes:note,updated_at:new Date().toISOString()}).eq("id",id).select("id").maybeSingle();say("load-status",error?.message||(!data?"No record updated.":"Producer notes saved."));}
+});
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){signInUI(true);records=[]}});
+boot();
+})();
+</script>
+</body>
+</html>
