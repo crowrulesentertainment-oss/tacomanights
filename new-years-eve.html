@@ -160,6 +160,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .milestone-confetti{position:fixed;z-index:1;top:-18px;width:9px;height:15px;pointer-events:none;opacity:0;animation:milestone-confetti-fall var(--fall-time,3.8s) var(--fall-delay,0s) ease-in forwards;transform:translate3d(0,0,0) rotate(0)}
 @keyframes milestone-confetti-fall{0%{opacity:1;transform:translate3d(0,-5vh,0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate3d(var(--drift,40px),110vh,0) rotate(var(--spin,720deg))}}
 @media(prefers-reduced-motion:reduce){.milestone-celebration,.milestone-confetti{transition:none;animation:none!important}.milestone-confetti{display:none}}
+
+.video-submit-section{background:radial-gradient(circle at 10% 5%,#4b1c3560,transparent 38%),linear-gradient(150deg,#11132b,#080719)}
+.video-submit-card{max-width:900px;margin:0 auto;background:#11132b;border:1px solid #ffd98255;padding:clamp(18px,4vw,34px);box-shadow:0 20px 70px #0005}
+.video-submit-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.video-submit-field{min-width:0}.video-submit-field.full{grid-column:1/-1}
+.video-submit-field label{display:block;color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.08em;margin:0 0 7px}
+.video-submit-field input,.video-submit-field textarea{width:100%;background:#08091b;color:#fff;border:1px solid #ffffff35;padding:13px;border-radius:5px;font:inherit}
+.video-submit-field textarea{min-height:110px;resize:vertical}
+.video-submit-field input:focus,.video-submit-field textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+.video-consent{display:flex;gap:10px;align-items:flex-start;padding:13px;margin:12px 0;background:#090a1b;border:1px solid #ffffff24;color:var(--muted);font-size:.78rem;line-height:1.5}
+.video-consent input{width:18px;height:18px;flex:0 0 18px;margin-top:2px;accent-color:var(--pink)}
+.video-submit-note{padding:13px;border-left:3px solid var(--gold);background:#ffd98212;color:var(--muted);font-size:.78rem;margin:15px 0}
+.video-submit-status{min-height:25px;color:var(--gold);font-size:.82rem;margin-top:12px}
+.video-submit-progress{height:5px;background:#ffffff1b;border-radius:9px;overflow:hidden;margin-top:10px}
+.video-submit-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .2s}
+.video-submit-closed{padding:20px;border:1px solid #ff648e88;background:#ff648e12;color:#fff}
+@media(max-width:650px){.video-submit-grid{grid-template-columns:1fr}.video-submit-field.full{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -170,7 +188,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <h1>NEW YEAR'S<br><span>EVE 2026</span></h1>
 <p class="hero-lead">One city. One community. One unforgettable night. Come together with Tacoma Nights and CrowRules TV as we count down the final moments of 2026 and ring in 2027.</p>
 <div class="hero-meta"><span class="chip">Thursday · December 31, 2026</span><span class="chip">12 PM – 12 PM Pacific · 24 hours</span><span class="chip">Free online celebration</span></div>
-<div class="actions"><a class="btn gold" href="#countdown">Start the countdown</a><a class="btn outline" href="#watch">Follow the celebration</a><a class="btn gold" href="#support">Support this live stream</a></div>
+<div class="actions"><a class="btn gold" href="#countdown">Start the countdown</a><a class="btn outline" href="#watch">Follow the celebration</a><a class="btn gold" href="#support">Support this live stream</a><a class="btn outline" href="#community-video">Submit your video</a></div>
 <p class="hero-note">#SupportThe253 · Help Tacoma Nights and CrowRules Entertainment grow in 2027.</p>
 <p class="hero-note">Tacoma · Pierce County · South Sound · The 253 · Everyone is welcome</p></div></section>
 <section class="section count-area" id="countdown"><div class="wrap count-layout"><div><p class="eyebrow">The next chapter begins together</p><h2>COUNT DOWN TO<br>RING IN 2027.</h2><p class="muted">The celebration is planned as a 24-hour online event, beginning at noon Pacific on Thursday, December 31, 2026 and concluding at noon on Friday, January 1, 2027. At midnight, we'll ring in 2027 together!</p><p class="status"><span class="status-dot"></span><span id="eventStatus">COUNTDOWN TO THE CELEBRATION</span></p><p class="small-note" id="localTime">Times shown in Pacific Time.</p></div><div class="count-panel"><p class="eyebrow">Until the celebration begins</p><div class="countdown"><div class="unit"><strong id="days">---</strong><span>Days</span></div><div class="unit"><strong id="hours">--</strong><span>Hours</span></div><div class="unit"><strong id="minutes">--</strong><span>Minutes</span></div><div class="unit"><strong id="seconds">--</strong><span>Seconds</span></div></div><div class="progress"><span id="eventProgress"></span></div><p class="small-note" id="eventNote">The countdown is set for December 31, 2026 at 12:00 PM Pacific.</p><div class="actions"><button class="btn outline" id="calendarBtn" type="button">＋ Add to calendar</button><button class="btn outline" id="copyBtn" type="button">Copy event details</button></div></div></div></section>
@@ -201,7 +219,37 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   </div>
   <p class="support-disclaimer">Secure payments are processed on Fourthwall. The donation form opens in a new tab because Fourthwall does not permit its storefront or donation page to be embedded inside an external website. Donations are optional; no payment details are collected on this page.</p>
  </div></div>
-</section><section class="section watch-section" id="watch"><div class="wrap"><div class="section-head"><p class="eyebrow">The celebration hub</p><h2>WATCH WITH US.</h2><p class="muted">Watch the official New Year's Eve broadcast on YouTube and follow live audience counts across YouTube, Twitch and Kick. The counters refresh automatically during the celebration.</p></div><div class="live-watch-grid"><section class="live-watch-card" aria-label="Live broadcast player"><div class="live-panel-head"><h3>THE LIVE EXPERIENCE</h3><span class="live-indicator" id="nyeLiveStatus">CHECKING BROADCAST</span></div><div class="live-player-frame" id="nyeLivePlayer"><iframe src="https://www.youtube-nocookie.com/embed/ti_Nmt7RLzk?autoplay=0&playsinline=1&rel=0" title="Tacoma Nights New Year's Eve 2026 live broadcast" loading="eager" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="live-stats audience-grid"><div class="live-stat"><span>YouTube viewers</span><strong id="nyeYoutubeCount">—</strong><small id="nyeYoutubeState">Checking…</small></div><div class="live-stat"><span>Twitch viewers</span><strong id="nyeTwitchCount">—</strong><small id="nyeTwitchState">Checking…</small></div><div class="live-stat"><span>Kick viewers</span><strong id="nyeKickCount">—</strong><small id="nyeKickState">Checking…</small></div><div class="live-stat total-audience"><span>Combined platform viewers</span><strong id="nyeTotalCount">—</strong><small id="nyeAudienceUpdated">Refreshing every 30 seconds</small></div></div><div class="live-actions"><a class="btn gold" id="nyeOpenYoutube" href="https://www.youtube.com/@CrowRules_TV?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube ↗</a><a class="btn outline" id="nyeWatchYoutube" href="https://www.youtube.com/watch?v=ti_Nmt7RLzk" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div><p class="live-footnote" id="nyeViewerNote">Live counts come from each platform's API. A platform may show unavailable until its API credentials are configured, or hidden when the platform does not expose a count.</p></section><aside class="live-chat-card"><div class="live-panel-head"><h3>LIVE CHAT</h3><span class="live-indicator" id="nyeChatStatus">CHAT OFFLINE</span></div><div class="live-chat-frame" id="nyeLiveChat"><iframe title="Tacoma Nights New Year's Eve live chat" src="https://www.youtube.com/live_chat?v=ti_Nmt7RLzk&amp;embed_domain=crowrulesentertainment-oss.github.io&amp;dark_theme=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="live-footnote" id="nyeChatNote">YouTube chat is tied to the official New Year's Eve broadcast and becomes active when the stream is live.</p></aside></div><div class="social-card" style="margin-top:16px"><p class="eyebrow">Stay connected</p><h3>Find the celebration.</h3><a class="social-link" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener"><span>YouTube · CrowRules TV</span><span>↗</span></a><a class="social-link" href="https://www.twitch.tv/crowrules_tv" target="_blank" rel="noopener"><span>Twitch · CrowRules TV</span><span>↗</span></a><a class="social-link" href="https://kick.com/crowrules-tv" target="_blank" rel="noopener"><span>Kick · CrowRules TV</span><span>↗</span></a><p class="small-note">Follow the platforms for schedule updates, announcements and the confirmed live link.</p></div></div></section>
+</section>
+<section class="section video-submit-section" id="community-video">
+ <div class="wrap">
+  <div class="section-head">
+   <p class="eyebrow">YOUR VIDEO · YOUR VOICE · THE 253</p>
+   <h2>BE PART OF THE BROADCAST.</h2>
+   <p class="muted">Send Tacoma Nights a New Year's greeting, a favorite 2026 memory, or a message for 2027. Selected videos may be featured during our 24-hour live celebration.</p>
+  </div>
+  <div class="video-submit-card">
+   <div class="hero-meta"><span class="chip">Submissions open now</span><span class="chip">Deadline · Jan 1, 2027 · 12 PM Pacific</span><span class="chip">Free to submit</span></div>
+   <div class="video-submit-note">Videos are reviewed by the Tacoma Nights production team before broadcast. Submission does not guarantee that a video will be selected. Keep videos between 15 seconds and 2 minutes when possible. Maximum upload size: 150 MB.</div>
+   <form id="nyeVideoForm">
+    <div class="video-submit-grid">
+     <div class="video-submit-field"><label for="nyeSubmitName">YOUR NAME *</label><input id="nyeSubmitName" name="submitter_name" required maxlength="120" minlength="2" autocomplete="name" placeholder="Your name"></div>
+     <div class="video-submit-field"><label for="nyeSubmitEmail">EMAIL ADDRESS *</label><input id="nyeSubmitEmail" name="submitter_email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></div>
+     <div class="video-submit-field"><label for="nyeSubmitLocation">CITY / STATE</label><input id="nyeSubmitLocation" name="display_location" maxlength="100" placeholder="Tacoma, WA"></div>
+     <div class="video-submit-field"><label for="nyeSubmitTitle">VIDEO TITLE *</label><input id="nyeSubmitTitle" name="title" required minlength="3" maxlength="180" placeholder="A New Year's message from our family"></div>
+     <div class="video-submit-field full"><label for="nyeSubmitDescription">MESSAGE / DESCRIPTION (OPTIONAL)</label><textarea id="nyeSubmitDescription" name="description" maxlength="3000" placeholder="Tell us a little about your video or the message you want to share…"></textarea></div>
+     <div class="video-submit-field full"><label for="nyeSubmitFile">CHOOSE YOUR VIDEO *</label><input id="nyeSubmitFile" name="video" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" required><small class="small-note">Accepted formats: MP4, WebM, MOV · Maximum 150 MB</small></div>
+    </div>
+    <label class="video-consent"><input type="checkbox" id="nyeAgeConsent" required><span>I confirm I am 18 or older, or I am the parent/legal guardian submitting or approving this video on behalf of a minor.</span></label>
+    <label class="video-consent"><input type="checkbox" id="nyeBroadcastConsent" required><span>I give CrowRules Entertainment / Tacoma Nights permission to review this video, edit it for length or formatting, and feature it during the New Year's Eve broadcast. I understand the live broadcast may be recorded and replayed, including in related event highlights. I confirm I have the rights and permission to submit everyone and everything shown in this video.</span></label>
+    <button class="btn gold support-submit" id="nyeVideoSubmit" type="submit">SUBMIT MY VIDEO ↗</button>
+    <div class="video-submit-progress" aria-hidden="true"><span id="nyeUploadProgress"></span></div>
+    <div class="video-submit-status" id="nyeVideoStatus" role="status" aria-live="polite">Your video will be stored privately for production review.</div>
+   </form>
+   <div id="nyeVideoClosed" class="video-submit-closed" hidden><strong>VIDEO SUBMISSIONS ARE CLOSED.</strong><br>The submission window ended January 1, 2027 at 12:00 PM Pacific. Thank you for being part of Tacoma Nights.</div>
+  </div>
+ </div>
+</section>
+<section class="section watch-section" id="watch"><div class="wrap"><div class="section-head"><p class="eyebrow">The celebration hub</p><h2>WATCH WITH US.</h2><p class="muted">Watch the official New Year's Eve broadcast on YouTube and follow live audience counts across YouTube, Twitch and Kick. The counters refresh automatically during the celebration.</p></div><div class="live-watch-grid"><section class="live-watch-card" aria-label="Live broadcast player"><div class="live-panel-head"><h3>THE LIVE EXPERIENCE</h3><span class="live-indicator" id="nyeLiveStatus">CHECKING BROADCAST</span></div><div class="live-player-frame" id="nyeLivePlayer"><iframe src="https://www.youtube-nocookie.com/embed/ti_Nmt7RLzk?autoplay=0&playsinline=1&rel=0" title="Tacoma Nights New Year's Eve 2026 live broadcast" loading="eager" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="live-stats audience-grid"><div class="live-stat"><span>YouTube viewers</span><strong id="nyeYoutubeCount">—</strong><small id="nyeYoutubeState">Checking…</small></div><div class="live-stat"><span>Twitch viewers</span><strong id="nyeTwitchCount">—</strong><small id="nyeTwitchState">Checking…</small></div><div class="live-stat"><span>Kick viewers</span><strong id="nyeKickCount">—</strong><small id="nyeKickState">Checking…</small></div><div class="live-stat total-audience"><span>Combined platform viewers</span><strong id="nyeTotalCount">—</strong><small id="nyeAudienceUpdated">Refreshing every 30 seconds</small></div></div><div class="live-actions"><a class="btn gold" id="nyeOpenYoutube" href="https://www.youtube.com/@CrowRules_TV?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe on YouTube ↗</a><a class="btn outline" id="nyeWatchYoutube" href="https://www.youtube.com/watch?v=ti_Nmt7RLzk" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div><p class="live-footnote" id="nyeViewerNote">Live counts come from each platform's API. A platform may show unavailable until its API credentials are configured, or hidden when the platform does not expose a count.</p></section><aside class="live-chat-card"><div class="live-panel-head"><h3>LIVE CHAT</h3><span class="live-indicator" id="nyeChatStatus">CHAT OFFLINE</span></div><div class="live-chat-frame" id="nyeLiveChat"><iframe title="Tacoma Nights New Year's Eve live chat" src="https://www.youtube.com/live_chat?v=ti_Nmt7RLzk&amp;embed_domain=crowrulesentertainment-oss.github.io&amp;dark_theme=1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="live-footnote" id="nyeChatNote">YouTube chat is tied to the official New Year's Eve broadcast and becomes active when the stream is live.</p></aside></div><div class="social-card" style="margin-top:16px"><p class="eyebrow">Stay connected</p><h3>Find the celebration.</h3><a class="social-link" href="https://www.youtube.com/@CrowRules_TV" target="_blank" rel="noopener"><span>YouTube · CrowRules TV</span><span>↗</span></a><a class="social-link" href="https://www.twitch.tv/crowrules_tv" target="_blank" rel="noopener"><span>Twitch · CrowRules TV</span><span>↗</span></a><a class="social-link" href="https://kick.com/crowrules-tv" target="_blank" rel="noopener"><span>Kick · CrowRules TV</span><span>↗</span></a><p class="small-note">Follow the platforms for schedule updates, announcements and the confirmed live link.</p></div></div></section>
 <section class="section" id="community-goal"><div class="wrap"><div class="section-head"><p class="eyebrow">Grow the community before the countdown</p><h2>LET'S GROW TOGETHER.</h2><p class="muted">Help CrowRules TV build an even bigger community before New Year's Eve 2026. Our milestone is 5,000 YouTube subscribers.</p></div><div class="goal-panel" aria-label="CrowRules TV 5,000 subscriber mission"><div class="goal-topline"><p class="eyebrow">The 5K signal · CrowRules TV community mission</p><span class="goal-live-tag">Live channel milestone</span></div><div class="goal-main"><div><div class="goal-value" id="subscriberCount">Loading…<small>Subscribers · live public count</small></div><p class="goal-label" id="subscriberStatus">Connecting to channel statistics</p></div><div class="goal-gauge" id="subscriberGauge" role="img" aria-label="0 percent of the 5,000 subscriber goal"><div class="goal-gauge-inner"><strong id="subscriberPercent">0%</strong><span>Signal strength</span></div></div></div><div class="goal-track" role="progressbar" aria-label="Progress toward 5,000 YouTube subscribers" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="0" id="subscriberProgressBar"><span id="subscriberFill"></span></div><div class="goal-foot"><span class="goal-label" id="subscriberProgress">0 of 5,000 · 0%</span><span class="small-note" id="subscriberUpdated">Fetching latest available public count…</span></div><div class="milestone-rail" id="subscriberMilestones"><div class="milestone" data-milestone="500"><strong>500</strong><span>First signal</span></div><div class="milestone" data-milestone="1000"><strong>1,000</strong><span>Community takes flight</span></div><div class="milestone" data-milestone="2500"><strong>2,500</strong><span>Halfway to the horizon</span></div><div class="milestone" data-milestone="5000"><strong>5,000</strong><span>The 5K landmark</span></div></div><p class="goal-next" id="subscriberNext">Next signal: <strong>500 subscribers</strong> — every subscription moves the community forward.</p><div class="goal-mission-strip"><div class="goal-mission-item"><strong id="subscriberToGo">5,000</strong><span>Subscribers to the summit</span></div><div class="goal-mission-item"><strong id="subscriberMilestoneName">First Signal</strong><span>Next community unlock</span></div><div class="goal-mission-item"><strong>ONE UNIVERSE</strong><span>Many voices · One community</span></div></div></div><div class="goal-actions"><a class="btn gold" href="https://www.youtube.com/@CrowRules_TV?sub_confirmation=1" target="_blank" rel="noopener">Join the 5K mission · Subscribe ↗</a><button class="goal-share-btn" type="button" id="shareSubscriberGoal">Copy mission invite ↗</button><button class="goal-share-btn" type="button" id="shareLiveProgress">Share live progress ↗</button><button class="goal-share-btn" type="button" id="copyGoalEmbed">Copy embed code ↗</button></div><p class="goal-disclaimer">Subscriber totals are based on the latest public channel statistics returned by YouTube. Counts may be rounded, delayed or hidden by the platform.</p></div></section>
 
 <section class="section member-goal-section" id="member-goal" aria-labelledby="member-goal-title">
@@ -246,7 +294,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <div class="milestone-celebration-card"><p class="milestone-celebration-kicker" id="milestoneCelebrationKicker">MILESTONE UNLOCKED</p><h2 id="milestoneCelebrationTitle">THE SIGNAL IS GROWING!</h2><p id="milestoneCelebrationMessage">The community just reached a new milestone.</p><button class="milestone-celebration-close" id="milestoneCelebrationClose" type="button">Celebrate · Continue</button></div>
 </div>
 <footer class="footer"><div class="wrap footer-inner"><span>© 2026 CrowRules Entertainment · Tacoma Nights</span><span>ONE COMMUNITY. MANY VOICES. ONE NEW YEAR.</span></div></footer><button class="backtop" id="backTop" type="button" aria-label="Back to top">↑</button>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+/* Separate CrowRules Entertainment client for public NYE uploads.
+   Created before the Tacoma Nights shared client wraps createClient(). */
+window.CROWRULES_NYE_DB=window.supabase.createClient(
+ "https://cevylpnoexugwgygvtgu.supabase.co",
+ "sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-",
+ {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}
+);
+</script>
 <script src="assets/js/supabase-client.js"></script>
 <script>
 (()=>{
@@ -397,6 +453,66 @@ byId("shareLiveProgress").addEventListener("click",async()=>{const count=latestS
 byId("copyGoalEmbed").addEventListener("click",()=>copyText("<iframe src=\"https://crowrulesentertainment-oss.github.io/tacomanights/subscriber-goal-widget.html\" title=\"CrowRules TV 5K subscriber goal\" width=\"100%\" height=\"300\" loading=\"lazy\" style=\"border:0;max-width:660px\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>","Embed code copied. Paste it into your website or community page."));byId("backTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
 byId("milestoneCelebrationClose").addEventListener("click",closeMilestoneCelebration);byId("milestoneCelebration").addEventListener("click",event=>{if(event.target===byId("milestoneCelebration"))closeMilestoneCelebration()});document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMilestoneCelebration()});
 showLocalTime();updateCountdown();loadSubscriberCount();refreshMemberGoal();refreshNyeLive();setInterval(updateCountdown,1000);setInterval(loadSubscriberCount,300000);setInterval(refreshMemberGoal,300000);setInterval(refreshNyeLive,30000);
+})();
+</script>
+<script>
+(()=>{"use strict";
+const db=window.CROWRULES_NYE_DB,form=document.getElementById("nyeVideoForm");
+if(!db||!form)return;
+const $=id=>document.getElementById(id),BUCKET="tacoma-nights-submissions";
+const DEADLINE=new Date("2027-01-01T12:00:00-08:00").getTime();
+const MAX_BYTES=150*1024*1024;
+const types={mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime"};
+function setStatus(message,error=false){$("nyeVideoStatus").textContent=message;$("nyeVideoStatus").style.color=error?"#ff9aae":"var(--gold)"}
+function closeIfExpired(){const closed=Date.now()>=DEADLINE;form.hidden=closed;$("nyeVideoClosed").hidden=!closed;if(closed)setStatus("The January 1, 2027 noon Pacific deadline has passed.",true);return closed}
+function safeName(name){return String(name||"community-video").normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g,"-").replace(/^-+|-+$/g,"").slice(-100)||"community-video.mp4"}
+closeIfExpired();
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(closeIfExpired())return;
+ const button=$("nyeVideoSubmit"),file=$("nyeSubmitFile").files[0];
+ if(!file){setStatus("Choose a video file before submitting.",true);return}
+ const ext=(file.name.split(".").pop()||"").toLowerCase();
+ if(!types[ext]||!["video/mp4","video/webm","video/quicktime"].includes(file.type||types[ext])){setStatus("Please upload an MP4, WebM, or MOV video.",true);return}
+ if(file.size<=0||file.size>MAX_BYTES){setStatus("Your video must be smaller than 150 MB.",true);return}
+ if(!$("nyeAgeConsent").checked||!$("nyeBroadcastConsent").checked){setStatus("Please confirm age/guardian permission and broadcast consent.",true);return}
+ button.disabled=true;button.textContent="UPLOADING VIDEO…";$("nyeUploadProgress").style.width="20%";setStatus("Uploading your video securely to CrowRules Entertainment…");
+ let uploadedPath="";
+ try{
+  const id=(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2));
+  const path="community-inbox/"+id+"/"+safeName(file.name);
+  const contentType=file.type||types[ext];
+  const upload=await db.storage.from(BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType});
+  if(upload.error)throw upload.error;
+  uploadedPath=path;$("nyeUploadProgress").style.width="80%";
+  if(Date.now()>=DEADLINE)throw new Error("The submission deadline has passed. Please contact Tacoma Nights if your upload completed at the deadline.");
+  const payload={
+   submission_type:"video_greeting",
+   submitter_name:$("nyeSubmitName").value.trim(),
+   submitter_email:$("nyeSubmitEmail").value.trim(),
+   title:$("nyeSubmitTitle").value.trim(),
+   description:$("nyeSubmitDescription").value.trim()||null,
+   display_location:$("nyeSubmitLocation").value.trim()||null,
+   asset_url:null,
+   media_files:[{bucket:BUCKET,path,filename:file.name,mime_type:contentType,size:file.size}],
+   consent_confirmed:true,
+   consent_broadcast:true,
+   consent_archive:true,
+   consent_recording:true,
+   consent_public_wall:false,
+   status:"new"
+  };
+  const result=await db.from("tacoma_nye_submissions").insert(payload);
+  if(result.error)throw result.error;
+  $("nyeUploadProgress").style.width="100%";
+  form.reset();setStatus("Thank you! Your video has been received and is waiting for Tacoma Nights production review. Selected videos may be featured during the 24-hour celebration.");
+ }catch(error){
+  console.error("Tacoma Nights community video submission failed:",error);
+  setStatus(error.message||"We couldn't submit your video. Please try again.",true);
+  if(uploadedPath)setStatus("The video upload completed, but its submission record could not be saved. Please contact Tacoma Nights before trying again. Details: "+(error.message||"Unknown error"),true);
+  $("nyeUploadProgress").style.width="0%";
+ }finally{button.disabled=false;button.textContent="SUBMIT MY VIDEO ↗"}
+});
 })();
 </script>
 </body>
