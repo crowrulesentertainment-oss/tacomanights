@@ -54,10 +54,14 @@ footer{position:absolute;bottom:17px;left:0;right:0;text-align:center;color:#c2b
 <script>
 (()=>{"use strict";
  const target=new Date("2026-12-31T00:01:00-08:00").getTime();
+ const communityLaunch=new Date("2026-12-31T00:31:00-08:00").getTime();
+ const communityUrl="https://crowrulesentertainment-oss.github.io/tacomanights/new-years-eve/community.html";
  const ids=["days","hours","minutes","seconds"].map(id=>document.getElementById(id));
  const pad=(n,len=2)=>String(n).padStart(len,"0");
  function tick(){
-  let remaining=target-Date.now();
+  const now=Date.now();
+  if(now>=communityLaunch){window.location.replace(communityUrl);return;}
+  let remaining=target-now;
   if(remaining<=0){ids[0].textContent="000";ids[1].textContent="00";ids[2].textContent="00";ids[3].textContent="00";document.getElementById("message").textContent="THE COUNTDOWN IS COMPLETE.";return;}
   const days=Math.floor(remaining/86400000);remaining%=86400000;
   const hours=Math.floor(remaining/3600000);remaining%=3600000;
