@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/svg+xml" href="https://crowrulesentertainment-oss.github.io/crowrulesentertainment/favicon.svg">>
+<link rel="icon" type="image/svg+xml" href="https://crowrulesentertainment-oss.github.io/crowrulesentertainment/favicon.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080a10">
@@ -153,14 +153,41 @@ body{background:var(--wl-bg);color:var(--wl-paper)}
 .wl-ssu-lockup strong{color:#fff;font-size:1rem;letter-spacing:.04em;margin-top:4px}
 .wl-ssu-lockup strong span{color:#71d8cb}
 
+
+/* Weekly Lineup uses the shared Tacoma Nights navigation pattern. */
+.site-header{height:82px;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 max(22px,calc((100vw - 1240px)/2))}
+.site-header .brand{flex:0 0 auto;color:#f6f4f1;font-family:'Barlow Condensed',Impact,sans-serif;font-size:1.15rem;letter-spacing:.13em;white-space:nowrap}
+.site-header .brand span{color:#e6c58a}
+.site-header .nav-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.4vw,22px);min-width:0}
+.site-header .nav-links a{color:#d7dbe1;font-size:.62rem;letter-spacing:.1em;font-weight:800;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.site-header .nav-links a:hover,.site-header .nav-links a[aria-current=page]{color:#e6c58a}
+.site-header .nav-links .nav-cta{padding:10px 14px;border:1px solid #e6c58a99;color:#fff}
+.site-header .menu-toggle{display:none}
+@media(max-width:850px){
+.site-header{height:72px;min-height:72px;padding:0 20px}
+.site-header .menu-toggle{display:block;margin-left:auto;background:#111720;color:#fff;border:1px solid #e6c58a88;padding:9px 12px;font:800 .7rem 'DM Sans',sans-serif;letter-spacing:.1em;cursor:pointer}
+.site-header .nav-links{display:none;position:fixed;top:72px;left:0;right:0;bottom:0;z-index:1001;padding:24px 26px 40px;background:#080a10f7;border-top:1px solid #ffffff25;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;overflow-y:auto}
+.site-header .nav-links.open{display:flex}
+.site-header .nav-links a{display:flex;align-items:center;min-height:48px;padding:12px 14px;font-size:.78rem;border-bottom:1px solid #ffffff16}
+.site-header .nav-links .nav-cta{justify-content:center;margin-top:8px;border:1px solid #e6c58a}
+}
+@media(max-width:560px){.site-header{height:64px;min-height:64px;padding:0 14px}.site-header .brand{font-size:1rem}.site-header .nav-links{top:64px}}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="header-inner">
-<a class="brand" href="../index.html">TACOMA <span>NIGHTS</span></a>
-<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav class="main-nav" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html" aria-current="page">Segments</a><a href="#soda-sports-united">Soda &amp; Sports United</a><a href="../community.html">Community</a><a href="../about.html">About</a><a class="nav-cta" href="../membership.html">Join the community</a></nav>
-</div></header>
+<header class="site-header">
+<a class="brand" href="../home.html" aria-label="Tacoma Nights home">TACOMA <span>NIGHTS</span></a>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="primaryNav" aria-expanded="false">☰ <span>MENU</span></button>
+<nav class="nav-links" id="primaryNav" aria-label="Primary navigation">
+<a href="../home.html">Home</a>
+<a href="../shows.html">Watch</a>
+<a href="../segments.html" aria-current="page">Segments</a>
+<a href="#soda-sports-united">Soda &amp; Sports United</a>
+<a href="../community.html">Community</a>
+<a href="../about.html">About</a>
+<a class="nav-cta" href="../membership.html">Join the community</a>
+</nav>
+</header>
 <main>
 <section class="wl-hero"><div class="wl-wrap wl-hero-inner">
 <div>
@@ -313,5 +340,5 @@ body{background:var(--wl-bg);color:var(--wl-paper)}
 <script>
 (()=>{const form=document.getElementById("wl-contact-form");if(!form)return;const status=document.getElementById("wl-contact-status"),button=document.getElementById("wl-contact-submit");form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form);if(String(d.get("website")||"").trim()){form.reset();status.textContent="Thank you. Your message has been received.";return;}const db=window.TACOMA_SUPABASE;if(!db){status.textContent="The form is temporarily unavailable. Please email crowrulesentertainment@gmail.com.";return;}button.disabled=true;status.textContent="Sending your sports story…";try{const {error}=await db.from("contact_submissions").insert({name:String(d.get("name")||"").trim(),email:String(d.get("email")||"").trim(),topic:"weekly_lineup",subject:"The Weekly Lineup: "+String(d.get("subject")||"").trim(),message:String(d.get("message")||"").trim(),status:"new"});if(error)throw error;form.reset();status.textContent="Your message was sent to The Weekly Lineup submissions inbox for production review.";}catch(error){console.error("Weekly Lineup submission failed:",error);status.textContent="We couldn't submit your message. Please try again or email crowrulesentertainment@gmail.com.";}finally{button.disabled=false;}});})();
 </script>
-<script src="../assets/js/global-nav.js?v=20261223-5" defer></script>
+
 </body></html>
