@@ -79,6 +79,7 @@ $("messageForm").addEventListener("submit",e=>{e.preventDefault();const name=$("
 countdown();setInterval(countdown,1000);
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Separate CrowRules Entertainment client: community videos remain in the CrowRules project. */
 window.CROWRULES_NYE_DB=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-",{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
