@@ -40,14 +40,61 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .file-meta{color:var(--muted);font-size:.72rem;margin-top:7px}
 @media(max-width:600px){.upload-grid{grid-template-columns:1fr}.upload-field.full{grid-column:auto}}
 
+
+/* Eight clear ways to join the community */
+.ways-section{padding-top:12px}
+.ways-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.ways-grid .mini{display:block;min-height:126px;padding:19px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.ways-grid .mini:hover{transform:translateY(-3px);border-color:#ffd982aa;background:linear-gradient(145deg,#25203d,#12162b)}
+.ways-grid .mini b{font:900 1.12rem/1.1 "Barlow Condensed";letter-spacing:.06em;color:var(--gold);margin:0 0 9px}
+.ways-grid .mini span{font-size:.76rem;line-height:1.45;display:block;color:var(--muted)}
+.ways-grid .mini:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(max-width:800px){.ways-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ways-grid{grid-template-columns:1fr 1fr;gap:8px}.ways-grid .mini{min-height:112px;padding:13px}.ways-grid .mini b{font-size:1rem}.ways-grid .mini span{font-size:.68rem}}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="../new-years-eve.html">TACOMA NIGHTS<small>ONE COMMUNITY · ONE COUNTDOWN</small></a><nav class="navlinks" aria-label="New Year's Eve pages"><a href="../new-years-eve.html">Overview</a><a href="goals.html">Goals</a><a href="community.html">Community</a><a href="participation/index.html">Get involved</a><a href="dashboard.html" aria-current="page">Live activity</a><a href="schedule.html">Schedule</a><a href="watch.html">Watch live</a><a href="../home.html">Home</a></nav></div></header>
 <section class="invite"><div class="wrap invite-inner"><div><strong>THE COMMUNITY GROWS WHEN YOU INVITE SOMEONE</strong><span>Help us reach 1,000 subscribers + 5,000 Tacoma Nights members.</span></div><a href="goals.html">SEE THE GOALS ↗</a></div></section>
 <main>
-<section class="hero"><div class="wrap"><div class="live-strip"><i class="dot"></i> COMMUNITY ACTIVITY · AUTO-REFRESHING</div><p class="eyebrow">Tacoma · 253 · Pacific Northwest</p><h1>THE COMMUNITY <span>IN MOTION.</span></h1><p>See the participation coming in for Tacoma Nights' 24-hour New Year's Eve celebration. Every video, check-in, hope, shout-out, and idea helps tell the story of our community.</p><div class="actions" style="justify-content:center"><a class="btn" href="#video-upload">SUBMIT A VIDEO ↗</a><a class="btn secondary" href="participation/index.html">JOIN THE COMMUNITY ↗</a></div></div></section>
+<section class="hero"><div class="wrap"><div class="live-strip"><i class="dot"></i> COMMUNITY ACTIVITY · AUTO-REFRESHING</div><p class="eyebrow">Tacoma · 253 · Pacific Northwest</p><h1>THE COMMUNITY <span>IN MOTION.</span></h1><p>See the participation coming in for Tacoma Nights' 24-hour New Year's Eve celebration. Every video, check-in, hope, shout-out, and idea helps tell the story of our community.</p><div class="actions" style="justify-content:center"><a class="btn" href="#ways-to-participate">FIND YOUR WAY TO JOIN ↗</a><a class="btn secondary" href="#live-totals">SEE COMMUNITY ACTIVITY</a></div></div></section>
+<section class="section ways-section" id="ways-to-participate"><div class="wrap">
+<div class="section-head" ><h2>EXPLORE EACH COMMUNITY SECTION</h2><p>Every activity now has a dedicated page with its own submission form and participation count.</p></div><div class="breakdown ways-grid">
+  <a class="mini" href="participation/check-ins.html"><b>CHECK IN</b><span>Neighborhood roll call</span></a>
+  <a class="mini" href="participation/hopes.html"><b>2027 HOPES</b><span>Share your intentions</span></a>
+  <a class="mini" href="participation/shoutouts.html"><b>SHOUT-OUTS</b><span>Thank someone</span></a>
+  <a class="mini" href="participation/stories.html"><b>253 STORIES</b><span>Share local story ideas</span></a>
+  <a class="mini" href="participation/questions.html"><b>ASK US</b><span>Send a question</span></a>
+  <a class="mini" href="participation/polls.html"><b>COMMUNITY POLLS</b><span>Cast your votes</span></a>
+  <a class="mini" href="participation/contributors.html"><b>CONTRIBUTE</b><span>Join the community team</span></a>
+  <a class="mini" href="participation/videos.html"><b>VIDEO MESSAGES</b><span>Submit a video</span></a>
+  </div>
+  
+</div></section>
 
+
+<section class="section" id="live-totals"><div class="wrap">
+<div class="section-head"><h2>LIVE PARTICIPATION TOTALS</h2><p>Counts update automatically every 30 seconds. Names, email addresses, and unapproved submissions are never shown here.</p></div>
+<div class="grid">
+<article class="card featured"><div class="card-label">Community video submissions</div><div class="number" id="videoTotal">—</div><p>Total videos received by production</p><div class="substats"><span class="pill"><b id="videoPending">—</b> awaiting review</span><span class="pill"><b id="videoApproved">—</b> approved / scheduled</span></div></article>
+<article class="card featured"><div class="card-label">Community participation</div><div class="number" id="participationTotal">—</div><p>Messages, roll calls, hopes, polls and contributions</p><div class="substats"><span class="pill"><b id="participationPending">—</b> awaiting review</span><span class="pill"><b id="participationApproved">—</b> approved</span></div></article>
+<article class="card"><div class="card-label">Total community activity</div><div class="number" id="combinedTotal">—</div><p>Videos plus all recorded community participation.</p><div class="progress"><span id="activityFill"></span></div><p id="activityCaption">Activity received for this event.</p></article>
+</div>
+<div class="section-head" style="margin-top:38px"><h2>WHAT THE COMMUNITY IS SHARING</h2><p>These category totals include new submissions awaiting moderation. Individual content remains private until reviewed.</p></div>
+<div class="breakdown">
+<div class="mini"><b id="rollcallCount">—</b><span>Neighborhood check-ins</span></div>
+<div class="mini"><b id="hopeCount">—</b><span>2027 hopes</span></div>
+<div class="mini"><b id="shoutoutCount">—</b><span>Thank-yous & shout-outs</span></div>
+<div class="mini"><b id="questionCount">—</b><span>Questions for the show</span></div>
+<div class="mini"><b id="storyCount">—</b><span>Stories & photo ideas</span></div>
+<div class="mini"><b id="pollCount">—</b><span>Community poll votes</span></div>
+<div class="mini"><b id="contributorCount">—</b><span>Contributor interest</span></div>
+<div class="mini"><b id="updatedAt">—</b><span>Last refreshed</span></div>
+</div>
+<div class="statusline"><span id="connectionStatus" role="status" aria-live="polite">Connecting to CrowRules Entertainment…</span><button type="button" id="refreshBtn">REFRESH NOW ↻</button></div>
+<div class="notice">Privacy first: this dashboard displays aggregate counts only. Video files and contact details stay in the CrowRules Entertainment review system. Publicly featured messages require production approval.</div>
+</div></section>
 <section class="section" id="video-upload"><div class="wrap">
 <div class="upload-panel">
  <div class="eyebrow">CROWRULES ENTERTAINMENT · COMMUNITY VIDEO INTAKE</div>
@@ -75,38 +122,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
  </form>
  <p class="file-meta">Your video is stored in private CrowRules Entertainment Supabase Storage. The public dashboard never displays the file or your contact details. Production reviews each submission in Mission Control. Please submit only content you own or have permission to share.</p>
 </div>
-</div></section>
-
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>LIVE PARTICIPATION TOTALS</h2><p>Counts update automatically every 30 seconds. Names, email addresses, and unapproved submissions are never shown here.</p></div>
-<div class="grid">
-<article class="card featured"><div class="card-label">Community video submissions</div><div class="number" id="videoTotal">—</div><p>Total videos received by production</p><div class="substats"><span class="pill"><b id="videoPending">—</b> awaiting review</span><span class="pill"><b id="videoApproved">—</b> approved / scheduled</span></div></article>
-<article class="card featured"><div class="card-label">Community participation</div><div class="number" id="participationTotal">—</div><p>Messages, roll calls, hopes, polls and contributions</p><div class="substats"><span class="pill"><b id="participationPending">—</b> awaiting review</span><span class="pill"><b id="participationApproved">—</b> approved</span></div></article>
-<article class="card"><div class="card-label">Total community activity</div><div class="number" id="combinedTotal">—</div><p>Videos plus all recorded community participation.</p><div class="progress"><span id="activityFill"></span></div><p id="activityCaption">Activity received for this event.</p></article>
-</div>
-<div class="section-head" style="margin-top:38px"><h2>WHAT THE COMMUNITY IS SHARING</h2><p>These category totals include new submissions awaiting moderation. Individual content remains private until reviewed.</p></div>
-<div class="breakdown">
-<div class="mini"><b id="rollcallCount">—</b><span>Neighborhood check-ins</span></div>
-<div class="mini"><b id="hopeCount">—</b><span>2027 hopes</span></div>
-<div class="mini"><b id="shoutoutCount">—</b><span>Thank-yous & shout-outs</span></div>
-<div class="mini"><b id="questionCount">—</b><span>Questions for the show</span></div>
-<div class="mini"><b id="storyCount">—</b><span>Stories & photo ideas</span></div>
-<div class="mini"><b id="pollCount">—</b><span>Community poll votes</span></div>
-<div class="mini"><b id="contributorCount">—</b><span>Contributor interest</span></div>
-<div class="mini"><b id="updatedAt">—</b><span>Last refreshed</span></div>
-</div>
-<div class="section-head" style="margin-top:38px"><h2>EXPLORE EACH COMMUNITY SECTION</h2><p>Every activity now has a dedicated page with its own submission form and participation count.</p></div><div class="breakdown">
-  <a class="mini" href="participation/check-ins.html"><b>CHECK IN</b><span>Neighborhood roll call</span></a>
-  <a class="mini" href="participation/hopes.html"><b>2027 HOPES</b><span>Share your intentions</span></a>
-  <a class="mini" href="participation/shoutouts.html"><b>SHOUT-OUTS</b><span>Thank someone</span></a>
-  <a class="mini" href="participation/stories.html"><b>253 STORIES</b><span>Share local story ideas</span></a>
-  <a class="mini" href="participation/questions.html"><b>ASK US</b><span>Send a question</span></a>
-  <a class="mini" href="participation/polls.html"><b>COMMUNITY POLLS</b><span>Cast your votes</span></a>
-  <a class="mini" href="participation/contributors.html"><b>CONTRIBUTE</b><span>Join the community team</span></a>
-  <a class="mini" href="participation/videos.html"><b>VIDEO MESSAGES</b><span>Submit a video</span></a>
-  </div>
-  <div class="statusline"><span id="connectionStatus" role="status" aria-live="polite">Connecting to CrowRules Entertainment…</span><button type="button" id="refreshBtn">REFRESH NOW ↻</button></div>
-<div class="notice">Privacy first: this dashboard displays aggregate counts only. Video files and contact details stay in the CrowRules Entertainment review system. Publicly featured messages require production approval.</div>
 </div></section>
 </main>
 <footer><div class="wrap"><strong>TACOMA NIGHTS · CROWRULES ENTERTAINMENT</strong><div class="footerlinks"><a href="../new-years-eve.html">Event overview</a><a href="goals.html">Community goals</a><a href="community.html">Get involved</a><a href="schedule.html">Broadcast schedule</a><a href="watch.html">Watch live</a><a href="../home.html">Tacoma Nights home</a></div><p>Watching and participating are free. Donations are optional.</p></div></footer>
