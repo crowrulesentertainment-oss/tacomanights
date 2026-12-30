@@ -136,6 +136,23 @@ body{background:var(--wl-bg);color:var(--wl-paper)}
 @media(max-width:850px){.wl-ssu-card{grid-template-columns:1fr}}
 @media(max-width:600px){.wl-ssu-points{grid-template-columns:1fr}}
 
+
+.wl-presenter{display:inline-flex;align-items:center;gap:12px;margin:0 0 24px;padding:11px 15px;border:1px solid #57c9bf88;background:linear-gradient(100deg,#0d2428ed,#101820e8);box-shadow:0 10px 30px #0005}
+.wl-presenter-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #71d8cb;color:#8ce4d9;font-size:.7rem;font-weight:950;letter-spacing:-.04em}
+.wl-presenter small,.wl-presenter strong{display:block}
+.wl-presenter small{color:#a8c7c6;font-size:.52rem;font-weight:950;letter-spacing:.17em;text-transform:uppercase}
+.wl-presenter strong{margin-top:3px;color:#fff;font-size:.88rem;letter-spacing:.04em}
+.wl-presenter strong span{color:#71d8cb}
+.wl-hero-sponsor{margin-top:22px;color:#b9d5d2;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.wl-hero-sponsor a{color:#8ce4d9;font-weight:950;text-decoration:none;border-bottom:1px solid #71d8cb88}
+.wl-ssu-kicker{display:inline-block;margin-bottom:12px;padding:7px 10px;border:1px solid #55c7bc88;color:#9ce9df;font-size:.6rem;font-weight:950;letter-spacing:.16em;text-transform:uppercase}
+.wl-ssu-lockup{display:flex;align-items:center;gap:12px;margin:20px 0 24px;padding:15px;background:#071116;border:1px solid #ffffff22}
+.wl-ssu-lockup-mark{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;background:linear-gradient(145deg,#167d78,#0c3939);border:1px solid #6ad8cc;color:#fff;font-weight:950;font-size:.72rem}
+.wl-ssu-lockup small,.wl-ssu-lockup strong{display:block}
+.wl-ssu-lockup small{color:#9ab8b8;font-size:.54rem;letter-spacing:.14em;font-weight:900}
+.wl-ssu-lockup strong{color:#fff;font-size:1rem;letter-spacing:.04em;margin-top:4px}
+.wl-ssu-lockup strong span{color:#71d8cb}
+
 </style>
 </head>
 <body>
@@ -149,13 +166,15 @@ body{background:var(--wl-bg);color:var(--wl-paper)}
 <div>
 <span class="wl-location"><i></i> California · West Coast · Sports Culture</span>
 <p class="wl-kicker" style="margin-top:29px">TACOMA NIGHTS · SEGMENT 04 · SPORTS</p>
+<div class="wl-presenter" aria-label="The Weekly Lineup brought to you by Soda and Sports United"><span class="wl-presenter-mark">SSU</span><span><small>THE WEEKLY LINEUP</small><strong>BROUGHT TO YOU BY <span>SODA &amp; SPORTS UNITED</span></strong></span></div>
 <h1>THE WEEKLY <span>LINEUP.</span></h1>
 <p class="wl-lede">California perspective. Pacific Northwest loyalty. The teams, matchups and moments that get fans talking—every level of the game, every week.</p>
+<p class="wl-hero-sponsor">Proudly presented in partnership with <a href="https://sodasportsunited.com/" target="_blank" rel="noopener noreferrer">Soda &amp; Sports United ↗</a></p>
 <div class="wl-hostline"><div class="wl-monogram">KW</div><div><small>SEGMENT VOICE</small><b>Kenneth WarnerShook</b></div></div>
 <div class="wl-actions"><a class="wl-btn wl-btn-primary" href="#become-a-fan">BECOME A FAN ↗</a><a class="wl-btn wl-btn-ghost" href="#past-segments">WATCH THE SEGMENT</a></div>
 </div>
 <aside class="wl-scorecard" aria-label="Seattle sports scoreboard">
-<div class="wl-score-top"><i class="wl-live-dot"></i> THE WEEKLY LINEUP <span>SEATTLE SPORTS DESK</span></div>
+<div class="wl-score-top"><i class="wl-live-dot"></i> THE WEEKLY LINEUP <span>POWERED BY SODA &amp; SPORTS UNITED</span></div>
 <div class="wl-score-head"><div><p class="wl-kicker">GAME DAY · RESULTS · MATCHUPS</p><h2>THE <em>SCOREBOARD</em></h2></div><div class="wl-score-mark">WL<br>04</div></div>
 <div class="wl-score-columns"><span>TEAM</span><span>SCORE</span><span>STATUS</span></div>
 <div id="wl-score-list" aria-live="polite">
@@ -201,16 +220,19 @@ body{background:var(--wl-bg);color:var(--wl-paper)}
 
 <section class="wl-ssu" id="soda-sports-united"><div class="wl-wrap wl-ssu-card">
 <div>
-<span class="wl-ssu-brand">Sports media · Community · Connections</span>
-<h2>MEET <em>SODA &amp;<br>SPORTS UNITED.</em></h2>
-<p class="wl-ssu-copy">The sports conversation extends beyond The Weekly Lineup. Soda &amp; Sports United is an independent sports media organization focused on sports journalism, podcasting, collaborative storytelling and community engagement—rooted in Washington sports and building toward national coverage.</p>
+<span class="wl-ssu-brand">Official presenting partner</span>
+<span class="wl-ssu-kicker">THE WEEKLY LINEUP · PRESENTING PARTNER</span>
+<h2>THE TEAM<br><em>BEHIND THE LINEUP.</em></h2>
+<div class="wl-ssu-lockup"><span class="wl-ssu-lockup-mark">SSU</span><span><small>PROUDLY BROUGHT TO YOU BY</small><strong>SODA &amp; <span>SPORTS UNITED</span></strong></span></div>
+<p class="wl-ssu-copy">Soda &amp; Sports United is the presenting partner of The Weekly Lineup. Together, we are connecting sports fans, amplifying conversations and creating more room for community voices across the sports world.</p>
+<p class="wl-ssu-copy">The partnership brings the Weekly Lineup audience closer to an independent sports media community built around journalism, podcasting, collaboration and the shared love of the game.</p>
 <p class="wl-ssu-copy">Explore reporting and analysis, follow sports stories across the country, and discover ways to contribute your voice. Its guiding idea—Family, Community &amp; Connections—fits the spirit of bringing fans together around the games and stories they care about.</p>
 <div class="wl-ssu-points"><span>Washington sports coverage</span><span>National sports conversations in development</span><span>Journalism &amp; podcasting</span><span>Contributor opportunities</span></div>
 <a class="wl-btn wl-btn-ssu" href="https://sodasportsunited.com/" target="_blank" rel="noopener noreferrer">VISIT SODA &amp; SPORTS UNITED ↗</a>
 </div>
 <aside class="wl-ssu-side">
-<small>FAMILY · COMMUNITY · CONNECTIONS</small>
-<h3>Different perspectives. Every sport worth discussing. One united conversation.</h3>
+<small>OUR PRESENTING PARTNER</small>
+<h3>THE WEEKLY LINEUP IS BROUGHT TO YOU BY SODA &amp; SPORTS UNITED.</h3>
 <p>Discover the organization, its newsroom, community initiatives and opportunities to get involved directly on the Soda &amp; Sports United website.</p>
 <a class="wl-btn wl-btn-ghost" href="https://sodasportsunited.com/" target="_blank" rel="noopener noreferrer">EXPLORE THE WEBSITE ↗</a>
 </aside>
@@ -258,7 +280,7 @@ body{background:var(--wl-bg);color:var(--wl-paper)}
 <div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:45px"><a class="wl-btn wl-btn-ghost" href="../segments.html">← EXPLORE ALL SEGMENTS</a><a class="wl-btn wl-btn-ghost" href="../shows.html">BACK TO THE SHOWS ↗</a></div>
 </div></section>
 </main>
-<footer class="wl-footer"><div class="wl-wrap"><div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><strong style="color:#fff;letter-spacing:.13em">TACOMA NIGHTS</strong><p>One city. One community. Many stories.</p></div><div class="wl-footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="#soda-sports-united">Soda &amp; Sports United</a><a href="../membership.html">Membership</a><a href="../community.html">Community</a></div></div><p>© <span data-year></span> CROW RULES ENTERTAINMENT · CALIFORNIA &amp; THE 253</p><p>California scenic photography via Unsplash. <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>.</p></div></footer>
+<footer class="wl-footer"><div class="wl-wrap"><div style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><strong style="color:#fff;letter-spacing:.13em">TACOMA NIGHTS</strong><p>One city. One community. Many stories.</p></div><div class="wl-footer-links"><a href="../index.html">Home</a><a href="../shows.html">Shows</a><a href="../segments.html">Segments</a><a href="#soda-sports-united">Soda &amp; Sports United</a><a href="../membership.html">Membership</a><a href="../community.html">Community</a></div></div><p class="wl-hero-sponsor">The Weekly Lineup is brought to you by <a href="https://sodasportsunited.com/" target="_blank" rel="noopener noreferrer">Soda &amp; Sports United</a>.</p><p>© <span data-year></span> CROW RULES ENTERTAINMENT · CALIFORNIA &amp; THE 253</p><p>California scenic photography via Unsplash. <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>.</p></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/js/supabase-client.js"></script>
 <script>
