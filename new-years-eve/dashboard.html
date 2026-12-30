@@ -23,13 +23,60 @@
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.72rem}.footerlinks{display:flex;gap:15px;flex-wrap:wrap;margin-top:9px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.breakdown{grid-template-columns:repeat(2,1fr)}.section-head{display:block}.section-head p{margin-top:8px}.nav{align-items:flex-start;padding:13px 0;flex-direction:column}.navlinks{gap:12px}.invite-inner{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 26px)}.hero{padding-top:45px}.breakdown{gap:8px}.mini{padding:12px}.number{font-size:3.2rem}}
+
+/* Secure community video intake */
+.upload-panel{max-width:850px;margin:0 auto 28px;padding:clamp(20px,4vw,32px);border:1px solid #ffd98275;border-radius:16px;background:linear-gradient(145deg,#211d38,#111429);box-shadow:0 18px 50px #0004}
+.upload-panel h2{font:800 clamp(1.8rem,4vw,2.5rem)/1.05 "Barlow Condensed";margin:5px 0 10px}
+.upload-panel p{color:var(--muted);font-size:.82rem}
+.upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.upload-field{min-width:0}.upload-field.full{grid-column:1/-1}
+.upload-field label{display:block;color:var(--gold);font-size:.72rem;font-weight:900;margin:10px 0 6px}
+.upload-field input,.upload-field textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #ffffff35;background:#090b1a;color:white;font:inherit}
+.upload-field textarea{min-height:90px;resize:vertical}
+.upload-field input[type=file]{padding:10px;background:#0c1020}
+.consent-list{display:grid;gap:10px;margin:16px 0}.consent-item{display:flex;align-items:flex-start;gap:10px;color:#e8e5f3;font-size:.75rem}.consent-item input{margin-top:4px;accent-color:#ffd982;flex:0 0 auto}
+.upload-submit{border:0;border-radius:8px;background:var(--gold);color:#171426;padding:13px 20px;font-weight:900;letter-spacing:.05em;cursor:pointer}.upload-submit:disabled{opacity:.55;cursor:wait}
+.upload-status{min-height:25px;margin-top:12px;color:var(--cyan);font-size:.8rem}.upload-status.error{color:#ff9aae}.upload-hint{padding:12px;border-radius:8px;background:#79e5f20d;border:1px solid #79e5f233;color:var(--muted);font-size:.73rem}
+.file-meta{color:var(--muted);font-size:.72rem;margin-top:7px}
+@media(max-width:600px){.upload-grid{grid-template-columns:1fr}.upload-field.full{grid-column:auto}}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="../new-years-eve.html">TACOMA NIGHTS<small>ONE COMMUNITY · ONE COUNTDOWN</small></a><nav class="navlinks" aria-label="New Year's Eve pages"><a href="../new-years-eve.html">Overview</a><a href="goals.html">Goals</a><a href="community.html">Community</a><a href="participation/index.html">Get involved</a><a href="dashboard.html" aria-current="page">Live activity</a><a href="schedule.html">Schedule</a><a href="watch.html">Watch live</a><a href="../home.html">Home</a></nav></div></header>
 <section class="invite"><div class="wrap invite-inner"><div><strong>THE COMMUNITY GROWS WHEN YOU INVITE SOMEONE</strong><span>Help us reach 1,000 subscribers + 5,000 Tacoma Nights members.</span></div><a href="goals.html">SEE THE GOALS ↗</a></div></section>
 <main>
-<section class="hero"><div class="wrap"><div class="live-strip"><i class="dot"></i> COMMUNITY ACTIVITY · AUTO-REFRESHING</div><p class="eyebrow">Tacoma · 253 · Pacific Northwest</p><h1>THE COMMUNITY <span>IN MOTION.</span></h1><p>See the participation coming in for Tacoma Nights' 24-hour New Year's Eve celebration. Every video, check-in, hope, shout-out, and idea helps tell the story of our community.</p><div class="actions" style="justify-content:center"><a class="btn" href="../new-years-eve.html#video">SUBMIT A VIDEO ↗</a><a class="btn secondary" href="../new-years-eve.html#message">SEND A COMMUNITY MESSAGE ↗</a></div></div></section>
+<section class="hero"><div class="wrap"><div class="live-strip"><i class="dot"></i> COMMUNITY ACTIVITY · AUTO-REFRESHING</div><p class="eyebrow">Tacoma · 253 · Pacific Northwest</p><h1>THE COMMUNITY <span>IN MOTION.</span></h1><p>See the participation coming in for Tacoma Nights' 24-hour New Year's Eve celebration. Every video, check-in, hope, shout-out, and idea helps tell the story of our community.</p><div class="actions" style="justify-content:center"><a class="btn" href="#video-upload">SUBMIT A VIDEO ↗</a><a class="btn secondary" href="participation/index.html">JOIN THE COMMUNITY ↗</a></div></div></section>
+
+<section class="section" id="video-upload"><div class="wrap">
+<div class="upload-panel">
+ <div class="eyebrow">CROWRULES ENTERTAINMENT · COMMUNITY VIDEO INTAKE</div>
+ <h2>PUT YOUR VOICE IN THE 24-HOUR CELEBRATION</h2>
+ <p>Send a greeting, neighborhood check-in, New Year wish, family message, or a quick look at what makes your corner of the 253 special. Videos are uploaded privately and reviewed by the production team before any broadcast use.</p>
+ <div class="upload-hint"><strong>Accepted:</strong> MP4, WebM, MOV · <strong>Maximum:</strong> 150 MB · <strong>Deadline:</strong> January 1, 2027 at 12:00 PM Pacific. One video per submission. Keep it between 15 seconds and 2 minutes when possible.</div>
+ <form id="videoUploadForm">
+  <div class="upload-grid">
+   <div class="upload-field"><label for="videoName">Your name *</label><input id="videoName" name="name" maxlength="120" autocomplete="name" required></div>
+   <div class="upload-field"><label for="videoEmail">Email address *</label><input id="videoEmail" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+   <div class="upload-field full"><label for="videoTitle">Video title *</label><input id="videoTitle" name="title" maxlength="180" minlength="3" placeholder="A New Year message from the 253" required></div>
+   <div class="upload-field"><label for="videoLocation">City / neighborhood (optional)</label><input id="videoLocation" name="location" maxlength="100" placeholder="Tacoma, Hilltop, Lakewood…"></div>
+   <div class="upload-field"><label for="videoFile">Choose your video *</label><input id="videoFile" name="video" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" required><div class="file-meta" id="videoFileMeta">No file selected.</div></div>
+   <div class="upload-field full"><label for="videoDescription">Tell us about your video (optional)</label><textarea id="videoDescription" name="description" maxlength="3000" placeholder="Who is in the video? What would you like the community to know?"></textarea></div>
+  </div>
+  <div class="consent-list">
+   <label class="consent-item"><input id="videoAgeConsent" type="checkbox" required><span>I confirm I am 18 or older, or I am the parent/legal guardian submitting on behalf of a minor and have permission to do so. *</span></label>
+   <label class="consent-item"><input id="videoBroadcastConsent" type="checkbox" required><span>I have permission from everyone identifiable in this video and grant CrowRules Entertainment permission to review, edit for length/format, and broadcast this submission during Tacoma Nights. I understand submission does not guarantee selection. *</span></label>
+   <label class="consent-item"><input id="videoRecordingConsent" type="checkbox"><span>I also consent to the video being recorded or captured as part of the livestream archive.</span></label>
+   <label class="consent-item"><input id="videoArchiveConsent" type="checkbox"><span>I also consent to CrowRules Entertainment retaining this video in its private production archive.</span></label>
+   <label class="consent-item"><input id="videoWallConsent" type="checkbox"><span>I separately agree that my approved name/title may appear on the public community resolution wall. (Optional.)</span></label>
+  </div>
+  <button class="upload-submit" id="videoUploadSubmit" type="submit">UPLOAD MY VIDEO ↗</button>
+  <div class="upload-status" id="videoUploadStatus" role="status" aria-live="polite"></div>
+ </form>
+ <p class="file-meta">Your video is stored in private CrowRules Entertainment Supabase Storage. The public dashboard never displays the file or your contact details. Production reviews each submission in Mission Control. Please submit only content you own or have permission to share.</p>
+</div>
+</div></section>
+
 <section class="section"><div class="wrap">
 <div class="section-head"><h2>LIVE PARTICIPATION TOTALS</h2><p>Counts update automatically every 30 seconds. Names, email addresses, and unapproved submissions are never shown here.</p></div>
 <div class="grid">
@@ -69,6 +116,56 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString("en-US");
 const db=window.supabase.createClient("https://cevylpnoexugwgygvtgu.supabase.co","sb_publishable_AdfM5y6RqvF3tbvEVzDZSg_JuGTQLD-",{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 async function refresh(){ $("connectionStatus").textContent="Refreshing live activity…";try{const {data,error}=await db.rpc("tacoma_nye_public_activity");if(error)throw error;if(!data||!data.videos||!data.participation)throw new Error("Dashboard data unavailable");const v=data.videos,p=data.participation,t=p.byType||{},total=Number(v.total||0)+Number(p.total||0);$("videoTotal").textContent=fmt(v.total);$("videoPending").textContent=fmt(v.pending);$("videoApproved").textContent=fmt(v.approved);$("participationTotal").textContent=fmt(p.total);$("participationPending").textContent=fmt(p.pending);$("participationApproved").textContent=fmt(p.approved);$("combinedTotal").textContent=fmt(total);$("activityFill").style.width=Math.min(100,total/100*100)+"%";$("activityCaption").textContent=fmt(total)+" recorded community actions so far.";const vals={rollcallCount:t.rollcall,hopeCount:t.hope,shoutoutCount:t.shoutout,questionCount:t.question,storyCount:t.story_photo,pollCount:Number(t.poll_hope||0)+Number(t.poll_coverage||0),contributorCount:t.contributor};Object.entries(vals).forEach(([id,n])=>$(id).textContent=fmt(n));$("updatedAt").textContent=new Date(data.generatedAt||Date.now()).toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"});$("connectionStatus").textContent="Connected · updated "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});$("connectionStatus").style.color="#79e5f2";}catch(e){console.error("Tacoma NYE dashboard:",e);$("connectionStatus").textContent="Live totals temporarily unavailable. Retrying automatically."; $("connectionStatus").style.color="#ff9aae";}}
+
+async function submitCommunityVideo(e){
+ e.preventDefault();
+ const form=$("videoUploadForm"),button=$("videoUploadSubmit"),status=$("videoUploadStatus"),file=$("videoFile").files[0];
+ const sayStatus=(message,error=false)=>{status.textContent=message;status.classList.toggle("error",error)};
+ const deadline=Date.parse("2027-01-01T20:00:00Z");
+ if(Date.now()>=deadline){sayStatus("The community video submission window has closed (January 1 at noon Pacific).",true);return}
+ if(!file){sayStatus("Choose a video file before submitting.",true);return}
+ const ext=(file.name.split(".").pop()||"").toLowerCase();
+ if(!["mp4","webm","mov"].includes(ext)){sayStatus("Please choose an MP4, WebM, or MOV video.",true);return}
+ if(file.size<1||file.size>157286400){sayStatus("Your video must be between 1 byte and 150 MB.",true);return}
+ const mimeMap={mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime"};
+ if(file.type&&file.type!==mimeMap[ext]&&!(ext==="mov"&&file.type==="application/octet-stream")){sayStatus("The file type does not match its extension. Please choose a valid video.",true);return}
+ if(!$("videoAgeConsent").checked||!$("videoBroadcastConsent").checked){sayStatus("Please confirm the age/guardian and broadcast permissions to continue.",true);return}
+ button.disabled=true;button.textContent="UPLOADING…";sayStatus("Uploading your video securely. Please keep this page open.");
+ const safeName=crypto.randomUUID()+"."+ext;
+ const path="community-inbox/"+safeName;
+ let uploaded=false;
+ try{
+  const {error:uploadError}=await db.storage.from("tacoma-nights-submissions").upload(path,file,{cacheControl:"3600",upsert:false,contentType:mimeMap[ext]});
+  if(uploadError)throw uploadError;
+  uploaded=true;
+  const payload={
+   submission_type:"video_greeting",
+   submitter_name:$("videoName").value.trim(),
+   submitter_email:$("videoEmail").value.trim(),
+   title:$("videoTitle").value.trim(),
+   description:$("videoDescription").value.trim()||null,
+   display_location:$("videoLocation").value.trim()||null,
+   media_files:[{bucket:"tacoma-nights-submissions",path,filename:file.name,size:file.size,mime_type:mimeMap[ext]}],
+   consent_confirmed:true,
+   consent_broadcast:true,
+   consent_recording:$("videoRecordingConsent").checked,
+   consent_archive:$("videoArchiveConsent").checked,
+   consent_public_wall:$("videoWallConsent").checked,
+   status:"new"
+  };
+  const {error:insertError}=await db.from("tacoma_nye_submissions").insert(payload);
+  if(insertError)throw insertError;
+  form.reset();$("videoFileMeta").textContent="No file selected.";
+  sayStatus("Your video has been received! Thank you for being part of Tacoma Nights. Production will review it before any broadcast use.");
+  await refresh();
+ }catch(err){
+  console.error("Community video upload:",err);
+  sayStatus(uploaded?"The video file uploaded, but its submission record could not be saved. Please contact CrowRules Entertainment with your video title so production can locate it.":"Upload failed: "+(err.message||"Please try again later."),true);
+ }finally{button.disabled=false;button.textContent="UPLOAD MY VIDEO ↗"}
+}
+$("videoUploadForm").addEventListener("submit",submitCommunityVideo);
+$("videoFile").addEventListener("change",()=>{const f=$("videoFile").files[0];$("videoFileMeta").textContent=f?f.name+" · "+(f.size/1048576).toFixed(1)+" MB":"No file selected.";});
+
 $("refreshBtn").addEventListener("click",refresh);refresh();setInterval(()=>{if(!document.hidden)refresh()},30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
 })();
 </script>
