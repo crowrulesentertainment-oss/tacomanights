@@ -234,6 +234,12 @@ main.wrap{padding-top:44px}
   <div class="upload-layout">
    <form id="upload-form" class="panel">
     <label class="field">Assignment<select id="upload-assignment" required><option value="">Choose one of your assignments</option></select></label>
+    <div id="upload-other-fields" class="panel hidden" style="padding:16px;margin:0 0 14px;border-color:rgba(215,182,108,.35)">
+     <div class="eyebrow">UNASSIGNED CONTRIBUTION</div>
+     <p style="margin:6px 0 10px">Submitting something outside your current assignments? Choose the episode and tell the production team what this segment is about.</p>
+     <label class="field">Episode<select id="upload-other-episode" disabled><option value="">Choose an episode</option></select></label>
+     <label class="field">Other segment name<input id="upload-other-name" disabled maxlength="120" placeholder="e.g. Community Spotlight, Local Business Feature, Special Interview"></label>
+    </div>
     <label class="field">Submission title<input id="upload-title" required maxlength="180" placeholder="e.g. The Cool Perspective — Episode 02"></label>
     <label class="field">Recording files<input id="upload-file" type="file" required multiple accept="video/mp4,video/webm,video/quicktime,video/x-m4v,audio/aac,audio/mp3,audio/mp4,audio/mpeg,audio/ogg,audio/wav,audio/webm,audio/x-m4a,audio/x-wav,image/jpeg,image/png,image/webp,.mp4,.webm,.mov,.m4v,.aac,.mp3,.m4a,.ogg,.wav,.jpg,.jpeg,.png,.webp"></label><p class="file-note">Supported files: MP4, WebM, MOV, M4V; AAC, MP3, M4A, OGG, WAV; JPG, PNG and WebP. Select multiple files; they are uploaded one at a time under this submission. Documents and other image/video formats are not accepted yet.</p>
     <label class="field">Notes for the producer<textarea id="upload-notes" rows="4" maxlength="3000" placeholder="Add context, timestamps, alternate takes, or anything the editor should know."></textarea></label>
@@ -476,8 +482,9 @@ async function loadWorkspace(){
  assignments=a.data||[];
  const segmentIds=[...new Set(assignments.map(x=>x.segment_id).filter(Boolean))];segmentNames={};if(segmentIds.length){const sr=await sb.from("tn_segments").select("id,name").in("id",segmentIds);if(!sr.error)(sr.data||[]).forEach(x=>segmentNames[x.id]=x.name);}
  episodesById={};
- const ids=[...new Set(assignments.map(x=>x.episode_id).filter(Boolean))];
- if(ids.length){const e=await sb.from("tn_production_episodes").select("id,episode_number,title,topic,premiere_at,status").in("id",ids);if(e.error){$("assignment-list").innerHTML='<div class="empty">Episode details could not be loaded: '+safe(friendlyError(e.error))+'</div>';return;} (e.data||[]).forEach(x=>episodesById[x.id]=x);}
+ const e=await sb.from("tn_production_episodes").select("id,episode_number,title,topic,premiere_at,status,created_at").order("created_at",{ascending:false}).limit(100);
+ if(e.error){$("assignment-list").innerHTML='<div class="empty">Episode details could not be loaded: '+safe(friendlyError(e.error))+'</div>';return;}
+ (e.data||[]).forEach(x=>episodesById[x.id]=x);
  const u=await sb.from("tn_production_uploads").select("id,episode_id,title,notes,storage_path,original_filename,mime_type,file_size,status,producer_note,created_at,reviewed_at").eq("uploader_id",currentUser.id).order("created_at",{ascending:false}).limit(100);
  if(u.error){setStatus("upload-status","Uploads could not be loaded: "+friendlyError(u.error),"error");uploads=[];}else uploads=u.data||[];
  const activeAssignments=assignments.filter(x=>!["complete","completed","cancelled"].includes((x.status||"").toLowerCase()));
@@ -577,8 +584,18 @@ async function mountAssignmentFeedback(container,assignment,mode){
 }
 function populateAssignmentSelect(){
  const eligible=assignments.filter(x=>!["complete","cancelled"].includes(x.status));
- $("upload-assignment").innerHTML='<option value="">Choose one of your assignments</option>'+eligible.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.title)+' · '+safe(episodesById[x.episode_id]?.title||"Episode")+'</option>').join("");
+ $("upload-assignment").innerHTML='<option value="">Choose one of your assignments</option>'+eligible.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.title)+' · '+safe(episodesById[x.episode_id]?.title||"Episode")+'</option>').join("")+'<option value="__other__">OTHER — Submit an unassigned segment</option>';
+ const episodes=Object.values(episodesById);
+ $("upload-other-episode").innerHTML='<option value="">Choose an episode</option>'+episodes.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.episode_number||"Episode")+' · '+safe(x.title)+'</option>').join("");
 }
+$("upload-assignment").addEventListener("change",()=>{
+ const isOther=$("upload-assignment").value==="__other__";
+ $("upload-other-fields").classList.toggle("hidden",!isOther);
+ $("upload-other-episode").disabled=!isOther;
+ $("upload-other-episode").required=isOther;
+ $("upload-other-name").disabled=!isOther;
+ $("upload-other-name").required=isOther;
+});
 
 function segmentMimeType(file){
   const declared=(file.type||"").toLowerCase();if(declared&&SUPPORTED_SEGMENT_TYPES.has(declared))return declared;
@@ -1213,15 +1230,19 @@ $("guest-signup-form").addEventListener("submit",async e=>{
 loadGuestAssignment().then(hasGuestAssignment=>{if(!hasGuestAssignment)return sb.auth.getSession().then(r=>openWorkspace(r.data.session));}).catch(error=>{setStatus("login-status","The portal could not initialize: "+friendlyError(error),"error");});
 $("upload-form").addEventListener("submit",async e=>{
  e.preventDefault();
- const assignment=assignments.find(x=>x.id===$("upload-assignment").value),files=Array.from($("upload-file").files||[]);
- if(!assignment||!files.length){setStatus("upload-status","Choose an assignment and at least one recording file.","error");return;}
+ const isOther=$("upload-assignment").value==="__other__";
+ const assignment=isOther?null:assignments.find(x=>x.id===$("upload-assignment").value);
+ const episodeId=isOther?$("upload-other-episode").value:assignment?.episode_id;
+ const otherName=isOther?$("upload-other-name").value.trim():"";
+ const files=Array.from($("upload-file").files||[]);
+ if((!isOther&&!assignment)||(isOther&&(!episodeId||!otherName))||!files.length){setStatus("upload-status",isOther?"Choose an episode, enter the Other segment name, and select at least one recording file.":"Choose an assignment and at least one recording file.","error");return;}
  const empty=files.find(file=>!file.size);
  if(empty){setStatus("upload-status",empty.name+" is empty. Choose a recording file with content.","error");return;}
  const unsupported=files.find(file=>!SUPPORTED_SEGMENT_TYPES.has(segmentMimeType(file)));
  if(unsupported){setStatus("upload-status",unsupported.name+" has an unsupported file type. Use MP4, WebM, MOV, M4V, AAC, MP3, M4A, OGG, WAV, JPG, PNG or WebP.","error");return;}
  const oversized=files.find(file=>file.size>50*1024*1024*1024);
  if(oversized){setStatus("upload-status",oversized.name+" exceeds the 50 GB per-file limit.","error");return;}
- const btn=$("upload-btn");btn.disabled=true;const title=$("upload-title").value.trim(),notes=$("upload-notes").value.trim()||null;
+ const btn=$("upload-btn");btn.disabled=true;const title=$("upload-title").value.trim(),notes=[isOther?"Segment type: Other — "+otherName:"",$("upload-notes").value.trim()].filter(Boolean).join("\n\n")||null;
  const succeeded=[],failed=[],totalBytes=files.reduce((sum,file)=>sum+file.size,0);let completedBytes=0;
  $("upload-progress").style.width="0%";$("upload-progress-label").textContent="Preparing "+files.length+" file(s)…";
  for(let index=0;index<files.length;index++){
@@ -1229,12 +1250,12 @@ $("upload-form").addEventListener("submit",async e=>{
   try{
    setStatus("upload-status","Preparing file "+(index+1)+" of "+files.length+": "+file.name);
    const mimeType=segmentMimeType(file);
-   const prepared=await mediaRequest("create-upload",{assignment_id:assignment.id,filename:file.name,mime_type:mimeType,file_size:file.size});path=prepared.path;
+   const prepared=await mediaRequest("create-upload",{...(isOther?{episode_id:episodeId}:{assignment_id:assignment.id}),filename:file.name,mime_type:mimeType,file_size:file.size});path=prepared.path;
    await uploadResumable(file,prepared,mimeType,percent=>{
     const overall=totalBytes?Math.round((completedBytes+file.size*percent/100)/totalBytes*100):0;
     $("upload-progress").style.width=overall+"%";$("upload-progress-label").textContent="File "+(index+1)+" of "+files.length+" · "+overall+"% overall · "+file.name;
    });
-   const row=await sb.from("tn_production_uploads").insert({episode_id:assignment.episode_id,assignment_id:assignment.id,uploader_id:currentUser.id,title:files.length>1?title+" — "+file.name:title,notes,storage_path:path,original_filename:file.name,mime_type:mimeType,file_size:file.size,status:"submitted"}).select("id").single();
+   const row=await sb.from("tn_production_uploads").insert({episode_id:episodeId,assignment_id:assignment?.id||null,uploader_id:currentUser.id,title:files.length>1?title+" — "+file.name:title,notes,storage_path:path,original_filename:file.name,mime_type:mimeType,file_size:file.size,status:"submitted"}).select("id").single();
    if(row.error)throw new Error("Submission record could not be saved: "+friendlyError(row.error));
    path=null;succeeded.push(file.name);
   }catch(error){if(path){try{await mediaRequest("delete-upload",{path});}catch(cleanupError){console.warn("Temporary upload cleanup failed",cleanupError);}}failed.push(file.name+": "+friendlyError(error));}
