@@ -130,8 +130,20 @@ async function load(){
  const {data,error}=await client.rpc("tn_get_my_referral_summary");
  if(error)throw error;
  summary=data||{};
- el("referralUrl").value=summary.referral_url||"";
- el("referralCode").textContent=summary.referral_code||"Unavailable";
+ // Always send invitations directly to the public invite page, carrying the
+ // member's referral code in the query string for first-touch attribution.
+ const code=String(summary.referral_code||"").trim().toUpperCase();
+ if(/^[A-F0-9]{10}$/.test(code)){
+  const inviteUrl=new URL("invite.html",new URL("./",location.href));
+  inviteUrl.searchParams.set("ref",code);
+  summary.referral_url=inviteUrl.toString();
+  el("referralUrl").value=summary.referral_url;
+ }else{
+  summary.referral_url="";
+  el("referralUrl").value="";
+  say("Your referral code is unavailable. Please refresh or contact the Tacoma Nights team.");
+ }
+ el("referralCode").textContent=code||"Unavailable";
  el("totalReferrals").textContent=Number(summary.total_referrals||0).toLocaleString();
  el("confirmedReferrals").textContent=Number(summary.confirmed_referrals||0).toLocaleString();
  el("pendingReferrals").textContent=Number(summary.pending_referrals||0).toLocaleString();
