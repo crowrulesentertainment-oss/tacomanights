@@ -22,6 +22,20 @@ main{min-height:calc(100svh - 76px);padding:clamp(38px,7vw,86px) 18px 54px;backg
 .invitation{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #ffffff26;background:linear-gradient(125deg,#17121a,#0c1018 65%);box-shadow:0 22px 65px #0008;overflow:hidden}.invitation-art{min-height:340px;background:linear-gradient(0deg,#08090de8,transparent 70%),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1600&q=85") center/cover;display:flex;align-items:flex-end;padding:26px}.invitation-art span{font-size:.62rem;font-weight:900;letter-spacing:.17em;text-shadow:0 2px 12px #000}.invitation-copy{padding:clamp(24px,4vw,46px);align-self:center}.invitation-copy h2{font:900 clamp(2.8rem,5vw,4.8rem)/.88 "Barlow Condensed";text-transform:uppercase;margin:10px 0 16px}.invitation-copy h2 em{font-style:normal;color:var(--hot)}.invitation-copy p{color:#c7cbd3;font-size:.86rem;line-height:1.8}.invitation-copy .button{margin-top:12px}.note{text-align:center;color:#89919e;font-size:.66rem;margin:30px auto 0}.note a{color:var(--gold)}
 @media(max-width:680px){.top{padding:16px}.top nav{gap:12px;font-size:.58rem}.brand{font-size:1.2rem}.member-grid{grid-template-columns:1fr;gap:18px}.member-count{justify-self:start;min-width:140px}.member-stats{flex-direction:column}.invitation{grid-template-columns:1fr}.invitation-art{min-height:220px}.invitation-copy{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* 2027 community growth milestones */
+.member-goal .member-deadline{margin:10px 0 0;color:#d3b276;font-size:.65rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.member-milestones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:22px 0 4px}
+.member-milestone{position:relative;min-width:0;padding:12px 8px 10px;text-align:center;border:1px solid #ffffff25;background:#080b12a8;color:#aeb5c0}
+.member-milestone strong{display:block;font:900 clamp(1.15rem,2.5vw,1.7rem)/1.1 "Barlow Condensed";color:#f7f5f2;font-variant-numeric:tabular-nums}
+.member-milestone span{display:block;margin-top:5px;font-size:.53rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.member-milestone.reached{border-color:#d3b276a8;background:#d3b27612}
+.member-milestone.reached strong,.member-milestone.reached span{color:#d3b276}
+.member-milestone.current{border-color:#e04d68;box-shadow:inset 0 0 0 1px #e04d6833}
+.member-milestone.current:after{content:"NEXT";display:block;margin-top:5px;color:#e04d68;font-size:.48rem;font-weight:900;letter-spacing:.13em}
+.member-goal .member-stats{margin-top:12px}
+@media(max-width:680px){.member-milestones{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.member-milestone{padding:10px 5px}.member-milestone span{font-size:.49rem}}
+
 </style>
 </head>
 <body>
@@ -46,14 +60,23 @@ main{min-height:calc(100svh - 76px);padding:clamp(38px,7vw,86px) 18px 54px;backg
       <div>
         <p class="eyebrow">A COMMUNITY THAT GROWS TOGETHER</p>
         <h2 id="memberGoalTitle">ONE COMMUNITY.<br><em>ONE BIG 253 FAMILY.</em></h2>
-        <p class="member-copy">Every new member brings another voice, perspective, and story to Tacoma Nights. Help us keep building a welcoming community across Tacoma, Pierce County, and the South Sound.</p>
+        <p class="member-copy">Every new member brings another voice, perspective, and story to Tacoma Nights. Help us build a welcoming community across Tacoma, Pierce County, and the South Sound. Our big destination is 5,000 members by the end of 2027.</p>
+        <p class="member-deadline">THE 2027 COMMUNITY GOAL · 5,000 MEMBERS BY DECEMBER 31, 2027</p>
       </div>
       <div class="member-count" aria-label="Current member count"><strong id="memberGoalCount">—</strong><span>Community members</span></div>
     </div>
-    <div class="member-progress" role="progressbar" aria-label="Progress toward 100 Tacoma Nights members" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="memberGoalProgress"><span id="memberGoalFill"></span></div>
+    <div class="member-progress" role="progressbar" aria-label="Progress toward 5,000 Tacoma Nights members by December 31, 2027" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="0" id="memberGoalProgress"><span id="memberGoalFill"></span></div>
     <div class="member-stats">
-      <span><strong id="memberGoalPercent">Loading</strong> of our first 100-member milestone</span>
-      <span><strong id="memberGoalRemaining">—</strong> to reach 100</span>
+      <span><strong id="memberGoalPercent">Loading</strong> of the 5,000-member goal</span>
+      <span><strong id="memberGoalRemaining">—</strong> members to reach the goal</span>
+    </div>
+    <div class="member-milestones" id="memberMilestones" aria-label="Community membership milestones">
+      <div class="member-milestone" data-milestone="100"><strong>100</strong><span>First 100</span></div>
+      <div class="member-milestone" data-milestone="500"><strong>500</strong><span>Growing</span></div>
+      <div class="member-milestone" data-milestone="1000"><strong>1,000</strong><span>1K Club</span></div>
+      <div class="member-milestone" data-milestone="2500"><strong>2,500</strong><span>Halfway</span></div>
+      <div class="member-milestone" data-milestone="4000"><strong>4,000</strong><span>Final Stretch</span></div>
+      <div class="member-milestone" data-milestone="5000"><strong>5,000</strong><span>2027 Goal</span></div>
     </div>
     <p class="member-status" id="memberGoalStatus" role="status" aria-live="polite">Connecting to the live member count…</p>
   </section>
@@ -75,9 +98,10 @@ main{min-height:calc(100svh - 76px);padding:clamp(38px,7vw,86px) 18px 54px;backg
 <script>
 (() => {
   "use strict";
-  const goal=100,$=id=>document.getElementById(id);
+  const goal=5000,milestones=[100,500,1000,2500,4000,5000],$=id=>document.getElementById(id);
   const countEl=$("memberGoalCount"),fill=$("memberGoalFill"),progress=$("memberGoalProgress");
   const percentEl=$("memberGoalPercent"),remainingEl=$("memberGoalRemaining"),status=$("memberGoalStatus");
+  const milestoneEls=[...document.querySelectorAll("[data-milestone]")];
   let lastCount=null;
   async function refreshMemberGoal(){
     const db=window.TACOMA_SUPABASE;
@@ -86,12 +110,22 @@ main{min-height:calc(100svh - 76px);padding:clamp(38px,7vw,86px) 18px 54px;backg
       const {data,error}=await db.from("tn_public_member_goal").select("member_count").single();
       if(error)throw error;
       const count=Math.max(0,Number(data.member_count)||0),pct=Math.min(100,count/goal*100);
+      const next=milestones.find(m=>m>count);
       countEl.textContent=count.toLocaleString();fill.style.width=pct+"%";
       progress.setAttribute("aria-valuenow",String(Math.min(goal,count)));
-      percentEl.textContent=Math.floor(pct)+"%";
+      percentEl.textContent=pct.toFixed(1)+"%";
       remainingEl.textContent=Math.max(0,goal-count).toLocaleString();
+      milestoneEls.forEach(el=>{
+        const value=Number(el.dataset.milestone);
+        el.classList.toggle("reached",count>=value);
+        el.classList.toggle("current",next===value);
+      });
       status.classList.remove("error");
-      status.textContent=count>=goal?"FIRST MILESTONE REACHED — THANK YOU, 253!":"LIVE COMMUNITY COUNT · AUTOMATICALLY REFRESHES AS MEMBERS JOIN";
+      status.textContent=count>=goal
+        ?"5,000 MEMBER GOAL REACHED — THANK YOU, 253! WE DID IT!"
+        :next
+          ? "NEXT MILESTONE · "+next.toLocaleString()+" MEMBERS · "+(next-count).toLocaleString()+" TO GO"
+          : "LIVE COMMUNITY COUNT · AUTOMATICALLY REFRESHES AS MEMBERS JOIN";
       lastCount=count;
     }catch(error){
       console.error("Tacoma Nights member count could not refresh:",error);
